@@ -1,473 +1,242 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "hi",
- "translation_sha256": "5a896df21d02a6304524b2dceabe2132c5cceeb49dd0519550761293633893d4",
+ "translation_sha256": "d56b7b780a94d744625e21b65bed3cbebaa02f22b683dfbc92fff0fc70445358",
  "source_sha256": "63c7c5064a2f656def96db5688eb75285047fedcc5d2f90f7365682b4a84faef",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 197858,
- "tokens_in": 39933,
- "tokens_out": 15968,
- "cost_usd": 0.1198,
+ "bytes_sent": 201989,
+ "tokens_in": 40390,
+ "tokens_out": 12597,
+ "cost_usd": 0.1034,
  "usage": {
-  "prompt_tokens": 39933,
-  "completion_tokens": 15968,
-  "total_tokens": 55901,
+  "prompt_tokens": 40390,
+  "completion_tokens": 12597,
+  "total_tokens": 52987,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7956,
+   "reasoning_tokens": 8851,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to distinguish transaction structure from monetary size, exact multiples from rounding thresholds, and results pooled across days from results for each day. Several statistical qualifiers and disclosures also need correction. Segment 128 has a separate ambiguity in the English that the authors should clarify before publication.",
+ "verdict": "Only after the fixes below. The Hindi needs corrections where it obscures what the percentages measure, how the dollar-round share is calculated, and what the study can infer about pricing. The calm-day results also need a consistent label that does not imply exact equality.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“चुकाई गई हर राशि” suggests amounts paid in settlement, even though the record also includes change and transfers between a person's own wallets.",
-   "fix": "बिटकॉइन के सार्वजनिक रिकॉर्ड में उसके लेनदेनों से निकली हर राशि दर्ज होती है, चाहे वह भुगतान हो, वापस बची राशि (चेंज) हो या किसी के अपने वॉलेटों के बीच भेजी गई राशि।"
+   "severity": "major",
+   "segment": 16,
+   "problem": "“राशियाँ फीकी पड़ गई हैं” reads as a loss of prominence or salience. The heading is about how often small outputs have round bitcoin amounts.",
+   "fix": "छोटे आउटपुट में बिटकॉइन में गोल राशियाँ अब कम आम हैं"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 8,
-   "problem": "“बहुत दुर्लभ हो गई हैं” means “have become very rare.” The English makes a comparison with the past: “have become much rarer.”",
-   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ पहले से कहीं कम आम हो गई हैं।"
+   "segment": 18,
+   "problem": "“डॉलर में गोल राशियाँ 1.7% और 5.1% के बीच रहती हैं” attaches the percentages to the amounts rather than their share of outputs. “यह … पार करती है” then leaves the line doing the crossing unclear.",
+   "fix": "डॉलर में गोल आउटपुट का हिस्सा 1.7% से 5.1% के बीच रहता है और इसमें कोई स्पष्ट रुझान नहीं है। डॉलर वाली रेखा 2021–22 में 10,000-sat वाली रेखा से ऊपर जाती है, 2023–24 में उससे नीचे रहती है और 2025 व 2026 में फिर उससे ऊपर है।"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 11,
-   "problem": "“1,000 sats पर गोल” does not clearly say that the amounts are exact multiples, and “डॉलर का हिस्सा” can read as the share of dollar-denominated amounts rather than the share that looks round in dollars.",
-   "fix": "सरल लेनदेनों में दर्ज छोटी राशियों ($100 से कम) में, ठीक 1,000 sats के गुणज वाली राशियों का हिस्सा 2015–19 में औसतन 21.5% था और 2022–26 में 6.7% (एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है)। डॉलर में गोल राशियों का वार्षिक हिस्सा 1.7% और 5.1% के बीच रहा और औसतन 2015–19 की तुलना में थोड़ा अधिक था।"
+   "segment": 33,
+   "problem": "“डॉलर में गोल राशियाँ अब बिटकॉइन के मुख्य गोल-माप से अधिक हैं” compares amounts with a measure. The English compares the numbers of amounts that qualify under the two measures.",
+   "fix": "और अब डॉलर में गोल राशियों की संख्या बिटकॉइन में गोलाई के मुख्य माप के अनुसार गोल पाई गई राशियों की संख्या से अधिक है।"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 12,
-   "problem": "“1,000 sats तक गिनने पर” can mean counting amounts up to 1,000 sats. The 5.6% refers to the finer exact-multiple test, not an upper limit on the amounts counted.",
-   "fix": "<b>छोटी राशियों की स्थिति, 2025:</b> 3.9% डॉलर में गोल थीं और 2.0% ठीक 10,000 sats के गुणज थीं। 1,000 sats के ठीक गुणजों को भी गिनने पर 5.6% बिटकॉइन में गोल थीं।"
+   "segment": 35,
+   "problem": "“बाहर पड़ सकता है और गिना नहीं जाता” puts only the first verb explicitly under the possibility qualifier. The English says the payment can fall outside the band and consequently go uncounted.",
+   "fix": "जब बिटकॉइन की कीमत दिन के भीतर ऊपर-नीचे होती है, तो ठीक $50 के रूप में दर्ज किया गया भुगतान हमारे ±1% बैंड से बाहर पड़कर गिनती से छूट सकता है।"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“1,000 sats पर गोल राशियाँ … 37% से गिरकर” makes the amounts themselves the subject of the fall. The chart shows the share of outputs meeting each exact-multiple test.",
-   "fix": "ठीक 1,000 sats के गुणज वाले आउटपुट का हिस्सा 2014 में 37% से घटकर 2026 में 2.5% रह जाता है। ठीक 10,000 sats के गुणज वाले आउटपुट का हिस्सा 31% से घटकर 0.9% रह जाता है। डॉलर में गोल आउटपुट का हिस्सा 1.7% और 5.1% के बीच रहता है, बिना किसी स्पष्ट रुझान के।"
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“छोटे भुगतान का बड़ा हिस्सा बन गया” says the step became a large part of a small payment. “A bigger share” says it became larger relative to what it was before, not necessarily large in absolute terms.",
+   "fix": "कीमत बढ़ने के साथ, एक छोटे भुगतान की राशि में इस अंतराल का हिस्सा पहले से बड़ा हो गया।"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 19,
-   "problem": "“बिंदीदार” points to a dotted line rather than a dashed one.",
-   "fix": "टूटी हुई नारंगी रेखा 1,000 sats के गुणजों को भी गिनती है।"
+   "segment": 37,
+   "problem": "“जो राशि के साथ बदले” says only that the test changes with the amount. The proposed check specifically changes the scale of the test with the amount.",
+   "fix": "तय sat अंतराल के असर की जाँच के लिए ऐसा बिटकॉइन परीक्षण चाहिए जिसका पैमाना राशि के साथ बदले।"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 19,
-   "problem": "“छोटे सिक्के जो Bitcoin में लिखे जाते हैं” says the coins are written into Bitcoin. The English says that the data they carry is written into Bitcoin.",
-   "fix": "2023 में बिटकॉइन का हिस्सा <dfn>इंस्क्रिप्शन</dfn> आउटपुट की वजह से बढ़ा हुआ हो सकता है। ये छोटे सिक्के होते हैं जिनमें चित्रों जैसा डेटा होता है। यह डेटा Bitcoin में लिखा जाता है। ऐसे आउटपुट की आम डिफ़ॉल्ट राशि ठीक 10,000 sats होती है।"
+   "segment": 38,
+   "problem": "“दिन की कीमत की सीमा” can be read as a price limit. The measured association is with the gap between the day's high and low prices.",
+   "fix": "शांत-दिन जाँच में पाया गया कि डॉलर में गोल राशियों का हिस्सा दिन की सबसे ऊँची और सबसे नीची कीमत के अंतर से मज़बूती से जुड़ा है, लेकिन क्रॉसओवर का साल नहीं बदलता।"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“आकार” and “बैच-आकार” can be read as monetary size. Here the classification is by transaction structure, not by value, purpose, or sender.",
-   "fix": "यह वर्गीकरण लेनदेन की बनावट पर आधारित है। इससे न यह तय होता है कि कोई लेनदेन भुगतान है, न यह कि उसे किसने भेजा। किसी सरल लेनदेन में भुगतान, निकासी या अपने ही खातों या वॉलेटों के बीच हस्तांतरण हो सकता है, आम तौर पर एक चेंज आउटपुट के साथ। बैच की बनावट वाले लेनदेनों (दस या अधिक आउटपुट) के आउटपुट “पद्धति और पूरे परिणाम” में अलग से बताए गए हैं।"
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“अपने छोटे भुगतान वहाँ ले लिए हो सकते हैं” can mean they received their payments there. The hypothesis is that people shifted where they made their small payments, which would reduce on-chain bitcoin rounding.",
+   "fix": "हो सकता है कि शुल्क बढ़ने पर sats में गिनने वाले लोगों ने अपने छोटे भुगतान Lightning या कस्टोडियल खातों के ज़रिए करने शुरू कर दिए हों। अगर ऐसा हुआ, तो इससे चेन पर बिटकॉइन में गोल राशियों का हिस्सा घटा होगा।"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“दैनिक समापन पर आकार के अनुसार” does not make clear that the closing price determines the output's size class, rather than the time at which outputs were selected.",
-   "fix": "2025 में सरल लेनदेनों के आउटपुट में हर मुद्रा में गोल आउटपुट का हिस्सा, दिन की समापन कीमत से तय राशि-वर्ग के अनुसार"
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“एक गोल $50 कोई … ख़रीद रहा हो सकता है, या … वॉलेट, $50 की कीमत नहीं” equates the recorded amount with a person or wallet and can read as ruling out a price. The English gives two possible explanations that do not require a $50 price.",
+   "fix": "डॉलर में गोल $50 की राशि किसी के $50 का बिटकॉइन ख़रीदने से, या ऐसे वॉलेट से आ सकती है जिसमें राशि डॉलर में दर्ज की जाती है। ज़रूरी नहीं कि वह $50 की कीमत हो।"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“13 अंक,” “1 से भी कम,” “2.3 अंक,” and “0.7 नीचे” do not identify the changes as percentage points.",
-   "fix": "2015–19 और 2022–26 के बीच 10,000-sat वाला हिस्सा लगभग 13 प्रतिशत अंक घटा, जबकि डॉलर वाला हिस्सा 1 प्रतिशत अंक से भी कम बढ़ा। 2024 से 2025 का आख़िरी बदलाव दोनों ओर से आया: डॉलर वाला हिस्सा 2.3 प्रतिशत अंक बढ़ा और बिटकॉइन वाला हिस्सा 0.7 प्रतिशत अंक घटा।"
+   "severity": "major",
+   "segment": 70,
+   "problem": "“अधिक छोटे आउटपुट” can mean smaller outputs rather than a greater number of outputs in the small size class. That changes what the direction of a bar represents.",
+   "fix": "<b>इसे कैसे पढ़ें:</b> दाईं ओर की पट्टियों का मतलब है कि छोटे आउटपुट में डॉलर में गोल आउटपुट की संख्या ज़्यादा थी; बाईं ओर की पट्टियों का मतलब है कि 10,000 sats के ठीक गुणज वाले छोटे आउटपुट की संख्या ज़्यादा थी।"
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“डॉलर में गोल राशियाँ … मुख्य गोल-माप से अधिक हैं” compares amounts with a measure and can be read as a comparison of monetary values. The finding is about which measure counts more outputs.",
-   "fix": "साक्ष्य से संकेत मिलता है कि छोटे ऑन-चेन आउटपुट में बिटकॉइन में गोल राशियाँ दुर्लभ हो गई हैं, और अब डॉलर में गोल आउटपुट की संख्या बिटकॉइन में गोलाई के मुख्य माप के तहत गिने गए आउटपुट से अधिक है।"
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“यह किसी दुकान का शुल्क नहीं है” substitutes a fee for the price a shop charges. The limitation is that the on-chain measurement does not show what any shop charges.",
+   "fix": "हम यह दिखा सकते हैं कि चेन पर राशियाँ कैसे लिखी जाती हैं। इससे यह पता नहीं चलता कि कोई दुकान क्या कीमत लेती है, और इससे निवेश के रूप में बिटकॉइन के बारे में कुछ नहीं कहा जा सकता।"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“बिटकॉइन … उछलता है” describes an upward jump. The detection problem applies to intraday price swings in either direction.",
-   "fix": "जब बिटकॉइन की कीमत दिन के भीतर ऊपर-नीचे होती है, तो ठीक $50 की राशि डालकर किया गया भुगतान हमारे ±1% बैंड से बाहर पड़ सकता है और गिनती में छूट सकता है।"
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“कुल में से उतने आउटपुट घटाए जाते हैं” does not say which total is reduced and can be read as a subtraction from all eligible outputs. The chance count is subtracted from the number within the 1% band.",
+   "fix": "उस दिन की समापन कीमत पर किसी गोल डॉलर आँकड़े (1, 2, 2.5 या 5 × 10ⁿ डॉलर) के 1% के भीतर आने वाले आउटपुट गिने जाते हैं। डॉलर में गोल आउटपुट की शुद्ध गिनती के लिए इसी दायरे में गिने गए आउटपुट की संख्या में से वह संख्या घटाई जाती है जो संयोग से वहाँ आने की उम्मीद है।"
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 63,
-   "problem": "“एक गोल $50 कोई … ख़रीद रहा हो सकता है, या डॉलर में राशि डालने वाला वॉलेट” equates an amount with a person or wallet. The limitation is that the output could reflect a bitcoin purchase or the use of a wallet that accepts dollar entry, rather than a price.",
-   "fix": "$50 की गोल राशि किसी चीज़ की $50 कीमत के बजाय $50 मूल्य के बिटकॉइन की खरीद या ऐसे वॉलेट का इस्तेमाल दिखा सकती है जिसमें राशि डॉलर में दर्ज की जाती है।"
+   "severity": "major",
+   "segment": 111,
+   "problem": "“एक अन्वेषणात्मक हर-संवेदनशीलता के तहत” does not convey a sensitivity check that changes the denominator to assess the effect of token outputs.",
+   "fix": "टोकन आउटपुट के लिए हर (denominator) बदलकर की गई एक अन्वेषणात्मक संवेदनशीलता जाँच में भी गिरावट बनी रहती है।"
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 65,
-   "problem": "“सभी दिनों में” can mean every individual day, not the annual comparison pooling all days. “फ़ैसला करना बहुत कठिन था” leaves open that a lead was identified, whereas “too close to call” says no lead could be assigned.",
-   "fix": "सभी दिनों को मिलाकर देखें तो डॉलर 2025 से हर साल आगे हैं (2026 के आँकड़े आंशिक हैं), और 2021 तथा 2022 में भी आगे थे। केवल शांत दिनों को देखें तो डॉलर 2020–22 में भी आगे थे, लेकिन 2023–24 में अंतर इतना कम था कि यह तय नहीं किया जा सका कि कौन आगे था। इसलिए हमारे पहले से तय नियम के अनुसार लगातार बनी बढ़त की शुरुआत 2025 में हुई।"
+   "segment": 117,
+   "problem": "“2015–19 से 2022–26 तक गिरा” can describe a decline continuing throughout that span. The result compares the two periods, and the finding also holds in two separate checks.",
+   "fix": "1,000-sat हिस्सा 2022–26 में 2015–19 की तुलना में कम था। यह गिरावट 2015 के स्पैम वाले महीने हटाने पर भी और तुलना 2016 से शुरू करने पर भी बनी रही।"
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 66,
-   "problem": "“सभी दिनों में और शांत दिनों में” can claim that dollars lead on each individual day. The chart compares annual results for two sets of days.",
-   "fix": "2025 से डॉलर सभी दिनों को मिलाकर भी आगे हैं और केवल शांत दिनों को लेकर भी"
+   "severity": "major",
+   "segment": 120,
+   "problem": "“यह तय नहीं हुआ कि कौन आगे था” gives the gist but drops the formal calm-day result category “tied”, which is defined below by the bootstrap interval.",
+   "fix": "शांत दिनों में सरल लेनदेनों के लिए डॉलर 2020–22 में भी आगे थे, और 2023–24 को “बढ़त तय नहीं” की श्रेणी में रखा गया।"
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 70,
-   "problem": "“फ़ैसला करना बहुत कठिन था” does not say that neither side could be called ahead in 2023–24. “स्थायी बढ़त” can also suggest a permanent lead rather than a lead sustained through the years covered.",
-   "fix": "केवल शांत दिनों को देखें तो डॉलर पहले भी, 2020–22 में, आगे थे। लेकिन 2023–24 में अंतर इतना कम था कि यह तय नहीं किया जा सका कि कौन आगे था। इसलिए हमारे पहले से तय नियम के अनुसार लगातार बनी बढ़त की शुरुआत 2025 में हुई।"
+   "segment": 124,
+   "problem": "“1,000 sats तक गिनने पर” can mean counting outputs whose amounts are at most 1,000 sats. The finer measure instead counts exact multiples of 1,000 sats.",
+   "fix": "1,000 sats के ठीक गुणजों को भी गिनने पर उन्हीं आउटपुट में से 5.6% बिटकॉइन में गोल थे, इसलिए इस बारीक माप पर बिटकॉइन में गोल राशियाँ अब भी आगे हैं।"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 73,
-   "problem": "“2022 के स्तर से ऊपर का हर आउटपुट” can refer to outputs above an amount threshold. The assumption applies to the extra outputs above the 2022 count.",
-   "fix": "यदि मान लें कि छोटे आउटपुट की 2022 की गिनती से ऊपर के सभी अतिरिक्त आउटपुट बिटकॉइन में गोल नहीं हैं, तब भी गिरावट बनी रहती है: 2015–19 में 21.5% बनाम 2022–26 में 8.7%।"
+   "severity": "major",
+   "segment": 128,
+   "problem": "“2023–24 में यह तय नहीं हुआ कि कौन आगे था” does not identify those years as belonging to the defined calm-day result category “tied”.",
+   "fix": "शांत दिनों में डॉलर 2020–22 में भी आगे थे, और 2023–24 को “बढ़त तय नहीं” की श्रेणी में रखा गया।"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 83,
-   "problem": "“किसी दुकान का शुल्क” narrows what a shop charges to a fee. The English says the study cannot show the prices shops charge.",
-   "fix": "इससे यह पता नहीं चलता कि कोई दुकान क्या कीमत लेती है, और यह निवेश के रूप में बिटकॉइन के बारे में कुछ नहीं कहता।"
+   "segment": 131,
+   "problem": "“कस्टडी, एक्सचेंज और ट्रेज़री की आवाजाही” sounds as though the services or treasuries themselves moved. The interpretation concerns movements of funds associated with them.",
+   "fix": "बड़े आउटपुट का बिटकॉइन में गोल होना कस्टडी, एक्सचेंज और ट्रेज़री से जुड़े धन के हस्तांतरणों से मेल खाता है; यह कीमतें तय किए जाने का प्रमाण नहीं है। डेटा इन हस्तांतरणों में फ़र्क़ नहीं बता सकता।"
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 86,
-   "problem": "“छोटे सरल आउटपुट” assigns simplicity to outputs rather than to their transactions. “1,000-sat राशियाँ” can mean amounts equal to 1,000 sats rather than exact multiples.",
-   "fix": "2025 में सरल लेनदेनों के छोटे आउटपुट में से 2.0% ठीक 10,000 sats के गुणज थे, जबकि 3.9% डॉलर में गोल थे। 1,000 sats के ठीक गुणजों को भी गिनने पर बिटकॉइन में गोल आउटपुट का हिस्सा 5.6% है, जो 2015–19 के लगभग 21% से कम है।"
+   "severity": "critical",
+   "segment": 149,
+   "problem": "“10,000-sat ग्रिड के लिए बहुत छोटे आउटपुट का हिस्सा” does not identify the denominator. The missing statistic is the share within the small-output group, not the share of all outputs.",
+   "fix": "इसका कितना असर है, यह डेटा नहीं बता सकता: छोटे आउटपुट में 10,000 sats से कम राशि वाले आउटपुट का हिस्सा फ़्रीज़ की गई तालिकाओं में नहीं है।"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 88,
-   "problem": "“वह संयोग से अपेक्षित संख्या घटाने के बाद … गिना जाता है” attaches the subtraction to the classification of an individual output. The subtraction is from the aggregate count.",
-   "fix": "उस दिन की समापन कीमत पर किसी गोल डॉलर राशि (1, 2, 2.5 या 5 × 10ⁿ डॉलर) के 1% के भीतर आने वाले आउटपुट गिने जाते हैं। डॉलर में गोल आउटपुट की शुद्ध गिनती के लिए इस कुल में से उतने आउटपुट घटाए जाते हैं जितने संयोग से उस दायरे में आने की उम्मीद है।"
+   "severity": "major",
+   "segment": 151,
+   "problem": "“‘$X ख़रीदें’ निकासी” can be read as buying dollars. It refers to a withdrawal arising from buying a specified dollar amount of bitcoin, an alternative explanation for a round-dollar output.",
+   "fix": "जिन वॉलेटों में राशि फ़िएट मुद्रा में दर्ज की जाती है, और “$X का बिटकॉइन ख़रीदें” जैसी खरीद से जुड़ी निकासियाँ, किसी वस्तु या सेवा की कीमत तय हुए बिना भी डॉलर में गोल आउटपुट बनाती हैं।"
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 94,
-   "problem": "“बड़े सरल आउटपुट” makes simplicity sound like a property of the outputs. It is a filter on the transactions that created them.",
-   "fix": "सरल लेनदेनों के बड़े आउटपुट में से लगभग 11% ठीक 10,000 sats के गुणज हैं, जैसे 0.25 या 1.5 BTC, जबकि 0.4% डॉलर में गोल हैं।"
+   "severity": "critical",
+   "segment": 156,
+   "problem": "“त्रुटि को नहीं ढकते” reads as not hiding error. The limitation is that the bootstrap intervals do not account for errors from the price source, timing or specification.",
+   "fix": "इन अंतरालों में कीमत के स्रोत, कीमत दर्ज किए जाने के समय या परीक्षण के विनिर्देश से जुड़ी त्रुटियों का हिसाब नहीं रखा गया है।"
   },
   {
    "id": "F22",
    "severity": "critical",
-   "segment": 111,
-   "problem": "“लेनदेन के आकार और डॉलर आकार” obscures the two distinct classifications: transaction structure and the output's value in dollars.",
-   "fix": "हम आउटपुट को लेनदेन की बनावट और डॉलर में आउटपुट की राशि के अनुसार बाँटते हैं।"
+   "segment": 194,
+   "problem": "“बराबर” ordinarily states equality, which the English expressly rules out. The heading and table need a label for an interval that includes zero, not for equal shares.",
+   "fix": "“बढ़त तय नहीं” का मतलब है कि अंतर के लिए दिनों के बूटस्ट्रैप से निकले 95% अंतराल में शून्य शामिल है (10,000 पुनर्नमूने, तय सीड)। इसका मतलब यह नहीं है कि दोनों हिस्से बराबर हैं।"
   },
   {
    "id": "F23",
-   "severity": "major",
-   "segment": 111,
-   "problem": "“दूसरे स्कैन के आउटपुट खोलने” can be confused with opening transaction outputs. “अन्वेषणात्मक हर-संवेदनशीलता” also fails to say what was varied in the token check.",
-   "fix": "दूसरे स्कैन से निकले परिणाम खोलने से पहले भविष्यवाणियाँ फ़्रीज़ की गईं और उन पर टाइमस्टैम्प लगाया गया। फिर उन्हें एक ही रन में परखा गया। […] यह गिरावट टोकन आउटपुट के लिए हर (denominator) बदलकर की गई अन्वेषणात्मक जाँच में भी बनी रहती है।"
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“बराबर” can be read as a table finding of exact equality. This row belongs to the category in which the interval includes zero.",
+   "fix": "बढ़त तय नहीं"
   },
   {
    "id": "F24",
-   "severity": "major",
-   "segment": 113,
-   "problem": "“दूसरे स्कैन के आउटपुट खोलने” does not clearly distinguish the results produced by the scan from the transaction outputs it counted. The disclosure concerns when the scan results were opened.",
-   "fix": "भविष्यवाणियाँ दूसरे स्कैन से निकले परिणाम खोलने से पहले तय की गईं और उन पर Bitcoin पर टाइमस्टैम्प लगाया गया।"
+   "severity": "critical",
+   "segment": 234,
+   "problem": "“बराबर” can be read as a table finding of exact equality. This row belongs to the category in which the interval includes zero.",
+   "fix": "बढ़त तय नहीं"
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 115,
-   "problem": "“दूसरे स्कैन के आउटपुट खोलने” again obscures what was opened after the predictions were written and timestamped.",
-   "fix": "हमने अपनी भविष्यवाणियाँ लिखीं और दूसरे स्कैन से निकले परिणाम खोलने से पहले Bitcoin पर उन पर टाइमस्टैम्प लगाया। फिर हमने परीक्षण एक बार चलाए।"
+   "segment": 242,
+   "problem": "“जिन दो वर्षों … में बढ़त तय नहीं हुई” does not link those years to the defined result category. “दैनिक सीमा” can also be read as a price limit rather than the daily high–low range.",
+   "fix": "और “बढ़त तय नहीं” की श्रेणी वाले दोनों वर्ष, 2023–24, वही हैं जिनके आँकड़ों में विकृति का हमें संदेह है। शांत दिनों में डॉलर में गोल राशियों का हिस्सा कहीं अधिक है। यह हिस्सा दिन की सबसे ऊँची और सबसे नीची कीमत के अंतर से जुड़ा है। यह संबंध पहचान के असर से मेल खाता है, लेकिन इससे पहचान के असर को गतिविधियों के मिश्रण में बदलाव से अलग नहीं किया जा सकता।"
   },
   {
    "id": "F26",
-   "severity": "critical",
-   "segment": 116,
-   "problem": "“सबसे छोटा महत्वपूर्ण प्रभाव” can be read as the smallest statistically significant effect. The English distinguishes the smallest effect that would matter from the smallest detectable effect.",
-   "fix": "इसलिए यह न तो बताता है कि कितना छोटा प्रभाव भी मायने रखेगा, न यह कि परीक्षण कितने छोटे प्रभाव का पता लगा सकता था।"
+   "severity": "major",
+   "segment": 261,
+   "problem": "“परिणाम फ़ाइलों” adds that the reviewed outputs were specifically files. “प्रोटोकॉल, कोड और परिणाम फ़ाइलों के विरुद्ध” also sounds like opposition rather than checking the draft against those materials.",
+   "fix": "तकनीकी सामग्री की समीक्षा में रन से निकले परिणामों की पंक्ति-दर-पंक्ति जाँच की गई। फिर एक अलग AI रेड टीम ने प्रोटोकॉल, कोड और रन से निकले परिणामों से मिलान करके पृष्ठ के मसौदे की समीक्षा की।"
   },
   {
    "id": "F27",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“2023–24 बराबर रहे” reads as equality of the shares. The calm-day result classifies those years as tied because neither lead could be established.",
-   "fix": "केवल शांत दिनों को देखें तो सरल लेनदेनों में डॉलर 2020–22 में भी आगे थे, और 2023–24 में यह तय नहीं हुआ कि कौन आगे था।"
+   "severity": "major",
+   "segment": 298,
+   "problem": "“आउटपुट” obscures the name of the linked results section and can be confused with transaction outputs. “नामित अन्वेषणात्मक गणना” says the calculation is named, not that it is explicitly labeled exploratory.",
+   "fix": "Use <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> for the named section. For the last sentence: “इस पृष्ठ की हर संख्या किसी फ़्रीज़ किए गए परीक्षण, संशोधन के तहत की गई जाँच या ऐसी गणना से जुड़ी है जिसे अन्वेषणात्मक के रूप में चिह्नित किया गया है।”"
   },
   {
    "id": "F28",
    "severity": "major",
-   "segment": 125,
-   "problem": "“1,000 sats पर गोल छोटे सरल आउटपुट का हिस्सा” blurs both the denominator and the exact-multiple test. The denominator is small outputs from simple transactions.",
-   "fix": "सरल लेनदेनों के छोटे आउटपुट में से ठीक 1,000 sats के गुणज वाले आउटपुट का हिस्सा 2015–19 में औसतन 21.5% और 2022–26 में 6.7% था।"
+   "segment": 334,
+   "problem": "“विरोधी विश्वसनीयता समीक्षा” can describe a hostile review rather than a review designed to challenge the credibility of the public claims.",
+   "fix": "(एक समीक्षा जिसमें दावों की विश्वसनीयता को चुनौती देकर परखा गया, और एक रेफ़री-शैली की समीक्षा)"
   },
   {
    "id": "F29",
-   "severity": "critical",
-   "segment": 128,
-   "problem": "“सभी दिनों और शांत दिनों, दोनों में” can be read day by day, and “2023–24 बराबर रहे” implies equal shares. The English “first lead” also needs clarification because the same sentence mentions earlier calm-day leads.",
-   "fix": "If “first lead” means the start of the sustained lead, use: “सभी दिनों को मिलाकर और केवल शांत दिनों को लेकर, दोनों ही तुलनाओं में डॉलर की लगातार बढ़त 2025 से शुरू होती है। केवल शांत दिनों को देखें तो डॉलर 2020–22 में भी आगे थे, और 2023–24 में यह तय नहीं हुआ कि कौन आगे था।”"
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“उसी आकार, साइज़ और वर्ष” treats shape and size as synonyms. Both are distinct filters on the denominator.",
-   "fix": "गिनती को उसी लेनदेन-बनावट वाले वर्ग, उसी राशि-वर्ग और उसी वर्ष के सभी गिने गए आउटपुट की संख्या से भाग देने पर मिला हिस्सा।"
-  },
-  {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "“10,000-sat ग्रिड के लिए बहुत छोटे आउटपुट का हिस्सा” omits the denominator: the missing share is among outputs already in the small size class, not among all outputs.",
-   "fix": "यह असर कितना है, डेटा नहीं बता सकता: छोटे आउटपुट में से कितने 10,000 sats से कम हैं, उनका हिस्सा फ़्रीज़ की गई तालिकाओं में नहीं दिया गया है।"
-  },
-  {
-   "id": "F32",
    "severity": "major",
-   "segment": 151,
-   "problem": "“sat-मूल्यांकित वॉलेट” suggests that the wallets are valued in sats. The point is that their amounts are denominated in sats.",
-   "fix": "जिन वॉलेटों में राशियाँ sats में तय होती हैं, वे अक्सर 5,000 या 21,000 sats जैसी राशियाँ इस्तेमाल करते हैं, जो केवल 1,000-sat स्तर पर गिनी जाती हैं।"
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 152,
-   "problem": "“0.03 अंक” leaves the unit of the lead unspecified. It is a difference in percentage points.",
-   "fix": "लेकिन इससे 2026 में 1,000-sat वाली राशियों की डॉलर पर बढ़त घटकर 0.03 प्रतिशत अंक रह जाती है।"
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 155,
-   "problem": "“साल में लाखों आउटपुट” can describe hundreds of thousands rather than millions, and “0.1 अंक” does not specify percentage points.",
-   "fix": "Use “हर साल कई मिलियन आउटपुट होने से नमूनाकरण की त्रुटि नगण्य है।” and “सटीक अनुपात इस्तेमाल करने से हर वर्ष डॉलर में गोल आउटपुट का हिस्सा लगभग 0.1 प्रतिशत अंक घटता है (2025: 3.94% से 3.82%) और किसी परीक्षण का नतीजा या क्रम नहीं बदलता।”"
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 156,
-   "problem": "“लाखों आउटपुट” can understate millions. “अंतराल दिनों का पुनर्नमूना लेते हैं” also reverses the procedure: resampling days produces the intervals.",
-   "fix": "Use “कई मिलियन आउटपुट होने से गिनतियाँ सटीक हैं, लेकिन आउटपुट लोगों या भुगतानों के स्वतंत्र प्रेक्षण नहीं हैं।” and “शांत दिनों के अंतराल, दिनों के पुनर्नमूनाकरण से निकाले जाते हैं। इन अंतरालों में कीमत के स्रोत, उसके समय या माप के विनिर्देश से जुड़ी त्रुटियाँ शामिल नहीं हैं।”"
-  },
-  {
-   "id": "F36",
-   "severity": "critical",
-   "segment": 163,
-   "problem": "“हमने देखने से पहले क्या परखा” implies that the tests were run before looking. In context, what happened before looking was the choice of tests; the section then reports what was run.",
-   "fix": "नतीजे देखने से पहले हमने कौन-से परीक्षण तय किए"
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“दूसरे स्कैन के आउटपुट खोलने” can make the timestamp disclosure sound like it refers to transaction outputs rather than the results generated by the scan.",
-   "fix": "दूसरे स्कैन से निकले परिणाम खोलने से पहले, पुष्टि प्रोटोकॉल और उसके संशोधन पर Bitcoin के ब्लॉक 979,441 (9 दिसंबर 2026, 15:59 UTC) और 979,463 (19:38 UTC) में क्रमशः टाइमस्टैम्प लगाए गए।"
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 172,
-   "problem": "“छोटे सरल आउटपुट” assigns the simple classification to outputs. “10,000-sat बिटकॉइन” does not identify the rounding measure used for T2.",
-   "fix": "सरल लेनदेनों के छोटे आउटपुट: 2025 और 2026 में डॉलर में गोल आउटपुट का हिस्सा ठीक 10,000 sats के गुणज वाले आउटपुट के हिस्से से अधिक"
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“छोटे आउटपुट, बैच-आकार बनाम सरल” can be read as classifying outputs by size. T4 compares outputs from batch-shaped transactions with outputs from simple transactions.",
-   "fix": "छोटे आउटपुट: बैच की बनावट वाले लेनदेन बनाम सरल लेनदेन (केवल परिणाम बताए गए हैं, पास/फ़ेल का फैसला नहीं)"
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 187,
-   "problem": "“बड़े सरल आउटपुट” makes “simple” sound like an output class rather than a transaction class.",
-   "fix": "सरल लेनदेनों के बड़े आउटपुट: बिटकॉइन डॉलर से आगे"
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 190,
-   "problem": "“दैनिक सीमा लगभग 3% के भीतर” does not identify the quantity subject to the cutoff. It is the difference between the day's high and low prices.",
-   "fix": "शांत दिनों में भी बढ़त शुरू होने का वर्ष वही रहता है (दिन की सबसे ऊँची और सबसे नीची कीमत में लगभग 3% के भीतर का अंतर)"
-  },
-  {
-   "id": "F42",
-   "severity": "critical",
-   "segment": 192,
-   "problem": "“10,000 sats या उससे ऊपर पर गिनी जाए” can mean that amounts at or above 10,000 sats are counted, regardless of whether they are multiples. The condition concerns the granularity of the bitcoin rounding measure.",
-   "fix": "डॉलर की बढ़त तभी कायम रहती है जब बिटकॉइन में गोलाई के लिए 10,000 sats या उससे बड़े अंतराल के ठीक गुणज गिने जाएँ।"
-  },
-  {
-   "id": "F43",
-   "severity": "critical",
-   "segment": 194,
-   "problem": "“28 अंक” omits percentage points. “बराबर” reads as literal equality before the definition corrects that reading, and “कुछ अधिक संकरे” does not clearly state that the intervals are narrower than they should be.",
-   "fix": "Use “2014 में बिटकॉइन लगभग 28 प्रतिशत अंक आगे है”; define the label as “'बढ़त तय नहीं' का अर्थ है कि अंतर के 95% दिन-बूटस्ट्रैप अंतराल में शून्य शामिल है (10,000 ड्रॉ, तय सीड)। इसका मतलब यह नहीं है कि हिस्से समान हैं।”; and state “बूटस्ट्रैप अलग-अलग दिनों का पुनर्नमूनाकरण करता है। इसलिए यह पास-पास के दिनों के बीच के संबंधों को नज़रअंदाज़ करता है, और अंतराल जितने चौड़े होने चाहिए, उससे कुछ संकरे हैं।”"
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 199,
-   "problem": "“डॉलर घटा बिटकॉइन (अंक)” does not identify the figures being subtracted as shares or the unit as percentage points.",
-   "fix": "95% अंतराल: डॉलर में गोल हिस्सा घटा बिटकॉइन में गोल हिस्सा (प्रतिशत अंक)"
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 231,
-   "problem": "“बराबर” implies equal shares. This row's interval includes zero, so neither side is assigned the lead.",
-   "fix": "बढ़त तय नहीं"
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 234,
-   "problem": "“बराबर” implies equal shares. This row's interval includes zero, so neither side is assigned the lead.",
-   "fix": "बढ़त तय नहीं"
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“दो बराबर वर्ष” implies equality rather than an unresolved lead. “सीमा 2% के भीतर” also leaves the very-calm-day cutoff without a clear price reference.",
-   "fix": "Use “बहुत शांत दिनों (जब दिन की सबसे ऊँची और सबसे नीची कीमत में 2% के भीतर का अंतर हो) में भी यह वर्ष 2025 है” and “जिन दो वर्षों, 2023–24, में बढ़त तय नहीं हुई, उन्हीं के नतीजों पर हमें विकृति का संदेह है।”"
-  },
-  {
-   "id": "F48",
-   "severity": "critical",
-   "segment": 243,
-   "problem": "“सभी आकारों” and “आकार-विभाजन” can mean amount classes rather than transaction structures. “दर्ज और लॉग” loses the distinction between committing the code choice and logging it. “हर बाद के वर्ष में पहली बार” misplaces “first,” and “शुरुआती दिन … विरल” can suggest missing days rather than thin trading.",
-   "fix": "Use “संशोधन में शांत-दिन जाँच के लिए $100 से कम के आउटपुट का समूह तय है, जिसमें लेनदेन की सभी बनावटें एक साथ ली जाती हैं और बनावट के अनुसार अलग तुलना गौण है।” Then use “हमारे कोड ने सरल लेनदेनों को प्राथमिक समूह बनाया। यह चुनाव रन से पहले कोड में कमिट किया गया और लॉग में दर्ज किया गया, लेकिन फ़्रीज़ किए गए पाठ में नहीं है।” For the result use “समेकन को छोड़कर लेनदेन की सभी बनावटों को मिलाने पर, डॉलर की लगातार सालाना बढ़त 2025 से शुरू होती है—सभी दिनों को मिलाकर (3.66% बनाम 2.34%) और केवल शांत दिनों को लेकर भी (4.74% बनाम 2.30%)। कोई संरचना-ध्वज सक्रिय नहीं होता।” For the source use “<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> के शुरुआती दिनों (अक्टूबर 2013) में बहुत कम ट्रेड हुए थे, और एक ही ट्रेड वाले दिन शांत गिने जाते हैं।”"
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 256,
-   "problem": "“छोटे सरल आउटपुट” blurs the transaction filter, and “2026 के लिए 343 दिनों में आनुपातिक” does not say that the annual cap is prorated for the 343 covered days.",
-   "fix": "2022–26 में सरल लेनदेनों के छोटे आउटपुट की गिनती 2022 के स्तर पर सीमित की गई है (सालाना 60.0 मिलियन की सीमा, जिसे 2026 के 343 दिनों के लिए उसी अनुपात में घटाया गया है)। इस सीमा से ऊपर के हर अतिरिक्त आउटपुट को बिटकॉइन में गोल नहीं माना गया है।"
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 257,
-   "problem": "“सभी आकार” reads as all monetary size classes. This check pools different transaction structures.",
-   "fix": "लेनदेन की सभी बनावटें (अन्वेषणात्मक)"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 258,
-   "problem": "“समेकन को छोड़कर सभी आकार” sounds as though the check pools amount classes with one size class excluded. Consolidation is a transaction structure.",
-   "fix": "समेकन को छोड़कर लेनदेन की सभी बनावटों को एक साथ लिया गया, ताकि यह भी जाँचा जा सके कि एक्सचेंजों के बैच लेनदेनों की ओर जाने से सरल लेनदेनों वाला समूह खाली हो गया हो तो क्या नतीजा मिलता है।"
-  },
-  {
-   "id": "F52",
-   "severity": "critical",
-   "segment": 259,
-   "problem": "“सभी आकारों को मिलाने पर” changes which groups were pooled for the reported percentages: transaction structures, not monetary size classes.",
-   "fix": "लेनदेन की सभी बनावटों को मिलाने पर, 10,000-sat वाले माप की तुलना में डॉलर 2025 (3.66% बनाम 2.34%) और 2026 (2.63% बनाम 1.65%) में भी आगे हैं।"
-  },
-  {
-   "id": "F53",
-   "severity": "major",
-   "segment": 261,
-   "problem": "“बैच और अन्य आकारों” places CoinJoin outputs in size classes. The hypothesis concerns the structure of the transactions containing those outputs.",
-   "fix": "निश्चित मूल्यवर्ग वाले CoinJoin आउटपुट संभवतः ज़्यादातर बैच या दूसरी बनावट वाले लेनदेनों में होते हैं, हालाँकि कुछ सरल लेनदेनों में भी हो सकते हैं।"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 264,
-   "problem": "“पूरे satoshi तक लिखे गए आउटपुट” can mean amounts expressed in whole sats, rather than amounts written to the finest satoshi-level decimal precision. That changes what the percentages count.",
-   "fix": "जिन आउटपुट की राशि बिटकॉइन में satoshi वाले अंतिम दशमलव स्थान तक लिखी गई थी, उनका हिस्सा 2012 में लगभग 40% से बढ़कर हाल के वर्षों में 70% से अधिक हो गया (सभी वर्षों में 60.1%)।"
-  },
-  {
-   "id": "F55",
-   "severity": "major",
-   "segment": 264,
-   "problem": "“still somewhat of a fantasy” is the cited authors' conclusion, not a title or other text the glossary requires to remain in English. Leaving it untranslated withholds both the conclusion and its qualifier from Hindi readers.",
-   "fix": "और निष्कर्ष निकाला कि लेखा-इकाई का दर्जा “अब भी कुछ हद तक एक कल्पना” है।"
-  },
-  {
-   "id": "F56",
-   "severity": "major",
-   "segment": 265,
-   "problem": "The quoted assumption “users frequently think in terms of dollars” is untranslated, and “लगभग $1 के अनुसार पैमाने वाली” does not clearly explain how the grid is scaled.",
-   "fix": "वे इस धारणा से शुरू करते हैं कि “उपयोगकर्ता अक्सर डॉलर के हिसाब से सोचते हैं।” उनका एक नियम लेनदेन का भुगतान उस आउटपुट को मानता है जिसकी राशि ऐसी satoshi ग्रिड पर गोल हो जिसमें दो क्रमागत बिंदुओं का अंतर उस दिन की कीमत पर लगभग $1 के बराबर हो।"
-  },
-  {
-   "id": "F57",
-   "severity": "critical",
-   "segment": 266,
-   "problem": "“लगभग 7% तक भिन्न” introduces an upper-limit reading. The English reports a difference of almost 7%, not a range of differences up to that value.",
-   "fix": "कुछ मिनट के अंतर पर पाँच एक्सचेंजों के भावों में 7% से थोड़ा कम अंतर था"
-  },
-  {
-   "id": "F58",
-   "severity": "critical",
-   "segment": 267,
-   "problem": "“लेनदेन के आकार और साइज़” fails to distinguish the two analysis dimensions. “सभी दिनों और शांत दिनों पर” can also turn the annual pooled comparisons into a claim about individual days.",
-   "fix": "Use “लेनदेन की बनावट और आउटपुट की राशि के अनुसार बाँटकर” and “सरल लेनदेनों के छोटे आउटपुट में, 2025 और 2026 के अब तक के आँकड़ों में डॉलर में गोल आउटपुट का शुद्ध हिस्सा 10,000-sat वाले हिस्से से अधिक है, लेकिन 1,000-sat वाले हिस्से से अधिक नहीं है। यह बात सभी दिनों को मिलाकर और केवल शांत दिनों को लेकर, दोनों तुलनाओं में सही है।”"
-  },
-  {
-   "id": "F59",
-   "severity": "major",
-   "segment": 297,
-   "problem": "“लेनदेन के आकार और साइज़” obscures the dimensions of the published table. One is transaction structure and the other is output size. “शांत-दिन जाँच का … आउटपुट” also leaves the result file easy to confuse with a transaction output.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">दैनिक समेकित तालिका</a> जिसे परीक्षण पढ़ते हैं (दिन, लेनदेन की बनावट और आउटपुट की राशि के अनुसार गिनतियाँ, 2010-08-16 से 2026-12-09), और शांत-दिन जाँच से निकले फ़्रीज़ किए गए परिणाम।"
-  },
-  {
-   "id": "F60",
-   "severity": "major",
-   "segment": 331,
-   "problem": "“कोई … शर्त नहीं बदली” refers to conditions. Here “qualification” means the caveats or scope limits attached to a finding.",
-   "fix": "नहीं। केवल शब्दावली बदली; कोई संख्या, निष्कर्ष या उससे जुड़ी सीमा नहीं बदली।"
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 346,
-   "problem": "“जो शर्तें वह रखता था” suggests that the summary imposed conditions. The disclosure is that qualifications to the finding were moved or retained elsewhere, not dropped.",
-   "fix": "उस वाक्य में निष्कर्ष के साथ बताई गई सीमाएँ “30 सेकंड में” और लेख में बनी हुई हैं।"
-  },
-  {
-   "id": "F62",
-   "severity": "major",
-   "segment": 354,
-   "problem": "“लेनदेन के आकार” can be read as monetary sizes rather than structures. “पढ़े गए हर स्रोत में अब यह भी बताया गया है” wrongly places the comparison inside the cited works rather than in this study's notes on those sources.",
-   "fix": "Replace “लेनदेन के आकार” with “लेनदेन की बनावटें”. Replace the source sentence with “अब यह अध्ययन पढ़े गए हर स्रोत के लिए यह भी बताता है कि उसका अपना नतीजा उस स्रोत से कैसे संबंधित है (रिलीज़ जाँच 29, शोध सूची पर दिखाई गई)।”"
+   "segment": 338,
+   "problem": "“उससे निकाली गई तुलना” makes the comparison sound like something derived from the removed paper, rather than a comparison with it. “हर स्रोत की अब … तुलना है” leaves unclear what the retained sources were compared with.",
+   "fix": "गोल-डॉलर स्टेबलकॉइन पेपर (Applied Economics Letters, 2026), जिसका पूरा लेख हम नहीं पढ़ सके, स्रोतों से हटा दिया गया और उस पेपर के साथ की गई तुलना भी हटा दी गई। अब हर स्रोत की तुलना इस अध्ययन से उसके डेटा, अवधि और निष्कर्षों के आधार पर की गई है।"
   }
  ],
  "could_not_verify": [
-  "In segment 128, the English says “first lead in 2025” but also reports a calm-day lead in 2020–22. The surrounding text points to the start of a sustained lead, but the intended wording of this finding needs author confirmation.",
-  "The supplied segments do not include the rendered charts, complete tables, linked pages, underlying files, or review records. Their contents and behavior could not be checked against the translated page."
+  "Segment 128: The English “first lead in 2025” also acknowledges earlier calm-day leads. The Hindi's reading of 2025 as the first sustained lead is supported by the surrounding segments, but the English sentence itself does not say “sustained”.",
+  "Segment 354: The English describes the alternatives as already run and recorded but also includes alternatives that were never tested. The supplied text does not identify which alternatives that last phrase refers to."
  ],
  "responses": {}
 }
