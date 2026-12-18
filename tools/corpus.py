@@ -45,7 +45,6 @@ def study_record(root, site, reg, s):
         'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
         'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
-        'studyNumber': str(s['id']) if s.get('id') else None,
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
         'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
