@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
- "post_sha256": "a2692934579c1e94639a2960970809077bfd023bb53edcb4c06e5e10fefc8ff7",
+ "post_sha256": "53a34626fb8929587fb658ca20a3c07d587f3118e7b72c2d85dbe36f9ab3c9ff",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,84 +8,76 @@
  "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0531,
+ "cost_usd": 0.0479,
  "usage": {
-  "prompt_tokens": 23972,
-  "completion_tokens": 5833,
-  "total_tokens": 29805,
+  "prompt_tokens": 24253,
+  "completion_tokens": 4724,
+  "total_tokens": 28977,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4044,
+   "reasoning_tokens": 3037,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication until the video’s own opening states that coins under 1,000 sats were excluded. The platform copy already includes that limit, and the reported figures match the study.",
+ "verdict": "Block the YouTube description until the 39-times comparison says it is relative to the amount held. The Bluesky and X versions already preserve that qualification.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Video, opening on-screen and narrated finding quoted in the video alt text",
-   "problem": "The video contrasts large coins with “small coins” without saying that the study excluded coins under 1,000 sats. The social copy and YouTube description state the cutoff, but the video’s own opening makes the comparison sound broader than the group measured.",
-   "fix": "Add “Coins under 1,000 sats were left out” immediately after the comparison, both on screen and in the narration."
+   "where": "YouTube, part 1, twelve-year comparison",
+   "problem": "“Coins of 100 BTC or more moved about 39 times as often as coins of 1,000–9,999 sats” drops the denominator and makes the result sound like a count of moves or the chance that an individual coin moves. The study measured how much bitcoin moved relative to how much was held in each size group.",
+   "fix": "“Over 2014–2025, for the amount held, bitcoin in coins of 100 BTC or more moved about 39 times as often as bitcoin in coins of 1,000–9,999 sats.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "YouTube description, evidence paragraph",
-   "problem": "“One line through all eight coin sizes gives a gap between the largest … and smallest” does not clearly distinguish the line’s comparison from a direct comparison of those two groups. The two methods agree on the narrowing in 2023–25, but put the earlier periods in opposite order.",
-   "fix": "Say: “Using one line to sum up all eight sizes, bitcoin in the largest coins moved about 54 times as often as in the smallest, for the amount held, in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
+   "rule": 10,
+   "where": "YouTube, part 1, three-period comparison",
+   "problem": "“Using one line to sum up all eight sizes” points to the method, but the sentence still reads like a direct comparison of the largest and smallest coins. That matters here because the description immediately follows it with a direct comparison over the full period.",
+   "fix": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky and X, parts 1–2",
-   "problem": "“Far more often” and “narrowed sharply” are supported, but neither text version gives a measured comparison. Part 2 repeats the caveat without showing how large the difference was.",
-   "fix": "Add one approved comparison: “Over 2014–2025, for the amount held, bitcoin in coins of 100 BTC or more moved about 39 times as often as bitcoin in coins of 1,000–9,999 sats.”"
+   "rule": 5,
+   "where": "Video alt, heatmap and dot plot",
+   "problem": "“Heatmap of turnover per year” and “Dot plot of turnover per year” give the time unit but leave out “for the amount held.” The slope-chart description includes it. The alt says the charts carry their published captions and credits, but the rendered charts are not supplied.",
+   "fix": "For each chart, retain the study’s wording “How many times a year each coin size was spent, for the amount held,” along with its date range, caption and “Source: The Economic Node.”"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 5,
-   "where": "Video alt text, heatmap and dot plot",
-   "problem": "“Turnover per year” preserves the time unit, but it does not say that the rates are measured against the amount of bitcoin held in each size group. The slope-chart description makes that distinction explicit.",
-   "fix": "Use the page’s unit wording for both charts: “How many times a year each coin size was spent, for the amount held.”"
+   "rule": 0,
+   "where": "Video title",
+   "problem": "“More moved per BTC held in big pieces. The gap fell” leaves the smaller pieces implicit and makes the reader infer which gap fell.",
+   "fix": "“Bitcoin: Size gap in BTC moved per BTC held narrowed”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "Video title",
-   "problem": "“More moved per BTC held in big pieces. The gap fell” leaves both the comparison and the meaning of “the gap” implicit.",
-   "fix": "Use “Bitcoin: Big and small pieces moved at more similar rates.”"
+   "where": "Bluesky, X and YouTube text",
+   "problem": "“Moving coins between one owner's own wallets counts too” comes before the figures, and the copy then goes from the figures straight to the coins-not-people caveat. It gives the result but not the study’s takeaway about comparing periods.",
+   "fix": "Keep the cutoff near the finding. After the figures, add “A pattern from one period may not hold in the next,” then give the own-wallet and coins-not-people caveats before the study link where applicable."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Video opening and YouTube description",
-   "problem": "The copy goes from “The gap narrowed sharply in 2023–25” to the cutoff and other limits without giving the economic tension behind the finding.",
-   "fix": "After the finding, add the study’s contrast: “You might expect the very large ones to sit still while small change circulates. On the chain it has been the other way round.”"
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and X versions",
-   "problem": "Both versions use identical opening copy and repeat “This is about coins, not people” as the second part; only Bluesky adds the link.",
-   "fix": "Keep the caveat in both, but use the approved 39-times comparison in one version and the narrowing after 2022 in the other."
+   "severity": "note",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The table cites only the broad finding. It does not trace “about 39 times,” the three line-based estimates or the chart figures, though the supplied study supports them.",
+   "fix": "Cite the study’s H1 result for 39 times, H2 for the three line-based estimates, and the approved chart fields and yearly results for the visuals."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video shows all three published captions and credits as described, or whether the AI-generated narration reads all the on-screen wording."
+  "Whether the finished video uses the stated AI-generated narration, matches the on-screen words to it, and displays all three charts with the stated captions and credits."
  ],
  "responses": {}
 }

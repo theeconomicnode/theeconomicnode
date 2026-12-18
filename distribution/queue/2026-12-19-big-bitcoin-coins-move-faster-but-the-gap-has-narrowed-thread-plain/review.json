@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "c2e46c44af71478249d6cad8efd2acb08331b55714b512eda951e784d059769a",
+ "post_sha256": "fc9b41f2482134c59820b4280a0b8787333b017bee38a7805afbf256cda7921a",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,68 +8,68 @@
  "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0531,
+ "cost_usd": 0.0479,
  "usage": {
-  "prompt_tokens": 23972,
-  "completion_tokens": 5833,
-  "total_tokens": 29805,
+  "prompt_tokens": 24253,
+  "completion_tokens": 4724,
+  "total_tokens": 28977,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4044,
+   "reasoning_tokens": 3037,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The finding and figures are supported, but the thread should distinguish the all-size comparison from the chart’s observed rates, carry the chart credit, and keep the X version text only.",
+ "verdict": "No publication blocker. The figures and main caveats match the study; make the line-based estimate easier to distinguish from the chart’s measured rates, and check the chart credit before posting.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
+   "rule": 10,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“One line through all eight coin sizes gives a gap” signals that the numbers come from a line, but it does not clearly distinguish them from a direct comparison of the largest and smallest groups shown in the chart. That distinction matters: the direct comparison puts the two earlier periods in the opposite order.",
-   "fix": "Say: “Using one line to sum up all eight sizes, bitcoin in the largest coins moved about 54 times as often as in the smallest, for the amount held, in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
+   "problem": "“Using one line to sum up all eight sizes” signals how the figures were derived, but “bitcoin in the largest coins moved about 54 times as often as in the smallest” can still read as a direct comparison of those two sizes. The chart shows the measured rates, which give different ratios.",
+   "fix": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky and Nostr, part 2 chart and image alt text",
-   "problem": "“Dot plot of turnover per year by coin size” gives the dates and the chart’s takeaway, but the supplied copy has no source credit and leaves out “for the amount held” from the unit. “The smallest coins turned over 0.66, 0.65 and 1.95 times a year” can then sound like a count of how often individual coins moved.",
-   "fix": "Keep the periods and the takeaway. Use the page’s unit line, “How many times a year each coin size was spent, for the amount held,” and retain “Source: The Economic Node” on the chart and in its accessible description."
+   "where": "Bluesky and Nostr, part 2 chart",
+   "problem": "The supplied chart text says “turnover per year” and gives the dates, but it does not say that the rates are relative to the amount held or show the source credit. The alt text describes the dots; it does not establish what caption and credit readers will see.",
+   "fix": "Keep the study’s caption and credit with the chart: “How many times a year each coin size was spent, for the amount held, in three periods” and “Source: The Economic Node.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "X, part 2 image",
-   "problem": "The “part 2 image alt” indicates a chart attachment, but the X version is text only under the house rule.",
-   "fix": "Remove the X chart attachment and its alt text. Keep the comparison in the post text."
+   "problem": "The “Dot plot of turnover per year” is supplied as an image for a text-only X version.",
+   "fix": "Remove the image and its alt text from X. Keep the figures in part 2."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 2–3",
-   "problem": "The thread goes from the numbers straight to “This is about coins, not people.” That caveat is useful, but the thread leaves out what the changing gap means for how to read coin size.",
-   "fix": "Before the caveat, add: “Coin size alone can’t tell us which balances are kept for paying and which are kept for saving.”"
+   "where": "Bluesky, Nostr and X, parts 1 and 4",
+   "problem": "“Moving coins between one owner's own wallets counts too” comes before the numerical evidence, while the ending goes straight from the evidence to “This is about coins, not people.” The thread does not say what the narrowing changes about how to read the finding.",
+   "fix": "Keep the 1,000-sat cutoff with the opening. After the figures, add “A pattern from one period may not hold in the next,” then give the coins-not-people and own-wallet caveats before the study link where applicable."
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X versions",
-   "problem": "The versions repeat “From 2014 to 2025” and the same three-part text verbatim, apart from the study link on Bluesky and Nostr.",
-   "fix": "Keep the finding and caveats, but vary the emphasis. For example, use the source’s observation that the middle sizes slowed while the smallest sped up in one version."
+   "severity": "note",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The table covers the broad finding and the three line-based estimates, but it does not trace “about 39 times” or the dot-plot rates. Both are supported by the supplied study.",
+   "fix": "Cite the study’s H1 result for the 39-times comparison and the approved eras.svg alt text for the plotted rates."
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself retains the published source credit and caption; only the image alt text was supplied."
+  "Whether the rendered Bluesky and Nostr chart visibly retains the study’s source credit, units, date range and caption."
  ],
  "responses": {}
 }
