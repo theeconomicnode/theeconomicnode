@@ -1,0 +1,162 @@
+{
+ "page": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "lang": "id",
+ "translation_sha256": "11180d5ade9df5b6206464e66a86563d4c3137a28a27ba734ca956b322357c86",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33376,
+ "tokens_in": 8073,
+ "tokens_out": 6617,
+ "cost_usd": 0.0412,
+ "usage": {
+  "prompt_tokens": 8073,
+  "completion_tokens": 6617,
+  "total_tokens": 14690,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4325,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation misidentifies what several ratios measure, obscures how the intervals and bounds are used, and weakens the distinction between a test that cannot answer a question and evidence of no effect.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Mengubah cara siapa pun memahami Bitcoin” refers to changing how people actually understand Bitcoin. The English asks whether the difference warrants changing how they should understand it.",
+   "fix": "Itu tidak menunjukkan apakah perbedaan tersebut cukup besar untuk mengubah cara orang semestinya memahami Bitcoin."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Secara material memperbaiki” and “secara material menetapkan” are literal calques that obscure the criterion. The result must make a substantive contribution by improving understanding or establishing what remains unknown.",
+   "fix": "Hasil itu harus memberi sumbangan yang berarti: memperdalam pemahaman kita atau menunjukkan apa yang belum kita pahami."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Ukuran di bawah mana hasil” obscures the direction of the threshold, and “dipilih dari pertanyaan” sounds as though the value is taken from the question rather than chosen on the basis of it.",
+   "fix": "Jika besaran efek berada di bawah ambang ini, hasilnya tidak akan mengubah cara pembaca semestinya menggambarkan perilaku tersebut, sekuat apa pun hasil itu secara statistik. Ambang ini ditetapkan berdasarkan pertanyaan penelitian, bukan berdasarkan data."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Deteksi bergantung pada desain dan hasilnya” can be read as saying that detection capability depends on the result obtained. The English says it depends on the outcome being tested, not on the result the test returns.",
+   "fix": "Apa yang dapat diungkap oleh desain ini untuk setiap hasil yang menjadi sasaran pengujian. Kemampuan deteksi bergantung pada desain dan pada hasil apa yang diuji, sehingga dinyatakan untuk setiap uji dalam bentuk yang sesuai (interval, batas, atau besaran efek yang sudah teramati), bukan sebagai satu ambang yang dapat dibandingkan antarstudi."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Persis sebesar yang berarti” obscures the post hoc decision the English warns against: treating the observed effect size as exactly the size that matters.",
+   "fix": "Setelah jawabannya terlihat, terlalu mudah untuk memutuskan bahwa besaran efek yang kebetulan kami temukan itulah yang tepat untuk dianggap bermakna."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 15,
+   "problem": "The citation “Does anyone price in bitcoin?” lacks the bracketed Indonesian title required for citations of the project's own pages.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang menetapkan harga dalam bitcoin?]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 17,
+   "problem": "The citation “Big bitcoin coins move faster, but the gap has narrowed” lacks the bracketed Indonesian title required for citations of the project's own pages.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Koin bitcoin berukuran besar bergerak lebih cepat, tetapi kesenjangannya telah menyempit]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Berubah dalam tiga periode” can mean change within the three periods rather than change across them.",
+   "fix": "dan apakah laju itu berubah ketika ketiga periode berikut dibandingkan: 2014–19, 2020–22, dan 2023–25."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Faktor 2 untuk selisih ukuran” attaches the threshold to a difference in coin sizes. It applies to the gap in turnover between coin-size groups and to the change in that gap between periods.",
+   "fix": "Uji antarperiode menetapkan <b>faktor 2</b> sebagai ambang efek yang bermakna, baik untuk kesenjangan laju perputaran antarkelompok ukuran koin maupun untuk perubahan kesenjangan itu antarperiode."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Rasio hasil pencocokan antara ukuran koin terbesar dan terkecil” reads as a ratio of coin sizes, not of fitted turnover rates. “Periode tertinggi dan terendah” leaves the ranking metric unstated, and “Selisihnya 8,3” presents a multiplicative comparison as a subtraction.",
+   "fix": "<b>Jelas di atas ambang.</b> Berdasarkan hasil pemodelan, rasio laju perputaran kelompok koin berukuran terbesar terhadap kelompok koin berukuran terkecil adalah sekitar 54 pada 2014–19, 38 pada 2020–22, dan 6,5 pada 2023–25. Uji ini menilai apakah rasio tertinggi antarperiode setidaknya 2 kali rasio terendah, dengan menggunakan batas bawah interval sebagai dasar penilaian. Faktor perbandingannya adalah 8,3, dengan interval 5,9 hingga 11,3. Bahkan batas bawah interval itu jauh di atas 2, sehingga \"kesenjangannya menyempit\" merupakan hasil yang bermakna, bukan sekadar hasil yang dapat terdeteksi."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Yang dibuat pada 10.000 BTC atau lebih” does not clearly identify 10.000 BTC as the amount in each coin at creation, which defines the group excluded from the test.",
+   "fix": "koin berukuran paling besar (yaitu koin dengan nominal 10.000 BTC atau lebih saat dibuat)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Uji ini dilaporkan sebagai tidak didukung” can imply that the test itself lacks support. The reported lack of support concerns the proposition that the reduction was at least half.",
+   "fix": "Efek itu besar dan mendekati ambang, tetapi ambangnya 50%, sehingga hasil uji dilaporkan tidak mendukung dugaan bahwa perputaran turun setidaknya separuh. Hasil yang nyaris mencapai ambang tidak pernah dibulatkan ke atas setelah hasilnya diketahui."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Tidak dapat dipastikan” can mean that an answer is available but cannot be confirmed with certainty. “Could not tell” means the test could not determine the answer.",
+   "fix": "Deteksi: ketika \"tidak ditemukan apa-apa\" berarti \"tidak dapat ditentukan\""
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Hasil nol” does not use the fixed term for a null result, and “tidak dapat dipastikan” can suggest an answer that remains uncertain rather than a test that cannot determine whether a meaningful effect is present.",
+   "fix": "Aturan kami: jika uji tidak dapat mendeteksi efek yang bermakna, hasil nihil (null) dilaporkan sebagai \"tidak dapat ditentukan\", tidak pernah sebagai \"tidak ada efek\"."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Pengambilan sampel ulang per bulan” suggests resampling within each month or doing it monthly. The months themselves are the units resampled.",
+   "fix": "Intervalnya diperoleh dengan mengambil sampel ulang dengan bulan sebagai unitnya. Interval itu menggambarkan seberapa bergantung suatu angka pada bulan-bulan tertentu, bukan ketidakpastian akibat pengambilan sampel."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Rasio ukuran sekitar 8 hingga lebih dari 100” identifies 8 to over 100 as ratios of coin sizes. Here they are the turnover ratios between coin-size groups seen during exploration.",
+   "fix": "Protokolnya mencatat bahwa efek yang teramati selama eksplorasi (rasio laju perputaran antarkelompok ukuran koin dari sekitar 8 hingga lebih dari 100) jauh melampaui faktor 2, sehingga seandainya uji itu gagal, kegagalan tersebut tetap akan memberi informasi."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Stok koin terbesar dibatasi, tidak tepat” can imply that the stock is subject to a cap or that its measurement is inaccurate. The limitation is that its exact value is unknown and only bounds are available. “Belum terselesaikan oleh batas” also sounds like a pending decision rather than an outcome the available bounds cannot resolve.",
+   "fix": "<b>Batas.</b> Beberapa besaran hanya diketahui dalam batas tertentu. Dalam studi itu, hanya batas bawah dan batas atas stok koin berukuran paling besar yang diketahui, bukan nilai tepatnya. Karena itu, hasil uji ditentukan berdasarkan kedua batas tersebut, dan protokol sejak awal mencantumkan \"tidak dapat ditentukan dari batas yang ada\" sebagai salah satu kemungkinan hasil. Hasil yang berada di antara kedua batas dilaporkan sebagai tidak dapat ditentukan, tanpa memaksakan keputusan."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Ambang adalah penilaian yang dibuat lebih dulu” describes thresholds as assessments. The English says the choice of threshold is a decision made in advance using judgment.",
+   "fix": "Ambang ditetapkan sebelumnya berdasarkan pertimbangan, bukan karena merupakan konstanta universal. Pembaca dapat memiliki alasan yang wajar untuk memilih ambang lain."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
