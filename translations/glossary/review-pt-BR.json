@@ -1,0 +1,255 @@
+{
+ "page": "/glossary/",
+ "lang": "pt-BR",
+ "translation_sha256": "e4d7f4113dd4fdf4a9c85f612b5f2ceb6ad0b87825cfa5bb806989879785f1ad",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 82560,
+ "tokens_in": 22608,
+ "tokens_out": 8566,
+ "cost_usd": 0.0654,
+ "usage": {
+  "prompt_tokens": 22608,
+  "completion_tokens": 8566,
+  "total_tokens": 31174,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5545,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes protected formulas and obscures several distinctions the glossary is meant to establish, including which transactions enter a measure, what is adjusted for chance, and how a fee rate differs from a total fee.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Nunca muda no mesmo lugar” reads as a statement about where the wording appears. The English says the wording of an existing version is never overwritten.",
+   "fix": "A redação de uma medida nunca é alterada na versão existente: uma mudança na definição dá origem a uma nova versão, datada, em nosso <a href=\"/methods/measures/\">registro de medidas</a>."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Os blocos do bitcoin ficam mais lentos” can mean that blocks take longer to process. The title refers to blocks arriving less frequently.",
+   "fix": "[Quando os blocos do bitcoin demoram mais para chegar, as taxas sobem]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "In “um acúmulo de moedas mais antigas não pareça menos gasto,” “gasto” can read as a participle describing the accumulation. The point is that a larger stock of older coins should not create the impression that there is less spending.",
+   "fix": "Uma taxa de gasto que mantém fixa a composição por idade das moedas, para que o acúmulo de moedas mais antigas não dê a impressão de que há menos gasto."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Os blocos do bitcoin ficam mais lentos” can mean slower block processing rather than slower block arrivals.",
+   "fix": "[Quando os blocos do bitcoin demoram mais para chegar, as taxas sobem]"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“0,03” replaces “0.03” inside protected inline code. The decimal comma belongs in the Portuguese prose, not in the unchanged formula.",
+   "fix": "<code class=\"f\">ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar</code>"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“100.000.000” and “10.000” replace “100,000,000” and “10,000” inside protected inline code, changing the notation of the divisor and the class cutoffs.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 120,
+   "problem": "“Tenta os mineradores” is unclear in this construction, and “eles o aproveitem” refers to making use of the reset. The English says there is no sign that miners act on the temptation the reset creates.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin cria uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 133,
+   "problem": "“Eles o aproveitem” makes the reset itself the thing miners might use, rather than saying they might act on the temptation it creates.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin cria uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Quanto mais lentos os blocos chegaram” describes the blocks as slower and leaves the comparison grammatically unclear. The measure compares the pace of block arrivals.",
+   "fix": "Quanto a chegada dos blocos foi mais lenta no último dia de um período de dificuldade do que nos dias anteriores."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 148,
+   "problem": "“Eles o aproveitem” makes the reset itself the thing miners might use, rather than saying they might act on the temptation it creates.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin cria uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 162,
+   "problem": "“Eles o aproveitem” makes the reset itself the thing miners might use, rather than saying they might act on the temptation it creates.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin cria uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 188,
+   "problem": "“mod 1.000 sats” changes the notation of the modulus inside protected inline code; read as a decimal, “1.000” would mean one rather than one thousand.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 202,
+   "problem": "“mod 10.000 sats” changes the notation of the modulus inside protected inline code; read as a decimal, “10.000” would mean ten rather than ten thousand.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 209,
+   "problem": "“Líquido do acaso” is an opaque calque for a measure that subtracts the estimated share attributable to chance.",
+   "fix": "Redondo em dólares (com desconto da parcela atribuída ao acaso)<a class=\"perm\" href=\"#round-in-dollars\" aria-label=\"Link to Round in dollars (net of chance)\">#</a>"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 210,
+   "problem": "“Líquido do acaso” makes the adjustment unclear and should match the corrected entry label.",
+   "fix": "Link para Redondo em dólares (com desconto da parcela atribuída ao acaso)"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 214,
+   "problem": "“Que representa o acaso” does not make clear that half the share in the 3–5% band is used as a proxy for what chance would give, not as a direct measurement of chance.",
+   "fix": "Para estimar a parcela atribuível ao acaso, usamos metade da proporção de moedas encontradas a 3–5% de distância dos valores de referência e subtraímos essa estimativa."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 216,
+   "problem": "“0,5,” “2,5” and “$0,50” replace the source notation inside protected inline code. In particular, “2,5” blurs the distinction between a decimal and the comma-separated round points.",
+   "fix": "<code class=\"f\">near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50</code>"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 218,
+   "problem": "“Deixam passar alguns valores redondos” can mean that the daily prices let some amounts pass the roundness test. The limitation is the opposite: some genuinely round amounts are missed.",
+   "fix": "Com preços diários, alguns valores redondos não são identificados em dias de muita volatilidade."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 227,
+   "problem": "“Um cem-milionésimo” does not clearly express one part in a hundred million and can be misread as one hundred millionths.",
+   "fix": "A pequena unidade do bitcoin: um sat equivale a uma parte de um bitcoin dividido em cem milhões de partes iguais."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“Usam estas” can point to “saídas,” the nearest feminine plural noun. The English refers to simple transactions as the basis for the main round-amount figures.",
+   "fix": "Uma transação com uma ou duas saídas que não é uma consolidação. Nossos principais números sobre valores redondos se baseiam nessas transações."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 239,
+   "problem": "“Lotes têm dez ou mais saídas” can be read as applying the threshold to a group of separate transactions. It applies to transactions in the batch category.",
+   "fix": "Transações em lote têm dez ou mais saídas e são apresentadas separadamente."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "“O definem depois do fato” says the older protocols set the threshold after the fact. “State it” says they report it after the fact, without saying when they decided on it.",
+   "fix": "Alguns protocolos mais antigos registram esse limite depois do teste e deixam isso explícito."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 267,
+   "problem": "“Eles o aproveitem” makes the reset itself the thing miners might use, rather than saying they might act on the temptation it creates.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin cria uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 307,
+   "problem": "“Os blocos do bitcoin ficam mais lentos” can mean slower block processing rather than slower block arrivals.",
+   "fix": "[Quando os blocos do bitcoin demoram mais para chegar, as taxas sobem]"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 311,
+   "problem": "“Taxa por espaço” can mean a fee charged for space, rather than a rate per unit of block space.",
+   "fix": "Taxa típica por unidade de espaço no bloco em um período<a class=\"perm\" href=\"#fee-rate-percentile\" aria-label=\"Link to Typical fee rate in a period\">#</a>"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 312,
+   "problem": "“Taxa por espaço” does not distinguish a fee rate from a fee. The link label should match the corrected entry label.",
+   "fix": "Link para Taxa típica por unidade de espaço no bloco em um período"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 314,
+   "problem": "“O décimo mais barato” and “o décimo mais caro” can denote the single tenth-ranked transaction at each end, rather than a tenth of the transactions at each end of the distribution.",
+   "fix": "Quanto se pagou por espaço em bloco, em um período de duas semanas, na décima parte das transações com as menores taxas por unidade de espaço, no meio da distribuição ou na décima parte com as maiores taxas por unidade de espaço."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 316,
+   "problem": "“Da taxa de cada bloco” and “As taxas” can be read as monetary fees. The measure takes the median of the blocks’ percentile fee rates, expressed in sats per virtual byte.",
+   "fix": "Para um período de dificuldade e um percentil (10º, 50º ou 90º): o valor mediano, entre os blocos do período com pelo menos duas transações, da taxa por unidade de espaço de cada bloco nesse percentil. Essas taxas são expressas em sats por byte virtual, uma unidade de espaço no bloco."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 320,
+   "problem": "“Taxas oferecidas pelo espaço” does not preserve the distinction that the limitation makes: the measure shows rates per unit of space, not total fees paid by individual users.",
+   "fix": "Mostra as taxas oferecidas por unidade de espaço no bloco, não quanto cada usuário pagou no total. Os percentis contam transações, não o tamanho delas."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 322,
+   "problem": "“Os blocos do bitcoin ficam mais lentos” can mean slower block processing rather than slower block arrivals.",
+   "fix": "[Quando os blocos do bitcoin demoram mais para chegar, as taxas sobem]"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“Um saldo de trabalho o aumenta” is unclear: “saldo de trabalho” does not identify an operating balance, and “o” can refer to the balance rather than to turnover.",
+   "fix": "Giro de moedas, não de pessoas. Quando um mesmo dono movimenta muitas vezes um saldo que usa no dia a dia, o giro aumenta."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered page applies the separately supplied Portuguese accessibility labels to the permalink anchors. The inline HTML supplied for review retains the English aria-label values."
+ ],
+ "responses": {}
+}

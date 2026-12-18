@@ -1,0 +1,501 @@
+{
+ "page": "/glossary/",
+ "lang": "de",
+ "translation_sha256": "b5b92534e2a18023062dc4c1d94ccc0ce156315da8199f5c0cc4afc6d3068e93",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 83196,
+ "tokens_in": 22622,
+ "tokens_out": 9701,
+ "cost_usd": 0.0711,
+ "usage": {
+  "prompt_tokens": 22622,
+  "completion_tokens": 9701,
+  "total_tokens": 32323,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5151,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs corrections to how several measures are calculated and interpreted, as well as to labels that could lead readers to confuse spending with issuance or a citation with a quotation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Operative Definitionen” suggests practical or organizational definitions rather than definitions that specify how a measure is constructed.",
+   "fix": "Operationale Definitionen von TEN"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Genau wie wir zählen” leaves out what is counted and does not clearly connect the counting rules or limitations to the measures.",
+   "fix": "In einfacher Sprache erklären wir, was unsere Bitcoin-Messgrößen und Schlüsselbegriffe bedeuten, wie wir die Messgrößen genau ermitteln, welche Einschränkungen gelten und wie Sie jeden Eintrag zitieren können."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Operative Definitionen” does not convey the research sense of “operational definitions.”",
+   "fix": "Operationale Definitionen von TEN"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In “wie wir sie zählen,” “sie” can refer to the measures and key words themselves, making the sentence sound as though the project counts glossary terms.",
+   "fix": "In einfacher Sprache erklären wir, was unsere Messgrößen und Schlüsselbegriffe bedeuten und wie wir die Messgrößen genau ermitteln. Jeden Eintrag können Sie über seinen Link zitieren."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Nie an Ort und Stelle geändert” can mean never changed on the spot. The source says an existing version is never overwritten.",
+   "fix": "Die Formulierung einer Messgröße wird in einer bestehenden Version nie geändert: Eine geänderte Definition wird als neue, datierte Version in unserem <a href=\"/methods/measures/\">Register der Messgrößen</a> veröffentlicht."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Neuziehen von Abschnitten der Geschichte” does not clearly convey that the interval is constructed by resampling stretches of historical data.",
+   "fix": "In unseren Studien ist das der Bereich der Werte, die mit den Daten vereinbar sind. Wir bestimmen ihn durch wiederholte Stichprobenziehung, bei der jeweils ganze Zeitabschnitte aus den historischen Daten gezogen werden. Das bedeutet nicht, dass der wahre Wert mit einer Wahrscheinlichkeit von 95 % in diesem Bereich liegt."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Zitat kopieren” suggests copying the wording of the definition; the button copies a bibliographic citation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Ausgaberate” can mean the rate at which coins are issued, whereas this measure concerns spending existing coins.",
+   "fix": "Altersstandardisierte Ausgabenrate"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Ausgaberate” in the link label can be read as issuance rather than spending.",
+   "fix": "Link zur altersstandardisierten Ausgabenrate"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Eine Ausgaberate” can be read as an issuance rate rather than a spending rate.",
+   "fix": "Eine Ausgabenrate"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Der natürliche Logarithmus des Tageshöchstkurses geteilt durch den Tagestiefstkurs” can be read as taking the log of the high first, then dividing by the low. The 0.03 threshold applies to the log of the ratio.",
+   "fix": "Ein UTC-Tag, an dem der natürliche Logarithmus des Verhältnisses von Tageshöchstkurs zu Tagestiefstkurs (Kraken XBTUSD) höchstens 0,03 beträgt. Der Preis bewegte sich also um etwa 3 % oder weniger."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Preist jemand in Bitcoin?” uses “preisen,” which ordinarily means to praise, rather than asking whether anyone sets prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 81,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 89,
+   "problem": "The inline formula replaces “100,000,000” and “10,000” with dot-grouped literals. The instruction to preserve inline code verbatim takes precedence over German number formatting.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“Kein Anzeichen, dass sie darauf reagieren” broadens the finding to no sign of any response. “No sign they act on it” concerns acting on the temptation.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin bringt Miner in Versuchung. Keine Anzeichen dafür, dass sie der Versuchung nachgeben]"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 127,
+   "problem": "“Gesperrt” can suggest that running the test is blocked. The protocol is locked against changes before the test is run.",
+   "fix": "Der Test wird vor seiner Durchführung schriftlich festgelegt und gegen Änderungen gesperrt."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 133,
+   "problem": "“Kein Anzeichen, dass sie darauf reagieren” refers to any response rather than acting on the temptation.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin bringt Miner in Versuchung. Keine Anzeichen dafür, dass sie der Versuchung nachgeben]"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 135,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 148,
+   "problem": "“Kein Anzeichen, dass sie darauf reagieren” refers to any response rather than acting on the temptation.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin bringt Miner in Versuchung. Keine Anzeichen dafür, dass sie der Versuchung nachgeben]"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "“Nach vorn geschoben” can mean moved to an earlier time in German. The measure concerns how much later the recorded time is than it otherwise would be.",
+   "fix": "Um wie viel der aufgezeichnete Zeitpunkt des letzten Blocks später liegt, als er sonst läge."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 162,
+   "problem": "“Kein Anzeichen, dass sie darauf reagieren” refers to any response rather than acting on the temptation.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin bringt Miner in Versuchung. Keine Anzeichen dafür, dass sie der Versuchung nachgeben]"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 164,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 166,
+   "problem": "“Bei Ausgabe” can mean at issuance. The title refers to the age of a coin when it is spent.",
+   "fix": "Mittleres Alter beim Ausgeben"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 167,
+   "problem": "“Bei Ausgabe” in the link label can be understood as at issuance rather than at spending.",
+   "fix": "Link zum mittleren Alter beim Ausgeben"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 169,
+   "problem": "“Im Moment ihrer Ausgabe” can place the measurement at issuance instead of at the moment the coins are spent.",
+   "fix": "Wie alt Coins im Durchschnitt sind, wenn sie ausgegeben werden."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 171,
+   "problem": "“Blockhöhe bei der Ausgabe” can identify the issuance block. The first height in the subtraction is the block height at spending, not at creation.",
+   "fix": "Für jeden Coin, der in einer Periode verbraucht wurde, ziehen wir von der Blockhöhe, bei der er ausgegeben wurde, die Blockhöhe ab, bei der er erzeugt wurde. Die Differenz teilen wir durch 144 (Blöcke pro Tag). Jeder Coin wird gleich gewichtet."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 179,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“1.000” replaces the source literal “1,000” inside inline code that must remain unchanged.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 192,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 194,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 200,
+   "problem": "“Coins unter 10.000 sats können nicht erfüllen” leaves the eligibility rule grammatically incomplete.",
+   "fix": "Coins unter 10.000 sats können dieses Kriterium nicht erfüllen."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 202,
+   "problem": "“10.000” replaces the source literal “10,000” inside inline code that must remain unchanged.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 206,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 208,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 220,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 222,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 231,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 233,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“Unsere wichtigsten Zahlen zu runden Beträgen verwenden diese” makes the relationship unclear: the main figures are calculated using these transactions.",
+   "fix": "Unsere wichtigsten Kennzahlen zu runden Beträgen beruhen auf solchen Transaktionen."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 243,
+   "problem": "“Preist jemand in Bitcoin?” does not convey the setting of prices in Bitcoin.",
+   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 257,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "“Legen sie nachträglich fest” asserts that the threshold was decided after the fact. The English says it was stated after the fact and that this timing was disclosed.",
+   "fix": "Einige ältere Protokolle nennen die Schwelle erst im Nachhinein und weisen darauf hin."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "“Kein Anzeichen, dass sie darauf reagieren” refers to any response rather than acting on the temptation.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin bringt Miner in Versuchung. Keine Anzeichen dafür, dass sie der Versuchung nachgeben]"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 270,
+   "problem": "“Ausgaberate nach Anzahl” can be understood as the rate of coin issuance by count, not the rate at which existing coins are spent.",
+   "fix": "Ausgabenrate nach Coin-Anzahl (bestehende Coins)"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 271,
+   "problem": "“Ausgaberate” in the link label can be read as issuance rather than spending.",
+   "fix": "Link zur Ausgabenrate nach Coin-Anzahl (bestehende Coins)"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 283,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“Ausgaberate nach Wert” can be understood as an issuance measure rather than a spending measure weighted by value.",
+   "fix": "Ausgabenrate nach Coin-Wert (bestehende Coins)"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 285,
+   "problem": "“Ausgaberate” in the link label can be read as issuance rather than spending.",
+   "fix": "Link zur Ausgabenrate nach Coin-Wert (bestehende Coins)"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 289,
+   "problem": "“Der Durchschnitt ihrer Quartale” leaves unclear what is averaged. The calculation averages the quarterly measure values, not the quarters themselves.",
+   "fix": "Der Wert für mehrere Jahre ist der Mittelwert der Quartalswerte in diesem Zeitraum."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 297,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "“Überschritt die Schwelle” only says the range went above the threshold. The unresolved rule refers to a range that extends to both sides of the threshold.",
+   "fix": "Ungeklärt: Der Bereich war zu breit oder umfasste Werte sowohl unterhalb als auch oberhalb der Schwelle, sodass die Daten keine Entscheidung zuließen."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 309,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F63",
+   "severity": "critical",
+   "segment": 316,
+   "problem": "“Der mittlere Wert” can be read as the arithmetic mean. The calculation takes the median across qualifying blocks after determining the selected percentile within each block.",
+   "fix": "Für eine Difficulty-Periode und ein Perzentil (10., 50. oder 90.) bestimmen wir für jeden Block der Periode mit mindestens zwei Transaktionen die Gebührenrate beim gewählten Perzentil. Anschließend bilden wir den Median dieser Werte."
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 324,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“Betriebsguthaben” suggests a business balance. The example applies to any owner repeatedly moving funds used for ongoing transactions.",
+   "fix": "Wenn ein einzelner Besitzer ein Guthaben für laufende Transaktionen immer wieder verschiebt, steigt der Umschlag."
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 339,
+   "problem": "“Zitat kopieren” labels the copied citation as a quotation.",
+   "fix": "Zitierangabe kopieren"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the separately supplied German attribute strings replace the English aria-labels in the rendered HTML.",
+  "Whether the links and copy buttons work on the rendered page; only the supplied markup and payload text were available."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,220 @@
+{
+ "page": "/glossary/",
+ "lang": "id",
+ "translation_sha256": "b6122185f411ea5050ed8367737c3940540079ff6d31212b511c6a2c6af1caa2",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 82731,
+ "tokens_in": 22951,
+ "tokens_out": 8912,
+ "cost_usd": 0.0675,
+ "usage": {
+  "prompt_tokens": 22951,
+  "completion_tokens": 8912,
+  "total_tokens": 31863,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5804,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several glossary entries can be read as specifying a different calculation, unit or classification rule from the English, and three inline formulas do not preserve the source code text.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Tidak pernah diubah di tempat” reads as a restriction on where edits are made. The English says that a new definition never overwrites an existing version.",
+   "fix": "Rumusan setiap versi ukuran tetap sama. Setiap perubahan definisi dicatat sebagai versi baru yang diberi tanggal di <a href=\"/methods/measures/\">registri ukuran</a> kami."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Kata dasar” means root words or uninflected forms, not basic vocabulary. The same category is mislabeled in segments 72 and 226.",
+   "fix": "Replace “Kata dasar” with “Kosakata dasar” in segments 9, 72 and 226, leaving the button markup unchanged."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Mengambil sampel ulang dari potongan-potongan sejarah” does not make clear that stretches of historical data are themselves the units being resampled.",
+   "fix": "Dalam studi kami, interval ini adalah rentang nilai yang konsisten dengan data, yang diperoleh dengan mengambil sampel ulang berupa segmen waktu dari data historis. Ini bukan berarti ada peluang 95% bahwa nilai sebenarnya berada di dalam rentang itu."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Salin kutipan” suggests copying a quotation. The button copies a bibliographic citation. The same label appears in segments 39, 54, 69, 81, 95, 109, 122, 135, 150, 164, 179, 194, 208, 222, 233, 245, 257, 269, 283, 297, 309, 324 and 339.",
+   "fix": "Use “Salin sitasi” as the visible label on each listed button. Leave its tags and data-copy attribute unchanged."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Mempertahankan lajunya pada 2013–16” can mean the rate stays fixed during 2013–16. The counterfactual instead holds each band's rate at its 2013–16 level while letting the age mix change.",
+   "fix": "Komponen penuaan saja adalah pengeluaran yang akan terlihat jika laju setiap pita usia tetap sama seperti pada 2013–16, sementara komposisi usia berubah. Komponen komposisi tetap menggunakan laju aktual tiap pita dengan komposisi usia 2013–16."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Bitcoin secara keseluruhan lebih jarang berpindah” makes the overall finding specifically about frequency. “Bitcoin overall moves less” does not say that movements occur less often. The same title translation appears in segments 79, 281 and 295.",
+   "fix": "In all four segments, use the bracketed title translation “[Koin bitcoin kecil lebih sering berpindah; secara keseluruhan, laju perpindahan bitcoin lebih rendah]”. Leave the linked English title unchanged."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Logaritma natural dari harga tertinggi harian dibagi harga terendah harian” can be read as taking the logarithm of the high and then dividing by the low. The logarithm applies to the ratio.",
+   "fix": "Hari UTC ketika logaritma natural dari rasio harga tertinggi harian terhadap harga terendah harian (Kraken XBTUSD) tidak lebih dari 0,03, sehingga harga bergerak sekitar 3% atau kurang."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Transaksi berikutnya” suggests the immediately following transaction. The English says any later transaction that spends the output.",
+   "fix": "Sepotong bitcoin yang terpisah. Satu transaksi membuat koin itu, lalu transaksi lain di kemudian waktu menggunakannya secara utuh. Saldo dompet biasanya terdiri dari beberapa koin."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 89,
+   "problem": "The inline code changes the source literals “100,000,000” and “10,000” to “100.000.000” and “10.000”. Localized grouping is for prose; inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Perputaran jumlah” does not say what is counted and can be read as turnover by monetary amount. The measure counts coins, unlike value turnover. The accessibility label in segment 97 has the same ambiguity.",
+   "fix": "Use “Perputaran berdasarkan jumlah koin menurut pita ukuran” as the heading, and “Tautan ke Perputaran berdasarkan jumlah koin menurut pita ukuran” in segment 97. Leave the inline anchor unchanged."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“Lalu dirata-ratakan menurut tahun” reads as a further averaging of the quotient. The formula in segment 103 shows that the average across years is part of the denominator.",
+   "fix": "Pembilangnya adalah jumlah koin yang digunakan habis per tahun. Untuk penyebutnya, kami menghitung rata-rata harian jumlah koin yang belum dibelanjakan dalam pita itu untuk setiap tahun, lalu merata-ratakan angka tersebut lintas tahun."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "“Gelombang dust dan spam menggerakkannya” can refer back to the coin, suggesting that dust and spam move coins. The limitation is that waves of dust and spam affect the measured turnover.",
+   "fix": "Setiap koin dihitung satu kali, berapa pun nilainya. Gelombang dust dan spam memengaruhi angka perputaran ini."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 120,
+   "problem": "“Reset penambangan” can mean that mining itself restarts. “Bertindak berdasarkan hal itu” also points back to the reset, rather than to miners acting on the temptation. The same title translation appears in segments 133, 148, 162 and 267.",
+   "fix": "In all five segments, use the bracketed title translation “[Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka bertindak karena godaan itu]”. Leave the linked English title unchanged."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 129,
+   "problem": "“Sebelum penjalanan konfirmasi” does not clearly identify the event before which all the rules and the effect threshold are fixed: the execution of the confirmatory test.",
+   "fix": "Pengujian, definisi, aturan lulus/gagal, dan besaran efek terkecil yang dianggap penting ditetapkan sebelum pengujian konfirmasi dijalankan. Jika memungkinkan, catatannya diberi cap waktu di Bitcoin."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 188,
+   "problem": "The inline code changes “1,000” to “1.000”. Its numeric literal must match the English code.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 202,
+   "problem": "The inline code changes “10,000” to “10.000”. Its numeric literal must match the English code.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 204,
+   "problem": "“Langkahnya tetap” can mean that a procedural step stays the same. The constraint that stays fixed is the spacing between amounts that qualify. “Pada langkah 10.000 sats” has the same problem in segment 190.",
+   "fix": "Segment 204: “Jarak antarjumlah yang memenuhi syarat tetap, sehingga kriterianya makin ketat bagi koin kecil seiring kenaikan harga.” Segment 190: “Lebih banyak koin memenuhi syarat secara kebetulan daripada jika digunakan kelipatan 10.000 sats, dan tidak ada koreksi untuk kecocokan yang terjadi secara kebetulan.”"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 209,
+   "problem": "“Setelah dikurangi kebetulan” does not identify the quantity being subtracted. The measure subtracts an estimate of the share that qualifies by chance; it does not remove individual coins identified as chance matches. The same wording appears in segment 210.",
+   "fix": "Use “Bulat dalam dolar (setelah dikurangi taksiran proporsi yang lolos secara kebetulan)” in the heading and after “Tautan ke” in segment 210. Leave the inline anchor unchanged."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 214,
+   "problem": "“Berada dalam 1% dari” does not clearly express a tolerance on either side of a round target, and the wording permits “× 10ⁿ” to be read as applying only to 5. The rule tests the distance from each target generated by the listed multipliers.",
+   "fix": "Koin dihitung sebagai bulat jika nilainya pada harga penutupan hari itu berselisih paling banyak 1% dari salah satu nilai acuan, yaitu 1, 2, 2,5, atau 5 yang masing-masing dikalikan dengan 10ⁿ dolar, mulai dari $0,50. Kami mengurangkan separuh proporsi koin yang nilainya berjarak 3–5% dari nilai acuan, sebagai taksiran proporsi yang lolos secara kebetulan. Koin bernilai kurang dari $0,50 tetap masuk dalam total, tetapi tidak pernah dihitung sebagai bulat."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 227,
+   "problem": "“Seperseratus juta bitcoin” can be parsed as one hundredth of a million bitcoin. The denominator is one hundred million: a sat is one of that many equal parts of one bitcoin.",
+   "fix": "Satuan kecil bitcoin: satu sat adalah satu dari seratus juta bagian yang sama besar dalam satu bitcoin."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 237,
+   "problem": "In “transaksi dengan satu atau dua output yang bukan konsolidasi”, the exclusion can attach to the outputs. The definition excludes consolidation transactions, not a type of output.",
+   "fix": "Transaksi nonkonsolidasi dengan satu atau dua output. Angka utama kami tentang jumlah bulat dihitung dari transaksi semacam ini."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 263,
+   "problem": "“Sebelum penjalanan konfirmasi” obscures the timing requirement: the threshold is recorded before the confirmatory test is run.",
+   "fix": "Dicatat dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "“Setelah kejadian” can refer to the events being studied. The disclosure is that some older protocols state the threshold after the test has already been run.",
+   "fix": "Ambang itu mencerminkan penilaian tentang besaran efek yang dianggap penting. Beberapa protokol lama baru menyatakan ambang itu setelah pengujian dilakukan, dan mengungkapkan hal tersebut."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 270,
+   "problem": "“Menurut jumlah” can mean by monetary amount. The label must distinguish a count of coins from the value-based rate in segment 284. Segment 271 repeats the ambiguous label.",
+   "fix": "Use “Laju pengeluaran berdasarkan jumlah koin (koin yang sudah ada)” in the heading and after “Tautan ke” in segment 271. Leave the inline anchor unchanged."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "“Melewati batas” can mean the interval is above the threshold. “Crossed the bar” means the interval extends to both sides of the threshold; an interval entirely above it does not meet that unresolved condition.",
+   "fix": "Belum terselesaikan: rentangnya terlalu lebar atau mencakup nilai di kedua sisi ambang, sehingga data tidak cukup untuk menarik kesimpulan."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 305,
+   "problem": "“Kami tidak dapat memastikan” can suggest a conclusion was reached but could not be confirmed. “We could not tell” says the available data did not let the authors draw a conclusion.",
+   "fix": "Belum terselesaikan tidak berarti tidak ada efek. Artinya, data tidak cukup untuk menarik kesimpulan."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied title in segments 37, 79, 281 and 295 does not specify the measure behind “bitcoin overall moves less”. The proposed wording avoids interpreting it as a count of how often bitcoin moves."
+ ],
+ "responses": {}
+}

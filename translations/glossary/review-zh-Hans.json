@@ -1,0 +1,218 @@
+{
+ "page": "/glossary/",
+ "lang": "zh-Hans",
+ "translation_sha256": "6ba72c661b34028d1fc12c01b63b0a54a1ca3bfb3d22f83f49276456ec1caf8e",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 80305,
+ "tokens_in": 22770,
+ "tokens_out": 8072,
+ "cost_usd": 0.0631,
+ "usage": {
+  "prompt_tokens": 22770,
+  "completion_tokens": 8072,
+  "total_tokens": 30842,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5565,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes how some measures are calculated or interpreted, most notably by putting the turnover average at the wrong step, presenting a chance check as ruling out chance, and labelling measures of round amounts as rounding operations.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“比特币区块变慢” can mean that blocks themselves propagate more slowly. The title refers to blocks arriving less often.",
+   "fix": "[比特币出块速度放慢时，手续费上升]"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“比特币区块变慢” can mean slower block propagation rather than slower block arrivals.",
+   "fix": "[比特币出块速度放慢时，手续费上升]"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“再对各年取平均” puts the across-year average after the division, implying an average of annual ratios. The formula puts the across-year average in the denominator.",
+   "fix": "分子是按年计的已花费币数。分母是该规模段各年未花费币的日均数量，再对这些年度日均值取平均。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 120,
+   "problem": "“挖矿重置” suggests that mining itself is reset, rather than its difficulty. “他们这样做” also leaves unclear what miners are tempted to do.",
+   "fix": "[比特币的挖矿难度重设给了矿工利用这一机制的诱因，但没有迹象表明他们付诸行动]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 133,
+   "problem": "“挖矿重置” obscures that the reset affects mining difficulty, and “他们这样做” does not identify the action the title refers to.",
+   "fix": "[比特币的挖矿难度重设给了矿工利用这一机制的诱因，但没有迹象表明他们付诸行动]"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 142,
+   "problem": "“用来排除偶然性的对照” says the comparison rules out chance. The English says it is a check against chance, not that it can exclude chance.",
+   "fix": "取最后 144 个区块所用时间的自然对数，减去根据此前五天的数据拟合的直线在最后一天的取值，再减去用同样方法算出的周期中段某一天的差值（以此为对照，检验差异是否可能出于偶然）。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 148,
+   "problem": "“挖矿重置” obscures that the reset affects mining difficulty, and “他们这样做” does not identify the action the title refers to.",
+   "fix": "[比特币的挖矿难度重设给了矿工利用这一机制的诱因，但没有迹象表明他们付诸行动]"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "“向前推” can mean moving a time earlier in Chinese, which reverses the direction measured here: a later recorded timestamp relative to the baseline.",
+   "fix": "最后一个区块记录的时间，比没有这种偏移时本应记录的时间晚了多少。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 156,
+   "problem": "“以每个周期的秒数计” can be read as using the length of the difficulty period in seconds. The measure reports a timestamp shift in seconds for each period.",
+   "fix": "每个难度周期分别计算偏移量，以秒为单位。根据最后一个区块与其相邻区块之间的间隔得出，并与该周期内其他区块的同一数值作比较。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 162,
+   "problem": "“挖矿重置” obscures that the reset affects mining difficulty, and “他们这样做” does not identify the action the title refers to.",
+   "fix": "[比特币的挖矿难度重设给了矿工利用这一机制的诱因，但没有迹象表明他们付诸行动]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 181,
+   "problem": "“按比特币取整” describes rounding amounts. The measure counts amounts that are already exact multiples of 1,000 sats.",
+   "fix": "按比特币计的整额占比（1,000 sats）"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 182,
+   "problem": "The link label “按比特币取整” names a rounding operation rather than the share of amounts that already meet the criterion.",
+   "fix": "链接到按比特币计的整额占比（1,000 sats）"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“按比特币取整” describes rounding amounts. The measure counts amounts that are already exact multiples of 10,000 sats.",
+   "fix": "按比特币计的整额占比（10,000 sats）"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 196,
+   "problem": "The link label “按比特币取整” names a rounding operation rather than the share of amounts that already meet the criterion.",
+   "fix": "链接到按比特币计的整额占比（10,000 sats）"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 209,
+   "problem": "“按美元取整” describes rounding amounts in dollars. The measure instead estimates the share already near round dollar amounts, after subtracting a chance baseline.",
+   "fix": "接近美元整额的占比（扣除偶然符合的部分）"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 210,
+   "problem": "The link label “按美元取整” names a rounding operation rather than a share adjusted for chance.",
+   "fix": "链接到接近美元整额的占比（扣除偶然符合的部分）"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“只计超出偶然所能产生的部分” can imply a share greater than chance could possibly produce. The measure subtracts an estimate of what chance would produce; it does not establish that the excess could not occur by chance.",
+   "fix": "金额接近美元整额的币所占的比例，扣除预计仅凭偶然就会符合的比例。"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 214,
+   "problem": "“1、2、2.5 或 5 × 10ⁿ 美元……中的某一点” can be read as applying the power-of-ten multiplier only to 5, changing which values qualify. “就计入” also fails to distinguish qualifying as near-round from inclusion in the total.",
+   "fix": "整额基准值为 1、2、2.5 或 5 分别乘以 10ⁿ 所得到的美元金额，从 $0.50 起。若某个币按当日收盘价计算的价值与任一基准值相差不超过 1%，就记为接近整额。用距整额基准值 3–5% 的币所占比例的一半估计偶然符合的比例，并将其扣除。低于 $0.50 的币仍计入总数，但不记为接近整额。"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“主要的整齐金额数字使用这类交易” can be read as saying that the round reference amounts themselves are derived from these transactions. The English says the main statistics on round amounts use this class of transaction.",
+   "fix": "关于整额的主要统计数据以这类交易为基础。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 241,
+   "problem": "“简单交易可以是一笔支付” equates a transaction with a payment. The English distinguishes the on-chain transaction from the activity it can carry.",
+   "fix": "一笔简单交易可以用于支付、提现，或在同一个人自己的钱包之间转移比特币。"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 267,
+   "problem": "“挖矿重置” obscures that the reset affects mining difficulty, and “他们这样做” does not identify the action the title refers to.",
+   "fix": "[比特币的挖矿难度重设给了矿工利用这一机制的诱因，但没有迹象表明他们付诸行动]"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 289,
+   "problem": "“将在一年内被花费” reads as a forecast. The English uses a hypothetical annual equivalent to explain the value 0.4, not to predict future spending.",
+   "fix": "数值为 0.4，表示按这一速度折算，相当于一年内花费这些币所含比特币的 40%。"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 307,
+   "problem": "“比特币区块变慢” can mean slower block propagation rather than slower block arrivals.",
+   "fix": "[比特币出块速度放慢时，手续费上升]"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 314,
+   "problem": "“以及” presents the low, middle and high groups together. The English presents them as alternatives, depending on the percentile selected.",
+   "fix": "在一个为期两周的周期内，按手续费率选取最低的十分之一、居中的交易或最高的十分之一，看相应交易为区块空间支付的价格。"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 322,
+   "problem": "“比特币区块变慢” can mean slower block propagation rather than slower block arrivals.",
+   "fix": "[比特币出块速度放慢时，手续费上升]"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 329,
+   "problem": "“该段所持有的数量” leaves open whether the denominator is a count of coins, as in the count-turnover entry. This measure uses the amount of bitcoin held.",
+   "fix": "相对于一个规模段持有的比特币总量，该段的比特币在一年内被花费的频率。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
