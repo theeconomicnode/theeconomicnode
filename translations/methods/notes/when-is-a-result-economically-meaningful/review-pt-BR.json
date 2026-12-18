@@ -1,48 +1,55 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "pt-BR",
- "translation_sha256": "949b9fcc952780e729712706fd0380f050f4bae71b126feaf6f04d6161420f36",
+ "translation_sha256": "22810dc74f3cdc5ec2dba65cdcc34635d80a8e4a0b4765f30d0f5a85609dd5a7",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33712,
- "tokens_in": 8043,
- "tokens_out": 1928,
- "cost_usd": 0.0177,
+ "bytes_sent": 33734,
+ "tokens_in": 8050,
+ "tokens_out": 2874,
+ "cost_usd": 0.0224,
  "usage": {
-  "prompt_tokens": 8043,
-  "completion_tokens": 1928,
-  "total_tokens": 9971,
+  "prompt_tokens": 8050,
+  "completion_tokens": 2874,
+  "total_tokens": 10924,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1666,
+   "reasoning_tokens": 2411,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description drops the explicit scope of the claim, and the bounds example should make clear that the bounds determined the test outcome, not the choice of test.",
+ "verdict": "Only after the fixes below. The translation should distinguish what a test can detect from what it actually detects, make clear that the coin count is not drawn from a wider population, and identify the fitted ratios as model estimates.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“Como fixamos” omits “our studies,” making the procedure sound like a general project practice rather than specifying that it applies to the studies.",
-   "fix": "Por que um resultado estatisticamente real não basta: como nossos estudos fixam, antes de ver os dados, o menor efeito que importa e o que o teste consegue detectar."
+   "problem": "“O que o teste detecta” says what the test detects, whereas “what the test can detect” refers to its detection capability, not to anything actually detected.",
+   "fix": "o que o teste consegue detectar"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Seu teste foi decidido por esses limites” can be read as saying the bounds determined which test to use. The English says the bounds determined the outcome of the test.",
-   "fix": "por isso, o desfecho do teste foi determinado com base nesses limites"
+   "segment": 9,
+   "problem": "“Da cadeia” does not clearly identify the blockchain or use the glossary term. In “da qual elas foram tiradas,” “elas” refers to the coins, which makes the sentence sound as though it concerns where the coins were taken from rather than whether the study data were drawn from a wider population.",
+   "fix": "Quando um estudo conta todas as moedas na blockchain, não há uma população mais ampla da qual os dados dessa contagem tenham sido extraídos: a diferença entre 2015 e 2025 simplesmente é a diferença."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Razão ajustada” can be read as a ratio adjusted for other variables. “Fitted ratio” identifies the ratio as estimated by fitting a model; it does not itself assert such an adjustment.",
+   "fix": "A razão estimada pelo modelo na comparação entre as moedas de maior e de menor tamanho foi de cerca de 54 em 2014–19, 38 em 2020–22 e 6,5 em 2023–25. O teste avaliou se essa razão, no período em que foi mais alta, era pelo menos 2 vezes a do período em que foi mais baixa, tomando como referência o limite inferior do intervalo."
   }
  ],
  "could_not_verify": [],
