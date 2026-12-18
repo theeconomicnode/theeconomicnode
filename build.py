@@ -241,12 +241,12 @@ def footer():
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
-            items += f'<li class="social">{" · ".join(social)}</li>'
+            items += f'<li class="social">{"".join(social)}</li>'
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
-<div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
+<div class="flegal"><p>Research, not financial advice.</p>
 <p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
 <p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
@@ -1585,7 +1585,7 @@ BUILD_CSS = ('<style id="build-parts">'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
-             'footer li.social a{padding:6px 2px}code,kbd,samp{overflow-wrap:anywhere}'
+             'footer li.social{display:flex;flex-wrap:wrap;gap:0 14px}footer li.social a{padding:6px 0}code,kbd,samp{overflow-wrap:anywhere}'
              '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
              'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
              '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
