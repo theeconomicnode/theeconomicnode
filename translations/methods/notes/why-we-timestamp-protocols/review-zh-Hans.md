@@ -1,18 +1,17 @@
 # Translation review: /zh/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `37e80f8f9879bb4d36a98f918ad2b64bf4b5606d673e679810ff6f4962c7cd27`; 9173 tokens in, 2778 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ba42625345c680e570f7cf1267463b9f146826ab7f5abc59b6aa16e6090c4850`; 9172 tokens in, 2396 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description makes the pre-run timing apply to the Bitcoin timestamp as well as to writing down the tests, and the disclosure heading obscures what had not yet been demonstrated to people outside the project.
+Only after the fix below. Segment 36 narrows a disclosure about what the project has yet to demonstrate to a statement about who has verified it.
 
 ## Findings
 
-- **F1** (critical, segment 2): “在执行确认检验之前写下每项研究的检验并在比特币上加盖时间戳” makes both actions occur before the confirming run. The English puts the timing condition on writing down the tests without explicitly extending it to the Bitcoin timestamp. That distinction matters because segment 39 discloses timestamps made after the run.  
-  Proposed fix: 我们为什么在确认阶段的检验开始前写明每项研究的检验，又为什么在比特币上为这些检验加盖时间戳；这样做能证明什么，以及我们在哪些地方做得不够。
-- **F2** (major, segment 36): “尚未在已发表的研究中得到展示” adds a restriction to where the procedure has been shown. The point of “Not yet demonstrated” is that people outside the project had not yet been able to check the procedure, not simply that it had not been presented in a published study.  
-  Proposed fix: <b>尚未经项目外人员核验：</b>
+- **F1** (critical, segment 36): “尚未经项目外人员核验” means “not yet verified by anyone outside the project.” The English heading, “Not yet demonstrated,” says the procedure has yet to be demonstrated; the paragraph then explains why outsiders have not yet been able to check it. The translation limits the heading to external verification.  
+  Proposed fix: <b>尚未展示：</b>
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked.
+- Segments 24–25 refer to two OpenTimestamps commands, but the commands themselves were not included in the supplied segments, so their preservation could not be checked.
+- In segment 9, the English “output size” does not specify whether it means the amount in an output or its serialized size in bytes. The translation “输出大小” leaves the same distinction unresolved.

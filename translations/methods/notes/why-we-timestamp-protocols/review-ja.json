@@ -1,52 +1,45 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "ja",
- "translation_sha256": "ae6ba80cc192c989f906d0a3809332bb7f605b59134066d6b7e4fb2db66b853e",
+ "translation_sha256": "475f6086b2131b9254529fc0133db7ca714b2ae1d8a8b1018b3b546bb07d578d",
  "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40457,
- "tokens_in": 10076,
- "tokens_out": 2526,
- "cost_usd": 0.0227,
+ "bytes_sent": 40451,
+ "tokens_in": 10071,
+ "tokens_out": 2385,
+ "cost_usd": 0.022,
  "usage": {
-  "prompt_tokens": 10076,
-  "completion_tokens": 2526,
-  "total_tokens": 12602,
+  "prompt_tokens": 10071,
+  "completion_tokens": 2385,
+  "total_tokens": 12456,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2199,
+   "reasoning_tokens": 2122,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should preserve both the requirement that a result pass the designated tests and the distinction between spending coins and using them more generally.",
+ "verdict": "Only after the fix below. Segment 36 implies that the published result was expected to pass the tests, rather than saying that the tests were designated to judge it.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 36,
-   "problem": "「その結果の合否を判定するために事前に定めた検定」 describes tests used to decide whether the result passed or failed. It loses the point that these were the tests the result was meant to pass.",
-   "fix": "公開された結果を、その結果が通過すべきものとされていた検定と照らし合わせたりする"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 39,
-   "problem": "In the bracketed study title, 「頻繁に使われる」 means “are used more often.” That is broader than “are spent more often” and can be read as a finding about general use rather than spending.",
-   "fix": "[ビットコインでは、少額のコインのほうが頻繁に支出される]"
+   "problem": "「その結果が通過するはずだった検定」 suggests that the result was expected to pass, and may even imply that it failed to do so. In context, “the tests it was meant to pass” identifies the tests against which the result was to be judged; it does not state an expected outcome.",
+   "fix": "公開された結果を、その結果が合格条件を満たすかどうかを判定するために定められた検定と照らし合わせたりすることがまだできません。"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands described in segments 24–25 are not included in the supplied material, so their text and order could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {}
 }

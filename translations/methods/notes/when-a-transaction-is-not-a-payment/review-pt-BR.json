@@ -1,52 +1,60 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "pt-BR",
- "translation_sha256": "8d7e0055db6c5714b25a4f09cfe878abe4c0aa5359046b986ee9210a38d1d7d8",
+ "translation_sha256": "2364f6b2624a603fab89788ffe5b77e978caa9697aa8d0e1ec94e805554ee408",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34680,
- "tokens_in": 8381,
- "tokens_out": 2622,
- "cost_usd": 0.0215,
+ "bytes_sent": 34734,
+ "tokens_in": 8389,
+ "tokens_out": 3407,
+ "cost_usd": 0.0254,
  "usage": {
-  "prompt_tokens": 8381,
-  "completion_tokens": 2622,
-  "total_tokens": 11003,
+  "prompt_tokens": 8389,
+  "completion_tokens": 3407,
+  "total_tokens": 11796,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2305,
+   "reasoning_tokens": 2990,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits the original title of the cited study and uses wording that can obscure what the blockchain cannot tell us about services.",
+ "verdict": "Only after the fixes below. The translation should distinguish the practice of batching payments from the transaction-shape label and avoid implying that shape alone rules out particular purposes within each group.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 5,
-   "problem": "The link gives only the translated title, “Alguém define preços em bitcoin?”. The glossary requires the English title of a cited project page followed by the translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]"
+   "segment": 2,
+   "problem": "“Lotes” names batches rather than the practice of grouping payments. It also reads as the structural category called “lote” later in the note.",
+   "fix": "Replace “troco, lotes, consolidação e autotransferências” with “troco, agrupamento de pagamentos em lote, consolidação e autotransferências”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Se bens ou serviços mudaram de mãos” suggests a transfer of ownership, which does not convey whether services were provided. The English says the blockchain does not record whether any goods were transferred or any services were provided.",
-   "fix": "Ela não registra quem enviou a transação, quem recebeu cada saída, por que ela foi enviada nem se houve transferência de bens ou prestação de serviços."
+   "segment": 12,
+   "problem": "“Lotes” labels the resulting batches, but the heading introduces the practice of combining payments in one transaction, not the later structural category.",
+   "fix": "<b>Agrupamento de pagamentos em lote.</b>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“O formato restringe a variedade de operações em cada grupo” implies that each shape class contains fewer kinds of operations. The English says that grouping by shape narrows the mix under analysis, without establishing which purposes are present or absent in a class.",
+   "fix": "Separar as transações pelo formato permite analisar uma combinação mais restrita de operações. Isso não identifica a finalidade de cada transação."
   }
  ],
  "could_not_verify": [
-  "The table rows and Python script mentioned in the text were not supplied, so their translation could not be checked."
+  "The table body was not included; only its column headings and surrounding text could be reviewed.",
+  "The Python script referenced in segments 37–38 was not included; only its description and the command could be reviewed."
  ],
  "responses": {}
 }

@@ -1,88 +1,122 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "93578ca8bbbbfd395dcc7fe99a7624108890ae48f4417b9700145777d5d183c7",
- "source_sha256": "d4cb1f9b44682c3ef0e375873b2a63054d1f6d883032cc777e754225eb12b580",
+ "translation_sha256": "545c63a397ac418f231e4476b9953ab641ef29a6c20af801e4dac3507d3b1660",
+ "source_sha256": "63c7c5064a2f656def96db5688eb75285047fedcc5d2f90f7365682b4a84faef",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 157309,
- "tokens_in": 43615,
- "tokens_out": 9107,
- "cost_usd": 0.0892,
+ "bytes_sent": 159686,
+ "tokens_in": 44186,
+ "tokens_out": 9549,
+ "cost_usd": 0.0919,
  "usage": {
-  "prompt_tokens": 43615,
-  "completion_tokens": 9107,
-  "total_tokens": 52722,
+  "prompt_tokens": 44186,
+  "completion_tokens": 9549,
+  "total_tokens": 53735,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8069,
+   "reasoning_tokens": 7686,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The dollar-rounding rule can be misread in two places, and the wording about the main comparison and the revision history needs to be made precise before publication.",
+ "verdict": "Only after the fixes below. The translation should distinguish the amounts transactions output from payments, keep evidence about the unit people use separate from claims about how they think, and make clear where the dollar-side correction applies and which bitcoin benchmark supports the reported lead.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "「切りのいいドル額…の 1% 以内」 can mean an amount no greater than 1% of the reference figure. The English counts amounts within 1% of that figure, not amounts below 1% of it.",
-   "fix": "その日の終値で換算した金額が、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）から 1% 以内の範囲にある出力を数えます。"
+   "severity": "major",
+   "segment": 5,
+   "problem": "「トランザクションが支払ったすべての金額」 frames all outgoing amounts as payments, although the English expressly includes change and self-transfers. 「財布」 also replaces the glossary term 「ウォレット」.",
+   "fix": "ビットコインの公開記録には、トランザクションから送り出されたすべての金額が残ります。それが支払いでも、おつりでも、同じ人が自分のウォレット間で資金を移したものでも、記録に残ります。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 89,
-   "problem": "「見出しの数値には 10,000 sats を使い」 can read as though 10,000 sats is the value reported in the headline. It is the rounding criterion for the main comparison.",
-   "fix": "主な比較では 10,000 sats の整数倍を基準とし、1,000 sats の基準での結果も併記することを事前に決めていました。"
+   "severity": "critical",
+   "segment": 31,
+   "problem": "「どの通貨を基準に金額を考えているか」 makes the chain evidence about people's mental frame. The English says it is evidence about which unit they count in; segment 58 expressly says the study cannot identify the currency anyone thinks in.",
+   "fix": "チェーンには、人々がどの通貨を単位にして金額を扱っているかを示す証拠があります。ただし、その証拠は定義の違いに左右されやすく、見出しの数値が一つだけでは、答えが定義にどれほど依存するかが見えなくなることがあります。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 143,
-   "problem": "「見出しの数値」 labels the 10,000-sat criterion as a reported number rather than the criterion used for the main comparison.",
-   "fix": "10,000 sats の整数倍（主な比較で用いる基準）、または 1,000 sats の整数倍（結果を併記する基準）"
+   "segment": 53,
+   "problem": "「ドルで切りのいい額（偶然による分を差し引いたもの）」 makes it sound as if the dollar amounts themselves are adjusted. The chart subtracts the expected chance contribution from the share of outputs.",
+   "fix": "青は、ドルで切りのいい金額の出力の割合から、偶然の一致として見込まれる分を差し引いた値です。オレンジは、金額が 10,000 sats の整数倍である出力の割合です。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 148,
-   "problem": "「切りのいい額の 1% 以内」 can be read as a ceiling of 1% of the reference amount, rather than a band around it. This obscures the distinction between the relative dollar test and the absolute bitcoin test.",
-   "fix": "ドルの検定は相対的です。切りのいい額から 1% 以内を対象とするため、金額の大小にかかわらず、基準の厳しさは同じです。"
+   "severity": "major",
+   "segment": 62,
+   "problem": "「sats を基準に金額を考える人々」 describes how people think about amounts rather than the unit they use to count them. The hypothesis concerns the latter group's small payments moving off-chain.",
+   "fix": "sats を単位に金額を扱う人々は、手数料が上がるにつれて小口の支払いをそちらに移したかもしれず、そうであれば、オンチェーンでビットコインで切りのいい金額が見られる割合は下がります。"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 333,
-   "problem": "「事後の効果の大きさの説明」 can mean a statement about a later effect, rather than a statement to be made after the tests. The placement of 「（バージョン 1.1）」 also leaves the planned version unclear; segment 341 identifies it as the version originally scheduled to add the statement.",
-   "fix": "方法ページで事後に示すと約束した効果の大きさについての説明は、まだ掲載されておらず、バージョン 1.1 で追加予定だとページに記しました。"
+   "severity": "critical",
+   "segment": 83,
+   "problem": "「誰もビットコインを基準に金額を考えていない」 turns the claim being rebutted into a claim about people's thoughts. The 1,000-sat comparison concerns the unit used to express amounts, not a mental state.",
+   "fix": "ビットコインを単位に金額を扱う人は一人もいない、という話を聞いたなら、それも言い過ぎです。"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 353,
-   "problem": "「方法と詳細な結果」 does not match the section heading 「方法と全結果」 in segments 107–108, making the table harder to locate.",
-   "fix": "「方法と全結果」に「別の方法でも残る結果」の表を加えました。"
+   "segment": 119,
+   "problem": "「10,000 sats との比較」 reads as a comparison with an amount of 10,000 sats. The finding compares two shares, using exact multiples of 10,000 sats as the bitcoin-side criterion.",
+   "fix": "ドルの優位についての主張は、ビットコイン側で 10,000 sats の整数倍を基準にした比較に限られます。1,000 sats を基準にした結果は、どこでも併記しています。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 354,
-   "problem": "「このページまたはその出力」 makes the second source sound like output generated by the webpage. The English refers to the study's published analytical outputs, not transaction outputs or webpage output.",
-   "fix": "この表は、このページまたは研究の分析結果資料ですでに公開した結果をまとめ直したものです。"
+   "segment": 123,
+   "problem": "「ドルで切りのいい額（偶然による分を差し引いた値）」 attaches the chance correction to the amounts rather than to the reported 3.9% share.",
+   "fix": "2025 年のシンプルなトランザクションの小口出力（100 ドル未満）では、ドルで切りのいい金額の出力の割合は、偶然の一致として見込まれる分を差し引くと 3.9% でした。金額が 10,000 sats の整数倍である出力の割合は 2.0% でした。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 142,
+   "problem": "The trailing 「0.50 ドル以上」 can be read solely as a condition on output amounts. In the English, 「from $0.50」 specifies where the series of round-dollar reference figures starts; the separate rule for outputs below $0.50 follows later.",
+   "fix": "切りのいいドル額の基準は、1、2、2.5、5 のいずれかに 10ⁿ を掛けた金額のうち、0.50 ドル以上のものです。判定範囲は、各基準額から ±1% 以内（対数尺度で対称）です。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 151,
+   "problem": "「sats を基準に金額を考えるユーザー」 changes the group in this hypothesis from users who handle amounts in sats to users who think about amounts in sats.",
+   "fix": "手数料の負担とライトニングによって、sats を単位に金額を扱うユーザーがチェーンの外に移った可能性があります。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 153,
+   "problem": "「どの通貨を基準に金額を考えるか」 narrows the disclaimer to users' thinking. The English also cautions against treating the measured pattern as a settled fact about which unit people actually use to count amounts.",
+   "fix": "だからこそ 1,000 sats の結果を見出しの数値の横に置き、ドルの優位を、人々がどの通貨を単位に金額を扱っているかについての確定した事実ではなく、測定されたパターンとして記述しています。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 192,
+   "problem": "「10,000 sats 以上の刻みの整数倍」 introduces an exact-multiple rule for unspecified larger increments. The English refers to the level at which bitcoin rounding is counted; it does not define a family of larger grids.",
+   "fix": "ドルの優位が成り立つのは、ビットコイン側の判定に 10,000 sats 以上の水準を用いる場合に限られます。1,000 sats の結果は見出しの数値の横に示しており、減少は成り立ちます。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 267,
+   "problem": "「価格の変動については平穏日に限ったチェックを行いました」 can read as checking price volatility itself on calm days. The check repeated the rounding comparison on calm days to assess the role of price swings.",
+   "fix": "また、価格変動の影響を検討するため、平穏日に限って切りのよさの比較を繰り返しました。"
   }
  ],
  "could_not_verify": [
-  "In segment 127, “first lead in 2025” cannot mean the first-ever lead, since the same sentence identifies earlier calm-day leads. The Japanese follows the sustained-lead definition given elsewhere on the page.",
-  "The linked materials and rendered charts were not supplied for comparison with the segment text."
+  "Segment 192 does not specify which levels above 10,000 sats, if any, the English phrase “or above” refers to."
  ],
  "responses": {}
 }

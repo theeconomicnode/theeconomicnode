@@ -1,52 +1,73 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "es",
- "translation_sha256": "38dccae043c6cdd1bef85081526b1bdf3e6fc4419d26046ed708d6acac25985b",
+ "translation_sha256": "31e4284dfd1b94cf88f3e6eccef38748b5d30915d084bb73ad844d8aa969e61d",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34740,
- "tokens_in": 8412,
- "tokens_out": 1905,
- "cost_usd": 0.0179,
+ "bytes_sent": 34777,
+ "tokens_in": 8419,
+ "tokens_out": 3687,
+ "cost_usd": 0.0269,
  "usage": {
-  "prompt_tokens": 8412,
-  "completion_tokens": 1905,
-  "total_tokens": 10317,
+  "prompt_tokens": 8419,
+  "completion_tokens": 3687,
+  "total_tokens": 12106,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1628,
+   "reasoning_tokens": 3119,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should specify that the studies handle the listed patterns, and the study citation should retain its English title.",
+ "verdict": "Only after the fixes below. The description omits the scope of the measures, and several passages need to be clearer about what the blockchain records and what cannot be inferred from it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "\"Cómo los tratamos\" omits \"our studies,\" making the statement about the project’s practices generally rather than about how the studies handle these patterns.",
-   "fix": "cómo los abordan nuestros estudios."
+   "problem": "\"cómo sesgan las medidas\" omits that these are measures of Bitcoin and narrows \"distort\" to bias.",
+   "fix": "cómo distorsionan las mediciones sobre Bitcoin"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "The link text \"¿Alguien fija precios en bitcoin?\" replaces the cited study’s English title. The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [¿Alguien fija precios en bitcoin?]</a>"
+   "segment": 11,
+   "problem": "\"una moneda de 100 000 sats\" reads like a coin denomination. The example is about spending an existing output worth 100 000 sats in full and returning the remainder as change.",
+   "fix": "Para pagar 30 000 sats gastando una salida anterior de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "\"muchas monedas pequeñas\" can suggest small-denomination coins rather than the separate low-value outputs that become inputs in the consolidation.",
+   "fix": "Una billetera con muchas salidas de bajo importe puede combinarlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 26,
+   "problem": "\"La forma acota la mezcla\" leaves it unclear what is being narrowed. The point is that classifying by shape narrows the mix of activities represented without identifying the purpose of any individual transaction.",
+   "fix": "Clasificar las transacciones por su forma acota la mezcla de tipos de actividad representados, pero no permite identificar la finalidad de una transacción."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "\"los datos no pueden separarlo\" leaves the referent unclear. The limitation is that the data cannot distinguish change outputs from other outputs.",
+   "fix": "y que los datos no permiten distinguir las salidas de cambio de las demás."
   }
  ],
  "could_not_verify": [
-  "The annual table’s data rows and the Python script referenced in segments 37–38 were not included, so their preservation could not be checked."
+  "The annual table's data rows and the Python script described in segments 37–38 were not supplied, so their translations could not be checked."
  ],
  "responses": {}
 }
