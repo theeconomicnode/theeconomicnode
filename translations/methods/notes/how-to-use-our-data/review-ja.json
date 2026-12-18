@@ -1,75 +1,53 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "ja",
- "translation_sha256": "e7ddde1943e3a2279950c977d82aace3817de801800a214381cbe3559f6cada2",
+ "translation_sha256": "57e5c4320ec479f7b4c7174b0c44243a43dd17dd35bd2a73d2c378a72b557f87",
  "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34948,
- "tokens_in": 8926,
- "tokens_out": 4077,
- "cost_usd": 0.0293,
+ "bytes_sent": 34975,
+ "tokens_in": 8928,
+ "tokens_out": 3107,
+ "cost_usd": 0.0245,
  "usage": {
-  "prompt_tokens": 8926,
-  "completion_tokens": 4077,
-  "total_tokens": 13003,
+  "prompt_tokens": 8928,
+  "completion_tokens": 3107,
+  "total_tokens": 12035,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3398,
+   "reasoning_tokens": 2692,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Japanese should make clear that readers can investigate their own questions, avoid adding specificity to the study’s decision rules, and state explicitly which payments the table cannot observe.",
+ "verdict": "Only after the fixes below. The translation should make clear which units determine an output’s classification and that the protocol’s first-lead rule concerns a comparison of measured values.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "「自分の問いを試せます」 sounds like testing the question itself. The English invites readers to use the data to investigate a question they come up with.",
-   "fix": "自分で立てた問いの答えをデータから探せます。"
+   "segment": 18,
+   "problem": "「その金額がちょうど割り切れる単位のうち最大のもの」 can be read as the largest divisor of the amount, rather than the largest qualifying round unit represented by the columns. Those readings can assign the same output to different categories.",
+   "fix": "<code>btc_round_*</code> の列は互いに排他的です。各出力は、これらの列が表す単位のうち、その金額が割り切れる最大の単位に対応する列で、一度だけ数えられます。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "「自分の問いを試してみたい」 repeats the ambiguity in segment 2: the question is what the reader investigates, not what they test.",
-   "fix": "研究の基になった数字を自分で見たり、自分で立てた問いの答えをデータから探したりしてみたいと思いませんか。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
    "segment": 36,
-   "problem": "「研究の検定」 implies formal statistical tests. The English says only that the study’s tests were fixed before the confirming run.",
-   "fix": "研究で行うテストの内容は、確認のための分析を実行する前に固定されていました。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 36,
-   "problem": "「ドル換算で切りのよい出力の割合が初めて比較対象を上回る年」 specifies the measure used by the decision rule. The English says only “the year in which dollars first lead” and leaves the rule’s details to the protocol.",
-   "fix": "ドル側が初めて優勢になる年を判定するルールなど、研究自体の判定ルールはそのプロトコルにあります。"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "「Lightning やカストディアルの支払いは見えません」 can be read as saying the table cannot observe Lightning at all. The English limitation concerns payments: those made over Lightning and those made through custodial services.",
-   "fix": "Lightning での支払いや、カストディアルサービスを介した支払いは、このテーブルでは把握できません。"
+   "problem": "「ドルが初めて先行する年」 can suggest that dollars come first in time. In context, “first lead” refers to the first year in which the dollar-side measure is higher than the measure it is compared with.",
+   "fix": "ドル側の指標が比較対象を初めて上回る年の判定ルールなど、研究自体の判定ルールはそのプロトコルに記載されています。"
   }
  ],
  "could_not_verify": [
-  "The code examples are not included in the supplied segments, so their preservation could not be checked.",
-  "The study protocol is not supplied, so the specific measure added to the decision-rule description in segment 36 could not be verified.",
-  "The Japanese study page is not supplied, so the cross-reference 「示していないこと」 could not be checked against its actual section heading."
+  "The code examples introduced by the prose were not supplied, so their preservation could not be checked.",
+  "The study’s protocol was not supplied, so the exact measure compared with the dollar-side measure in segment 36 could not be identified."
  ],
  "responses": {}
 }

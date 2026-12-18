@@ -1,26 +1,19 @@
 # Translation review: /ja/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `e7ddde1943e3a2279950c977d82aace3817de801800a214381cbe3559f6cada2`; 8926 tokens in, 4077 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `57e5c4320ec479f7b4c7174b0c44243a43dd17dd35bd2a73d2c378a72b557f87`; 8928 tokens in, 3107 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The Japanese should make clear that readers can investigate their own questions, avoid adding specificity to the study’s decision rules, and state explicitly which payments the table cannot observe.
+Only after the fixes below. The translation should make clear which units determine an output’s classification and that the protocol’s first-lead rule concerns a comparison of measured values.
 
 ## Findings
 
-- **F1** (major, segment 2): 「自分の問いを試せます」 sounds like testing the question itself. The English invites readers to use the data to investigate a question they come up with.  
-  Proposed fix: 自分で立てた問いの答えをデータから探せます。
-- **F2** (major, segment 5): 「自分の問いを試してみたい」 repeats the ambiguity in segment 2: the question is what the reader investigates, not what they test.  
-  Proposed fix: 研究の基になった数字を自分で見たり、自分で立てた問いの答えをデータから探したりしてみたいと思いませんか。
-- **F3** (major, segment 36): 「研究の検定」 implies formal statistical tests. The English says only that the study’s tests were fixed before the confirming run.  
-  Proposed fix: 研究で行うテストの内容は、確認のための分析を実行する前に固定されていました。
-- **F4** (major, segment 36): 「ドル換算で切りのよい出力の割合が初めて比較対象を上回る年」 specifies the measure used by the decision rule. The English says only “the year in which dollars first lead” and leaves the rule’s details to the protocol.  
-  Proposed fix: ドル側が初めて優勢になる年を判定するルールなど、研究自体の判定ルールはそのプロトコルにあります。
-- **F5** (critical, segment 37): 「Lightning やカストディアルの支払いは見えません」 can be read as saying the table cannot observe Lightning at all. The English limitation concerns payments: those made over Lightning and those made through custodial services.  
-  Proposed fix: Lightning での支払いや、カストディアルサービスを介した支払いは、このテーブルでは把握できません。
+- **F1** (major, segment 18): 「その金額がちょうど割り切れる単位のうち最大のもの」 can be read as the largest divisor of the amount, rather than the largest qualifying round unit represented by the columns. Those readings can assign the same output to different categories.  
+  Proposed fix: <code>btc_round_*</code> の列は互いに排他的です。各出力は、これらの列が表す単位のうち、その金額が割り切れる最大の単位に対応する列で、一度だけ数えられます。
+- **F2** (major, segment 36): 「ドルが初めて先行する年」 can suggest that dollars come first in time. In context, “first lead” refers to the first year in which the dollar-side measure is higher than the measure it is compared with.  
+  Proposed fix: ドル側の指標が比較対象を初めて上回る年の判定ルールなど、研究自体の判定ルールはそのプロトコルに記載されています。
 
 ## Could not verify
 
-- The code examples are not included in the supplied segments, so their preservation could not be checked.
-- The study protocol is not supplied, so the specific measure added to the decision-rule description in segment 36 could not be verified.
-- The Japanese study page is not supplied, so the cross-reference 「示していないこと」 could not be checked against its actual section heading.
+- The code examples introduced by the prose were not supplied, so their preservation could not be checked.
+- The study’s protocol was not supplied, so the exact measure compared with the dollar-side measure in segment 36 could not be identified.
