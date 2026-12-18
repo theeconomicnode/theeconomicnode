@@ -1,99 +1,89 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "9be1aa1e07c95cb59e146409759491dbb89d6d1b0d85597e20de32c3fef456b8",
+ "post_sha256": "b9f664ea0db2c20b2e1fd947f8ad0ebec0b6948f7cf42490b897bd5543a3e9c0",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
+ "source_sha256": "8e56c6d000acf2a01aa9ff8684f7fb99e5de320b28935c0da5b63a41b40ed465",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0852,
+ "cost_usd": 0.048,
  "usage": {
-  "prompt_tokens": 23648,
-  "completion_tokens": 3794,
-  "total_tokens": 27442,
+  "prompt_tokens": 25893,
+  "completion_tokens": 4412,
+  "total_tokens": 30305,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
+   "cached_tokens": 4497,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2643,
+   "reasoning_tokens": 3509,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The 2025 figures match the study, the comparison goes both ways depending on how bitcoin rounding is counted, and the thread makes clear that it measures amounts recorded on the blockchain, not prices or payments.",
+ "verdict": "Blocks publication: the thread expands the measured population, and part 2 omits the chance adjustment needed for its comparison. The adjustment also needs a plain-language explanation in part 1.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "critical",
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening packs the size limits, transaction shape and result into one sentence. In particular, “transactions making 1 or 2 pieces (not combining 3+ into 1)” makes the reader work to distinguish the pieces a transaction combines from the pieces it creates.",
-   "fix": "Split the opening into two sentences. Say “transactions that created 1 or 2 pieces, excluding those that combined 3 or more pieces into 1”, and keep the 2025 period, size limits and chance adjustment."
+   "problem": "“Transactions creating 1 or 2 amounts” includes transactions that combine three or more earlier amounts into one. The study excludes those transactions.",
+   "fix": "Add: “excluding transactions that combine 3 or more earlier amounts into 1.” Say the amounts were worth under $100."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Dollars lead at 10,000 sats, but bitcoin leads at 1,000 sats” can sound as though the comparison is between pieces of those two sizes. The preceding sentence gives the right figures, but the summary could name what is being compared.",
-   "fix": "Write “The round-dollar estimate is higher than the share at exact multiples of 10,000 sats, but lower than the share at multiples of 1,000 sats.”"
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“3.9% (within 1%, minus chance)” uses an unexplained statistical adjustment. The figure is an estimate, not the actual share found near round dollar figures.",
+   "fix": "Write: “3.9% estimated near selected round dollar figures, after subtracting the share expected there by chance.”"
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Within 1% of the study's round dollar figures, then subtract the chance share” does not show how narrow the dollar test is or how the expected share was estimated. Those details help readers compare it with the direct counts of sat multiples.",
-   "fix": "Add “The dollar test does not count $30, $40 or $75 as round. We estimate the share expected by chance from amounts 3% to 5% away from the round figures, and subtract half the share in those bands.”"
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Small amounts on Bitcoin's network” presents the comparison as applying to all such amounts. The figures cover amounts in the study's eligible one- or two-output transactions, excluding consolidations.",
+   "fix": "Specify amounts of at least 1,000 sats and under $100 in transactions creating 1 or 2 amounts, excluding those combining 3 or more earlier amounts into 1."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 2–3",
-   "problem": "The contrast between “Dollars lead” and “bitcoin leads” does not say that the same piece can count in both measures. The shares are not a split into dollar and bitcoin groups.",
-   "fix": "Add “A piece can count in both units: at a bitcoin price of $100,000, 10,000 sats is $10.”"
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“More often round in dollars … but less often than multiples of 1,000 sats” omits the chance adjustment. Without it, the raw share near the selected dollar figures was higher than the 1,000-sat share in 2025.",
+   "fix": "Describe the dollar figure as an estimated share after subtracting the share expected near selected round dollar figures by chance."
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 4–5",
-   "problem": "“We couldn't separate other data, like images on the blockchain” is imprecise about what could not be separated. The study could not identify the pieces of bitcoin carrying that data in its counts.",
-   "fix": "Write “We couldn't separate other pieces carrying data, such as images written into Bitcoin.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Among small amounts” gives neither the size definition nor the transaction restriction. On its own, the part presents the two percentages as applying more broadly than the study measured.",
+   "fix": "Specify amounts of at least 1,000 sats and under $100 in transactions creating 1 or 2 amounts, excluding those combining 3 or more earlier amounts into 1."
   },
   {
    "id": "F6",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 5",
-   "problem": "“Individual Lightning payments aren't visible on the blockchain” is correct but names just one of the two gaps in what the study can see. Payments inside accounts held by an exchange or similar service are also not visible one by one.",
-   "fix": "Write “Individual payments over Lightning or inside accounts held by an exchange or similar service aren't visible on the blockchain; the transactions that fund or settle them are.”"
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“2022–26” does not identify 2026 as a partial year in the annual average.",
+   "fix": "Add: “2026 through December 9.”"
   },
   {
    "id": "F7",
-   "severity": "minor",
-   "rule": 8,
-   "where": "X, part 6",
-   "problem": "“A sat is a hundred-millionth of a bitcoin” adds no standalone value as a closing instalment for the assumed audience. The preceding part already ends on the study's key limit.",
-   "fix": "End the X thread at part 5."
-  },
-  {
-   "id": "F8",
-   "severity": "note",
-   "rule": 2,
-   "where": "Claim table",
-   "problem": "“Lightning not visible” is broader than both the published source and the public thread, which distinguish individual payments from the transactions that fund or settle them.",
-   "fix": "Say “Individual Lightning payments aren't visible on the blockchain; the transactions that fund or settle them are.” Cite the published T2 and T3 results and the “What we can't tell” section for the row."
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, parts 1 and 2",
+   "problem": "The comparison depends on a narrow set of dollar figures and the day's closing price. For example, the dollar test does not count $30, and price swings can cause it to miss amounts that were round when recorded.",
+   "fix": "For human approval, consider noting that the dollar test uses selected figures and the day's closing price, which can miss some dollar-round amounts."
   }
  ],
- "could_not_verify": [
-  "The claim table's attribution to a separate “Launch thread (reviewed)” cannot be checked from the supplied source. The figures and substantive limitations are independently supported by the published study."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
