@@ -1,51 +1,67 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
- "post_sha256": "97d6de6c887d8bdfebad32b4899084c74418dbfcbfadb29a867a677efa0292bf",
+ "post_sha256": "d8fa3a42ea72f5a0bb79e92f002ffa7340b7895b500f068e1881c1fd562ce4b6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0243,
+ "reviewed_with": 1,
+ "cost_usd": 0.0459,
  "usage": {
-  "prompt_tokens": 24382,
-  "completion_tokens": 4840,
-  "total_tokens": 29222,
+  "prompt_tokens": 23805,
+  "completion_tokens": 4409,
+  "total_tokens": 28214,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3982,
+   "reasoning_tokens": 3710,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish as written. The measure’s scope and its key terms need clarification.",
+ "verdict": "Revise before publication. The first part gives the finding a wider scope than the study measured, and the description of the yearly share obscures how the rate was calculated.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A smaller share of existing bitcoin is spent each year” does not identify the measured stock or the annualized rate. The study follows coins of at least 1,000 sats that exist at the start of each three-month period; it excludes coins created during that period.",
-   "fix": "Say that for coins of 1,000 sats or more existing at each three-month period’s start, the amount spent during those periods, turned into a yearly rate, fell from 2016–17 to 2023–25."
+   "problem": "“For bitcoin held in coins ... of 1,000 sats or more, the yearly rate of spending fell” reads as covering all such bitcoin. The study measures only coins existing at the start of each three-month period; coins created during it are excluded. Part 2 supplies the limit, but the first part can be read on its own.",
+   "fix": "In part 1, say: “For bitcoin held in coins (separate pieces) of 1,000 sats or more existing at the start of each three-month period, the yearly rate of spending fell from 2016–17 to 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins” has a special meaning here, and “spent” includes moves between one owner’s wallets. Neither is explained where used.",
-   "fix": "Explain that coins are separate pieces of bitcoin and that spending includes moves between one owner’s own wallets."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The yearly share spent” suggests an observed share spent over a year. The study instead measures the amount of bitcoin spent from the starting coins during three months and turns that into a yearly rate.",
+   "fix": "Replace “the yearly share spent” and the following rate description with: “We count how much bitcoin from coins existing at the start of each three-month period is spent during those three months, and turn that into a yearly rate.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The supplied alt gives “2012 to 2026” but omits the December 11 cutoff, the source, and the units for the lines. The image itself was not supplied, so these cannot be checked visually.",
+   "fix": "Add an accessible caption: “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026. 2026 is to December 11, a partial year. Source: The Economic Node.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image alt",
+   "problem": "The X version includes image alt text, indicating an image, but X posts are text only by house rule.",
+   "fix": "Remove the image and its alt text from the X version."
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart visibly retains its source, units, date range and caption; only its alt text is supplied."
+  "Whether the chart image itself retains its source, units, full date range and meaningful caption; only its alt text was supplied."
  ],
  "responses": {}
 }

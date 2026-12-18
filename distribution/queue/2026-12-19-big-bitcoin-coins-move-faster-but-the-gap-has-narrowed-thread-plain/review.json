@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "523297a978b2011feac8fee227efcba50db2f1ed91fef63d942de8f02875f61a",
+ "post_sha256": "461dbe8e6a2024164608b24ed4a9d219e3b00a5fd98629c7693c7d0cecad4711",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,44 +8,44 @@
  "source_sha256": "d6f521a0801149eee668fa3386c815547d001f09127971a690ed09d36c01db83",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0231,
+ "cost_usd": 0.0254,
  "usage": {
   "prompt_tokens": 23870,
-  "completion_tokens": 4446,
-  "total_tokens": 28316,
+  "completion_tokens": 5379,
+  "total_tokens": 29249,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3703,
+   "reasoning_tokens": 4608,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked because the thread presents fitted estimates as a direct comparison of the largest and smallest bands.",
+ "verdict": "The gap figures are supported, but the comparison needs the measured coin-size boundaries before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Biggest vs smallest of 8 sizes” presents 54, 38 and 6.5 as direct comparisons of the two bands. Those figures come from a line through all eight sizes; the direct band ratios are about 66, 115 and 9.",
-   "fix": "Use: “Drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. It was about 38 times in 2020–22 and about 6.5 times in 2023–25.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt text",
+   "problem": "“Largest vs smallest” and “the smallest coins” do not identify the measured bands. The smallest band starts at 1,000 sats; coins below that were excluded. The largest band is coins of 100 BTC or more.",
+   "fix": "Identify the comparison as coins of 100 BTC or more versus coins of 1,000–9,999 sats, and retain that the figures come from one line through all 8 size bands."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“How many times as often, for the amount held” does not explain the rate being compared. The study measures spending relative to average daily holdings, not how often an individual coin moves.",
-   "fix": "Explain: “The bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day.”"
+   "problem": "“Used to move far more often” can suggest the large difference has gone away. The study says the gap narrowed, but bitcoin in large coins was still spent more often for the amount held.",
+   "fix": "Say: “Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered dot plot retains its source, yearly units, date range and meaningful caption; only its alt text was supplied."
+  "The chart image itself was not supplied, so its source, units, date range and caption cannot be checked; only its alt text was supplied."
  ],
  "responses": {}
 }

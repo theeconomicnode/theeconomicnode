@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "7e76139132692569f7a0d267256f1bf861a1a5f50ff56b410fc4ff371fa10266",
+ "post_sha256": "b9e7e877c7ed60d78fb51e70c873c768b4d6b4de414baa314d3b92ea5db148cf",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,56 +8,40 @@
  "source_sha256": "8cdbc7c663af80734555373ecc41979125c6021f5e0b56a06b27016a9c644946",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0331,
+ "cost_usd": 0.0383,
  "usage": {
-  "prompt_tokens": 17258,
-  "completion_tokens": 3169,
-  "total_tokens": 20427,
+  "prompt_tokens": 17407,
+  "completion_tokens": 4170,
+  "total_tokens": 21577,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2572,
+   "reasoning_tokens": 3836,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked pending a plain-language explanation of the mining reset and a correction to what the 1.6% measures.",
+ "verdict": "Publication is blocked by an overbroad opening claim. The later caveats help, but the opening should state the finding’s scope.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The two-weekly mining reset” is not explained where it first appears. The later statement about easier mining does not explain what the reset changes or how it works.",
-   "fix": "Explain at first mention: “About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took.”"
+   "problem": "“Bitcoin miners show no sign of slowing blocks to game the mining reset” omits that the finding concerns a meaningful slowdown on average. The study cannot rule out smaller effects or behavior hidden in the network-wide average.",
+   "fix": "Change the opening to: “On average, we found no meaningful sign that miners slowed blocks to game the mining reset.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The average slowdown on the last day was about 1.6%” omits what the figure is measured against. It is not simply a measure of the last day’s slowdown: the test compares it with a trend and adjusts for the same measure in the middle of the period.",
-   "fix": "Say: “Blocks came on average 1.6% slower than the trend of the days before them, compared with the same measure taken in the middle of the period.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Miners show no sign of slowing blocks to game” is broader than the study’s finding of no economically meaningful collective response on average. Part 2 supplies the limitation, but the opening would be more precise with that scope.",
-   "fix": "Say: “We found no sign that miners slowed blocks together by an economically meaningful amount before the reset.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Across 235 two-week periods since 2009” does not say that these were every other period in the tested half, ending in late November 2026.",
-   "fix": "Say: “Across 235 two-week periods (every other period from December 2009 to late November 2026).”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 2 image and alt text",
+   "problem": "“offsetting behaviour” uses British rather than house US spelling.",
+   "fix": "Change “behaviour” to “behavior” on the card and in its alt text."
   }
  ],
  "could_not_verify": [],

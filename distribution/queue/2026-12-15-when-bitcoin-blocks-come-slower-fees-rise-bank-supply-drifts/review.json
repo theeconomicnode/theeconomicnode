@@ -1,59 +1,43 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "a13f8294042ed97ae2ccf00c168e16f67bf983781f681e1d486b9766074fe654",
+ "post_sha256": "18835cd9d22b47c3752ba7de6a780bc908ec8aaa7a88bdc20aee3299e951a769",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0226,
+ "reviewed_with": 1,
+ "cost_usd": 0.0293,
  "usage": {
-  "prompt_tokens": 17923,
-  "completion_tokens": 5460,
-  "total_tokens": 23383,
+  "prompt_tokens": 17097,
+  "completion_tokens": 2432,
+  "total_tokens": 19529,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4609,
+   "reasoning_tokens": 2177,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked until the range is scoped to the periods represented in the study. Check the chart’s source attribution as well.",
+ "verdict": "One minor voice issue: the post introduces the fee question without giving the study’s answer.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Two-week periods ranged from about 104 to 175 blocks a day” presents the range as applying to periods generally. The source chart is limited to eligible pairs.",
-   "fix": "Say: “Among the two-week periods included in the comparison, blocks arrived at about 104 to 175 a day.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 chart",
-   "problem": "The supplied post text and chart alt give the units and dates but do not identify the chart’s source. The chart image itself was not supplied for checking.",
-   "fix": "Ensure the chart or its caption says: “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The post introduces “a natural test of how fees respond” without giving the answer the study found.",
-   "fix": "Add: “When blocks came 10% slower, the typical fee rate was about 36% higher.”"
+   "problem": "The post describes “a natural test of how fees respond” but does not say what the study found about fees.",
+   "fix": "Add: “From 2016 to 2024, when blocks came 10% slower, the typical fee rate—the fee per unit of block space—was about 36% higher.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself retains the source attribution and caption."
+  "Whether the chart itself visibly retains its source, units, date range and meaningful caption; only its alt text was supplied."
  ],
  "responses": {}
 }
