@@ -643,14 +643,15 @@ def episode_for(path):
 def minutes(sec):
     return f'{max(1, round(sec / 60))} min'
 
-def listen(path):
-    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script."""
+def listen(path, duration=True):
+    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script.
+    Study pages leave the length out (founder, Dec 18, 2026): the "N-minute read" line under the title already says it."""
     ep = episode_for(path)
     if not ep: return ''
     url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
     # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
     # segment lists leave this line out.
-    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"])} · read by an AI voice</summary>'
+    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"]) + " · " if duration else ""}read by an AI voice</summary>'
             f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
             f'<p>An AI-generated voice reads this page\'s published text, without additions. '
             f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
@@ -2690,11 +2691,29 @@ def add_shared(doc, slug):
             return doc.replace(anchor, anchor + '\n' + line, 1)
     return doc
 
+def lift_lede(doc):
+    """One header order on every study page (founder, Dec 18, 2026): badge and version line, title, "N-minute read",
+    lede, Listen line, byline, then the article. A lede written as the first paragraph of the article moves up to sit
+    right under the title, so the Listen line and byline always follow it. Display only; the signed source is untouched."""
+    if re.search(r'</h1>\s*(?:<[^>]+>\s*)*?<p class="lede"', doc.split('<div id="article">')[0]): return doc
+    m = re.search(r'(<div id="article">\s*)(<p class="lede">.*?</p>\n?)', doc, re.S)
+    if not m: return doc
+    doc = doc[:m.start(2)] + doc[m.end(2):]
+    return re.sub(r'(</h1>)', lambda h: h.group(1) + '\n' + m.group(2).strip(), doc, count=1)
+
+def standard_version_line(doc):
+    """The same version line on every study page: "Version 1.0 · Published December 17, 2026", then " · Last revised <date>"
+    when there is one. A whole version number gets ".0", and a first-publication date always says "Published"."""
+    def fix(m):
+        v = m.group(1) if '.' in m.group(1) else m.group(1) + '.0'
+        return f'Version {v} · Published '
+    return re.sub(r'Version (\d+(?:\.\d+)?) · (?:Published )?(?=[A-Z][a-z]+ \d{1,2}, \d{4})', fix, doc, count=1)
+
 def add_study_markup(entry, dest):
     """Inserts study_head() into the copied study page unless that page already carries citation tags."""
     page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
-    doc = open(page_f, encoding='utf-8').read()
+    doc = lift_lede(open(page_f, encoding='utf-8').read())
     if 'citation_title' in doc or '</head>' not in doc:
         if (bl := add_shared(add_byline(doc), entry['slug'])) != doc:
             open(page_f, 'w', encoding='utf-8').write(bl)
@@ -2702,7 +2721,7 @@ def add_study_markup(entry, dest):
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
     doc = add_byline(doc)
     head = doc.split('</head>')[0]
-    if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
+    if (lb := listen(f'/research/{entry["slug"]}/', duration=False)) and 'class="listen"' not in doc:
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
     doc = add_shared(doc, entry['slug'])
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
@@ -2790,7 +2809,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
-            new = add_read_time(new)
+            new = add_read_time(standard_version_line(new))
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
