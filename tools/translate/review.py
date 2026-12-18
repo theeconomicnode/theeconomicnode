@@ -183,7 +183,8 @@ def collect(a, key):
     if b['status'] in ('validating', 'in_progress', 'finalizing'):
         print(f'Batch {st["batch"]}: {b["status"]} (submitted {st["submitted"]}).'); return
     if b['status'] != 'completed' or not b.get('output_file_id'):
-        os.remove(STATE); print(f'Batch {st["batch"]} ended as {b["status"]} without results; it will be resubmitted.'); return
+        errs = json.dumps(b.get('errors'), ensure_ascii=False)[:600] if b.get('errors') else 'none given'
+        os.remove(STATE); print(f'Batch {st["batch"]} ended as {b["status"]} without results (errors: {errs}); it will be resubmitted.'); return
     results = {}
     for line in api(key, 'GET', f'/files/{b["output_file_id"]}/content', raw=True).decode().splitlines():
         if line.strip():
