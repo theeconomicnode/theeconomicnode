@@ -1,143 +1,67 @@
 {
  "page": "/glossary/",
  "lang": "ja",
- "translation_sha256": "c423b760f233c3d6087c99cec679e232ded6ba1feca550a634db90ee32c19cda",
+ "translation_sha256": "7554ae6d2958719b709a680c8a0f2dd76940883710f1cdd24e2538c57d0fe961",
  "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 87276,
- "tokens_in": 24269,
- "tokens_out": 8543,
- "cost_usd": 0.067,
+ "bytes_sent": 87549,
+ "tokens_in": 24352,
+ "tokens_out": 6463,
+ "cost_usd": 0.0567,
  "usage": {
-  "prompt_tokens": 24269,
-  "completion_tokens": 8543,
-  "total_tokens": 32812,
+  "prompt_tokens": 24352,
+  "completion_tokens": 6463,
+  "total_tokens": 30815,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6384,
+   "reasoning_tokens": 5751,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear that existing versions are not overwritten, remove ambiguity from several calculations, and distinguish weaker confirmatory evidence and statistical ruling-out from changes to the result or effect itself.",
+ "verdict": "Only after the fixes below. The description should retain the promise of exact counting rules, and the entries should make clear what changes class, what is measured per year, and how the timestamp shift is calculated relative to other blocks.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 6,
-   "problem": "「その場で書き換えられることはありません」 can mean that wording is not changed on the spot. The English says the existing version is never overwritten, not that changes are delayed.",
-   "fix": "既存のバージョンに記載された指標の文言は書き換えません。定義を変更した場合は、<a href=\"/methods/measures/\">指標レジストリ</a>に日付つきの新しいバージョンとして記録します。"
+   "segment": 2,
+   "problem": "「数え方」 omits “exactly.” The English promises the precise counting rules, not just a general description of how the measures are counted.",
+   "fix": "当サイトのビットコインの指標と主要な用語の意味を平易な言葉で説明し、何をどのように数えるかを正確に示します。各項目の限界と引用方法も示します。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 101,
-   "problem": "The nested construction 「数を、そのサイズ帯が保有した未使用コインの日次の平均個数を年ごとに出し」 obscures the denominator. 「日次の平均個数」 can also suggest an average calculated within each day, rather than an annual average of daily counts.",
-   "fix": "そのサイズ帯に属する未使用コインの個数を日ごとに数え、年ごとに日平均を求めます。使い切られたコインの年あたりの個数を、対象となるすべての年の日平均をさらに平均した値で割ります。"
+   "segment": 91,
+   "problem": "「値動きの大きい日」 interprets the ambiguous “busy day” specifically as a day with large price movements. 「区分が入れ替わる」 can also suggest that the classes swap, rather than that a coin moves into a different class.",
+   "fix": "日々の終値を使うため、市場が活発な日には、境界に近いコインが別の区分に移ることがあります。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 120,
-   "problem": "「マイニングのリセット」 reads as a restart of mining itself. The title refers to the mining difficulty adjustment, and 「それを利用している兆候」 should refer to acting on the incentive, not merely using the adjustment.",
-   "fix": "[ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]"
+   "segment": 101,
+   "problem": "「一年間に使い切られたコインの数」 can be read as the count for one particular year rather than the count per year. The sentence also makes it hard to see that the two stages of averaging apply to the daily stock in the denominator.",
+   "fix": "分母は、そのサイズ帯にある未使用コインの日ごとの個数を年ごとに平均し、その年平均を対象期間の全年度でさらに平均した値です。一年あたりに使い切られたコインの数を、この値で割ります。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "「結果の確からしさはより弱くなります」 frames the limitation as reduced certainty that the result is correct. In the context of a frozen protocol, the English says the result carries less weight as confirmation when the data has already been explored.",
-   "fix": "データをすでに探索していた場合は、その旨を研究に明記します。その場合、確認の証拠としての結果の重みは小さくなります。"
-  },
-  {
-   "id": "F5",
    "severity": "major",
-   "segment": 133,
-   "problem": "「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.",
-   "fix": "[ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 142,
-   "problem": "「その前の五日間を通る直線の値」 does not say that the line is drawn through the preceding days’ values or that it is evaluated on the last day. Both are needed to identify the quantity being subtracted, as the accompanying formula shows.",
-   "fix": "最後の 144 ブロックにかかった時間の自然対数から、直前の五日間の値に当てはめた直線を最終日まで延ばしたときの値を引きます。さらに、偶然による変動を点検するため、期間の中ほどの一日について同じ方法で求めた差を引きます。"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 148,
-   "problem": "「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.",
-   "fix": "[ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 162,
-   "problem": "「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.",
-   "fix": "[ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 214,
-   "problem": "「基準額から 3–5% 離れた位置にある割合」 leaves unclear what is counted in that band. It is the share of coins whose values fall there, and half of that share serves as the estimate of what chance would produce.",
-   "fix": "金額が基準額から 3–5% 離れているコインの割合を求め、その半分を、偶然で該当すると見込まれる割合として差し引きます。"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 263,
-   "problem": "「効果を『排除できる』」 can be read as removing the effect itself. The English describes an inference from the interval: an effect large enough to reach the threshold can be ruled out.",
-   "fix": "結果の区間全体がこの基準を下回るとき、その結果から、基準に達する大きさの効果がある可能性を「除外できる」といいます。"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 267,
-   "problem": "「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.",
-   "fix": "[ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 289,
-   "problem": "After 「その四半期中に使われた sats」, the denominator 「それらのコインに含まれる sats」 can be read as referring only to the coins spent. The denominator is the sats in all coins present at the start of the quarter.",
-   "fix": "三か月ごとの四半期について、4 ×（期初に存在し、その四半期中に使われたコインの sats の合計）÷（期初に存在したすべてのコインの sats の合計）です。複数年の値は、対象期間内の各四半期の値の平均です。値が 0.4 なら、そのペースでは、期初のコインに含まれるビットコインの 40% が一年間で使われる計算になります。"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 298,
-   "problem": "The result label 「基準に達する効果を排除」 can suggest that an effect was removed, rather than that the result rules out a possibility. The threshold belongs in the label’s definition.",
-   "fix": "「支持」「未解決」「可能性を除外」<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 299,
-   "problem": "The link label repeats 「基準に達する効果を排除」, which can suggest removal of an effect rather than ruling out its possibility. It should match the corrected entry title.",
-   "fix": "「支持」「未解決」「可能性を除外」へのリンク"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 303,
-   "problem": "「基準に達する効果を排除」 names the result as if the effect itself were removed. The range lying wholly below the threshold rules out the possibility of an effect of that size.",
-   "fix": "支持：結果が、実行前に書き留めた規則を満たしました。未解決：範囲が広すぎるか、基準をまたいだため、データからは判断できませんでした。可能性を除外：範囲全体が、意味を持つ最小の効果を下回りました。"
+   "segment": 156,
+   "problem": "「一期間あたりの秒数で測り、…同じ値と比べます」 presents the comparison as a separate step after measurement. In the English, the comparison with other blocks is part of the measure: the value in seconds per period is the shift relative to that baseline.",
+   "fix": "最後のブロックとその前後のブロックとの間隔から求めた値を、同じ期間内のほかのブロックについて同じ方法で求めた値と比較し、そのずれを一期間あたりの秒数で表します。"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered page uses the separately supplied Japanese accessibility labels; the inline HTML retains the English aria-label values."
+  "Whether the separately supplied Japanese accessibility labels are applied on the rendered page.",
+  "The contents of the linked studies and measures registry were not supplied."
  ],
  "responses": {}
 }

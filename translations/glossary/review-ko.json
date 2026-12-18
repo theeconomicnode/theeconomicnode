@@ -1,101 +1,85 @@
 {
  "page": "/glossary/",
  "lang": "ko",
- "translation_sha256": "1c6b4a557cb9ea5538c390764ea0aa89d79f17802eea4d2dc14e5743875a0b66",
+ "translation_sha256": "0cc97175f4356db4935896e088778d6245a3c98f4bc9f760e5349e0111c856ee",
  "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 84837,
- "tokens_in": 23593,
- "tokens_out": 5344,
- "cost_usd": 0.0503,
+ "bytes_sent": 84851,
+ "tokens_in": 23595,
+ "tokens_out": 6387,
+ "cost_usd": 0.0555,
  "usage": {
-  "prompt_tokens": 23593,
-  "completion_tokens": 5344,
-  "total_tokens": 28937,
+  "prompt_tokens": 23595,
+  "completion_tokens": 6387,
+  "total_tokens": 29982,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4385,
+   "reasoning_tokens": 5622,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation obscures when a threshold must be recorded, narrows an aggregate finding to movement frequency, and changes the wording of two measurement limitations.",
+ "verdict": "Only after the fixes below. The Korean should explicitly promise an exact counting method, make the annual basis of count turnover clear, and distinguish weaker evidence from a smaller effect. The repeated study-title translation should describe how often small coins move, not how much they move.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 6,
-   "problem": "“그 자리에서 바뀌지 않습니다” can be read as saying the wording does not change on the spot. The English says that the wording of an existing version is never overwritten.",
-   "fix": "측정 지표의 기존 버전에 적힌 문구는 절대 바꾸지 않습니다."
+   "segment": 5,
+   "problem": "“어떻게 집계하는지” omits “exactly.” The English promises the precise counting method, not just a general explanation of how counting works.",
+   "fix": "우리가 쓰는 측정 지표와 핵심 용어의 뜻을 쉬운 말로 설명하고, 정확한 집계 방법을 밝힙니다. 각 항목은 해당 링크로 인용할 수 있습니다."
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 37,
-   "problem": "“비트코인 전체는 덜 자주 움직인다” makes the aggregate finding specifically about frequency. “Bitcoin overall moves less” does not make that claim.",
-   "fix": "Replace “비트코인 전체는 덜 자주 움직인다” with “비트코인 전체로 보면 덜 움직인다”."
+   "problem": "“더 많이 움직이고” can be read as more bitcoin moving by amount. The finding is that small coins move more often.",
+   "fix": "[금액이 작은 비트코인 코인은 더 자주 이동하고, 비트코인은 전체적으로 덜 이동한다]"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 79,
-   "problem": "“비트코인 전체는 덜 자주 움직인다” makes the aggregate finding specifically about frequency. “Bitcoin overall moves less” does not make that claim.",
-   "fix": "Replace “비트코인 전체는 덜 자주 움직인다” with “비트코인 전체로 보면 덜 움직인다”."
+   "problem": "“더 많이 움직이고” can be read as more bitcoin moving by amount rather than small coins moving more often.",
+   "fix": "[금액이 작은 비트코인 코인은 더 자주 이동하고, 비트코인은 전체적으로 덜 이동한다]"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 91,
-   "problem": "“거래가 많은 날” makes high trading activity the condition for a possible change in classification. The English says “on a busy day” without specifying trading volume or transaction count.",
-   "fix": "일별 종가를 쓰기 때문에, 시장이 활발한 날에는 기준선에 가까운 코인의 분류가 바뀔 수 있습니다."
+   "severity": "major",
+   "segment": 101,
+   "problem": "“한 해 동안 소진된 코인 수” can read as the total for one particular year, especially next to a denominator explicitly averaged across years. The numerator is a count per year.",
+   "fix": "연간 소진 코인 수를 그 구간의 연도별 일평균 미지출 코인 수를 여러 해에 걸쳐 평균한 값으로 나눕니다."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 105,
-   "problem": "“먼지(dust)” is a literal rendering that does not tell Korean readers that the limitation concerns waves of very small transaction outputs.",
-   "fix": "극소액 출력(dust)과 스팸이 한꺼번에 몰리면 이 값이 달라집니다."
+   "segment": 131,
+   "problem": "“결과는 더 약합니다” can suggest a smaller measured effect. Prior exploration makes the result weaker as evidence; it does not imply a smaller effect.",
+   "fix": "데이터를 이미 탐색했다면 연구에서 그 사실을 밝히며, 그 결과의 증거력은 더 약합니다."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 218,
-   "problem": "“일부 놓칠 수 있습니다” says daily prices may miss some round amounts. The English states that they do miss some on days with large price swings.",
-   "fix": "가격 변동이 큰 날에는 일별 가격으로는 딱 떨어지는 금액을 일부 놓칩니다."
+   "severity": "major",
+   "segment": 281,
+   "problem": "“더 많이 움직이고” can be read as more bitcoin moving by amount rather than small coins moving more often.",
+   "fix": "[금액이 작은 비트코인 코인은 더 자주 이동하고, 비트코인은 전체적으로 덜 이동한다]"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 263,
-   "problem": "In “확인 실행 전에 동결된 프로토콜에 적어 둡니다,” the timing phrase can attach to “동결된,” specifying when the protocol was frozen without clearly requiring that the threshold itself be recorded before the confirming run.",
-   "fix": "동결된 프로토콜에 들어가는 이 기준은 확인 실행 전에 적어 둡니다."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 281,
-   "problem": "“비트코인 전체는 덜 자주 움직인다” makes the aggregate finding specifically about frequency. “Bitcoin overall moves less” does not make that claim.",
-   "fix": "Replace “비트코인 전체는 덜 자주 움직인다” with “비트코인 전체로 보면 덜 움직인다”."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
+   "severity": "major",
    "segment": 295,
-   "problem": "“비트코인 전체는 덜 자주 움직인다” makes the aggregate finding specifically about frequency. “Bitcoin overall moves less” does not make that claim.",
-   "fix": "Replace “비트코인 전체는 덜 자주 움직인다” with “비트코인 전체로 보면 덜 움직인다”."
+   "problem": "“더 많이 움직이고” can be read as more bitcoin moving by amount rather than small coins moving more often.",
+   "fix": "[금액이 작은 비트코인 코인은 더 자주 이동하고, 비트코인은 전체적으로 덜 이동한다]"
   }
  ],
- "could_not_verify": [
-  "Segment 91 does not specify whether “busy” refers to price movement, trading activity, or both."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

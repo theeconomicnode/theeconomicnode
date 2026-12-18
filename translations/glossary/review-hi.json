@@ -1,150 +1,59 @@
 {
  "page": "/glossary/",
  "lang": "hi",
- "translation_sha256": "f7bf0ce13700f6f0ca22be1c0477cac23bfb4868e2b01374d979bcb3db57e769",
+ "translation_sha256": "93177ee86d44466487b6a7f3e508a537d5390dcc1c21c59fe4459bb3d86b9811",
  "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 104962,
- "tokens_in": 23714,
- "tokens_out": 8043,
- "cost_usd": 0.0639,
+ "bytes_sent": 105408,
+ "tokens_in": 23762,
+ "tokens_out": 5706,
+ "cost_usd": 0.0523,
  "usage": {
-  "prompt_tokens": 23714,
-  "completion_tokens": 8043,
-  "total_tokens": 31757,
+  "prompt_tokens": 23762,
+  "completion_tokens": 5706,
+  "total_tokens": 29468,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6204,
+   "reasoning_tokens": 5161,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs corrections where it can change how readers understand a measure, its limitations, or the strength of a claim.",
+ "verdict": "Only after the fixes below. The Hindi needs to make clear what is resampled, what is divided by elapsed days, and which unit measures block space.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 50,
-   "problem": "“पिछले ब्लॉक से … पहले” compares a timestamp with the previous block, rather than explicitly with that block’s timestamp. The two-hour limit here is about timestamps being out of order, not about their difference from actual arrival times.",
-   "fix": "टाइमस्टैम्प माइनर तय करते हैं। बाद के किसी ब्लॉक का टाइमस्टैम्प उससे पहले के ब्लॉक के टाइमस्टैम्प से लगभग दो घंटे तक पहले का हो सकता है। दो सप्ताह की तुलना में यह अंतर छोटा है। यह माप ब्लॉक आने की रफ़्तार बताता है, यह नहीं कि ब्लॉक कितने भरे थे।"
+   "segment": 18,
+   "problem": "“ऐतिहासिक डेटा के लगातार खंडों से दोबारा नमूने लेकर” says that samples are drawn from the stretches of historical data. The English says that the stretches themselves are resampled.",
+   "fix": "हमारे अध्ययनों में यह उन मानों का दायरा है जो डेटा से मेल खाते हैं। यह दायरा ऐतिहासिक डेटा के लगातार खंडों को दोबारा नमूने के तौर पर चुनकर बनाया जाता है। इसका मतलब यह नहीं है कि वास्तविक मान के इस दायरे में होने की संभावना 95% है।"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 65,
-   "problem": "“एक एक्सचेंज की कीमत सीमा” can mean a price limit imposed by the exchange. The limitation is that the measure uses the range of prices observed on just one exchange.",
-   "fix": "यह माप सिर्फ़ एक एक्सचेंज पर दर्ज सबसे ऊँची और सबसे कम कीमत के बीच का दायरा इस्तेमाल करता है। किसी शांत दिन भी कहीं और कीमत में बड़ा बदलाव हो सकता है, जो इस माप में नहीं दिखेगा।"
+   "segment": 46,
+   "problem": "“ब्लॉकों के बीच के 2,015 अंतर … दिनों से भाग दिए गए” reads as though the individual gaps are divided by elapsed days. The numerator is the number of gaps, 2,015, not their durations.",
+   "fix": "2,016 ब्लॉक वाली पूरी कठिनाई अवधि के लिए, ब्लॉकों के बीच के अंतरालों की संख्या (2,015) को पहले और आख़िरी ब्लॉक के टाइमस्टैम्प के बीच बीते दिनों की संख्या से भाग देते हैं।"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 107,
-   "problem": "“तेज़ी से स्थानांतरित होते हैं” can imply that individual transfers complete sooner. The cited finding concerns a higher rate of spending, not shorter transfer times.",
-   "fix": "[बड़े bitcoin कॉइन के खर्च होने की दर ज़्यादा है, लेकिन अंतर घटा है]"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“इस तरह तय कर दिया जाता है कि उसमें बदलाव न हो सके” says changes are impossible. The English says the written test is locked before it is run.",
-   "fix": "वह परीक्षण जिसे चलाने से पहले लिखकर फ़्रीज़ कर दिया जाता है।"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“उलटे काम” can suggest improper conduct rather than actions in opposite directions. The limitation is that opposite effects can cancel out in a network-wide measure.",
-   "fix": "यह माप पूरे नेटवर्क को एक साथ देखता है। अगर अलग-अलग माइनरों के कामों का असर विपरीत दिशाओं में हो, तो उनके असर एक-दूसरे को रद्द कर देंगे।"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 177,
-   "problem": "“तेज़ी से स्थानांतरित होते हैं” can be read as faster completion of individual transfers rather than a higher spending rate.",
-   "fix": "[बड़े bitcoin कॉइन के खर्च होने की दर ज़्यादा है, लेकिन अंतर घटा है]"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 218,
-   "problem": "“हमारे पहचाने गए कॉइन” can imply that the coins belong to the researchers; the English says the researchers identified them. “चेंज” also leaves it unclear that the included coins are outputs returning the leftover amount to the sender.",
-   "fix": "यह संयोग से अपेक्षित हिस्सा घटाने के बाद का अनुमान है, उन कॉइन की गिनती नहीं जिन्हें हमने पहचाना है। कीमत में तेज़ उतार-चढ़ाव वाले दिनों में दैनिक कीमतों के इस्तेमाल से कुछ राउंड राशियाँ पकड़ में नहीं आतीं। इस माप में कॉइन गिने जाते हैं, भुगतान नहीं, इसलिए भेजने वाले को बची हुई राशि के रूप में लौटने वाले कॉइन भी शामिल हैं।"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 227,
-   "problem": "“सौ-मिलियनवाँ हिस्सा” is a literal construction that makes the unit’s defining fraction hard to parse in Hindi.",
-   "fix": "bitcoin की छोटी इकाई: एक sat, एक bitcoin के 100 मिलियन बराबर हिस्सों में से एक है।"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 237,
-   "problem": "“गोल-राशि आँकड़े” introduces an unclear label for the same round-amount measures that this glossary calls “राउंड राशि.” It obscures which statistics use simple transactions.",
-   "fix": "एक या दो आउटपुट वाला ऐसा लेनदेन जो समेकन नहीं है। राउंड राशियों के हमारे मुख्य आँकड़े इन्हीं लेनदेनों पर आधारित हैं।"
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 255,
-   "problem": "“तेज़ी से स्थानांतरित होते हैं” can be read as faster completion of individual transfers rather than a higher spending rate.",
-   "fix": "[बड़े bitcoin कॉइन के खर्च होने की दर ज़्यादा है, लेकिन अंतर घटा है]"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 261,
-   "problem": "“जिसे हम परीक्षण से पहले तय करते हैं कि …” is hard to parse and can suggest that the researchers decide the size of the result itself. They decide how large a result would have to be to matter.",
-   "fix": "परीक्षण से पहले तय की गई वह सीमा, जिस तक पहुँचने पर परिणाम इतना बड़ा होगा कि वह हमारे लिए मायने रखे।"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 263,
-   "problem": "In “पुष्टि वाले रन से पहले फ्रीज़ किए गए प्रोटोकॉल में लिखा जाता है,” the timing can attach only to the freezing of the protocol. The English explicitly says that the effect threshold is written down before the confirming run.",
-   "fix": "इसे फ़्रीज़ किए गए प्रोटोकॉल में दर्ज किया जाता है, पुष्टि के लिए परीक्षण चलाने से पहले।"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 289,
-   "problem": "“उस गति से … खर्च होगा” can read as a forecast of actual spending. The English gives a conditional interpretation of an annualized rate.",
-   "fix": "0.4 का मतलब है कि अगर पूरे साल यही दर बनी रहे, तो उन कॉइन में मौजूद bitcoin का 40% खर्च होगा।"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 320,
-   "problem": "“जगह के लिए दी गई दरें” does not clearly distinguish fee rates offered for block space from fees actually paid. That distinction is the point of the limitation.",
-   "fix": "यह ब्लॉक में जगह के लिए पेश की गई शुल्क दरें दिखाता है, न कि किसी उपयोगकर्ता ने कुल कितना चुकाया।"
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 331,
-   "problem": "“हर दिन रखे गए औसत sats” can mean a separate average for each day rather than one average of the daily holdings. The latter is the denominator used to calculate turnover.",
-   "fix": "एक साल में उस वर्ग से खर्च हुए sats की कुल संख्या को उस वर्ग में रोज़ मौजूद sats की औसत संख्या से भाग देते हैं। 10 के टर्नओवर का मतलब है कि उस वर्ग में औसतन मौजूद sats की तुलना में दस गुना sats खर्च हुए। इसका मतलब यह नहीं कि हर कॉइन दस बार स्थानांतरित हुआ।"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 337,
-   "problem": "“तेज़ी से स्थानांतरित होते हैं” can be read as faster completion of individual transfers rather than a higher spending rate.",
-   "fix": "[बड़े bitcoin कॉइन के खर्च होने की दर ज़्यादा है, लेकिन अंतर घटा है]"
+   "segment": 316,
+   "problem": "In “शुल्क दरें sats प्रति वर्चुअल बाइट में हैं, जो ब्लॉक जगह की एक इकाई है,” the relative clause can attach to the entire fee-rate unit. A virtual byte measures block space; sats per virtual byte measures the fee rate.",
+   "fix": "शुल्क दरें sats प्रति वर्चुअल बाइट में मापी जाती हैं। वर्चुअल बाइट ब्लॉक में जगह मापने की एक इकाई है।"
   }
  ],
  "could_not_verify": [
-  "The contents of linked studies and registry entries, and the behavior of links and controls on the live page, cannot be verified from the supplied segments."
+  "Whether the Hindi accessibility labels provided as separate attribute segments are applied on the rendered page."
  ],
  "responses": {}
 }
