@@ -1,0 +1,57 @@
+{
+ "page": "/subscribe/",
+ "lang": "hi",
+ "translation_sha256": "348fc415c54468490d3e0c2ca96682aad18b8920a8e6fa155da67821427b4d17",
+ "source_sha256": "3998a0a7b9e3fb4e8748592e6c0d7339c930b961dd5d846eddc89956b0d30e66",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 23583,
+ "tokens_in": 5493,
+ "tokens_out": 1436,
+ "cost_usd": 0.0127,
+ "usage": {
+  "prompt_tokens": 5493,
+  "completion_tokens": 1436,
+  "total_tokens": 6929,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1016,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish correction notices from the weekly email, preserve the scope of the Buttondown privacy disclosure, and make clear that the published text is what the AI-generated voice reads.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“साथ में किसी भी सुधार की सूचना” can read as saying that correction notices come with the weekly email and are therefore sent only in weeks with a new publication. The English applies that condition to the weekly email, not to correction notices.",
+   "fix": "जिस हफ़्ते कोई नया प्रकाशन होता है, सिर्फ़ उसी हफ़्ते एक ईमेल भेजते हैं। इसके अलावा, किसी भी सुधार की सूचना देते हैं।"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "In “केवल हमारी ओर से अपडेट भेजने के लिए प्रोसेस करता है”, “हमारी ओर से” can modify only the sending of updates. The English explicitly says that Buttondown processes the addresses solely on the publisher’s behalf.",
+   "fix": "अपडेट भेजने के लिए Buttondown इन ईमेल पतों को प्रोसेस करता है, और यह काम वह केवल हमारी ओर से करता है।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“उसके प्रकाशित पाठ से AI द्वारा बनाई गई आवाज़” can read as saying that the voice is generated from the published text. The English says that the published text is read aloud in an AI-generated voice.",
+   "fix": "हर प्रकाशन का प्रकाशित पाठ AI द्वारा बनाई गई आवाज़ में पढ़कर सुनाया जाता है। <a href=\"/podcast/\">पॉडकास्ट के बारे में</a>।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

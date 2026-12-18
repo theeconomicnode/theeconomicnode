@@ -1,0 +1,64 @@
+{
+ "page": "/subscribe/",
+ "lang": "tr",
+ "translation_sha256": "4d7d33a0b5c479fb963d1f6caa9af1cccfd5b5fa07ec6cdf485be7a6fbf33eb8",
+ "source_sha256": "3998a0a7b9e3fb4e8748592e6c0d7339c930b961dd5d846eddc89956b0d30e66",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 22113,
+ "tokens_in": 5508,
+ "tokens_out": 1441,
+ "cost_usd": 0.0127,
+ "usage": {
+  "prompt_tokens": 5508,
+  "completion_tokens": 1441,
+  "total_tokens": 6949,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 985,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish should make clear that each study must pass its own checks, that subscribers are notified when a study is published and about every correction, and that the social media summary is a series of posts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "In “Bir çalışmayı, kontrollerinden geçtikten sonra yayımlarız,” the implied subject of “geçtikten sonra” can be read as “we.” The English makes the study’s passing its checks the condition for publication.",
+   "fix": "Bir çalışmayı ancak o çalışma kendi kontrollerinden geçtikten sonra yayımlarız."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Bunun ne zaman olduğunu öğrenmenin yolları” sounds like ways to look up when publication took place, rather than ways to hear about a study when it is published.",
+   "fix": "Bir çalışma yayımlandığında bundan haberdar olmanın yolları şunlardır."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Ayrıca varsa bir düzeltme bildirimi” can be read as offering a single correction notice alongside the weekly email. The English promises notice of every correction, in addition to the email sent in weeks with a new publication.",
+   "fix": "Yalnızca yeni bir yayının olduğu haftalarda haftada bir e-posta göndeririz. Ayrıca her düzeltme için bildirim göndeririz."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“İş parçacığı” is the computing term for a thread, not a series of social media posts.",
+   "fix": "Yayımlanan her çalışma, çalışmanın tam metnine, yöntemlerine ve verilerine bağlantı içeren kısa bir gönderi dizisinde özetlenir."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
