@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "Bạn muốn tự xem các con số đằng sau một nghiên cứu, hoặc thử một câu hỏi của riêng mình? Mỗi nghiên cứu chúng tôi công bố đều kèm theo dữ liệu của nó, được dùng tự do cho mọi mục đích. Ghi chú này chỉ cách tải dữ liệu, cách dựng lại một phát hiện đã công bố bằng vài dòng mã và cách đi xa hơn, lấy nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> của chúng tôi làm ví dụ. Mọi công cụ được nêu đều miễn phí và mã nguồn mở (Python, DuckDB và R), và mỗi ví dụ đã được chạy trên tệp đã công bố."
+   "tr": "Bạn muốn tự xem các con số đằng sau một nghiên cứu, hoặc thử một câu hỏi của riêng mình? Mỗi nghiên cứu chúng tôi công bố đều kèm theo dữ liệu của nó, được dùng tự do cho mọi mục đích. Ghi chú này chỉ cách đọc dữ liệu vào công cụ phân tích, cách dựng lại một phát hiện đã công bố bằng vài dòng mã và cách đi xa hơn, lấy nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] của chúng tôi làm ví dụ. Mọi công cụ được nêu đều miễn phí và mã nguồn mở (Python, DuckDB và R), và mỗi ví dụ đã được chạy trên tệp đã công bố."
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
-   "tr": "Dữ liệu của mỗi nghiên cứu nằm ở một địa chỉ cố định, có phiên bản: <code>/data/&lt;study&gt;/v1/</code>. Với <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, thư mục đó chứa:"
+   "tr": "Dữ liệu của mỗi nghiên cứu nằm ở một địa chỉ cố định, có phiên bản: <code>/data/&lt;study&gt;/v1/</code>. Với <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?], thư mục đó chứa:"
   },
   {
    "kind": "text",
@@ -85,17 +85,17 @@
   {
    "kind": "text",
    "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
-   "tr": "Bảng đếm các output giao dịch theo từng ngày UTC, theo dạng giao dịch (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) và theo nhóm quy mô tính bằng đô la (<code>small</code>: dưới 100 $, <code>mid</code>, <code>large</code>: trên 10.000 $). Mỗi hàng chứa số đếm chứ không phải tỷ trọng, nên tỷ trọng được tính bằng cách cộng các số đếm rồi mới chia. Có hai cột cần lưu ý:"
+   "tr": "Bảng đếm các đầu ra (output) của giao dịch theo từng ngày UTC, theo dạng giao dịch (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) và theo nhóm quy mô tính bằng đô la (<code>small</code>: dưới 100 $, <code>mid</code>, <code>large</code>: trên 10.000 $). Mỗi hàng chứa số đếm chứ không phải tỷ trọng, nên tỷ trọng được tính bằng cách cộng các số đếm rồi mới chia. Có hai cột cần lưu ý:"
   },
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "Các cột <code>btc_round_*</code> loại trừ nhau: một output chỉ được đếm một lần, ở đơn vị tròn lớn nhất của nó. \"Bội số của 10.000 sats\" là tổng các cột từ 10.000 trở lên; \"bội số của 1.000 sats\" cộng thêm <code>btc_round_1000</code>."
+   "tr": "Các cột <code>btc_round_*</code> loại trừ nhau: mỗi đầu ra chỉ được đếm một lần, ở cột ứng với đơn vị tròn lớn nhất mà số tiền của đầu ra đó là bội số của nó. \"Bội số của 10.000 sats\" là tổng các cột từ 10.000 trở lên; \"bội số của 1.000 sats\" cộng thêm <code>btc_round_1000</code>."
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "Độ tròn theo đô la được hiệu chỉnh cho yếu tố ngẫu nhiên: tỷ trọng ròng là <code>(usd_near − usd_bg / 2) / n</code>, vì một số khoản tiền tình cờ rơi gần một mức đô la tròn."
+   "tr": "Tỷ trọng các số tiền gần một mức tròn tính bằng đô la được hiệu chỉnh để trừ phần do ngẫu nhiên: tỷ trọng ròng là <code>(usd_near − usd_bg / 2) / n</code>, vì một số khoản tiền tình cờ rơi gần một mức đô la tròn."
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "Phát hiện F1 của nghiên cứu viết: \"Trong số các output nhỏ (dưới 100 $) thuộc giao dịch đơn giản năm 2025, 3,9% tròn theo đô la (sau khi trừ yếu tố ngẫu nhiên) và 2,0% tròn theo 10.000 sats.\" Phát hiện N1 bổ sung rằng 5,6% là bội số của 1.000 sats. Mỗi ví dụ dưới đây tái tạo đủ cả ba con số."
+   "tr": "Phát hiện F1 của nghiên cứu viết: \"Trong số các đầu ra nhỏ (dưới 100 $) thuộc giao dịch đơn giản năm 2025, 3,9% tròn theo đô la (sau khi trừ yếu tố ngẫu nhiên) và 2,0% có số tiền là bội số của 10.000 sats.\" Phát hiện N1 bổ sung rằng 5,6% là bội số của 1.000 sats. Mỗi ví dụ dưới đây tái tạo đủ cả ba con số."
   },
   {
    "kind": "text",
@@ -160,7 +160,7 @@
   {
    "kind": "text",
    "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
-   "tr": "Nếu bạn thích dùng notebook, toàn bộ phần tái tạo của nghiên cứu cũng được công bố dưới dạng notebook <a href=\"https://jupyter.org/\">Jupyter</a>, có liên kết trong README của bộ dữ liệu. README cũng có các lệnh nhập một dòng cho bảng tính."
+   "tr": "Nếu bạn thích dùng notebook, bản tái lập đầy đủ của nghiên cứu cũng được công bố dưới dạng notebook <a href=\"https://jupyter.org/\">Jupyter</a>, có liên kết trong README của bộ dữ liệu. README cũng có các lệnh chỉ gồm một dòng để nhập dữ liệu vào bảng tính."
   },
   {
    "kind": "text",
@@ -170,7 +170,7 @@
   {
    "kind": "text",
    "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Khi con số đã công bố khớp, hãy mỗi lần chỉ đổi một thứ. Thay <code>year(day) = 2025</code> bằng <code>GROUP BY year(day)</code> để có chuỗi theo năm. Đổi <code>size</code> thành <code>large</code> để thấy mô hình ngược lại ở các output lớn (phát hiện F4). Đổi <code>shape</code> thành <code>batch</code> để xem các giao dịch gộp khác thế nào (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">khi một giao dịch không phải là thanh toán</a> giải thích vì sao điều đó quan trọng)."
+   "tr": "Khi con số đã công bố khớp, hãy mỗi lần chỉ đổi một thứ. Thay <code>year(day) = 2025</code> bằng <code>GROUP BY year(day)</code> để có chuỗi theo năm. Đổi <code>size</code> thành <code>large</code> để thấy mô hình ngược lại ở các đầu ra lớn (phát hiện F4). Đổi <code>shape</code> thành <code>batch</code> để xem các giao dịch gộp khác thế nào (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [khi một giao dịch không phải là thanh toán] giải thích vì sao điều đó quan trọng)."
   },
   {
    "kind": "text",
@@ -180,12 +180,12 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>Một lát cắt mới mang tính khám phá.</b> Các kiểm định của nghiên cứu được cố định trước lượt chạy xác nhận. Một phép so sánh bạn chọn sau khi đã thấy dữ liệu là một quan sát mới, không phải phát hiện đã xác nhận, và nên được mô tả đúng như vậy. Các quy tắc quyết định của chính nghiên cứu, chẳng hạn quy tắc xác định năm đô la lần đầu dẫn đầu, nằm trong giao thức của nó."
+   "tr": "<b>Một lát cắt mới mang tính khám phá.</b> Các kiểm định của nghiên cứu được cố định trước lượt chạy xác nhận. Một phép so sánh bạn chọn sau khi đã thấy dữ liệu là một quan sát mới, không phải phát hiện đã xác nhận, và nên được mô tả đúng như vậy. Các quy tắc quyết định của chính nghiên cứu, chẳng hạn quy tắc xác định năm đầu tiên mà độ tròn theo đô la dẫn đầu, nằm trong giao thức của nó."
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Các hạn chế đi cùng dữ liệu.</b> Bảng đếm các output, gồm cả tiền thừa, định giá chúng theo giá đóng cửa hằng ngày và không thấy được các thanh toán qua Lightning hay lưu ký. Mọi hạn chế trong mục \"What it doesn't show\" của nghiên cứu đều áp dụng cho bất cứ thứ gì bạn xây từ bảng này."
+   "tr": "<b>Các hạn chế đi cùng dữ liệu.</b> Bảng đếm các đầu ra, kể cả các đầu ra trả lại tiền thừa, định giá chúng theo giá đóng cửa hằng ngày và không quan sát được các khoản thanh toán qua Lightning hoặc qua dịch vụ lưu ký. Mọi hạn chế trong mục \"What it doesn't show\" của nghiên cứu đều áp dụng cho bất cứ thứ gì bạn xây từ bảng này."
   },
   {
    "kind": "text",
@@ -245,7 +245,7 @@
   {
    "kind": "text",
    "en": "Index",
-   "tr": "Mục lục"
+   "tr": "Danh mục"
   },
   {
    "kind": "text",
@@ -260,7 +260,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Tự khám phá dữ liệu của chúng tôi bằng các công cụ miễn phí]. Methods note [Ghi chú phương pháp]. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }

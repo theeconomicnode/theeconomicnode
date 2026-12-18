@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "किसी अध्ययन के पीछे की संख्याएँ खुद देखना चाहते हैं, या अपना कोई सवाल आज़माना चाहते हैं? हम जो भी अध्ययन प्रकाशित करते हैं, उसके साथ उसका डेटा आता है, जिसे किसी भी उद्देश्य के लिए मुफ़्त में इस्तेमाल किया जा सकता है। यह नोट दिखाता है कि उसे कैसे लोड करें, प्रकाशित निष्कर्ष को कुछ पंक्तियों में कैसे दोबारा बनाएँ और काम को आगे कैसे बढ़ाएँ। उदाहरण के लिए हमारा अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> लिया गया है। यहाँ दिखाए गए सभी टूल मुफ़्त और ओपन सोर्स हैं (Python, DuckDB और R), और हर उदाहरण प्रकाशित फ़ाइल पर चलाकर देखा गया है।"
+   "tr": "किसी अध्ययन के पीछे की संख्याएँ खुद देखना चाहते हैं, या अपना कोई सवाल आज़माना चाहते हैं? हम जो भी अध्ययन प्रकाशित करते हैं, उसके साथ उसका डेटा आता है, जिसे किसी भी उद्देश्य के लिए मुफ़्त में इस्तेमाल किया जा सकता है। यह नोट दिखाता है कि उसे कैसे लोड करें, प्रकाशित निष्कर्ष को कुछ पंक्तियों में कैसे दोबारा बनाएँ और काम को आगे कैसे बढ़ाएँ। उदाहरण के लिए हमारा अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई बिटकॉइन में कीमतें तय करता है?] लिया गया है। यहाँ दिखाए गए सभी टूल मुफ़्त और ओपन सोर्स हैं (Python, DuckDB और R), और हर उदाहरण प्रकाशित फ़ाइल पर चलाकर देखा गया है।"
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
-   "tr": "हर अध्ययन का डेटा एक स्थिर, संस्करणबद्ध पते पर रहता है: <code>/data/&lt;study&gt;/v1/</code>। <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> के लिए उस फ़ोल्डर में ये हैं:"
+   "tr": "हर अध्ययन का डेटा एक स्थिर, संस्करणबद्ध पते पर रहता है: <code>/data/&lt;study&gt;/v1/</code>। <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई बिटकॉइन में कीमतें तय करता है?] के लिए उस फ़ोल्डर में ये हैं:"
   },
   {
    "kind": "text",
@@ -85,17 +85,17 @@
   {
    "kind": "text",
    "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
-   "tr": "तालिका प्रति UTC दिन ट्रांज़ैक्शन आउटपुट गिनती है, साथ में लेनदेन का स्वरूप (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) और डॉलर आकार वर्ग (<code>small</code>: $100 से कम, <code>mid</code>, <code>large</code>: $10,000 से अधिक) भी। हर पंक्ति में गिनतियाँ हैं, हिस्सेदारियाँ नहीं, इसलिए हिस्सेदारी गिनतियों को जोड़कर और फिर भाग देकर निकाली जाती है। दो कॉलमों में सावधानी चाहिए:"
+   "tr": "तालिका में UTC दिन, लेनदेन के स्वरूप (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) और डॉलर में राशि के वर्ग (<code>small</code>: $100 से कम, <code>mid</code>, <code>large</code>: $10,000 से अधिक) के हर संयोजन के लिए लेनदेन के आउटपुट की गिनती दी गई है। हर पंक्ति में गिनतियाँ हैं, हिस्सेदारियाँ नहीं, इसलिए हिस्सेदारी गिनतियों को जोड़कर और फिर भाग देकर निकाली जाती है। दो कॉलमों में सावधानी चाहिए:"
   },
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "<code>btc_round_*</code> कॉलम परस्पर अपवर्जी हैं: एक आउटपुट केवल एक बार गिना जाता है, अपनी सबसे बड़ी गोल इकाई पर। \"10,000 sats का गुणज\" 10,000 और उससे ऊपर के कॉलमों का योग है; \"1,000 sats का गुणज\" उसमें <code>btc_round_1000</code> जोड़ता है।"
+   "tr": "<code>btc_round_*</code> कॉलम परस्पर अपवर्जी हैं: हर आउटपुट केवल एक बार गिना जाता है, उस सबसे बड़ी गोल इकाई वाले कॉलम में जिससे उसकी राशि बिना शेष के विभाजित होती है। \"10,000 sats का गुणज\" 10,000 और उससे ऊपर के कॉलमों का योग है; \"1,000 sats का गुणज\" उसमें <code>btc_round_1000</code> जोड़ता है।"
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "डॉलर की गोलाई संयोग के लिए सुधारी जाती है: शुद्ध हिस्सेदारी <code>(usd_near − usd_bg / 2) / n</code> है, क्योंकि कुछ राशियाँ संयोग से किसी गोल डॉलर आँकड़े के पास आ पड़ती हैं।"
+   "tr": "डॉलर में गोल राशि वाले आउटपुट की हिस्सेदारी निकालते समय संयोग का असर घटाया जाता है: शुद्ध हिस्सेदारी <code>(usd_near − usd_bg / 2) / n</code> है, क्योंकि कुछ राशियाँ संयोग से किसी गोल डॉलर आँकड़े के पास आ पड़ती हैं।"
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "अध्ययन का निष्कर्ष F1 कहता है: \"2025 में सरल ट्रांज़ैक्शन के छोटे आउटपुट (100 डॉलर से कम) में से 3.9% डॉलर के हिसाब से गोल थे (संयोग घटाकर) और 2.0% 10,000 sats पर गोल थे।\" निष्कर्ष N1 जोड़ता है कि 5.6% 1,000 sats के गुणज थे। नीचे का हर उदाहरण तीनों संख्याएँ दोबारा निकालता है।"
+   "tr": "अध्ययन का निष्कर्ष F1 कहता है: \"2025 में सरल लेनदेन के छोटे आउटपुट (100 डॉलर से कम) में से, डॉलर में गोल राशि वाले आउटपुट की हिस्सेदारी संयोग का असर घटाने पर 3.9% थी और 2.0% आउटपुट की राशियाँ 10,000 sats के गुणज थीं।\" निष्कर्ष N1 जोड़ता है कि 5.6% 1,000 sats के गुणज थे। नीचे का हर उदाहरण तीनों संख्याएँ दोबारा निकालता है।"
   },
   {
    "kind": "text",
@@ -170,7 +170,7 @@
   {
    "kind": "text",
    "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "जब प्रकाशित संख्या मेल खा जाए, तो एक बार में एक ही चीज़ बदलें। वार्षिक शृंखला पाने के लिए <code>year(day) = 2025</code> की जगह <code>GROUP BY year(day)</code> रखें। बड़े आउटपुट में उलटा पैटर्न देखने के लिए <code>size</code> को <code>large</code> करें (निष्कर्ष F4)। बैच ट्रांज़ैक्शन कैसे अलग हैं, यह देखने के लिए <code>shape</code> को <code>batch</code> करें (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">जब कोई ट्रांज़ैक्शन भुगतान नहीं होता</a> समझाता है कि यह क्यों मायने रखता है)।"
+   "tr": "जब प्रकाशित संख्या मेल खा जाए, तो एक बार में एक ही चीज़ बदलें। वार्षिक शृंखला पाने के लिए <code>year(day) = 2025</code> की जगह <code>GROUP BY year(day)</code> रखें। बड़े आउटपुट में उलटा पैटर्न देखने के लिए <code>size</code> को <code>large</code> करें (निष्कर्ष F4)। बैच किए गए लेनदेन कैसे अलग हैं, यह देखने के लिए <code>shape</code> को <code>batch</code> करें (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [जब कोई लेनदेन भुगतान नहीं होता] समझाता है कि यह क्यों मायने रखता है)।"
   },
   {
    "kind": "text",
@@ -180,12 +180,12 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>नया कट अन्वेषणात्मक होता है।</b> अध्ययन के परीक्षण पुष्टि वाले रन से पहले तय किए गए थे। डेटा देखने के बाद आप जो तुलना चुनते हैं, वह एक नया अवलोकन है, पुष्ट निष्कर्ष नहीं, और उसे वैसा ही बताया जाना चाहिए। अध्ययन के अपने निर्णय-नियम, जैसे उस वर्ष का नियम जिसमें डॉलर पहली बार आगे निकलता है, उसके प्रोटोकॉल में हैं।"
+   "tr": "<b>डेटा को नए तरीके से बाँटकर किया गया विश्लेषण अन्वेषणात्मक होता है।</b> अध्ययन के परीक्षण पुष्टि वाले रन से पहले तय किए गए थे। डेटा देखने के बाद आप जो तुलना चुनते हैं, वह एक नया अवलोकन है, पुष्ट निष्कर्ष नहीं, और उसे वैसा ही बताया जाना चाहिए। अध्ययन के अपने निर्णय-नियम, जैसे उस पहले वर्ष की पहचान करने का नियम जिसमें डॉलर आगे निकलता है, उसके प्रोटोकॉल में हैं।"
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>सीमाएँ डेटा के साथ चलती हैं।</b> तालिका आउटपुट गिनती है, चेंज सहित, उन्हें दैनिक समापन मूल्य पर आँकती है, और Lightning या कस्टोडियल भुगतान नहीं देख सकती। अध्ययन के \"What it doesn't show\" खंड की हर सीमा उस हर चीज़ पर लागू होती है जो आप इससे बनाते हैं।"
+   "tr": "<b>सीमाएँ डेटा के साथ चलती हैं।</b> तालिका आउटपुट गिनती है, जिनमें भेजने वाले को बाकी राशि लौटाने वाले (चेंज) आउटपुट भी शामिल हैं, उन्हें दैनिक समापन मूल्य पर आँकती है, और Lightning या कस्टोडियल सेवाओं के ज़रिए किए गए भुगतान नहीं देख सकती। अध्ययन के \"What it doesn't show\" खंड की हर सीमा उस हर चीज़ पर लागू होती है जो आप इससे बनाते हैं।"
   },
   {
    "kind": "text",
@@ -260,7 +260,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [हमारे डेटा को मुफ़्त टूल से खुद खंगालें]. Methods note [पद्धति नोट]. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }
