@@ -1,143 +1,120 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "tr",
- "translation_sha256": "40c1a65c6e3650ddc5cddc5a6ed07ac86a188b9ca246334958334928977d5bc7",
+ "translation_sha256": "8c9bdd43998a72cee0157b14d23e7ffe944ac334c2b917cf545a2d0b26358109",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33648,
- "tokens_in": 8321,
- "tokens_out": 6111,
- "cost_usd": 0.0389,
+ "bytes_sent": 33920,
+ "tokens_in": 8383,
+ "tokens_out": 5692,
+ "cost_usd": 0.0368,
  "usage": {
-  "prompt_tokens": 8321,
-  "completion_tokens": 6111,
-  "total_tokens": 14432,
+  "prompt_tokens": 8383,
+  "completion_tokens": 5692,
+  "total_tokens": 14075,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3788,
+   "reasoning_tokens": 4161,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish economic importance from statistical detectability, identify what the reported ratios measure, and state the limits of what a test can establish.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the distinction between statistical detectability and economic importance and make clear what the ratios in the worked example measure.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Veriden önce” does not say that the choices are made before the researchers see the data. “Testin saptayabileceğini” leaves out what the test can detect.",
-   "fix": "İstatistiksel olarak gerçek bir sonuç neden tek başına yeterli değildir: Çalışmalarımız, verileri görmeden önce önemli olacak en küçük etkiyi ve testin neyi saptayabileceğini nasıl belirliyor?"
+   "problem": "“Gerçek bir istatistiksel sonuç” describes a genuine statistical result. The English says the result is real in the statistical sense, which is not enough by itself.",
+   "fix": "Bir sonucun istatistiksel olarak gerçek olması neden tek başına yeterli değildir: çalışmalarımız, verileri görmeden önce önemli sayılacak en küçük etkiyi ve testin neyi saptayabileceğini nasıl belirler?"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Bitcoin'i herkesin anlama biçimini” changes how a reader should understand Bitcoin into how everyone actually understands it.",
-   "fix": "Farkın, Bitcoin'i nasıl anlamamız gerektiğini değiştirecek kadar büyük olup olmadığını söylemez."
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Çoğu zaman” suggests that this is true most of the time. “Often” does not make a majority claim.",
+   "fix": "Sıklıkla, elimizdeki veriler bir örneklem değildir."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Anladığımız şeyi ... iyileştirmeli” says to improve the thing understood, not our understanding. “Belirgin biçimde” stresses how noticeable the contribution is, rather than whether it is substantive.",
-   "fix": "Sonuç, anlayışımızı kayda değer ölçüde geliştirmeli ya da neyi anlamadığımızı ortaya koyarak kayda değer bir katkı sağlamalıdır (<a href=\"/methods/\">yöntemlerimiz nasıl işliyor</a>)."
+   "segment": 13,
+   "problem": "The construction “Bunun altında, ... değiştirmeyeceği büyüklük” makes the defining relationship hard to parse: it is the result whose effect size falls below the threshold that would not change the description.",
+   "fix": "Etki büyüklüğü bu eşiğin altında kalıyorsa, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun okurun söz konusu davranışı nasıl betimlemesi gerektiğini değiştirmez."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "“İstatistiksel gücü ne olursa olsun” can be read as referring to statistical power, a technical property of the test. The English says the threshold applies regardless of the strength of the statistical evidence for the result.",
-   "fix": "Etki bu büyüklüğün altında kaldığında, sonucu destekleyen istatistiksel kanıt ne kadar güçlü olursa olsun, sonuç bir okurun davranışı nasıl betimlemesi gerektiğini değiştirmez."
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Test test, uygun olan terimlerle” is a calque that obscures the instruction: detection capability is reported separately for each test, in the form appropriate to that test.",
+   "fix": "Saptama kapasitesi tasarıma ve sonuca bağlıdır; bu nedenle çalışmalar arasında karşılaştırılabilir tek bir eşik olarak değil, her test için ayrı ayrı ve o teste uygun biçimde (bir aralık, bir sınır ya da daha önce gözlemlenmiş etkilerin büyüklüğü olarak) belirtilir."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“Var olmadığının kanıtı” can be read as proof of absence. The limitation is stronger: if the test cannot detect the economically meaningful effect, non-detection cannot even be taken as evidence in favor of absence.",
-   "fix": "Bir test ekonomik olarak anlamlı etkiyi saptayamıyorsa, etkinin saptanamaması, o etkinin yokluğu lehine bir gösterge olarak yorumlanamaz."
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Çalışılmış bir örnek” reads as an example that has been studied rather than an example showing how the rule is applied.",
+   "fix": "Uygulamalı bir örnek: coin büyüklüğü ve devir hızı"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 15,
-   "problem": "The citation gives “Does anyone price in bitcoin?” without the required bracketed Turkish title, leaving the subject of the cited protocol untranslated.",
-   "fix": "Bu tarihten önce dondurulan protokoller, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Fiyatları bitcoin cinsinden belirleyen var mı?] çalışmasının protokolü de dahil olmak üzere, bu iki sayıyı belirtmiyordu."
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Hem büyüklük farkı hem de dönemler arasındaki değişim için 2 katı” can make the factor of 2 refer to the sizes of the coins themselves. The example applies it to the turnover gap between size groups and to the change in that gap across periods.",
+   "fix": "Dönem testi, hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için ekonomik olarak anlamlı en küçük etkiyi <b>2 kat</b> olarak belirledi."
   },
   {
    "id": "F7",
-   "severity": "critical",
+   "severity": "major",
    "segment": 17,
-   "problem": "“Üç dönemde ... değişip değişmediğini” can suggest changes within each period rather than across periods. “Büyüklük farkı” and “coin büyüklüğü davranışı” obscure that the comparison is of turnover rates across coin-size groups, not of coin sizes themselves. The cited title also lacks its required bracketed translation.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bu hızın 2014–19, 2020–22 ve 2023–25 dönemleri arasında değişip değişmediğini soruyor. Dönem testi, hem coin büyüklüğü grupları arasındaki devir hızı farkı hem de bu farkın dönemler arasındaki değişimi için ekonomik olarak anlamlı etki eşiğini <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: Daha küçük farklar, bir okurun coin'lerin büyüklüğe göre harcanma örüntüsünü nasıl betimlemesi gerektiğini değiştirmezdi."
+   "problem": "“Coin büyüklüğü davranışı” reads as the behavior of coin size itself, rather than how spending behavior varies with coin size.",
+   "fix": "Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, okurun coin büyüklüğü ile harcanma hızı arasındaki ilişkiyi nasıl betimlemesi gerektiğini değiştirmezdi."
   },
   {
    "id": "F8",
    "severity": "critical",
    "segment": 19,
-   "problem": "“Coin büyüklükleri arasındaki ... oran” reads as a ratio of coin sizes rather than of turnover rates for the largest and smallest groups. “En yüksek ve en düşük dönem” does not say what is highest or lowest, and “Fark 8,3” can be read as subtraction rather than a factor.",
-   "fix": "<b>Eşiğin açıkça üstünde.</b> Modelden elde edilen, en büyük ve en küçük coin'lerin devir hızları arasındaki oran 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Testte, aralığın alt ucuna bakılarak en yüksek dönem oranının en düşük dönem oranının en az 2 katı olup olmadığı değerlendirildi. En yüksek oranın en düşük orana oranı 8,3'tü; aralık 5,9 ile 11,3 arasındaydı. Aralığın alt ucu bile 2'nin çok üzerinde; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, ekonomik olarak anlamlı bir sonuçtur."
+   "problem": "“En büyük ve en küçük coin büyüklükleri arasında ... oran” reads as a ratio of coin sizes. The English is elliptical, but the preceding context identifies a ratio of turnover rates. Likewise, “en az 2 katı kadar farklı” does not clearly say that the highest period's ratio must be at least twice the lowest period's ratio.",
+   "fix": "Modele göre en büyük coin'lerin devir hızının en küçük coin'lerin devir hızına oranı 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, en yüksek dönem oranının en düşük dönem oranının en az 2 katı olup olmadığını aralığın alt ucuna göre değerlendirdi. En yüksek dönem oranı en düşük dönem oranının 8,3 katıydı; bu karşılaştırma için aralık 5,9 ile 11,3 arasındaydı."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 20,
-   "problem": "“10.000 BTC veya daha fazlasıyla oluşturulanları” can mean the coins were created using that amount. The cutoff refers to the amount held in each coin at creation.",
-   "fix": "İkinci bir test, en büyük coin'leri (oluşturuldukları andaki tutarı 10.000 BTC veya daha fazla olanları) çıkarmanın 2020–22'de 100+ BTC'lik coin'lerin devir hızını en az yarı yarıya düşürüp düşürmeyeceğini sordu."
+   "segment": 19,
+   "problem": "“Anlamlı bir sonuç” can be read as statistically significant. The conclusion is that the narrowing is economically meaningful, not merely detectable.",
+   "fix": "Aralığın alt ucu bile 2'nin çok üzerindedir; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, ekonomik açıdan da anlamlı bir sonuçtur."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Ayırt edilemedi” suggests a failure to distinguish between things. The heading is about not being able to determine whether the effect exists.",
-   "fix": "Saptama: \"hiçbir şey bulunamadı\" ne zaman \"belirlenemedi\" demektir"
+   "segment": 22,
+   "problem": "“Sıfır sonuç” omits the glossary's “(null)” and can be read as a measured effect of zero—the very interpretation the rule rules out.",
+   "fix": "Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 22,
-   "problem": "“Onu yok saymak” means disregarding something, not concluding that it is absent. “Ayırt edilemedi” similarly obscures the reporting rule: the result leaves the existence of the effect undetermined.",
-   "fix": "İkinci sayı başka bir hataya karşı korur: Test bir etkiyi saptayamayacak kadar zayıf olduğu için o etkinin var olmadığı sonucuna varmak. Kuralımız şudur: Test önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
+   "segment": 24,
+   "problem": "“Yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları” obscures both the range and what the ratios measure. “2 katını” leaves the reference unstated: the observed ratios far exceeded the factor-of-2 threshold.",
+   "fix": "Protokol, keşif aşamasında gözlenen etkilerin (yaklaşık 8'den 100'ün üzerine kadar uzanan, farklı coin büyüklükleri arasındaki devir hızı oranlarının) 2 katlık eşiği çok aştığını belirtir."
   },
   {
    "id": "F12",
-   "severity": "critical",
+   "severity": "major",
    "segment": 24,
-   "problem": "“Büyüklük oranları” can be read as ratios of coin sizes, and “2 katını” fails to identify the factor-of-2 threshold. “Bir başarısızlık” can also suggest a procedural failure; the point is that a test that did not yield the expected result would still be informative.",
-   "fix": "Protokol, keşif sırasında görülen etkilerin (coin büyüklüğüne göre karşılaştırılan devir hızı oranları yaklaşık 8'den 100'ün üzerine kadar uzanıyordu) 2 kat eşiğini çok aştığını, dolayısıyla test beklenen sonucu vermeseydi bunun bilgi sağlayacağını belirtir."
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Stoku kesin değil, sınırlıdır” can mean the supply is limited. The methodological limitation is that the stock is known only within numerical bounds, not as an exact figure.",
-   "fix": "Bu çalışmada en büyük coin'lerin stokunun kesin miktarı değil, yalnızca alt ve üst sınırları bilinir. Bu nedenle testin sonucu bu sınırlar esas alınarak belirlendi ve protokole önceden olası bir sonuç olarak \"sınırlara dayanarak karar verilemedi\" yazıldı. Sınırlar arasında kalan bir sonuç hakkında zorla hüküm verilmez; sonuç, \"karar verilemedi\" olarak bildirilir."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“Yargı kararları” normally means court rulings in Turkish. The English says that the thresholds are chosen in advance using judgment and that a different choice can be reasonable.",
-   "fix": "Eşikler evrensel sabitler değildir; önceden yapılan bir değerlendirmeyle belirlenir ve bir okurun farklı bir eşiği tercih etmesi de makul olabilir."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“Her yayımla birlikte ... listelenir” can be read as saying the note is listed again each time something is published. The English places this note in the register alongside the other publications.",
-   "fix": "Bu not da diğer tüm yayınlar gibi <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir."
+   "problem": "“Bir başarısızlığın bilgi verici olacağı” can suggest a technical failure of the test. In context, the informative outcome is a test that runs but does not show the expected effect.",
+   "fix": "Bu nedenle, testin beklenen etkiyi göstermemesi de bilgi verici olurdu."
   }
  ],
- "could_not_verify": [
-  "The excerpt does not formally define the modeled quantity behind “fitted ratio” in segment 19 or “size ratios” in segment 24. The proposed wording identifies them as turnover-rate ratios based on the surrounding example."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

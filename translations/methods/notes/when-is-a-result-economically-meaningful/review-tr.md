@@ -1,44 +1,38 @@
 # Translation review: /tr/methods/notes/when-is-a-result-economically-meaningful/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `40c1a65c6e3650ddc5cddc5a6ed07ac86a188b9ca246334958334928977d5bc7`; 8321 tokens in, 6111 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8c9bdd43998a72cee0157b14d23e7ffe944ac334c2b917cf545a2d0b26358109`; 8383 tokens in, 5692 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish economic importance from statistical detectability, identify what the reported ratios measure, and state the limits of what a test can establish.
+Only after the fixes below. The translation needs to preserve the distinction between statistical detectability and economic importance and make clear what the ratios in the worked example measure.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Veriden önce” does not say that the choices are made before the researchers see the data. “Testin saptayabileceğini” leaves out what the test can detect.  
-  Proposed fix: İstatistiksel olarak gerçek bir sonuç neden tek başına yeterli değildir: Çalışmalarımız, verileri görmeden önce önemli olacak en küçük etkiyi ve testin neyi saptayabileceğini nasıl belirliyor?
-- **F2** (major, segment 5): “Bitcoin'i herkesin anlama biçimini” changes how a reader should understand Bitcoin into how everyone actually understands it.  
-  Proposed fix: Farkın, Bitcoin'i nasıl anlamamız gerektiğini değiştirecek kadar büyük olup olmadığını söylemez.
-- **F3** (major, segment 10): “Anladığımız şeyi ... iyileştirmeli” says to improve the thing understood, not our understanding. “Belirgin biçimde” stresses how noticeable the contribution is, rather than whether it is substantive.  
-  Proposed fix: Sonuç, anlayışımızı kayda değer ölçüde geliştirmeli ya da neyi anlamadığımızı ortaya koyarak kayda değer bir katkı sağlamalıdır (<a href="/methods/">yöntemlerimiz nasıl işliyor</a>).
-- **F4** (critical, segment 13): “İstatistiksel gücü ne olursa olsun” can be read as referring to statistical power, a technical property of the test. The English says the threshold applies regardless of the strength of the statistical evidence for the result.  
-  Proposed fix: Etki bu büyüklüğün altında kaldığında, sonucu destekleyen istatistiksel kanıt ne kadar güçlü olursa olsun, sonuç bir okurun davranışı nasıl betimlemesi gerektiğini değiştirmez.
-- **F5** (critical, segment 14): “Var olmadığının kanıtı” can be read as proof of absence. The limitation is stronger: if the test cannot detect the economically meaningful effect, non-detection cannot even be taken as evidence in favor of absence.  
-  Proposed fix: Bir test ekonomik olarak anlamlı etkiyi saptayamıyorsa, etkinin saptanamaması, o etkinin yokluğu lehine bir gösterge olarak yorumlanamaz.
-- **F6** (major, segment 15): The citation gives “Does anyone price in bitcoin?” without the required bracketed Turkish title, leaving the subject of the cited protocol untranslated.  
-  Proposed fix: Bu tarihten önce dondurulan protokoller, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [Fiyatları bitcoin cinsinden belirleyen var mı?] çalışmasının protokolü de dahil olmak üzere, bu iki sayıyı belirtmiyordu.
-- **F7** (critical, segment 17): “Üç dönemde ... değişip değişmediğini” can suggest changes within each period rather than across periods. “Büyüklük farkı” and “coin büyüklüğü davranışı” obscure that the comparison is of turnover rates across coin-size groups, not of coin sizes themselves. The cited title also lacks its required bracketed translation.  
-  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bu hızın 2014–19, 2020–22 ve 2023–25 dönemleri arasında değişip değişmediğini soruyor. Dönem testi, hem coin büyüklüğü grupları arasındaki devir hızı farkı hem de bu farkın dönemler arasındaki değişimi için ekonomik olarak anlamlı etki eşiğini <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: Daha küçük farklar, bir okurun coin'lerin büyüklüğe göre harcanma örüntüsünü nasıl betimlemesi gerektiğini değiştirmezdi.
-- **F8** (critical, segment 19): “Coin büyüklükleri arasındaki ... oran” reads as a ratio of coin sizes rather than of turnover rates for the largest and smallest groups. “En yüksek ve en düşük dönem” does not say what is highest or lowest, and “Fark 8,3” can be read as subtraction rather than a factor.  
-  Proposed fix: <b>Eşiğin açıkça üstünde.</b> Modelden elde edilen, en büyük ve en küçük coin'lerin devir hızları arasındaki oran 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Testte, aralığın alt ucuna bakılarak en yüksek dönem oranının en düşük dönem oranının en az 2 katı olup olmadığı değerlendirildi. En yüksek oranın en düşük orana oranı 8,3'tü; aralık 5,9 ile 11,3 arasındaydı. Aralığın alt ucu bile 2'nin çok üzerinde; dolayısıyla "aradaki fark daraldı" yalnızca saptanabilir değil, ekonomik olarak anlamlı bir sonuçtur.
-- **F9** (critical, segment 20): “10.000 BTC veya daha fazlasıyla oluşturulanları” can mean the coins were created using that amount. The cutoff refers to the amount held in each coin at creation.  
-  Proposed fix: İkinci bir test, en büyük coin'leri (oluşturuldukları andaki tutarı 10.000 BTC veya daha fazla olanları) çıkarmanın 2020–22'de 100+ BTC'lik coin'lerin devir hızını en az yarı yarıya düşürüp düşürmeyeceğini sordu.
-- **F10** (major, segment 21): “Ayırt edilemedi” suggests a failure to distinguish between things. The heading is about not being able to determine whether the effect exists.  
-  Proposed fix: Saptama: "hiçbir şey bulunamadı" ne zaman "belirlenemedi" demektir
-- **F11** (critical, segment 22): “Onu yok saymak” means disregarding something, not concluding that it is absent. “Ayırt edilemedi” similarly obscures the reporting rule: the result leaves the existence of the effect undetermined.  
-  Proposed fix: İkinci sayı başka bir hataya karşı korur: Test bir etkiyi saptayamayacak kadar zayıf olduğu için o etkinin var olmadığı sonucuna varmak. Kuralımız şudur: Test önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman "etki yok" diye değil, "belirlenemedi" diye bildirilir.
-- **F12** (critical, segment 24): “Büyüklük oranları” can be read as ratios of coin sizes, and “2 katını” fails to identify the factor-of-2 threshold. “Bir başarısızlık” can also suggest a procedural failure; the point is that a test that did not yield the expected result would still be informative.  
-  Proposed fix: Protokol, keşif sırasında görülen etkilerin (coin büyüklüğüne göre karşılaştırılan devir hızı oranları yaklaşık 8'den 100'ün üzerine kadar uzanıyordu) 2 kat eşiğini çok aştığını, dolayısıyla test beklenen sonucu vermeseydi bunun bilgi sağlayacağını belirtir.
-- **F13** (critical, segment 25): “Stoku kesin değil, sınırlıdır” can mean the supply is limited. The methodological limitation is that the stock is known only within numerical bounds, not as an exact figure.  
-  Proposed fix: Bu çalışmada en büyük coin'lerin stokunun kesin miktarı değil, yalnızca alt ve üst sınırları bilinir. Bu nedenle testin sonucu bu sınırlar esas alınarak belirlendi ve protokole önceden olası bir sonuç olarak "sınırlara dayanarak karar verilemedi" yazıldı. Sınırlar arasında kalan bir sonuç hakkında zorla hüküm verilmez; sonuç, "karar verilemedi" olarak bildirilir.
-- **F14** (major, segment 29): “Yargı kararları” normally means court rulings in Turkish. The English says that the thresholds are chosen in advance using judgment and that a different choice can be reasonable.  
-  Proposed fix: Eşikler evrensel sabitler değildir; önceden yapılan bir değerlendirmeyle belirlenir ve bir okurun farklı bir eşiği tercih etmesi de makul olabilir.
-- **F15** (major, segment 40): “Her yayımla birlikte ... listelenir” can be read as saying the note is listed again each time something is published. The English places this note in the register alongside the other publications.  
-  Proposed fix: Bu not da diğer tüm yayınlar gibi <a href="/research/#methods-notes">araştırma kaydında</a> listelenir.
+- **F1** (major, segment 2): “Gerçek bir istatistiksel sonuç” describes a genuine statistical result. The English says the result is real in the statistical sense, which is not enough by itself.  
+  Proposed fix: Bir sonucun istatistiksel olarak gerçek olması neden tek başına yeterli değildir: çalışmalarımız, verileri görmeden önce önemli sayılacak en küçük etkiyi ve testin neyi saptayabileceğini nasıl belirler?
+- **F2** (critical, segment 9): “Çoğu zaman” suggests that this is true most of the time. “Often” does not make a majority claim.  
+  Proposed fix: Sıklıkla, elimizdeki veriler bir örneklem değildir.
+- **F3** (major, segment 13): The construction “Bunun altında, ... değiştirmeyeceği büyüklük” makes the defining relationship hard to parse: it is the result whose effect size falls below the threshold that would not change the description.  
+  Proposed fix: Etki büyüklüğü bu eşiğin altında kalıyorsa, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun okurun söz konusu davranışı nasıl betimlemesi gerektiğini değiştirmez.
+- **F4** (major, segment 14): “Test test, uygun olan terimlerle” is a calque that obscures the instruction: detection capability is reported separately for each test, in the form appropriate to that test.  
+  Proposed fix: Saptama kapasitesi tasarıma ve sonuca bağlıdır; bu nedenle çalışmalar arasında karşılaştırılabilir tek bir eşik olarak değil, her test için ayrı ayrı ve o teste uygun biçimde (bir aralık, bir sınır ya da daha önce gözlemlenmiş etkilerin büyüklüğü olarak) belirtilir.
+- **F5** (major, segment 16): “Çalışılmış bir örnek” reads as an example that has been studied rather than an example showing how the rule is applied.  
+  Proposed fix: Uygulamalı bir örnek: coin büyüklüğü ve devir hızı
+- **F6** (critical, segment 17): “Hem büyüklük farkı hem de dönemler arasındaki değişim için 2 katı” can make the factor of 2 refer to the sizes of the coins themselves. The example applies it to the turnover gap between size groups and to the change in that gap across periods.  
+  Proposed fix: Dönem testi, hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için ekonomik olarak anlamlı en küçük etkiyi <b>2 kat</b> olarak belirledi.
+- **F7** (major, segment 17): “Coin büyüklüğü davranışı” reads as the behavior of coin size itself, rather than how spending behavior varies with coin size.  
+  Proposed fix: Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, okurun coin büyüklüğü ile harcanma hızı arasındaki ilişkiyi nasıl betimlemesi gerektiğini değiştirmezdi.
+- **F8** (critical, segment 19): “En büyük ve en küçük coin büyüklükleri arasında ... oran” reads as a ratio of coin sizes. The English is elliptical, but the preceding context identifies a ratio of turnover rates. Likewise, “en az 2 katı kadar farklı” does not clearly say that the highest period's ratio must be at least twice the lowest period's ratio.  
+  Proposed fix: Modele göre en büyük coin'lerin devir hızının en küçük coin'lerin devir hızına oranı 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, en yüksek dönem oranının en düşük dönem oranının en az 2 katı olup olmadığını aralığın alt ucuna göre değerlendirdi. En yüksek dönem oranı en düşük dönem oranının 8,3 katıydı; bu karşılaştırma için aralık 5,9 ile 11,3 arasındaydı.
+- **F9** (critical, segment 19): “Anlamlı bir sonuç” can be read as statistically significant. The conclusion is that the narrowing is economically meaningful, not merely detectable.  
+  Proposed fix: Aralığın alt ucu bile 2'nin çok üzerindedir; dolayısıyla "aradaki fark daraldı" yalnızca saptanabilir değil, ekonomik açıdan da anlamlı bir sonuçtur.
+- **F10** (major, segment 22): “Sıfır sonuç” omits the glossary's “(null)” and can be read as a measured effect of zero—the very interpretation the rule rules out.  
+  Proposed fix: Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman "etki yok" diye değil, "belirlenemedi" diye bildirilir.
+- **F11** (critical, segment 24): “Yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları” obscures both the range and what the ratios measure. “2 katını” leaves the reference unstated: the observed ratios far exceeded the factor-of-2 threshold.  
+  Proposed fix: Protokol, keşif aşamasında gözlenen etkilerin (yaklaşık 8'den 100'ün üzerine kadar uzanan, farklı coin büyüklükleri arasındaki devir hızı oranlarının) 2 katlık eşiği çok aştığını belirtir.
+- **F12** (major, segment 24): “Bir başarısızlığın bilgi verici olacağı” can suggest a technical failure of the test. In context, the informative outcome is a test that runs but does not show the expected effect.  
+  Proposed fix: Bu nedenle, testin beklenen etkiyi göstermemesi de bilgi verici olurdu.
 
 ## Could not verify
 
-- The excerpt does not formally define the modeled quantity behind “fitted ratio” in segment 19 or “size ratios” in segment 24. The proposed wording identifies them as turnover-rate ratios based on the surrounding example.
+Nothing listed.
