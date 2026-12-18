@@ -1,0 +1,107 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
+ "post_sha256": "5d81212c7e6580c4b6ef6e11a6cade9debeb41cadb4bacc10420aabb16cdd38b",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.1123,
+ "usage": {
+  "prompt_tokens": 24317,
+  "completion_tokens": 6365,
+  "total_tokens": 30682,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4944,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a title fix: the title leaves out the historical comparison and can be read as a finding that small pieces move more often than larger pieces of the same age. The figures in the posts match the study, and the body copy identifies the coins counted.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Video title and opening title card",
+   "problem": "“Small bitcoin pieces are spent more often at the same age” does not say more often than what. As a standalone title, it can turn a comparison of small pieces across two periods into a comparison of small and large pieces at the same age.",
+   "fix": "Use “Bitcoin: Small pieces moved more than same-age ones used to” for both the title and the title card."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 2",
+   "problem": "“It passed the test we set, but only narrowly: we set the bar after seeing rough estimates” runs two limits together. Seeing the rough estimates means it was not a blind test; the narrow pass is a separate issue. The short versions do not say that changing how the range was worked out would leave the result unsettled.",
+   "fix": "Use “It passed our test, but only just. We set the bar after seeing rough estimates. Using runs of four three-month periods instead of two to work out the range would leave the result unsettled.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and X, part 4; YouTube, slowdown paragraph",
+   "problem": "“That estimate ranges from 39% to 96%, depending on which three-month periods are included” correctly describes the range for the main test. It does not show a separate sensitivity that matters to the half-or-more reading: how the coins are grouped by age.",
+   "fix": "For human approval, consider adding “It also depends on how coins are grouped by age.” On Bluesky and X, make the takeaway explicit: “How much is just older coins is not settled.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, opening",
+   "problem": "“Small bitcoin coins were spent more often in 2023–25 than same-age coins in 2013–16” leaves “small” undefined until the next paragraph and makes the reader infer that the earlier coins were in the same size range. The next paragraph supplies the measured population, so the description as a whole does not expand it.",
+   "fix": "Lead with “Of the coins already there at the start of each three-month period, those from 1,000 sats to under 0.01 BTC were spent more often in 2023–25 than coins of the same age in that size range in 2013–16.” Keep the plain definition of a coin next to it."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, small-coin test caveat",
+   "problem": "“Using runs of four three-month periods to work out the range” introduces “the range” without saying what it is a range of or what the study used instead.",
+   "fix": "Use “Had we worked out the range of estimates from runs of four three-month periods instead of two, the result would have been unsettled.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 3",
+   "problem": "“Across all coins of 1,000 sats or more already there at each three-month start, at a yearly rate, bitcoin worth about their whole value was spent” stacks the population, time and value clauses before the comparison. It also makes the switch from counting pieces to measuring bitcoin amounts easy to miss.",
+   "fix": "Use “Now count the amount of bitcoin, not the number of coins. For coins of 1,000 sats or more already there at each three-month start, the yearly rate fell from about their whole value in 2016–17 to about two thirds in 2023–25.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, closing",
+   "problem": "The posts say “Moves between one owner's own wallets count as spending,” but stop short of the study's plain implication for reading the slowdown: the age of a piece does not tell us how long someone has held bitcoin.",
+   "fix": "Add “A coin's age is not how long anyone held bitcoin.” Put it before the study link on Bluesky; keep X text-only."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt text, third chart",
+   "problem": "“The fixed-age-mix line falls less” leaves the comparison implicit immediately after describing the aging-only line.",
+   "fix": "Use “With the 2013–16 mix of coin ages held fixed, the yearly rate falls less than the actual rate does.”"
+  },
+  {
+   "id": "F9",
+   "severity": "note",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The table cites only the general “finding_sentence.” The source does support the more specific claims, but that field alone does not show the exact population, periods, yearly rates, narrow pass or aging range used in the post.",
+   "fix": "Cite “In 30 seconds,” the H3 row and “Value velocity by window (exact quarter starts)” for the two main findings. Add “How much is just older coins? Not settled” for the aging estimate and its range."
+  }
+ ],
+ "could_not_verify": [
+  "The rendered video was not supplied, so the narration, on-screen captions, and actual display of the three charts with the stated credits, units, date ranges and published captions could not be checked."
+ ],
+ "responses": {}
+}
