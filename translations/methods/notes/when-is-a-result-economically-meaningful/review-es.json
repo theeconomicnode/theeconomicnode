@@ -1,66 +1,57 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "es",
- "translation_sha256": "c018c75d464c57467fc1ac5c1f78b00bb6ba0ff6eb7fecdad736e47b2e6bcd19",
+ "translation_sha256": "7994cd35bead3b9b3cbd3397e98b19907ac435298e7b00b2ae4a93538d43f079",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33946,
- "tokens_in": 8107,
- "tokens_out": 3035,
- "cost_usd": 0.0233,
+ "bytes_sent": 33956,
+ "tokens_in": 8108,
+ "tokens_out": 3576,
+ "cost_usd": 0.026,
  "usage": {
-  "prompt_tokens": 8107,
-  "completion_tokens": 3035,
-  "total_tokens": 11142,
+  "prompt_tokens": 8108,
+  "completion_tokens": 3576,
+  "total_tokens": 11684,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2445,
+   "reasoning_tokens": 3111,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish what a test can detect from what it actually detects, preserve what a publishable result must establish, and keep the no-rounding rule scoped to near misses.",
+ "verdict": "Only after the fixes below. The description should retain the scope of the practice, and the methods text should distinguish what a test evaluates from a formal outcome variable and what calls for judgment from what follows a rule.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "«Lo que la prueba detecta antes de ver los datos» changes detection capability into actual detection and can make «antes de ver los datos» modify detection rather than the advance specification of both items.",
-   "fix": "Por qué no basta un resultado estadísticamente real: cómo nuestros estudios fijan, antes de ver los datos, el menor efecto relevante y lo que la prueba puede detectar."
+   "problem": "“cómo fijamos” omits “our studies,” leaving unstated that both quantities are fixed as part of the studies.",
+   "fix": "Por qué no basta un resultado estadísticamente real: cómo fijamos en nuestros estudios, antes de ver los datos, el menor efecto relevante y lo que la prueba puede detectar."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "«Aclarar de forma sustancial qué es lo que no entendemos» weakens «materially establish what we don't»: making a gap in understanding clearer is not the same as establishing what remains unknown.",
-   "fix": "Debe mejorar de forma sustancial lo que entendemos, o establecer de forma sustancial qué es lo que no entendemos (<a href=\"/methods/\">cómo funcionan nuestros métodos</a>)."
+   "severity": "major",
+   "segment": 14,
+   "problem": "“variable de resultado” narrows “outcome” to a formal outcome variable. The English describes detection capability for whatever outcome the test evaluates.",
+   "fix": "<b>La capacidad de detección de la prueba.</b> Lo que este diseño puede revelar para cada resultado que la prueba evalúa. La detección depende del diseño y del resultado evaluado, así que se declara prueba por prueba, en los términos adecuados (un intervalo, una cota o el tamaño de los efectos ya vistos), y no como un único umbral comparable entre estudios. Si una prueba no puede detectar el efecto relevante, no encontrar algo no puede leerse como evidencia de que no existe."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 14,
-   "problem": "«Cada resultado que evalúa» and «depende del diseño y del resultado» can make detection capability sound as though it depends on the result obtained. Here «outcome» is the variable being tested, not the result the test returns.",
-   "fix": "Lo que este diseño puede revelar para cada variable de resultado que evalúa. La detección depende del diseño y de la variable de resultado, así que se declara prueba por prueba, en los términos adecuados (un intervalo, una cota o el tamaño de los efectos ya vistos), y no como un único umbral comparable entre estudios."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "«Si un resultado se queda por debajo del umbral, aunque sea por poco» extends the rule to all results below the threshold. The English sentence states the rule specifically for a near miss.",
-   "fix": "Si un resultado se queda por poco por debajo del umbral, nunca se redondea al alza a posteriori."
+   "segment": 29,
+   "problem": "“según el criterio de cada estudio” can imply that each study has a rule for setting its threshold. “Judgment calls” means that choosing the threshold is itself a matter of judgment.",
+   "fix": "El valor de cada umbral es una cuestión de criterio y se decide de antemano; no es una constante universal, y un lector puede razonablemente preferir otro valor."
   }
  ],
- "could_not_verify": [
-  "Segment 19: The English does not explicitly name the quantity whose fitted ratio is reported. The surrounding text points to turnover, but the segment alone does not establish that reference."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

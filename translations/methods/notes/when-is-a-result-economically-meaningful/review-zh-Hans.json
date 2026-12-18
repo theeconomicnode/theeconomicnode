@@ -1,55 +1,48 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "zh-Hans",
- "translation_sha256": "f64c8944aabc73bd94ca2abdc49ce32798d16617d65a3d4421c1d604b51ba5c4",
+ "translation_sha256": "f24984c54eda8f15248b83c2fd58ebf76fb371efecb45e2651028b48f93d9e3f",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33048,
- "tokens_in": 8142,
- "tokens_out": 3912,
- "cost_usd": 0.0277,
+ "bytes_sent": 33075,
+ "tokens_in": 8150,
+ "tokens_out": 3487,
+ "cost_usd": 0.0256,
  "usage": {
-  "prompt_tokens": 8142,
-  "completion_tokens": 3912,
-  "total_tokens": 12054,
+  "prompt_tokens": 8150,
+  "completion_tokens": 3487,
+  "total_tokens": 11637,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3549,
+   "reasoning_tokens": 3186,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation overstates what has been observed, weakens a claim about what a failed test would tell us, and narrows one of the publication criteria.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish a hypothetical test failure from an observed result and preserve the scope of the final editorial criterion.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“观察到的规律” can read as an established regularity. The English refers only to a pattern in the observed data, whose compatibility with the null hypothesis is what the test assesses.",
-   "fix": "在检验的各项假设下，数据中观察到的模式是否难以与指定的零假设相容。"
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“即使当时的检验未得到肯定结果” can be read as conceding that the test actually failed. The English “a failure would have been informative” describes what a hypothetical failure would have shown, not what happened.",
+   "fix": "因此，假如检验未得到肯定结果，该结果本来也会提供有用信息。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“本可提供信息” says a failure could have been informative. The English says it would have been informative.",
-   "fix": "因此，如果检验未得到肯定结果，这样的结果也会提供有用信息。"
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "segment": 27,
-   "problem": "“改变了我们对这一问题已有的认识” makes the criterion sound like revising an existing understanding. “Does it change what is known?” also covers adding to what is known without revising it.",
-   "fix": "它是否为这个问题带来了新知，或改变了已有的认识？"
+   "problem": "“它是否为这个问题带来了新知，或改变了已有的认识？” adds “这个问题” without a clear referent, which can make the third criterion sound as if it refers back to the economic-significance question. The English asks one independent question: whether the result changes what is known.",
+   "fix": "它是否改变了我们已有的认识？"
   }
  ],
  "could_not_verify": [],
