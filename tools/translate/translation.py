@@ -188,11 +188,13 @@ MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 # is live in the reader's language shows that translation's own reviewed title and description, linked to it; any other
 # item stays in English, labelled as such. So a new publication never takes these pages offline, and an edit to their
 # fixed text still makes them stale, like any page.
-KEEP = re.compile(r'<!--tr-keep(:list)?-->(.*?)<!--/tr-keep-->', re.S)
+# <!--tr-keep:inline--> marks a short part inside a list or a card (a booked step, a count line): it goes back exactly
+# where it was, its first element marked lang="en", with no "kept in English" note, so lists stay valid HTML.
+KEEP = re.compile(r'<!--tr-keep(:list|:inline)?-->(.*?)<!--/tr-keep-->', re.S)
 KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
 # Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
 # Privacy and the methods page stay in English.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/')
+SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/')
 
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
@@ -219,6 +221,7 @@ def fill_keep(doc, full, lang, live):
         i = int(m.group(1))
         if i >= len(blocks): return ''
         kind, body = blocks[i]
+        if kind == ':inline': return re.sub(r'^(\s*<[a-zA-Z][a-zA-Z0-9]*)', r'\1 lang="en"', body, count=1)
         if kind: return '<div lang="en">' + re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S) + '</div>'
         return f'<div class="tr-kept"><p class="muted" lang="{L["html_lang"]}">{L["kept"]}</p><div lang="en">{body}</div></div>'
     return KEEP_SLOT.sub(slot, doc)
@@ -359,9 +362,48 @@ def load(f):
 
 def tr_hash(t): return sha(json.dumps(t['segments'], ensure_ascii=False, sort_keys=True))
 
-def match(segs, t):
+# ---------- trivial English edits (founder, Dec 17, 2026, to cut cost) ----------
+# An English edit that changes only spelling (British to US forms), a link or image address, or spacing does not change
+# what a sentence says, so its translation and that translation's outside review stay valid: the translation is
+# carried over (with the new link addresses) instead of being taken offline and reviewed again in every language.
+# Anything else, including added or removed formatting, a changed word or a changed number, still makes it stale.
+_UK_US = [
+    (r'\b(\w{3,}?)is(e|es|ed|ing|ation|ations|er|ers)\b', r'\1iz\2'),          # organise, realised, organisation
+    (r'\b(\w{2,}?)ys(e|es|ed|ing)\b', r'\1yz\2'),                             # analyse, paralysed
+    (r'\b(behavi|col|fav|lab|neighb|hon|flav|harb|rum|hum|vap|endeav|sav)our', r'\1or'),
+    (r'\b(cent|met|lit|fib|theat)re(s|d)?\b', r'\1er\2'),
+    (r'\b(travel|model|label|cancel|signal|total|level|fuel|channel|tunnel|marshal|equal|counsel)l(ed|ing|er|ers|or|ors)\b', r'\1\2'),
+    (r'\bageing\b', 'aging'), (r'\bgrey', 'gray'), (r'\b(def|off)ence', r'\1ense'), (r'\blicence', 'license'),
+    (r'\bprogramme', 'program'), (r'\bcatalogue', 'catalog'), (r'\bjudgement', 'judgment'),
+]
+_ADDR = re.compile(r'\b(href|src)="([^"]*)"')
+
+def trivial_key(en):
+    """The English text with link and image addresses, spacing and British spellings normalised: two segments with the
+    same key say the same thing in the same formatting."""
+    s = _ADDR.sub(r'\1=""', html.unescape(en))
+    s = re.sub(r'\s+', ' ', s).strip()
+    for a, b in _UK_US:
+        s = re.sub(a, b, s, flags=re.I)
+    return s
+
+def carry_tr(old_en, new_en, tr):
+    """The translation of old_en, valid for new_en when the English change is trivial (trivial_key): the same text with
+    any changed link or image address replaced. None when the change is not trivial or an address cannot be moved."""
+    if old_en == new_en: return tr
+    if trivial_key(old_en) != trivial_key(new_en): return None
+    for (a1, v1), (a2, v2) in zip(_ADDR.findall(old_en), _ADDR.findall(new_en)):
+        if v1 == v2: continue
+        was = f'{a1}="{v1}"'
+        if was not in tr: return None
+        tr = tr.replace(was, f'{a2}="{v2}"', 1)
+    return tr
+
+def match(segs, t, carried=None):
     """Pairs each current English segment with a translation by exact English text (in order, so repeated texts
-    each get their own). Returns (list of translations or None per segment, list of unused translated pairs)."""
+    each get their own); a segment left over is paired with an unused translation whose English differs only
+    trivially (carry_tr). Returns (list of translations or None per segment, list of unused translated pairs).
+    carried, a list, receives the indexes of segments paired by a trivial edit."""
     pool = {}
     for i, s in enumerate(t['segments'] if t else []): pool.setdefault((s.get('kind', 'text'), s['en']), []).append(i)
     used, out = set(), []
@@ -373,6 +415,20 @@ def match(segs, t):
         else:
             if idx: used.add(idx[0])
             out.append(None)
+    if t and None in out:
+        loose = {}
+        for i, s in enumerate(t['segments']):
+            if i not in used and (s.get('tr') or '').strip():
+                loose.setdefault((s.get('kind', 'text'), trivial_key(s['en'])), []).append(i)
+        for n, s in enumerate(segs):
+            if out[n] is not None: continue
+            idx = [i for i in loose.get((s['kind'], trivial_key(s['en'])), []) if i not in used]
+            for i in idx:
+                tr = carry_tr(t['segments'][i]['en'], s['en'], t['segments'][i]['tr'])
+                if tr is not None:
+                    used.add(i); out[n] = tr
+                    if carried is not None: carried.append(n)
+                    break
     unused = [t['segments'][i] for i in range(len(t['segments'] if t else [])) if i not in used]
     return out, unused
 
@@ -380,11 +436,28 @@ def prepare(path, doc, lang):
     """Creates or refreshes translations/<page>/<lang>.json from the English page: keeps every existing translation
     whose English text is unchanged and adds empty entries for new or changed text. Returns (file, todo count)."""
     segs = extract(doc); f = tfile(path, lang); t = load(f)
-    trs, _ = match(segs, t)
+    carried = []
+    trs, unused = match(segs, t, carried)
     new = {'lang': lang, 'source': path, 'segments': [{'kind': s['kind'], 'en': s['en'], 'tr': tr or ''} for s, tr in zip(segs, trs)]}
     os.makedirs(os.path.dirname(f), exist_ok=True)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(new, ensure_ascii=False, indent=1) + '\n')
+    carry_review(path, lang, t, new, carried, trs, unused)
     return f, sum(1 for x in trs if x is None)
+
+def carry_review(path, lang, old, new, carried, trs, unused):
+    """When the only English changes since the reviewed text are trivial (carry_tr) and nothing was added or removed,
+    the outside review of the old text is kept for the new one: its hashes move to the new text and the move is
+    recorded under carried_over. Any other change leaves the review on the old text, so the page is reviewed again."""
+    r = load(rfile(path, lang))
+    if not (old and r and carried) or None in trs or unused or r.get('translation_sha256') != tr_hash(old): return
+    if len(old['segments']) != len(new['segments']): return
+    r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
+                                             'date': __import__('datetime').date.today().isoformat(),
+                                             'segments': len(carried),
+                                             'reason': 'English changed only in spelling, link addresses or spacing'})
+    r['translation_sha256'] = tr_hash(new)
+    r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
 
 # ---------- mechanical checks ----------
 

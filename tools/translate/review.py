@@ -25,16 +25,19 @@ one or the other is done.
 import argparse, datetime as dt, json, os, subprocess, sys, time, urllib.error, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import review_models as RM   # tools/review_models.json: model per review job, changed only after the eval (founder, Dec 17, 2026)
 
-MODEL = 'gpt-6.2-sol'
-PRICE = (1.00, 5.00)    # batch USD per 1M tokens (input, output), as in tools/review/review.py; check openai.com/api/pricing
+_ROUTE = RM.route('translations')
+MODEL = _ROUTE['model']
+PRICE = RM.price(MODEL)  # batch USD per 1M tokens (input, output); check openai.com/api/pricing
 API = 'https://api.openai.com/v1'
 STATE = os.path.join(T.TDIR, '_batch.json')
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 MAX_BYTES = 400_000
-EFFORT = 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
+EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
@@ -71,9 +74,9 @@ def api(key, method, path, body=None, headers=None, raw=False):
         sys.exit(f'OpenAI error {e.code}: {e.read().decode(errors="replace")[:400]}')
     return data if raw else json.loads(data)
 
-def request_line(cid, system, user, effort=None):
+def request_line(cid, system, user, effort=None, model=None):
     return json.dumps({'custom_id': cid, 'method': 'POST', 'url': '/v1/chat/completions',
-                       'body': {'model': MODEL, 'reasoning_effort': effort or EFFORT, 'response_format': {'type': 'json_object'},
+                       'body': {'model': model or MODEL, 'reasoning_effort': effort or EFFORT, 'response_format': {'type': 'json_object'},
                                 **cached_messages(system, user, cache=not os.path.isfile(NO_CACHE))}},
                       ensure_ascii=False)
 
@@ -180,7 +183,8 @@ def collect(a, key):
     if b['status'] in ('validating', 'in_progress', 'finalizing'):
         print(f'Batch {st["batch"]}: {b["status"]} (submitted {st["submitted"]}).'); return
     if b['status'] != 'completed' or not b.get('output_file_id'):
-        os.remove(STATE); print(f'Batch {st["batch"]} ended as {b["status"]} without results; it will be resubmitted.'); return
+        errs = json.dumps(b.get('errors'), ensure_ascii=False)[:600] if b.get('errors') else 'none given'
+        os.remove(STATE); print(f'Batch {st["batch"]} ended as {b["status"]} without results (errors: {errs}); it will be resubmitted.'); return
     results = {}
     for line in api(key, 'GET', f'/files/{b["output_file_id"]}/content', raw=True).decode().splitlines():
         if line.strip():

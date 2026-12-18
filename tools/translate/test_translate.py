@@ -119,6 +119,42 @@ class TestCheckAndGate(Base):
         st, _ = T.status('/research/t/', PAGE.replace('First item', 'First entry'), 'es')
         self.assertEqual(st, 'incomplete')
 
+class TestTrivialEnglishEdits(Base):
+    """Founder, Dec 17, 2026: spelling-, link- or spacing-only English edits keep the translation and its review."""
+    def reviewed(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+
+    def test_link_and_spelling_edit_keeps_review(self):
+        self.reviewed()
+        page = PAGE.replace('href="data/x.csv"', 'href="data/y.csv"').replace('Nested item', 'Nested  item')
+        page = page.replace('Chart of round outputs', 'Chart of round outputs, organised')
+        self.assertEqual(T.status('/research/t/', page.replace(', organised', ''), 'es')[0], 'ready')
+        trs, _ = T.match(T.extract(page.replace(', organised', '')), T.load(T.tfile('/research/t/', 'es')))
+        self.assertIn('href="data/y.csv"', trs[3])
+        # prepare moves the review to the new text instead of restarting it
+        T.prepare('/research/t/', page.replace(', organised', ''), 'es')
+        self.assertEqual(T.status('/research/t/', page.replace(', organised', ''), 'es')[0], 'ready')
+        self.assertEqual(len(T.load(T.rfile('/research/t/', 'es'))['carried_over']), 1)
+
+    def test_uk_to_us_spelling_is_trivial(self):
+        self.assertEqual(T.trivial_key('Their behaviour was organised; ageing coins, analysed.'),
+                         T.trivial_key('Their behavior was organized; aging coins, analyzed.'))
+        self.assertNotEqual(T.trivial_key('four coins'), T.trivial_key('for coins'))
+        self.assertNotEqual(T.trivial_key('<b>3.2%</b> of'), T.trivial_key('3.2% of'))
+
+    def test_real_edit_still_restarts(self):
+        self.reviewed()
+        page = PAGE.replace('First item', 'First entry').replace('href="data/x.csv"', 'href="data/y.csv"')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'incomplete')
+        T.prepare('/research/t/', page, 'es')
+        self.assertNotIn('carried_over', T.load(T.rfile('/research/t/', 'es')))
+
+    def test_changed_number_is_not_trivial(self):
+        self.reviewed()
+        self.assertEqual(T.status('/research/t/', PAGE.replace('1,234 outputs were', '1,235 outputs were'), 'es')[0], 'incomplete')
+
 class TestAssemble(Base):
     def test_page(self):
         t = self.fill('es', ES); segs = T.extract(PAGE); trs, _ = T.match(segs, t)
@@ -267,6 +303,11 @@ class TestSitePages(Base):
         self.assertIn('<a class="pt" href="/research/b/">Study B</a> <span class="muted" lang="es">(en inglés)</span>', out)
         self.assertIn('<div lang="en"><p>Four studies have been published.</p></div></div>', out)
         self.assertIn('<p class="muted" lang="es">Esta parte cambia con cada publicación y se muestra en inglés.</p>', out)
+
+    def test_fill_keep_inline_stays_in_place(self):
+        page = '<ol><li>Uno</li><!--tr-keep:inline--><li class="soon">Booked for May 1</li><!--/tr-keep--></ol><!--tr-keep:inline--><p class="meta">2 studies</p><!--/tr-keep-->'
+        out = T.fill_keep(T.strip_keep(page), page, 'es', {})
+        self.assertEqual(out, '<ol><li>Uno</li><li lang="en" class="soon">Booked for May 1</li></ol><p lang="en" class="meta">2 studies</p>')
 
     def test_localize_links(self):
         out = T.localize_links(SITE, 'ja', {'/about/', '/research/a/', '/'})

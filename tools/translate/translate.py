@@ -5,11 +5,14 @@ hi, id, de; see translations/README.md).
 
   python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
-  python3 tools/translate/translate.py prepare /about/                  a site page (/research/, /about/, /subscribe/; translation.SITE_PAGES)
+  python3 tools/translate/translate.py prepare /about/                  a site page (/research/, /about/, /subscribe/, /reading-paths/, /glossary/; translation.SITE_PAGES)
   python3 tools/translate/translate.py prepare /_home/                  the language landing pages (/es/, /pt/, ...): translations/_home/source.html
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
   python3 tools/translate/translate.py todo                           list published pages whose translations are missing or out of date
+  python3 tools/translate/translate.py impact --base origin/main      English-edit guard (CI, free): which translations this
+                                                                      branch's English edits would take offline and send back
+                                                                      for review, with a rough cost; never fails
 
 prepare and check build the site first (python3 build.py), because segments are read from the built English page.
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
@@ -34,7 +37,10 @@ def main():
     p = sub.add_parser('prepare'); p.add_argument('path'); p.add_argument('--lang', nargs='+', default=list(T.LANGS))
     sub.add_parser('todo')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
+    i = sub.add_parser('impact'); i.add_argument('--base', required=True)
     a = ap.parse_args()
+    if a.cmd == 'impact':
+        return impact(a.base)
     if a.cmd == 'prepare':
         path = '/' + a.path.strip('/') + '/'
         build(); doc = english(path)
@@ -90,6 +96,66 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
+
+def impact(base):
+    """English-edit guard (founder, Dec 17, 2026, to cut cost). Builds the English site at base and at this branch and
+    lists every translation that is complete at base but goes out of date here: each goes offline and back to round 1 of
+    the outside review in the next nightly batch. Spelling-, link- and spacing-only edits are carried over (translation.
+    carry_tr) and listed as kept. Writes a summary (and $GITHUB_STEP_SUMMARY in CI) and always exits 0: a correction
+    may need it; the point is to group edits into one change (translations/README.md)."""
+    import shutil, tempfile
+    build()
+    tmp = tempfile.mkdtemp()
+    try:
+        wt = os.path.join(tmp, 'base')
+        r = subprocess.run(['git', 'worktree', 'add', '-q', '--detach', wt, base], cwd=T.ROOT, capture_output=True, text=True)
+        if r.returncode: print(f'English-edit guard skipped: cannot check out {base} ({r.stderr.strip()[:200]})'); return
+        b = subprocess.run([sys.executable, 'build.py'], cwd=wt, capture_output=True, text=True)
+        if b.returncode: print('English-edit guard skipped: build.py fails at the base'); return
+        home = T.HOME_SRC
+        lost, kept, cost = [], 0, 0.0
+        for path in T.pages_with_translations():
+            T.HOME_SRC = os.path.join(wt, 'translations', '_home', 'source.html')
+            old = T.source_doc(os.path.join(wt, 'dist'), path)
+            T.HOME_SRC = home
+            new = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+            if old is None or new is None or old == new: continue
+            langs = []
+            for lang in T.LANGS:
+                t = T.load(T.tfile(path, lang))
+                if not t: continue
+                before, _ = T.match(T.extract(old), t)
+                if None in before: continue            # already out of date at base: not this branch's doing
+                carried = []
+                after, _ = T.match(T.extract(new), t, carried)
+                if None in after:
+                    langs.append(lang)
+                    rec = T.load(T.rfile(path, lang)) or {}
+                    cost += (rec.get('cost_usd') or 0.05) * ROUNDS_FACTOR
+                elif carried: kept += 1
+            if langs: lost.append((path, langs))
+        n = sum(len(l) for _, l in lost)
+        lines = ['## English-edit guard (translations)', '']
+        if n:
+            lines += [f'This branch changes the English of {len(lost)} translated page(s): **{n} translation(s) go offline and '
+                      f'restart the outside review** at round 1 in the next nightly batch (about **${cost:.2f}** over their rounds).', '']
+            lines += [f'- `{p}`: {" ".join(l)}' for p, l in lost]
+            lines += ['', 'Finish every planned English edit to these pages in this one change, and edit them again only for a '
+                      'correction or something that cannot wait (translations/README.md, "Finish the English before translating").']
+            print(f'::warning title=English-edit guard::{n} translation(s) on {len(lost)} page(s) go offline and restart review '
+                  f'(about ${cost:.2f}). Group English edits to translated pages into one change.')
+        else:
+            lines.append('No translation goes out of date.')
+        if kept:
+            lines.append(f'\n{kept} translation(s) kept as reviewed: their English changed only in spelling, link addresses or spacing.')
+        print('\n'.join(lines))
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
+    finally:
+        subprocess.run(['git', 'worktree', 'remove', '--force', os.path.join(tmp, 'base')], cwd=T.ROOT, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 if __name__ == '__main__':
     main()

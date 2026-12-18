@@ -1,20 +1,18 @@
 # Outside review of 2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.05 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.06 (one call shared by 2 posts on the same source).
 
-The title and headline finding are supported, with no publication blocker in the supplied post text. Give the written versions a dated numerical result, and verify that the video itself retains the own-wallet caveat and chart credits.
+No publication blocker. The research claims are supported; make the title’s comparison explicit and distinguish the estimate across all sizes from the direct comparison.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky part 1, X part 1 and YouTube description): “Bitcoin held in large coins … is spent far more often … but the gap has narrowed sharply since 2014–19” follows the published summary, but gives neither the measured size groups nor a numerical result. “Since 2014–19” also leaves the end of the comparison unstated; the 2026 check did not establish that the whole size pattern persisted.  
-  Fix: Use the published comparison: “Over 2014–2025, bitcoin in coins (separate pieces of bitcoin) of 100 BTC or more was spent about 39 times as often, for the amount held, as in coins of 1,000–10,000 sats. The gap narrowed sharply in 2023–25.” Keep the own-wallet caveat.
-- **F2** (major, rule 10, Video title card and narration): The title card quoted in the alt text says bitcoin in large coins “is spent far more often,” but the supplied video description does not establish that the on-screen text or narration explains that this is coin movement, not necessarily money changing hands. The written platform descriptions carry the caveat; check that it also travels with the video.  
-  Fix: If the caveat is absent from the video, put it beside the finding on screen and in the narration: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F3** (major, rule 5, Video charts): “3 charts from the study, each with its published caption” does not establish that the study's source credit is visible on each chart. No credit appears in the supplied chart descriptions.  
-  Fix: Retain the credit on all 3 charts: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
-- **F4** (major, rule 5, Video alt, slope chart): “Slope chart of turnover by coin size across three eras” leaves the dates and per-year unit implicit, and the description cuts off at “The lines converg,” losing the chart's takeaway.  
-  Fix: Restore the caption and spell out the periods: “How many times a year each coin size was spent, for the amount held, in 2014–19, 2020–22 and 2023–25. Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”
-- **F5** (minor, rule 0, YouTube description): “Spending includes moves between one owner's own wallets” is repeated in the next paragraph. The description could use that space to say what the result means before giving the caveat once.  
-  Fix: Replace the first own-wallet sentence with “Coin size alone can't be used to tell working balances from savings.” Keep the “What it does not show” paragraph.
-- **F6** (minor, rule 0, YouTube sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation. The promise line is fixed.  
-  Fix: Set the promise on its own as “Understanding Bitcoin's economy, one finding at a time.”
+- **F1** (major, rule 10, YouTube description, second paragraph): “Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” is supported, but it is easy to read as a direct comparison of the two sizes shown in the charts. That comparison puts 2020–22 above 2014–19, not below it. Both comparisons show a much smaller gap in 2023–25.  
+  Fix: Call it “the gap estimated from all eight sizes.” Add: “Comparing only the smallest and largest sizes gives about 66, 115 and 9 times. Either way, 2023–25 is far smaller.”
+- **F2** (minor, rule 0, Video title): “More moved per BTC held in big pieces. The gap fell” leaves the reader to supply what “more” is compared with and what “the gap” refers to.  
+  Fix: Name both sides and keep the measure: “Bitcoin: Big vs. small pieces: How much moves per BTC held?”
+- **F3** (minor, rule 5, Video alt, heatmap description): “From 2020 the middle sizes … fade while the smallest sizes darken slightly” matches the study’s stored alt text, but can make the smallest sizes’ sustained pickup sound earlier than it was. The published chart commentary places the shift after 2022.  
+  Fix: Use the published chart caption’s timing: “After 2022, the middle sizes slowed and the smallest sped up a little.”
+- **F4** (minor, rule 0, Video alt, heatmap description): “Annualised” uses UK spelling.  
+  Fix: Use “shown at a yearly rate.”
+- **F5** (minor, rule 0, Bluesky, X and YouTube, after the numerical evidence): The copy goes from “moved about 39 times as often” to “This is about coins, not people,” without stating the study’s practical takeaway about the changing gap.  
+  Fix: Before the caveat, add: “A pattern from one period may not hold in the next.”

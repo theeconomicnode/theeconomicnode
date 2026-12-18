@@ -185,7 +185,20 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
+    # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
+    # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
+    import retract
+    retracted = {e['id'] for e in retract.entries() if e.get('id')}
+    released = voice_released()
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
+        if post.id in retracted:
+            continue
+        if (released is not None and post.kind in ('study', 'video') and post.id not in released
+                and not any(state.get(post.id, p) for p in post.platforms)):
+            # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
+            # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
+            log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
+            continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
@@ -210,6 +223,12 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        if q.needs_review(post) and q.current_review(post)[1] is None:
+            # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
+            log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
+                '(or dispatch distribution-review.yml)')
+            ok = False
+            continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
@@ -257,6 +276,13 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+def voice_released():
+    path = os.path.join(os.path.dirname(q.QUEUE), 'voice-released.txt')
+    if not os.path.exists(path):
+        return None  # no list: the hold is off (publisher tests, other repositories)
+    return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
 
 
 def needs_send(rec, platform):

@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
+ "post_sha256": "47595633d59e46287979fc66ce0931b0d2285f6159b3355ff73e7975a4b84616",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0795,
+ "usage": {
+  "prompt_tokens": 23268,
+  "completion_tokens": 3293,
+  "total_tokens": 26561,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2804,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The figures and pricing caveat match the study, and all three versions give the measured population in part 1, but the opening sentence sounds broader than that population.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The share of bitcoin amounts that divide evenly by 1,000 sats fell” initially sounds like a finding about all bitcoin amounts. The same part narrows it, but only after giving the figures. It also introduces “pieces” without directly saying that these are separate pieces of bitcoin created by transactions.",
+   "fix": "Put the counting sentence first and open it with “We counted pieces of bitcoin created by transactions”. Keep the under-$100 and 1,000-sat limits and the transaction-shape restriction before stating the decline."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“2026 partial” correctly signals an incomplete year but leaves the cutoff unspecified.",
+   "fix": "Replace “2026 partial” with “2026 to December 9”."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 2–4",
+   "problem": "The thread detours into “We skipped days without that price” and “We left out pieces marked as data” before reaching the economic point: the numbers show how amounts are written, not what anything is priced in.",
+   "fix": "Follow the figures with “These numbers describe how amounts are written, not what anything is priced in.” Keep the change caveat and trim the separate list of counting exclusions."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

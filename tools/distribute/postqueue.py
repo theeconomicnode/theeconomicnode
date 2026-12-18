@@ -45,6 +45,26 @@ FOUNDER_EXCEPTIONS = {
         'founder, Dec 12 2026 20:33Z: release #9 today at 4 PM New York, posts aligned with the page going live',
     '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
         'sent at 14:50Z on Dec 12, before the founder moved #9 to that day',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-time-warp':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
 }
 # One-off release days the founder ordered outside the fixed weekdays (by date, with his words). Never add one without him.
 FOUNDER_RELEASE_DAYS = {
@@ -613,20 +633,54 @@ def free_day(posts, after, occupied_extra=(), exclude=(), releases=None):
     raise RuntimeError('no free day within 400 days')
 
 
+# Just-in-time outside review (founder, Dec 17, 2026, to cut cost): a post is reviewed in the nightly run once it is
+# within REVIEW_WINDOW_DAYS of its slot, not when it is written, so reserve posts that are rewritten or deleted before
+# they go out are never paid for. A post may merge unreviewed; it is never SENT unreviewed (publish.py). Reviews of posts
+# already on main are committed by the nightly run to distribution/reviews/<post id>/, outside the post's folder, so the
+# post's own last commit (the approval check in publish.py) is untouched.
+REVIEW_WINDOW_DAYS = 8
+REVIEWS = os.path.join(ROOT, 'distribution', 'reviews')
+REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
+
+
+def needs_review(post):
+    return post.kind in REVIEWED_KINDS and (post.source or '').startswith(SITE)
+
+
+def in_review_window(post, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return not isinstance(post.scheduled, dt.datetime) or post.scheduled - now <= dt.timedelta(days=REVIEW_WINDOW_DAYS)
+
+
+def review_files(post):
+    return [f for f in (os.path.join(post.dir, 'review.json'), os.path.join(REVIEWS, post.id, 'review.json')) if os.path.isfile(f)]
+
+
+def current_review(post):
+    """(path, record) of the review of the post's exact current text, from its folder or distribution/reviews; or (None, None)."""
+    import hashlib
+    sha = hashlib.sha256(open(post.path, 'rb').read()).hexdigest()
+    for f in review_files(post):
+        rec = json.load(open(f, encoding='utf-8'))
+        if rec.get('post_sha256') == sha:
+            return f, rec
+    return None, None
+
+
 def check_review(post):
     """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
     on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
     review.json. Critical includes a missing qualification that changes a finding's scope or population. Major and minor
     findings are warnings the founder sees in the pull request; posts are not rewritten until every warning disappears."""
-    import hashlib
-    f = os.path.join(post.dir, 'review.json')
-    if post.kind not in ('study', 'note', 'correction', 'video') or not (post.source or '').startswith(SITE):
+    if not needs_review(post):
         return [], []
-    if not os.path.isfile(f):
-        return [], ['no outside review yet (the review workflow adds review.json to the pull request)']
-    rec = json.load(open(f, encoding='utf-8'))
-    if rec.get('post_sha256') != hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
-        return [], ['the outside review is of an earlier version of this post; the review workflow reviews it again']
+    f, rec = current_review(post)
+    if rec is None:
+        when = ('the nightly review covers it once it is within %d days of its slot' % REVIEW_WINDOW_DAYS
+                if not in_review_window(post) else 'the nightly review workflow reviews it')
+        if review_files(post):
+            return [], [f'the outside review is of an earlier version of this post; {when}']
+        return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})
     open_ = [x for x in rec.get('findings', []) if x.get('severity') == 'critical' and x['id'] not in answered]
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],

@@ -1,0 +1,88 @@
+{
+  "title": "Bitcoin's mining reset tempts miners. No sign they act on it (v1.0)",
+  "creators": [
+    {
+      "name": "The Economic Node"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-17",
+  "version": "1.0",
+  "description": "<p><b>Study F19, version 1.0.</b> Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?</p><p>No economically meaningful, systematic coordination: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).</p><p>What this evidence cannot tell us:</p><ul><li>Network-wide averages: a slowdown or timestamp push by some miners offset by others cannot be seen; pools are not identified.</li><li>Isolated manipulation and effects below the pre-registered thresholds (5% slower last day; 600 s timestamp push) are not ruled out.</li><li>Computing power is inferred from random block times, not observed; outages, price crashes and seasonal shutdowns add noise.</li><li>Header timestamps can be off by up to about two hours, and errors at the two ends of a window need not cancel; H2 is a gap contrast, not a measured clock change.</li><li>Intervals resample periods as independent units; serial dependence is not modelled, so true uncertainty may be somewhat wider.</li><li>The timestamp shift is statistically distinguishable from zero in the confirmation half (74 s, 18 to 132) but not in the exploration half (-48 s); its source is unknown.</li><li>Era figures are descriptive, single-half and without intervals; one era (2018 to 2021) averages above 5% on the H1 measure in the tested half but not in the exploration half.</li><li>A majority-hashrate time-warp attack, which BIP 54 addresses, is outside what this study tests.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Bitcoin",
+    "empirical economics",
+    "Emergence and coordination",
+    "descriptive claim",
+    "difficulty adjustment",
+    "mining",
+    "collective action",
+    "time-warp",
+    "block timestamps",
+    "coordination"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+      "relation": "isVariantFormOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25328528",
+      "relation": "isVersionOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1902.03899",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.03153",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.22451",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://bips.dev/54",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/no-sign-of-miners-gaming-bitcoins-difficulty-clock/code",
+      "relation": "isCompiledBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/datapackage.json",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "doi": "10.5281/zenodo.25328529",
+  "references": [
+    "Goren and Spiegelman (2019), Mind the Mining. https://arxiv.org/abs/1902.03899",
+    "Kim and Seo (2026), Mind the Gap in the Mining Game. https://arxiv.org/abs/2606.03153",
+    "Kılıç and Akar (2026), Capital Costs Protect the Network. https://arxiv.org/abs/2610.22451",
+    "Poinsot and Corallo (2025), BIP 54: Consensus Cleanup. https://bips.dev/54"
+  ]
+}
