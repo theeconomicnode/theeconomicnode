@@ -1,10 +1,14 @@
 # Outside review of 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.05.
 
-No publication blocker. The figures and mining-pool caveat match the study, but the opening should make clear that the estimate compares consecutive two-week periods and allows for bitcoin price moves.
+No publication blocker. The figures and date range match the study, but the post should say what was compared and make clear that the result does not settle why fees were higher.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “When bitcoin had 10% fewer blocks a day” (or “when blocks came 10% slower” in the alt text) gives the unit of the slowdown but not the comparison period. Readers could mistake the 36% estimate for a comparison of individual days. The study compared consecutive two-week periods and allowed for bitcoin price moves.  
-  Fix: Use “From 2016 to 2024, 10% fewer blocks per day from one two-week period to the next went with a typical fee per unit of block space about 36% higher, allowing for bitcoin price moves.” Keep the 21% to 46% range.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “When bitcoin had 10% fewer blocks a day” gives the right measure but leaves the comparison unstated. The estimate compares one roughly two-week period with the next, not one day with the next, and allows for bitcoin price moves.  
+  Fix: Add: “We compared each two-week period with the one before it, allowing for bitcoin price moves.”
+- **F2** (major, rule 3, Bluesky, Nostr and X, part 2): “It can't rule out that mining pools sometimes leave block space unused on purpose” is supported, but it leaves the main limit implicit: the fee pattern itself does not tell us why fees were higher.  
+  Fix: Before the existing caveat, add: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”
+- **F3** (minor, rule 0, Bluesky, Nostr and X, between the evidence and caveat): The post goes from “how much the estimate depends on particular stretches of history” straight to the caveat without explaining why the comparison matters: fewer blocks mean less space arrives each day, even though each block can hold the same amount.  
+  Fix: Add a short bridge before the caveat: “When fewer blocks arrive each day, there’s less room for transactions. The size limit of each block never changes.”
