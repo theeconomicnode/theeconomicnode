@@ -1,326 +1,144 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "f48ad644b787fc5670befdcd33b9e9a658960828c52ec4c8c919526797e88bef",
+ "translation_sha256": "57f731b14eead527812a711b3a221deccca6e789a89f27091181a4e2629e93c8",
  "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 103524,
- "tokens_in": 28262,
- "tokens_out": 12222,
- "cost_usd": 0.0894,
+ "bytes_sent": 103923,
+ "tokens_in": 28354,
+ "tokens_out": 9282,
+ "cost_usd": 0.0748,
  "usage": {
-  "prompt_tokens": 28262,
-  "completion_tokens": 12222,
-  "total_tokens": 40484,
+  "prompt_tokens": 28354,
+  "completion_tokens": 9282,
+  "total_tokens": 37636,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7772,
+   "reasoning_tokens": 7074,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean needs to distinguish a later value written in a block header from a delay in recording it, preserve the disclosure about access to confirmation data, and state the statistical comparisons clearly enough that readers can tell what was measured.",
+ "verdict": "Only after the fixes below. The Korean version needs to clarify what the slowdown figures are compared with, preserve the limitation on how the confirmation data were set aside, and avoid overstating the historical coverage or implying that individual miners were observed acting on the incentive.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“시계를 움직였다는” can be read as physically moving or adjusting a clock. The description refers to recording a later time in a block.",
-   "fix": "2009년부터 2026년까지의 자료에서, 비트코인 채굴자가 다음 난이도 조정으로 채굴이 더 쉬워지도록 블록 생성 속도를 늦추거나 블록에 더 늦은 시각을 적었다는 증거는 없습니다. 효과가 작거나 일부 사례에만 나타났을 가능성은 배제할 수 없습니다."
+   "segment": 1,
+   "problem": "“비트코인 채굴 난이도 조정의 유혹, 이용한 흔적은 없다” omits who is tempted. In a standalone headline, “이용한” can also be read as ordinary use of the adjustment rather than acting on the incentive to influence it.",
+   "fix": "비트코인의 채굴 난이도 조정은 채굴자를 유혹합니다. 그 유혹에 따라 행동했다는 징후는 없습니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“직전 두 주가 얼마나 걸렸는지” makes the elapsed time sound like the length of a fixed two-week calendar interval. It is the time it took to produce the blocks in the previous adjustment period.",
-   "fix": "약 두 주마다 비트코인은 직전 조정 기간의 블록이 생성되는 데 걸린 시간을 기준으로 채굴을 더 쉽게 또는 더 어렵게 만듭니다."
+   "segment": 2,
+   "problem": "“다음 난이도 조정 때 채굴을 쉽게 하려고” can mean making mining easier at the moment of adjustment, rather than influencing the difficulty set by the next adjustment. “기록 시각을 옮겼다” can also mean changing when a record was made rather than changing the time written into a block.",
+   "fix": "2009년부터 2026년까지 비트코인 채굴자들이 다음 조정에서 난이도가 낮아지도록 채굴 속도를 늦추거나 블록에 적는 시각을 바꿨다는 증거는 없습니다. 규모가 작거나 일부에 국한된 효과는 배제할 수 없습니다."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 8,
-   "problem": "“기록된 시각도 거의 밀려 있지 않았습니다” can suggest that recording was not running behind schedule, rather than that the recorded time values shifted very little toward later times.",
-   "fix": "조정 전에 블록 생성 속도가 의미 있게 느려지지 않았고, 기록된 시각이 더 늦은 쪽으로 이동한 폭도 아주 작았습니다."
+   "segment": 5,
+   "problem": "“직전 두 주가 얼마나 걸렸는지” reads as asking how long two weeks lasted. The rule uses the elapsed time taken to produce the previous period’s blocks.",
+   "fix": "약 두 주마다 비트코인은 직전 기간의 블록이 생성되는 데 걸린 시간에 따라 채굴을 더 쉽게 또는 더 어렵게 만듭니다."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 12,
-   "problem": "“시계를 의미 있게 밀어 놓은” suggests an action on a clock, while “별다른 이동이 없었다면 있었을 시각” obscures that the 74 seconds are measured against an estimated baseline, not an observed clock change.",
-   "fix": "<b>기록 시각은 의미 있는 수준만큼 늦지 않았습니다.</b> 기간의 마지막 타임스탬프에 적힌 시각은 그런 이동이 없었을 경우의 추정 시각보다 평균 74초 늦었습니다."
+   "segment": 22,
+   "problem": "“이곳은 살펴보기에 유난히 분명한 자리입니다” does not clearly convey the point of the preceding facts: public block data make Bitcoin an unusually clear setting in which to look for coordination.",
+   "fix": "이런 조건 덕분에 비트코인에서는 채굴자들의 공조 여부를 다른 경우보다 명확하게 살펴볼 수 있습니다."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“살펴보기에 유난히 분명한 자리” does not clearly convey that the public records and competitive setting make Bitcoin an unusually clear case in which to look for coordination.",
-   "fix": "그래서 비트코인은 채굴자들이 공조하는지 살펴보기에 이례적으로 좋은 사례입니다."
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“그 앞날들의 추세보다 평균 얼마나 느리게 나왔는지를 … 비교하면 1.6%였습니다” obscures what the 1.6% measures. “앞날들” can mean days still to come, whereas the first baseline is the trend in the preceding days. The second step subtracts the corresponding mid-period measure.",
+   "fix": "기간 마지막 날의 블록 생성이 그보다 앞선 날들의 추세보다 얼마나 느렸는지 구한 뒤, 기간 중반에 같은 방식으로 구한 값을 빼면 평균 1.6%의 둔화가 나왔습니다(범위: −0.7%~+3.9%)."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“타임스탬프가 평균 600초 늦게 기록되는 것” can attach the 600-second threshold to a delay in writing the timestamp rather than to the value written.",
-   "fix": "시계 검정에서는 타임스탬프에 적힌 시각이 평균 600초 더 늦은 쪽으로 이동하는 것을 기준으로 삼았습니다. 600초는 두 블록 사이의 일반적인 간격입니다."
+   "severity": "major",
+   "segment": 79,
+   "problem": "“열네 날 전체를 지나는 직선” appears twice and can be read as a line passing through each day’s observed value. The descriptive baseline is a straight line fitted using all fourteen days, including the last day.",
+   "fix": "두 곳 모두 “열네 날 전체의 데이터에 맞춘 직선”으로 바꾸세요."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“마지막 타임스탬프 지연 +74초” can be read as a delay in recording the final timestamp. The chart shows a shift in the recorded value.",
-   "fix": "마지막 타임스탬프에 적힌 시각의 이동량 +74초(+18~+132초)"
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“행동에 나서는 쪽은 누구일까요?” presupposes that someone acts if the average hides the behavior. The English asks who might act, without establishing that anyone does.",
+   "fix": "그러면 더 흥미로운 질문이 남습니다. 전체 평균에 가려질 수 있는 그런 행동을 할 가능성이 있는 쪽은 누구일까요?"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“마지막 타임스탬프 지연” can label recording latency rather than a shift in the time value.",
-   "fix": "<tspan font-weight=\"650\">마지막 타임스탬프의 시각 이동량, 확인:</tspan> +74초(+18~+132초)"
+   "severity": "critical",
+   "segment": 147,
+   "problem": "“비트코인 역사 전체에 걸친” says the study covered the entirety of Bitcoin’s history. The English describes observations spanning its history without claiming that every period was included.",
+   "fix": "비트코인의 여러 시기에 걸쳐 통상적인 채굴 양상을 살펴본 결과, 평균적으로 기록 시각이 의미 있게 늦어진 흔적은 찾지 못했습니다."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“마지막 타임스탬프 지연” can label recording latency rather than a signed shift in the time value.",
-   "fix": "<tspan font-weight=\"650\">마지막 타임스탬프의 시각 이동량, 탐색에 사용한 절반:</tspan> −48초(−103~+5초)"
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“짝수 기간 데이터에 대한 접근을 물리적으로 차단하지는 않았습니다” describes an access-control measure that was not taken. The disclosure is that the data themselves were not physically held out, even though no even-period result was computed before the freeze.",
+   "fix": "동결 전에 짝수 기간의 결과를 계산하지는 않았지만, 짝수 기간 데이터 자체를 물리적으로 따로 떼어 두지는 않았습니다."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 36,
-   "problem": "“마지막 타임스탬프 지연 +74초” can be read as a delay in recording the final timestamp. The chart shows a shift in the recorded value.",
-   "fix": "마지막 타임스탬프에 적힌 시각의 이동량 +74초(+18~+132초)"
+   "segment": 168,
+   "problem": "“추정치는 기간에 대한 평균” can be read as averaging the periods themselves, and “95% 구간은 … 부트스트랩 … 입니다” identifies the interval with the procedure. The source averages period-level measurements and constructs intervals by resampling periods.",
+   "fix": "추정치는 기간별 측정값의 평균이며, 95% 구간은 기간을 단위로 재표집하는 백분위 부트스트랩으로 산출했습니다(10,000회 재표집, 시드 19)."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 39,
-   "problem": "“마지막 타임스탬프 지연” can label recording latency rather than a shift in the time value.",
-   "fix": "<tspan font-weight=\"650\">마지막 타임스탬프의 시각 이동량, 확인:</tspan> +74초(+18~+132초)"
+   "segment": 173,
+   "problem": "“두 쌍 모두 기준보다 한참 아래” does not distinguish the tests’ effect thresholds from the approximate 80% power benchmark also called “기준” in this segment. The comparison is with the pre-set effect threshold for each test.",
+   "fix": "두 쌍의 수치 모두 각 검정에서 미리 정한 최소 효과 기준을 크게 밑돕니다. 차이는 분석 방법이 바뀌어서가 아니라 두 절반의 산포가 다르기 때문입니다."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 41,
-   "problem": "“마지막 타임스탬프 지연” can label recording latency rather than a signed shift in the time value.",
-   "fix": "<tspan font-weight=\"650\">마지막 타임스탬프의 시각 이동량, 탐색에 사용한 절반:</tspan> −48초(−103~+5초)"
+   "segment": 243,
+   "problem": "“더 넓은 블록 표” can suggest a table covering a wider range of blocks. The contrast here is between the original table with additional columns and the two columns published for reproduction.",
+   "fix": "<b>공개한 블록 표:</b> 동결된 분석은 우리의 블록 공급 연구에서 가져온, 열이 더 많은 블록 표를 읽었습니다. 분석이 실제로 읽는 열은 블록 높이와 시각뿐이므로 이 두 열을 공개합니다. 이 두 열로 다시 실행하면 두 절반의 결과가 모두 정확히 재현됩니다."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 52,
-   "problem": "“마지막 타임스탬프 지연(초)” can be read as a latency column, not the shift in the final timestamp value.",
-   "fix": "마지막 타임스탬프의 시각 이동량(초)"
+   "segment": 246,
+   "problem": "In “난이도 조정 시점에 체인 데이터로 … 검정한,” the time phrase can modify when the researchers ran the test. It describes when the slowdown or timestamp shift would occur, not when the test was run.",
+   "fix": "검토한 연구 중에서는 비트코인의 난이도 조정 무렵에 블록 생성 속도가 느려지거나 타임스탬프가 더 늦은 쪽으로 이동하는지를 체인 데이터로 검정한 사례를 찾지 못했습니다."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 58,
-   "problem": "“마지막 타임스탬프 지연(초)” can be read as a latency column, not the signed shift in the final timestamp value.",
-   "fix": "마지막 타임스탬프의 시각 이동량(초)"
+   "segment": 271,
+   "problem": "After “매니페스트 … 에 동결,” the dangling “OpenTimestamps 증명, 합성 테스트, 분할 파일 포함” can be read as saying that the manifest contains its own timestamp proof. The proof accompanies and attests the manifest.",
+   "fix": "<b>프로토콜:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a>(SHA-256 <code>6e1fee56…1956</code>)는 매니페스트 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a>(SHA-256 <code>4826cc57…d59d</code>)로 동결했습니다. 이 매니페스트의 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps 증명</a>과 합성 테스트, 분할 파일도 함께 제공합니다."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 63,
-   "problem": "“블록은 … 평균 얼마나 느리게 나왔는지를 … 비교하면 1.6%였습니다” obscures what the 1.6% refers to. It is the last-day slowdown relative to the preceding trend after subtracting the same measure taken mid-period, as explained in segments 79 and 168.",
-   "fix": "기간 마지막 날에 블록이 앞선 날들의 추세보다 얼마나 느리게 나왔는지 계산한 뒤, 기간 중반에 같은 방식으로 구한 값을 뺐습니다. 이렇게 구한 둔화는 평균 1.6%였습니다(범위는 −0.7%에서 +3.9%)."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 84,
-   "problem": "“기록 시각의 작은 지연” can be read as a delay in making the record, rather than as a later recorded value.",
-   "fix": "기록된 시각은 조금 더 늦었습니다"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 85,
-   "problem": "“변화가 관측되었지만” presents a change as directly observed. The English only says the test picked up a small difference, which it then defines relative to an expected time.",
-   "fix": "시계 검정에서는 차이가 나타났지만, 그 폭은 작았습니다."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 88,
-   "problem": "“타임스탬프가 더 늦게 기록된 정도” can describe when recording took place, not how much later the value in the timestamp was. “지연” repeats that ambiguity for the threshold.",
-   "fix": "시대별로 각 기간의 마지막 타임스탬프에 적힌 시각이 더 늦은 쪽으로 이동한 정도의 평균(초)을, 의미 있는 최소 이동량으로 미리 정한 600초와 비교합니다."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 89,
-   "problem": "“마지막 타임스탬프의 평균 지연” can describe average recording latency. The bars represent the average forward shift of the time value.",
-   "fix": "시대별로 마지막 타임스탬프에 적힌 시각이 더 늦은 쪽으로 이동한 정도의 평균을 보여 주는 막대 차트:"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 90,
-   "problem": "“시각 지연” can make the threshold sound like the minimum time spent waiting, not the minimum meaningful movement toward a later timestamp value.",
-   "fix": "600초 = 기록된 시각을 더 늦은 쪽으로 옮긴 것으로 볼 때 의미 있는 최소 이동량"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 100,
-   "problem": "“마지막 타임스탬프의 평균 지연” can describe average recording latency. The bars represent the average forward shift of the time value.",
-   "fix": "시대별로 마지막 타임스탬프에 적힌 시각이 더 늦은 쪽으로 이동한 정도의 평균을 보여 주는 막대 차트:"
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 101,
-   "problem": "“시각 지연” can make the threshold sound like the minimum time spent waiting, not the minimum meaningful movement toward a later timestamp value.",
-   "fix": "600초 = 기록된 시각을 더 늦은 쪽으로 옮긴 것으로 볼 때 의미 있는 최소 이동량"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 122,
-   "problem": "“앞에 더 쉬운 채굴이 있는 것을 보고” obscures that the miners in this hypothetical anticipate easier mining. “타임스탬프를 밀고” also leaves unclear what the pools would do.",
-   "fix": "일부 채굴자는 속도를 늦추고, 다른 채굴자는 곧 채굴이 쉬워질 것으로 보고 속도를 높였다고 해 봅시다. 또는 몇몇 풀만 타임스탬프에 더 늦은 시각을 적고 대부분은 그러지 않았다고 해 봅시다."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 127,
-   "problem": "“공유되는 보상을 주지만 … 개인적인 비용” can read as a separate reward paid by the protocol and a personal expense. The point is that every miner shares the benefit, while whoever slows down bears the cost.",
-   "fix": "비트코인의 난이도 규칙에 따르면 채굴자들이 함께 속도를 늦출 때 그 이익은 모든 채굴자에게 돌아가지만, 비용은 실제로 속도를 늦춘 채굴자가 부담합니다."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“마지막 타임스탬프의 74초 지연” can attach the 74 seconds to a delay in recording rather than to the later value of the final timestamp.",
-   "fix": "측정할 수 있었던 유일한 효과는 마지막 타임스탬프에 적힌 시각이 예상보다 74초 늦었다는 점입니다. 이는 기준의 약 팔분의 일이며, 원인은 알려져 있지 않습니다."
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 131,
-   "problem": "“여러 풀이 서로 상쇄되었다면” says that the pools cancel one another out. It is the effects of their actions that can cancel out in the network-wide measure.",
-   "fix": "한 풀이 단독으로 행동하거나 여러 풀의 행동이 서로의 효과를 상쇄하면, 네트워크 전체 수치에는 드러나지 않습니다."
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“블록이나 타임스탬프의 시각을 다르게 정하는가” blurs the distinction between when a pool produces blocks and what times it writes in their timestamps.",
-   "fix": "개별 채굴 풀은 두 주마다 이루어지는 조정 전후에, 네트워크 전체 평균으로는 드러나지 않는 방식으로 블록 생성 시점을 조절하거나 타임스탬프에 다른 시각을 기록하나요?"
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 140,
-   "problem": "“타임스탬프가 조금 더 늦게 나타나는” can refer to the timestamp appearing later, not the value recorded in it being later.",
-   "fix": "기간의 마지막 타임스탬프에 적힌 시각이 예상보다 조금 늦은 이유는 무엇인가요? 채굴 소프트웨어 때문인가요, 풀의 시계 때문인가요, 아니면 다른 이유가 있나요?"
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 147,
-   "problem": "“의미 있는 밀어내기” gives no intelligible referent for the measured shift in this answer about timestamps.",
-   "fix": "비트코인의 역사에 걸쳐 평상시의 양상을 살펴본 결과, 기록된 시각이 평균적으로 의미 있는 정도만큼 더 늦은 쪽으로 이동했다는 흔적은 찾지 못했습니다."
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“물리적으로 분리해 따로 보관하지는 않았습니다” describes a storage arrangement. The disclosure in “were not physically withheld” is about whether the confirmation data were kept out of reach before the freeze.",
-   "fix": "동결 전에 짝수 기간의 결과를 계산한 적은 없지만, 짝수 기간 데이터에 대한 접근이 물리적으로 차단된 것은 아니었습니다."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 173,
-   "problem": "“같은 수치도” implies that the numerical values are the same. The English refers to the same detection benchmark recalculated from the confirmation half, which produces different values.",
-   "fix": "동결된 분석에는 같은 방식으로 확인에 사용한 절반 자체의 산포에서 계산한 값도 나옵니다. H1은 3.4%(로그로 0.033), H2는 80초입니다."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 176,
-   "problem": "“로그 비율” can be read as a ratio of logarithms. H1 is the logarithm of a ratio.",
-   "fix": "H1은 비율의 로그값입니다."
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“통계적 점검으로 센 데이터 너머에 이르고” does not clearly define inference as using a statistical check to draw a conclusion beyond what was directly counted.",
-   "fix": "추론은 통계적 점검을 통해 직접 집계한 데이터의 범위를 넘어 결론을 도출하며,"
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 180,
-   "problem": "The finding label “마지막 타임스탬프 지연” can attach the estimate of 73.7 seconds to recording latency rather than to a shift in the recorded value.",
-   "fix": "마지막 타임스탬프에 적힌 시각의 이동량 73.7초"
-  },
-  {
-   "id": "F35",
-   "severity": "major",
-   "segment": 184,
-   "problem": "“타임스탬프 지연” labels the defined statistic as a delay, although it is a signed measure that rises when a later value is written.",
-   "fix": "<b>타임스탬프의 시각 이동량:</b> 직전 블록에서 마지막 블록까지의 간격에서, 마지막 블록에서 다음 블록까지의 간격을 이전 난이도에 맞춰 조정한 값을 뺀 뒤 절반으로 나눈 값입니다. 실제 시각보다 늦은 시각을 적으면 이 값이 커집니다."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 206,
-   "problem": "“H2 마지막 타임스탬프 지연” can make the technical results row look like a test of recording latency.",
-   "fix": "H2 마지막 타임스탬프의 시각 이동량(초)"
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 224,
-   "problem": "“타임스탬프 지연” labels the era-level H2 mean as a delay rather than a signed shift in the recorded value.",
-   "fix": "타임스탬프의 시각 이동량(H2 평균, 초)"
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 238,
-   "problem": "“평균 마지막 날 초과분이 5.1% 느렸습니다” makes the excess itself sound slow. The 5.1% expresses the size of the slowdown represented by that excess.",
-   "fix": "검정에 사용한 절반에서는 마지막 날의 평균 초과 소요 시간이 5.1%의 둔화에 해당했습니다(49개 기간)."
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 240,
-   "problem": "“풀이나 템플릿 타이밍 관행” can be parsed as a pool itself or a template convention. The English identifies timing conventions in either case as possible sources of the observed value.",
-   "fix": "채굴 풀이나 블록 템플릿에서 시각을 정하는 관행"
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 243,
-   "problem": "“이를 다시 실행하면 두 절반 모두 동일한 결과가 나옵니다” leaves unclear what is rerun and can suggest that the two halves agree with each other. The analysis is rerun on the published columns and reproduces each half’s original results.",
-   "fix": "우리는 분석에 사용된 열인 블록 높이와 시각만 공개합니다. 이 두 열로 분석을 다시 실행하면 두 절반 각각의 원래 결과가 그대로 재현됩니다."
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 246,
-   "problem": "“둔화나 타임스탬프가 더 늦게 기록되는지를” does not state the two test targets in parallel and can make the second sound like a delay in recording.",
-   "fix": "검토한 선행 연구 가운데, 체인 데이터로 비트코인의 난이도 조정 시점에 블록 생성이 둔화되는지 또는 타임스탬프에 더 늦은 시각이 적히는지를 검정한 연구는 찾지 못했습니다."
+   "segment": 277,
+   "problem": "“타임스탬프의 지연” can label a delay in recording or receiving a timestamp. The measure concerns how much later the time written in the timestamp is, not a delay in recording or arrival.",
+   "fix": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">난이도 조정 전 마지막 타임스탬프에 적힌 시각이 더 늦은 쪽으로 이동한 정도</a> <span class=\"muted\">(버전 1)</span>"
   }
  ],
  "could_not_verify": [
-  "The rendered page and any chart labels or table cells not included in the supplied segments.",
-  "Exact dataset column identifiers and the contents of linked research materials."
+  "The rendered charts and any table cells or labels not included in the supplied segments.",
+  "The contents of linked pages, files, and archives."
  ],
  "responses": {}
 }

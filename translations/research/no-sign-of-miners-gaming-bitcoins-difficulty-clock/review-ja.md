@@ -1,67 +1,54 @@
 # Translation review: /ja/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `cdc73a80f21d915cc81482ce7652164d93be8e89d271f1159f4e30cb1126bba6`; 30292 tokens in, 15193 out; about $0.11.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `074fbbbe817587ce8d213f1357462d00dee727b40f9d749050c1ac37d0ba9489`; 30379 tokens in, 9971 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation needs corrections where it blurs the difficulty adjustment itself, implies a stronger separation between the two data halves, leaves the direction of the timestamp shift unclear, or changes how readers may understand a finding or limitation.
+Only after the fixes below. The translation needs to preserve the direction of the 5.1% subgroup result, make clear that the decision rules exclude effects at the pre-set thresholds rather than exclude the tests, and keep the interpretation within the scope of the evidence.
 
 ## Findings
 
-- **F1** (major, segment 1): 「マイニングのリセット」 suggests that mining itself resets, and 「マイナーを誘う」 does not clearly express the incentive created by the difficulty adjustment.  
-  Proposed fix: ビットコインの難易度調整には、マイナーが結果を自分たちに有利に変える誘因があります。実際にそうした行動が取られた兆しはありません
-- **F2** (major, segment 4): 「マイニングのリセット」 misidentifies what is reset, and 「それを利用した」 can mean ordinary use of the adjustment rather than acting on the incentive to influence it.  
-  Proposed fix: ビットコインの難易度調整には、マイナーが結果を自分たちに有利に変える誘因があります。実際にそうした行動が取られた兆しはありません
-- **F3** (major, segment 5): 「直前の二週間にかかった時間」 reads as the duration of two calendar weeks, rather than the elapsed time needed to mine the preceding period's blocks.  
-  Proposed fix: 約二週間ごとに、ビットコインは、直前の期間のブロックを生成するのにかかった時間に応じて、この作業を楽にしたり難しくしたりします。
-- **F4** (major, segment 5): 「楽になったマイニングは、すべてのマイナーが分け合う」 suggests that miners divide up the mining work. The English says that every miner benefits from the lower difficulty.  
-  Proposed fix: 電源を切ったマイナーは自分が報酬を得る機会を失う一方、その後にマイニングが楽になる恩恵は、すべてのマイナーが受けます。
-- **F5** (critical, segment 13): 「検定に使わない別の半分」 can imply that nothing from the exploration half entered the test. The English says only “the other half of the periods”; segment 168 discloses that the halves share boundary timestamps.  
-  Proposed fix: <b>先にルールを固定：</b>もう一方の半分の期間を先に探索し、その後でルールを固定してビットコイン上に記録してから、検定を一度だけ実行しました。
-- **F6** (major, segment 22): 「競争するビジネス」 describes the miners as a business activity rather than competing businesses. 「見るのに格別にわかりやすい場所」 also obscures why Bitcoin is a setting in which to study coordination.  
-  Proposed fix: ビットコインのマイナーは互いに競争する事業者です。システムには彼らを組織する仕組みがなく、すべてのブロックとその記録時刻は公開されています。そのため、ビットコインは協調の有無を調べるのにとりわけ分かりやすい事例です。
-- **F7** (major, segment 42): 「自分の基準」 can refer to the reader's own benchmark. The instruction is to compare each estimate only with the threshold for that particular test.  
-  Proposed fix: 各点は、対応する検定の基準とのみ比べてください。
-- **F8** (major, segment 79): 「期間中の計算能力の増加を考慮したもの」 can read as an explicit adjustment for an observed rise in computing power. The English says the fitted trend allows for computing power to grow; it does not say that growth was separately measured or used in the fit.  
-  Proposed fix: その日の 144 ブロックにかかった時間を、十四日分すべてのデータに当てはめた直線と比べています。この直線を使うことで、期間中に計算能力が増える場合も考慮できます。
-- **F9** (major, segment 84): 「時計への小さな押し上げ」 reads like an action on a clock and does not clearly name the measured result: a small shift toward a later recorded time.  
-  Proposed fix: タイムスタンプはわずかに後の時刻にずれる
-- **F10** (major, segment 88): 「平均の前方へのずれ」 uses a spatial direction and does not tell the reader that a forward shift means a later recorded time.  
-  Proposed fix: 各期間の最後のタイムスタンプが、より後の時刻へどれだけずれたかを時代別に平均し、秒で示しています。意味のある最小のずれとしてあらかじめ定めた 600 秒と比較しています。
-- **F11** (major, segment 89): 「前方へのずれ」 leaves the direction of the plotted seconds unclear in the chart description. The values represent shifts toward later timestamps.  
-  Proposed fix: 冒頭を「棒グラフ。最後のタイムスタンプが、より後の時刻へどれだけずれたかを時代別に平均したもの：」に置き換えます。
-- **F12** (major, segment 100): 「前方へのずれ」 again leaves it unclear whether the plotted seconds represent earlier or later timestamps.  
-  Proposed fix: 冒頭を「棒グラフ。最後のタイムスタンプが、より後の時刻へどれだけずれたかを時代別に平均したもの：」に置き換えます。
-- **F13** (major, segment 123): 「そのどちらも生みうます」 is malformed and obscures the caveat that either change in the block gaps could arise from software or pool conventions.  
-  Proposed fix: どちらの変化も、期間の境目でのマイニングソフトウェアの動作やプールの運用慣行によって起こり得ます。
-- **F14** (critical, segment 128): 「協調があったことに反する証拠」 can read as evidence contrary to an established fact that coordination occurred. The English treats meaningful, systematic coordination as the proposition the evidence weighs against, not as a fact.  
-  Proposed fix: これらの結果は、難易度の時計をめぐって意味のある系統的な協調があったという見方に反する証拠です。
-- **F15** (critical, segment 130): 「単独のマイナーまたは一つのプールに限られる操作」 makes the actor count the only restriction. It drops the separate qualification that the manipulation is isolated.  
-  Proposed fix: 一人のマイナーまたは一つのプールによる、個別の事例に限られる操作や、あらかじめ定めた基準を下回る効果は、否定できません。
-- **F16** (major, segment 132): 「ブロックの時間」 does not clearly name the timing data used to infer computing power; it can read as a duration belonging to an individual block.  
-  Proposed fix: ブロックはランダムな間隔で到着するため、計算能力を直接観測するのではなく、ブロックの時刻をもとに推定しています。
-- **F17** (major, segment 140): 「前方へのずれ」 does not specify whether the timestamp moves earlier or later. The proposed research question is about the small shift toward a later time.  
-  Proposed fix: 期間の最後のタイムスタンプがわずかに後の時刻へずれるのは、何が原因なのでしょうか。マイニングソフトウェア、プールの時計、それともほかの何かでしょうか。
-- **F18** (major, segment 168): 「前方へのずれ」 does not specify that positive displacement is toward a later timestamp. In the same formula, 「スケールなし」 can imply a quantity without a scale or unit, whereas “unscaled” means the comparison quantity is not adjusted by the retarget ratio.  
-  Proposed fix: （t<sub>h</sub> がより後の時刻にずれた量）、D2 = S から、期間のブロック 1〜h−2 で平均した同じ量（リターゲット比による補正なし）を引いたもの。
-- **F19** (major, segment 173): 「凍結前の探索半のばらつきから計算した」 attaches “before the freeze” to the exploration data's spread rather than clearly saying that the benchmark itself was calculated before the freeze.  
-  Proposed fix: 凍結したプロトコルは、探索用データのばらつきから凍結前に算出した値として、H1 は 3.2%（対数で 0.032、正確に換算すると 3.3%）、H2 は 78 秒としています。
-- **F20** (critical, segment 185): 「結果を見る前」 says the tests were fixed before seeing the results, which still allows inspection of the confirmation data before fixing the tests. In context, “before looking” refers to looking at the confirmation data; exploration had already taken place.  
+- **F1** (major, segment 2): 「次の難易度調整後のマイニングを楽にするため」 describes easier mining after the reset but leaves out the point of the proposed action: influencing the difficulty set at the next reset.  
+  Proposed fix: ビットコインのマイナーが、次の調整で難易度を本来より低くするために、マイニングの稼働を落としたり記録時刻をずらしたりした証拠はありません（2009〜2026年）。小さな効果や個別の事例に限る効果は否定できません。
+- **F2** (major, segment 5): 「直前の二週間にかかった時間」 reads as the time taken by two calendar weeks, rather than the elapsed time for the preceding roughly two weeks’ worth of blocks. 「遅い時刻」 also leaves out the comparison in “a later time.”  
+  Proposed fix: Replace 「直前の二週間にかかった時間」 with 「直前の約二週間分のブロックの生成にかかった時間」 and 「最後のブロックに遅い時刻を書き込む」 with 「最後のブロックに実際より後の時刻を書き込む」.
+- **F3** (major, segment 21): 「その後の楽になったマイニングは、…すべてのマイナーのものになります」 sounds like a change in who owns or controls the mining. The point is that every miner shares the benefit, including those who did not switch off.  
+  Proposed fix: その後にマイニングが楽になる恩恵は、稼働を続けたマイナーも含め、すべてのマイナーが受けます。
+- **F4** (critical, segment 22): 「そろって活動を抑えれば全員が得をする」 makes the gain certain if competitors hold back together. The English says they “could all gain.”  
+  Proposed fix: 競争相手がそろって活動を抑えれば全員が利益を得られる可能性がある一方、単独で活動を抑えれば、その代価は自分で負うことになります。
+- **F5** (major, segment 26): 「一つのブロックを通常の二時間分だけ押し上げる」 makes the block itself, rather than its recorded time, the thing being moved. 「通常の二時間分」 also sounds as if a two-hour adjustment is routine, rather than permitted under the ordinary rule.  
+  Proposed fix: 通常の規則の範囲内で、一つのブロックの記録時刻を二時間先にずらすことは、引き続き認められます。
+- **F6** (major, segment 79): 「最終日は次の期間の最初のブロックまでつながっています」 does not clearly state where the measured last-day window ends.  
+  Proposed fix: 最終日の測定区間は、次の期間の最初のブロックで終わります。
+- **F7** (major, segment 131): 「一人のマイナーやプール」 counts the miner as a person and does not clearly limit the other alternative to one pool. The limitation applies to the conduct of either one miner or one pool.  
+  Proposed fix: <b>単独のマイナーまたは一つのプールが何をしたか。</b>
+- **F8** (critical, segment 168): The result labels 「除外」 and 「どちらも除外と読めます」 can read as excluding results from the analysis. The decision concerns the specified size of the average effect; the exploration results would receive that classification if the same rule were applied.  
+  Proposed fix: 結果（確認）：H1 D1 = 0.0155（95% 区間 −0.0074〜0.0386）、1.6% 遅い。基準以上の平均効果は除外。H2 D2 = 74 秒（18〜132 秒）。基準以上の平均効果は除外。探索：H1 −0.0080、H2 −48 秒。同じ判定ルールに照らすと、どちらも「基準以上の平均効果を除外」に当たります。
+- **F9** (critical, segment 170): The prominent outcome label 「H1 は除外、H2 も除外」 reads as if H1 and H2 were dropped. Both tests were run; their intervals rule out the specified economically meaningful average effects under the decision rule.  
+  Proposed fix: <span class="label">研究結果</span> <b>H1、H2 ともに、基準以上の平均効果は除外。</b>
+- **F10** (major, segment 181): 「H1 は除外、H2 も除外」 can be read as excluding the tests, even though the parenthesis identifies the specified effects as what the evidence is against. The classification itself should name the object of exclusion.  
+  Proposed fix: 研究結果：H1、H2 ともに、基準以上の平均効果は除外（定めた経済的に意味のある平均効果に反する証拠）。
+- **F11** (critical, segment 182): 「協調はありません」 reads as a categorical statement about what miners do. The terse English “No … coordination” appears under “Interpretation” with status “Unresolved”; the Japanese should keep the statement within the scope of the observed results.  
+  Proposed fix: 難易度の時計をめぐる系統的な協調は、経済的に意味のある規模では認められませんでした。
+- **F12** (major, segment 185): 「結果を見る前に」 only says the tests were set before the results were seen. In this section, “before looking” refers to setting the tests before opening the confirmation data, after exploring the other half.  
   Proposed fix: 確認データを見る前に定めた検定
-- **F21** (critical, segment 238): The added gloss 「所要時間が傾向をどれだけ上回ったか」 makes 5.1% an unadjusted comparison with trend. The English heading names H1, which subtracts a placebo, while the body says “last-day excess.” The translation should not settle that ambiguity by adding a definition here.  
-  Proposed fix: 2018〜2021 年（ブロック 500,000〜699,999。時代は、ブロック高 225,000、500,000、700,000 を境とする範囲です）では、検定に使った半分で、最終日の超過の平均は 5.1% の減速に相当しました（49 期間）。
-- **F22** (major, segment 242): 「コードは決定的」 can mean the code is decisive or conclusive. “Deterministic” describes the analysis producing identical output when rerun on identical input.  
-  Proposed fix: このコードは決定論的で、公開したブロック表を使って再実行すると、まったく同じ出力が得られます。
-- **F23** (major, segment 243): 「より広いブロック表」 can suggest that the original table covered more blocks. In context, “wider” refers to additional columns; the published table contains the two columns the analysis reads.  
-  Proposed fix: 凍結した分析は、私たちのブロック供給の研究で使った、列数の多いブロック表を読み込みました。
-- **F24** (major, segment 245): 「私たちの調査は網羅的ではない」 can refer to the study's coverage of resets, just described as complete for eligible resets. “Our search was not exhaustive” limits the search for prior work and therefore the claim to priority.  
-  Proposed fix: 先行研究の検索は網羅的ではないため、私たちが最初だとは主張しません。
-- **F25** (major, segment 269): 「ブロックの高さ」 departs from the fixed term 「ブロック高」 and can obscure that the published column records each block's position in the chain.  
-  Proposed fix: ブロック表（各ブロックのブロック高とヘッダー時刻、公開のチェーンデータ）
-- **F26** (major, segment 277): 「前方へのずれ」 leaves the direction unspecified in the measure name. “Forward shift” here is a shift toward a later recorded time, not an earlier one.  
-  Proposed fix: <a href="/methods/measures/#difficulty-reset-timestamp-shift">難易度リセット前の最後のタイムスタンプが後の時刻へずれた量</a> <span class="muted">（バージョン 1）</span>
+- **F13** (critical, segment 205): The standalone H1 result 「除外」 can mean the test or row was excluded, rather than that the specified average effect was ruled out.  
+  Proposed fix: 基準以上の平均効果を除外
+- **F14** (critical, segment 209): The standalone H2 result 「除外」 can mean the test or row was excluded. It is the average effect at or above the threshold that was ruled out, not the smaller measured shift.  
+  Proposed fix: 基準以上の平均効果を除外
+- **F15** (major, segment 214): 「除外（検定ではありません）」 can read as an exclusion from testing, rather than the classification the exploratory H1 result would receive under the decision rule.  
+  Proposed fix: 「基準以上の平均効果を除外」に相当（検定ではありません）
+- **F16** (major, segment 218): 「除外（検定ではありません）」 can read as an exclusion from testing, rather than the classification the exploratory H2 result would receive under the decision rule.  
+  Proposed fix: 「基準以上の平均効果を除外」に相当（検定ではありません）
+- **F17** (major, segment 237): 「二つの検定とも『除外』」 can be read as both tests having been excluded. Here the text compares how the estimates from both halves classify under the same rule.  
+  Proposed fix: どちらのデータ区分でも、二つの指標はいずれも、判定ルールに照らすと「基準以上の平均効果を除外」に当たります。
+- **F18** (critical, segment 238): 「最終日の超過の平均は 5.1% でした」 omits that the 5.1% is a slowdown. 「同じ時代は 0.8% でした」 then gives the exploratory comparison without clearly naming what the value measures.  
+  Proposed fix: 検定した半分では、H1 の指標で見た最終日のブロック生成は平均で 5.1% 遅くなっていました（49 期間）。 In the later sentence, use 「探索した半分の同じ時代では、同じ指標で 0.8% の減速でした。」
+- **F19** (major, segment 255): 「マニフェストに凍結」 does not clearly distinguish what was frozen from what received the Bitcoin timestamp. The protocol, script and tests were frozen; the manifest recording them was timestamped.  
+  Proposed fix: 確認用に分けた半分のデータを開く前に、プロトコル、分析スクリプト、テストを凍結し、それらを記載したマニフェストにビットコイン上でタイムスタンプを付けました。
+- **F20** (critical, segment 258): In the audit trail, 「H1 は除外、H2 も除外」 can read as saying the two tests were omitted from the completed confirmation run, rather than stating its outcome.  
+  Proposed fix: 完了（2026年12月15日）：H1、H2 ともに、基準以上の平均効果は除外
 
 ## Could not verify
 
-- Whether the 5.1% in segment 238 is the raw last-day excess or the placebo-adjusted H1 estimate. The English heading and body point to different labels.
-- Whether the link text in segment 157 is the official title of the linked methods note or descriptive navigation text. The supplied material does not establish whether the own-page citation rule applies there.
+- The rendered charts and tables and the live link destinations were not supplied; the review covers the paired segment text and markup.

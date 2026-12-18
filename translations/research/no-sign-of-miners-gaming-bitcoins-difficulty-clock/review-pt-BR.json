@@ -1,115 +1,92 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "cf79142dca915e7d01ae66d9e1726282fa6f5d9959d22d9fb4abc46cd0a9da56",
+ "translation_sha256": "e6ea5c03026a3e3aacc5b67515697a226072b27716c4001c3c6b05697325e20e",
  "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 101715,
- "tokens_in": 26945,
- "tokens_out": 8866,
- "cost_usd": 0.0713,
+ "bytes_sent": 101778,
+ "tokens_in": 26964,
+ "tokens_out": 6219,
+ "cost_usd": 0.0581,
  "usage": {
-  "prompt_tokens": 26945,
-  "completion_tokens": 8866,
-  "total_tokens": 35811,
+  "prompt_tokens": 26964,
+  "completion_tokens": 6219,
+  "total_tokens": 33183,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7370,
+   "reasoning_tokens": 5232,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description drops one of the two behaviors tested, and several passages need to distinguish the measured effects from the actions that might have caused them. The disclosure about access to the confirmation data also needs correction.",
+ "verdict": "Only after the fixes below. The title and description need to specify what the miners would be responding to and what they could gain. Several passages also need to preserve the distinction between hypothetical behavior, measured results, and questions the study did not test.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 1,
-   "problem": "“O ajuste do Bitcoin” does not identify the mining difficulty adjustment, and “sem sinal de ação” does not say what the miners showed no sign of acting on.",
-   "fix": "O ajuste de dificuldade do Bitcoin tenta os mineradores. Não há sinal de que cedam a essa tentação"
+   "problem": "\"O ajuste do Bitcoin\" does not identify the mining difficulty adjustment, and \"sem sinal de ação\" does not say whose action is meant or that it would be a response to the incentive.",
+   "fix": "O ajuste de dificuldade do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Atrasem ou adiantem o relógio” turns the two behaviors into two directions of clock adjustment and omits slowing down mining. The translation also drops “next” from the difficulty reset and replaces the explicit limitation “can't be ruled out” with “seguem possíveis.”",
-   "fix": "Sem evidência de que mineradores de Bitcoin reduzam o ritmo da mineração ou mexam no relógio para facilitar o próximo ajuste de dificuldade, de 2009 a 2026; não é possível descartar efeitos pequenos ou isolados."
+   "problem": "\"Para facilitar o ajuste\" can mean making the adjustment itself easier to carry out. The English means making mining easier at the next difficulty adjustment. The description also leaves out that these are Bitcoin miners.",
+   "fix": "Nos dados de 2009 a 2026, não há evidência de que os mineradores de Bitcoin reduzam o ritmo ou mexam no relógio para que a dificuldade fique menor no ajuste seguinte; não se podem descartar efeitos pequenos ou isolados."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 5,
-   "problem": "“Conforme o tempo que as duas semanas anteriores levaram” sounds as though the duration of two calendar weeks varies. “Se os blocos vieram” also shifts the hypothetical to a condition about what already happened.",
-   "fix": "A cada duas semanas, mais ou menos, o Bitcoin torna esse trabalho mais fácil ou mais difícil, conforme a duração do período anterior. Assim, se os blocos demorassem mais para sair antes de um ajuste, minerar ficaria mais fácil para todos depois."
+   "problem": "\"Se os blocos vieram devagar ... minerar ficaria\" mixes a past indicative with a hypothetical consequence. It can read as a condition about what actually happened rather than as an explanation of what would happen if blocks slowed.",
+   "fix": "Assim, se os blocos chegassem mais devagar antes de um ajuste, a mineração ficaria mais fácil para todos depois."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 42,
-   "problem": "“Um teste é ‘descartado’” can mean that the test itself was thrown out. The rule instead classifies the specified effect as ruled out when the entire interval is below the threshold.",
-   "fix": "A hipótese testada recebe a classificação \"descartada\" quando todo o intervalo fica à esquerda da linha tracejada."
+   "segment": 125,
+   "problem": "\"Ambos comparados com os horários de chegada\" explicitly says that both block counts and timestamps would each be compared with arrival times. The English describes comparing the pool-level data with independently recorded arrival times without specifying two separate comparisons.",
+   "fix": "O que permitiria distinguir essas explicações: confrontar os dados de cada pool — contagens de blocos e carimbos de tempo em torno de cada ajuste — com os horários de chegada dos blocos registrados de forma independente por outros nós."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 79,
-   "problem": "“A qual o próprio último dia puxa para cima (+1,4%)” can attach +1.4% to how much the last day lifts the fitted line. The English sentence has the same ambiguity, but the chart label shows that +1.4% is the last day's deviation from that line.",
-   "fix": "Este perfil é descritivo e mede algo diferente do teste: aqui, o desvio do último dia é de +1,4% em relação à reta ajustada aos catorze dias, que o próprio último dia puxa para cima. No teste, compara-se o último dia com a tendência dos cinco dias anteriores e subtrai-se a mesma medida tomada no meio do período, o que dá +1,6%."
+   "severity": "major",
+   "segment": 139,
+   "problem": "\"Cronometram ... seus blocos ou seus carimbos de tempo\" means measuring elapsed time. The English asks whether individual pools manage when they produce blocks or what times they record.",
+   "fix": "Há pools de mineração que, perto do ajuste que ocorre a cada duas semanas, ajustam de forma diferente o momento em que produzem seus blocos ou os horários que registram neles, de maneiras que a média da rede não revela?"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 85,
-   "problem": "“Foi datado 74 segundos depois do esperado” can mean that the act of assigning the timestamp happened 74 seconds late. The 74 seconds refer to the difference between the recorded timestamp and the expected timestamp.",
-   "fix": "Em média, o carimbo de tempo do último bloco do período indicava um horário 74 segundos posterior ao esperado (o mais provável é que o adiantamento esteja em algum ponto entre 18 e 132 segundos)."
+   "segment": 145,
+   "problem": "\"Não se compensaria\" can be read as concluding that slowing down would not pay. The English says the study did not assess whether it would pay.",
+   "fix": "Este estudo mediu o que aconteceu em média; não avaliou se desacelerar compensaria."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 125,
-   "problem": "“Ambos comparados” specifies that block counts and timestamps would each be compared with arrival times. The English proposes a comparison using the pool-level evidence without specifying two separate comparisons.",
-   "fix": "O que permitiria distinguir as explicações: contagens de blocos e carimbos de tempo por pool em torno de cada ajuste, em comparação com os horários de chegada dos blocos registrados de forma independente por outros nós."
+   "segment": 174,
+   "problem": "\"Dois testes, decididos separadamente\" can mean the tests were chosen separately. The English says the outcome of each test was decided separately.",
+   "fix": "<b>Dois testes,</b> com resultados classificados separadamente; nenhuma correção para múltiplos testes foi declarada ou aplicada."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 139,
-   "problem": "“Alteram o ritmo de produção dos blocos” narrows “time their blocks” to changing the production rate. The question is also about when individual pools mine blocks around the reset, not only how fast they produce them.",
-   "fix": "Perto do ajuste que ocorre a cada duas semanas, pools de mineração individuais escolhem de maneira diferente quando minerar seus blocos ou que horários registrar neles, de um modo que a média de toda a rede esconde?"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“Os dados dos períodos pares não foram fisicamente retidos” can be read as saying the data were not kept or stored. The disclosure is that the data were not physically kept out of reach before the freeze, even though no even-period results were computed.",
-   "fix": "Nenhum resultado dos períodos pares foi calculado antes do congelamento, mas não houve uma separação física que impedisse o acesso aos dados desses períodos."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 184,
-   "problem": "In “registrar um horário posterior ao horário real o eleva,” “o” can refer to the interval after the last block. It is the calculated timestamp shift that increases, not that interval.",
-   "fix": "De modo que registrar no último bloco um horário posterior ao real aumenta o deslocamento calculado."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
    "segment": 237,
-   "problem": "“As duas metades são lidas como ‘descartada’” makes it sound as though the data halves themselves were discarded. “Ruled out” is the classification of H1 and H2 when the decision rules are applied to each half.",
-   "fix": "<b>Comparação entre exploração e confirmação:</b> pelas regras de decisão, tanto H1 quanto H2 recebem a classificação \"descartada\" nas duas metades; a metade de exploração não constitui um segundo teste."
+   "problem": "\"As duas metades são lidas como 'descartada'\" makes it sound as if the data halves themselves were discarded. The label applies to the results for H1 and H2, and the exploration half was not a second test.",
+   "fix": "<b>Exploração em comparação com a confirmação:</b> na metade de confirmação, tanto H1 quanto H2 receberam a classificação \"descartada\"; na metade de exploração, a classificação seria a mesma para ambas, mas essa metade não constitui um segundo teste."
   }
  ],
- "could_not_verify": [
-  "Whether the linked wording in segments 157, 276 and 277 is an official title or descriptive link text. The excerpts do not establish whether the glossary rule for retaining English titles with bracketed translations applies."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
