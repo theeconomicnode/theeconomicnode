@@ -22,7 +22,7 @@ FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
           ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
-FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
+FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -241,13 +241,13 @@ def footer():
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
-            items += f'<li class="social">{"".join(social)}</li>'
+            items += ''.join(f'<li class="social">{a}</li>' for a in social)
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
 <div class="flegal"><p>Research, not financial advice.</p>
-<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
+<p>© {dt.date.today().year} {S['name']}</p>
 <p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
 
@@ -1586,7 +1586,7 @@ BUILD_CSS = ('<style id="build-parts">'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
-             'footer li.social{display:flex;flex-wrap:wrap;gap:0 14px}footer li.social a{padding:6px 0}code,kbd,samp{overflow-wrap:anywhere}'
+             'code,kbd,samp{overflow-wrap:anywhere}'
              '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
              'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
              '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
@@ -2312,6 +2312,7 @@ def data_page():
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
             'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
+            '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
             + ''.join(secs))
     ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
