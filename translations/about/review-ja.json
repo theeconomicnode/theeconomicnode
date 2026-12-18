@@ -1,66 +1,59 @@
 {
  "page": "/about/",
  "lang": "ja",
- "translation_sha256": "cbbff62965645f276b1a4993392e1cbef53ed8585311c036baf3944fba3e5a05",
+ "translation_sha256": "3d37932dddbb4738266713e60ff1c7a077f3a3b19e24136d79a13206724b64ca",
  "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35155,
- "tokens_in": 8410,
- "tokens_out": 4042,
- "cost_usd": 0.0286,
+ "bytes_sent": 35206,
+ "tokens_in": 8424,
+ "tokens_out": 3975,
+ "cost_usd": 0.0283,
  "usage": {
-  "prompt_tokens": 8410,
-  "completion_tokens": 4042,
-  "total_tokens": 12452,
+  "prompt_tokens": 8424,
+  "completion_tokens": 3975,
+  "total_tokens": 12399,
   "prompt_tokens_details": {
    "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3420,
+   "reasoning_tokens": 3496,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the scope of the evidence, the distinction between AI drafting and human approval, and the project-wide scope of the exclusions.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish what the project does not do from what it does not aim to do, and to state the review arrangement and commercial independence policy without narrowing or qualifying them.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 7,
-   "problem": "「ビットコインの証拠」 can read as evidence for Bitcoin rather than evidence drawn from Bitcoin. 「経済学全般」 also suggests relevance to economics as a whole, whereas “more widely” leaves the reach of the possible implications open.",
-   "fix": "各研究では、ビットコインから得られた証拠によって確かに言えること、その証拠が経済学のより広い範囲にどのような示唆を与えうるか、そして、他の通貨システムからの証拠がなければ主張できないことを区別します。"
+   "segment": 19,
+   "problem": "“私たちが目指さないもの” means “what we do not aim for.” The English introduces activities and outputs that are not part of the project, rather than goals it does not pursue.",
+   "fix": "私たちが行わないこと"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 14,
-   "problem": "「執筆」 describes writing generally rather than drafting, and 「すべての公開を承認します」 makes the act of release, rather than each individual publication, the object of human approval.",
-   "fix": "<b>AI 主導、人間が承認</b><span>分析、コードの作成、原稿の下書き、レビューの大部分は AI システムが担い、人間の編集者が問いを選び、公開物を一つひとつ承認します。</span>"
+   "segment": 24,
+   "problem": "“別の開発元の AI システムによるレビューも受けます” can make the separate developer's review sound like an extra layer on top of the reviews already mentioned. The English identifies the separate developer as the source of the AI systems used for review.",
+   "fix": "研究作業の大部分（分析、コード、原稿の下書き、再現、レビュー）は AI システムが行います。レビューには、別の開発元の AI システムを用います。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 19,
-   "problem": "「私たちの研究と区別すべきもの」 frames the exclusions as distinctions from the research alone. “What we are not” applies to the project itself, not just its research.",
-   "fix": "私たちが行わないこと"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "「執筆」 attributes writing generally to AI in the accountability disclosure, whereas the English identifies the narrower task of drafting.",
-   "fix": "（分析、コードの作成、原稿の下書き、再現、レビュー）"
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“自らが調査対象とする商品を販売しません” can be read as covering only goods or financial instruments, leaving out service offerings such as custody or analytics. The English restriction covers the offerings the project investigates in all four areas.",
+   "fix": "The Economic Node は、金融・取引所・カストディ・分析分野の商品やサービスのうち、自らが調査対象とするものは販売しません。"
   }
  ],
  "could_not_verify": [
-  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can mean bitcoin itself and technology companies, or Bitcoin companies and technology companies. 「ビットコインやテクノロジー企業への」 follows the former reading; the supplied text does not settle which was intended."
+  "Segment 27: The English does not make clear whether “verify one” refers to a timestamp or to a timestamped protocol. The translation explicitly chooses the timestamp."
  ],
  "responses": {}
 }

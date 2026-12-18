@@ -1,22 +1,20 @@
 # Translation review: /ja/about/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `cbbff62965645f276b1a4993392e1cbef53ed8585311c036baf3944fba3e5a05`; 8410 tokens in, 4042 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3d37932dddbb4738266713e60ff1c7a077f3a3b19e24136d79a13206724b64ca`; 8424 tokens in, 3975 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the scope of the evidence, the distinction between AI drafting and human approval, and the project-wide scope of the exclusions.
+Only after the fixes below. The translation needs to distinguish what the project does not do from what it does not aim to do, and to state the review arrangement and commercial independence policy without narrowing or qualifying them.
 
 ## Findings
 
-- **F1** (major, segment 7): 「ビットコインの証拠」 can read as evidence for Bitcoin rather than evidence drawn from Bitcoin. 「経済学全般」 also suggests relevance to economics as a whole, whereas “more widely” leaves the reach of the possible implications open.  
-  Proposed fix: 各研究では、ビットコインから得られた証拠によって確かに言えること、その証拠が経済学のより広い範囲にどのような示唆を与えうるか、そして、他の通貨システムからの証拠がなければ主張できないことを区別します。
-- **F2** (major, segment 14): 「執筆」 describes writing generally rather than drafting, and 「すべての公開を承認します」 makes the act of release, rather than each individual publication, the object of human approval.  
-  Proposed fix: <b>AI 主導、人間が承認</b><span>分析、コードの作成、原稿の下書き、レビューの大部分は AI システムが担い、人間の編集者が問いを選び、公開物を一つひとつ承認します。</span>
-- **F3** (major, segment 19): 「私たちの研究と区別すべきもの」 frames the exclusions as distinctions from the research alone. “What we are not” applies to the project itself, not just its research.  
+- **F1** (major, segment 19): “私たちが目指さないもの” means “what we do not aim for.” The English introduces activities and outputs that are not part of the project, rather than goals it does not pursue.  
   Proposed fix: 私たちが行わないこと
-- **F4** (major, segment 24): 「執筆」 attributes writing generally to AI in the accountability disclosure, whereas the English identifies the narrower task of drafting.  
-  Proposed fix: （分析、コードの作成、原稿の下書き、再現、レビュー）
+- **F2** (major, segment 24): “別の開発元の AI システムによるレビューも受けます” can make the separate developer's review sound like an extra layer on top of the reviews already mentioned. The English identifies the separate developer as the source of the AI systems used for review.  
+  Proposed fix: 研究作業の大部分（分析、コード、原稿の下書き、再現、レビュー）は AI システムが行います。レビューには、別の開発元の AI システムを用います。
+- **F3** (critical, segment 35): “自らが調査対象とする商品を販売しません” can be read as covering only goods or financial instruments, leaving out service offerings such as custody or analytics. The English restriction covers the offerings the project investigates in all four areas.  
+  Proposed fix: The Economic Node は、金融・取引所・カストディ・分析分野の商品やサービスのうち、自らが調査対象とするものは販売しません。
 
 ## Could not verify
 
-- Segment 33: “an early-stage investor in Bitcoin and technology companies” can mean bitcoin itself and technology companies, or Bitcoin companies and technology companies. 「ビットコインやテクノロジー企業への」 follows the former reading; the supplied text does not settle which was intended.
+- Segment 27: The English does not make clear whether “verify one” refers to a timestamp or to a timestamped protocol. The translation explicitly chooses the timestamp.
