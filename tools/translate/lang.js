@@ -53,6 +53,10 @@
     return;
   }
 
+  document.addEventListener('click', function (e) {   // the footer language menu: choosing English is remembered, so links stay English
+    var a = e.target.closest && e.target.closest('.flang a[hreflang]');
+    if (a) set(KEY, a.getAttribute('hreflang').slice(0, 2) === 'en' ? 'en' : (byDir(a.getAttribute('href').split('/')[1]) || 'en'));
+  });
   var path = norm(location.pathname), seg = path.split('/')[1], here = byDir(seg);
   // 2. A translated page: remember its language
   if (here && document.documentElement.lang === here) { set(KEY, here); return; }
