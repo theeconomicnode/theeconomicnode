@@ -1,47 +1,46 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "ja",
- "translation_sha256": "bcac3d0e547cc862d4155483dc104fa47a7264e4f95a236a3c67fa54d04c3600",
+ "translation_sha256": "f04ab50500b06c9a5a015e91d2454685fa1c76330775d3b44b757877923e1533",
  "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33544,
- "tokens_in": 8388,
- "tokens_out": 1923,
- "cost_usd": 0.018,
+ "bytes_sent": 33490,
+ "tokens_in": 8377,
+ "tokens_out": 2248,
+ "cost_usd": 0.0196,
  "usage": {
-  "prompt_tokens": 8388,
-  "completion_tokens": 1923,
-  "total_tokens": 10311,
+  "prompt_tokens": 8377,
+  "completion_tokens": 2248,
+  "total_tokens": 10625,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1676,
+   "reasoning_tokens": 1918,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description of the main chart should preserve the scope of the English finding rather than specify a measure the English leaves unstated.",
+ "verdict": "Only after the fix below. The main-chart description can be read as saying that output amounts got smaller, rather than that round amounts became less common.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 32,
-   "problem": "「以前ほど見られなくなっている」 says that bitcoin-round amounts occur less often. The English says only that they are “falling”; this sentence does not specify what measure is falling.",
-   "fix": "この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、"
+   "problem": "「ビットコイン建てで切りのよい金額の減少」 can mean that the amounts themselves fell. The English describes a decline in the occurrence of amounts that are round when expressed in bitcoin, not a decline in their size or evidence that anyone set prices in bitcoin.",
+   "fix": "Replace 「この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、」 with 「この研究のメイングラフは、BTCで表すと切りのよい金額になる出力（アウトプット）の出現頻度が低下していることを示していますが、」. At the second mention in the same segment, use 「支払いではなく出力として」."
   }
  ],
  "could_not_verify": [
-  "The precise measure plotted in the main chart, which would resolve the ambiguity in segment 32.",
-  "The wording of the controls on the live study page.",
-  "The credit band and the HTML, Python, Markdown, and conversion examples introduced but not included in the supplied segments."
+  "The supplied text does not specify whether the chart measures a count or a proportion of outputs; the fix leaves that distinction open.",
+  "The credit-band sample, HTML and Markdown examples, Python script, and conversion command introduced in the prose were not supplied."
  ],
  "responses": {}
 }

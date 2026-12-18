@@ -1,18 +1,17 @@
 # Translation review: /ja/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `bcac3d0e547cc862d4155483dc104fa47a7264e4f95a236a3c67fa54d04c3600`; 8388 tokens in, 1923 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f04ab50500b06c9a5a015e91d2454685fa1c76330775d3b44b757877923e1533`; 8377 tokens in, 2248 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description of the main chart should preserve the scope of the English finding rather than specify a measure the English leaves unstated.
+Only after the fix below. The main-chart description can be read as saying that output amounts got smaller, rather than that round amounts became less common.
 
 ## Findings
 
-- **F1** (major, segment 32): 「以前ほど見られなくなっている」 says that bitcoin-round amounts occur less often. The English says only that they are “falling”; this sentence does not specify what measure is falling.  
-  Proposed fix: この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、
+- **F1** (critical, segment 32): 「ビットコイン建てで切りのよい金額の減少」 can mean that the amounts themselves fell. The English describes a decline in the occurrence of amounts that are round when expressed in bitcoin, not a decline in their size or evidence that anyone set prices in bitcoin.  
+  Proposed fix: Replace 「この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、」 with 「この研究のメイングラフは、BTCで表すと切りのよい金額になる出力（アウトプット）の出現頻度が低下していることを示していますが、」. At the second mention in the same segment, use 「支払いではなく出力として」.
 
 ## Could not verify
 
-- The precise measure plotted in the main chart, which would resolve the ambiguity in segment 32.
-- The wording of the controls on the live study page.
-- The credit band and the HTML, Python, Markdown, and conversion examples introduced but not included in the supplied segments.
+- The supplied text does not specify whether the chart measures a count or a proportion of outputs; the fix leaves that distinction open.
+- The credit-band sample, HTML and Markdown examples, Python script, and conversion command introduced in the prose were not supplied.

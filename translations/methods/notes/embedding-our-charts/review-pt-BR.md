@@ -1,18 +1,17 @@
 # Translation review: /pt/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `623003adc4a419b0febaef8259513f21f4f6be3f9abf21232c3a70c997b2604d`; 7787 tokens in, 1484 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3051d1758e2dd76b7cf1fe7de6f0c1228ac6ded11275560a9273fdee59eb3838`; 7789 tokens in, 2207 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. The translation should state that the embed does not require tracking, without implying that tracking is absent.
+Only after the fix below. The description of the embed controls can be read as telling readers to create a clickable link rather than display the chart on their own page.
 
 ## Findings
 
-- **F1** (critical, segment 19): “Sem script nem rastreamento” can be read as a guarantee that embedding involves no script or tracking. The English says only that neither is required.  
-  Proposed fix: Funciona em qualquer página ou ferramenta de publicação que aceite HTML e não requer script nem rastreamento.
+- **F1** (major, segment 11): “Para linkar a mesma imagem a partir da sua própria página” can mean adding a hyperlink that takes readers to the image. In context, both controls are for displaying the same hosted image on the reader’s own page.  
+  Proposed fix: <b>Copy image URL</b> e <b>Copy HTML embed code</b>, para exibir a mesma imagem na sua própria página usando o URL da imagem;
 
 ## Could not verify
 
-- Whether the English interface labels in segments 9–13 match the controls shown to readers of the Portuguese page.
-- The credit-band text and code examples referred to in the note were not included in the supplied segments.
-- Segment 32 does not specify whether the decline is in the count, share, or another measure of outputs with bitcoin-round amounts; the chart was not supplied.
+- The credit band, full HTML embed snippet, Python script, Markdown output and full conversion command are not included in the supplied segments.
+- Segment 32 does not specify whether the decline concerns the count or the share of outputs with bitcoin-round amounts. The chart and its measure are not supplied.
