@@ -18,7 +18,8 @@ body() and runs check() in --check. Rules (founder, December 17, 2026):
 
 Built to scale to dozens of paths and hundreds of studies without a redesign: the server-rendered page lists every
 path in full (readable without JavaScript, and what translations work from); a small script adds search, big-question
-filters, at most four paths per group until "Show all", and the first five studies of a long path until "Show more".
+filters (topics by their short names from research_themes.short, wrapping onto new lines rather than
+scrolling sideways), at most four paths per group until "Show all", and the first five studies of a long path until "Show more".
 
   python3 tools/reading_paths.py check
 """
@@ -31,6 +32,7 @@ CHAIN = re.compile(r'(?<!not a )(?<!not an )\b(next|then|builds? on|built on|fol
                    r'therefore|hence|as a result|which means|so)\b', re.I)
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 STEPS_SHOWN, PATHS_SHOWN = 5, 4   # what the script shows before "Show more" / "Show all"
+SHORT_MAX = 24   # longest short topic name, so the topic filter stays compact on a phone
 
 
 def load(root=ROOT):
@@ -45,6 +47,17 @@ def _study(root, slug):
 def long_date(d):
     d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
     return f'{d:%B} {d.day}, {d.year}'
+
+
+def check_short(rt):
+    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter."""
+    qs, errs = rt.get('questions', []), []
+    for k, v in (rt.get('short') or {}).items():
+        if k.startswith('_'): continue
+        if k not in qs: errs.append(f'research_themes.short: {k!r} is not one of research_themes.questions')
+        if not isinstance(v, str) or not v.strip() or len(v) > SHORT_MAX:
+            errs.append(f'research_themes.short: the name for {k!r} must be 1 to {SHORT_MAX} characters')
+    return errs
 
 
 def check(root=ROOT, themes=None):
@@ -135,25 +148,27 @@ def _step_html(x):
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
-def body(S, root, reg, booked_list):
+def body(S, root, reg, booked_list, explore_card=''):
     """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
     filters and "Show more" for when there are many."""
     e = html.escape
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
     out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">Pick the question you care about. Each path is a short list of our studies that bear on it.</p>',
+           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
            '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
            'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
-    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}">{e(g)} <b></b></button>' for i, g in enumerate(groups))
+    short = S.get('research_themes', {}).get('short', {})
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}">{e(short.get(g, g))} <b></b></button>' for i, g in enumerate(groups))
     out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
                'aria-label="Find a reading path" autocomplete="off"></div>'
-               f'<div class="chips" role="group" aria-label="Big questions"><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
+               f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
                '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
-    out.append('<ul class="toc" aria-label="Questions">' + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul>')
+    out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
+               + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
         out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
@@ -164,6 +179,7 @@ def body(S, root, reg, booked_list):
                        '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
+    out.append(explore_card)  # shared with the research register; empty before the explorer launches
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
                'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
                '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
@@ -176,7 +192,7 @@ def body(S, root, reg, booked_list):
 SCRIPT = r'''<script>(function(){var R=document.querySelector('.rp');if(!R)return;
 var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(R.querySelectorAll('.chips button')),
 paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
-F.hidden=false;if(paths.length>8)R.querySelector('.toc').hidden=true;
+F.hidden=false;if(paths.length>8)R.querySelector('.qs').hidden=true;
 paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
  li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
  b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');
