@@ -5,12 +5,12 @@
   {
    "kind": "title",
    "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
-   "tr": "Bitcoin'in kendi kayıtları bize neyi söyler, neyi söylemez"
+   "tr": "Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez"
   },
   {
    "kind": "description",
    "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
-   "tr": "Bitcoin tam düğümünün neyi tam olarak kaydettiği, neyin yalnızca çıkarılabildiği, neyi hiç göremediği ve çalışmalarımızın her kanıt türünü nasıl etiketlediği."
+   "tr": "Bitcoin tam düğümünün neyi tam olarak kaydettiği, neyin ancak çıkarımla bilindiği, neyi hiç göremediği ve çalışmalarımızın her kanıt türünü nasıl etiketlediği."
   },
   {
    "kind": "text",
@@ -20,12 +20,12 @@
   {
    "kind": "text",
    "en": "What Bitcoin's own records can and can't tell us",
-   "tr": "Bitcoin'in kendi kayıtları bize neyi söyler, neyi söylemez"
+   "tr": "Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez"
   },
   {
    "kind": "text",
    "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
-   "tr": "Her çalışmamız, kendi Bitcoin tam düğümümüzden okunan verilerle başlar: blokzincirin, Bitcoin'in kurallarına göre denetlenmiş eksiksiz bir kopyası. Bu, bir ekonomiye ilişkin alışılmadık ölçüde eksiksiz bir kayıt sağlar. Aynı zamanda alışılmadık ölçüde dar bir kayıttır. Bu not, düğümün neyi tam olarak kaydettiğini, ondan yalnızca neyin çıkarılabileceğini ve neyi hiçbir zaman göremeyeceğini ortaya koyar."
+   "tr": "Her çalışmamız, kendi Bitcoin tam düğümümüzden okunan verilerle başlar: blokzincirin, Bitcoin'in kurallarına göre denetlenmiş eksiksiz bir kopyası. Bu, bir ekonomiye ilişkin alışılmadık ölçüde eksiksiz bir kayıt sağlar. Aynı zamanda alışılmadık ölçüde dar bir kayıttır. Bu not, düğümün neyi tam olarak kaydettiğini, nelerin ancak düğüm verilerinden çıkarım yoluyla anlaşılabileceğini ve neyi hiçbir zaman göremeyeceğini ortaya koyar."
   },
   {
    "kind": "attr",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
-   "tr": "her çıktının taşıdığı harcama koşulunun türünü (betik türü) ve dolayısıyla hangi çıktıların bitcoin tutarı değil veri taşıyıcı olduğunu;"
+   "tr": "her çıktının taşıdığı harcama koşulunun türünü (script türü) ve dolayısıyla hangi çıktıların bitcoin tutarı değil veri taşıyıcı olduğunu;"
   },
   {
    "kind": "text",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "Bunlardan bazı nicelikler tam olarak yeniden kurulabilir. En açık örnek, coin stokudur: şimdiye kadar oluşturulmuş her çıktıdan harcanmış her çıktıyı çıkarmak, herhangi bir blokta, her birinin yaşı ve büyüklüğüyle birlikte harcanmamış coinlerin tam kümesini verir. <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coinleri daha hızlı hareket ediyor, ancak fark daralmış durumda] çalışmamız tam olarak bunu yapar. Testlerinin hiçbiri çalıştırılmadan önce, yeniden kurulan stokun protokolün ihraç ettiği bitcoin ile eşleştiğini denetledi; 979.414. blokta bu, ihraç edilen bitcoin'in %99,9996'sına denk geldi. Böyle bir denetim yalnızca kayıt eksiksiz olduğu için mümkündür."
+   "tr": "Bunlardan bazı nicelikler tam olarak yeniden kurulabilir. En açık örnek, coin stokudur: herhangi bir blok itibarıyla, o ana kadar oluşturulmuş çıktılar kümesinden o ana kadar harcanmış çıktıları çıkarmak, her birinin yaşı ve büyüklüğüyle birlikte harcanmamış coinlerin tam kümesini verir. <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coinleri daha hızlı hareket ediyor, ancak fark daralmış durumda] çalışmamız tam olarak bunu yapar. Testlerinin hiçbiri çalıştırılmadan önce, yeniden kurulan stokun protokolün ihraç ettiği bitcoin ile eşleştiğini denetledi; 979.414. blokta bu, ihraç edilen bitcoin'in %99,9996'sına denk geldi. Böyle bir denetim yalnızca kayıt eksiksiz olduğu için mümkündür."
   },
   {
    "kind": "text",
@@ -80,17 +80,17 @@
   {
    "kind": "text",
    "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
-   "tr": "<b>Zaman.</b> Her blok, onu bulan madencinin belirlediği bir zaman damgası taşır. Bitcoin'in kuralları bunu sınırlar içinde tutar (önceki on bir bloğun medyanından sonra olmalı ve ağın zamanından en fazla iki saat ileride olmalı), ancak kesin değildir. Günlük örüntüler genellikle kullanılabilir, ama zaman damgaları kesin saatlere dair iddiaları desteklemeye yetecek kadar hassas değildir. Bir gün sınırına yakın etkinlik komşu güne de atanabilir."
+   "tr": "<b>Zaman.</b> Her blok, onu bulan madencinin belirlediği bir zaman damgası taşır. Bitcoin'in kuralları bunu sınırlar içinde tutar (zaman damgası önceki on bir bloğun zaman damgalarının medyanından sonra olmalı ve ağın zamanından en fazla iki saat ileride olmalı), ancak bu sınırlar zaman damgasını kesin kılmaz. Günlük örüntüler genellikle kullanılabilir, ama zaman damgaları kesin saatlere dair iddiaları desteklemeye yetecek kadar hassas değildir. Bir gün sınırına yakın etkinlik komşu güne de atanabilir."
   },
   {
    "kind": "text",
    "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
-   "tr": "<b>Onaylanmamış işlemler.</b> Bir düğüm, onay bekleyen işlemleri (mempool) yalnızca beklerken görür ve bunların geçmişini tutmaz. Geçmiş kuyruklar ile değiştirilen ya da hiç onaylanmayan ücret teklifleri blokzincirde yer almaz."
+   "tr": "<b>Onaylanmamış işlemler.</b> Bir düğüm, kendi mempool'undaki onay bekleyen işlemleri yalnızca beklerken görür ve bunların geçmişini tutmaz. Geçmiş kuyruklar ile değiştirilen ya da hiç onaylanmayan ücret teklifleri blokzincirde yer almaz."
   },
   {
    "kind": "text",
    "en": "What can only be inferred",
-   "tr": "Yalnızca neyin çıkarılabildiği"
+   "tr": "Ancak çıkarım yoluyla anlaşılabilenler"
   },
   {
    "kind": "text",
@@ -100,12 +100,12 @@
   {
    "kind": "text",
    "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
-   "tr": "<b>Ödemeler.</b> Bir çıktı bir ödeme değildir. Para üstü, toplu gönderim, birleştirme ve kişinin kendi cüzdanları arasındaki aktarımların hepsi kimseye ödeme yapmayan çıktılar oluşturur (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">bir işlem ne zaman ödeme değildir</a>)."
+   "tr": "<b>Ödemeler.</b> Bir çıktı bir ödeme değildir. Para üstü, toplu gönderim, birleştirme ve kişinin kendi cüzdanları arasındaki aktarımların hepsi kimseye ödeme yapmayan çıktılar oluşturur (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [Bir işlem ne zaman ödeme değildir?])."
   },
   {
    "kind": "text",
    "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
-   "tr": "<b>Sahiplik.</b> Pratik kurallar, muhtemelen birlikte kontrol edilen coinleri gruplayabilir, ancak bunlar tahmindir, cüzdan yazılımları onları boşa çıkarmak için çalışır ve doğrulukları zamanla değişir. Çalışmalarımız coinleri ve işlemleri anlatır, hiçbir zaman kişileri; kimseyi tanımlamaya da çalışmayız."
+   "tr": "<b>Sahiplik.</b> Pratik kurallar, muhtemelen birlikte kontrol edilen coinleri gruplayabilir, ancak bunlar tahmindir, cüzdan yazılımları onları boşa çıkarmak için çalışır ve doğrulukları zamanla değişir. Çalışmalarımız coinleri ve işlemleri anlatır, hiçbir zaman kişileri; kimsenin kimliğini belirlemeye de çalışmayız."
   },
   {
    "kind": "text",
@@ -115,7 +115,7 @@
   {
    "kind": "text",
    "en": "Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.",
-   "tr": "Bir çalışma bu türden bir ölçü kullandığında, bu ölçü <b>vekil ölçü</b> olarak etiketlenir: doğrudan gözlemlenenden ayrı tutulan, ekonomik bir davranışı çıkarmak için kullanılan dolaylı bir ölçüdür."
+   "tr": "Bir çalışma bu türden bir ölçü kullandığında, bu ölçü <b>vekil ölçü</b> olarak etiketlenir: doğrudan gözlemlenenden ayrı tutulan, ekonomik bir davranış hakkında çıkarım yapmak için kullanılan dolaylı bir ölçüdür."
   },
   {
    "kind": "text",
@@ -125,12 +125,12 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını öğrenmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin ile fiyatlandırıyor mu?] çalışmamız, her çıktıyı dışarıdan bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat bir <b>harici veri seti</b>dir ve çalışma bunu, getirdiği sınırlarla birlikte belirtir: günlük kapanış, fiyatın çok oynadığı günlerde dolar cinsinden yuvarlak bazı tutarları kaçırır."
+   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını öğrenmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmamız, her çıktıyı dışarıdan bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat bir <b>harici veri seti</b>dir ve çalışma bunu, getirdiği sınırlarla birlikte belirtir: günlük kapanış, fiyatın çok oynadığı günlerde dolar cinsinden yuvarlak bazı tutarları kaçırır."
   },
   {
    "kind": "text",
    "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
-   "tr": "Çalışmalarımız her önemli iddiayı neye dayandığına göre etiketler: <b>düğüm verisi</b>, bir <b>vekil ölçü</b> ya da bir <b>harici veri seti</b> (<a href=\"/methods/\">yöntemlerimiz nasıl işler</a>). Bu not, bir vekil ölçüyü ya da dışarıdan gelen bir sonucu hiçbir zaman doğrudan gözlemlenmiş bir şey gibi sunmaz."
+   "tr": "Çalışmalarımız her önemli iddiayı neye dayandığına göre etiketler: <b>düğüm verisi</b>, bir <b>vekil ölçü</b> ya da bir <b>harici veri seti</b> (<a href=\"/methods/\">yöntemlerimiz nasıl işler</a>). Makale, bir vekil ölçüyü ya da dışarıdan gelen bir sonucu hiçbir zaman doğrudan gözlemlenmiş bir şey gibi sunmaz."
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
-   "tr": "<b>Zincir dışı ödemeler.</b> Lightning üzerinden ya da borsalar gibi emanet hesapların içinde yapılan ödemeler, yalnızca onları fonlayan ya da sonuçlandıran işlemler aracılığıyla görünür. Küçük ödemelerin zincir dışına kayması, zincirde küçük ödemelerde bir düşüş gibi görünür."
+   "tr": "<b>Zincir dışı ödemeler.</b> Lightning üzerinden ya da emanet hesaplarda (örneğin borsalarda) yapılan ödemeler, yalnızca onları fonlayan ya da sonuçlandıran işlemler aracılığıyla görünür. Küçük ödemelerin zincir dışına kayması, zincirde küçük ödemelerde bir düşüş gibi görünür."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
-   "tr": "Bunlar verinin sınırlarıdır, çabadaki eksiklikler değil; bu yüzden etraflarından tahmin yürütmek yerine onları belirtiriz. Her çalışmanın \"Neyi göstermiyor\" bölümü, sonucu için önemli olanları adlandırır."
+   "tr": "Bunlar verinin sınırlarıdır, çabadaki eksiklikler değil; bu yüzden bunları tahminlerle aşmaya çalışmak yerine açıkça belirtiriz. Her çalışmanın \"Neyi göstermiyor\" bölümü, sonucu için önemli olanları adlandırır."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Veri yayımlarımız yalnızca toplulaştırılmış verilerdir: günlere, boyut sınıflarına ya da işlem biçimlerine göre sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin ile fiyatlandırıyor mu?] çalışmasının günlük tablosunda her UTC günü, işlem biçimi ve dolar boyut sınıfı için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümüne sahip herkes aynı bloklardan aynı toplulaştırmaları yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veriyoruz."
+   "tr": "Veri yayımlarımız yalnızca toplulaştırılmış verilerdir: günlere, boyut sınıflarına ya da işlem biçimlerine göre sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmasının günlük tablosunda UTC günü, işlem biçimi ve dolar boyut sınıfının her birleşimi için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümüne sahip herkes aynı bloklardan aynı toplulaştırmaları yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veriyoruz."
   },
   {
    "kind": "text",
@@ -240,7 +240,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Bitcoin'in kendi kayıtları bize neyi söyler, neyi söylemez]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }

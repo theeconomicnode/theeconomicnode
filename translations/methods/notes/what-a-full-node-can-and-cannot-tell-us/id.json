@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
-   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin"
+   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri"
   },
   {
    "kind": "description",
@@ -20,7 +20,7 @@
   {
    "kind": "text",
    "en": "What Bitcoin's own records can and can't tell us",
-   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin"
+   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri"
   },
   {
    "kind": "text",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
-   "tr": "<b>Waktu.</b> Setiap blok membawa cap waktu yang ditetapkan oleh penambang yang menemukannya. Aturan Bitcoin menjaganya dalam batas tertentu (lebih lambat daripada median sebelas blok sebelumnya, dan tidak lebih dari dua jam di depan waktu jaringan), tetapi tidak persis. Pola harian umumnya dapat dipakai, tetapi cap waktu tidak cukup presisi untuk mendukung klaim tentang waktu yang persis. Aktivitas di dekat batas hari juga bisa dimasukkan ke hari di sebelahnya."
+   "tr": "<b>Waktu.</b> Setiap blok membawa cap waktu yang ditetapkan oleh penambang yang menemukannya. Aturan Bitcoin menjaganya dalam batas tertentu (lebih akhir daripada median cap waktu sebelas blok sebelumnya, dan tidak lebih dari dua jam di depan waktu jaringan), tetapi batas itu tidak membuatnya persis. Pola harian umumnya dapat dipakai, tetapi cap waktu tidak cukup presisi untuk mendukung klaim tentang waktu yang persis. Aktivitas di dekat batas hari juga bisa dimasukkan ke hari di sebelahnya."
   },
   {
    "kind": "text",
@@ -100,12 +100,12 @@
   {
    "kind": "text",
    "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
-   "tr": "<b>Pembayaran.</b> Output bukanlah pembayaran. Kembalian, pengelompokan (batching), konsolidasi, dan transfer antar-dompet milik sendiri semuanya menghasilkan output yang tidak membayar siapa pun (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">ketika transaksi bukan pembayaran</a>)."
+   "tr": "<b>Pembayaran.</b> Output bukanlah pembayaran. Kembalian, pengelompokan (batching), konsolidasi, dan transfer antar-dompet milik sendiri semuanya menghasilkan output yang tidak membayar siapa pun (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika transaksi bukan pembayaran])."
   },
   {
    "kind": "text",
    "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
-   "tr": "<b>Kepemilikan.</b> Kaidah praktis dapat mengelompokkan koin yang kemungkinan dikendalikan bersama, tetapi itu hanya dugaan, perangkat lunak dompet berusaha menggagalkannya, dan akurasinya berubah seiring waktu. Studi kami menggambarkan koin dan transaksi, tidak pernah orang, dan kami tidak berusaha mengidentifikasi siapa pun."
+   "tr": "<b>Kepemilikan.</b> Kaidah praktis dapat mengelompokkan koin yang kemungkinan berada di bawah kendali yang sama, tetapi itu hanya dugaan, perangkat lunak dompet berusaha menggagalkannya, dan akurasinya berubah seiring waktu. Studi kami menggambarkan koin dan transaksi, tidak pernah orang, dan kami tidak berusaha mengidentifikasi siapa pun."
   },
   {
    "kind": "text",
@@ -125,12 +125,12 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Sebagian pertanyaan sama sekali tidak bisa dijawab dari node. Rantai tidak memuat harga: untuk mengetahui apakah sebuah jumlah bulat dalam dolar, studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?] menilai setiap output dengan harga penutupan harian dari sumber luar. Harga itu adalah <b>dataset eksternal</b>, dan studi tersebut menyatakannya, termasuk batasan yang dibawanya: penutupan harian melewatkan beberapa jumlah yang bulat dalam dolar pada hari-hari ketika harga bergerak banyak."
+   "tr": "Sebagian pertanyaan sama sekali tidak bisa dijawab dari node. Rantai tidak memuat harga: untuk mengetahui apakah sebuah jumlah bulat dalam dolar, studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?] menilai setiap output dengan harga penutupan harian dari sumber luar. Harga itu adalah <b>dataset eksternal</b>, dan studi tersebut menyatakannya, termasuk batasan yang dibawanya: harga penutupan harian melewatkan beberapa jumlah yang bernilai bulat dalam dolar pada hari-hari ketika harga berubah besar."
   },
   {
    "kind": "text",
    "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
-   "tr": "Studi kami melabeli setiap klaim penting menurut dasarnya: <b>data node</b>, <b>proksi</b>, atau <b>dataset eksternal</b> (<a href=\"/methods/\">cara metode kami bekerja</a>). Catatan ini tidak pernah menyajikan proksi atau hasil dari luar sebagai sesuatu yang diamati secara langsung."
+   "tr": "Studi kami melabeli setiap klaim penting menurut dasarnya: <b>data node</b>, <b>proksi</b>, atau <b>dataset eksternal</b> (<a href=\"/methods/\">cara metode kami bekerja</a>). Artikel studi tidak pernah menyajikan proksi atau hasil dari luar sebagai sesuatu yang diamati secara langsung."
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
-   "tr": "<b>Pembayaran di luar rantai.</b> Pembayaran lewat Lightning atau di dalam akun kustodian, seperti bursa, hanya terlihat melalui transaksi yang mendanai atau menyelesaikannya. Pergeseran pembayaran kecil ke luar rantai tampak, di rantai, seperti penurunan pembayaran kecil."
+   "tr": "<b>Pembayaran di luar rantai.</b> Pembayaran lewat Lightning atau di dalam akun kustodian, misalnya akun di bursa, hanya terlihat melalui transaksi yang mendanai atau menyelesaikannya. Pergeseran pembayaran kecil ke luar rantai tampak, di rantai, seperti penurunan pembayaran kecil."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
-   "tr": "Ini adalah batas data, bukan kekurangan usaha, sehingga kami menyatakannya, bukan memperkirakan di sekitarnya. Bagian \"Apa yang tidak ditunjukkannya\" pada setiap studi menyebutkan batas yang penting bagi hasilnya."
+   "tr": "Ini adalah keterbatasan data, bukan akibat kurangnya upaya kami, sehingga kami menyatakannya alih-alih mencoba mengatasinya dengan perkiraan. Bagian \"Apa yang tidak ditunjukkannya\" pada setiap studi menyebutkan batas yang penting bagi hasilnya."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Rilis data kami hanya berupa agregat: hitungan dan jumlah per hari, kelas ukuran, atau bentuk transaksi. Rilis itu tidak memuat alamat, pengenal transaksi, ataupun jumlah individual. Tabel harian <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?], misalnya, memiliki satu baris per hari UTC, bentuk transaksi, dan kelas ukuran dolar, dan <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>-nya menjelaskan setiap kolom. Siapa pun yang memiliki full node sendiri dapat membangun ulang agregat yang sama dari blok yang sama, itulah sebabnya kami memberikan rentang blok, bukan hanya tanggal."
+   "tr": "Rilis data kami hanya berupa agregat: hitungan dan total per hari, kelas ukuran, atau bentuk transaksi. Rilis itu tidak memuat alamat, pengenal transaksi, ataupun jumlah individual. Tabel harian <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?], misalnya, memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas ukuran dolar, dan <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>-nya menjelaskan setiap kolom. Siapa pun yang memiliki full node sendiri dapat membangun ulang agregat yang sama dari blok yang sama, itulah sebabnya kami memberikan rentang blok, bukan hanya tanggal."
   },
   {
    "kind": "text",
@@ -240,7 +240,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }
