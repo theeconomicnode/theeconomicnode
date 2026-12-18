@@ -1,143 +1,73 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "de",
- "translation_sha256": "cf103a79323f6a3ccc3a26bb75906836c71d31263616e872bcf50df92523ef6c",
+ "translation_sha256": "35d671331fcf2f31ad6f3ba3351837599a0bf6cb59d1e3d23e1fa63dbc7a6ce4",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34893,
- "tokens_in": 8410,
- "tokens_out": 6073,
- "cost_usd": 0.0388,
+ "bytes_sent": 35373,
+ "tokens_in": 8490,
+ "tokens_out": 2998,
+ "cost_usd": 0.0235,
  "usage": {
-  "prompt_tokens": 8410,
-  "completion_tokens": 6073,
-  "total_tokens": 14483,
+  "prompt_tokens": 8490,
+  "completion_tokens": 2998,
+  "total_tokens": 11488,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4184,
+   "reasoning_tokens": 2334,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes several statements about what the blockchain can reveal, weakens the description of which outputs the study counts, and does not consistently follow the glossary and citation rules.",
+ "verdict": "Only after the fixes below. The translation obscures what distorts the Bitcoin metrics, changes one interpretation of the observed rise, and risks misreading the methodological limitations.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Warum Outputs keine Zahlungen sind” drops “on-chain,” and “unser Umgang damit” no longer says that the description concerns how the project’s studies handle these patterns.",
-   "fix": "Warum On-Chain-Outputs keine Zahlungen sind, wie Wechselgeld, Batching, Konsolidierung und Eigentransfers Bitcoin-Messgrößen verzerren und wie unsere Studien damit umgehen."
+   "problem": "„Verzerrung von Messgrößen und der Umgang unserer Studien“ drops the reference to Bitcoin and leaves unclear that the four patterns distort the metrics and that the studies explain how they handle those patterns.",
+   "fix": "Warum On-Chain-Outputs keine Zahlungen sind: Wechselgeld, Batching, Konsolidierung und Eigentransfers – wie diese Muster Messgrößen für Bitcoin verzerren und wie wir in unseren Studien damit umgehen."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Bitcoin-Chain” introduces the public blockchain under a term other than the glossary’s “Blockchain.” Later uses of “Chain” continue that terminology without introducing the glossary term.",
-   "fix": "Die Bitcoin-Blockchain zeichnet Transaktionen und Outputs auf, keine Zahlungen. Use “Blockchain” for standalone “Chain” in segments 8, 9, 11, 14, 15, 32, 34 and 40, and “Blockchain-Analyse” for “Chain-Analyse” in segment 28. Leave compounds such as “On-Chain-Daten” unchanged."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "„mehr Bitcoin-Auszahlungen mit solchen Dollar-Gegenwerten gebündelt wurden“ substitutes Bitcoin payouts with corresponding dollar equivalents for withdrawals of amounts specified in dollars. It also shifts the emphasis from there being more such batched withdrawals to more withdrawals being put into batches.",
+   "fix": "Ein Anstieg bei „Outputs mit rundem Dollar-Gegenwert“ könnte bedeuten, dass mehr Menschen Beträge in Dollar wählen, oder schlicht, dass es mehr gebündelte Auszahlungen mit in Dollar bemessenen Beträgen gab."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Preist jemand in Bitcoin?” replaces the cited study’s English title. For the project’s own pages, the glossary requires keeping the English title and adding the German translation in square brackets.",
-   "fix": "Diese Notiz erklärt anhand der veröffentlichten Daten unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?], warum das so ist."
+   "segment": 29,
+   "problem": "After „Moderne Wallets“, the phrase „ihre Fehlerraten“ reads as referring to the wallets. It is the rules for identifying change whose error rates vary as wallet software changes.",
+   "fix": "Moderne Wallets wirken solchen Faustregeln entgegen. Die Fehlerraten dieser Regeln ändern sich im Lauf der Zeit, wenn sich die Wallet-Software ändert. Das würde einen eigenen Trend erzeugen."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“wer jeden Output erhalten hat” can mean who received all the outputs, rather than who received each respective output. “ob Waren oder Dienstleistungen den Besitzer gewechselt haben” treats services as property that changes owners instead of services that are provided.",
-   "fix": "Sie zeichnet nicht auf, wer die Transaktion gesendet hat, wer den jeweiligen Output erhalten hat, warum die Transaktion gesendet wurde oder ob dabei Waren den Besitzer gewechselt haben oder Dienstleistungen erbracht wurden."
+   "severity": "critical",
+   "segment": 29,
+   "problem": "„den Dollaranteil oder den Bitcoin-Anteil“ can be read as a split between currencies. The measured shares are proportions of outputs whose amounts are round in dollars or in Bitcoin.",
+   "fix": "dass Wechselgeld den Anteil der Outputs mit in Dollar runden Beträgen oder den Anteil der Outputs mit in Bitcoin runden Beträgen verschieben kann und sich anhand der Daten nicht von anderen Outputs unterscheiden lässt."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“trennen einen Output von einer Zahlung” sounds as though the patterns separate a particular output from an associated payment. The point is that outputs do not reliably correspond one-to-one to payments.",
-   "fix": "Bei vier gängigen Mustern lassen sich Outputs und Zahlungen nicht eins zu eins einander zuordnen:"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“die sie finanzieren oder abwickeln” blurs the distinction between providing funds for off-chain payments and settling them. “Abwickeln” on its own can suggest that the on-chain transactions process the off-chain payments themselves.",
-   "fix": "Manche Zahlungen finden gar nicht auf der Blockchain statt: Zahlungen über Lightning oder innerhalb von Verwahrkonten sind nur über die Transaktionen sichtbar, mit denen die Mittel dafür bereitgestellt oder die Zahlungen endgültig abgewickelt werden."
-  },
-  {
-   "id": "F7",
    "severity": "critical",
-   "segment": 17,
-   "problem": "“jeden berücksichtigten Output” says that every included output is classified, not that every output meeting the criteria is classified. “Datenträger-Output” also obscures the exclusion: it refers to an output intended to carry data, not to a physical storage medium.",
-   "fix": "Die Tagestabelle der Studie ordnet jeden Output, der die Auswahlkriterien erfüllt (mindestens 1.000 sats, kein zur Aufnahme von Daten bestimmter Output, nicht Teil einer Coinbase-Transaktion), anhand der Struktur seiner Transaktion einer Kategorie zu:"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“bis 2025 auf 30 %” makes 2025 an endpoint by which the share reached 30%, rather than the year for which the 30% share is reported.",
-   "fix": "Der Anteil der Outputs in Transaktionen mit Batch-Form stieg von 16 % im Jahr 2013 auf 42 % im Jahr 2021 und fiel dann auf 30 % im Jahr 2025."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Outputs mit runden Dollarbeträgen” and especially “Auszahlungen von Dollarbeträgen” can suggest that the outputs or withdrawals transfer dollars. The observation is about the dollar value of Bitcoin outputs; choosing amounts in dollars is one possible interpretation, not something the data show.",
-   "fix": "Ein Anstieg bei „Outputs mit rundem Dollar-Gegenwert“ könnte bedeuten, dass mehr Menschen Beträge in Dollar wählen, oder schlicht, dass mehr Bitcoin-Auszahlungen mit solchen Dollar-Gegenwerten gebündelt wurden."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“berichtet Batches und andere Formen getrennt” reads as though the study reports the batches and transaction forms themselves, rather than reporting the corresponding figures separately.",
-   "fix": "Deshalb nennt die Studie ihre wichtigsten Kennzahlen nur für einfache Transaktionen und weist die Zahlen für Batches und andere Transaktionsformen getrennt aus."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“kein Etikett dafür, was sie war” obscures the distinction between a structural class and the activity behind the transaction. “Sie bestimmt nicht den Zweck” can mean that the shape does not dictate the purpose; the English says that the shape does not reveal it.",
-   "fix": "Die Form einer Transaktion bezeichnet eine strukturelle Klasse, nicht die Art des zugrunde liegenden Vorgangs. Eine einfache Transaktion kann eine Zahlung, eine Auszahlung oder einen Eigentransfer enthalten. Ein Batch kann von jeder Börse, jedem Zahlungsdienstleister oder jedem Verwahrdienst stammen. Die Form grenzt die mögliche Zusammensetzung der Gruppe ein. Den Zweck der einzelnen Transaktion lässt sie aber nicht erkennen."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“sowohl den Dollaranteil als auch den Bitcoin-Anteil” turns “either … or” into a joint claim. “dass die Daten dies nicht trennen können” also leaves unclear what cannot be separated: the limitation is that the data cannot isolate change.",
-   "fix": "Deshalb zählt die Studie jeden Output, auch Wechselgeld, und sagt ausdrücklich, dass Wechselgeld den Dollaranteil oder den Bitcoin-Anteil verschieben kann und sich anhand der Daten nicht von anderen Outputs unterscheiden lässt."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
    "segment": 30,
-   "problem": "“kostet Genauigkeit” can imply that the reported share is less accurate. The English says the choice costs precision: the share describes a mixture of outputs rather than isolating intended payment amounts.",
-   "fix": "Diese Entscheidung macht die Aussage weniger präzise."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 32,
-   "problem": "“die Evidenz geht weiter als die Chain” obscures the exception to the wording rule. The exception applies when the available evidence goes beyond what the blockchain records.",
-   "fix": "Wir schreiben <b>Outputs</b> und <b>Transaktionen</b>, nie „Zahlungen“ oder „Personen“, es sei denn, die Belege gehen über das hinaus, was die Blockchain erfasst."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 51,
-   "problem": "“Mit jeder Publikation” can be read as “each time something is published” rather than saying that this note is listed alongside all the project’s publications.",
-   "fix": "Zusammen mit allen Publikationen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+   "problem": "„geht auf Kosten der Genauigkeit“ can suggest that the measured share is numerically less accurate. The stated trade-off is a loss of precision about the amounts people intended to pay, not less accurate counting of outputs.",
+   "fix": "Diese Entscheidung schränkt ein, wie präzise sich die Messgröße deuten lässt."
   }
  ],
  "could_not_verify": [
-  "The annual table rows, the Python script, and the contents of the linked CSV and README were not supplied. I could not check the surrounding descriptions against those materials."
+  "The table rows and the Python script referred to in the text were not included in the supplied segments."
  ],
  "responses": {}
 }

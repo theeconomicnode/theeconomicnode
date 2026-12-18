@@ -1,160 +1,69 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "hi",
- "translation_sha256": "88152e3424a599336829a5672bf7b010297cd3a360e8ffa045954af059dbb96b",
+ "translation_sha256": "1bc9ddccc63484f83d4bc83bf0fdf0315088d7eab3ea13b5f89c4643de644182",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43225,
- "tokens_in": 8803,
- "tokens_out": 6792,
- "cost_usd": 0.0428,
+ "bytes_sent": 44636,
+ "tokens_in": 8982,
+ "tokens_out": 4389,
+ "cost_usd": 0.0309,
  "usage": {
-  "prompt_tokens": 8803,
-  "completion_tokens": 6792,
-  "total_tokens": 15595,
+  "prompt_tokens": 8982,
+  "completion_tokens": 4389,
+  "total_tokens": 13371,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4511,
+   "reasoning_tokens": 3581,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to distinguish transaction structure from transaction size, make clear which outputs the reported percentages refer to, and preserve the note’s limits on what can be inferred from on-chain data.",
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish the mix of transaction classes from the structure of an individual transaction and make clear that roundness is a property of a numerical amount.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“हम इन्हें कैसे संभालते हैं” drops the specific reference to how the project's studies handle these patterns.",
-   "fix": "“और हमारे अध्ययन इन पैटर्न को कैसे ध्यान में रखते हैं।”"
+   "segment": 16,
+   "problem": "“संरचना औसत को बदल देती है” can be read as saying that an individual transaction’s structure changes the averages. “Composition” here means the mix of transaction classes in the data.",
+   "fix": "यह क्यों मायने रखता है: अलग-अलग वर्गों की हिस्सेदारी बदलने से औसत बदलते हैं"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "The link text “क्या कोई बिटकॉइन में कीमत तय करता है?” replaces the study’s English title. The glossary requires the English title followed by its translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [क्या कोई बिटकॉइन में कीमत तय करता है?]</a>"
+   "segment": 17,
+   "problem": "The added parenthetical “इनपुट और आउटपुट की बनावट” suggests that classification depends on the internal form of individual inputs and outputs. The English refers to the structure of the transaction as a whole, as defined by the criteria that follow.",
+   "fix": "Replace “उसके लेनदेन की संरचना (इनपुट और आउटपुट की बनावट) के आधार पर” with “उसके लेनदेन की संरचना के आधार पर”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 9,
-   "problem": "“खर्च की शर्त से बंद होती है, आमतौर पर एक कुंजी से” does not clearly convey that the amount can be spent only when the condition is met.",
-   "fix": "हर आउटपुट बिटकॉइन की एक राशि है, जिसे एक शर्त पूरी होने पर ही खर्च किया जा सकता है; आम तौर पर यह शर्त किसी कुंजी से जुड़ी होती है।"
+   "segment": 24,
+   "problem": "“गोल डॉलर राशि” does not clearly convey a numerically round amount in dollars. “बैच निकासी अधिक हुई” also leaves unclear whether there were more withdrawals processed in batches or more withdrawal batches.",
+   "fix": "“डॉलर में राउंड फ़िगर वाली राशि के आउटपुट” में वृद्धि का मतलब यह हो सकता है कि ज़्यादा लोग डॉलर में राशियाँ चुन रहे हैं, या बस यह कि डॉलर राशियों वाली ज़्यादा निकासियाँ बैच में की गईं।"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 9,
-   "problem": "“कोई वस्तु अथवा सेवा हाथ बदली” is a literal rendering of “changed hands” that obscures what the chain does not record: whether any goods or services were actually provided.",
-   "fix": "वह यह दर्ज नहीं करती कि लेनदेन किसने भेजा, हर आउटपुट किसे मिला, लेनदेन क्यों भेजा गया, या किसी को कोई वस्तु या सेवा दी गई या नहीं।"
+   "segment": 28,
+   "problem": "“गोल राशि” and “जो राशि गोल नहीं है” are literal renderings that obscure the heuristic’s distinction between round and non-round numerical amounts.",
+   "fix": "एक और व्यापक रूप से वर्णित नियम राउंड फ़िगर वाली राशि को भुगतान और राउंड फ़िगर में न होने वाली राशि को चेंज मानता है (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)।"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 17,
-   "problem": "“उसके लेनदेन के आकार के अनुसार” can be read as classification by transaction size. The categories are structural classes based on the arrangement of inputs and outputs.",
-   "fix": "“उसके लेनदेन की संरचना के आधार पर वर्गीकृत करती है”"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“बैच-आकार वाले लेनदेन में आउटपुट का हिस्सा” can read as a share calculated within batch transactions. The denominator is all outputs; the numerator is outputs in transactions classified as batches.",
-   "fix": "सभी आउटपुट में से बैच श्रेणी के लेनदेन में आने वाले आउटपुट का हिस्सा 2013 में 16% था, बढ़कर 2021 में 42% हो गया और फिर 2025 में घटकर 30% रह गया।"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“सभी डॉलर आकारों को मिलाकर” obscures that the comparison pools all dollar-value categories. “आउटपुट … गुणज थे” also leaves implicit that the amounts, not the output counts, are multiples of 10,000 sats.",
-   "fix": "2025 की उसी तालिका में, डॉलर में मूल्य की सभी श्रेणियों को मिलाकर देखें तो सरल लेनदेन के 4.5% आउटपुट की राशि 10,000 sats का ठीक-ठीक गुणज थी। बैच श्रेणी के आउटपुट में यह हिस्सा 3.8% था और समेकन श्रेणी के आउटपुट में 2.7%।"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“बैच तथा अन्य आकारों” suggests that results are broken out by transaction size rather than by structural class.",
-   "fix": "इसीलिए अध्ययन अपने मुख्य आँकड़े केवल सरल लेनदेन के लिए देता है और बैच तथा बाकी संरचनात्मक वर्गों के आँकड़े अलग से देता है।"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“एक सरल लेनदेन भुगतान, निकासी या स्व-हस्तांतरण हो सकता है” equates the transaction with the activity it can carry. Together with “आकार,” this blurs the distinction between a structural classification and a label for what took place.",
-   "fix": "लेनदेन की संरचना उसका वर्ग बताती है, यह नहीं कि उस लेनदेन के ज़रिए वास्तव में क्या किया गया। एक सरल लेनदेन के ज़रिए भुगतान, निकासी या स्व-हस्तांतरण किया जा सकता है। एक बैच किसी भी एक्सचेंज, भुगतान प्रोसेसर या कस्टोडियल सेवा से आ सकता है। संरचना के आधार पर वर्गीकरण करने से मिश्रण का दायरा सीमित होता है, लेकिन इससे उद्देश्य का पता नहीं चलता।"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“अनुमानित नियमों” suggests that the rules themselves are estimates. The English says that practical rules are used to make a guess about which output is change.",
-   "fix": "चेन के विश्लेषण में लंबे समय से ऐसे व्यावहारिक नियम इस्तेमाल किए जाते रहे हैं जिनसे अंदाज़ा लगाया जाता है कि कौन-सा आउटपुट चेंज है।"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“बेतरतीब राशि” means a random or irregular amount. The rule contrasts a round amount with a non-round amount; it does not assume the latter was chosen randomly.",
-   "fix": "एक और नियम, जिसका वर्णन कई जगह मिलता है, मानता है कि राउंड राशि भुगतान है और जो राशि राउंड नहीं है, वह चेंज है (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)।"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
    "segment": 29,
-   "problem": "“आधुनिक वॉलेट इन्हें विफल करने के लिए बने हैं” presents defeating the heuristics as a purpose for which modern wallets are built. The English says that modern wallets take steps to defeat them.",
-   "fix": "“आधुनिक वॉलेट इन अनुमानों को नाकाम करने के उपाय करते हैं”"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“डॉलर हिस्से को भी और बिटकॉइन हिस्से को भी” presents both shares together as what change can shift. The English says change can shift either share.",
-   "fix": "इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है और साफ़ कहता है कि चेंज डॉलर में राउंड राशि वाले आउटपुट का हिस्सा या बिटकॉइन में राउंड राशि वाले आउटपुट का हिस्सा बदल सकता है, और डेटा से चेंज को अलग नहीं किया जा सकता।"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“माप 2013 और 2025 में एक जैसा रहता है” can be read as saying the measured share stayed unchanged. The point is that the measure is defined the same way in the two years.",
-   "fix": "इसके बदले, 2013 और 2025 दोनों के लिए माप की परिभाषा एक ही है, और उसमें किसी की धारणाएँ छिपी नहीं हैं।"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“अपनी जनसंख्या का नाम बताती हैं” suggests a population of people. Here “population” is the set of observations covered by a headline figure.",
-   "fix": "मुख्य आँकड़ों के साथ बताया जाता है कि वे किस समूह पर आधारित हैं, जैसे “सरल लेनदेन में 100 डॉलर से कम मूल्य के आउटपुट”।"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“लेनदेन के आकार और डॉलर आकार वर्ग” obscures two distinct grouping variables: transaction structure and the output’s dollar-value category.",
-   "fix": "ऊपर की तालिका अध्ययन की प्रकाशित डेटा फ़ाइल <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0) से ली गई है। यह फ़ाइल हर UTC दिन के लिए, लेनदेन की संरचना और डॉलर में मूल्य की श्रेणी के अनुसार, आउटपुट की गिनती देती है।"
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "“हर आकार का आउटपुट में हिस्सा” and “हर आकार के उन आउटपुट का हिस्सा” do not clearly distinguish the two denominators: all outputs for the first share, and only the outputs in the given structural class for the second.",
-   "fix": "यह स्क्रिप्ट केवल Python की मानक लाइब्रेरी का उपयोग करती है और हर संरचनात्मक वर्ग के लिए दो हिस्से प्रिंट करती है: सभी आउटपुट में उस वर्ग के आउटपुट का हिस्सा, और उस वर्ग के आउटपुट में उन आउटपुट का हिस्सा जिनकी राशि 10,000 sats का ठीक-ठीक गुणज है:"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“ऊपर के हिस्से … तालिका के समुच्चय हैं” reads as though the shares are sets or parts of the table. The shares were calculated by aggregating the figures in the published table.",
-   "fix": "ऊपर दिए गए अनुपात अध्ययन की प्रकाशित तालिका के आँकड़ों को जोड़कर निकाले गए हैं। वे केवल बात समझाने के लिए दिए गए हैं, नए निष्कर्ष के रूप में नहीं।"
+   "problem": "“राशियाँ ... गोल हैं,” “भुगतान को उसकी गोलाई से चुनता हो,” and “गोल राशि वाले आउटपुट” obscure the methodological point: identifying a payment by whether its amount is a round figure would pre-decide the result.",
+   "fix": "जो अध्ययन यह पूछता है कि राशियाँ बिटकॉइन में राउंड फ़िगर में हैं या डॉलर में, वह ऐसा नियम नहीं अपना सकता जो भुगतान की पहचान इस आधार पर करे कि राशि राउंड फ़िगर में है या नहीं; ऐसा नियम ही नतीजा तय कर देगा। इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है और साफ़ कहता है कि चेंज डॉलर में राउंड फ़िगर वाली राशि के आउटपुट की हिस्सेदारी या बिटकॉइन में राउंड फ़िगर वाली राशि के आउटपुट की हिस्सेदारी बदल सकता है, और डेटा से चेंज को अलग नहीं किया जा सकता।"
   }
  ],
  "could_not_verify": [

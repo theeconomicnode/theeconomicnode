@@ -1,186 +1,87 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "tr",
- "translation_sha256": "bec28b91fc6b9d6b774c7bf6f98d0fbd153c9798586d4902e8bb0e719cc00014",
+ "translation_sha256": "571d37f1e8f40b1fce1ebd2af8d6f91108f8c541af3192fe9f5a431b2ccd783f",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34928,
- "tokens_in": 8712,
- "tokens_out": 6813,
- "cost_usd": 0.0428,
+ "bytes_sent": 35364,
+ "tokens_in": 8803,
+ "tokens_out": 4502,
+ "cost_usd": 0.0313,
  "usage": {
-  "prompt_tokens": 8712,
-  "completion_tokens": 6813,
-  "total_tokens": 15525,
+  "prompt_tokens": 8803,
+  "completion_tokens": 4502,
+  "total_tokens": 13305,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4530,
+   "reasoning_tokens": 3525,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore several distinctions central to the note: outputs versus payments, withdrawals versus the transactions that batch them, and a consistent measurement method versus an unchanged measured value.",
+ "verdict": "Only after the fixes below. The translation should preserve the distinction between batching and payment, keep the limits on what the data can show, and state clearly which outputs the reported shares count.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“İşlem ne zaman ödeme değildir” turns the title into a direct question, suggesting that the note tells readers how to determine whether a transaction is a payment. The English names the circumstances the note discusses.",
-   "fix": "Bir işlemin ödeme olmadığı durumlar"
+   "segment": 2,
+   "problem": "“Toplu ödeme” names a kind of payment rather than the practice of putting multiple outputs in one transaction. The description needs to name the practice, not label the outputs as payments.",
+   "fix": "Zincir üzerindeki çıktılar neden ödeme değildir? Para üstü, ödemelerin toplu işlenmesi, birleştirme ve kendine aktarımlar Bitcoin ölçümlerini nasıl çarpıtır ve çalışmalarımız bunları nasıl ele alır?"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Çıktılar neden ödeme değildir” drops “on-chain,” and “toplu işlem” names a transaction rather than the practice of batching payments.",
-   "fix": "Zincir üzerindeki çıktılar neden ödeme değildir: para üstü, ödemelerin toplu işlenmesi, birleştirme ve kendine aktarımlar; bunların Bitcoin ölçümlerini nasıl çarpıttığı ve çalışmalarımızda bunları nasıl ele aldığımız."
+   "segment": 15,
+   "problem": "“Saklama hesaplarının içinde” can suggest accounts used specifically for storage rather than accounts held with a custodian. “Bunlara ilişkin hesaplaşmayı sağlayan” also obscures that the transactions settle the payments.",
+   "fix": "Bazı ödemeler ise hiç zincir üzerinde gerçekleşmez: Lightning üzerinden veya bir saklama hizmeti sağlayıcısı nezdinde tutulan hesaplarda yapılan ödemeler, yalnızca bu ödemeleri fonlayan ya da bunların mutabakatını gerçekleştiren işlemler aracılığıyla görülebilir."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“İşlem ne zaman ödeme değildir” repeats the direct question in segment 1 instead of naming the circumstances discussed.",
-   "fix": "Bir işlemin ödeme olmadığı durumlar"
+   "segment": 24,
+   "problem": "“Dolar tutarları için toplu yapılan daha fazla para çekme” makes the dollar amounts sound like the reason for batching. The alternative explanation is simply that more withdrawals in dollar-denominated amounts were batched.",
+   "fix": "Dolar karşılığı yuvarlak olan çıktıların artması, daha fazla kişinin dolar cinsinden tutar seçtiği ya da yalnızca dolar cinsinden tutarlarda daha çok para çekme işleminin toplu olarak işlendiği anlamına gelebilir."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Bitcoin cinsinden fiyatlama yapan var mı?” replaces the cited study’s English title. The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Bitcoin cinsinden fiyatlama yapan var mı?]</a>"
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Dolar payını da bitcoin payını da kaydırabileceğini” can be read as saying change can shift both shares together. The English says it can shift either share.",
+   "fix": "Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını ya da bitcoin payını değiştirebileceğini, verilerin ise para üstünü diğer çıktılardan ayıramadığını açıkça belirtir."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 11,
-   "problem": "“100.000 sat'lık” and “30.000 sat” alter the fixed unit label “sats.”",
-   "fix": "100.000 sats değerindeki bir coin'den 30.000 sats ödemek için"
+   "segment": 33,
+   "problem": "“Hangi çıktı grubunu kapsadıklarını” limits the reporting rule to groups of outputs. The English says headline numbers identify their population; outputs are the example, not a restriction.",
+   "fix": "Öne çıkarılan sayılar için hangi grubu kapsadıkları belirtilir; örneğin, “basit işlemlerde değeri 100 doların altında olan çıktılar”."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 11,
-   "problem": "“bunlardan hangisinin, eğer biri ise” does not clearly preserve “which, if either”: the chain cannot establish whether either output represents a payment, let alone which one.",
-   "fix": "Tek bir ödeme amaçlanmış olabilir, ancak zincir iki çıktı kaydeder ve bu çıktılardan herhangi birinin bir ödemeyi temsil edip etmediğini, ediyorsa hangisinin temsil ettiğini belirleyemez."
+   "segment": 35,
+   "problem": "“Dolar cinsinden seçilen tutarlarla tutarlı” can be read as agreement with a set of amounts already known to have been chosen in dollars. The English says the count is consistent with the interpretation that the amounts were chosen in dollars.",
+   "fix": "Davranışa ilişkin yorumlar (“tutarların dolar cinsinden seçilmiş olmasıyla uyumlu”) yorum olarak belirtilir ve sayılanlardan ayrı tutulur."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 12,
-   "problem": "“Toplu işlem” names the resulting transaction rather than the practice of batching, and “para çekme taleplerini işleyen” shifts the example from processing withdrawals to processing requests for withdrawals.",
-   "fix": "<b>Ödemeleri toplu işleme.</b> Birçok müşteriye aynı anda ödeme yapan bir hizmet, örneğin para çekme işlemlerini işlerken, ücretlerden tasarruf etmek için tek bir işleme düzinelerce ya da yüzlerce çıktı koyabilir."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“bir yabancıya ödeme yapmak” can be read as paying a foreign national. The comparison is with paying someone the sender does not know.",
-   "fix": "kişinin tanımadığı birine ödeme yapmasıyla aynı görünür"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“onları fonlayan veya sonuçlandıran işlemler” renders settlement as generic completion rather than the financial settlement of the off-chain payments.",
-   "fix": "yalnızca bu ödemeleri fonlayan veya bunlara ilişkin hesaplaşmayı sağlayan işlemler aracılığıyla görünür"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“1.000 sat veya daha fazla” alters the fixed unit label “sats” in the eligibility threshold.",
-   "fix": "en az 1.000 sats"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“daha fazla toplu para çekme işlemi” can mean more batch transactions. The English alternative explanation is more individual withdrawals of dollar amounts processed in batches, not necessarily more batches.",
-   "fix": "“Yuvarlak dolar tutarlı çıktılar”ın artması, daha fazla kişinin dolar cinsinden tutarlar seçtiği anlamına gelebilir ya da yalnızca dolar cinsinden tutarlar için toplu işlenen para çekimlerinin sayısının arttığı anlamına gelebilir."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“tüm dolar büyüklükleri” does not clearly tell readers that the percentages pool all output values measured in dollars, and “10.000 sat'ın” alters the fixed unit label “sats.”",
-   "fix": "2025 için aynı tabloda, dolar cinsinden tüm tutar aralıkları birlikte değerlendirildiğinde, basit işlemlerdeki çıktıların %4,5'i 10.000 sats tutarının tam katıydı; toplu işlemlerde bu oran %3,8, birleştirmelerde %2,7 idi."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Biçim karışımı daraltır” reads as if transaction shape changes the underlying mix. The point is that grouping by shape narrows the mix being measured without identifying purpose.",
-   "fix": "İşlem biçimine göre gruplama, bir arada değerlendirilen işlemlerin çeşitliliğini azaltır. Ancak işlemlerin amacını ortaya koymaz."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“tuhaf tutar” means a strange amount. In this heuristic, “odd” contrasts with “round” and means a non-round amount.",
-   "fix": "yuvarlak tutarın ödeme, yuvarlak olmayan tutarın ise para üstü olduğunu varsayar"
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“bu da başlı başına bir eğilim ekler” states the effect as an unqualified consequence. “Would introduce” describes what would happen if the study used these heuristics.",
-   "fix": "Bu kuralları kullansaydık, değişen hata oranları ölçüme ayrı bir eğilim katardı."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“verilerin bunu ayıramadığını” leaves it unclear whether the data cannot distinguish the dollar and bitcoin shares or cannot isolate change. The limitation concerns change.",
-   "fix": "Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını ya da bitcoin payını değiştirebileceğini, ancak verilerden para üstünü ayrı olarak saptamanın mümkün olmadığını açıkça belirtir."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“ölçüm 2013'te ve 2025'te aynıdır” can be read as saying the measured value was the same in both years. The English says the measure was defined the same way in both years.",
-   "fix": "Buna karşılık, ölçüm 2013 ve 2025 için aynı şekilde tanımlanır ve ölçümün içinde kimsenin örtük varsayımı yer almaz."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Ana sayılar kendi popülasyonunu belirtir” does not clearly convey that each headline figure identifies the set of observations it covers. “Popülasyon” can also suggest people rather than outputs or transactions.",
-   "fix": "Öne çıkarılan sayısal sonuçların hangi gözlem kümesini kapsadığı belirtilir; örneğin “basit işlemlerde değeri 100 doların altında olan çıktılar”."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
    "segment": 37,
-   "problem": "“UTC günü, işlem biçimi ve dolar büyüklüğü sınıfı başına” leaves the joint grouping unclear and does not plainly identify the last dimension as a range of values in dollars. “10.000 sat'ın” also alters the fixed unit label “sats.”",
-   "fix": "Dosya, UTC günü, işlem biçimi ve dolar cinsinden tutar aralığının her bir birleşimi için çıktı sayısını verir. Bu betik yalnızca Python'un standart kütüphanesini kullanır ve her işlem biçimindeki çıktıların tüm çıktılar içindeki payını ve o biçimdeki çıktıların ne kadarının 10.000 sats tutarının tam katı olduğunu yazdırır:"
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“tablosunun toplamlarıdır” describes the reported shares as sums rather than shares calculated from aggregated table data.",
-   "fix": "Yukarıdaki paylar, çalışmanın yayımlanmış tablosundaki veriler toplulaştırılarak hesaplanmıştır; konuyu örneklemek için verilmiştir ve yeni bulgular değildir."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 53,
-   "problem": "“[İşlem ne zaman ödeme değildir]” repeats the question framing from segments 1 and 4 in the translated title used for citation.",
-   "fix": "When a transaction is not a payment [Bir işlemin ödeme olmadığı durumlar]."
+   "problem": "“Her biçimin çıktılar içindeki payını” leaves the numerator as the transaction shape itself. The script reports the proportion of all outputs that belong to transactions of each shape.",
+   "fix": "Aşağıdaki betik yalnızca Python'un standart kütüphanesini kullanır ve her işlem biçimi için, o biçime ait çıktıların tüm çıktılar içindeki payını ve o biçime ait çıktılardan 10.000 sats tutarının tam katı olanların payını yazdırır:"
   }
  ],
  "could_not_verify": [
-  "The table body and the script body are not included in the supplied segments, so their rendering could not be checked.",
-  "The linked dataset, README, and other linked pages were not supplied, so their contents and the wording of any cross-referenced headings could not be checked."
+  "The table's data rows and the Python script body were not included in the supplied segments."
  ],
  "responses": {}
 }

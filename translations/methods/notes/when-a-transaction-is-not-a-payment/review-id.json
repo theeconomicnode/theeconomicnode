@@ -1,108 +1,66 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "id",
- "translation_sha256": "6f1afb09eb52b9f5f56e4e5c3740869aaa178b416019eefdf0bad1ad798d7d02",
+ "translation_sha256": "a276870f5f160617b31347e6dce58aca96fb417fe329fa59e89cb4d8a6e0d0ac",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34610,
- "tokens_in": 8412,
- "tokens_out": 4213,
- "cost_usd": 0.0295,
+ "bytes_sent": 35011,
+ "tokens_in": 8486,
+ "tokens_out": 2865,
+ "cost_usd": 0.0228,
  "usage": {
-  "prompt_tokens": 8412,
-  "completion_tokens": 4213,
-  "total_tokens": 12625,
+  "prompt_tokens": 8486,
+  "completion_tokens": 2865,
+  "total_tokens": 11351,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2957,
+   "reasoning_tokens": 2357,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation obscures what the data cannot separate, leaves the denominators of two reported shares unclear, and can make a consistent measurement method sound like an unchanged result.",
+ "verdict": "Only after the fixes below. The description obscures what distorts the metrics and what the studies handle, and several passages leave room for misreading a limitation, the denominator of a reported proportion, or the code license.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Dampaknya pada ukuran Bitcoin” reduces distortion to an unspecified effect and can sound like an effect on Bitcoin’s size. “Cara kami menanganinya” also omits that the description is about how the studies handle these patterns.",
+   "problem": "The list ending in “distorsi metrik Bitcoin, dan penanganan di studi kami” leaves it unclear that the four patterns distort the metrics and that the studies address those patterns.",
    "fix": "Mengapa output on-chain bukan pembayaran: kembalian, batching, konsolidasi, dan transfer ke diri sendiri; bagaimana pola-pola ini mendistorsi metrik Bitcoin; serta bagaimana studi kami menanganinya."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "The linked citation replaces “Does anyone price in bitcoin?” with its Indonesian translation. The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memasang harga dalam bitcoin?]"
+   "segment": 9,
+   "problem": "“Barang atau jasa yang berpindah tangan” works for goods, but when applied to services it can suggest a change of ownership rather than the provision of a service.",
+   "fix": "atau apakah ada barang yang diserahkan atau jasa yang diberikan."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Orang asing” can mean a foreign national. The comparison is with paying someone you do not know, regardless of nationality.",
-   "fix": "tampak sama di rantai dengan membayar orang yang tidak dikenal."
+   "segment": 37,
+   "problem": "“Output berbentuk itu” assigns the shape to the outputs themselves. The denominator for the second proportion is the outputs of transactions with that shape.",
+   "fix": "dan proporsi output dari transaksi berbentuk itu yang jumlahnya merupakan kelipatan tepat dari 10.000 sats:"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Di semua ukuran dolar” does not clearly say that the percentages pool outputs across all categories of value in dollars.",
-   "fix": "Dalam tabel yang sama untuk 2025, jika semua kategori nilai dalam dolar digabungkan, 4,5% output dalam transaksi sederhana adalah kelipatan tepat dari 10.000 sats, dibandingkan dengan 3,8% dalam batch dan 2,7% dalam konsolidasi."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Bukan label tentang untuk apa transaksi itu” reduces what the transaction actually was to its purpose. “Bentuk mempersempit campuran” does not clearly explain that grouping by shape gives a narrower mix of activities without identifying the purpose of any transaction.",
-   "fix": "Bentuk transaksi adalah kelas struktural, bukan label yang menyatakan jenis aktivitas yang sebenarnya terjadi. Transaksi sederhana dapat memuat pembayaran, penarikan, atau transfer ke diri sendiri. Sebuah batch dapat berasal dari bursa, pemroses pembayaran, atau layanan kustodian mana pun. Pengelompokan berdasarkan bentuk mempersempit campuran aktivitas yang dianalisis. Bentuk transaksi tidak mengidentifikasi tujuannya."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“Jumlah yang janggal” means an unusual or anomalous amount. Here “odd amount” means the non-round amount, in contrast to the round amount.",
-   "fix": "Aturan lain yang banyak dijelaskan mengasumsikan bahwa jumlah bulat adalah pembayaran dan jumlah yang tidak bulat adalah kembalian (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Porsi dolar maupun porsi bitcoin” can sound like shares of the currencies themselves. In “data tidak dapat memisahkannya,” the pronoun can refer to those shares rather than to change. The limitation is that the data cannot separate change outputs from other outputs.",
-   "fix": "Karena itu, studi ini menghitung setiap output, termasuk kembalian, dan menyatakan dengan jelas bahwa kembalian dapat menggeser proporsi output yang jumlahnya bulat dalam dolar atau proporsi output yang jumlahnya bulat dalam bitcoin, dan bahwa data tidak dapat memisahkan output kembalian dari output lainnya."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“Ukuran itu sama pada 2013 dan 2025” can be read as saying the measured value was identical in the two years. The English says the same measure was used, not that it gave the same result.",
-   "fix": "Sebagai gantinya, cara pengukurannya sama untuk data 2013 dan 2025, dan tidak ada asumsi siapa pun yang tersembunyi dalam pengukuran itu."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Kelas ukuran dolar” does not clearly identify the grouping variable: the category of an output’s value in dollars.",
-   "fix": "yang menghitung jumlah output menurut hari UTC, bentuk transaksi, dan kategori nilai dalam dolar."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "The repeated wording “porsi output tiap bentuk” leaves the two denominators unclear. The first proportion is taken across all outputs; the second is taken only among outputs of the given shape.",
-   "fix": "Skrip ini hanya memakai pustaka standar Python dan mencetak, untuk setiap bentuk transaksi, proporsi seluruh output yang berasal dari transaksi dengan bentuk tersebut serta proporsi di antara output bentuk tersebut yang merupakan kelipatan tepat dari 10.000 sats."
+   "segment": 49,
+   "problem": "“Kode dalam catatan MIT” can be read as code in a note from MIT rather than as code in this note that is licensed under MIT.",
+   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
   }
  ],
  "could_not_verify": [
-  "The rows of the table and the body of the Python script are not included in the supplied segments, so their preservation in the translation could not be checked."
+  "The body of the annual table and the Python script referred to in the note were not included in the supplied segments."
  ],
  "responses": {}
 }

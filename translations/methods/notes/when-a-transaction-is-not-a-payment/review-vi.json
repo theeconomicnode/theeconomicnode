@@ -1,130 +1,87 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "vi",
- "translation_sha256": "58b235b284df2aebc7efdd17033c730b1dd38e759856dc33a889ef1106dde9d4",
+ "translation_sha256": "9c69a5643648a4f25a345439b1809d8e7950a36f21260b9131150a8b254a5125",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36723,
- "tokens_in": 8748,
- "tokens_out": 6686,
- "cost_usd": 0.0422,
+ "bytes_sent": 37212,
+ "tokens_in": 8857,
+ "tokens_out": 4396,
+ "cost_usd": 0.0308,
  "usage": {
-  "prompt_tokens": 8748,
-  "completion_tokens": 6686,
-  "total_tokens": 15434,
+  "prompt_tokens": 8857,
+  "completion_tokens": 4396,
+  "total_tokens": 13253,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4925,
+   "reasoning_tokens": 3605,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation weakens the description of measurement distortion, changes the claim about how change outputs can affect the reported shares, and leaves the script’s denominators unclear.",
+ "verdict": "Only after the fixes below. The title should keep the English framing, and the text should distinguish a withdrawal from a withdrawal instruction, structural classification from purpose, and an unchanged measure from an unchanged measured value.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“tác động lên các thước đo Bitcoin” says the patterns affect the measures, but drops the stronger claim that they distort them. “cách chúng tôi xử lý” also omits that the studies handle these patterns.",
-   "fix": "Vì sao đầu ra (output) trên chuỗi không phải là các khoản thanh toán: tiền thừa, gộp theo lô, hợp nhất và tự chuyển; các kiểu này làm sai lệch các thước đo Bitcoin như thế nào và các nghiên cứu của chúng tôi xử lý chúng ra sao."
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Khi nào một giao dịch không phải là thanh toán” reads as a direct question about when a transaction does not count as a payment. The English title introduces the situation without posing a question.",
+   "fix": "Khi một giao dịch không phải là một khoản thanh toán"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "The cited study title is replaced by “Có ai định giá bằng bitcoin không?” rather than retaining the English title and adding the translation in brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Có ai định giá bằng bitcoin không?]</a>"
+   "segment": 2,
+   "problem": "“cách chúng tôi xử lý” omits the explicit point that the note explains how the project's studies handle these patterns, not merely how the authors handle them in general.",
+   "fix": "và cách các nghiên cứu của chúng tôi xử lý những trường hợp này."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "The note introduces “đầu ra (output)” but then switches to bare “output,” even when explicitly telling readers which term the studies use. The switch recurs in segments 9–13, 17, 19, 24–25, 29–30, 32–33, 37 and 40, including in the table header and the bolded terminology statement.",
-   "fix": "Use “đầu ra (output)” to introduce the term and “đầu ra” thereafter. In segment 5, write “có thể tạo ra hai đầu ra” and “các nghiên cứu của chúng tôi dùng ‘đầu ra’ và ‘giao dịch’”. In segment 19, use “Số đầu ra (triệu)”; in segment 32, use <b>đầu ra</b>. Apply the same term throughout."
+   "segment": 4,
+   "problem": "“Khi nào một giao dịch không phải là thanh toán” turns the heading into a direct question, unlike the English.",
+   "fix": "Khi một giao dịch không phải là một khoản thanh toán"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 7,
-   "problem": "“không mang loại kết quả” is a calque that does not clearly convey that the note has no assigned result type.",
-   "fix": "Ghi chú này không báo cáo kết quả nào, không được gán loại kết quả nào và không được tính là một nghiên cứu."
+   "segment": 26,
+   "problem": "“một lệnh rút tiền” is an instruction to withdraw funds. The English refers to the withdrawal itself as something the transaction can carry.",
+   "fix": "Một giao dịch đơn giản có thể thực hiện một khoản thanh toán, một khoản rút tiền hoặc một lần tự chuyển."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Gộp lô” can mean merging existing batches, whereas the paragraph describes putting multiple outputs into a single transaction as a batch.",
-   "fix": "<b>Gộp theo lô.</b>"
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“thu hẹp phạm vi các hoạt động có thể nằm trong mỗi nhóm” implies that transaction shape rules out certain activities within each group. The English says that grouping by shape narrows the mix being examined, not that it determines which purposes are possible.",
+   "fix": "Phân loại theo cấu trúc giúp tách tập hợp giao dịch thành các nhóm hẹp hơn, nhưng không xác định được mục đích của giao dịch."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 14,
-   "problem": "“vào kho lạnh” reads like a move into a refrigerated warehouse rather than a move into cold storage for bitcoin.",
-   "fix": "Replace “vào kho lạnh” with “sang hình thức lưu trữ lạnh”."
+   "segment": 30,
+   "problem": "“thước đo giống nhau ở năm 2013 và năm 2025” can be read as saying the measured values were equal. The English says the same measure was used in both years.",
+   "fix": "Đổi lại, thước đo được tính theo cùng một cách cho năm 2013 và năm 2025, và không có giả định của ai bị giấu bên trong."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 24,
-   "problem": "“lệnh rút tiền theo lô” can suggest withdrawal instructions issued in batches. The alternative explanation concerns withdrawals being grouped into on-chain transactions, not how the instructions were issued.",
-   "fix": "Mức tăng về “đầu ra có số tiền tròn tính theo đô la” có thể có nghĩa là có thêm người chọn số tiền tính theo đô la, hoặc đơn giản là có thêm các khoản rút tiền với số tiền tính theo đô la được gộp vào giao dịch theo lô."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“có hành vi khác nhau” can be read as a claim about the behavior of people in the groups. The comparison is between structurally defined groups of outputs. “mọi mức quy mô theo đô la” also leaves unclear that dollar size refers to the value of each output.",
-   "fix": "Các nhóm thực sự cho thấy sự khác biệt. Trong cùng bảng đó cho năm 2025, tính chung mọi mức giá trị của đầu ra tính bằng đô la, 4,5% số đầu ra trong các giao dịch đơn giản có số tiền là bội số chính xác của 10.000 sats, so với 3,8% trong các giao dịch dạng lô và 2,7% trong các giao dịch hợp nhất."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“bộ xử lý thanh toán” can refer to a hardware or software component, but “payment processor” here is a service provider, parallel to an exchange or custodial service.",
-   "fix": "Một giao dịch dạng lô có thể đến từ bất kỳ sàn giao dịch, đơn vị xử lý thanh toán hay dịch vụ lưu ký nào."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Hình dạng thu hẹp phạm vi pha trộn” does not make clear what is narrowed. The point is that a structural classification narrows the range of activities that might be represented without identifying a transaction’s purpose.",
-   "fix": "Phân loại theo cấu trúc giúp thu hẹp phạm vi các hoạt động có thể xuất hiện trong mỗi nhóm, nhưng không xác định được mục đích của từng giao dịch."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“có thể làm lệch cả tỷ trọng theo đô la lẫn tỷ trọng theo bitcoin” changes “can shift either … or” to “can shift both.” “dữ liệu không thể tách được điều đó” also obscures that the data cannot isolate change.",
-   "fix": "Vì vậy, nghiên cứu đếm mọi đầu ra, kể cả đầu ra tiền thừa, và nói rõ rằng tiền thừa có thể làm thay đổi tỷ trọng đầu ra có số tiền tròn tính theo đô la hoặc tỷ trọng đầu ra có số tiền tròn tính theo bitcoin, và dữ liệu không cho phép tách riêng các đầu ra tiền thừa."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“khi chúng có ý nghĩa” can read as a condition on whether the payments themselves are meaningful. “Where they matter” means where change and off-chain payments are important to the study.",
-   "fix": "Phần “Những gì nghiên cứu không cho thấy” của mỗi nghiên cứu nêu những gì chuỗi không thể quan sát, trong đó có tiền thừa và các khoản thanh toán ngoài chuỗi nếu các yếu tố này quan trọng đối với nghiên cứu."
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "“tỷ trọng output của từng hình dạng, cùng tỷ trọng output của mỗi hình dạng là bội số chính xác” does not clearly distinguish the two denominators. The first is all outputs; the second is only outputs of the given shape.",
-   "fix": "Đoạn mã này chỉ dùng thư viện chuẩn của Python. Với mỗi dạng giao dịch, mã in ra hai tỷ trọng: số đầu ra thuộc dạng đó trên tổng số đầu ra, và số đầu ra có số tiền là bội số chính xác của 10.000 sats trên tổng số đầu ra thuộc chính dạng đó:"
+   "segment": 53,
+   "problem": "The bracketed title “Khi nào một giao dịch không phải là thanh toán” repeats the shift to a direct question and should match the corrected page title.",
+   "fix": "The Economic Node (2026). When a transaction is not a payment [Khi một giao dịch không phải là một khoản thanh toán]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ],
  "could_not_verify": [
-  "The data rows of the table were not supplied, so their translation and alignment with the column headers could not be checked.",
-  "The body of shapes.py was not supplied, so its preservation in the translation could not be checked."
+  "The table body and the Python script referred to in the note were not included in the supplied segments, so their contents could not be reviewed."
  ],
  "responses": {}
 }
