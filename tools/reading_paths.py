@@ -69,6 +69,12 @@ def check(root=ROOT, themes=None):
     rel = os.path.join(root, 'distribution', 'releases.toml')
     if os.path.isfile(rel):
         known |= {r.get('slug') for r in tomllib.load(open(rel, 'rb')).get('release', [])}
+    st = data.get('start') or {}
+    if st:
+        if st.get('study') not in known: errs.append(f'reading-paths.json start: {st.get("study")!r} is not a study')
+        if not (st.get('why') or '').strip(): errs.append('reading-paths.json start: "why" is missing')
+        m = CHAIN.search(st.get('why') or '')
+        if m: errs.append(f'reading-paths.json start: {m.group(0)!r} reads as a chain of steps')
     seen = set()
     for p in data.get('paths', []):
         pid = p.get('id', '')
@@ -148,16 +154,34 @@ def _step_html(x):
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
-def body(S, root, reg, booked_list, explore_card=''):
+def start_card(root, reg):
+    """"New here?": one published study suggested for a first read (reading-paths.json "start"). Left out if the
+    study is not published."""
+    e, st = html.escape, load(root).get('start') or {}
+    pub = {x['slug']: x for x in reg['studies'] if x.get('published')}
+    slug = st.get('study')
+    if slug not in pub: return ''
+    sj = _study(root, slug) or {}
+    return (f'<aside class="rp-start" aria-labelledby="rp-start-h"><p class="kicker-top" id="rp-start-h">New here? Start with this study</p>'
+            f'<a class="pt" href="/research/{e(slug)}/">{e(pub[slug].get("title") or sj.get("title", ""))}</a>'
+            f'<p class="find">{e(sj.get("finding_sentence", ""))}</p><p class="why">{e(st.get("why", ""))}</p>'
+            f'<p class="go"><a href="/research/{e(slug)}/">Read the study</a></p></aside>')
+
+
+def body(S, root, reg, booked_list, explore_card='', signup=''):
     """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
     filters and "Show more" for when there are many."""
     e = html.escape
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
-    out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
-           '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
-           'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
+    out = ['<div class="rp">', '<p class="kicker-top">Start here</p>', '<h1>Start with a question</h1>',
+           '<p class="lede">Bitcoin gets called money, an investment and a payment network. But how does it actually work '
+           'as an economy? Do people spend it or keep it? What does it cost to use? Do miners follow the rules when bending '
+           'them would pay?</p>',
+           '<p class="lede2">We look for answers in Bitcoin\'s public record, which keeps every transaction and every block, '
+           'and we say what that record can\'t tell us. You don\'t need to know Bitcoin to follow along. Pick a question '
+           'below, or start with the study we suggest for newcomers.</p>']
+    out.append(start_card(root, reg))
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
@@ -169,6 +193,8 @@ def body(S, root, reg, booked_list, explore_card=''):
                '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
     out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
                + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
+    out.append('<p class="rp-order muted"><b>How to read a path.</b> The numbers are a suggested reading order, not a '
+               'chain of proven steps. Each study stands on its own.</p>')
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
         out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
@@ -183,6 +209,7 @@ def body(S, root, reg, booked_list, explore_card=''):
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
                'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
                '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
+    out.append(signup)  # the "Get the next finding" box (build.py home_signup style); empty without a newsletter
     out.append('<p class="muted small">Prefer a full list? See the <a href="/research/">research register</a>.</p></div>')
     out.append(SCRIPT.replace('__STEPS__', str(STEPS_SHOWN)).replace('__PATHS__', str(PATHS_SHOWN)))
     return '\n'.join(out)
