@@ -1,0 +1,108 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "vi",
+ "translation_sha256": "36a04af4b07652872fe1c2ae1eef4214b9f12d248aa11aa7b6d5fe5f5b5364c6",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34193,
+ "tokens_in": 8063,
+ "tokens_out": 3310,
+ "cost_usd": 0.0246,
+ "usage": {
+  "prompt_tokens": 8063,
+  "completion_tokens": 3310,
+  "total_tokens": 11373,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2285,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese needs to clarify what readers should submit after a replication, what they need to run the code, and where to find the protocol evidence. The note’s classification and references also need correction before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "\"Tin con số của chúng tôi một cách mù quáng\" adds a judgment about blind trust. \"Hãy dựng lại\" turns a description of what the note teaches into a direct instruction.",
+   "fix": "Bạn không cần mặc nhiên tin vào số liệu của chúng tôi: ghi chú này hướng dẫn cách dựng lại mọi bảng và biểu đồ của một nghiên cứu về Bitcoin từ dữ liệu và mã đã công bố, rồi đối chiếu kết quả."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "\"Tin con số của chúng tôi một cách mù quáng\" suggests that accepting the numbers would be blind trust. The English says only that readers need not take them on trust.",
+   "fix": "Bạn không cần mặc nhiên tin vào số liệu của chúng tôi."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 7,
+   "problem": "\"Không mang loại kết quả nào\" reads as another statement that the note contains no results. The English separately says that the note is not assigned a result type.",
+   "fix": "Ghi chú không báo cáo kết quả nào, không được gán loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "\"Hướng dẫn cách gửi cho chúng tôi\" omits what readers are to send. The English \"one\" refers back to the independent replication.",
+   "fix": "<a href=\"/challenge/\">Trang ý kiến phản bác</a> của chúng tôi hướng dẫn cách gửi kết quả tái lập cho chúng tôi."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 14,
+   "problem": "\"Một dòng lệnh\" can mean one line of a command rather than the command-line interface required to run the code.",
+   "fix": "Bạn cần Python 3 và một giao diện dòng lệnh."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 23,
+   "problem": "\"Nằm trong cùng tài liệu đó\" points to a single document, whereas \"in the same materials\" refers to the collection of published study materials.",
+   "fix": "Giao thức mà tập lệnh này thực hiện, cùng bằng chứng về thời điểm giao thức được cố định, đều có trong cùng bộ tài liệu của nghiên cứu"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 23,
+   "problem": "The link text \"vì sao chúng tôi đóng dấu thời gian cho các kiểm định của mình\" replaces the English title of the cited page. The glossary requires the English title followed by the Vietnamese translation in square brackets.",
+   "fix": "(<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [vì sao chúng tôi đóng dấu thời gian cho các kiểm định của mình])."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 29,
+   "problem": "\"Ghi chú này không bao gồm điều gì\" can be read as saying that the note covers nothing, rather than introducing specific limits on what reproduction can establish.",
+   "fix": "Những nội dung ghi chú này không đề cập"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 40,
+   "problem": "\"Mục lục\" points readers to a table of contents. Here \"Index\" labels the publication’s listing in the research register.",
+   "fix": "Danh mục ấn phẩm"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 43,
+   "problem": "The self-citation omits the bracketed Vietnamese title and leaves the publication type \"Methods note\" in English instead of using the glossary label.",
+   "fix": "The Economic Node (2026). Check our results yourself, on your own computer [Tự kiểm tra kết quả của chúng tôi trên máy tính của bạn]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+  }
+ ],
+ "could_not_verify": [
+  "The script introduced in segment 17 and the terminal output introduced in segment 18 are not included, so their presentation in the translation could not be checked."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,94 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "de",
+ "translation_sha256": "15f5c1c95b6f4580acd09d9146a6b2afbaad12691445abb92bb18e4f2b63dbcd",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32979,
+ "tokens_in": 7871,
+ "tokens_out": 3180,
+ "cost_usd": 0.0238,
+ "usage": {
+  "prompt_tokens": 7871,
+  "completion_tokens": 3180,
+  "total_tokens": 11051,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2308,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation omits that the data and code are published in the description and leaves that condition unstated for the code in the final limitation. Several references and citation labels also need correction.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“aus Daten und Code” omits that both the data and the code used to rebuild the tables and charts are the study’s published materials.",
+   "fix": "Sie müssen unseren Zahlen nicht blind vertrauen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie aus den veröffentlichten Daten und dem veröffentlichten Code der Studie erneut und vergleichen sie mit den veröffentlichten Fassungen."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Preist jemand in Bitcoin?” uses “preisen,” which ordinarily means to praise, rather than asking whether anyone sets prices in bitcoin.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "In “Diese Notiz behandelt sie,” “sie” can refer to the immediately preceding tables and charts. The English says the note covers reproduction, the first of the three checks.",
+   "fix": "Diese Notiz behandelt die Reproduktion."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“eine einzige Zahl” refers to any number, but the English example specifically refers to a single count in the daily table.",
+   "fix": "Hätte sich auch nur ein einziger Zählwert in der Tabelle geändert, wäre der Fingerabdruck völlig anders."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“warum wir unsere Tests mit Zeitstempeln versehen” replaces the English wording of the reference to the project’s own page. The glossary requires retaining the English wording and adding the translation in brackets.",
+   "fix": "(<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [Warum wir unsere Tests mit Zeitstempeln versehen])."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "In “aus ihren veröffentlichten Daten und ihrem Code,” only the data are identified as published. The English limits what reproduction establishes to results obtained from the published data and the published code.",
+   "fix": "Die Reproduktion einer Studie zeigt, dass ihre veröffentlichten Ergebnisse aus ihren veröffentlichten Daten und ihrem veröffentlichten Code folgen."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Mit jeder Veröffentlichung” can be read as saying that the listing happens each time something is published. The English says that this note is listed alongside all the other publications.",
+   "fix": "Zusammen mit allen anderen Veröffentlichungen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 43,
+   "problem": "The citation retains the English title without the required bracketed German translation, and leaves the publication-type label “Methods note” in English instead of using “Methodennotiz.”",
+   "fix": "The Economic Node (2026). Check our results yourself, on your own computer [Unsere Ergebnisse selbst prüfen, auf Ihrem eigenen Rechner]. Methodennotiz. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+  }
+ ],
+ "could_not_verify": [
+  "The script introduced in segment 17 and the terminal output introduced in segment 18 were not included in the supplied segments."
+ ],
+ "responses": {}
+}
