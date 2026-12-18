@@ -1,255 +1,115 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "a8885cf9886c94b8e90fe2c13c85cc1ec163b68f7816152616cf73529ad73c1a",
+ "translation_sha256": "6ee6ba5369fed5cc4b6a8d4bde211ca3c75da4913a360a743c4a91c824d3b728",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 44478,
- "tokens_in": 9287,
- "tokens_out": 9049,
- "cost_usd": 0.0545,
+ "bytes_sent": 45691,
+ "tokens_in": 9425,
+ "tokens_out": 6008,
+ "cost_usd": 0.0395,
  "usage": {
-  "prompt_tokens": 9287,
-  "completion_tokens": 9049,
-  "total_tokens": 18336,
+  "prompt_tokens": 9425,
+  "completion_tokens": 6008,
+  "total_tokens": 15433,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5436,
+   "reasoning_tokens": 4852,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several passages obscure what the studies measured, change the comparison behind a finding, or blur the distinction between exploiting Bitcoin’s rules and altering them.",
+ "verdict": "Only after the fixes below. The translation shifts the start of the mining study’s observation period, obscures a finding about how often round amounts occur, and changes the scope or meaning of several other passages.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“उन्होंने क्या पाया और क्या नहीं दिखाते” refers to the studies collectively and does not clearly say that the path gives the finding and limitation of each study.",
-   "fix": "मुद्रा के रूप में Bitcoin से जुड़े किसी सवाल से शुरू करें। पढ़ने के हर रास्ते में उस सवाल से जुड़े हमारे अध्ययनों की एक छोटी सूची है। उसमें बताया गया है कि हर अध्ययन में क्या पाया गया और वह क्या नहीं दिखाता।"
+   "problem": "“हर रास्ते में हमारे अध्ययनों की सूची है” omits both that the list is short and that it is limited to studies relevant to the starting question.",
+   "fix": "पढ़ने के हर रास्ते में उस सवाल से जुड़े हमारे अध्ययनों की एक छोटी सूची है। साथ में बताया गया है कि हर अध्ययन में क्या पाया गया और वह क्या नहीं दिखाता।"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Bitcoin को एक अर्थव्यवस्था के रूप में अध्ययन करता है” is grammatically broken, and “व्यवस्था कैसे एक साथ टिकी रहती है” obscures the question of how the system holds together.",
-   "fix": "The Economic Node एक अर्थव्यवस्था के रूप में Bitcoin का अध्ययन करता है: मुद्रा के रूप में उसका इस्तेमाल कैसे होता है, उसे इस्तेमाल करने की लागत क्या है और यह व्यवस्था कैसे कायम रहती है। नीचे दिए गए सवालों में से कोई एक चुनें और देखें कि उससे जुड़े अध्ययनों में क्या पाया गया और वे क्या नहीं दिखा सकते।"
+   "segment": 6,
+   "problem": "“हर अध्ययन को अलग से पढ़ा जा सकता है” says each study can be read separately. The English says each study stands on its own, not just that readers can skip ahead.",
+   "fix": "हर अध्ययन अपने आप में स्वतंत्र है, और कोई भी अध्ययन किसी दूसरे पर निर्भर नहीं है।"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 6,
-   "problem": "“संख्याएँ संपादकीय पढ़ने का क्रम हैं” obscures that the numbers mark a reading order chosen by the editors. “अपने आप में पूरा है” claims completeness rather than saying each study stands on its own.",
-   "fix": "<b>रास्ता कैसे पढ़ें।</b> संख्याएँ पढ़ने का वह क्रम बताती हैं जिसे संपादकों ने इसलिए चुना है कि उस क्रम में पढ़ना आसान हो। ये सिद्ध किए गए चरणों की कड़ी नहीं हैं। हर अध्ययन को अलग से पढ़ा जा सकता है, और कोई भी अध्ययन किसी दूसरे पर निर्भर नहीं है।"
+   "segment": 21,
+   "problem": "“ज़्यादा बार स्थानांतरित होते हैं” can be read as a claim about the number of transfers. The headline describes a higher movement rate, which the next segment relates to the amount held.",
+   "fix": "[बड़े बिटकॉइन कॉइन के स्थानांतरण की दर ज़्यादा है, लेकिन अंतर कम हुआ है]"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 8,
-   "problem": "“चेन” leaves the standalone topic label unclear. “The chain” here refers to the blockchain.",
-   "fix": "ब्लॉकचेन क्या दिखाता है"
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“बिटकॉइन में गोल राशियाँ पहले से बहुत कम हो गई हैं” can mean the amounts became smaller or their absolute count fell. The finding is that such amounts occur much less often.",
+   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“जमा रहता है” can mean that bitcoin remains deposited or idle, rather than that it is saved.",
-   "fix": "<a href=\"#spent\">क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है?</a>"
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“बिटकॉइन में गोल राशियाँ पहले से बहुत कम हो गई हैं” can mean the amounts became smaller or their absolute count fell. The finding is that such amounts occur much less often.",
+   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 12,
-   "problem": "“नियमों से छेड़छाड़” suggests tampering with the rules themselves. “Game” means exploiting the way the existing rules work.",
-   "fix": "<a href=\"#miners\">क्या माइनर Bitcoin के नियमों का चालाकी से फ़ायदा उठा सकते हैं?</a>"
+   "segment": 39,
+   "problem": "“सबसे कम शुल्क वाले लेनदेन” can be read as ranking transactions by total fee paid. “The cheapest transactions” does not specify that ranking basis.",
+   "fix": "और सबसे सस्ते लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 13,
-   "problem": "“बिटकॉइन में गिनते हैं” reads as literal counting rather than using bitcoin or dollars as the unit in which people reckon amounts.",
-   "fix": "<a href=\"#dollars\">क्या लोग बिटकॉइन में हिसाब लगाते हैं या डॉलर में?</a>"
+   "segment": 48,
+   "problem": "“नियमों का चालाकी से फ़ायदा उठाने” covers taking advantage of the rules as written. The question here is specifically whether miners bend the rules when doing so pays.",
+   "fix": "जब नियमों को अपने हिसाब से मोड़ने से फ़ायदा मिलता हो, तो क्या माइनर ऐसा करते हैं?"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 15,
-   "problem": "“जमा रहता है” can mean that bitcoin remains deposited or idle, rather than that it is saved.",
-   "fix": "क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है?"
+   "segment": 49,
+   "problem": "“इस प्रलोभन का फ़ायदा उठाते हों” makes the temptation itself what miners exploit. The English says there is no sign that they act on the temptation.",
+   "fix": "[Bitcoin का माइनिंग रीसेट माइनरों को लुभाता है। माइनर इस मौके का फ़ायदा उठाते हों, इसका कोई संकेत नहीं है।]"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“कॉइन कितनी बार चलते हैं और कितने बड़े हैं” can be read as how often coins circulate or are accepted and how large they are, rather than how often they are transferred and how much bitcoin they hold.",
-   "fix": "लेकिन कॉइन कितनी बार स्थानांतरित होते हैं और उनमें कितनी राशि है, इससे काफ़ी कुछ पता चलता है।"
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“2009 के बाद के” means after 2009 and excludes that year. “Since 2009” gives 2009 as the starting point for the 235 periods.",
+   "fix": "2009 से लेकर अब तक के 235 दो-सप्ताह के दौरों में"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 17,
-   "problem": "In the bracketed title, “बिटकॉइन कम चलता है” can mean that bitcoin is less widely accepted. The title is about movement of coins.",
-   "fix": "[छोटे बिटकॉइन कॉइन ज़्यादा बार स्थानांतरित होते हैं; कुल मिलाकर बिटकॉइन कम स्थानांतरित होता है]"
+   "segment": 54,
+   "problem": "“सबसे कम शुल्क वाले लेनदेन” can be read as ranking transactions by total fee paid. “The cheapest transactions” does not specify that ranking basis.",
+   "fix": "और सबसे सस्ते लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“उतनी ही उम्र के कॉइन के पहले के चलन से” obscures the finding’s comparison: small coins today are spent more often than coins of the same age were spent in the past.",
-   "fix": "छोटे बिटकॉइन कॉइन अब पहले के दौर में उसी उम्र के कॉइन की तुलना में ज़्यादा बार खर्च होते हैं। वहीं, कुल मिलाकर बिटकॉइन कम खर्च होता है, और यह अभी तय नहीं है कि इस कमी का कितना हिस्सा सिर्फ़ कॉइन की अधिक उम्र की वजह से है।"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“तेज़ी से चलते हैं” leaves it unclear whether the title concerns how quickly transfers complete or the rate at which the coins move. The finding below is about the rate of movement.",
-   "fix": "[बड़े बिटकॉइन कॉइन के स्थानांतरण की दर ज़्यादा है, लेकिन अंतर घटा है]"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“तेज़ी से घटा है” suggests a rapid pace of decline. “Narrowed sharply since 2014–19” describes a large narrowing relative to that period, not the speed at which it happened.",
-   "fix": "बड़े कॉइन में रखा बिटकॉइन, रखी गई राशि के हिसाब से, छोटे कॉइन में रखे बिटकॉइन की तुलना में कहीं ज़्यादा बार खर्च होता है, पर 2014–19 के दौर से अब तक यह अंतर बहुत घट गया है।"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“मुख्य गोल इकाइयों की तुलना में डॉलर में” obscures that the comparison is between frequencies of round amounts under two denominations. “बहुत दुर्लभ हो गई हैं” replaces a large decline in frequency with a claim of absolute rarity.",
-   "fix": "Bitcoin नेटवर्क पर दर्ज छोटी राशियों में अब डॉलर में गोल संख्याएँ, बिटकॉइन की गोल मान वाली मुख्य इकाइयों में गोल संख्याओं की तुलना में, ज़्यादा बार दिखती हैं। इसकी मुख्य वजह यह है कि बिटकॉइन में गोल संख्या वाली राशियाँ पहले से कहीं कम दिखती हैं।"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“डॉलर में गोल या बिटकॉइन में गोल” leaves the numerical meaning of “round” unclear. The study examines whether the recorded amounts are round numbers in either denomination.",
-   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह देखता है कि राशियाँ किस रूप में दर्ज हैं: क्या वे डॉलर में गोल संख्याएँ हैं या बिटकॉइन में।"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“बिटकॉइन में गिनते हैं” reads as literal counting rather than using bitcoin or dollars as the unit in which people reckon amounts.",
-   "fix": "क्या लोग बिटकॉइन में हिसाब लगाते हैं या डॉलर में?"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“राशियाँ कैसे गोल की जाती हैं” readily reads as a claim that the blockchain reveals the procedure someone used to round amounts. The observable feature is the pattern of round numbers in the recorded amounts.",
-   "fix": "बिटकॉइन से भुगतान करने वाले लोग भी डॉलर में सोच रहे हो सकते हैं। ब्लॉकचेन से पता चलता है कि दर्ज राशियाँ किस तरह गोल संख्याओं में दिखती हैं।"
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“मुख्य गोल इकाइयों की तुलना में डॉलर में” obscures that the comparison is between frequencies of round amounts under two denominations. “बहुत दुर्लभ हो गई हैं” replaces a large decline in frequency with a claim of absolute rarity.",
-   "fix": "Bitcoin नेटवर्क पर दर्ज छोटी राशियों में अब डॉलर में गोल संख्याएँ, बिटकॉइन की गोल मान वाली मुख्य इकाइयों में गोल संख्याओं की तुलना में, ज़्यादा बार दिखती हैं। इसकी मुख्य वजह यह है कि बिटकॉइन में गोल संख्या वाली राशियाँ पहले से कहीं कम दिखती हैं।"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“ज़रूरत से ज़्यादा महँगी” asks whether the bid costs more than necessary. The English asks whether small senders pay more than they should, in the context of fairness.",
-   "fix": "क्या इस बोली में छोटे प्रेषकों को उससे ज़्यादा चुकाना पड़ता है जितना उन्हें चुकाना चाहिए?"
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“सामान्य शुल्क दर” can read as a standard fee rate, rather than a typical observed rate. “सबसे सस्ते लेनदेन में बदलाव” does not identify what changed most: the fee rates for those transactions.",
-   "fix": "2016 से 2024 तक, जब ब्लॉक 10% धीमे आए, तो आम तौर पर दिखने वाली शुल्क दर लगभग 36% ज़्यादा थी, और सबसे कम शुल्क वाले लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 42,
-   "problem": "In the bracketed title, “बिटकॉइन कम चलता है” can mean that bitcoin is less widely accepted. The title is about movement of coins.",
-   "fix": "[छोटे बिटकॉइन कॉइन ज़्यादा बार स्थानांतरित होते हैं; कुल मिलाकर बिटकॉइन कम स्थानांतरित होता है]"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“उतनी ही उम्र के कॉइन के पहले के चलन से” obscures the finding’s comparison: small coins today are spent more often than coins of the same age were spent in the past.",
-   "fix": "छोटे बिटकॉइन कॉइन अब पहले के दौर में उसी उम्र के कॉइन की तुलना में ज़्यादा बार खर्च होते हैं। वहीं, कुल मिलाकर बिटकॉइन कम खर्च होता है, और यह अभी तय नहीं है कि इस कमी का कितना हिस्सा सिर्फ़ कॉइन की अधिक उम्र की वजह से है।"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“नियमों से छेड़छाड़” suggests tampering with the rules themselves. “Game” means exploiting the way the existing rules work.",
-   "fix": "क्या माइनर Bitcoin के नियमों का चालाकी से फ़ायदा उठा सकते हैं?"
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“नियमों का पालन करें” and “नियमों को तोड़ने-मरोड़ने” recast the question as one of compliance versus rule-breaking. The English asks whether miners behave as intended even when the rules reward gaming them.",
-   "fix": "Bitcoin के नियम उन माइनरों से ठीक ढंग से काम करने की अपेक्षा करते हैं जो एक-दूसरे से होड़ करते हैं और जिनकी पहचान मालूम नहीं होती। जब नियमों का चालाकी से फ़ायदा उठाने पर इनाम मिलता हो, तो क्या माइनर ऐसा करते हैं?"
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 49,
-   "problem": "“इस पर अमल करने का कोई संकेत नहीं” can refer to implementing or following the reset itself. The finding is that there is no sign miners acted on the temptation.",
-   "fix": "[Bitcoin का माइनिंग रीसेट माइनरों को लुभाता है। माइनरों ने इस प्रलोभन में आकर कोई कदम उठाया हो, इसका कोई संकेत नहीं है।]"
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“अब तक” implies coverage through the present, which the English does not specify. “मुश्किल से ही खिसकाया गया” can suggest that shifting the recorded times was difficult, rather than that the observed shift was very small.",
-   "fix": "2009 से गिनी गई दो-दो हफ़्तों की 235 अवधियों में हमें कोई संकेत नहीं मिला कि माइनरों ने ऐसा मिलकर किया: रीसेट से पहले ब्लॉक आने की रफ़्तार में कोई ख़ास कमी नहीं आई, और दर्ज समय में बस नाममात्र का खिसकाव दिखा।"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 51,
-   "problem": "“दो हफ़्ते के कठिनाई रीसेट” can make two weeks sound like the duration of the reset itself. “तोड़ने-मरोड़ने” also suggests breaking or altering the mechanism rather than trying to influence it to the miners’ advantage.",
-   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह परखता है कि क्या माइनरों ने दो हफ़्तों के चक्र पर होने वाले माइनिंग कठिनाई के रीसेट को अपने पक्ष में मोड़ने के लिए मिलकर काम किया।"
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 52,
-   "problem": "“पैमानों से छोटे प्रभाव” suggests effects smaller than scales or metrics. The limitation is that the study cannot rule out effects below thresholds set in advance.",
-   "fix": "<b>यह क्या नहीं दिखाता:</b> यह न तो किसी एक माइनर या पूल की अलग-थलग हेराफेरी को खारिज कर सकता है, न उन प्रभावों को जो हमारी पहले से तय की गई सीमाओं से नीचे हैं।"
-  },
-  {
-   "id": "F29",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“सामान्य शुल्क दर” can read as a standard fee rate, rather than a typical observed rate. “सबसे सस्ते लेनदेन में बदलाव” does not identify what changed most: the fee rates for those transactions.",
-   "fix": "2016 से 2024 तक, जब ब्लॉक 10% धीमे आए, तो आम तौर पर दिखने वाली शुल्क दर लगभग 36% ज़्यादा थी, और सबसे कम शुल्क वाले लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
-  },
-  {
-   "id": "F30",
    "severity": "major",
    "segment": 55,
-   "problem": "“कोई अगला चरण नहीं” denies that the study is the next stage, but a follow-up need not be a formal stage. The English explicitly says this is not a follow-up study.",
-   "fix": "यह अपनी पद्धति वाला एक अलग अध्ययन है, कोई फ़ॉलो-अप अध्ययन नहीं।"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 59,
-   "problem": "“किसी अध्ययन को खींचकर फ़िट करने” is a literal calque that obscures the point: the authors do not force an existing study to answer a question for which more evidence is needed.",
-   "fix": "जहाँ किसी सवाल का जवाब देने के लिए और प्रमाण चाहिए, वहाँ हम किसी अध्ययन से ज़बरदस्ती उसका जवाब निकालने के बजाय साफ़ कहते हैं कि और प्रमाण चाहिए।"
+   "problem": "“ब्लॉक की गति” can mean the speed at which a block travels through the network. “Block pace” means how quickly blocks arrive.",
+   "fix": "यह देखता है कि ब्लॉक आने की रफ़्तार का शुल्क से क्या संबंध है।"
   }
  ],
  "could_not_verify": [
-  "Segments 26 and 32 do not identify which units count as “bitcoin’s main round units.” The wording preserves that category without supplying a definition."
+  "Segments 39 and 54 do not establish whether “the cheapest transactions” are grouped by total fee or by fee rate."
  ],
  "responses": {}
 }

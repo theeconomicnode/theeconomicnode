@@ -1,146 +1,62 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "4dccd0665d988f7bd70874f47fc7e645bb428401f2ec02805d40cae1e4a072a1",
+ "translation_sha256": "ef29963ab7462a402a9bdff23eca3edfad059e640ba816063bf94ac5529a6604",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35545,
- "tokens_in": 8930,
- "tokens_out": 4581,
- "cost_usd": 0.0318,
+ "bytes_sent": 35734,
+ "tokens_in": 8975,
+ "tokens_out": 3495,
+ "cost_usd": 0.0264,
  "usage": {
-  "prompt_tokens": 8930,
-  "completion_tokens": 4581,
-  "total_tokens": 13511,
+  "prompt_tokens": 8975,
+  "completion_tokens": 3495,
+  "total_tokens": 12470,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3036,
+   "reasoning_tokens": 3009,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation obscures what changed in the fee and mining findings, weakens or misstates several limitations, and blurs the distinction between exploiting Bitcoin’s rules and changing them.",
+ "verdict": "Only after the fixes below. The translation should make clear that the spending comparison is relative to the amount of bitcoin held, preserve the wording of the fee-rate finding, and avoid presenting the difficulty reset as following an exact calendar schedule.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“Cada ruta lista estudios nuestros sobre ella” omits that the list is short and suggests that the studies are directly about the question, rather than that they bear on it.",
-   "fix": "Cada ruta de lectura ofrece una lista breve de nuestros estudios pertinentes para esa pregunta e indica qué halló cada uno y qué no muestra."
+   "severity": "critical",
+   "segment": 22,
+   "problem": "In a comparison between large and small coins, “en proporción a la cantidad que se mantiene” leaves unclear whether the denominator is the number of coins or the amount of bitcoin held. The English refers to the amount of bitcoin.",
+   "fix": "En proporción al monto de bitcoin que se mantiene en cada grupo, el bitcoin en monedas grandes se gasta mucho más a menudo que el bitcoin en monedas pequeñas, pero la brecha se ha reducido notablemente desde 2014–19."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Manipular las reglas” can mean altering the rules themselves. “Game” means exploiting them to gain an advantage.",
-   "fix": "<a href=\"#miners\">¿Pueden los mineros aprovecharse de las reglas de Bitcoin?</a>"
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Fue la que más subió” states the direction of the change. This sentence says “moved most”; segment 40 separately makes the direction explicit.",
+   "fix": "y la tasa de comisión de las transacciones más baratas fue la que más varió."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 16,
-   "problem": "“No vemos a las personas” says people are not observed, rather than that they cannot be observed.",
-   "fix": "No podemos ver a las personas, solo las monedas."
+   "segment": 51,
+   "problem": "“Que se produce cada dos semanas” turns “the two-week difficulty reset” into a claim that the reset occurs on a fixed two-week calendar schedule.",
+   "fix": "<b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad del ciclo de dos semanas."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“Se gastan con más frecuencia que antes las monedas de la misma antigüedad” obscures the comparison: the current spending frequency for small coins is compared with the past spending frequency for coins of the same age.",
-   "fix": "Las monedas pequeñas de bitcoin se gastan con más frecuencia de lo que solían gastarse las monedas de la misma antigüedad"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“Para la cantidad que se mantiene” does not clearly say that spending frequency is measured relative to the amount of bitcoin held in each group.",
-   "fix": "En proporción al importe de bitcoin que se mantiene en cada grupo, el bitcoin de las monedas grandes se gasta mucho más a menudo que el de las monedas pequeñas, pero la brecha se ha reducido considerablemente desde el período 2014–19."
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“Que los bienes o servicios se fijen” omits prices, which are what the study cannot show to be set in either currency.",
-   "fix": "<b>Lo que no muestra:</b> Ningún resultado de aquí muestra que los precios de los bienes o servicios se fijen en dólares o en bitcoin."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 34,
-   "problem": "“Que los bienes o servicios se fijen” omits prices, which are what the study cannot show to be set in either currency.",
-   "fix": "<b>Lo que no muestra:</b> Ningún resultado de aquí muestra que los precios de los bienes o servicios se fijen en dólares o en bitcoin."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“Las transacciones más baratas fueron las que más se movieron” suggests movement of the transactions themselves. The following segment clarifies that their fee rates rose the most.",
-   "fix": "y las tasas de comisión de las transacciones más baratas fueron las que más subieron."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "“Un solo pool que lo hiciera no aparecería necesariamente” makes the pool itself what might not appear in the totals. The limitation is that its withholding of space might not be detectable.",
-   "fix": "<b>Lo que no muestra:</b> No puede mostrar que los pools nunca retengan espacio, y si un solo pool lo hiciera, esa retención no se reflejaría necesariamente en estos totales."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“Se gastan con más frecuencia que antes las monedas de la misma antigüedad” obscures the comparison: the current spending frequency for small coins is compared with the past spending frequency for coins of the same age.",
-   "fix": "Las monedas pequeñas de bitcoin se gastan con más frecuencia de lo que solían gastarse las monedas de la misma antigüedad"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“Manipular las reglas” can mean altering the rules themselves. “Game” means exploiting them to gain an advantage.",
-   "fix": "¿Pueden los mineros aprovecharse de las reglas de Bitcoin?"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Premian doblarlas, ¿las doblan los mineros?” translates “bend” literally and obscures the question of whether miners push the rules to their limits when doing so is rewarded.",
-   "fix": "Cuando las reglas premian a quienes las llevan al límite, ¿lo hacen los mineros?"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“Los bloques no se volvieron más lentos” makes the blocks themselves sound slower. The reported finding concerns the rate at which blocks arrived before the resets.",
-   "fix": "los bloques no llegaron a un ritmo apreciablemente más lento antes de los reajustes"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“De común acuerdo” suggests an agreement rather than simply acting together; “doblar el reajuste” is not intelligible as manipulation; and “reajuste de dificultad de dos semanas” can make two weeks sound like the duration of the reset rather than its interval.",
-   "fix": "<b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad que se realiza cada dos semanas."
-  },
-  {
-   "id": "F15",
    "severity": "critical",
    "segment": 54,
-   "problem": "“Las transacciones más baratas fueron las que más se movieron” suggests movement of the transactions themselves. The same finding is explained in segment 40: their fee rates rose the most.",
-   "fix": "y las tasas de comisión de las transacciones más baratas fueron las que más subieron."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 56,
-   "problem": "“Un solo pool que lo hiciera no aparecería necesariamente” makes the pool itself what might not appear in the totals. The limitation is that its withholding of space might not be detectable.",
-   "fix": "<b>Lo que no muestra:</b> No puede mostrar que los pools nunca retengan espacio, y si un solo pool lo hiciera, esa retención no se reflejaría necesariamente en estos totales."
+   "problem": "“Fue la que más subió” turns “moved most” into “rose most,” making the direction of the largest change explicit where the English does not.",
+   "fix": "y la tasa de comisión de las transacciones más baratas fue la que más varió."
   }
  ],
  "could_not_verify": [],
