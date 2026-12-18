@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
-   "tr": "Gerçek bir istatistiksel sonuç neden yetmez: çalışmalarımız, verileri görmeden önce en küçük önemli etkiyi ve testin neyi saptayabileceğini nasıl belirler?"
+   "tr": "İstatistiksel olarak gerçek sonuç neden yetmez: çalışmalarımız, verileri görmeden önce en küçük önemli etkiyi ve testin neyi saptayabileceğini nasıl belirler?"
   },
   {
    "kind": "text",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
-   "tr": "İstatistiksel bir test, gözlenen örüntünün, testin varsayımları altında belirli bir sıfır hipoteziyle bağdaştırılmasının zor olup olmadığını sorar. Yüz milyonlarca işlemle, çok küçük farklar bile istatistiksel olarak saptanabilir. Verilerimiz çoğu zaman hiç örneklem değildir. Bir çalışma zincirdeki her coin'i saydığında, verinin çekildiği daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
+   "tr": "İstatistiksel bir test, gözlenen örüntünün, testin varsayımları altında belirli bir sıfır hipoteziyle bağdaştırılmasının zor olup olmadığını sorar. Yüz milyonlarca işlemle, çok küçük farklar bile istatistiksel olarak saptanabilir. Verilerimiz sıklıkla hiç örneklem değildir. Bir çalışma zincirdeki her coin'i saydığında, verinin çekildiği daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
   },
   {
    "kind": "text",
@@ -65,12 +65,12 @@
   {
    "kind": "text",
    "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
-   "tr": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Bunun altında, istatistiksel kanıtı ne kadar güçlü olursa olsun, sonucun bir okurun davranışı nasıl tanımlaması gerektiğini değiştirmeyeceği büyüklük. Veriden değil, sorudan seçilir."
+   "tr": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Bu büyüklüğün altında kalan bir etki, istatistiksel kanıtı ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Veriden değil, sorudan seçilir."
   },
   {
    "kind": "text",
    "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
-   "tr": "<b>Testin saptama kapasitesi.</b> Bu tasarımın, test ettiği her sonuç için neyi ortaya çıkarabileceği. Saptama, tasarıma ve sonuca bağlıdır; bu yüzden çalışmalar arasında karşılaştırılabilen tek bir eşik olarak değil, test test, uygun olan terimlerle (bir aralık, bir sınır ya da önceden görülmüş etkilerin büyüklüğü) belirtilir. Bir test anlamlı etkiyi saptayamıyorsa, bir şey bulunamaması onun var olmadığının kanıtı olarak okunamaz."
+   "tr": "<b>Testin saptama kapasitesi.</b> Bu tasarımın, test ettiği her sonuç için neyi ortaya çıkarabileceği. Saptama, tasarıma ve sonuca bağlıdır; bu yüzden çalışmalar arasında karşılaştırılabilen tek bir eşik olarak değil, her test için ayrı ayrı, o teste uygun biçimde (bir aralık, bir sınır ya da önceden görülmüş etkilerin büyüklüğü) belirtilir. Bir test anlamlı etkiyi saptayamıyorsa, bir şey bulunamaması onun var olmadığının kanıtı olarak okunamaz."
   },
   {
    "kind": "text",
@@ -80,12 +80,12 @@
   {
    "kind": "text",
    "en": "A worked example: coin size and turnover",
-   "tr": "Çalışılmış bir örnek: coin büyüklüğü ve devir hızı"
+   "tr": "Uygulamalı bir örnek: coin büyüklüğü ve devir hızı"
   },
   {
    "kind": "text",
    "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
-   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bunun üç dönem arasında (2014–19, 2020–22 ve 2023–25) değişip değişmediğini soruyor. Dönem testi, anlamlı etkiyi hem büyüklük farkı hem de dönemler arasındaki değişim için <b>2 katı</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, bir okurun coin büyüklüğü davranışını nasıl tanımlaması gerektiğini değiştirmezdi."
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bunun üç dönem arasında (2014–19, 2020–22 ve 2023–25) değişip değişmediğini soruyor. Dönem testi, anlamlı etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, bir okurun coin'lerin harcanma davranışını büyüklüğe göre nasıl tanımlaması gerektiğini değiştirmezdi."
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
-   "tr": "<b>Eşiğin açıkça üstünde.</b> En büyük ve en küçük coin büyüklükleri arasında modelden elde edilen oran, 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, oranı en yüksek ve en düşük olan dönemlerin en az 2 katı kadar farklı olup olmadığını, aralığın alt ucuna bakarak sordu. Fark 8,3 kat çıktı, aralığı 5,9 ile 11,3 arasındaydı. Alt ucu bile 2'nin çok üzerinde; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, anlamlı bir sonuçtur."
+   "tr": "<b>Eşiğin açıkça üstünde.</b> Modelden elde edilen, en büyük ile en küçük coin gruplarının devir hızı oranı 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, oranı en yüksek olan dönemin oranının, en düşük olan dönemin oranının en az 2 katı olup olmadığını, aralığın alt ucuna bakarak sordu. Fark 8,3 kat çıktı, aralığı 5,9 ile 11,3 arasındaydı. Alt ucu bile 2'nin çok üzerinde; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, ekonomik açıdan da anlamlı bir sonuçtur."
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
-   "tr": "İkinci sayı, farklı bir hataya karşı korur: test bir şeyi görmeyecek kadar zayıf olduğu için onun var olmadığını söylemek. Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
+   "tr": "İkinci sayı, farklı bir hataya karşı korur: test bir şeyi görmeyecek kadar zayıf olduğu için onun var olmadığını söylemek. Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>Evren sayımları.</b> Bu çalışma her coin'i sayar. Aralıkları, ayların yeniden örneklenmesinden gelir ve bir rakamın belirli aylara ne kadar bağlı olduğunu anlatır; örneklemeden kaynaklanan belirsizliği değil. Protokolü, keşifte görülen etkilerin (yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları) 2 katını çok aştığını, dolayısıyla bir başarısızlığın bilgi verici olacağını belirtir."
+   "tr": "<b>Evren sayımları.</b> Bu çalışma her coin'i sayar. Aralıkları, ayların yeniden örneklenmesinden gelir ve bir rakamın belirli aylara ne kadar bağlı olduğunu anlatır; örneklemeden kaynaklanan belirsizliği değil. Protokolü, keşifte görülen etkilerin (coin büyüklük grupları arasındaki devir hızı oranlarının yaklaşık 8 ile 100'ün üzerinde değişmesi) 2 katlık eşiği çok aştığını, dolayısıyla testin beklenen etkiyi göstermemesinin de bilgi verici olacağını belirtir."
   },
   {
    "kind": "text",
