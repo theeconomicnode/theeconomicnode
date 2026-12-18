@@ -100,7 +100,7 @@ def context(site, facts, sj, doc, files):
          'written, not about where the price goes.',
          '7. Outputs, payments, transactions and entities are different things; use the study\'s terms.', '',
          '## The study', '',
-         f'- Title: {facts["title"]}' + (f' (study #{facts["studyNumber"]})' if facts.get('studyNumber') else ''),
+         f'- Title: {facts["title"]}',
          f'- Publisher: {site["name"]}, an independent research project. Version {facts.get("version")}, published {facts.get("published")}'
          + (f', updated {facts["updated"]}' if facts.get('updated') and facts['updated'] != facts.get('published') else '') + '.']
     for k, lab in (('question', 'Research question'), ('finding', 'Finding in one sentence'), ('shortAnswer', 'Short answer'),
