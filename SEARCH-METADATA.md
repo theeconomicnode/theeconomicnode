@@ -2,6 +2,26 @@
 
 Founder decision, December 11, 2026. The aim is clicks from the readers we want: people looking for empirical answers to economic questions about Bitcoin. That doesn't mean the biggest Bitcoin audience, and a snippet must never sound more conclusive than the evidence. Google treats lengths as guides rather than cut-offs, and it can rewrite titles and snippets.
 
+## Operating rules (founder, December 18, 2026; frozen)
+
+After the December 18 SEO audit the founder froze these rules. Apply them to every new study and page. SEO is not a continuous on-page exercise: no ongoing tinkering unless Search Console evidence shows a specific problem.
+
+1. **Write for the actual search question.** Plain-language wording plus one relevant technical term where it helps people find the research. No keyword stuffing.
+2. **Keep the editorial headline and the search title separate.** The headline serves the reader; the search title can be more literal. Neither overstates the finding.
+3. **Keep titles concise.** 60 characters is a house rule, not a Google requirement.
+4. **Write accurate descriptions.** Say what the page investigates and what it contributes. No promotional language or unsupported claims.
+5. **Keep technical hygiene.** Unique titles, canonical URLs, one H1, valid structured data, a sitemap that matches the indexable pages, and indexing decided by page type.
+6. **Link where it genuinely helps.** Link each study to the glossary definitions, methods notes and related research it relies on. Never add links just to raise link counts.
+7. **Earn outside authority.** Citations, references and links come from research distribution and DOIs. Never manufacture backlinks, and never turn TEN into an SEO-content operation.
+8. **Use Search Console evidence.** Change titles in response to real queries and performance, never guesses or third-party ranking snapshots.
+
+Three qualifications:
+- Never force a popular keyword into a title if it makes the research sound broader than it is.
+- Don't rewrite published study packages repeatedly for marginal SEO gains, especially where a change needs re-signing. (The three search-title changes of December 18, 2026, done at the founder's choice, are the last for now.)
+- Don't judge progress on clicks alone while the domain is new. Track indexing, impressions, queries and relevant outside citations over time.
+
+What the checks enforce: `tools/release_check.py` check 22 fails a search title over 60 characters, with the brand, ending in a filler word ("…? Evidence") or using promotional or overclaiming words ("proves", "debunks", "shocking"), and a search description with method wording or those words; it warns when a study page links to no glossary definition or methods note. `build.py --check` covers rule 5 (titles, canonicals, JSON-LD, sitemap, robots.txt). Rules 1, 2, 6, 7 and 8 stay human judgement. Next performance review: January 15, 2027 (four weeks after the audit), from the Search Console report.
+
 ## Titles
 - Write each title for what a searcher is looking for and what the page is actually about. Don't force a generic Bitcoin keyword or the brand into every title.
 - Top-level pages (`content/*.html`) carry `"seo_title"` in their front matter, and `python3 build.py --check` fails without it. Generated pages (register, podcast, support, corrections, measures) set it in `build.py`.
