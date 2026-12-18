@@ -1,402 +1,214 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "id",
- "translation_sha256": "8f9e6c4fb740e60a18d285d246491ea4a0f775d6a8a8413575017cc20154bdf6",
+ "translation_sha256": "340145fd0ad64766677169c71560d8191329385031b9172c01bf1489da974b61",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 101520,
- "tokens_in": 26335,
- "tokens_out": 11847,
- "cost_usd": 0.0856,
+ "bytes_sent": 102694,
+ "tokens_in": 26567,
+ "tokens_out": 11593,
+ "cost_usd": 0.0845,
  "usage": {
-  "prompt_tokens": 26335,
-  "completion_tokens": 11847,
-  "total_tokens": 38182,
+  "prompt_tokens": 26567,
+  "completion_tokens": 11593,
+  "total_tokens": 38160,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5945,
+   "reasoning_tokens": 8205,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several summaries obscure that the largest change was in fee rates at the low end of the market. The translation also blurs the distinction between a completed test with an unresolved result and an unfinished test, and misstates several technical definitions and decision rules.",
+ "verdict": "Hanya dapat diterbitkan sebagai terjemahan berlabel setelah perbaikan di bawah ini. Beberapa bagian mengaburkan besaran yang diukur, aturan pengujian, atau batas kesimpulan yang dapat ditarik dari data.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Terbesar di ujung murah” leaves unclear what was greatest. The English says the fee-rate changes were largest at the low end.",
-   "fix": "Pada 2016–2024, tarif biaya Bitcoin naik ketika blok datang lebih lambat dan turun ketika blok datang lebih cepat. Perubahan tarif biaya paling besar terjadi di segmen bertarif rendah. Pertanyaan tentang keterisian blok dan konsentrasi pool belum terjawab."
+   "problem": "Dalam deskripsi yang dibaca tersendiri, “saat blok lebih lambat” tidak jelas merujuk pada laju kedatangan blok, dan “paling besar di ujung murah” tidak menyebutkan apa yang berubah paling besar atau bagian pasar mana yang dimaksud.",
+   "fix": "Pada 2016–2024, tarif biaya Bitcoin naik saat blok datang lebih lambat dan turun saat blok datang lebih cepat. Perubahannya paling besar di segmen pasar dengan tarif biaya terendah. Pertanyaan tentang keterisian blok dan konsentrasi pool belum terjawab."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 8,
-   "problem": "“Transaksi termurah bergerak paling besar” suggests that the transactions themselves moved, rather than that their fee rates changed the most.",
-   "fix": "<b>Dari 2016 hingga 2024, ketika blok datang 10% lebih lambat, tarif biaya tipikal sekitar 36% lebih tinggi, dan kenaikan tarif biaya paling besar terjadi pada transaksi dengan tarif terendah.</b>"
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Penambang sebagian besar mengambil transaksi” dapat dibaca sebagai pernyataan tentang berapa banyak transaksi yang diambil, bukan tentang transaksi mana yang biasanya dipilih. Kriterianya adalah biaya per satuan ruang, bukan biaya total.",
+   "fix": "Kapasitas setiap blok terbatas, dan penambang biasanya memilih transaksi yang membayar biaya tertinggi per satuan ruang yang digunakan, yaitu <b>tarif biaya</b>"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 12,
-   "problem": "“Transaksi termurah bergerak paling besar” does not identify the measured change, and “79% lebih tinggi” and “16% lebih tinggi” have no clear referent. Both percentages describe fee rates.",
-   "fix": "<b>Tarif biaya paling banyak naik pada transaksi dengan tarif terendah:</b> tarif biaya sekitar 79% lebih tinggi di segmen bertarif rendah (<dfn>interval 95%</dfn>: 46% hingga 104%) dan sekitar 16% lebih tinggi di segmen bertarif tinggi (<dfn>interval 95%</dfn>: 8% hingga 24%)."
+   "segment": 19,
+   "problem": "“Seperseratus juta bitcoin” dapat dibaca sebagai seperseratus dari satu juta bitcoin. Sumber menyatakan satu bagian dari seratus juta bagian dalam satu bitcoin.",
+   "fix": "(diukur dalam sats per satuan ruang blok; satu sat adalah satu dari seratus juta bagian yang sama dalam satu bitcoin)"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 13,
-   "problem": "“Data tidak menyelesaikan keduanya” can mean the data did not resolve both questions, leaving open whether it resolved one. The English says it resolved neither.",
-   "fix": "Data tidak memberikan jawaban pasti untuk satu pun dari kedua pertanyaan itu."
+   "segment": 68,
+   "problem": "“Responsnya cenderung lebih lemah, bukan lebih kuat” dapat dibaca sebagai kesimpulan tentang arah respons. “If anything” membatasi pernyataan itu pada arah yang ditunjukkan estimasi, sementara respons yang lebih kuat masih tercakup dalam rentang ukuran pertama.",
+   "fix": "Dalam kedua skenario, arah estimasinya berlawanan dengan prediksi pembatasan: kalaupun ada perbedaan, estimasinya mengarah pada respons yang lebih lemah ketika penambangan lebih terkonsentrasi."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 14,
-   "problem": "“Apa yang dimaksudkan penambang” can refer to what miners meant by something. The limitation is that the study cannot determine their intentions.",
-   "fix": "<b>Perilaku, bukan niat:</b> studi ini tidak dapat menunjukkan niat penambang mana pun dan tidak mengesampingkan kemungkinan bahwa pool tertentu menahan ruang blok."
+   "segment": 87,
+   "problem": "“Tidak menghitungnya sebagai bukti yang mendukung ataupun menyangkal hubungan itu” mempersempit pembatasan sumber ke satu hubungan tertentu. Sumber melaporkan kedua tahun secara deskriptif dan tidak memasukkannya sebagai bukti ke arah mana pun.",
+   "fix": "Kami melaporkan kedua tahun ini secara terpisah sebagai deskripsi dan tidak memasukkannya sebagai bukti ke arah mana pun."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Periode berkisar dari sekitar 104 hingga 175 blok per hari” makes the periods themselves the subject of the range. The figures are the daily rates observed across periods, not period lengths.",
-   "fix": "Grafik garis jumlah blok per hari dalam setiap periode kesulitan dua minggu, 2016 hingga 2024, dibandingkan dengan target 144 blok per hari; laju antarperiode berkisar dari sekitar 104 hingga 175 blok per hari."
+   "segment": 91,
+   "problem": "“Menggambarkan ketidakpastian itu” tidak menyampaikan bahwa metode tersebut menetapkan batas bersyarat, bukan sekadar memberikan dua gambaran.",
+   "fix": "Alih-alih menebak, kami menggunakan dua skenario pengelompokan blok untuk menetapkan batas bersyarat atas ketidakpastian itu."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Periode berkisar dari sekitar 104 hingga 175 blok per hari” does not clearly identify the daily block rates as what varies across periods.",
-   "fix": "Grafik garis jumlah blok per hari dalam setiap periode kesulitan dua minggu, 2016 hingga 2024, dibandingkan dengan target 144 blok per hari; laju antarperiode berkisar dari sekitar 104 hingga 175 blok per hari."
+   "segment": 101,
+   "problem": "“Di bawah dua skenario penetapan, yang membuat pertanyaan itu belum terselesaikan” tidak menjelaskan apa yang ditetapkan dan dapat membuat pembaca mengira bahwa penggunaan dua skenario itu sendiri menyebabkan pertanyaan tidak terjawab. Sumber menyatakan bahwa hasil pengujiannya tidak menyelesaikan pertanyaan.",
+   "fix": "dan menguji, dalam dua skenario pengelompokan blok, satu prediksi operasional dari pembatasan kapasitas: respons yang lebih kuat ketika konsentrasi pool lebih tinggi. Hasil pengujian itu belum menjawab pertanyaan tersebut."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 39,
-   "problem": "“Hubungan hasil pencocokan” can suggest that observations were matched. The orange line shows the relationship estimated by fitting the model.",
-   "fix": "Garis oranye: hubungan yang diestimasi oleh model. 3 pasangan yang berada di luar batas grafik digambar pada tepinya."
+   "segment": 104,
+   "problem": "“Batas bawah biaya mengikat” dapat terdengar seperti aturan yang wajib dipatuhi. Dalam konteks ini, “binds” berarti batas bawah itu sedang membatasi seberapa jauh biaya dapat turun.",
+   "fix": "Ketika batas bawah menahan biaya agar tidak turun lebih jauh, berapa banyak ruang blok yang tidak terpakai, dan siapa yang membayar di atas batas bawah itu?"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“Hubungan hasil pencocokan” can suggest matching observations rather than estimating the relationship shown by the line.",
-   "fix": "Garis oranye: hubungan yang diestimasi oleh model. 3 pasangan yang berada di luar batas grafik digambar pada tepinya."
+   "severity": "critical",
+   "segment": 116,
+   "problem": "“Bukti yang mendukung ataupun menyangkal hubungan itu” mempersempit “evidence either way” ke satu hubungan yang tidak ditetapkan dalam kalimat sumber. Kedua tahun itu ditampilkan terpisah dan tidak dihitung sebagai bukti ke arah mana pun.",
+   "fix": "Kami menampilkan kedua tahun itu secara terpisah dan tidak memasukkannya sebagai bukti ke arah mana pun."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 46,
-   "problem": "“Hubungan hasil pencocokan” can be read as a relationship derived by matching the pairs, not the fitted relationship adjusted for bitcoin price.",
-   "fix": "Garis itu menunjukkan hubungan yang diestimasi oleh model setelah memperhitungkan harga bitcoin."
+   "segment": 120,
+   "problem": "“Dengan pelaksana dan aturannya sendiri” dapat dibaca sebagai penunjukan orang atau lembaga. “Runner” merujuk pada skrip yang menjalankan pengujian.",
+   "fix": "Pengujian pada periode-periode 2027 akan memakai skrip dan aturan tersendiri yang ditetapkan sebelum data dari periode-periode itu dilihat. Pengujian tersebut akan diterbitkan sebagai versi baru bertanggal, sementara versi ini tetap disimpan."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“Transaksi termurah bergerak paling besar” does not say what moved. The heading describes a change in fee rates, not in the transactions themselves.",
-   "fix": "Tarif biaya paling banyak berubah pada transaksi dengan tarif terendah"
+   "severity": "critical",
+   "segment": 135,
+   "problem": "“Δlog biaya<sub>q</sub>” dapat dibaca sebagai perubahan log biaya total. Besaran di ruas kiri adalah perubahan log tarif biaya pada persentil q, sebagaimana didefinisikan sebelum persamaan.",
+   "fix": "Untuk periode yang berurutan, Δlog(tarif biaya<sub>q</sub>) = a + b·Δlog(blok/hari) + c·(imbal hasil logaritmik harga BTC) dengan OLS, 2016–2024 (241 pasangan)."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“Tarif biaya yang dibayar sepersepuluh termurah dari ruang setiap blok” makes the cheapest tenth of the space sound like the payer. The tenth refers to the share of each block’s space for which the rate was paid.",
-   "fix": "Kami mengukur respons pada tiga titik: segmen bertarif rendah (tarif biaya yang dibayar untuk sepersepuluh ruang termurah di setiap blok), bagian tengah, dan segmen bertarif tinggi (tarif biaya untuk sepersepuluh ruang termahal)."
+   "severity": "major",
+   "segment": 135,
+   "problem": "“H1 kemiringan median” dan “kemiringan median +0,00” dapat dibaca sebagai median dari sejumlah kemiringan. Median yang dimaksud adalah tarif biaya yang digunakan untuk mengestimasi kemiringan regresi.",
+   "fix": "H1: kemiringan regresi untuk tarif biaya median -2,89; 2025–26 (batas bawah biaya, deskriptif, 26 pasangan): kemiringan regresi untuk tarif biaya median +0,00."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 51,
-   "problem": "“Ujung murah bergerak jauh lebih besar” does not identify the response being compared. “Selisih antara ujung murah dan ujung mahal” can then be read as a gap in fee levels, rather than a gap in how strongly the two ends responded.",
-   "fix": "Tarif biaya di segmen bertarif rendah berubah jauh lebih besar. Ketika blok datang 10% lebih lambat, tarif biaya di segmen bertarif rendah sekitar 79% lebih tinggi (rentang 46% hingga 104%); di tengah sekitar 36% lebih tinggi; dan di segmen bertarif tinggi sekitar 16% lebih tinggi (rentang 8% hingga 24%). Perbedaan respons antara segmen bertarif rendah dan tinggi tetap terlihat dalam setiap cara kami menjalankan pengujian."
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“Hasil ujung murah yang didukung dan ditetapkan sebelumnya” menyiratkan bahwa hasilnya sudah ditentukan. Yang ditetapkan sebelumnya adalah hipotesis yang diuji; hasil pengujian mendukungnya.",
+   "fix": "dan kesimpulannya mencakup hubungan itu, dengan keterangan bahwa responsnya lebih kuat di segmen bertarif rendah, sesuai dengan hipotesis H1b yang telah ditetapkan sebelumnya dan didukung oleh hasil pengujian."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 52,
-   "problem": "“Ujung murah pasar biaya bergerak paling besar” leaves unclear whether the heading describes a change in fee rates or a change in that market segment.",
-   "fix": "Tarif biaya paling banyak berubah di segmen pasar bertarif rendah"
+   "segment": 140,
+   "problem": "“Pembagian keterisian yang tetap” tidak jelas merujuk pada pengelompokan periode menurut keterisian. “Interval murah-dikurangi-mahal dan keterisian relatif” juga dapat dibaca sebagai selisih tarif, bukan selisih kemiringan, dan tidak jelas bahwa kedua besaran memiliki interval.",
+   "fix": "Yang baru dalam pengujian akhir adalah interval bootstrap, pengelompokan periode menurut keterisian dengan ambang tetap, interval untuk selisih kemiringan antara segmen bertarif rendah dan tinggi, interval untuk selisih kemiringan relatif menurut keterisian, serta uji sensitivitas."
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 66,
-   "problem": "“Yang benar-benar pertama” puts the emphasis on being genuinely first. The English qualifies the check as genuinely out of sample, in contrast to the tests on data the authors had already seen.",
-   "fix": "Pemeriksaan pertama yang benar-benar menggunakan data di luar sampel akan menggunakan data dari 2027."
+   "severity": "major",
+   "segment": 144,
+   "problem": "“Bagian dari kemiringan median” dapat dibaca sebagai proporsi dari median beberapa kemiringan. Acuan yang dimaksud adalah kemiringan regresi untuk tarif biaya median.",
+   "fix": "H2 dan H3 dinyatakan sebagai proporsi dari kemiringan regresi untuk tarif biaya median."
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 67,
-   "problem": "“Tidak terbukti” can read as a negative verdict on the effect. “Not established” means the evidence does not settle whether fullness strengthens the effect, and the authors report no direction.",
-   "fix": "<b>Apakah blok yang penuh membuat efeknya lebih kuat?</b> Jika biaya naik semata-mata karena ruang menjadi langka, efeknya seharusnya lebih kuat ketika blok sudah penuh. Data belum dapat memastikan hal ini. Estimasinya terlalu tidak pasti untuk mengesampingkan kemungkinan bahwa tidak ada perbedaan sama sekali, dan definisi blok \"penuh\" yang sedikit berbeda membalik arah estimasi. Karena itu, kami tidak melaporkan arah efeknya: <b>belum dapat dipastikan</b>."
+   "segment": 145,
+   "problem": "“Tidak berarti model telah memperhitungkan” hanya mengatakan bahwa pengendalian tidak dapat disimpulkan. Sumber secara tegas mengatakan bahwa penggunaan imbal hasil harga tidak mengendalikan pengaruh faktor-faktor tersebut.",
+   "fix": "Penggunaan imbal hasil harga bitcoin pada periode kedua tidak mengendalikan pengaruh permintaan transaksi, volatilitas, atau perubahan rezim."
   },
   {
    "id": "F17",
    "severity": "critical",
-   "segment": 68,
-   "problem": "“Kalaupun ada perbedaan, lebih lemah” can be read as saying that any real difference must be in the weaker direction. The English describes the tendency of the estimates, not a conclusion about the direction of any real effect.",
-   "fix": "Dengan kedua cara pengukuran, estimasi mengarah ke kebalikan dari prediksi pembatasan: respons cenderung lebih lemah, bukan lebih kuat, ketika penambangan lebih terkonsentrasi."
+   "segment": 146,
+   "problem": "“Aturan penarikan tidak terdefinisi 2,5% dari protokol” tidak menjelaskan bahwa 2,5% adalah ambang dalam aturan protokol untuk sampel ulang yang tidak terdefinisi. “Tidak berpangkat penuh” juga mengaburkan bahwa audit memeriksa rank matriks regresi.",
+   "fix": "Audit yang mengulang 2.000 pengambilan sampel ulang (beserta variasi panjang blok bootstrap dan definisi keterisian) tidak menemukan sampel ulang yang tidak terdefinisi atau yang matriks regresinya tidak memiliki rank penuh. Karena itu, aturan protokol dengan ambang 2,5% untuk sampel ulang yang tidak terdefinisi tidak terpicu, dan tidak ada klasifikasi yang berubah."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 74,
-   "problem": "“Konsentrasi (rendah)” reads as a subgroup with low concentration. The chart caption identifies this as the estimate using the lower-bound concentration scenario.",
-   "fix": "Konsentrasi (batas bawah)"
+   "segment": 152,
+   "problem": "“Kemiringan periode yang lebih penuh dikurangi yang lebih longgar” tidak jelas menyatakan bahwa kedua besaran yang dikurangkan adalah kemiringan. “Kemiringan median” juga mengaburkan acuan pembaginya.",
+   "fix": "Selisih antara kemiringan pada periode yang lebih penuh dan kemiringan pada periode yang lebih longgar, sebagai proporsi dari kemiringan regresi untuk tarif biaya median: -49% (-144% hingga +14%)."
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 75,
-   "problem": "“Konsentrasi (tinggi)” reads as a subgroup with high concentration, rather than the estimate using the upper-bound concentration scenario.",
-   "fix": "Konsentrasi (batas atas)"
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“Dibagi pada median” dapat dibaca sebagai operasi pembagian. Median pangsa blok penuh adalah ambang untuk mengelompokkan periode, bukan penyebut. Penyebutnya adalah nilai mutlak kemiringan regresi untuk tarif biaya median.",
+   "fix": "H2: selisih kemiringan regresi antara periode yang lebih penuh dan periode yang lebih longgar, sebagai proporsi dari nilai mutlak kemiringan regresi untuk tarif biaya median. Periode dikelompokkan dengan ambang median pangsa blok penuh dalam jendela pengujian (blok dihitung penuh jika bobotnya ≥ 3.998.000 WU). Didukung jika batas atas ≤ −25%; kelas lainnya ditetapkan dalam protokol."
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 80,
-   "problem": "“Konsentrasi (rendah)” labels a concentration level rather than the lower-bound measurement scenario used for the estimate.",
-   "fix": "Konsentrasi (batas bawah)"
+   "segment": 172,
+   "problem": "“Kemiringan median” dapat terbaca sebagai median dari beberapa kemiringan. “Selisih keterisian ... (absolut)” juga dapat terbaca sebagai selisih tingkat keterisian atau nilai mutlak, padahal rentangnya adalah selisih kemiringan dalam satuan asalnya.",
+   "fix": "kemiringan regresi untuk tarif biaya median -3,56 hingga -2,22; selisih kemiringan antara kelompok keterisian -2,82 hingga 0,01 (dalam satuan kemiringan, bukan sebagai proporsi)"
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 81,
-   "problem": "“Konsentrasi (tinggi)” labels a concentration level rather than the upper-bound measurement scenario used for the estimate.",
-   "fix": "Konsentrasi (batas atas)"
+   "severity": "critical",
+   "segment": 172,
+   "problem": "“Penyebut kemiringan” menyiratkan bahwa penyebut dalam rumus kemiringan dianggap tetap. Yang dianggap tetap adalah kemiringan yang digunakan sebagai penyebut dalam perhitungan hasil konsentrasi.",
+   "fix": "rentang konsentrasi dihitung dengan menganggap kemiringan yang digunakan sebagai penyebut bernilai tetap."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 83,
-   "problem": "“Ukuran tinggi” and “ukuran rendah” can be mistaken for high and low concentration levels. What lies wholly to the right of zero or crosses zero is the interval for each of the two measurement scenarios.",
-   "fix": "Untuk konsentrasi, aturan kami mensyaratkan agar hasil dari kedua cara pengukuran sejalan: seluruh rentang estimasi untuk skenario batas atas berada di kanan nol (respons lebih lemah, kebalikan dari prediksi pembatasan), tetapi rentang untuk skenario batas bawah melintasi nol, sehingga pertanyaan itu juga tetap terbuka."
+   "severity": "major",
+   "segment": 174,
+   "problem": "“Pasokan × tahun terpusat” tidak jelas menyatakan bahwa tahun adalah variabel yang dipusatkan sebelum dibentuk interaksi dengan pasokan.",
+   "fix": "<b>Konsentrasi dengan penyesuaian waktu</b> (menambahkan interaksi antara pasokan dan variabel tahun yang dipusatkan, karena konsentrasi naik seiring waktu)"
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 85,
-   "problem": "“Apa yang dimaksudkan penambang mana pun” can refer to the meaning of a miner’s words or actions, rather than the miner’s intentions.",
-   "fix": "Tidak satu pun dari hasil ini menunjukkan niat penambang mana pun."
+   "severity": "major",
+   "segment": 175,
+   "problem": "“Kemiringan median” mengaburkan bahwa median merujuk pada tarif biaya, dan “murah dikurangi mahal” dapat terbaca sebagai pengurangan tarif, bukan pengurangan kemiringan regresi.",
+   "fix": "kemiringan regresi untuk tarif biaya median -2,41 hingga -3,11; selisih kemiringan antara segmen bertarif rendah dan tinggi -3,55 hingga -4,41; selisih kemiringan menurut keterisian sebagai bagian dari nilai mutlak kemiringan regresi untuk tarif biaya median -29% hingga -68%"
   },
   {
    "id": "F24",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“Tidak menghitungnya sebagai bukti ke salah satu arah” can suggest that the years are excluded as evidence in only one direction. The study counts them as evidence neither for nor against the relationship.",
-   "fix": "Kami melaporkan kedua tahun ini secara terpisah sebagai deskripsi, bukan sebagai bukti yang mendukung ataupun menyangkal hubungan tersebut."
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Kemiringan median kami sebesar 2,9” dapat dibaca sebagai median beberapa kemiringan. Angka yang dibandingkan dengan hasil Buterin adalah kemiringan regresi untuk tarif biaya median.",
+   "fix": "Kemiringan regresi kami untuk tarif biaya median, sebesar 2,9 (setara dengan elastisitas sekitar 0,35), lebih curam daripada rentang itu"
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 91,
-   "problem": "“Kami membatasi ketidakpastian itu” suggests reducing the uncertainty. The study instead shows what different assignments of blocks yield without guessing which pool mined them.",
-   "fix": "Alih-alih menebak, kami menggambarkan ketidakpastian itu dengan menghitung hasil berdasarkan dua skenario pengelompokan blok."
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 96,
-   "problem": "“Uji konsentrasi kami belum jelas” can mean the test itself is unclear, rather than that the completed test did not resolve the question. “Berlawanan dengan pembatasan” also leaves out that it was the prediction of restriction that the extra check ran counter to.",
-   "fix": "Hasil uji konsentrasi kami belum menjawab pertanyaan itu, dan pemeriksaan tambahan yang memperhitungkan berlalunya waktu mengarah ke hasil yang berlawanan dengan prediksi pembatasan ruang."
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 98,
-   "problem": "“Perlambatan blok yang sederhana” means a simple slowdown, not a modest one. “Berjalan bersama” also obscures the intended association between a small slowdown and a large rise.",
-   "fix": "Perlambatan kecil dalam laju kedatangan blok disertai kenaikan besar pada tarif biaya, dan kenaikan persentase terbesar terjadi di segmen pasar bertarif rendah."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 100,
-   "problem": "“Pengujian akhir tidak menetapkan keduanya” can mean the final test failed to establish both answers together, rather than that it established neither.",
-   "fix": "Eksplorasi awal kami mengarah pada kemungkinan jawaban atas pertanyaan tentang keterisian dan konsentrasi, tetapi pengujian akhir tidak memberikan jawaban pasti untuk satu pun dari kedua pertanyaan itu."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 107,
-   "problem": "“Sedang datang lambat” changes the condition from a recent pattern of slow block arrivals to what is happening at the instant of sending. “Apa yang dimaksudkan” also makes the disclaimer sound like it is about what miners meant rather than what they intended.",
-   "fix": "Jika Anda mengirim bitcoin ketika belakangan ini blok datang lebih lambat, perkirakan bahwa Anda akan membayar lebih, terutama jika biasanya Anda membayar biaya minimum. Temuan ini tidak menunjukkan niat penambang mana pun dan bukan pandangan tentang bitcoin sebagai investasi."
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 114,
-   "problem": "“Pengujian kami ... belum terselesaikan” says the test has not been completed. The test was completed; its result did not settle the prediction.",
-   "fix": "Hasil pengujian kami belum menjawab apakah pembatasan ruang membuat biaya lebih sensitif ketika penambangan terkonsentrasi, dan tidak ada bagian dari studi ini yang mengukur niat siapa pun."
-  },
-  {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 116,
-   "problem": "“Tidak menghitungnya sebagai bukti ke salah satu arah” leaves room for a reading in which the years are excluded as evidence in just one direction.",
-   "fix": "Kami menampilkan kedua tahun itu secara terpisah dan tidak menggunakannya sebagai bukti yang mendukung ataupun menyangkal hubungan tersebut."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 120,
-   "problem": "“Pelaksana” suggests a person or organization. Here “runner” is the script for running the new test.",
-   "fix": "Pengujian pada periode 2027 akan menggunakan skrip pengujian dan aturan tersendiri yang ditetapkan sebelum periode-periode itu diperiksa. Pengujian tersebut akan diterbitkan sebagai versi baru bertanggal, dan versi ini akan tetap disimpan."
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Log imbal hasil harga BTC” reads as taking the logarithm of the price return. The model uses the logarithmic return of the BTC price.",
-   "fix": "Untuk periode yang berurutan, Δlog biaya<sub>q</sub> = a + b·Δlog(blok/hari) + c·(imbal hasil logaritmik harga BTC) dengan OLS, 2016–2024 (241 pasangan)."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Batas atas ambang” assigns the upper bound to the decision threshold. It is the interval’s upper bound that must be below the threshold.",
-   "fix": "H1 kemiringan untuk tarif biaya median -2,89 (interval 95%: -3,62 hingga -1,82; kriteria: batas atas interval &lt; −0,5): <b>didukung</b>."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Selisih keterisian” makes -49% a difference in fullness. H2 measures the difference in slopes between fuller and slacker periods, scaled by the absolute slope.",
-   "fix": "H2 selisih kemiringan antara periode dengan blok lebih penuh dan periode dengan blok lebih longgar, sebagai proporsi dari |kemiringan|: -49% (-144% hingga +14%), <b>belum terselesaikan</b>."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“Analisis sejarah yang sama” can be read as repeating the same historical analysis. “Same-history” means that the frozen analysis used the same data already examined during exploration.",
-   "fix": "Satu analisis (P020) yang dibekukan menggunakan kembali data historis dari tahap eksplorasi. Ini bukan uji buta dan bukan konfirmasi dengan data yang disisihkan: setiap blok sudah diperiksa pada tahap eksplorasi."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 140,
-   "problem": "“Tidak buta, tidak disisihkan” does not say that it was the data that were not held out, obscuring the status of the test.",
-   "fix": "<b>Bukan uji buta, tanpa data yang disisihkan:</b>"
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 140,
-   "problem": "“Pelaksana satu tahun” sounds like a person appointed for one year. The text refers to a script designed to run the check on a one-year window.",
-   "fix": "Skrip untuk menjalankan pengujian pada data satu tahun, ukuran minimum sampel yang memenuhi syarat, dan aturan penafsiran hasil akan diberi versi, diuji, dan diberi cap waktu sebelum satu pun periode 2027 diperiksa; dalam bentuknya saat ini, skrip yang dibekukan tidak dapat menjalankan pengujian untuk jendela satu tahun."
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 143,
-   "problem": "“Keluar dari blok terkonfirmasi” suggests transactions being removed after confirmation. The mechanism is that lower-fee transactions are no longer selected for inclusion.",
-   "fix": "Jika transaksi bertarif lebih rendah tidak lagi masuk ke blok, p10 blok dapat naik meskipun tidak ada yang mengubah tawarannya. Jadi, perubahan tawaran dan seleksi transaksi sama-sama merupakan mekanisme yang mungkin."
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 145,
-   "problem": "“Bawaan biaya dompet” can be read as an inherent wallet charge rather than a default fee setting. “Tarif biaya yang terkonfirmasi” also attaches confirmation to rates rather than to the transactions whose rates are measured.",
-   "fix": "<b>Alternatif yang belum diuji:</b> pengaturan tarif biaya bawaan dompet dan penetapan ulang tarif, pengelompokan transaksi oleh bursa dan permintaan layanan, penaikan biaya dan pemilihan paket, serta perubahan protokol seperti SegWit dapat mengubah komposisi tarif biaya transaksi yang terkonfirmasi atau kapasitas blok. Sebagian faktor ini terutama berpengaruh di segmen bertarif rendah."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“Tidak mengendalikan permintaan transaksi” can read as a claim about what the price return does to demand. The English states a limitation of the statistical control.",
-   "fix": "Memasukkan imbal hasil harga bitcoin pada periode kedua tidak berarti model telah memperhitungkan permintaan transaksi, volatilitas, atau perubahan rezim."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 146,
-   "problem": "“Penarikan ... kekurangan peringkat” suggests a problem with rankings. “Rank-deficient” refers to the rank of the regression matrix in a bootstrap draw.",
-   "fix": "Audit yang mengulang 2.000 pengambilan sampel ulang (beserta variasi panjang blok bootstrap dan definisi keterisian) tidak menemukan sampel ulang dengan hasil tak terdefinisi atau matriks regresi yang tidak berpangkat penuh. Karena itu, aturan protokol dengan ambang 2,5% untuk sampel ulang yang hasilnya tak terdefinisi tidak terpicu, dan tidak ada klasifikasi yang berubah."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 149,
-   "problem": "“Memberi kualifikasi” can suggest certifying or validating a finding. Here later evidence can qualify a finding by narrowing or limiting what it supports.",
-   "fix": "Status hanya berubah ketika bukti berikutnya mereplikasi suatu temuan, menunjukkan bahwa klaimnya perlu dibatasi, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang."
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 150,
-   "problem": "“Tarif biaya blok median” can mean the fee rate of a median block. The median is a statistic of block fee rates, not a block chosen as the median.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observasi · <b>Didukung</b></span><br>Pada 2016–2024, median tarif biaya blok berubah sebesar -2,89 poin log untuk setiap satu poin log perubahan jumlah blok per hari antara periode kesulitan yang berurutan (-3,62 hingga -1,82), setelah memperhitungkan imbal hasil harga."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 164,
-   "problem": "“Median pangsa blok penuh jendela (≥ 3.998.000 WU)” can attach the weight threshold to the median share. The threshold defines which individual blocks count as full; the periods are split at the median share of such blocks.",
-   "fix": "H2: kemiringan untuk periode yang lebih penuh dikurangi kemiringan untuk periode yang lebih longgar, sebagai proporsi dari |kemiringan median|. Periode dibagi pada median pangsa blok penuh dalam jendela pengujian; blok dihitung penuh jika bobotnya ≥ 3.998.000 WU. Didukung jika batas atas ≤ −25%; kelas lain ditetapkan dalam protokol."
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“Keduanya berlawanan” can mean the two estimates oppose each other. The comparison is with the restriction prediction. “Arah pembatasan yang material” also attaches materiality to the direction rather than to the size of the interaction.",
-   "fix": "Lima kelas yang saling lepas untuk setiap batas. Secara keseluruhan, hasil disebut \"konsisten\" hanya jika kedua batas menunjukkan interaksi material searah dengan prediksi pembatasan; hasil disebut \"tidak didukung\" hanya jika keduanya menunjukkan arah yang berlawanan dengan prediksi pembatasan atau tidak menunjukkan interaksi material. Selain itu, hasilnya belum terselesaikan."
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 175,
-   "problem": "“Bagian keterisian -29% hingga -68%” can be read as a share of blocks that were full. The percentages describe the difference in slopes scaled by the absolute median slope. “Menghapus satu tahun setiap kali” also leaves unclear that each run drops a different single year, rather than dropping years cumulatively.",
-   "fix": "<b>Mengulang analisis dengan mengeluarkan satu tahun yang berbeda pada tiap pengujian (2016–2024):</b> kemiringan untuk tarif biaya median -2,41 hingga -3,11; selisih kemiringan antara segmen bertarif rendah dan tinggi -3,55 hingga -4,41; selisih kemiringan menurut keterisian sebagai proporsi dari nilai absolut kemiringan median -29% hingga -68%; konsentrasi (kedua batas) +17% hingga +119%."
-  },
-  {
-   "id": "F48",
-   "severity": "critical",
-   "segment": 180,
-   "problem": "“Persentil biaya nol” can be read as a zero percentile of total fees. The exclusion rule uses the defined fee-rate percentile.",
-   "fix": "Pasangan tanpa data imbal hasil harga atau dengan persentil tarif biaya bernilai nol dikeluarkan."
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“Pengujian itu belum terselesaikan” implies an unfinished test. The test was run but did not resolve the prediction.",
-   "fix": "Kami menguji satu prediksi dari mekanisme mereka, yaitu bahwa respons tarif biaya terhadap pasokan menguat ketika konsentrasi meningkat. Hasil uji itu belum menjawab apakah prediksi tersebut berlaku."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 199,
-   "problem": "“Diajukan setelah dijalankan” leaves the subject of “dijalankan” unstated and can attach it to the timestamp or manifest. The disclosure refers specifically to submission after the test run.",
-   "fix": "Cap waktu Bitcoin untuk manifes P020, diajukan setelah pengujian dijalankan (17:01:47 UTC)"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 205,
-   "problem": "“Persentil biaya” labels the data as percentiles of fee amounts rather than percentiles of fee rates.",
-   "fix": "persentil tarif biaya"
-  },
-  {
-   "id": "F52",
-   "severity": "major",
-   "segment": 234,
-   "problem": "“Meskipun situs ini tidak” leaves the condition incomplete: it does not explicitly say that the copies remain available even if the site becomes unavailable.",
-   "fix": "Saat diterbitkan, halaman ini beserta data dan kodenya disimpan di arsip publik independen agar tetap tersedia sekalipun situs ini tidak lagi dapat diakses."
+   "segment": 186,
+   "problem": "“Di bawah dua skenario penetapan, yang membuat pertanyaan itu belum terselesaikan” tidak menjelaskan apa yang ditetapkan dan dapat mengatribusikan ketidakpastian pada penggunaan dua skenario itu sendiri, bukan pada hasil pengujian.",
+   "fix": "dan menguji, dalam dua skenario pengelompokan blok, satu prediksi operasional dari pembatasan kapasitas: respons yang lebih kuat ketika konsentrasi pool lebih tinggi. Hasil pengujian itu belum menjawab pertanyaan tersebut."
   }
  ],
  "could_not_verify": [
-  "Which axis labels appear on the rendered scatterplot. Segment 38 describes changes, whereas segment 44 describes levels; each translation follows its own English segment."
+  "Label sumbu yang tampil pada grafik sebar tidak dapat diperiksa tanpa grafiknya. Segmen 38 menyebut perubahan pada kedua sumbu, sedangkan segmen 44 menyebut besarannya tanpa kata “perubahan”; masing-masing terjemahan mengikuti teks Inggrisnya.",
+  "Redaksi Inggris pada segmen 167 tidak menentukan dengan tegas apakah kategori “not supported” mencakup kombinasi satu batas yang berlawanan arah dan satu batas tanpa interaksi material. Protokol lengkap tidak disertakan."
  ],
  "responses": {}
 }
