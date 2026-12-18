@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
- "post_sha256": "29ab259fc9dcce317b8328554143fe4b2d63d94b51e4e61e0412fc93f4c7cf42",
+ "post_sha256": "520620782820847061312abffdfcf6e573da902c0da5c8da5490ea93b7cd4611",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,103 +8,84 @@
  "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0513,
+ "cost_usd": 0.0527,
  "usage": {
-  "prompt_tokens": 23849,
-  "completion_tokens": 5492,
-  "total_tokens": 29341,
+  "prompt_tokens": 23955,
+  "completion_tokens": 5754,
+  "total_tokens": 29709,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3439,
+   "reasoning_tokens": 3917,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The main finding is supported, but “spent” needs a plain explanation at first use or a replacement in the copy and title. Complete the video alt text and check the rendered chart credits before release.",
+ "verdict": "Hold the Bluesky and X versions until they state the study's lower size cutoff. The YouTube description names the smallest group, but its period figures should read as estimates from the line across all eight sizes, not as direct comparisons.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Is spent far more often” can read as paying someone. The text explains only later that “Spending includes moves between one owner’s own wallets.” The explanation belongs where “spent” first appears.",
-   "fix": "Use “moved far more often, for the amount held” in the opening. Keep the caveat as “Moving coins between one owner’s own wallets counts too.”"
+   "rule": 2,
+   "where": "Bluesky and X, part 1",
+   "problem": "“Bitcoin in large coins … moved far more often … than bitcoin in small coins” leaves the comparison open to coins under 1,000 sats. Neither part of these versions tells readers that the study excluded them.",
+   "fix": "Add “Coins under 1,000 sats were left out” to the finding. Keep the own-wallet caveat."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Video title",
-   "problem": "“Was spent more often” uses the same special meaning without explaining it in the standalone title.",
-   "fix": "Use a shorter title that names movement and keeps the amount-held comparison: “Bitcoin: More moved per BTC held in big pieces. The gap fell”."
+   "severity": "major",
+   "rule": 3,
+   "where": "YouTube description, second paragraph",
+   "problem": "After “Drawing one line through all eight sizes,” the wording “bitcoin in the largest group … moved about 54 times as often” still sounds like a direct comparison. The direct figures were about 66, 115 and 9 times, and they do not show a steady decline across the three periods.",
+   "fix": "Make the line the subject: “One line through all eight coin sizes gives a gap between the largest and smallest of about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Has narrowed sharply since 2014–19” gives the starting period but not the period when the study found the smaller gap. The title supplies 2023–25, but the platform copy should not rely on the title.",
-   "fix": "Date the overall comparison “over 2014–2025” and say “the gap narrowed sharply in 2023–25.”"
+   "rule": 4,
+   "where": "YouTube description, second paragraph",
+   "problem": "“1,000–10,000 sats” is the article's shorthand, but the methods put 10,000 sats in the next group.",
+   "fix": "Use “1,000–9,999 sats” if retaining the group limits."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, X and YouTube, standalone text",
-   "problem": "“The gap has narrowed sharply” gives the direction but no evidence of its size in the standalone copy. The video charts may supply that evidence, but the text does not.",
-   "fix": "Add one sentence: “Drawing one line through all eight sizes, the gap went from about 54 times in 2014–19 to 6.5 times in 2023–25.”"
+   "rule": 0,
+   "where": "Video title",
+   "problem": "“More moved per BTC held in big pieces. The gap fell” makes readers supply what moved and what the gap compares.",
+   "fix": "Use “Bitcoin: Big and small pieces moved at closer rates, 2023–25.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, caveat",
-   "problem": "“Coin movement includes transfers between one owner’s own wallets” repeats the caveat in the preceding paragraph instead of saying what the study cannot tell.",
-   "fix": "Keep the first explanation and use “This is about coins, not people. The chain cannot say who holds these coins or why they move.”"
+   "rule": 8,
+   "where": "Bluesky and X, part 2",
+   "problem": "The text versions say “far more often” and “narrowed sharply,” but part 2 adds no evidence for the size of the change before closing with “This is about coins, not people.”",
+   "fix": "Before the caveat, add “One line through all eight sizes puts the gap at about 54 times in 2014–19 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video, three charts and video alt",
-   "problem": "The alt says the charts appear “each with its published caption,” but the supplied text does not show the chart credits. It also cuts off the slope-chart description at “The lines converg,” and that chart’s description does not state its own dates or annual unit.",
-   "fix": "Finish the slope-chart description with “times a year, for the amount held,” the periods “2014–19, 2020–22 and 2023–25,” and “The lines converge in 2023–25.” Check that each chart in the video retains its published caption, units, dates and “Source: The Economic Node.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video and YouTube description",
+   "problem": "The copy gives the result and caveat but skips the one-line tension: why might someone have expected the opposite?",
+   "fix": "After the finding, add “You might expect the very large ones to sit still while small change circulates.”"
   },
   {
    "id": "F7",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the promise line into a label and changes its capitalization. The guide calls for the standard line as written.",
-   "fix": "Use “Understanding Bitcoin’s economy, one finding at a time.” as its own sentence. Keep the tagline separate."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
+   "severity": "note",
    "rule": 10,
-   "where": "YouTube, sign-off license",
-   "problem": "“CC BY 4.0” is a license claim about the posted material. The supplied study identifies CC0 for data and MIT for code, but does not establish the license for the video.",
-   "fix": "Confirm the video’s license with the human editor before keeping “CC BY 4.0”; otherwise omit the label."
-  },
-  {
-   "id": "F9",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and X, platform versions",
-   "problem": "Both versions repeat the same two-part copy, beginning “Bitcoin in large coins (separate pieces of bitcoin),” with only the study link differing.",
-   "fix": "Give one version a distinct finding from the study, such as how much smaller the gap was in 2023–25, while keeping the qualification about moves between one owner’s wallets."
+   "where": "Video claim table",
+   "problem": "The claim table records only the headline finding, not the three period estimates in the YouTube description or the figures in the chart descriptions. Those figures are supported, but they are not traceable from the table as supplied.",
+   "fix": "Add entries pointing to the page's “The surprise: the gap has narrowed,” the yearly and period results, and the corresponding study.json chart entries."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video shows all three charts with their published source credits, units, dates and captions.",
-  "Whether an AI-generated voice reads the on-screen words as described.",
-  "Whether CC BY 4.0 applies to the video.",
-  "Whether the subscription URL leads to the email signup described in the sign-off."
+  "Whether the finished video uses an AI-generated voice and displays all three charts with their published captions, units, dates and source credits; the supplied text describes the video but does not show the rendered asset."
  ],
  "responses": {}
 }
