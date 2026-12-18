@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "No sign of miners gaming Bitcoin&#x27;s difficulty clock",
-   "tr": "没有迹象表明矿工在操纵比特币的难度时钟"
+   "en": "Bitcoin&#x27;s mining reset tempts miners. No sign they act on it",
+   "tr": "比特币的挖矿重置诱惑矿工，但没有迹象显示他们照做"
   },
   {
    "kind": "description",
@@ -19,13 +19,13 @@
   },
   {
    "kind": "text",
-   "en": "No sign of miners gaming Bitcoin's difficulty clock",
-   "tr": "没有迹象表明矿工在操纵比特币的难度时钟"
+   "en": "Bitcoin's mining reset tempts miners. No sign they act on it",
+   "tr": "比特币的挖矿重置诱惑着矿工，但没有迹象显示他们照做"
   },
   {
    "kind": "text",
-   "en": "Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them. A slower or later-dated end to the period would make mining easier afterwards. Do miners do it?",
-   "tr": "比特币每 2,016 个区块（约两周）重置一次挖矿难度，依据是这些区块按矿工写入区块的时间所用的时长。如果这一周期结束得更慢或时间标得更晚，之后的挖矿就会变容易。矿工会这样做吗？"
+   "en": "Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.",
+   "tr": "比特币矿工竞争着添加每一个区块，并领取区块奖励。大约每两周，比特币会根据上两周用了多长时间，让这项工作变得更容易或更难。所以，如果重置之前出块缓慢，之后所有人的挖矿都会变容易。矿工可以通过关机，或者在最后一个区块里写入一个更晚的时间来造成这种结果。关机有一个代价：关机的矿工放弃了自己获得奖励的机会，而后面变容易的挖矿却由所有矿工共享。"
   },
   {
    "kind": "attr",
@@ -39,8 +39,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b>",
-   "tr": "<b>我们没有发现矿工联手操纵比特币每两周一次的挖矿难度重置的迹象：重置之前，出块没有出现有意义的变慢，区块记录的时间也几乎没有被推后。</b>"
+   "en": "<b>Across 235 two-week periods since 2009, we found no sign that miners did it together: blocks did not meaningfully slow before resets, and recorded times were barely pushed.</b>",
+   "tr": "<b>在 2009 年以来的 235 个两周周期里，我们没有发现矿工联手这样做的迹象：重置之前出块没有出现有意义的变慢，记录的时间也几乎没有被推后。</b>"
   },
   {
    "kind": "attr",
@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
-   "tr": "<b>重置之前没有有意义的变慢：</b><dfn>难度时钟</dfn>是比特币的一项规则，每 2,016 个区块（约两周）重置一次挖矿难度。在 235 个两周周期中（2009 年 12 月至 2026 年 11 月下旬，每隔一个周期取一个），最后一天的出块比趋势平均慢约 1.6%。我们事先把 5% 定为有意义的最小放慢幅度。"
+   "en": "<b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>重置之前没有有意义的变慢：</b>在 235 个两周周期中（从 2009 年 12 月到 2026 年 11 月下旬，每隔一个周期取一个），最后一天的出块平均比趋势慢约 1.6%。我们事先把 5% 定为有意义的最小变慢幅度。"
   },
   {
    "kind": "text",
@@ -84,33 +84,58 @@
   },
   {
    "kind": "text",
-   "en": "Bitcoin's difficulty clock",
-   "tr": "比特币的难度时钟"
+   "en": "Why miners might be tempted",
+   "tr": "矿工为什么可能受到诱惑"
   },
   {
    "kind": "text",
-   "en": "Miners compete to add the next block to Bitcoin's chain by doing computer work, and the winner collects the block's reward. Many miners work together in mining pools, which share the work and the rewards. To keep blocks coming about every ten minutes however much computing power (the total work the network does each second) joins, Bitcoin resets the difficulty of that work every 2,016 blocks, roughly every two weeks. The rule is simple: if the last 2,016 blocks took less than two weeks, the work gets harder; if more, easier. The clock it reads is the timestamps miners write into their own blocks, not the time the network actually saw them arrive.",
-   "tr": "矿工通过计算工作来竞争把下一个区块添加到比特币链上，获胜者可获得该区块的奖励。许多矿工在矿池中协作，矿池分摊工作并分配奖励。无论加入多少算力（网络每秒完成的总工作量），为了让区块大约每十分钟出一个，比特币每 2,016 个区块（大约每两周）就重置一次这项工作的难度。规则很简单：如果最近 2,016 个区块用时少于两周，工作就变难；多于两周，就变容易。它读取的时钟是矿工写进自己区块的时间戳，而不是网络实际看到区块到达的时间。"
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "挖矿是一场竞赛。矿工运行计算机，竞争把下一个区块添加到比特币的链上，赢家领取该区块的奖励。许多矿工在矿池里合作，矿池分担工作，也分享奖励。"
   },
   {
    "kind": "text",
-   "en": "That creates a temptation. If miners collectively slowed down near the end of a period, by switching some machines off, the period would run long and the next one would be easier: for the next two weeks each unit of work would find slightly more blocks. But most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it. In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem: everyone would like the shared benefit, nobody wants to pay for it. Bitcoin's miners are competing businesses, and nothing in the system organises them. Do they coordinate anyway?",
-   "tr": "这就产生了一种诱惑。如果矿工在周期临近结束时集体放慢，关掉一部分机器，这个周期就会拖长，下一个周期就会更容易：在接下来的两周里，每单位工作能找到的区块会略多一些。但大部分收益由所有人分享，而成本，即矿工因关机而放弃的区块，却落在这么做的人身上。在一个模型中，足够大的矿工单独行动仍可能获利；对其他所有人来说，这就是经济学家所说的集体行动问题：人人都想要共享的收益，却没人愿意为之付出。比特币的矿工是相互竞争的企业，系统中没有任何东西在组织他们。他们还是会协调行动吗？"
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "不管加入多少算力，比特币都希望大约每十分钟出一个区块。所以每 2,016 个区块，也就是大约每两周，它会检查这些区块用了多长时间，并重新设定工作的难度。如果用时不到两周，工作就会变难；如果超过两周，就会变容易。这条规则，即<dfn>难度时钟</dfn>，读取的是矿工写进自己区块的时间，而不是网络实际看到区块到达的时间。"
   },
   {
    "kind": "text",
-   "en": "Two levers, two tests",
-   "tr": "两个杠杆，两项检验"
+   "en": "That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "这就产生了一种诱惑。假设矿工在一个周期快结束时关掉一部分机器。这个周期就会拉长，而在接下来的两周里，每一单位的工作会多找到一点区块。"
   },
   {
    "kind": "text",
-   "en": "We tested the two ways miners could lean on the clock. The first is slowing down: if many miners eased off before the reset, the last day of a period would take longer than the days before it. The second is cheaper: the last block's timestamp is what the reset reads, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off. Taken to the extreme by miners with most of the computing power, this is the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead of those low dates, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.",
-   "tr": "我们检验了矿工可能借助时钟的两种方式。第一种是放慢：如果许多矿工在重置前松懈下来，一个周期的最后一天就会比之前的日子用时更长。第二种成本更低：重置读取的是最后一个区块的时间戳，而比特币的规则允许矿工把区块的时间标得比网络时钟最多提前两小时。把周期最后一个区块的时间往前标，就能让这个周期看起来更长，而无需关掉任何机器。若由掌握大部分算力的矿工把它推到极致，就是“时间扭曲”（time-warp）攻击：整个周期里把时间标得很低，只把最后一个区块的时间标得比这些低时间远远靠前，使难度一个周期接一个周期地下降。一项拟议的规则变更，即<a href=\"https://bips.dev/54\">共识清理（BIP 54）</a>，将通过不允许一个周期的第一个区块的时间比其前一个区块早两小时以上来堵住这种攻击。把单个区块的时间普通地推后两小时，仍然是允许的。本研究衡量的是网络实际上的表现；它并不检验掌握多数算力的时间扭曲攻击是否可行。"
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.",
+   "tr": "代价在于谁来承担。关机的矿工在机器闲置期间放弃了自己的区块，而随后变容易的挖矿却属于每一位矿工，包括一直在工作的那些。经济学家把这叫作集体行动问题：每个人都想要共享的好处，却没有人愿意为它付出代价。在一个模型里，足够大的矿工单独行动仍然可能获利。"
   },
   {
    "kind": "text",
-   "en": "Before looking at the test data we chose, for each lever, a benchmark for the smallest effect that would matter: a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds forward on average, the normal time between two blocks. We then ran each test once.",
-   "tr": "在查看检验数据之前，我们为每个杠杆选定了一个基准，即有意义的最小影响：最后一天比趋势慢 5%，在其他条件相同的情况下，这会使下一次难度降低约 0.36%（十四天中一天的 5%）；以及时间戳平均向前推 600 秒，这是两个区块之间的正常间隔。然后每项检验只运行一次。"
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "只要竞争者一起收手都能获益、但每个人单独收手都要付出代价，同样的难题就会出现。比特币矿工是相互竞争的企业，系统里没有任何东西在组织他们，而且每个区块及其记录的时间都是公开的。这让它成为一个格外清晰的观察对象。他们究竟会不会协调行动？"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "影响时钟的两种方式"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "矿工有两个杠杆。第一个就是上面说的：在重置之前放慢。如果许多矿工放松，一个周期的最后一天就会比之前的日子花更长时间。"
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "第二个更便宜。重置读取的是最后一个区块的时间，而比特币的规则允许矿工把区块的时间定在比网络时钟最多提前两小时。把周期最后一个区块的时间往后写，就能让这个周期看起来更长，而不必关掉任何东西。"
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "如果由掌握大部分算力的矿工推到极端，这第二个杠杆就成了“时间扭曲”攻击：在一个周期内把时间压低，只把最后一个区块的时间定得很靠后，一个周期接一个周期地把难度压下去。一项拟议的规则变更，即 <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>，将通过不允许一个周期的第一个区块的时间比它前一个区块早两小时以上来堵住这种攻击。对单个区块的普通两小时推后，仍然是允许的。本研究衡量的是网络实际的表现，不检验掌握多数算力的矿工是否有可能发动时间扭曲攻击。"
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "在查看检验数据之前，我们为每个杠杆设定了一道门槛：有意义的最小影响。对放慢来说，是最后一天比趋势慢 5%，在其他条件不变时，这会使下一次难度降低约 0.36%（十四天中一天的 5%）。对时钟来说，是时间戳平均向前推 600 秒，也就是两个区块之间的正常间隔。然后我们把每项检验只运行了一次。"
   },
   {
    "kind": "text",
@@ -289,8 +314,13 @@
   },
   {
    "kind": "text",
-   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend (chart below). For the test itself, on the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first the figure was −0.8%.",
-   "tr": "按天来看，两周的整体形状几乎是平的：每一天都在该周期趋势的约 1.5% 以内（见下图）。就检验本身而言，在周期最后一天，出块平均比前几天的趋势慢 1.6%，这是与周期中段同一度量相比的结果（范围 −0.7% 至 +3.9%）。整个范围都低于有意义的 5%。在我们先探索的那一半中，这个数字是 −0.8%。"
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.",
+   "tr": "重置之前，出块并没有放慢到接近门槛的程度。在一个周期的最后一天，出块平均比之前几天的趋势慢 1.6%，这是与在周期中段取的同一度量相比（范围为 −0.7% 到 +3.9%）。整个范围都低于有意义的 5%。在我们先探索的那一半中，这个数字是 −0.8%。"
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.",
+   "tr": "逐日来看，两周的曲线几乎是平的：每一天都在该周期趋势的约 1.5% 以内。如果矿工一起放松，最后一天就会突出，但它与其余日子处在同样狭窄的范围之内。"
   },
   {
    "kind": "text",
@@ -389,18 +419,18 @@
   },
   {
    "kind": "text",
-   "en": "What the timestamp test did find",
-   "tr": "时间戳检验确实发现了什么"
+   "en": "A small push in the clock",
+   "tr": "时钟上的一点小推后"
   },
   {
    "kind": "text",
-   "en": "The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
-   "tr": "时间戳检验确实发现了一个小幅偏移。平均而言，周期的最后一个区块比预期晚了 74 秒（最可能在 18 到 132 秒之间）。这一偏移太稳定，不像是偶然，但它只有我们事先定为有意义的最小偏移 600 秒的约八分之一（12.3%）。这是一项次要的小观察，不是协同操纵的证据。"
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "时钟检验确实发现了一点东西，只是不多。平均而言，周期的最后一个区块的时间比预期晚 74 秒（最可能在 18 到 132 秒之间）。这太稳定了，不像是偶然。但区块通常相隔 600 秒，而 74 秒只有我们事先定为有意义的最小偏移 600 秒的大约八分之一（12.3%）。这是一个小的附带观察，不是协同操纵的证据。"
   },
   {
    "kind": "text",
-   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.",
-   "tr": "分时代来看，该偏移的平均值在 2013 年之前为 35 秒，2013 年至 2017 年为 73 秒，2018 年至 2021 年为 32 秒，2022 年至 2026 年约为 131 秒。这些时代是与这些年份大致对应的区块高度范围；它们的数字只是描述性的，没有经过检验。在我们先探索的那一半中，2022 年至 2026 年的数字是 −12 秒，所以它们并不能说明矿工的行为近来发生了变化。"
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.",
+   "tr": "按时代看，这一偏移平均为：2013 年之前 35 秒，2013 年至 2017 年 73 秒，2018 年至 2021 年 32 秒，2022 年至 2026 年约 131 秒。这些数字描述了数据，但没有经过检验，而且这些时代只是大致对应这些年份。在我们先探索的那一半中，2022 年至 2026 年的数字是 −12 秒。所以它们并不表明矿工的行为最近发生了变化。"
   },
   {
    "kind": "text",
@@ -569,8 +599,8 @@
   },
   {
    "kind": "text",
-   "en": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
-   "tr": "这种诱惑是共同的，每两周重复一次，然而自 2009 年 12 月以来的 470 个周期中，重置之前的最后一天，平均而言，在数据的两半中都与趋势相差不到 2%（一半为 −0.8%，另一半为 +1.6%）。"
+   "en": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "这种诱惑是共同的，而且每两周就会回来。然而，在 2009 年 12 月以来的 470 个周期里，重置前的最后一天在数据的两半中，平均都在其趋势的 2% 以内（一半为 −0.8%，另一半为 +1.6%）。"
   },
   {
    "kind": "text",
@@ -579,8 +609,23 @@
   },
   {
    "kind": "text",
-   "en": "<b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.",
-   "tr": "<b>这说明什么：</b>平均而言，网络的区块在重置前后既没有变慢，也没有被标上更晚的时间，幅度远没有接近我们设定为有意义的数值。<b>还有什么可能解释：</b>平均值可能掩盖相互抵消的行为：如果一些矿工放慢，另一些矿工看到前面的区块更容易而加快；或者少数矿池推后了时间戳而大多数没有，全网的数字仍会很小。这一小幅时间戳偏移也未必意味着时钟被改动：进入最后一个区块的间隔变长，或离开它的间隔变短，都会抬高这一度量，而边界处的挖矿软件或矿池惯例都可能造成这两种情况之一。集体行动问题只是对没有出现更大影响的一种解释，而不是测得的动机。<b>什么可以区分它们：</b>每次重置前后逐个矿池的区块数量和时间戳，并与其他节点独立记录的区块到达时间对照；这可以找出全网平均值所掩盖的相互抵消的行为，但不能证明意图。<b>尚未解决：</b>是否有一些矿工行动而另一些矿工将其抵消；本研究看到的是整个网络。"
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "平均值可以掩盖很多东西。假设一些矿工放慢了，而另一些矿工看到后面挖矿会变容易，反而加快了；或者少数矿池推后了时间戳，而大多数没有。无论哪种情况，全网的数字都会很小。所以，“平均而言没有迹象”不等于“没有人这样做”。"
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "这一小幅时间戳偏移，也不一定是有人改了时钟。进入最后一个区块的间隔变长，或离开它的间隔变短，都会抬高该度量，而在边界处，挖矿软件或矿池的惯例都可能造成这两种情况。"
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.",
+   "tr": "集体行动问题是我们没有看到更大影响的一种解释，而不是一个被测量到的动机。"
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "能把这些解释区分开的是：每个矿池在每次重置前后的区块数量和时间戳，与其他节点独立记录的区块到达时间相比较。这可能发现平均值所掩盖的行为，但无法证明意图。"
   },
   {
    "kind": "text",
@@ -589,8 +634,13 @@
   },
   {
    "kind": "text",
-   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.",
-   "tr": "比特币的难度规则向每个矿工提供了一项共同的回报，让大家一起放慢，而代价由这么做的人私下承担。在十七年里，面对相互竞争、匿名的矿工，这种诱惑平均而言并没有带来具有经济意义的集体反应。唯一可测的影响，即最后一个时间戳晚 74 秒，约为门槛的八分之一，原因不明。这些结果为“围绕难度时钟不存在具有经济意义的、系统性的协调”提供了证据。它们不能排除孤立的操纵，也不能排除小于我们事先所设门槛的影响。"
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+   "tr": "比特币的难度规则向每位矿工提供了一份共享的奖励，条件是大家一起放慢，而放慢者自己要付出私人成本。在十七年相互竞争、身份匿名的矿工之中，这种诱惑平均而言没有产生具有经济意义的集体反应。唯一可测的影响，即最后一个时间戳晚了 74 秒，大约是门槛的八分之一，而且原因未知。"
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "这些结果是反对围绕难度时钟存在有意义的系统性协调的证据。它们并不排除孤立的操纵，也不排除小于我们事先所设门槛的影响。"
   },
   {
    "kind": "text",
@@ -599,8 +649,28 @@
   },
   {
    "kind": "text",
-   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.",
-   "tr": "它不能排除某一个矿工或矿池的孤立操纵，也不能排除小于我们事先所设门槛的影响。它只能看到整个网络，所以相互抵消的行为不会显现。区块时间是随机的，因此算力是由它们推断出来的，而不是观察到的；价格暴跌、故障停机和季节性停机会给周期中的每一天（包括最后一天）增加噪声。时间戳最多可能有约两小时的误差，一天两端的误差也不一定相互抵消。这些范围把每个周期视为相互独立；如果相邻周期一起变动，真实的不确定性会稍宽一些。"
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "它无法排除某一位矿工或矿池的孤立操纵，也无法排除小于我们事先所设门槛的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.",
+   "tr": "<b>某一位矿工或矿池做了什么。</b>我们看到的是整个网络。单独行动的一个矿池，或几个相互抵消的矿池，是看不出来的。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>精确的算力。</b>区块是随机到达的，所以我们是根据区块时间推断算力，而不是直接观察它。价格暴跌、故障和季节性停机，会给周期中的每一天增加噪声，最后一天也不例外。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>精确的时间。</b>时间戳可能有最多约两小时的误差，而且一天两端的误差不一定能相互抵消。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "<b>相互关联的周期。</b>这些范围把每个周期当作独立的。如果相邻周期一起变动，真实的不确定性会稍大一些。"
   },
   {
    "kind": "text",
@@ -609,8 +679,13 @@
   },
   {
    "kind": "text",
-   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.",
-   "tr": "本研究沿用了我们为“区块比平常慢时手续费如何变化”的研究所收集的每个区块的时间记录。在那项研究中，出块时间是原因；而在这里，问题是矿工自己是否在左右出块时间。我们没有发现他们平均而言这样做的有意义迹象。尚待解答的问题是：当平均值把情况掩盖起来时，谁可能采取行动。"
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.",
+   "tr": "本研究重复使用了我们为另一项研究收集的每个区块的时间记录，那项研究考察的是区块比平常来得更慢时手续费如何反应。在那里，时间是原因；在这里，问题是矿工自己是否在塑造时间。平均而言，我们没有发现他们这样做的有意义迹象。"
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "这就留下了更有意思的问题：当平均值把它掩盖起来时，谁可能会采取行动？"
   },
   {
    "kind": "text",
@@ -634,8 +709,8 @@
   },
   {
    "kind": "text",
-   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
-   "tr": "如果你持有或使用比特币，难度重置是让区块大约每十分钟出现一个的规则之一。本研究没有发现矿工平均而言以任何具有经济意义的方式把它扭向对自己有利的迹象。它并不是说针对这条规则的攻击不可能；拟议中的时间扭曲修复正是为此而设。"
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+   "tr": "如果你持有或使用比特币，难度重置是让区块大约每十分钟出一个的规则之一。本研究没有发现，平均而言，矿工以任何具有经济意义的方式把它扭向对自己有利。它并没有说针对这条规则的攻击不可能发生，拟议中的时间扭曲修复正是为此而设。"
   },
   {
    "kind": "text",
@@ -1366,6 +1441,26 @@
    "kind": "text",
    "en": "No. Nothing earlier: first version.",
    "tr": "否。此前没有版本：这是第一版。"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "2026年12月17日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "文章按本站的写作风格重写：新的开头先解释激励，标题更平实，各节先给出要点，局限则连同每一项对读者意味着什么一并说明。<span class=\"muted\">原因：本站写作风格与写作指南（2026年12月17日）：先提问题，再给答案，最后说明我们是怎么知道的。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "否。仅文章措辞有变，没有任何数字、检验、发现或结论改变。"
   },
   {
    "kind": "text",
