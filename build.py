@@ -1382,8 +1382,8 @@ def robustness_block(entry):
     if not rb: return ''
     text = {f.get('id'): f.get('text', '') for f in sj.get('findings') or [] if isinstance(f, dict)}
     mark = {'holds': 'Holds', 'weakens': 'Weakens', 'fails': 'Does not hold', 'not tested': 'Not tested'}
-    rows = ''.join(f'<tr><td><b>{e(r.get("finding", ""))}</b> <span class="muted">{e(text.get(r.get("finding"), ""))}</span></td>'
-                   f'<td>{e(r.get("alternative", ""))}</td><td>{e(mark.get(r.get("result"), r.get("result", "")))}</td><td>{e(r.get("note", ""))}</td></tr>' for r in rb)
+    rows = ''.join(f'<tr><td>{e(text.get(r.get("finding"), "") or r.get("finding", ""))}</td>'
+                   f'<td>{e(r.get("alternative", ""))}</td><td>{e(mark.get(r.get("result"), r.get("result", "")))}</td><td>{e(plain_codes(r.get("note", "")))}</td></tr>' for r in rb)
     return ('<!--en-only--><h3 id="what-survives">What survives the alternatives</h3><p>Each finding against the other reasonable '
             'choices we could have made, and whether it still holds under them. A finding that weakens or does not hold under '
             'a reasonable alternative is reported here even when that weakens the headline.</p><div class="tblwrap" tabindex="0"><table>'
@@ -1440,15 +1440,20 @@ def layer3_extra(entry):
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
 
+def plain_codes(t):
+    """Internal finding codes (F3, N1) are never shown to readers (founder, Dec 18, 2026)."""
+    t = re.sub(r' \((?:[FNI]\d+(?:[,;] ?)?)+\)', '', t)
+    return re.sub(r'\b(under|in) [FNI]\d+\b', r'\1 the matching finding', t)
+
 def findings_block(entry):
     """Layer 2: each main conclusion with its stable id (#finding-<id>), its evidence type and its current status."""
     e = html.escape; kinds = S.get('finding_kinds') or {}; sts = S.get('finding_statuses') or {}
     fs = REUSE.finding_statuses(ROOT, REG, entry['slug'])
     if not fs: return ''
     rows = []
-    for f in fs:
+    for n, f in enumerate(fs, 1):
         by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
-        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">{e(f["id"])}</a> · {e(kinds.get(f.get("kind"), ""))} · '
+        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">Finding {n}</a> · {e(kinds.get(f.get("kind"), ""))} · '
                     f'<b>{e(sts.get(f["status"], f["status"]))}</b>{by}</span><br>{e(f["text"])}</li>')
     return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
             'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
