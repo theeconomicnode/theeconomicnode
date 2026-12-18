@@ -1497,8 +1497,12 @@ def revision_log(entry):
     rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))}</td>'
                    f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
                    f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
+    un = updated_note(study_json(entry['slug']), entry.get('date'))
+    # latest finding / number / chart / interpretation / literature change, as logged material only (founder, Dec 17, 2026:
+    # not a box at the top of the page); kept in English in every language so a new one never takes a translation offline
+    latest = (f'<!--tr-keep:inline--><p class="muted"><b>Latest substantive update, {month_year(un[0])}:</b> {e(un[1])}</p><!--/tr-keep-->' if un else '')
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
-            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
+            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>' + latest +
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
@@ -1526,6 +1530,24 @@ def last_revised(sj, published):
     dates = [c.get('date', '') for k, c in enumerate(log) if k != fr and (c.get('type') or '') != 'pre-publication']
     d = max(dates, default='')
     return d if d and published and d > published else None
+
+UPDATED_MAX = 140  # characters: the note is one short line
+
+def updated_note(sj, published):
+    """(date, text) of the study's "Updated" note, or None. Taken from the latest changelog entry after the first
+    publication that carries an `updated` line (founder, Dec 17, 2026): one short plain sentence, written only when a
+    finding, number, chart, interpretation or the literature changed (a new version or a correction), never for
+    wording, presentation or link edits. No other data source: the changelog is the record the revision log shows."""
+    log = sj.get('changelog') or []; fr = first_release(log)
+    rows = [c for k, c in enumerate(log) if k != fr and c.get('updated') and c.get('date') and (c.get('type') or '') not in ('pre-publication', 'editorial')
+            and published and c['date'] > published]
+    if not rows: return None
+    c = max(rows, key=lambda c: c['date']); t = c['updated'].strip()
+    if len(t) > UPDATED_MAX: raise SystemExit(f'{sj.get("slug")}: changelog "updated" line is {len(t)} characters (limit {UPDATED_MAX}): {t!r}')
+    return c['date'], t
+
+def month_year(iso):
+    d = dt.date.fromisoformat(iso); return f'{d:%B} {d.year}'
 
 def corrections_body():
     """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
@@ -1795,23 +1817,82 @@ def use_more(entry):
     return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + challenge + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
-def open_questions_register(pub):
-    """A quiet, collapsed list of the next questions our studies leave open: the visible list of future studies."""
-    e = html.escape; lis = []
+def open_questions_items(pub):
+    """Every next question (study.json open_questions) and possible connection a published study leaves, newest study
+    first: (study entry, anchor, text, status, later studies). Connections are listed only where the study page shows
+    them (to another published study), so every link has its anchor."""
+    out = []
     for s in pub:
-        for q in study_json(s['slug']).get('open_questions') or []:
+        sj = study_json(s['slug'])
+        for q in sj.get('open_questions') or []:
             later = addressed_by(s['slug'], q['id'])
-            status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'open'
-            lis.append(f'<li><a href="/research/{s["slug"]}/#q-{e(q["id"])}">{e(q["text"])}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
-        for c in study_json(s['slug']).get('connections') or []:
-            # Only connections the study page shows (to another published study), so every link has its anchor
+            out.append((s, f'q-{q["id"]}', q['text'], 'taken-up' if later else 'open', later))
+        for c in sj.get('connections') or []:
             if not any(x.get('published') and _match(c.get('study'), x) and x['slug'] != s['slug'] for x in REG['studies']): continue
             later = addressed_by(s['slug'], c.get('id'))
-            status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'untested connection'
-            lis.append(f'<li><a href="/research/{s["slug"]}/#c-{e(c.get("id") or "")}">{e(c.get("question") or "")}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
-    if not lis: return ''
-    return (f'<details class="openq"><summary>Questions our studies leave open ({len(lis)})</summary><p class="muted">Each published study ends '
-            f'with the questions it could not answer. They feed our list of future studies; when a later study takes one up, it is linked here and under the question.</p><ul>{"".join(lis)}</ul></details>')
+            out.append((s, f'c-{c.get("id") or ""}', c.get('question') or '', 'taken-up' if later else 'connection', later))
+    return out
+
+OPENQ_STATUS = {'open': 'Open', 'connection': 'Untested connection', 'taken-up': 'Taken up by a later study'}
+
+def open_questions_link(pub):
+    """The research register's pointer to /research/open-questions/ (founder, December 18, 2026: the collapsed list
+    had grown too long for the register, so it moved to its own page with filters)."""
+    n = len(open_questions_items(pub))
+    if not n: return ''
+    return (f'<p class="openq-link"><a href="/research/open-questions/">Questions our studies leave open ({n})</a>: what each '
+            'study could not answer, by topic and status, and where a later study takes one up.</p>')
+
+def open_questions_body():
+    """/research/open-questions/: every question our published studies leave open, grouped by study, with topic and
+    status filters and a search box. Without the script every question is listed."""
+    e = html.escape
+    pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
+    items = open_questions_items(pub)
+    topics = [name for name, _ in TERRITORIES if any(territory_name(s.get('territory')) == name for s, *_ in items)]
+    groups = []
+    for s in pub:
+        lis = []
+        for st, anchor, text, status, later in (x for x in items if x[0]['slug'] == s['slug']):
+            lab = ('Further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else OPENQ_STATUS[status]
+            lis.append(f'<li data-s="{status}" data-t="{e(text.lower())}"><a href="/research/{s["slug"]}/#{e(anchor)}">{e(text)}</a> '
+                       f'<span class="oq-st oq-{status}">{lab}</span></li>')
+        if not lis: continue
+        terr = territory_name(s.get('territory'))
+        groups.append(f'<section class="oq-group" data-topic="{territory_id(terr)}"><h2><a href="/research/{s["slug"]}/">{e(s["title"])}</a></h2>'
+                      f'<p class="muted small">{e(terr)} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
+    counts = collections.Counter(st for *_, st, _ in items)
+    tchips = ''.join(f'<button type="button" aria-pressed="false" data-k="{territory_id(t)}">{e(t)}</button>' for t in topics)
+    schips = ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{e(v)} <b>{counts[k]}</b></button>' for k, v in OPENQ_STATUS.items() if counts[k])
+    return ('<div class="oq">'
+            '<h1>Questions our studies leave open</h1>'
+            f'<p class="lede">Every study we publish ends with the questions it could not answer. There are {len(items)} so far.</p>'
+            '<p class="small muted">Each is reviewed at publication and filed into our list of future research. When a later study '
+            'takes one up, it is linked here and on the original study. An <b>untested connection</b> is a possible link between '
+            'two of our studies: a question, not a finding.</p>'
+            '<div class="finder" hidden><div class="tools"><input id="oq-q" type="search" placeholder="Search the questions" '
+            'aria-label="Search the questions" autocomplete="off"></div>'
+            f'<div class="chips" role="group" aria-labelledby="oq-tl"><span class="clab" id="oq-tl">Topic</span><button type="button" aria-pressed="true" data-k="">All</button>{tchips}</div>'
+            f'<div class="chips" role="group" aria-labelledby="oq-sl" data-f="s"><span class="clab" id="oq-sl">Status</span><button type="button" aria-pressed="true" data-k="">All <b>{len(items)}</b></button>{schips}</div>'
+            '<p class="count muted" aria-live="polite"></p></div>'
+            + ''.join(groups) +
+            '<p class="none muted">No question matches. <button type="button" class="oq-reset">Show all questions</button></p>'
+            '<p class="muted small" style="margin-top:30px">Questions about Bitcoin\'s economy that we have not studied yet, and earlier work '
+            'by others, are in the <a href="/research-index/">Bitcoin economics research index</a>. Studies under way are on the '
+            '<a href="/releases/">research program</a> page.</p></div>' + OPENQ_JS)
+
+OPENQ_JS = r'''<script>(function(){var R=document.querySelector('.oq');if(!R)return;
+var q=R.querySelector('#oq-q'),bars=R.querySelectorAll('.chips'),G=[].slice.call(R.querySelectorAll('.oq-group')),
+cnt=R.querySelector('.count'),F=R.querySelector('.finder'),none=R.querySelector('.none'),total=R.querySelectorAll('.oq-group li').length,t='',st='';
+function run(){var w=q.value.trim().toLowerCase(),n=0;G.forEach(function(g){var m=0,tok=!t||g.dataset.topic===t;
+[].slice.call(g.querySelectorAll('li')).forEach(function(li){var ok=tok&&(!st||li.dataset.s===st)&&(!w||li.dataset.t.indexOf(w)>-1);
+li.hidden=!ok;if(ok)m++});g.hidden=!m;n+=m});cnt.textContent=n===total?'Showing all '+total+' questions':'Showing '+n+' of '+total+' questions';
+none.style.display=n?'none':'block'}
+[].forEach.call(bars,function(bar){var bs=[].slice.call(bar.querySelectorAll('button'));bs.forEach(function(b){b.addEventListener('click',function(){
+bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(bar.dataset.f==='s')st=b.dataset.k;else t=b.dataset.k;run()})})});
+R.querySelector('.oq-reset').addEventListener('click',function(){q.value='';t='';st='';[].forEach.call(bars,function(bar){
+[].forEach.call(bar.querySelectorAll('button'),function(x,i){x.setAttribute('aria-pressed',i?'false':'true')})});run()});
+F.hidden=false;q.addEventListener('input',run);run()})()</script>'''
 
 # Topic links from the homepage (/research/?topic=<territory>): a small script shows that territory's studies and a
 # line to show them all. Without the script, or with an unknown topic, every study is listed.
@@ -1842,7 +1923,7 @@ def register_body():
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
         out.append(TOPIC_FILTER_NOTE + '<!--tr-keep:list--><ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul><!--/tr-keep-->' + TOPIC_FILTER_JS)
-        oq = open_questions_register(pub)  # links into the English studies' question lists: English page only
+        oq = open_questions_link(pub)  # the page links into the English studies' question lists: English page only
         out.append(f'<!--en-only-->{oq}<!--/en-only-->' if oq else '')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
@@ -2722,6 +2803,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
+            new = add_read_time(new)
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -2737,6 +2819,55 @@ def finish_study_pages():
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                 new = compact_top(new)
+            if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
+READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
+
+def read_minutes(doc):
+    """Minutes to read layer 1 of a study page: its words from the start of the article to the first closed layer,
+    at READ_WPM, rounded, at least 1. Scripts, styles and chart SVGs are not counted."""
+    m = re.search(r'<div id="article">(.*?)<details class="layer"', doc, re.S)
+    if not m: return 0
+    t = re.sub(r'<nav class="layers".*?</nav>|<div class="use-bar".*?</div>|<(script|style|svg|noscript)\b.*?</\1>', ' ', m.group(1), flags=re.S | re.I)
+    t = re.sub(r'<details class="toc">.*?</details>', ' ', t, flags=re.S)
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    return max(1, round(len(re.findall(r"[^\W_][\w'’-]*", t)) / READ_WPM))
+
+def add_read_time(doc):
+    """"N-minute read" under a study's title. Kept as it is by the translations (<!--tr-keep:inline-->), so no
+    translation goes offline; localize_release_notes() then writes it in each language after they are built."""
+    if 'class="readtime' in doc: return doc
+    n = read_minutes(doc)
+    if not n: return doc
+    return re.sub(r'(</h1>)', lambda m: m.group(1) + f'\n<!--tr-keep:inline--><p class="readtime muted" data-min="{n}">{n}-minute read</p><!--/tr-keep-->', doc, count=1)
+
+# Fixed site labels per language (like CONTENTS_LABEL): {n} is the minutes. The release-days sentence on Get new research.
+READ_LABEL = {'es': 'Lectura de {n} min', 'pt': 'Leitura de {n} min', 'zh': '阅读约 {n} 分钟', 'ja': '読了時間 約{n}分',
+              'ko': '읽는 시간 약 {n}분', 'tr': '{n} dakikalık okuma', 'vi': 'Đọc trong {n} phút', 'hi': 'पढ़ने में {n} मिनट',
+              'id': 'Bacaan {n} menit', 'de': '{n} Minuten Lesezeit'}
+RELEASE_LABEL = {
+    'es': 'Los nuevos estudios se publican los lunes, martes, jueves y sábados (<a href="/releases/" hreflang="en">calendario de publicaciones</a>).',
+    'pt': 'Os novos estudos são publicados às segundas, terças, quintas e sábados (<a href="/releases/" hreflang="en">calendário de publicações</a>).',
+    'zh': '新研究在每周一、周二、周四和周六发布（<a href="/releases/" hreflang="en">发布时间表</a>）。',
+    'ja': '新しい研究は月曜・火曜・木曜・土曜に公開します（<a href="/releases/" hreflang="en">公開スケジュール</a>）。',
+    'ko': '새 연구는 월요일, 화요일, 목요일, 토요일에 공개됩니다(<a href="/releases/" hreflang="en">공개 일정</a>).',
+    'tr': 'Yeni çalışmalar pazartesi, salı, perşembe ve cumartesi günleri yayımlanır (<a href="/releases/" hreflang="en">yayın takvimi</a>).',
+    'vi': 'Nghiên cứu mới được phát hành vào thứ Hai, thứ Ba, thứ Năm và thứ Bảy (<a href="/releases/" hreflang="en">lịch phát hành</a>).',
+    'hi': 'नए अध्ययन सोमवार, मंगलवार, गुरुवार और शनिवार को जारी किए जाते हैं (<a href="/releases/" hreflang="en">रिलीज़ शेड्यूल</a>)।',
+    'id': 'Studi baru dirilis setiap Senin, Selasa, Kamis, dan Sabtu (<a href="/releases/" hreflang="en">jadwal rilis</a>).',
+    'de': 'Neue Studien erscheinen montags, dienstags, donnerstags und samstags (<a href="/releases/" hreflang="en">Veröffentlichungsplan</a>).'}
+
+def localize_release_notes():
+    """Writes the kept "N-minute read" line and the release-days sentence in the language of each translated page
+    (they are English on the page until now, so adding them never changes a reviewed translation)."""
+    html_lang = {'pt': 'pt-BR', 'zh': 'zh-Hans'}
+    for d in READ_LABEL:
+        hl = html_lang.get(d, d)
+        for f in glob.glob(os.path.join(DIST, d, '**', 'index.html'), recursive=True):
+            doc = open(f, encoding='utf-8').read(); new = doc
+            new = re.sub(r'<p lang="en" class="readtime muted" data-min="(\d+)">[^<]*</p>',
+                         lambda m: f'<p lang="{hl}" class="readtime muted" data-min="{m.group(1)}">{READ_LABEL[d].format(n=m.group(1))}</p>', new)
+            new = re.sub(r'<p lang="en" class="relnote">.*?</p>', lambda m: f'<p lang="{hl}" class="relnote">{RELEASE_LABEL[d]}</p>', new, flags=re.S)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
@@ -2866,6 +2997,11 @@ def build():
     pages += chartbook_pages()
     pages.append(releases_page())
     pages.append(data_page())
+    if open_questions_items([x for x in REG['studies'] if x.get('published')]):
+        pages.append(({'title': 'Questions our studies leave open', 'path': '/research/open-questions/', 'nav': 'research',
+                       'seo_title': f'Open questions in our Bitcoin research | {S["name"]}',
+                       'description': 'The questions each of our Bitcoin studies could not answer, by topic and status, and the later studies that take them up.'},
+                      open_questions_body()))
     pages.append(({'title': 'Bitcoin economics research index', 'path': '/research-index/', 'nav': 'research', 'ld_list': RINDEX.ld(S, ROOT),
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
@@ -3002,6 +3138,7 @@ def build():
     finish_study_pages()
     translated = build_translations(DIST, S['base_url'])
     compact_top_translated()
+    localize_release_notes()
     serve_versions()
     add_lang_support()
     add_image_sizes()
@@ -3037,6 +3174,7 @@ def build():
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
             f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
+            f'- [Open questions]({S["base_url"]}/research/open-questions/): the questions each published study could not answer, and possible links between studies not yet tested, with the later study that takes each up',
             f'- [Reading paths]({S["base_url"]}/reading-paths/): reader questions, each with a short list of our studies that bear on it; an editorial reading order, not a chain of proven steps',
             f'- [TEN operational definitions]({S["base_url"]}/glossary/): plain-language definitions of our measures and key words, how we count them, their limits and a citation for each',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
@@ -3217,7 +3355,7 @@ def seo_check(files):
             except ValueError as e:
                 bad.append(f'{rel}: invalid JSON-LD ({e})')
         if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
-        if rel.startswith('research/') and rel.count('/') == 2 and rel != 'research/extraction/index.html' and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+        if rel.startswith('research/') and rel.count('/') == 2 and rel not in ('research/extraction/index.html', 'research/open-questions/index.html', 'research/explore/index.html') and not {'ScholarlyArticle', 'Dataset'} <= set(types):
             bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
         if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
         if noindex: continue
@@ -3423,6 +3561,7 @@ def check():
     bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
     bad += EXPLORER.check(ROOT, S, relations_graph())
     bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
+    bad += ['reading paths: ' + x for x in RPATHS.check_short(S.get('research_themes', {}))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
     if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
