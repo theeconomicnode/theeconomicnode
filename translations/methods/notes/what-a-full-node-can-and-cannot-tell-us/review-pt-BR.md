@@ -1,16 +1,19 @@
 # Translation review: /pt/methods/notes/what-a-full-node-can-and-cannot-tell-us/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1ee2f5867ff1949ee7195d2aa6980bb3abf7c7a1128181b891f84a6e3416a5dc`; 8072 tokens in, 2602 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b07f325beded098b89de0857f179ae2b0bbf5967e2f06ccbf6585fd31679d623`; 8070 tokens in, 2053 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. The description should specify that the evidence labels are used in the studies.
+Only after the fixes below. The description should preserve the distinction between what can only be inferred and what the node cannot observe at all, and the scope disclosure should not resolve an ambiguous reference in the English.
 
 ## Findings
 
-- **F1** (major, segment 2): “Como rotulamos cada tipo de evidência” omits “our studies,” leaving out where the evidence labels are applied.  
-  Proposed fix: e como nossos estudos rotulam cada tipo de evidência.
+- **F1** (critical, segment 2): “O que só se infere” does not explicitly say that inference is the only way to know, and “o que nunca observa” says what the node never observes rather than what it is incapable of observing.  
+  Proposed fix: O que um nó completo de Bitcoin registra com exatidão, o que só pode ser inferido, o que está fora de sua capacidade de observação e como nossos estudos rotulam cada tipo de evidência.
+- **F2** (major, segment 35): “A máquina em que ela roda” points to “extração de dados” and rules out “nó completo” as the antecedent. The English “it” could refer to either, so the translation narrows the scope of the disclosure without support.  
+  Proposed fix: Não descreve em detalhe como funciona nossa extração de dados e em nenhum momento descreve a máquina utilizada.
 
 ## Could not verify
 
-- Segment 35: The English “the machine it runs on” does not clearly identify whether “it” refers to the full node or the data extraction process. The Portuguese “a máquina em que ela roda” points to the extraction process.
+- Segment 35: The English does not establish whether “it” refers to the full node or to the data extraction.
+- Segment 26: The supplied material does not establish whether “how our methods work” is the title of the linked page, which would require keeping the English and adding the translation in brackets, or merely descriptive link text.

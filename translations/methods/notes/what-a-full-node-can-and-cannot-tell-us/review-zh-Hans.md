@@ -1,22 +1,20 @@
 # Translation review: /zh/methods/notes/what-a-full-node-can-and-cannot-tell-us/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ca2f687651e569356baed8aecf649ff6b65705ed9b60aa98c3a830b379e4b439`; 8121 tokens in, 4196 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3f34ea9ade5b922b35f3170e84ee0c677b616c00c9d7cafb6a57ee2cf8dc3e11`; 8126 tokens in, 4129 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation blurs the scope of the node’s record, weakens what the stock check established, and risks misrepresenting what counts as a round dollar amount. It also changes a section heading from what the study does not show to what it cannot show.
+Publish as a labelled translation only after the fixes below. The translation should distinguish the full node’s complete record from the data read for each study, make clear that the day boundary is a time rather than a place, and preserve the distinction between what a study does not show and what it does not discuss.
 
 ## Findings
 
-- **F1** (major, segment 5): “为一个经济体提供了异常完整的记录” can read as providing a record to an economy rather than documenting one. “一份异常狭窄的记录” does not make clear that it is the scope of the record that is unusually narrow.  
-  Proposed fix: 由此得到的是一份关于一个经济体的记录，完整程度非同寻常，但涵盖的范围也格外有限。
-- **F2** (critical, segment 14): “核对……是否……相符” says the study checked whether the figures agreed. The English says it checked that they agreed; the reported 99.9996% shows what that agreement amounted to, not exact equality.  
-  Proposed fix: 在运行任何检验之前，该研究先核实了重建的存量与协议发行的比特币总量相符；在区块高度 979,414，重建的存量相当于协议已发行比特币的 99.9996%。
-- **F3** (critical, segment 25): “按美元计是否为整额” and “以美元计的整额” can be read as referring to any whole-dollar amount. The English refers to round dollar amounts, not merely amounts with no cents.  
-  Proposed fix: 将“按美元计是否为整额”改为“按美元计是否为圆整金额”，并将末句改为“在价格波动很大的日子里，使用每日收盘价会漏判一些按美元计的圆整金额。”
-- **F4** (major, segment 31): “本研究无法说明什么” labels the section as what the study cannot show, rather than what it does not show.  
-  Proposed fix: 将小节标题改为“本研究未说明的内容”。
+- **F1** (major, segment 5): In “从我们自己的比特币全节点读取的数据出发：一份完整的区块链副本”, the phrase after the colon reads as a description of the data used in each study. The complete, validated blockchain copy is what the full node holds; the studies read data from it.  
+  Proposed fix: 我们的每一项研究都以从我们自己的比特币全节点读取的数据为起点。该节点保存着一份按照比特币规则校验过的完整区块链副本。
+- **F2** (major, segment 16): “接近日界” can be read as geographic proximity to the date line. The limitation concerns activity occurring close to the time when one day ends and the next begins.  
+  Proposed fix: 在两天交界时刻前后发生的活动，也可能被归到相邻的一天。
+- **F3** (major, segment 31): “本研究未说明的内容” reads as topics the study did not explain or discuss. “What it doesn't show” refers to what the evidence does not establish.  
+  Proposed fix: 每项研究的“本研究的结果不能说明什么”一节都会列出与该研究结果相关的局限。
 
 ## Could not verify
 
-- In segment 35, the English does not unambiguously identify whether “the machine it runs on” refers to the full node’s host or the machine used for data extraction.
+- Segment 35: The English does not make clear whether the final “it” refers to the full node or to the data-extraction system.
