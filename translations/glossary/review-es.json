@@ -1,141 +1,143 @@
 {
  "page": "/glossary/",
  "lang": "es",
- "translation_sha256": "afdba4a5c8377a5d73a25333f15da18e08e0fb8175787362a815825a4cb8620f",
+ "translation_sha256": "86064ad35fa6e193f75450ed927da6e5b254e140560ae6728a8fd9dbe3afd753",
  "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 83082,
- "tokens_in": 22695,
- "tokens_out": 7110,
- "cost_usd": 0.0582,
+ "bytes_sent": 83229,
+ "tokens_in": 22726,
+ "tokens_out": 6372,
+ "cost_usd": 0.0546,
  "usage": {
-  "prompt_tokens": 22695,
-  "completion_tokens": 7110,
-  "total_tokens": 29805,
+  "prompt_tokens": 22726,
+  "completion_tokens": 6372,
+  "total_tokens": 29098,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5439,
+   "reasoning_tokens": 4920,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Spanish introduces ambiguities in several measurement rules, misstates the middle fee-rate reference, and changes what the English says about thresholds reported after a test. Three inline formulas also need to be restored verbatim.",
+ "verdict": "Only after the fixes below. The translation can be published as a labelled translation once it corrects the references to time and transaction groups, preserves the scope of the research claims, and restores the inline formulas exactly as supplied.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 6,
-   "problem": "«Nunca cambia en el mismo lugar» sounds like a rule about where the wording appears. The rule is that an existing version is never edited in place.",
-   "fix": "La redacción de una medida nunca se modifica en la versión existente: una definición modificada se convierte en una versión nueva y fechada en nuestro <a href=\"/methods/measures/\">registro de medidas</a>."
+   "segment": 29,
+   "problem": "«Un conjunto de monedas más antiguas no parezca menos gasto» compares a group of coins directly with spending, obscuring the point that having more older coins can give the impression that spending fell.",
+   "fix": "Una tasa de gasto que mantiene fija la edad de las monedas, para que la acumulación de monedas más antiguas no dé la impresión de que se gasta menos."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 61,
-   "problem": "«El logaritmo natural del máximo diario dividido entre el mínimo diario» can mean taking the logarithm of the high and then dividing by the low. The logarithm applies to the ratio.",
-   "fix": "Un día UTC en que el logaritmo natural del cociente entre el máximo y el mínimo diarios (Kraken XBTUSD) es 0.03 o menos, de modo que el precio se movió alrededor de un 3 % o menos."
+   "segment": 50,
+   "problem": "«Pueden estar desordenados hasta unas dos horas» can be read as saying the timestamps remain out of order for two hours. The English gives the magnitude of the discrepancy, not how long it lasts.",
+   "fix": "Los sellos de tiempo los fijan los mineros y pueden quedar fuera de orden cronológico por una diferencia de hasta unas dos horas, algo pequeño frente a dos semanas."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 75,
-   "problem": "«Una salida de transacción no gastada» lets «no gastada» modify the transaction rather than the output. «Cada vez que una transacción la usa» also drops the requirement that the transaction consume the coin, and can suggest repeated use.",
-   "fix": "Técnicamente, una salida no gastada de una transacción. Una moneda cuenta como gastada cuando una transacción la consume por completo, aunque el bitcoin vaya a la propia billetera del remitente o regrese como cambio."
+   "segment": 89,
+   "problem": "The inline formula changes «100,000,000» and both instances of «10,000» to space-grouped numbers. The inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 89,
-   "problem": "The protected inline formula replaces the commas in «100,000,000» and «10,000» with spaces. The Spanish grouping convention does not apply inside inline code.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "segment": 105,
+   "problem": "In «lo alteran», the masculine pronoun can point to «su valor», making it sound as though dust and spam alter each coin’s value. The English says they affect the turnover measure.",
+   "fix": "Las oleadas de polvo (dust) y spam alteran la rotación."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 127,
-   "problem": "«La prueba, escrita y bloqueada» can mean the test was prevented from running. The English says the written test was locked against changes before it ran.",
-   "fix": "La prueba se deja por escrito y no se permiten cambios antes de ejecutarla."
+   "severity": "critical",
+   "segment": 120,
+   "problem": "«No hay señales de que lo aprovechen» can be read as no evidence that miners benefit from the reset. The English says there is no sign they act on the temptation, regardless of whether they benefit.",
+   "fix": "No hay señales de que cedan a esa tentación"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 154,
-   "problem": "«Se adelantó la hora registrada» can mean the recorded time was moved earlier. The measure is defined in the opposite direction: toward a later timestamp.",
-   "fix": "En cuánto se desplazó la hora registrada del último bloque hacia un momento posterior al que habría indicado de otro modo."
+   "segment": 127,
+   "problem": "«Sin posibilidad de cambios» adds an absolute guarantee that changes are impossible. The English says the test is written down and locked before it is run.",
+   "fix": "La prueba se deja por escrito y se congela antes de ejecutarla."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 166,
-   "problem": "«Edad media al gastar» can read as the average age of the person spending, rather than the average age of the coins being spent.",
-   "fix": "Edad media de las monedas al gastarse<a class=\"perm\" href=\"#age-at-spending\" aria-label=\"Link to Mean age at spending\">#</a>"
+   "segment": 129,
+   "problem": "«Reglas de aprobación o fallo» can suggest formal approval or a malfunction rather than criteria for deciding whether the result passes the test.",
+   "fix": "Las pruebas, las definiciones y los criterios para determinar si el resultado supera o no la prueba se fijan antes de la ejecución de confirmación, junto con el efecto más pequeño que importaría."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 167,
-   "problem": "The link label «Edad media al gastar» carries the same ambiguity about whose age is measured.",
-   "fix": "Enlace a Edad media de las monedas al gastarse"
+   "severity": "critical",
+   "segment": 133,
+   "problem": "«No hay señales de que lo aprovechen» can imply no evidence of benefit rather than no sign that miners act on the temptation.",
+   "fix": "No hay señales de que cedan a esa tentación"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 188,
-   "problem": "The protected inline formula changes «1,000 sats» to «1000 sats». The formula must be kept verbatim.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "critical",
+   "segment": 148,
+   "problem": "«No hay señales de que lo aprovechen» can imply no evidence of benefit rather than no sign that miners act on the temptation.",
+   "fix": "No hay señales de que cedan a esa tentación"
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 202,
-   "problem": "The protected inline formula changes «10,000 sats» to «10 000 sats». The formula must be kept verbatim.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "critical",
+   "segment": 162,
+   "problem": "«No hay señales de que lo aprovechen» can imply no evidence of benefit rather than no sign that miners act on the temptation.",
+   "fix": "No hay señales de que cedan a esa tentación"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 214,
-   "problem": "«Dentro del 1 % de» does not clearly express a distance of at most 1 % on either side of a reference value. Also, «representa el azar» loses the point that the outer band is used as a proxy for chance.",
-   "fix": "Una moneda se cuenta como redonda si su valor al precio de cierre del día se aparta en no más de un 1 % de uno de los puntos de referencia en dólares: 1, 2, 2.5 o 5, cada uno multiplicado por 10ⁿ, a partir de $0.50. Como estimación de lo atribuible al azar, restamos la mitad de la proporción de monedas cuyo valor está a un 3–5 % de distancia de esos puntos. Las monedas de menos de $0.50 permanecen en el total, pero nunca se cuentan como redondas."
+   "severity": "major",
+   "segment": 188,
+   "problem": "The inline formula changes «1,000 sats» to «1000 sats». The inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 237,
-   "problem": "In «Nuestras cifras principales de importes redondos usan estas», «estas» can refer to the preceding «salidas». The English identifies simple transactions as the set used for those figures.",
-   "fix": "Nuestras cifras principales de importes redondos se calculan con estas transacciones."
+   "segment": 202,
+   "problem": "The inline formula changes «10,000 sats» to «10 000 sats». The inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 239,
-   "problem": "«Los lotes» can mean groups of transactions, but the output count is for each batched transaction. «Para qué sirvió» also shifts the limitation from the transaction’s purpose to what it actually accomplished.",
-   "fix": "Una o dos salidas, sin ser una consolidación. La forma indica cómo está construida una transacción, no cuál era su finalidad. Las transacciones por lotes tienen diez o más salidas y se presentan por separado."
+   "segment": 214,
+   "problem": "«Sirve como sustituto del azar» suggests that the observed share replaces randomness itself. The English says the subtracted quantity is a proxy for the share expected by chance.",
+   "fix": "Restamos la mitad de la proporción observada a una distancia del 3–5 % de los valores redondos, como estimación de la proporción esperable por azar."
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 265,
-   "problem": "«Lo fijan después de los hechos» says the threshold was chosen after the fact. The English says it was stated after the fact, without establishing when it was chosen.",
-   "fix": "El umbral refleja un juicio sobre lo que importa. Algunos protocolos más antiguos enuncian el umbral después de la prueba y aclaran que lo hicieron así."
+   "segment": 267,
+   "problem": "«No hay señales de que lo aprovechen» can imply no evidence of benefit rather than no sign that miners act on the temptation.",
+   "fix": "No hay señales de que cedan a esa tentación"
   },
   {
    "id": "F15",
    "severity": "critical",
    "segment": 314,
-   "problem": "«La mitad central» denotes the central half of transactions. «The middle» refers to the median, as the 50th percentile in segment 316 makes clear.",
-   "fix": "Lo que se pagó por espacio en un bloque durante un período de dos semanas, tomando como referencia el décimo más barato de las transacciones, la mediana o el décimo más caro."
+   "problem": "«El décimo más barato» and «el décimo más caro» can mean the individual transaction ranked tenth from either end. The English refers to the cheapest and most expensive tenths of the transactions.",
+   "fix": "Lo que pagaron por espacio en un bloque, durante un período de dos semanas, las transacciones de la décima parte más barata, las del punto medio de la distribución o las de la décima parte más cara."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The contents of linked pages and the behavior of the rendered glossary’s search, letter navigation and citation-copy controls cannot be checked from the supplied segments."
+ ],
  "responses": {}
 }

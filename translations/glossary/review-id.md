@@ -1,66 +1,62 @@
 # Translation review: /id/glossary/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b6122185f411ea5050ed8367737c3940540079ff6d31212b511c6a2c6af1caa2`; 22951 tokens in, 8912 out; about $0.07.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `da8a67a86215e3bad0a08949116c24ba441a871ffeaa4e291e9cce09095881c5`; 23092 tokens in, 7851 out; about $0.06.
 
 ## Verdict
 
-Only after the fixes below. Several glossary entries can be read as specifying a different calculation, unit or classification rule from the English, and three inline formulas do not preserve the source code text.
+Only after the fixes below. Several definitions leave the calculation or the direction of a comparison unclear, three inline formulas were changed, and a repeated study title shifts a finding about miners’ actions into a claim about their motives.
 
 ## Findings
 
-- **F1** (major, segment 6): “Tidak pernah diubah di tempat” reads as a restriction on where edits are made. The English says that a new definition never overwrites an existing version.  
-  Proposed fix: Rumusan setiap versi ukuran tetap sama. Setiap perubahan definisi dicatat sebagai versi baru yang diberi tanggal di <a href="/methods/measures/">registri ukuran</a> kami.
-- **F2** (major, segment 9): “Kata dasar” means root words or uninflected forms, not basic vocabulary. The same category is mislabeled in segments 72 and 226.  
-  Proposed fix: Replace “Kata dasar” with “Kosakata dasar” in segments 9, 72 and 226, leaving the button markup unchanged.
-- **F3** (major, segment 18): “Mengambil sampel ulang dari potongan-potongan sejarah” does not make clear that stretches of historical data are themselves the units being resampled.  
-  Proposed fix: Dalam studi kami, interval ini adalah rentang nilai yang konsisten dengan data, yang diperoleh dengan mengambil sampel ulang berupa segmen waktu dari data historis. Ini bukan berarti ada peluang 95% bahwa nilai sebenarnya berada di dalam rentang itu.
-- **F4** (major, segment 24): “Salin kutipan” suggests copying a quotation. The button copies a bibliographic citation. The same label appears in segments 39, 54, 69, 81, 95, 109, 122, 135, 150, 164, 179, 194, 208, 222, 233, 245, 257, 269, 283, 297, 309, 324 and 339.  
-  Proposed fix: Use “Salin sitasi” as the visible label on each listed button. Leave its tags and data-copy attribute unchanged.
-- **F5** (critical, segment 31): “Mempertahankan lajunya pada 2013–16” can mean the rate stays fixed during 2013–16. The counterfactual instead holds each band's rate at its 2013–16 level while letting the age mix change.  
-  Proposed fix: Komponen penuaan saja adalah pengeluaran yang akan terlihat jika laju setiap pita usia tetap sama seperti pada 2013–16, sementara komposisi usia berubah. Komponen komposisi tetap menggunakan laju aktual tiap pita dengan komposisi usia 2013–16.
-- **F6** (critical, segment 37): “Bitcoin secara keseluruhan lebih jarang berpindah” makes the overall finding specifically about frequency. “Bitcoin overall moves less” does not say that movements occur less often. The same title translation appears in segments 79, 281 and 295.  
-  Proposed fix: In all four segments, use the bracketed title translation “[Koin bitcoin kecil lebih sering berpindah; secara keseluruhan, laju perpindahan bitcoin lebih rendah]”. Leave the linked English title unchanged.
-- **F7** (critical, segment 61): “Logaritma natural dari harga tertinggi harian dibagi harga terendah harian” can be read as taking the logarithm of the high and then dividing by the low. The logarithm applies to the ratio.  
-  Proposed fix: Hari UTC ketika logaritma natural dari rasio harga tertinggi harian terhadap harga terendah harian (Kraken XBTUSD) tidak lebih dari 0,03, sehingga harga bergerak sekitar 3% atau kurang.
-- **F8** (major, segment 73): “Transaksi berikutnya” suggests the immediately following transaction. The English says any later transaction that spends the output.  
-  Proposed fix: Sepotong bitcoin yang terpisah. Satu transaksi membuat koin itu, lalu transaksi lain di kemudian waktu menggunakannya secara utuh. Saldo dompet biasanya terdiri dari beberapa koin.
-- **F9** (major, segment 89): The inline code changes the source literals “100,000,000” and “10,000” to “100.000.000” and “10.000”. Localized grouping is for prose; inline code must be preserved verbatim.  
+- **F1** (major, segment 2): “Arti ukuran Bitcoin” reads as the meaning of Bitcoin’s size, rather than the meaning of the project’s measures for studying Bitcoin.  
+  Proposed fix: Arti metrik Bitcoin dan istilah utama yang kami gunakan, dalam bahasa sederhana, beserta rincian cara kami menghitungnya, keterbatasannya, dan cara mengutip setiap entri.
+- **F2** (major, segment 46): “Dari cap waktu blok pertama hingga blok terakhir” specifies a timestamp for the first endpoint but not the last. The denominator is the elapsed time between the two recorded timestamps, not the time until the last block arrives.  
+  Proposed fix: Untuk satu periode kesulitan lengkap berisi 2.016 blok: 2.015 selang antarblok dibagi jumlah hari antara cap waktu blok pertama dan cap waktu blok terakhir.
+- **F3** (major, segment 72): “Kata dasar” is the Indonesian grammatical term for base words. The label means basic vocabulary, as in the filter “Kosakata dasar.”  
+  Proposed fix: Kosakata dasar · Didefinisikan dalam teks studi
+- **F4** (critical, segment 89): “100.000.000” and “10.000” localize numeric literals inside protected inline code, making the divisor and class boundaries ambiguous under the formula’s original notation.  
   Proposed fix: <code class="f">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>
-- **F10** (major, segment 96): “Perputaran jumlah” does not say what is counted and can be read as turnover by monetary amount. The measure counts coins, unlike value turnover. The accessibility label in segment 97 has the same ambiguity.  
-  Proposed fix: Use “Perputaran berdasarkan jumlah koin menurut pita ukuran” as the heading, and “Tautan ke Perputaran berdasarkan jumlah koin menurut pita ukuran” in segment 97. Leave the inline anchor unchanged.
-- **F11** (critical, segment 101): “Lalu dirata-ratakan menurut tahun” reads as a further averaging of the quotient. The formula in segment 103 shows that the average across years is part of the denominator.  
-  Proposed fix: Pembilangnya adalah jumlah koin yang digunakan habis per tahun. Untuk penyebutnya, kami menghitung rata-rata harian jumlah koin yang belum dibelanjakan dalam pita itu untuk setiap tahun, lalu merata-ratakan angka tersebut lintas tahun.
-- **F12** (critical, segment 105): “Gelombang dust dan spam menggerakkannya” can refer back to the coin, suggesting that dust and spam move coins. The limitation is that waves of dust and spam affect the measured turnover.  
-  Proposed fix: Setiap koin dihitung satu kali, berapa pun nilainya. Gelombang dust dan spam memengaruhi angka perputaran ini.
-- **F13** (major, segment 120): “Reset penambangan” can mean that mining itself restarts. “Bertindak berdasarkan hal itu” also points back to the reset, rather than to miners acting on the temptation. The same title translation appears in segments 133, 148, 162 and 267.  
-  Proposed fix: In all five segments, use the bracketed title translation “[Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka bertindak karena godaan itu]”. Leave the linked English title unchanged.
-- **F14** (major, segment 129): “Sebelum penjalanan konfirmasi” does not clearly identify the event before which all the rules and the effect threshold are fixed: the execution of the confirmatory test.  
-  Proposed fix: Pengujian, definisi, aturan lulus/gagal, dan besaran efek terkecil yang dianggap penting ditetapkan sebelum pengujian konfirmasi dijalankan. Jika memungkinkan, catatannya diberi cap waktu di Bitcoin.
-- **F15** (major, segment 188): The inline code changes “1,000” to “1.000”. Its numeric literal must match the English code.  
+- **F5** (critical, segment 120): “Tidak ada tanda mereka bertindak karena godaan itu” reports no sign of a motive for miners’ actions. The English reports no sign that miners acted on the opportunity.  
+  Proposed fix: [Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka memanfaatkan peluang itu]
+- **F6** (critical, segment 133): “Bertindak karena godaan itu” turns the absence of signs that miners acted on the opportunity into an absence of signs about their motive.  
+  Proposed fix: [Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka memanfaatkan peluang itu]
+- **F7** (major, segment 142): “Dikurangi garis lurus melalui lima hari sebelumnya” does not identify the fitted value being subtracted, and “angka yang sama” suggests subtracting an identical number rather than repeating the calculation for a mid-period day.  
+  Proposed fix: Logaritma natural dari waktu yang dibutuhkan untuk menghasilkan 144 blok terakhir, dikurangi nilai untuk hari terakhir dari garis lurus yang dipasang pada data lima hari sebelumnya. Hasilnya lalu dikurangi dengan nilai yang dihitung dengan cara serupa untuk satu hari di tengah periode, untuk memeriksa apakah perlambatan itu bisa muncul secara kebetulan.
+- **F8** (critical, segment 148): “Bertindak karena godaan itu” turns the absence of signs that miners acted on the opportunity into an absence of signs about their motive.  
+  Proposed fix: [Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka memanfaatkan peluang itu]
+- **F9** (critical, segment 154): “Didorong maju” can be read as moving the recorded time earlier, as when a scheduled time is dimajukan. The measure concerns a shift toward a later timestamp.  
+  Proposed fix: Seberapa jauh waktu yang tercatat pada blok terakhir digeser ke waktu yang lebih akhir daripada waktu yang akan tercatat tanpa pergeseran itu.
+- **F10** (major, segment 156): “Selisih antara blok” does not name the time gap, and “angka yang sama” suggests the same numerical value rather than a separately calculated comparison for the other blocks.  
+  Proposed fix: Diukur dalam detik per periode, dengan membandingkan selang waktu antara blok terakhir dan blok-blok tetangganya dengan selang waktu yang dihitung dengan cara yang sama untuk blok-blok lain dalam periode itu.
+- **F11** (critical, segment 162): “Bertindak karena godaan itu” turns the absence of signs that miners acted on the opportunity into an absence of signs about their motive.  
+  Proposed fix: [Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka memanfaatkan peluang itu]
+- **F12** (critical, segment 188): The protected inline-code operand “1,000 sats” was changed to “1.000 sats,” which can be read as a different number in the formula’s original notation.  
   Proposed fix: <code class="f">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>
-- **F16** (major, segment 202): The inline code changes “10,000” to “10.000”. Its numeric literal must match the English code.  
+- **F13** (critical, segment 202): The protected inline-code operand “10,000 sats” was changed to “10.000 sats,” which can be read as a different number in the formula’s original notation.  
   Proposed fix: <code class="f">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>
-- **F17** (major, segment 204): “Langkahnya tetap” can mean that a procedural step stays the same. The constraint that stays fixed is the spacing between amounts that qualify. “Pada langkah 10.000 sats” has the same problem in segment 190.  
-  Proposed fix: Segment 204: “Jarak antarjumlah yang memenuhi syarat tetap, sehingga kriterianya makin ketat bagi koin kecil seiring kenaikan harga.” Segment 190: “Lebih banyak koin memenuhi syarat secara kebetulan daripada jika digunakan kelipatan 10.000 sats, dan tidak ada koreksi untuk kecocokan yang terjadi secara kebetulan.”
-- **F18** (major, segment 209): “Setelah dikurangi kebetulan” does not identify the quantity being subtracted. The measure subtracts an estimate of the share that qualifies by chance; it does not remove individual coins identified as chance matches. The same wording appears in segment 210.  
-  Proposed fix: Use “Bulat dalam dolar (setelah dikurangi taksiran proporsi yang lolos secara kebetulan)” in the heading and after “Tautan ke” in segment 210. Leave the inline anchor unchanged.
-- **F19** (critical, segment 214): “Berada dalam 1% dari” does not clearly express a tolerance on either side of a round target, and the wording permits “× 10ⁿ” to be read as applying only to 5. The rule tests the distance from each target generated by the listed multipliers.  
-  Proposed fix: Koin dihitung sebagai bulat jika nilainya pada harga penutupan hari itu berselisih paling banyak 1% dari salah satu nilai acuan, yaitu 1, 2, 2,5, atau 5 yang masing-masing dikalikan dengan 10ⁿ dolar, mulai dari $0,50. Kami mengurangkan separuh proporsi koin yang nilainya berjarak 3–5% dari nilai acuan, sebagai taksiran proporsi yang lolos secara kebetulan. Koin bernilai kurang dari $0,50 tetap masuk dalam total, tetapi tidak pernah dihitung sebagai bulat.
-- **F20** (critical, segment 227): “Seperseratus juta bitcoin” can be parsed as one hundredth of a million bitcoin. The denominator is one hundred million: a sat is one of that many equal parts of one bitcoin.  
-  Proposed fix: Satuan kecil bitcoin: satu sat adalah satu dari seratus juta bagian yang sama besar dalam satu bitcoin.
-- **F21** (critical, segment 237): In “transaksi dengan satu atau dua output yang bukan konsolidasi”, the exclusion can attach to the outputs. The definition excludes consolidation transactions, not a type of output.  
-  Proposed fix: Transaksi nonkonsolidasi dengan satu atau dua output. Angka utama kami tentang jumlah bulat dihitung dari transaksi semacam ini.
-- **F22** (major, segment 263): “Sebelum penjalanan konfirmasi” obscures the timing requirement: the threshold is recorded before the confirmatory test is run.  
-  Proposed fix: Dicatat dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan.
-- **F23** (critical, segment 265): “Setelah kejadian” can refer to the events being studied. The disclosure is that some older protocols state the threshold after the test has already been run.  
-  Proposed fix: Ambang itu mencerminkan penilaian tentang besaran efek yang dianggap penting. Beberapa protokol lama baru menyatakan ambang itu setelah pengujian dilakukan, dan mengungkapkan hal tersebut.
-- **F24** (major, segment 270): “Menurut jumlah” can mean by monetary amount. The label must distinguish a count of coins from the value-based rate in segment 284. Segment 271 repeats the ambiguous label.  
-  Proposed fix: Use “Laju pengeluaran berdasarkan jumlah koin (koin yang sudah ada)” in the heading and after “Tautan ke” in segment 271. Leave the inline anchor unchanged.
-- **F25** (critical, segment 303): “Melewati batas” can mean the interval is above the threshold. “Crossed the bar” means the interval extends to both sides of the threshold; an interval entirely above it does not meet that unresolved condition.  
-  Proposed fix: Belum terselesaikan: rentangnya terlalu lebar atau mencakup nilai di kedua sisi ambang, sehingga data tidak cukup untuk menarik kesimpulan.
-- **F26** (critical, segment 305): “Kami tidak dapat memastikan” can suggest a conclusion was reached but could not be confirmed. “We could not tell” says the available data did not let the authors draw a conclusion.  
-  Proposed fix: Belum terselesaikan tidak berarti tidak ada efek. Artinya, data tidak cukup untuk menarik kesimpulan.
+- **F14** (major, segment 212): “Di atas apa yang akan diberikan oleh kebetulan” can read as a claim that the observed share exceeds chance, rather than defining the measure as the share after subtracting the chance estimate.  
+  Proposed fix: Proporsi koin yang jumlahnya mendekati angka bulat dalam dolar, setelah dikurangi proporsi yang diperkirakan akan memenuhi kriteria itu secara kebetulan.
+- **F15** (major, segment 226): “Kata dasar” names a grammatical category rather than the basic-vocabulary category shown in the filter.  
+  Proposed fix: Kosakata dasar · Didefinisikan dalam teks studi
+- **F16** (major, segment 237): “Angka jumlah bulat utama kami memakai transaksi ini” blurs the distinction between round amounts themselves and the main statistics calculated about them.  
+  Proposed fix: Transaksi nonkonsolidasi dengan satu atau dua output. Statistik utama kami tentang jumlah bulat dihitung menggunakan transaksi jenis ini.
+- **F17** (major, segment 239): “Batch memiliki sepuluh output atau lebih” leaves it unclear whether the threshold applies to one transaction or to a batch of several transactions.  
+  Proposed fix: Transaksi batch memiliki sepuluh output atau lebih dan dilaporkan secara terpisah.
+- **F18** (major, segment 261): “Ukuran hasil yang kami putuskan, sebelum pengujian, cukup besar untuk diperhatikan” can be read as saying that the authors decide the size of the result, rather than deciding in advance what size would be large enough to matter.  
+  Proposed fix: Besaran hasil yang, menurut keputusan kami sebelum pengujian, cukup besar untuk dianggap penting.
+- **F19** (major, segment 263): “Menyingkirkan suatu efek” can mean removing the effect itself. The English means that the result rules out the possibility of an effect at the relevant size.  
+  Proposed fix: Dituliskan dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan. Suatu hasil &quot;mengesampingkan kemungkinan adanya&quot; suatu efek jika seluruh intervalnya berada di bawah ambang itu.
+- **F20** (critical, segment 267): “Bertindak karena godaan itu” turns the absence of signs that miners acted on the opportunity into an absence of signs about their motive.  
+  Proposed fix: [Pengaturan ulang tingkat kesulitan penambangan Bitcoin menggoda para penambang. Tidak ada tanda mereka memanfaatkan peluang itu]
+- **F21** (major, segment 298): “Belum terselesaikan, dan disingkirkan” can read as a pending test and a discarded result. The labels describe what the test evidence leaves undetermined or allows the authors to rule out.  
+  Proposed fix: Didukung, belum dapat ditentukan, dan dapat dikesampingkan<a class="perm" href="#supported-unresolved" aria-label="Link to Supported, unresolved and ruled out">#</a>
+- **F22** (major, segment 299): “Belum terselesaikan, dan disingkirkan” repeats the misleading labels in the accessible link text.  
+  Proposed fix: Tautan ke Didukung, belum dapat ditentukan, dan dapat dikesampingkan
+- **F23** (major, segment 303): “Lolos aturan” can suggest getting around a rule rather than meeting it, and “sebelum penjalanan” does not clearly identify the test run. “Data tidak dapat menyelesaikannya” and “Disingkirkan” obscure that the latter two labels describe what the evidence can establish, not how a test or result was handled.  
+  Proposed fix: Didukung: hasilnya memenuhi aturan yang kami tuliskan sebelum pengujian dijalankan. Belum dapat ditentukan: rentangnya terlalu lebar atau melintasi ambang, sehingga data tidak memberikan jawaban yang pasti. Dapat dikesampingkan: seluruh rentang berada di bawah ambang efek terkecil yang berarti.
+- **F24** (major, segment 305): “Belum terselesaikan” suggests that something remains to be completed, while “data tidak cukup untuk menarik kesimpulan” can imply that no conclusion of any kind is possible. The English says the authors could not determine whether the effect was present.  
+  Proposed fix: Belum dapat ditentukan bukan berarti tidak ada efek. Artinya, kami tidak dapat menentukannya dari data yang ada.
 
 ## Could not verify
 
-- The supplied title in segments 37, 79, 281 and 295 does not specify the measure behind “bitcoin overall moves less”. The proposed wording avoids interpreting it as a count of how often bitcoin moves.
+- Live behavior was not available from the segments, including whether letter navigation is presented as indexing English or Indonesian headings and whether the citation buttons copy the displayed citation data.

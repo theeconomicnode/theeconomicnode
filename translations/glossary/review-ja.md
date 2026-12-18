@@ -1,67 +1,44 @@
 # Translation review: /ja/glossary/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b91340361fd9933a616935cdfd6f2ee74fded9a7a714d3df1a819ff4b663ced9`; 24135 tokens in, 10463 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c423b760f233c3d6087c99cec679e232ded6ba1feca550a634db90ee32c19cda`; 24269 tokens in, 8543 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The Japanese changes or obscures several operational definitions, including what is divided in the block-pace measure, how the count-turnover denominator is averaged, and which transactions qualify as batches. It also blurs the distinction between ruling out an effect and excluding a result from analysis.
+Only after the fixes below. The translation needs to make clear that existing versions are not overwritten, remove ambiguity from several calculations, and distinguish weaker confirmatory evidence and statistical ruling-out from changes to the result or effect itself.
 
 ## Findings
 
-- **F1** (major, segment 18): 「履歴の一定期間を再サンプリング」 can read as resampling within one fixed period. The English says that stretches of history are the units being resampled.  
-  Proposed fix: 当サイトの研究では、履歴を区間単位で再サンプリングして得られた、データと矛盾しない値の範囲を指します。
-- **F2** (major, segment 22): 「ブロックが遅くなる」 does not identify the slowdown as a decrease in the rate at which blocks arrive; it can suggest that individual blocks take longer to process.  
-  Proposed fix: [ビットコインのブロックが生成されるペースが落ちると、手数料が上がる]
-- **F3** (major, segment 29): 「古いコインがまとまって増えても」 adds a condition that older coins increase in a batch. The English describes the effect of having many older coins, regardless of how that stock arose.  
-  Proposed fix: コインの年齢構成を固定して求める使用率です。古いコインが多いというだけで、使用が少ないように見えるのを防ぎます。
-- **F4** (critical, segment 37): 「よく動く」「動きは少ない」 turn the cited title’s comparative findings, “move more” and “moves less,” into descriptions of high and low activity without the comparisons.  
-  Proposed fix: [少額のビットコインのコインはより頻繁に動くが、ビットコイン全体では動きが減っている]
-- **F5** (critical, segment 46): 「ブロック間の 2,015 の間隔を…日数で割ります」 reads as dividing the intervals themselves by the elapsed days. The numerator is the number of intervals, not their durations.  
-  Proposed fix: 2,016 ブロックからなる完全な難易度期間について、ブロック間の間隔の数（2,015）を、最初と最後のブロックのタイムスタンプの差を日数で表した値で割ります。
-- **F6** (major, segment 52): 「ブロックが遅くなる」 obscures that the cited finding concerns a slower rate of block arrivals, not slower processing of individual blocks.  
-  Proposed fix: [ビットコインのブロックが生成されるペースが落ちると、手数料が上がる]
-- **F7** (major, segment 70): The heading uses bare 「出力」 at its first visible occurrence. The glossary requires 「出力（アウトプット）」 at first use to identify the technical term; the current translation does not introduce it until segment 75.  
-  Proposed fix: コイン：出力（アウトプット）<a class="perm" href="#coin" aria-label="Link to Coin (output)">#</a>
-- **F8** (critical, segment 79): 「よく動く」「動きは少ない」 lose the comparisons in “move more” and “moves less.”  
-  Proposed fix: [少額のビットコインのコインはより頻繁に動くが、ビットコイン全体では動きが減っている]
-- **F9** (critical, segment 101): 「…で割り、年ごとに平均します」 suggests averaging the quotient separately for each year. The English formula averages the yearly daily-stock averages across years as part of the denominator.  
-  Proposed fix: 一年あたりに使い切られたコインの数を、そのサイズ帯の未使用コインの日次個数を各年で平均し、さらにその年別平均を全対象年で平均した値で割ります。
-- **F10** (major, segment 140): 「どれだけ遅く到着したか」 can be read as how late individual blocks arrived. The measure compares the pace of block arrivals on the last day with the pace on earlier days.  
-  Proposed fix: 難易度期間の最終日に、ブロックの到着ペースがそれ以前の日々と比べてどれだけ落ちたかです。
-- **F11** (major, segment 142): 「偶然との比較」 makes chance sound like the quantity being compared. The comparator is the corresponding mid-period difference, used to check whether the pattern might occur by chance.  
-  Proposed fix: さらに期間の中ほどの一日について求めた同じ差を引きます（偶然でも生じうる差かどうかを確かめるためです）。
-- **F12** (major, segment 154): 「そうでなかった場合の位置」「先に進められた」 obscure the counterfactual and the direction of the shift. The recorded timestamp is compared with the time it would otherwise have shown, and “forward” means a later recorded time.  
-  Proposed fix: 最後のブロックに記録された時刻が、ずらされなかった場合に比べて、どれだけ遅い時刻にずらされたかです。
-- **F13** (critical, segment 214): 「1、2、2.5、5 × 10ⁿ ドル」 can be read as applying the power of ten only to 5, which changes the set of round-dollar targets. The English notation is compressed, but the intended family applies the multiplier to each coefficient. 「そこから 3–5%」 also leaves unclear that the distance is measured from those target amounts, not from the 1% window.  
-  Proposed fix: その日の終値で評価したコインの価値が、（1、2、2.5、5 のいずれか）× 10ⁿ ドルで表される $0.50 以上の基準額のいずれかから 1% 以内なら、そのコインを数えます。基準額から 3–5% 離れたコインの割合の半分を、偶然に該当する割合の推定値として差し引きます。$0.50 未満のコインは総数には含めますが、きりのよい金額としては数えません。
-- **F14** (critical, segment 239): 「出力が十以上のバッチは」 treats the threshold as selecting which batches are reported separately. The English defines batches as having ten or more outputs, then says that batches are reported separately.  
-  Proposed fix: バッチは出力が十以上あるトランザクションで、別に報告します。
-- **F15** (major, segment 241): 「個人が持つウォレット間」 does not establish that both wallets belong to the same person. The English explicitly identifies a transfer between that person’s own wallets.  
-  Proposed fix: 単純なトランザクションは、支払い、引き出し、または同じ人が所有するウォレット間の移動に使われることがあります。
-- **F16** (major, segment 263): 「ある効果を『除外する』」 can suggest removing an effect from the analysis. Here the interval is evidence that rules out an effect as large as the threshold.  
-  Proposed fix: 結果の区間全体がこの基準を下回るときは、基準に達する大きさの効果をその結果から「排除できる」と判断します。
-- **F17** (critical, segment 265): 「事後にこれを定めており」 says the threshold was decided after the fact. The English says it was stated after the fact and that this timing was disclosed; it does not establish when it was decided.  
-  Proposed fix: 古いプロトコルの一部は、この基準を事後に記載し、その記載が事後であることも明記しています。
-- **F18** (critical, segment 281): 「よく動く」「動きは少ない」 lose the comparisons in “move more” and “moves less.”  
-  Proposed fix: [少額のビットコインのコインはより頻繁に動くが、ビットコイン全体では動きが減っている]
-- **F19** (critical, segment 293): 「個人が持つウォレット間」 does not preserve the same-owner qualification. The limitation is specifically that the measure includes transfers even when ownership does not change.  
-  Proposed fix: 同じ人が所有するウォレット間の移動も数えます。
-- **F20** (critical, segment 295): 「よく動く」「動きは少ない」 lose the comparisons in “move more” and “moves less.”  
-  Proposed fix: [少額のビットコインのコインはより頻繁に動くが、ビットコイン全体では動きが減っている]
-- **F21** (major, segment 298): As a label for a test result, 「除外された」 suggests that the result was excluded from analysis. What is ruled out is an effect large enough to matter.  
-  Proposed fix: 支持された、未解決、基準に達する効果を排除<a class="perm" href="#supported-unresolved" aria-label="Link to Supported, unresolved and ruled out">#</a>
-- **F22** (major, segment 299): The accessible label repeats 「除外された」, which can be read as referring to an excluded result rather than an effect ruled out by the result.  
-  Proposed fix: 「支持された、未解決、基準に達する効果を排除」へのリンク
-- **F23** (major, segment 303): 「除外された」 names the category as though something was removed from the analysis. The definition is that the full interval rules out an effect at or above the threshold.  
-  Proposed fix: 基準に達する効果を排除：範囲全体が、意味を持つ最小の効果を下回った。
-- **F24** (major, segment 307): 「ブロックが遅くなる」 obscures that the cited finding concerns a slower rate of block arrivals, not slower processing of individual blocks.  
-  Proposed fix: [ビットコインのブロックが生成されるペースが落ちると、手数料が上がる]
-- **F25** (major, segment 322): 「ブロックが遅くなる」 obscures that the cited finding concerns a slower rate of block arrivals, not slower processing of individual blocks.  
-  Proposed fix: [ビットコインのブロックが生成されるペースが落ちると、手数料が上がる]
-- **F26** (major, segment 335): 「運用中の残高」 can be read as a balance invested or under investment management. “Working balance” means a balance kept in active use; the limitation is not specific to investment activity.  
-  Proposed fix: 一人の保有者が普段使う残高を何度も動かすと、この値は上がります。
+- **F1** (major, segment 6): 「その場で書き換えられることはありません」 can mean that wording is not changed on the spot. The English says the existing version is never overwritten, not that changes are delayed.  
+  Proposed fix: 既存のバージョンに記載された指標の文言は書き換えません。定義を変更した場合は、<a href="/methods/measures/">指標レジストリ</a>に日付つきの新しいバージョンとして記録します。
+- **F2** (major, segment 101): The nested construction 「数を、そのサイズ帯が保有した未使用コインの日次の平均個数を年ごとに出し」 obscures the denominator. 「日次の平均個数」 can also suggest an average calculated within each day, rather than an annual average of daily counts.  
+  Proposed fix: そのサイズ帯に属する未使用コインの個数を日ごとに数え、年ごとに日平均を求めます。使い切られたコインの年あたりの個数を、対象となるすべての年の日平均をさらに平均した値で割ります。
+- **F3** (major, segment 120): 「マイニングのリセット」 reads as a restart of mining itself. The title refers to the mining difficulty adjustment, and 「それを利用している兆候」 should refer to acting on the incentive, not merely using the adjustment.  
+  Proposed fix: [ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]
+- **F4** (critical, segment 131): 「結果の確からしさはより弱くなります」 frames the limitation as reduced certainty that the result is correct. In the context of a frozen protocol, the English says the result carries less weight as confirmation when the data has already been explored.  
+  Proposed fix: データをすでに探索していた場合は、その旨を研究に明記します。その場合、確認の証拠としての結果の重みは小さくなります。
+- **F5** (major, segment 133): 「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.  
+  Proposed fix: [ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]
+- **F6** (major, segment 142): 「その前の五日間を通る直線の値」 does not say that the line is drawn through the preceding days’ values or that it is evaluated on the last day. Both are needed to identify the quantity being subtracted, as the accompanying formula shows.  
+  Proposed fix: 最後の 144 ブロックにかかった時間の自然対数から、直前の五日間の値に当てはめた直線を最終日まで延ばしたときの値を引きます。さらに、偶然による変動を点検するため、期間の中ほどの一日について同じ方法で求めた差を引きます。
+- **F7** (major, segment 148): 「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.  
+  Proposed fix: [ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]
+- **F8** (major, segment 162): 「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.  
+  Proposed fix: [ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]
+- **F9** (major, segment 214): 「基準額から 3–5% 離れた位置にある割合」 leaves unclear what is counted in that band. It is the share of coins whose values fall there, and half of that share serves as the estimate of what chance would produce.  
+  Proposed fix: 金額が基準額から 3–5% 離れているコインの割合を求め、その半分を、偶然で該当すると見込まれる割合として差し引きます。
+- **F10** (major, segment 263): 「効果を『排除できる』」 can be read as removing the effect itself. The English describes an inference from the interval: an effect large enough to reach the threshold can be ruled out.  
+  Proposed fix: 結果の区間全体がこの基準を下回るとき、その結果から、基準に達する大きさの効果がある可能性を「除外できる」といいます。
+- **F11** (major, segment 267): 「マイニングのリセット」 suggests a restart of mining, and 「それを利用している」 does not clearly refer to acting on the incentive created by the difficulty adjustment.  
+  Proposed fix: [ビットコインのマイニング難易度の再調整には、マイナーがそれを自らに有利に利用する誘因があります。マイナーが実際にそうしたことを示す兆候はありません]
+- **F12** (major, segment 289): After 「その四半期中に使われた sats」, the denominator 「それらのコインに含まれる sats」 can be read as referring only to the coins spent. The denominator is the sats in all coins present at the start of the quarter.  
+  Proposed fix: 三か月ごとの四半期について、4 ×（期初に存在し、その四半期中に使われたコインの sats の合計）÷（期初に存在したすべてのコインの sats の合計）です。複数年の値は、対象期間内の各四半期の値の平均です。値が 0.4 なら、そのペースでは、期初のコインに含まれるビットコインの 40% が一年間で使われる計算になります。
+- **F13** (major, segment 298): The result label 「基準に達する効果を排除」 can suggest that an effect was removed, rather than that the result rules out a possibility. The threshold belongs in the label’s definition.  
+  Proposed fix: 「支持」「未解決」「可能性を除外」<a class="perm" href="#supported-unresolved" aria-label="Link to Supported, unresolved and ruled out">#</a>
+- **F14** (major, segment 299): The link label repeats 「基準に達する効果を排除」, which can suggest removal of an effect rather than ruling out its possibility. It should match the corrected entry title.  
+  Proposed fix: 「支持」「未解決」「可能性を除外」へのリンク
+- **F15** (major, segment 303): 「基準に達する効果を排除」 names the result as if the effect itself were removed. The range lying wholly below the threshold rules out the possibility of an effect of that size.  
+  Proposed fix: 支持：結果が、実行前に書き留めた規則を満たしました。未解決：範囲が広すぎるか、基準をまたいだため、データからは判断できませんでした。可能性を除外：範囲全体が、意味を持つ最小の効果を下回りました。
 
 ## Could not verify
 
-- The cited title in segments 37, 79, 281 and 295 does not state the benchmark for “bitcoin overall moves less.” The proposed wording reads it as a decline over time; the linked study was not supplied to verify that reading.
-- Whether the rendered page applies the separately supplied Japanese accessibility labels to the links. The embedded tags in the supplied text retain the English aria-label attributes.
+- Whether the rendered page uses the separately supplied Japanese accessibility labels; the inline HTML retains the English aria-label values.

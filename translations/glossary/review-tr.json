@@ -1,696 +1,158 @@
 {
  "page": "/glossary/",
  "lang": "tr",
- "translation_sha256": "bc1b3984f0beb0d067182ffb8f88049e80f7843153eecb393c68afef3accd9bf",
+ "translation_sha256": "145b5836436734f46e5e9ac7499a052766661a9888f10b7ce66d840127fb1aef",
  "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 83346,
- "tokens_in": 23472,
- "tokens_out": 13870,
- "cost_usd": 0.0928,
+ "bytes_sent": 84110,
+ "tokens_in": 23661,
+ "tokens_out": 9156,
+ "cost_usd": 0.0694,
  "usage": {
-  "prompt_tokens": 23472,
-  "completion_tokens": 13870,
-  "total_tokens": 37342,
+  "prompt_tokens": 23661,
+  "completion_tokens": 9156,
+  "total_tokens": 32817,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6449,
+   "reasoning_tokens": 7065,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several entries misstate how a measure is calculated or how a result should be interpreted. The citation controls also need to distinguish citing a definition from quoting its text.",
+ "verdict": "Only after the fixes below. The translation needs to clarify several measurement rules and limitations, distinguish a pre-set threshold from a predicted result, and restore the original inline formulas.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 1,
-   "problem": "“İşlevsel tanımları” means functional definitions, not definitions that specify how measures are applied or calculated.",
-   "fix": "TEN’in işlemsel tanımları"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Gerçek değerin içinde olma olasılığı” can be read as the probability of being inside the true value. The limitation is about the probability that the true value lies inside the interval.",
+   "fix": "Bu, gerçek değerin bu aralıkta olma olasılığının yüzde 95 olduğu anlamına gelmez."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“Nasıl saydığımız” omits the promise of an exact counting method, and “nasıl alıntılanacağı” tells readers how to quote rather than how to cite.",
-   "fix": "Bitcoin ölçülerimizin ve temel terimlerimizin ne anlama geldiğini, bunları tam olarak nasıl saydığımızı, sınırlılıklarını ve her birine nasıl atıf yapılacağını sade bir dille açıklıyoruz."
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Fark yaklaşık iki saate kadar çıkabilir” leaves the reference for the two-hour limit unclear. Here it bounds the reversal of timestamp order, not the difference between a timestamp and true time.",
+   "fix": "Zaman damgalarını madenciler belirler; blok sırasına göre daha sonra gelen bir bloğun zaman damgası, önce gelen bir bloğunkinden yaklaşık iki saate kadar daha erken olabilir. Bu fark iki haftaya kıyasla küçüktür. Ölçü, blokların ne kadar dolu olduğunu değil, geliş hızını gösterir."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“İşlevsel tanımları” describes functions rather than operational definitions.",
-   "fix": "TEN’in işlemsel tanımları"
+   "segment": 89,
+   "problem": "“100.000.000” and “10.000” change the notation inside an inline formula that must be kept verbatim.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Nasıl saydığımız” omits “exactly,” and “bağlantısıyla alıntılayabilirsiniz” makes the entry link sound like a way to quote the entry rather than cite it.",
-   "fix": "Ölçülerimizin ve temel terimlerimizin ne anlama geldiğini ve bunları tam olarak nasıl saydığımızı sade bir dille açıklıyoruz. Bir maddeye atıf yapmak için o maddenin bağlantısını kullanın."
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“Bir yılda tüketilen coin sayısı” can be read as a count from one particular year, whereas the numerator is a count per year. “Bu ortalama yıllar üzerinden alınır” also leaves the denominator's two levels of averaging unclear.",
+   "fix": "Her yıl için, banttaki harcanmamış coinlerin günlük ortalama sayısını hesaplarız. Yıl başına tüketilen coin sayısını bu yıllık ortalamaların ortalamasına böleriz."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 6,
-   "problem": "“Yerinde değiştirilmez” does not clearly say that the wording of an existing version is never overwritten.",
-   "fix": "Bir ölçünün mevcut sürümündeki ifade hiçbir zaman değiştirilmez. Tanım değişirse <a href=\"/methods/measures/\">ölçü kaydımızda</a> tarihli yeni bir sürüm olarak yer alır."
+   "segment": 120,
+   "problem": "“Bu fırsat için harekete geçtiklerine” can mean the miners acted to obtain the opportunity. The title says there is no sign they acted on the opportunity the reset already presents.",
+   "fix": "Replace the second sentence in brackets with “Madencilerin bu fırsatı değerlendirdiğine dair bir işaret yok”."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Tarihin dilimlerinden yeniden örnekleme” can mean resampling observations from within historical slices. The English says the stretches of history are themselves resampled.",
-   "fix": "Çalışmalarımızda bu, geçmiş verileri ardışık zaman dilimleri hâlinde yeniden örnekleyerek elde ettiğimiz, verilerle tutarlı değerler aralığıdır."
+   "segment": 133,
+   "problem": "“Bu fırsat için harekete geçtiklerine” shifts the claim from acting on an existing opportunity to acting to obtain it.",
+   "fix": "Replace the second sentence in brackets with “Madencilerin bu fırsatı değerlendirdiğine dair bir işaret yok”."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Bitcoin blokları yavaşladığında” says the blocks slow down, without identifying the finding as one about their arrival pace.",
-   "fix": "[Bitcoin bloklarının geliş hızı düştüğünde ücretler yükselir]"
+   "segment": 148,
+   "problem": "“Bu fırsat için harekete geçtiklerine” shifts the claim from acting on an existing opportunity to acting to obtain it.",
+   "fix": "Replace the second sentence in brackets with “Madencilerin bu fırsatı değerlendirdiğine dair bir işaret yok”."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
+   "segment": 156,
+   "problem": "“Farktan hareketle, dönemdeki diğer blokların aynı değeriyle karşılaştırılır” makes the resulting measure sound like the thing being compared. The comparison is between the last block's time-gap figure and the corresponding figure for the other blocks.",
+   "fix": "Dönem başına saniye cinsinden ölçülür: Son blok ile komşu blokları arasındaki zaman farkı, dönemdeki diğer bloklar için aynı şekilde hesaplanan değerle karşılaştırılır."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
+   "segment": 162,
+   "problem": "“Bu fırsat için harekete geçtiklerine” shifts the claim from acting on an existing opportunity to acting to obtain it.",
+   "fix": "Replace the second sentence in brackets with “Madencilerin bu fırsatı değerlendirdiğine dair bir işaret yok”."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 29,
-   "problem": "“Eski coinlerin birikmesi” describes an accumulation process. The English refers to the presence of many older coins, regardless of how that age mix arose.",
-   "fix": "Coinlerin yaşını sabit tutan bir harcama oranıdır. Böylece yaşı daha büyük coinlerin çok olması, harcamanın daha az olduğu izlenimini vermez."
+   "segment": 188,
+   "problem": "“1.000” changes the notation inside an inline formula that must be kept verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 31,
-   "problem": "“2013–16 yaş dağılımıyla gerçek oranlardır” does not clearly distinguish the observed rates from the fixed-mix measure calculated by applying the base-period age mix to those rates.",
-   "fix": "Sabit dağılım (fixed-mix), gözlenen oranların 2013–16 yaş dağılımına göre ağırlıklandırılmasıyla elde edilir."
+   "segment": 202,
+   "problem": "“10.000” changes the notation inside an inline formula that must be kept verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
+   "severity": "critical",
+   "segment": 214,
+   "problem": "“Coin sayılır” can mean “is considered a coin” or “is included in the count,” instead of specifying that the coin is counted as round. “Şansın yerine geçen, … payın yarısını” also leaves it unclear whether the full comparison-band share or half of it is the chance estimate.",
+   "fix": "Günün kapanış fiyatı üzerinden değeri, 0,50 dolardan başlayan (1, 2, 2,5 veya 5) × 10ⁿ dolar biçimindeki hedef tutarlardan birine en fazla yüzde 1 uzaklıktaysa, coin yuvarlak sayılır. Değeri bu hedeflerden yüzde 3–5 uzakta olan coinlerin payının yarısını rastlantı payının tahmini olarak çıkarırız. Değeri 0,50 doların altındaki coinler toplam coin sayısına dahildir ancak hiçbir zaman yuvarlak sayılmaz."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
+   "severity": "critical",
+   "segment": 261,
+   "problem": "“Büyük olacağına karar verdiğimiz sonucun büyüklüğü” reads as deciding before the test that the result will be large enough. The English says that what is decided beforehand is the size that would count as large enough.",
+   "fix": "Bir sonucun dikkate alınmaya değer olması için yeterli sayılacak, testten önce belirlediğimiz büyüklük."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "In “madenciler belirler ve sıralamadan … sapabilir,” the second verb can take “madenciler” as its subject. The approximate two-hour limit applies to timestamps appearing out of block order, not to miners.",
-   "fix": "Zaman damgalarını madenciler belirler. Bir bloğun zaman damgası, blok sırasına göre kendisinden önce gelen bir bloğun zaman damgasından yaklaşık iki saate kadar daha erken bir zamanı gösterebilir. Bu fark iki haftaya kıyasla küçüktür. Ölçü, blokların geliş hızını gösterir; ne kadar dolu olduklarını değil."
+   "severity": "major",
+   "segment": 267,
+   "problem": "“Bu fırsat için harekete geçtiklerine” shifts the claim from acting on an existing opportunity to acting to obtain it.",
+   "fix": "Replace the second sentence in brackets with “Madencilerin bu fırsatı değerlendirdiğine dair bir işaret yok”."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 52,
-   "problem": "“Bitcoin blokları yavaşladığında” does not identify the slowdown as a drop in block arrival pace.",
-   "fix": "[Bitcoin bloklarının geliş hızı düştüğünde ücretler yükselir]"
+   "segment": 303,
+   "problem": "“Kuralı geçti” does not clearly say that the result met the prewritten criterion, and “veriler sonuca bağlayamadı” leaves unclear what the data could not settle. These phrases define two result labels.",
+   "fix": "Desteklendi: Sonuç, testi uygulamadan önce yazdığımız ölçütü karşıladı. Çözülemedi: Aralık çok genişti ya da eşiğin hem altına hem üstüne uzanıyordu; bu nedenle veriler bu konuda bir sonuca varmaya yetmedi. Dışlandı: Aralığın tamamı, önemli olan en küçük etkinin altında kaldı."
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 53,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
+   "segment": 331,
+   "problem": "“Bandın bir yılda harcadığı sats” makes the size band the spender. The numerator is the amount spent from coins in that band; the band is a classification, not an actor.",
+   "fix": "Banttaki coinlerden bir yılda harcanan sats miktarı, banttaki günlük ortalama sats miktarına bölünür. Devir oranının 10 olması, banttan günlük ortalama mevcudun on katı kadar sats harcandığı anlamına gelir. Bu, her coinin on kez hareket ettiği anlamına gelmez."
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 54,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 68,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 69,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 80,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 81,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 89,
-   "problem": "“100.000.000” and “10.000” localize numeric literals inside protected inline code. The formula must be kept verbatim.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 94,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 95,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 96,
-   "problem": "“Sayı devri” does not identify a turnover rate calculated using coin counts.",
-   "fix": "Boyut bandına göre coin sayısı bazında devir oranı"
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 97,
-   "problem": "The link label “sayı devri” does not identify the measure as a turnover rate based on coin counts.",
-   "fix": "Bağlantı: Boyut bandına göre coin sayısı bazında devir oranı"
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“Bölünür ve yıllar üzerinden ortalaması alınır” says to average the resulting ratios across years. The formula in segment 103 puts the across-year average in the denominator.",
-   "fix": "Yılda tüketilen coin sayısı, banttaki harcanmamış coin sayısının her yıl için hesaplanan günlük ortalamalarının yıllar genelindeki ortalamasına bölünür."
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 108,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 109,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 114,
-   "problem": "“Madenciliğin ne kadar zor olduğunu sıfırlar” can mean setting mining difficulty to zero. Bitcoin recalculates the difficulty using the times recorded by miners.",
-   "fix": "Bitcoin her 2.016 blokta, yani yaklaşık iki haftada bir, madencilik zorluğunu yeniden ayarlar. Bu ayar, madencilerin bloklarına yazdığı zaman bilgilerine dayanır. Bu kurala zorluk saati diyoruz."
-  },
-  {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“Madencilik sıfırlaması” implies a reset to zero, and “bunu kullandıklarına” shifts the finding from no sign of acting on the incentive to no sign of using the adjustment itself.",
-   "fix": "[Bitcoin’in madencilik zorluğunu yeniden ayarlaması madenciler için cazip bir fırsat yaratır. Bu fırsattan yararlanmak için harekete geçtiklerine dair bir işaret yok]"
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 121,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 122,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 133,
-   "problem": "“Madencilik sıfırlaması” implies a reset to zero, and “bunu kullandıklarına” shifts the finding from acting on the incentive to using the adjustment itself.",
-   "fix": "[Bitcoin’in madencilik zorluğunu yeniden ayarlaması madenciler için cazip bir fırsat yaratır. Bu fırsattan yararlanmak için harekete geçtiklerine dair bir işaret yok]"
-  },
-  {
-   "id": "F35",
-   "severity": "major",
-   "segment": 134,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 135,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“Sıfırlama” suggests a reset to zero rather than a difficulty readjustment.",
-   "fix": "Zorluk ayarından önceki son günde yavaşlama"
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 138,
-   "problem": "“Sıfırlama” in the link label suggests a reset to zero rather than a difficulty readjustment.",
-   "fix": "Bağlantı: Zorluk ayarından önceki son günde yavaşlama"
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“Eksi … düz bir çizgi” names the line itself rather than the value it gives for the day being assessed, and “şansa karşı bir kontrol” does not make clear that the mid-period comparison checks whether the pattern could be due to chance.",
-   "fix": "Son 144 bloğun oluşması için geçen sürenin doğal logaritmasından, önceki beş güne uydurulan doğrunun son gün için verdiği değeri çıkarırız. Sonucun rastlantıdan kaynaklanıp kaynaklanmadığını sınamak için, dönem ortasındaki bir gün için aynı şekilde hesaplanan farkı da çıkarırız."
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 146,
-   "problem": "“Yaptıysa birbirini götürür” can be read as a conjecture about what miners actually did, and leaves unclear what cancels out. The English gives a hypothetical limitation: opposite effects would cancel out.",
-   "fix": "Ölçü ağın tamamını kapsar. Farklı madenciler birbirine zıt yönde davransaydı, bu davranışların etkileri birbirini götürürdü."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 148,
-   "problem": "“Madencilik sıfırlaması” implies a reset to zero, and “bunu kullandıklarına” shifts the finding from acting on the incentive to using the adjustment itself.",
-   "fix": "[Bitcoin’in madencilik zorluğunu yeniden ayarlaması madenciler için cazip bir fırsat yaratır. Bu fırsattan yararlanmak için harekete geçtiklerine dair bir işaret yok]"
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 149,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 150,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F44",
-   "severity": "major",
-   "segment": 151,
-   "problem": "“Sıfırlama” suggests a reset to zero rather than a difficulty readjustment.",
-   "fix": "Zorluk ayarından önce son zaman damgasındaki kayma"
-  },
-  {
-   "id": "F45",
-   "severity": "major",
-   "segment": 152,
-   "problem": "“Sıfırlama” in the link label suggests a reset to zero rather than a difficulty readjustment.",
-   "fix": "Bağlantı: Zorluk ayarından önce son zaman damgasındaki kayma"
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 162,
-   "problem": "“Madencilik sıfırlaması” implies a reset to zero, and “bunu kullandıklarına” shifts the finding from acting on the incentive to using the adjustment itself.",
-   "fix": "[Bitcoin’in madencilik zorluğunu yeniden ayarlaması madenciler için cazip bir fırsat yaratır. Bu fırsattan yararlanmak için harekete geçtiklerine dair bir işaret yok]"
-  },
-  {
-   "id": "F47",
-   "severity": "major",
-   "segment": 163,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F48",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F49",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 179,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 188,
-   "problem": "“1.000” replaces “1,000” inside protected inline code, where a period can be read as a decimal separator.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
-  },
-  {
-   "id": "F52",
-   "severity": "major",
-   "segment": 190,
-   "problem": "“Şans eseri geçen coin” can read as a coin that moved by chance. The limitation concerns coins that meet the roundness criterion by chance.",
-   "fix": "Bu ölçütü rastlantı sonucu karşılayan coinlerin sayısı, 10.000 sats adımındaki karşılık gelen sayıdan fazladır. Rastlantı payı için düzeltme yapılmaz."
-  },
-  {
-   "id": "F53",
-   "severity": "major",
-   "segment": 193,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F54",
-   "severity": "major",
-   "segment": 194,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F55",
-   "severity": "major",
-   "segment": 202,
-   "problem": "“10.000” replaces “10,000” inside protected inline code, where a period can be read as a decimal separator.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
-  },
-  {
-   "id": "F56",
-   "severity": "major",
-   "segment": 207,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F57",
-   "severity": "major",
-   "segment": 208,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F58",
-   "severity": "major",
-   "segment": 209,
-   "problem": "“Şans düşüldükten sonra” does not specify what is subtracted. The measure subtracts the share attributable to chance, not chance in the abstract.",
-   "fix": "Dolar cinsinden yuvarlak (rastlantı payı çıkarıldıktan sonra)"
-  },
-  {
-   "id": "F59",
-   "severity": "major",
-   "segment": 210,
-   "problem": "“Şans düşüldükten sonra” does not identify the chance share as the quantity deducted.",
-   "fix": "Bağlantı: Dolar cinsinden yuvarlak (rastlantı payı çıkarıldıktan sonra)"
-  },
-  {
-   "id": "F60",
-   "severity": "critical",
-   "segment": 212,
-   "problem": "“Tutarı, şansın vereceğinin ötesinde, … yakın olan” attaches the comparison with chance to how close the amount is. The comparison is between the observed share of near-round coins and the share expected by chance.",
-   "fix": "Tutarı dolar cinsinden yuvarlak bir değere yakın olan coinlerin payının, rastlantıyla beklenen payı aşan kısmı."
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 214,
-   "problem": "“Dolardan birinin yüzde 1’i içindeyse” can mean the value is within the first 1% of a target value, rather than no more than 1% above or below that target. The sentence about the 3–5% band also leaves its reference point implicit.",
-   "fix": "Bir coin, günün kapanış fiyatıyla hesaplanan değeri 0,50 dolardan başlayan yuvarlak hedeflerden birinin en fazla yüzde 1 altında ya da üstündeyse yuvarlak sayılır. Hedefler, 1, 2, 2,5 veya 5 katsayılarının 10ⁿ ile çarpılmasıyla elde edilen dolar değerleridir. Rastlantı payını tahmin etmek için hedeflerden yüzde 3–5 uzakta kalan coinlerin payının yarısını çıkarırız. Değeri 0,50 doların altında kalan coinler toplamda yer alır, ancak hiçbir zaman yuvarlak sayılmaz."
-  },
-  {
-   "id": "F62",
-   "severity": "major",
-   "segment": 221,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F63",
-   "severity": "major",
-   "segment": 222,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F64",
-   "severity": "major",
-   "segment": 232,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F65",
-   "severity": "major",
-   "segment": 233,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F66",
-   "severity": "major",
-   "segment": 237,
-   "problem": "“Ana yuvarlak tutar sayılarımız bunları kullanır” obscures that simple transactions are the input to the main calculations on round amounts.",
-   "fix": "Yuvarlak tutarlara ilişkin başlıca hesaplamalarımızda bu işlemleri kullanırız."
-  },
-  {
-   "id": "F67",
-   "severity": "major",
-   "segment": 244,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F68",
-   "severity": "major",
-   "segment": 245,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F69",
-   "severity": "major",
-   "segment": 256,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F70",
-   "severity": "major",
-   "segment": 257,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F71",
-   "severity": "critical",
-   "segment": 265,
-   "problem": "In “bunu sonradan belirtir ve bunu söyler,” the second “bunu” can refer to the threshold again. The disclosure is that the protocols explicitly say the threshold was reported after the fact.",
-   "fix": "Bazı eski protokoller eşiği sonradan belirtir ve eşiğin testten sonra belirtildiğini açıkça bildirir."
-  },
-  {
-   "id": "F72",
-   "severity": "critical",
-   "segment": 267,
-   "problem": "“Madencilik sıfırlaması” implies a reset to zero, and “bunu kullandıklarına” shifts the finding from acting on the incentive to using the adjustment itself.",
-   "fix": "[Bitcoin’in madencilik zorluğunu yeniden ayarlaması madenciler için cazip bir fırsat yaratır. Bu fırsattan yararlanmak için harekete geçtiklerine dair bir işaret yok]"
-  },
-  {
-   "id": "F73",
-   "severity": "major",
-   "segment": 268,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F74",
-   "severity": "major",
-   "segment": 269,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F75",
-   "severity": "critical",
-   "segment": 275,
-   "problem": "“Çeyrek boyunca harcanan coinler” leaves the numerator as a group of coins without stating that its size is a count, not the total amount spent. That distinction separates this measure from the value-based rate.",
-   "fix": "Üç aylık her çeyrek için: 4 × (çeyreğin başında mevcut olup çeyrek içinde harcanan coin sayısı) ÷ (çeyreğin başında mevcut olan toplam coin sayısı)."
-  },
-  {
-   "id": "F76",
-   "severity": "major",
-   "segment": 282,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F77",
-   "severity": "major",
-   "segment": 283,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F78",
-   "severity": "major",
-   "segment": 296,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F79",
-   "severity": "major",
-   "segment": 297,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F80",
-   "severity": "critical",
-   "segment": 303,
-   "problem": "“Eşiği aştı” can mean that the range lay above the threshold. “Crossed the bar” means that the range straddled the threshold, leaving the result unresolved.",
-   "fix": "Çözülemedi: Aralık çok genişti ya da eşiğin hem altına hem üstüne uzanıyordu. Bu nedenle verilerle bir sonuca varılamadı."
-  },
-  {
-   "id": "F81",
-   "severity": "critical",
-   "segment": 305,
-   "problem": "“Söyleyemedik” can mean the authors could not communicate a conclusion. “We could not tell” means they could not determine the answer from the evidence.",
-   "fix": "“Çözülemedi”, etki olmadığı anlamına gelmez. Eldeki verilerle bir sonuca varamadığımız anlamına gelir."
-  },
-  {
-   "id": "F82",
-   "severity": "major",
-   "segment": 307,
-   "problem": "“Bitcoin blokları yavaşladığında” does not identify the slowdown as a drop in block arrival pace.",
-   "fix": "[Bitcoin bloklarının geliş hızı düştüğünde ücretler yükselir]"
-  },
-  {
-   "id": "F83",
-   "severity": "major",
-   "segment": 308,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F84",
-   "severity": "major",
-   "segment": 309,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F85",
-   "severity": "critical",
-   "segment": 316,
-   "problem": "“O yüzdelik dilimdeki ücret oranı” can be read as a rate taken from within a band of transactions. The statistic is each eligible block’s fee rate at the specified percentile, followed by the median across those blocks.",
-   "fix": "Bir zorluk dönemi ve seçilen yüzdelik (10., 50. veya 90.) için, dönemde en az iki işlem içeren her bloğun o yüzdeliğe karşılık gelen ücret oranını alırız. Ardından bu oranların ortancasını hesaplarız. Ücret oranları, blok alanının bir birimi olan sanal bayt başına sats cinsindendir."
-  },
-  {
-   "id": "F86",
-   "severity": "major",
-   "segment": 322,
-   "problem": "“Bitcoin blokları yavaşladığında” does not identify the slowdown as a drop in block arrival pace.",
-   "fix": "[Bitcoin bloklarının geliş hızı düştüğünde ücretler yükselir]"
-  },
-  {
-   "id": "F87",
-   "severity": "major",
-   "segment": 323,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F88",
-   "severity": "major",
-   "segment": 324,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F89",
-   "severity": "major",
-   "segment": 326,
-   "problem": "“Değer devri” sounds like a transfer of value, not a turnover rate calculated by value rather than coin count.",
-   "fix": "Boyut bandına göre değer bazında devir oranı"
-  },
-  {
-   "id": "F90",
-   "severity": "major",
-   "segment": 327,
-   "problem": "The link label “değer devri” sounds like a value transfer rather than the name of a value-based turnover rate.",
-   "fix": "Bağlantı: Boyut bandına göre değer bazında devir oranı"
-  },
-  {
-   "id": "F91",
-   "severity": "major",
-   "segment": 335,
-   "problem": "“Çalışma bakiyesi” is an opaque calque that does not convey a balance an owner uses for ongoing transactions.",
-   "fix": "Tek bir coin sahibinin işlemlerinde kullandığı bakiyeyi defalarca aktarması bu oranı yükseltir."
-  },
-  {
-   "id": "F92",
-   "severity": "major",
-   "segment": 338,
-   "problem": "“Bu tanımı alıntıla” asks readers to quote the definition rather than cite it.",
-   "fix": "Bu tanıma atıf yap"
-  },
-  {
-   "id": "F93",
-   "severity": "major",
-   "segment": 339,
-   "problem": "“Alıntıyı kopyala” suggests the button copies quoted text; it copies the citation.",
-   "fix": "Atıf bilgisini kopyala"
-  },
-  {
-   "id": "F94",
-   "severity": "major",
    "segment": 341,
-   "problem": "“Karmalar (hash)” introduces a different term for the registry’s hash values instead of using the fixed Turkish glossary term “hash.”",
-   "fix": "Hash değerlerini ve sürüm geçmişini içeren ölçü kayıtlarının tamamı <a href=\"/methods/measures/\">ölçüler sayfamızda</a> yer alır."
+   "problem": "“Hash değerlerini ve sürüm geçmişini içeren ölçülerin tam kaydı” reads as the full registry of those measures that contain hashes and version history. The English says the full registry itself includes that information.",
+   "fix": "Ölçülerin tam kaydı, hash değerleri ve sürüm geçmişiyle birlikte <a href=\"/methods/measures/\">ölçüler sayfamızda</a> yer alır."
   }
  ],
  "could_not_verify": [
-  "Segments 214 and 216 do not explicitly bracket the coefficients in the English expression “1, 2, 2.5 or 5 × 10ⁿ.” The proposed wording for segment 214 assumes that the multiplier applies to all four coefficients."
+  "Whether the separate Turkish accessibility labels are inserted into the rendered HTML, and whether the live links, filters, and citation buttons work.",
+  "Whether the implementation in segment 214 applies × 10ⁿ to all four multipliers. The English does not show the grouping explicitly; the stated $0.50 starting point supports the grouping in the proposed fix."
  ],
  "responses": {}
 }
