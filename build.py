@@ -22,7 +22,7 @@ FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
           ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
-FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
+FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -82,7 +82,6 @@ def subs(text):
                 .replace('{{home_signup}}', home_signup())
                 .replace('{{studies_published}}', studies_published())
                 .replace('{{trust_summary}}', trust_summary())
-                .replace('{{trust_record}}', trust_record())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
                 .replace('{{territories}}', territories_html())
                 .replace('{{subscribe_form}}', subscribe_form())
@@ -242,13 +241,13 @@ def footer():
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
-            items += f'<li class="social">{" · ".join(social)}</li>'
+            items += ''.join(f'<li class="social">{a}</li>' for a in social)
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
-<div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
-<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
+<div class="flegal"><p>Research, not financial advice.</p>
+<p>© {dt.date.today().year} {S['name']}</p>
 <p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
 
@@ -354,30 +353,6 @@ def trust_summary():
     else: b = f', and {_n(len(h))} of our {_n(n)} studies tested {"its" if len(h) == 1 else "their"} rules on held-out data'
     return a + b + ' (<a href="/about/#check">the record for each study</a>).'
 
-def trust_record():
-    """About, "How to check us": for each published study, how its tests were fixed, whether the test used held-out data
-    and which reviews it received, generated from the records (see study_trust)."""
-    e = html.escape; out = []
-    for r in (study_trust(x) for x in published_studies()):
-        link = f'<a href="/research/{e(r["slug"])}/materials/#protocol">{e(r["title"])}</a>'
-        stamp = {'before': 'protocol timestamped on Bitcoin before the run',
-                 'after': ('protocol frozen by a dated commit in our internal record, which outsiders cannot check; its Bitcoin '
-                           'timestamp was made after the run, so it proves only that the protocol existed by then'
-                           + (' (proof still being confirmed)' if r['pending'] else '')),
-                 'during': 'protocol timestamped on Bitcoin while the run was still collecting data',
-                 'unknown': 'protocol frozen by a dated internal commit; whether its Bitcoin timestamp came before the run is not established',
-                 'unrecorded': 'no entry in our public timestamp record'}[r['stamp']]
-        held = {True: 'its test used held-out data', False: 'its test used data we had already explored',
-                None: 'whether its test used held-out data is not recorded'}[r['held_out'] if isinstance(r['held_out'], bool) or r['held_out'] is None else True]
-        if isinstance(r['held_out'], str): held = 'held-out data: ' + e(r['held_out'])
-        dev = len(r['families'])  # model families counted from the record; the names stay in each study's materials (founder, Dec 13, 2026)
-        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} '
-              f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
-        rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
-        out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
-    return ('<!--tr-keep--><ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
-            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p><!--/tr-keep-->') if out else ''
-
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
     held-out data, outside human review, DOIs), plus any items listed by hand in site.json not_yet_in_place."""
@@ -395,20 +370,20 @@ def not_yet_in_place():
     if not items: return ''
     return 'Not yet in place: ' + (', '.join(items[:-1]) + ' and ' + items[-1] if len(items) > 1 else items[0]) + '.'
 
-def home_signup():
+def home_signup(page='/', fid='sub-email-home', cls=' home'):
     """The study pages' "Get the next finding" box, on the homepage beneath the featured research (site UI/UX audit,
     founder decision Dec 13, 2026: a visible route to subscribe; no pop-ups, sticky prompts or new email automation)."""
     if not (S.get('newsletter') or {}).get('buttondown_username'):
         return ''
     lead = S.get('promise') or 'Get new research when it is published.'
-    return (f'<aside class="follow-box home" aria-label="Get the next finding"><h2>Get the next finding</h2>'
+    return (f'<aside class="follow-box{cls}" aria-label="Get the next finding"><h2>Get the next finding</h2>'
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
-            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form('/', 'sub-email-home') + '</aside>')
+            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form(page, fid) + '</aside>')
 
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
 TERRITORIES = [('Monetary structure', 'What Bitcoin money is actually made of, and what it can do.'),
-               ('Human economic behavior', 'How people save, spend, price and plan, as recorded on the ledger.'),
+               ('Human economic behavior', 'What the ledger\'s coins, amounts and timing can show about saving, spending and pricing.'),
                ('Economic constraints', 'Costs, limits and trade-offs built into the system.'),
                ('Emergence and coordination', 'Order that arises without a central authority.'),
                ('Monetary evolution', 'Transitions, shocks, layers and regimes over time.')]
@@ -668,14 +643,15 @@ def episode_for(path):
 def minutes(sec):
     return f'{max(1, round(sec / 60))} min'
 
-def listen(path):
-    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script."""
+def listen(path, duration=True):
+    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script.
+    Study pages leave the length out (founder, Dec 18, 2026): the "N-minute read" line under the title already says it."""
     ep = episode_for(path)
     if not ep: return ''
     url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
     # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
     # segment lists leave this line out.
-    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"])} · read by an AI voice</summary>'
+    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"]) + " · " if duration else ""}read by an AI voice</summary>'
             f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
             f'<p>An AI-generated voice reads this page\'s published text, without additions. '
             f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
@@ -1610,7 +1586,7 @@ BUILD_CSS = ('<style id="build-parts">'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
-             'footer li.social a{padding:6px 2px}code,kbd,samp{overflow-wrap:anywhere}'
+             'code,kbd,samp{overflow-wrap:anywhere}'
              '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
              'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
              '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
@@ -2142,8 +2118,8 @@ def chartbook_body(ed, eds, home):
     new = [i for i in ed['items'] if i['new']] if not first else []
     out = [f'<h1>The Economic Node chartbook</h1>',
            '<p class="lede">What our research has found about Bitcoin\'s economy so far, in one chart per study.</p>',
-           '<p>Bitcoin\'s ledger is public, so how people actually hold, spend and price bitcoin, and what they pay to use it, can be '
-           'measured directly. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
+           '<p>Bitcoin\'s public ledger records coins, transactions and fees. It cannot tell us directly who holds them, what is '
+           'bought, or how people think about prices. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
            'published study, the chart that best shows its answer, with what the chart doesn\'t show.</p>',
            f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
            f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
@@ -2221,8 +2197,7 @@ PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question w
                    ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Outside review and final checks before release.'),
-                   ('Approved', 'Accepted for investigation; work has not started.')]
+                   ('Final review', 'Outside review and final checks before release.')]
 
 def pipeline_entries():
     f = os.path.join(ROOT, 'distribution', 'pipeline.json')
@@ -2230,10 +2205,10 @@ def pipeline_entries():
 
 def releases_page():
     """/releases/, the research program (founder, December 16, 2026): published research, booked releases with dates,
-    active investigations and the approved pipeline. In-progress studies show their question and stage only, from
+    and active investigations (the approved-pipeline list was dropped December 18, 2026: accepted questions open at once, so it was always empty). In-progress studies show their question and stage only, from
     distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
     e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
-    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']; approved = [p for p in pipe if p.get('section') == 'approved']
+    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
         return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
@@ -2258,9 +2233,6 @@ def releases_page():
     body.append(f'<h2 id="active">Active investigations <span class="muted">({len(active)})</span></h2>'
                 '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
-    body.append(f'<h2 id="approved">Approved pipeline <span class="muted">({len(approved)})</span></h2>'
-                '<p>Questions accepted for future investigation, before any work on them starts.</p>'
-                + (qlist(approved) if approved else '<p class="muted">None waiting right now: accepted questions are opened as soon as there is room.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
@@ -2293,13 +2265,25 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
-        files = []
+        files, known = [], {}
+        readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
+        rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
                 n = sum(1 for _ in fh) - 1
             cols = measured_variables(slug, [f'data/{f}'])
-            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description", ""))}</td></tr>' for c in cols)
+            # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
+            for c in cols:
+                if c.get('description'): known.setdefault(c['name'], c['description'])
+                elif known.get(c['name']): c['description'] = known[c['name']]
+            # The file's own README note (status, how it differs), so its status is visible before download (Dec 18, 2026).
+            sec = re.search(r'^##\s+' + re.escape(f) + r'\b.*?$(.*?)(?=^##\s|\Z)', rtext, re.M | re.S)
+            note = ' '.join(l.strip() for l in (sec.group(1) if sec else '').strip().split('\n\n')[0].splitlines()
+                            if l.strip() and not l.lstrip().startswith('|')) if sec else ''
+            note = re.sub(r'`([^`]+)`', r'\1', note)
+            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description") or "See the data README.")}</td></tr>' for c in cols)
             files.append(f'<li><a href="/research/{slug}/data/{f}"><code>{e(f)}</code></a>, {n:,} rows, {len(cols)} columns'
+                         + (f'<p class="data-note"><b>How this file differs:</b> {e(note)}</p>' if note and f != csvs[0] else '') +
                          f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
                          f'<tbody>{table}</tbody></table></details></li>')
         oq = [q['text'] for q in (sj.get('open_questions') or []) if q.get('text')][:2]
@@ -2328,6 +2312,7 @@ def data_page():
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
             'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
+            '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
             + ''.join(secs))
     ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
@@ -2703,11 +2688,29 @@ def add_shared(doc, slug):
             return doc.replace(anchor, anchor + '\n' + line, 1)
     return doc
 
+def lift_lede(doc):
+    """One header order on every study page (founder, Dec 18, 2026): badge and version line, title, "N-minute read",
+    lede, Listen line, byline, then the article. A lede written as the first paragraph of the article moves up to sit
+    right under the title, so the Listen line and byline always follow it. Display only; the signed source is untouched."""
+    if re.search(r'</h1>\s*(?:<[^>]+>\s*)*?<p class="lede"', doc.split('<div id="article">')[0]): return doc
+    m = re.search(r'(<div id="article">\s*)(<p class="lede">.*?</p>\n?)', doc, re.S)
+    if not m: return doc
+    doc = doc[:m.start(2)] + doc[m.end(2):]
+    return re.sub(r'(</h1>)', lambda h: h.group(1) + '\n' + m.group(2).strip(), doc, count=1)
+
+def standard_version_line(doc):
+    """The same version line on every study page: "Version 1.0 · Published December 17, 2026", then " · Last revised <date>"
+    when there is one. A whole version number gets ".0", and a first-publication date always says "Published"."""
+    def fix(m):
+        v = m.group(1) if '.' in m.group(1) else m.group(1) + '.0'
+        return f'Version {v} · Published '
+    return re.sub(r'Version (\d+(?:\.\d+)?) · (?:Published )?(?=[A-Z][a-z]+ \d{1,2}, \d{4})', fix, doc, count=1)
+
 def add_study_markup(entry, dest):
     """Inserts study_head() into the copied study page unless that page already carries citation tags."""
     page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
-    doc = open(page_f, encoding='utf-8').read()
+    doc = lift_lede(open(page_f, encoding='utf-8').read())
     if 'citation_title' in doc or '</head>' not in doc:
         if (bl := add_shared(add_byline(doc), entry['slug'])) != doc:
             open(page_f, 'w', encoding='utf-8').write(bl)
@@ -2715,7 +2718,7 @@ def add_study_markup(entry, dest):
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
     doc = add_byline(doc)
     head = doc.split('</head>')[0]
-    if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
+    if (lb := listen(f'/research/{entry["slug"]}/', duration=False)) and 'class="listen"' not in doc:
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
     doc = add_shared(doc, entry['slug'])
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
@@ -2803,7 +2806,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
-            new = add_read_time(new)
+            new = add_read_time(standard_version_line(new))
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -3018,12 +3021,13 @@ def build():
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
-    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'start',
+    pages.append(({'title': 'Start here', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
-                   'seo_title': f'Bitcoin research reading paths | {S["name"]}',
-                   'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
+                   'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
+                   'description': 'New to Bitcoin economics? Start with a plain question, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
-                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))))))
+                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
+                              home_signup('/reading-paths/', 'sub-email-start', ''))))
     pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
@@ -3130,7 +3134,7 @@ def build():
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review
-    # for the current English text are built; the English page then gets hreflang links (no visible language switch).
+    # for the current English text are built; the English page then gets hreflang links and the footer language menu.
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
     # finish_study_pages runs first: build_translations must read the same English page that translate.py reads
@@ -3140,6 +3144,7 @@ def build():
     compact_top_translated()
     localize_release_notes()
     serve_versions()
+    add_language_menu()
     add_lang_support()
     add_image_sizes()
     focusable_tables()
@@ -3255,6 +3260,36 @@ def focusable_tables():
         doc = open(f, encoding='utf-8').read()
         if '<div class="tblwrap">' in doc:
             open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
+
+FLANG_CSS = ('.flang{flex-basis:100%;margin:0;color:var(--ink3);line-height:1.9}.flang a{margin:0 2px;white-space:nowrap}'
+             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}')
+
+def add_language_menu():
+    """Footer language menu (founder, Dec 18, 2026: "do it footer", reversing his Dec 12 no-visible-switch rule). Every page that
+    has live translations gets a quiet line at the bottom of its footer linking its equivalents: English first, then the
+    languages the page is live in, each in its own name. The list is read from the page's own hreflang block, so it can
+    never offer a page that is not built, and it appears on the translated pages too (language names are never translated).
+    Choosing English records that choice (tools/translate/lang.js) so a reader is not sent back."""
+    from translation import LANGS as TL
+    by_html = {v['html_lang']: v for v in TL.values()}
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
+        alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
+        if not any(h in by_html for h, _ in alts): continue
+        canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
+        items = []
+        for h, u in alts:
+            if h == 'en': items.append(('English', 'en', u))
+            elif h in by_html: items.append((by_html[h]['name'], h, u))
+        links = []
+        for name, h, u in items:
+            if u == canon: links.append(f'<span aria-current="true" lang="{h}">{name}</span>')
+            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{name}</a>')
+        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}</p>'
+        doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
+        if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
+        open(f, 'w', encoding='utf-8').write(doc)
 
 def add_lang_support():
     """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
@@ -3571,6 +3606,13 @@ def check():
     bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
+    # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import evidence_words
+    for rel, hit, why in evidence_words.scan(DIST):
+        msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
+        if os.environ.get('TEN_STRICT_EVIDENCE') == '1': bad.append(msg)
+        else: print('WARNING: ' + msg)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
