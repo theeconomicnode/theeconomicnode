@@ -1,81 +1,52 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "de",
- "translation_sha256": "d7f03c8a02cae5b2507311e0e6035f5c91d3c3524577cafdff52f75e61d257ad",
+ "translation_sha256": "151c0e6298c103bddc391013f5ce33fbd9400768c0ffd728afaef9401e2219bf",
  "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 31987,
- "tokens_in": 7862,
- "tokens_out": 3137,
- "cost_usd": 0.0235,
+ "bytes_sent": 32056,
+ "tokens_in": 7879,
+ "tokens_out": 2330,
+ "cost_usd": 0.0195,
  "usage": {
-  "prompt_tokens": 7862,
-  "completion_tokens": 3137,
-  "total_tokens": 10999,
+  "prompt_tokens": 7879,
+  "completion_tokens": 2330,
+  "total_tokens": 10209,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2347,
+   "reasoning_tokens": 2007,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation can be published once it corrects what the chart shows, makes the HTML compatibility condition explicit, and distinguishes embedding an image from linking to it.",
+ "verdict": "Only after the fixes below. The title should retain the invitation to reuse the charts, and the description of the main finding should not imply that the amounts themselves became smaller.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Preist jemand in Bitcoin?” uses “preisen,” which in German means to praise, not to set prices. The bracketed title should ask whether anyone sets prices in Bitcoin.",
-   "fix": "[Legt jemand Preise in Bitcoin fest?]"
+   "segment": 1,
+   "problem": "“Unsere Diagramme auf Ihrer Website oder in Folien” names two locations but drops the instruction to put the charts there. Read on its own, the title can sound like a description of where the charts appear rather than an invitation to reuse them.",
+   "fix": "Unsere Diagramme auf Ihrer Website oder in Ihren Folien verwenden"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“Dasselbe Bild von Ihrer eigenen Seite aus zu verlinken” suggests adding a clickable link to the image. The controls are for displaying the same remotely hosted image on the reader’s own page.",
-   "fix": "<b>Copy image URL</b> und <b>Copy HTML embed code</b>, um dasselbe Bild über seine URL auf Ihrer eigenen Seite einzubinden;"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“Eingebettetem SVG” describes an SVG that is already embedded. The list refers to the SVG provided for embedding.",
-   "fix": "mit Bild, SVG zum Einbetten, Snippet, Daten, Bildunterschrift, Alternativtext, Quellenangabe, Lizenz und der Zeile „Was dies nicht zeigt“ der Studie."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "In “auf jeder Seite und in jedem Publikationswerkzeug, das HTML akzeptiert,” the HTML condition applies only to the publishing tool. The translation thus promises compatibility with any page, even one that does not accept HTML.",
-   "fix": "Es funktioniert überall, wo HTML akzeptiert wird, ob auf einer Webseite oder in einem Publikationswerkzeug, und braucht weder Skript noch Tracking."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“Ein über seine Adresse verlinktes Bild” can mean an ordinary hyperlink to the image. The distinction here is between displaying an image loaded from the project’s website and using a downloaded copy that cannot change.",
-   "fix": "Wenn Sie ein Bild über seine URL einbinden, wird es von unserer Website ausgeliefert und erscheint daher so, wie wir es veröffentlichen."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
    "segment": 32,
-   "problem": "“Beträge in runden Bitcoin-Werten abnehmen” reads as a decline in the size of the amounts. The finding concerns a decline in the occurrence of outputs with amounts that are round in Bitcoin, not a decline in the amounts themselves. The English sentence does not specify whether the chart shows a count or a share.",
-   "fix": "Das Hauptdiagramm der Studie zeigt einen Rückgang bei Outputs mit Beträgen, die in Bitcoin ausgedrückt rund sind, doch „kein Ergebnis hier zeigt, dass Waren oder Dienstleistungen in Dollar oder in Bitcoin bepreist werden.“"
+   "problem": "“Beträge, die in Bitcoin ausgedrückt rund sind, abnehmen” reads as saying that the amounts became smaller. The finding concerns a decline in outputs with bitcoin-round amounts, not a decline in the size of those amounts.",
+   "fix": "Ihr Hauptdiagramm zeigt einen Rückgang bei den Outputs mit Beträgen, die in Bitcoin ausgedrückt rund sind"
   }
  ],
  "could_not_verify": [
-  "Whether the chart in segment 32 plots a count or a share of outputs with Bitcoin-round amounts; the chart and its axis labels were not supplied.",
-  "The credit band and the HTML, Markdown and conversion examples introduced by the prose were not included in the supplied segments. The rendered interface was also not supplied, so the control labels could not be checked against it."
+  "Segment 32: The English shorthand “bitcoin-round amounts falling” does not specify whether the chart measures a count, a share or another frequency measure. The proposed wording does not choose among them."
  ],
  "responses": {}
 }

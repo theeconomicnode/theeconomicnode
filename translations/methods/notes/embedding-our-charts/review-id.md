@@ -1,33 +1,24 @@
 # Translation review: /id/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b0903366c646ed187100cf1a8a8e00b78d0ec5357ee23c08cfaa61920315b81f`; 7807 tokens in, 5567 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d1c108aea2c3e44063de9723d50d4a04d78a192455b9d0d1cff0b88c3cdbf237`; 7832 tokens in, 2922 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the exact resolution change, clarify what is being compared and measured, and state the finding’s limitation and the code license unambiguously.
+Only after the fixes below. The translation needs to make clear that cropping must not remove the credit band, preserve the scope of the finding card’s caveat, and avoid implying that the chart shows a decline in nominal bitcoin amounts.
 
 ## Findings
 
-- **F1** (critical, segment 25): “Melipatgandakan resolusi” can mean increasing the resolution severalfold. The English specifies exactly twice the resolution.  
-  Proposed fix: <code>--zoom 2</code> menjadikan resolusi dua kali lipat agar hasil cetak tajam:
-- **F2** (critical, segment 26): In “bila dicetak selebar enam inci, ukurannya kira-kira sama dengan teks isi biasa,” “ukurannya” can refer to the image. The six-inch width applies to the printed image, but the comparison with body text applies to the three credit lines.  
-  Proposed fix: Jika gambar dicetak selebar enam inci, ukuran huruf pada ketiga baris kredit itu kira-kira sama dengan ukuran huruf pada teks isi biasa.
-- **F3** (major, segment 28): In “apa yang tidak ditunjukkan ini,” the placement of “ini” obscures what does not show something. This is the line that states the finding’s limitation.  
-  Proposed fix: baris "apa yang tidak ditunjukkan oleh temuan ini"
-- **F4** (major, segment 28): “Saat Anda mengunggahnya” means “when you uploaded it.” The English means when the image was posted, including when it was embedded without a separate upload.  
-  Proposed fix: sehingga cocok untuk penggunaan yang mengharuskan gambar tetap persis seperti saat Anda memublikasikannya.
-- **F5** (critical, segment 32): “Jumlah bulat dalam bitcoin menurun” can be read as saying the BTC values themselves fell or that the chart is limited to whole BTC amounts. The English describes a downward trend for the category of amounts that are round when expressed in bitcoin.  
-  Proposed fix: Grafik utamanya menunjukkan tren penurunan pada kategori jumlah yang bernominal bulat jika dinyatakan dalam bitcoin
-- **F6** (critical, segment 32): “Dihargai dalam dolar, atau dalam bitcoin” can be read as being valued in those currencies, including by conversion. The caveat is about the currency in which prices are set.  
-  Proposed fix: "tidak ada hasil di sini yang menunjukkan bahwa harga barang atau jasa ditetapkan dalam dolar atau dalam bitcoin."
-- **F7** (major, segment 32): “Jelaskan ukurannya” can mean “describe its size.” The instruction is to say what the study measures: outputs, not payments.  
-  Proposed fix: jelaskan apa yang diukur sebagaimana dijelaskan dalam studi: output, bukan pembayaran.
-- **F8** (major, segment 34): “Mengolah datanya sendiri” can mean processing one’s own data, and “mengolah” narrows the scope to processing. The English refers more broadly to working with the study data itself.  
-  Proposed fix: Ada catatan tersendiri tentang cara mengutip studi, set data studi, atau satu temuan dalam tulisan, serta tentang cara menggunakan data itu sendiri.
-- **F9** (major, segment 43): “Kode dalam catatan MIT” can be read as code in an MIT note. The English says that the code in this note is licensed under MIT.  
-  Proposed fix: Teks berlisensi <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href="/licence/">Rincian</a>
+- **F1** (major, segment 17): “Mohon jangan memotong pita itu” can read as an instruction not to cut through the band. The English specifically asks readers not to crop the band out of the image.  
+  Proposed fix: Mohon jangan menghilangkan pita kredit saat memotong gambar.
+- **F2** (major, segment 28): “Apa yang tidak ditunjukkan oleh temuan ini” makes the finding the explicit subject of the caveat. The English label, “what this does not show,” does not specify that referent.  
+  Proposed fix: Setiap studi juga memiliki kartu temuan: satu gambar dengan angka utama, baris "apa yang tidak ditunjukkan di sini", dan kredit.
+- **F3** (critical, segment 32): “Jumlah yang bulat jika dinyatakan dalam bitcoin menurun” can be read as saying that the nominal values of those amounts went down. The English describes a decline for bitcoin-round amounts without specifying in this sentence which statistic declined.  
+  Proposed fix: Grafik utama studi itu menunjukkan penurunan pada kategori jumlah yang bulat dalam satuan bitcoin
+- **F4** (major, segment 34): “Bekerja dengan datanya sendiri” can be read as working with one’s own data. “Working with the data itself” refers to working directly with the study’s data, as distinct from citing it.  
+  Proposed fix: Cara mengutip studi, kumpulan datanya, atau satu temuan secara tertulis dibahas dalam catatan tersendiri. Cara menggunakan data studi itu sendiri juga dibahas dalam catatan tersendiri.
 
 ## Could not verify
 
-- The supplied text does not specify the exact statistic behind “bitcoin-round amounts falling,” such as whether the chart shows a count or a share.
-- The SVG credit lines and the HTML, Python, Markdown, and image conversion examples referred to in the prose were not included in the supplied segments.
+- Whether the English control labels match those displayed on the study page.
+- The credit band, code examples, and alt text referred to but not reproduced in the supplied segments.
+- Which statistic declines in segment 32; the supplied English does not identify it.
