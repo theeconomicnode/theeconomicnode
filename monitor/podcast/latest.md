@@ -1,5 +1,5 @@
-# Podcast health, 2026-12-17
+# Podcast health, 2026-12-18
 
 **All checks passed**
 
-- 4 episode(s) in the feed; 4 merged.
+- 5 episode(s) in the feed; 5 merged.
