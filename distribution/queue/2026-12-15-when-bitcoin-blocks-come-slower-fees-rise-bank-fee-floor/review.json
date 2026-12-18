@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
+ "post_sha256": "d9b024fd131dcf264e56994dcac31379fb2725bc40ac1021822555d1fbaca9d1",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0287,
+ "usage": {
+  "prompt_tokens": 16871,
+  "completion_tokens": 2367,
+  "total_tokens": 19238,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Not ready to publish: the post uses an unexplained technical term. The uneven coverage of 2025 and 2026 also merits clarification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Fee rates” is not explained. It means the fee per unit of block space, not the total fee for a transaction.",
+   "fix": "At first use, write “fee rates (fees per unit of block space a transaction uses).”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In 2025–26” does not show how unevenly the two years are represented: 24 of the 26 period pairs are from 2025.",
+   "fix": "Add: “Of the 26 comparisons of consecutive roughly two-week periods, 24 are from 2025.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
