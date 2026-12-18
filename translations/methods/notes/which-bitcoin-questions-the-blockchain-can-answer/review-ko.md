@@ -1,17 +1,21 @@
 # Translation review: /ko/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `9adc498b3f8a04a3af5de7fc1a7a9d8aafa52733eab4464ea0bc335d4df37472`; 10454 tokens in, 4006 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `5f54363c1a091f003da56a910882cf82a511cbfb42a204fe7bc86d66fbad8814`; 10461 tokens in, 4084 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below.
+Only after the fixes below. The translation needs to make clear which limit blockchain data alone cannot overcome, what makes a day calm in the price check, and what rose on volatile days.
 
 ## Findings
 
-- **F1** (major, segment 5): In “분류하며, 이를 관측 가능성 경계라고 부릅니다,” “이를” can refer to the act of classifying questions. The English names the four kinds of limit collectively, not the classification process.  
-  Proposed fix: 연구를 설계하기 전에 우리는 연구 질문을 네 가지 한계 유형 중 하나로 분류합니다. 이 네 가지 한계 유형을 통틀어 ‘관측 가능성 경계’라고 부릅니다.
-- **F2** (critical, segment 27): “무엇의 소유권이 넘어갔는지” narrows “what changed hands” to transfers of ownership. The English limitation is broader: the record does not say what actually passed between the parties, whether or not ownership changed.  
-  Proposed fix: 누가, 왜, 어디에서 보냈는지, 또는 당사자 사이에 실제로 무엇이 오갔는지는 기록하지 않습니다.
+- **F1** (major, segment 15): “체인으로는 바뀌지 않습니다” leaves unclear what cannot change. The English says that blockchain data alone cannot overcome this limit, while outside evidence may help.  
+  Proposed fix: 블록체인 데이터만으로는 이 한계를 넘을 수 없습니다.
+- **F2** (major, segment 25): “체인 데이터에 대한 벽” can be read as a barrier to obtaining blockchain data. The English means a limit on what can be answered from that data, in contrast to the other three gaps.  
+  Proposed fix: 첫 번째 한계는 블록체인 데이터만으로는 넘을 수 없는 벽입니다.
+- **F3** (major, segment 36): “평온한 날 점검” does not make clear that “calm” refers to low price volatility, the basis for this check.  
+  Proposed fix: 가격 변동이 작은 날을 기준으로 한 점검에는 한 거래소의 일별 고가와 저가를 사용합니다.
+- **F4** (major, segment 40): In “비트코인 기준으로 딱 떨어지는 비중도,” the modifier can be read as describing the share itself. The English says that the share of outputs whose amounts are round in bitcoin rose.  
+  Proposed fix: 변동이 큰 날에는 금액이 비트코인 기준으로 딱 떨어지는 출력의 비중도 높아졌기 때문입니다.
 
 ## Could not verify
 

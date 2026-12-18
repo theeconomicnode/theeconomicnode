@@ -1,48 +1,62 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "ko",
- "translation_sha256": "9adc498b3f8a04a3af5de7fc1a7a9d8aafa52733eab4464ea0bc335d4df37472",
+ "translation_sha256": "5f54363c1a091f003da56a910882cf82a511cbfb42a204fe7bc86d66fbad8814",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43201,
- "tokens_in": 10454,
- "tokens_out": 4006,
- "cost_usd": 0.0305,
+ "bytes_sent": 43226,
+ "tokens_in": 10461,
+ "tokens_out": 4084,
+ "cost_usd": 0.0309,
  "usage": {
-  "prompt_tokens": 10454,
-  "completion_tokens": 4006,
-  "total_tokens": 14460,
+  "prompt_tokens": 10461,
+  "completion_tokens": 4084,
+  "total_tokens": 14545,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3694,
+   "reasoning_tokens": 3613,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below.",
+ "verdict": "Only after the fixes below. The translation needs to make clear which limit blockchain data alone cannot overcome, what makes a day calm in the price check, and what rose on volatile days.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 5,
-   "problem": "In “분류하며, 이를 관측 가능성 경계라고 부릅니다,” “이를” can refer to the act of classifying questions. The English names the four kinds of limit collectively, not the classification process.",
-   "fix": "연구를 설계하기 전에 우리는 연구 질문을 네 가지 한계 유형 중 하나로 분류합니다. 이 네 가지 한계 유형을 통틀어 ‘관측 가능성 경계’라고 부릅니다."
+   "segment": 15,
+   "problem": "“체인으로는 바뀌지 않습니다” leaves unclear what cannot change. The English says that blockchain data alone cannot overcome this limit, while outside evidence may help.",
+   "fix": "블록체인 데이터만으로는 이 한계를 넘을 수 없습니다."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“무엇의 소유권이 넘어갔는지” narrows “what changed hands” to transfers of ownership. The English limitation is broader: the record does not say what actually passed between the parties, whether or not ownership changed.",
-   "fix": "누가, 왜, 어디에서 보냈는지, 또는 당사자 사이에 실제로 무엇이 오갔는지는 기록하지 않습니다."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“체인 데이터에 대한 벽” can be read as a barrier to obtaining blockchain data. The English means a limit on what can be answered from that data, in contrast to the other three gaps.",
+   "fix": "첫 번째 한계는 블록체인 데이터만으로는 넘을 수 없는 벽입니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“평온한 날 점검” does not make clear that “calm” refers to low price volatility, the basis for this check.",
+   "fix": "가격 변동이 작은 날을 기준으로 한 점검에는 한 거래소의 일별 고가와 저가를 사용합니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 40,
+   "problem": "In “비트코인 기준으로 딱 떨어지는 비중도,” the modifier can be read as describing the share itself. The English says that the share of outputs whose amounts are round in bitcoin rose.",
+   "fix": "변동이 큰 날에는 금액이 비트코인 기준으로 딱 떨어지는 출력의 비중도 높아졌기 때문입니다."
   }
  ],
  "could_not_verify": [],

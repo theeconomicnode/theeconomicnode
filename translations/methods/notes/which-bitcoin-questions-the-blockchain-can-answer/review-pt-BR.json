@@ -1,55 +1,41 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "pt-BR",
- "translation_sha256": "4822cc7b9f3e2015ec593f5816180bc62cef663b95019b8bdedb16f4fea9fea7",
+ "translation_sha256": "4a8ec105005485a0b0bd0ef1b0cd0de5ae1a352570193f3ca713157f37b0e8ef",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 41375,
+ "bytes_sent": 41382,
  "tokens_in": 9770,
- "tokens_out": 3396,
- "cost_usd": 0.0268,
+ "tokens_out": 2718,
+ "cost_usd": 0.0234,
  "usage": {
   "prompt_tokens": 9770,
-  "completion_tokens": 3396,
-  "total_tokens": 13166,
+  "completion_tokens": 2718,
+  "total_tokens": 12488,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2964,
+   "reasoning_tokens": 2518,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should preserve the distinction between what the public record can answer and what it currently answers, the disclosure should retain the scope of the non-linkage rule, and the holder example should make clear that the age being measured is the coin’s.",
+ "verdict": "Only after the fix below. The description should preserve the English’s timing: the map is used before study design begins, not simply before the study is conducted.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Do que o registro público do Bitcoin responde ou não” describes what the record does or does not answer, rather than what it can and cannot answer. That distinction matters because the note includes questions that the full record can answer but the current extract cannot.",
-   "fix": "Mapa em quatro partes do que pode ou não ser respondido a partir do registro público do Bitcoin, de como usamos esse mapa antes de planejar um estudo e de como aplicá-lo a qualquer alegação on-chain."
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Pessoas físicas” means all natural persons, including people acting in an official capacity. The English limits this part of the non-linkage rule to “private individuals.”",
-   "fix": "Nunca fazemos essa vinculação no caso de pessoas em sua esfera privada nem de empresas de capital fechado."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 46,
-   "problem": "After “uma pessoa,” the phrase “a idade dela” can refer to the person’s age. The English refers to the coin’s age, which is the measurement being distinguished from how long someone owned the coin.",
-   "fix": "uma moeda antiga pode se mover entre as próprias carteiras de uma pessoa sem que ninguém venda, e a idade da moeda não diz nada sobre por quanto tempo alguém a teve."
+   "problem": "“Como o usamos antes de um estudo” omits “designing.” Readers could take this to mean the map is used after the study has been designed but before it is conducted.",
+   "fix": "Mapa em quatro partes das perguntas que o registro público do Bitcoin pode ou não responder, de como usamos esse mapa antes de planejar um estudo e de como aplicá-lo a qualquer alegação baseada em dados da blockchain."
   }
  ],
  "could_not_verify": [],
