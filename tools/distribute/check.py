@@ -47,8 +47,11 @@ def check_standalone(post):
 # "Yet across...") fails. Threads keep to 3 parts and parts to 2 numbers by default; both are warnings, because the
 # founder allows a longer thread that genuinely adds value and a three-way comparison set out as a short list.
 STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
-BACK_OPENER = re.compile(r"^\s*(?:that|this|these|those|it|it's|its|they|yet|but|so|and|also|even so|then|still|"
-                         r"we'd|which|here|there)\b", re.I)
+# Clear back-references fail: a connector, or a pronoun standing for something said earlier. "This/that/these/those
+# <noun>" only warns, since "This study counted..." can name its subject.
+BACK_OPENER = re.compile(r"^\s*(?:yet|but|so|and|also|even so|then|still|we'd|which|it|it's|its|they|"
+                         r"(?:this|that|these|those)(?:'s|\s+(?:is|are|was|were|means|shows|estimate|figure|number|share)))\b", re.I)
+SOFT_OPENER = re.compile(r"^\s*(?:this|that|these|those)\b", re.I)
 DEFAULT_MAX_PARTS = 3
 DEFAULT_MAX_NUMBERS = 2
 _YEARS = re.compile(r"\b(?:19|20)\d\d(?:\s*(?:–|-|to)\s*(?:(?:19|20)?\d\d))?\b")
@@ -79,6 +82,9 @@ def check_parts_standalone(post):
             if BACK_OPENER.match(text):
                 E.append(f'standalone: {platform} part {i} opens by pointing back ("{text[:30]}..."); every part must make '
                          'sense on its own: name its subject (PLAYBOOK 7f, founder Dec 18, 2026)')
+            elif SOFT_OPENER.match(text):
+                W.append(f'standalone: {platform} part {i} opens with "{text.split()[0]}"; check that it names its own subject '
+                         '(PLAYBOOK 7f)')
             prose = [ln for ln in text.splitlines() if not ln.lstrip().startswith(('•', '-'))]
             n = sum(_numbers(ln) for ln in prose)
             if n > DEFAULT_MAX_NUMBERS:

@@ -25,6 +25,13 @@ class StandardTests(unittest.TestCase):
                                                       'Moves between one owner\'s own wallets count as spending.']))
         self.assertEqual((E, W), ([], []))
 
+    def test_demonstrative_with_subject_only_warns(self):
+        E, W = check.check_parts_standalone(FakePost(['This study counted coins of 1,000 sats or more.']))
+        self.assertEqual(E, [])
+        self.assertTrue(any('opens with "This"' in w for w in W))
+        E, _ = check.check_parts_standalone(FakePost(['That estimate ranges widely.']))
+        self.assertEqual(len(E), 1)
+
     def test_older_posts_not_checked(self):
         old = FakePost(['That estimate ranges widely.'], when=dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc))
         self.assertEqual(check.check_parts_standalone(old), ([], []))
