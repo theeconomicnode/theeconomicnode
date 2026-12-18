@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
- "post_sha256": "9ed1ed4e5fde3cd895ece3d02374e383a75fa72fa07062c9b9c3f48e0d90d050",
+ "post_sha256": "7ca64266cc58f82cd75a9678ba1b4ee279dfb141f7a44ceb0ab29f9d50d8edc1",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,84 +8,77 @@
  "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0865,
+ "cost_usd": 0.0902,
  "usage": {
   "prompt_tokens": 22817,
-  "completion_tokens": 4090,
-  "total_tokens": 26907,
+  "completion_tokens": 4454,
+  "total_tokens": 27271,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3039,
+   "reasoning_tokens": 3414,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blockers in the supplied copy. The figures match the study, including the rounded period comparisons and the exact 1,000–9,999-sat range; the main improvements are to explain what the movement rate counts and distinguish the two ways of measuring the gap.",
+ "verdict": "Hold publication until the heatmap's '8 of the 12 full years' claim is resolved: the published summary and the year-by-year table disagree. The main finding and the 39-fold comparison are supported.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1, X part 1, and YouTube opening",
-   "problem": "“Moved far more often, for the amount held” preserves the study’s comparison, but leaves implicit that this is the amount of bitcoin moved relative to the amount held by each size group, not how often an individual coin moves. “This is about coins, not people” addresses a different limitation.",
-   "fix": "Add: “This describes each size as a whole, not how likely any single coin is to move.”"
+   "severity": "critical",
+   "rule": 4,
+   "where": "Video alt, heatmap",
+   "problem": "'Coins of 100 BTC or more were the busiest band in 8 of the 12 full years' repeats the published summary and chart alt, but the published table shows another band ahead in 2014, 2015, 2018, 2019 and 2025. The count conflicts with the full results and needs human review.",
+   "fix": "Remove the disputed count from the alt and any matching on-screen or spoken copy. Keep: 'Coins of 100 BTC or more never ranked lower than third.'"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "YouTube, second paragraph",
-   "problem": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times” signals that the comparison uses all eight sizes, but the next sentence gives a direct comparison of the largest and smallest groups. Readers could take the two sentences as using the same calculation. The earlier periods swap order when only the two end groups are compared.",
-   "fix": "Say “The gap shown by that line was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.” Start the next sentence with “Comparing only the smallest and largest sizes over 2014–2025…”"
+   "rule": 5,
+   "where": "Video alt, heatmap",
+   "problem": "'From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly' makes the two changes sound as though they began together. The published caption puts the shift after 2022, and the yearly table shows the clearest rise for the smallest size in 2023.",
+   "fix": "Use the published caption: 'Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.'"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, X, and YouTube",
-   "problem": "The copy gives the finding and the caveat, but skips the economic puzzle behind them. “This is about coins, not people” tells readers what not to infer, but not why the result is interesting.",
-   "fix": "After the finding, add the study’s contrast: “You might expect the very large ones to sit still while small change circulates. On the chain it has been the other way round.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 2, X part 2, and YouTube description",
+   "problem": "'Moved about 39 times as often' is qualified by 'for the amount held,' but it can still sound like a count of moves. The study compares how much bitcoin moved with how much each size group held, not how often an individual piece moved.",
+   "fix": "Say: 'Over 2014–2025, for each BTC held on an average day, about 39 times as much bitcoin moved from coins of 100 BTC or more as from coins of 1,000–9,999 sats.'"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, second paragraph",
-   "problem": "“Moving coins between one owner’s own wallets counts too” opens the evidence paragraph, separating this caveat from the related explanation under “What it does not show.”",
-   "fix": "Move that sentence to “What it does not show,” after the numerical comparisons."
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, three-period comparison",
+   "problem": "'Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times' gives the approved figures. But the video shows the two groups' actual rates, and comparing those groups directly gives a bigger gap in 2020–22 than in 2014–19. Both comparisons show the sharp narrowing in 2023–25.",
+   "fix": "After the line-based figures, add: 'Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller.'"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "Video title and title card",
-   "problem": "“Bitcoin: More moved per BTC held in big pieces” leaves the subject of “moved” implicit. The comparison is supported, but the wording is harder to read than it needs to be.",
-   "fix": "Use “Bitcoin moved more per BTC held in big pieces. Gap narrowed” in both places."
+   "where": "Video title",
+   "problem": "'More moved per BTC held in big pieces. The gap fell' leaves readers to supply the comparison with small pieces and then infer what 'the gap' refers to.",
+   "fix": "Make the comparison explicit: 'Bitcoin: More moved per BTC held in big than small pieces'. Keep the narrowing in the opening line."
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "Video alt, heatmap description",
-   "problem": "“Annualised” uses UK spelling rather than the house’s US spelling.",
-   "fix": "Use “annualized.”"
-  },
-  {
-   "id": "F7",
-   "severity": "note",
-   "rule": 4,
-   "where": "Claim table",
-   "problem": "The table cites the overall finding but does not trace “about 39 times” or “54 times … 38 times … and 6.5 times” to their separate results. Both are supported by the source.",
-   "fix": "Add separate claim-table entries for P009c H1 (39.1 over 2014–2025) and P009c H2 (the comparison across all eight sizes, 53.9, 38.5 and 6.5, with the study’s rounded wording used in the description)."
+   "where": "Bluesky and X threads; YouTube description",
+   "problem": "The copy goes from the finding and figures to 'This is about coins, not people' without explaining why the changing gap matters. In the YouTube description, the own-wallet caveat also comes before the numerical evidence rather than with the other limits.",
+   "fix": "After the figures, add: 'Coin size alone can’t tell us what’s kept for paying and what’s kept for saving.' In the YouTube description, put the own-wallet sentence in 'What it does not show.'"
   }
  ],
  "could_not_verify": [
-  "The rendered video and audio were not supplied. The written alt gives both charts’ source, units, date ranges and descriptive context, but it does not verify what appears on screen, whether the published captions are retained there, or whether the narration matches the on-screen words."
+  "Whether the finished video uses the stated AI narration and displays both charts with their captions, units, date ranges and source credits; only the video description and alt text were supplied."
  ],
- "responses": {}
+ "responses": {},
+ "reused_from": "7c3aafda45bf"
 }
