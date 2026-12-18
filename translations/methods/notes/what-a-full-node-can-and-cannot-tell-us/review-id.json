@@ -1,0 +1,129 @@
+{
+ "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "lang": "id",
+ "translation_sha256": "c78c79c16579ca01a871e40796f355e3a8c8d0ea1cf122dc0231b6849496cc98",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33372,
+ "tokens_in": 8106,
+ "tokens_out": 4141,
+ "cost_usd": 0.0288,
+ "usage": {
+  "prompt_tokens": 8106,
+  "completion_tokens": 4141,
+  "total_tokens": 12247,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2928,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation obscures a timestamp rule, changes the scope of several evidence limitations, and leaves room for misreading what the published aggregates contain.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” omits “own” and loses the framing of what we can learn from those records.",
+   "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Apa yang tak pernah bisa diamati” leaves out the observer, making a limitation of the full node sound like a limitation of all observation.",
+   "fix": "apa yang tidak pernah dapat diamati oleh full node tersebut"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” omits “own” and loses the framing of what we can learn from those records.",
+   "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Lebih lambat daripada median sebelas blok sebelumnya” can mean slower rather than later and does not identify the timestamps as the values whose median sets the lower bound.",
+   "fix": "(lebih akhir daripada median cap waktu sebelas blok sebelumnya dan tidak lebih dari dua jam setelah waktu jaringan)"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "The link replaces the cited page title “when a transaction is not a payment” with “ketika transaksi bukan pembayaran” instead of keeping the English title and adding the translation in brackets.",
+   "fix": "(<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika transaksi bukan pembayaran])"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Kemungkinan dikendalikan bersama” can suggest joint control by multiple parties, rather than the inference that the grouped coins are under the same control.",
+   "fix": "koin-koin yang kemungkinan berada di bawah kendali yang sama"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Penutupan harian melewatkan beberapa jumlah yang bulat dalam dolar pada hari-hari ketika harga bergerak banyak” obscures that using the closing price misses some dollar-round amounts on days with large price changes, not necessarily frequent changes.",
+   "fix": "penggunaan harga penutupan harian membuat sebagian jumlah yang bernilai bulat dalam dolar tidak terdeteksi pada hari-hari ketika perubahan harga besar"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Catatan ini tidak pernah menyajikan” narrows the disclosure to this methods note. In context, “The article” refers to the article reporting a study.",
+   "fix": "Dalam setiap artikel studi, proksi atau hasil dari sumber eksternal tidak pernah disajikan sebagai sesuatu yang diamati secara langsung."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Akun kustodian, seperti bursa” makes an exchange itself an example of an account, rather than identifying accounts held at exchanges.",
+   "fix": "di dalam akun kustodian, misalnya akun di bursa,"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Bukan memperkirakan di sekitarnya” does not convey the commitment to state the data limitations rather than use estimates to work around them.",
+   "fix": "Ini adalah keterbatasan data, bukan akibat kurangnya upaya kami. Karena itu, kami menyatakannya alih-alih mencoba mengatasinya dengan perkiraan."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Hitungan dan jumlah” can read as two ways of saying counts, losing the distinction between counts and sums.",
+   "fix": "hitungan dan total per hari, kelas ukuran, atau bentuk transaksi"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Satu baris per hari UTC, bentuk transaksi, dan kelas ukuran dolar” can be read as one row per day, with the other dimensions merely listed. The row is for each combination of all three dimensions.",
+   "fix": "memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas ukuran berdasarkan nilai dalam dolar"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 48,
+   "problem": "The bracketed title “Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” repeats the title's omission of “own” and loses the framing of what we can learn from the records.",
+   "fix": "[Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri]"
+  }
+ ],
+ "could_not_verify": [
+  "In segment 35, “the machine it runs on” could refer to the machine running the data extraction or to the machine running the full node. The translation chooses the former."
+ ],
+ "responses": {}
+}
