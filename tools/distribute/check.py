@@ -44,7 +44,7 @@ def check_standalone(post):
 
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
-GRADE_GUIDE = 8.0
+GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
 
 
 def _syllables(w):
@@ -74,7 +74,7 @@ def warn_grade(post):
         return []
     pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
     g = reading_grade(text)
-    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide; shorter sentences and plainer '
+    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
             'words help'] if g > GRADE_GUIDE else []
 
 
@@ -101,6 +101,8 @@ def check_narrated(posts, published):
     #20 were packaged without it (Dec 2026) and their videos never reached YouTube."""
     media = os.path.join(q.ROOT, 'media')
     have = {p.id for p in posts if p.id.endswith('-narrated')}
+    held = os.path.join(q.ROOT, 'distribution', 'held')  # held on purpose (e.g. waiting for the page's new voice) still counts
+    have |= {d for d in (os.listdir(held) if os.path.isdir(held) else []) if d.endswith('-narrated')}
     out = []
     for slug in sorted(published):
         eps = [d for d in os.listdir(media) if d.startswith(slug + '-v')] if os.path.isdir(media) else []
@@ -110,6 +112,30 @@ def check_narrated(posts, published):
     return out
 
 
+def warn_repeat_chart(posts, all_posts):
+    """Founder Dec 18 2026: the same chart must not appear in a video and in a text post of the same study within 48 hours
+    (it looks repetitive in the feed). Warns on the video; fix by picking other charts for the video."""
+    import json
+    W = []
+    post_ids = {}
+    if posts.kind != 'video' or not isinstance(posts.scheduled, dt.datetime) or posts.scheduled.date().isoformat() < '2026-12-18':
+        return W
+    vj = os.path.join(posts.dir, 'video.json')
+    if not os.path.isfile(vj):
+        return W
+    spec = json.load(open(vj))
+    mine = {os.path.splitext(os.path.basename(x))[0] for x in [spec.get('cover')] + [sl.get('image') for sl in spec.get('slides', [])] if x}
+    for o in all_posts:
+        if o is posts or o.source != posts.source or o.kind == 'video' or not isinstance(o.scheduled, dt.datetime):
+            continue
+        if abs((o.scheduled - posts.scheduled).total_seconds()) > 48 * 3600:
+            continue
+        theirs = {os.path.splitext(i.get('file', ''))[0] for pt in o.parts('bluesky') for i in pt.get('images', [])}
+        if mine & theirs:
+            W.append(f'chart repeat: {sorted(mine & theirs)} is in this video and in {o.id} within 48 h; use other charts for the video')
+    return W
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -117,10 +143,16 @@ def main(argv):
     ids, bad = set(), bool(errors)
     for e in errors:
         print(f'ERROR {e}')
+    if os.path.isfile(os.path.join(q.QUEUE, '_review_batch.json')):
+        # a paid nightly batch of post reviews: merging before it is collected would lose it (the collector reads open
+        # pull requests only)
+        print('ERROR a post review batch is pending (distribution/queue/_review_batch.json); the review workflow collects it '
+              'within the hour. Merge after that.')
+        bad = True
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)
-        W += warn_grade(post)
+        W += warn_grade(post) + warn_repeat_chart(post, posts)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)

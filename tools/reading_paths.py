@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""
+reading_paths.py: reading paths by reader question (founder decision, December 17, 2026; page /reading-paths/).
+
+A reading path is one reader question with a short list of our studies that bear on it. Paths are grouped under the
+big questions in site.json research_themes. The data lives in reading-paths.json; build.py renders the page with
+body() and runs check() in --check. Rules (founder, December 17, 2026):
+
+- A path is an editorial reading order, never a chain of proven steps. No arrows, no "next", "then", "builds on",
+  "follow-up", "leads to" or causal "so" (check() refuses them, except in a plain denial such as "not a follow-up").
+  Each step says why its study is in the path, not how it follows the one before. The page carries the note that says
+  so.
+- A step shows its study's finding and "What it doesn't show" from the study's own study.json, so a path never
+  restates a finding in other words.
+- A study that is not published yet shows only while it is booked on the public /releases/ page (title, date and
+  reader question from the booking). Once it is published it shows as a normal step. A step that is neither is left
+  out until it is.
+
+Built to scale to dozens of paths and hundreds of studies without a redesign: the server-rendered page lists every
+path in full (readable without JavaScript, and what translations work from); a small script adds search, big-question
+filters (topics by their short names from research_themes.short, wrapping onto new lines rather than
+scrolling sideways), at most four paths per group until "Show all", and the first five studies of a long path until "Show more".
+
+  python3 tools/reading_paths.py check
+"""
+import datetime as dt, html, json, os, re, sys, tomllib
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+DATA = os.path.join(ROOT, 'reading-paths.json')
+# Sequence or causal wording a path never uses (founder, December 17, 2026). "not a follow-up" style denials pass.
+CHAIN = re.compile(r'(?<!not a )(?<!not an )\b(next|then|builds? on|built on|follow[- ]?ups?|follows? on|leads? to|'
+                   r'therefore|hence|as a result|which means|so)\b', re.I)
+SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+STEPS_SHOWN, PATHS_SHOWN = 5, 4   # what the script shows before "Show more" / "Show all"
+SHORT_MAX = 24   # longest short topic name, so the topic filter stays compact on a phone
+
+
+def load(root=ROOT):
+    return json.load(open(os.path.join(root, 'reading-paths.json'), encoding='utf-8'))
+
+
+def _study(root, slug):
+    p = os.path.join(root, 'studies', slug, 'study.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else None
+
+
+def long_date(d):
+    d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
+    return f'{d:%B} {d.day}, {d.year}'
+
+
+def check_short(rt):
+    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter."""
+    qs, errs = rt.get('questions', []), []
+    for k, v in (rt.get('short') or {}).items():
+        if k.startswith('_'): continue
+        if k not in qs: errs.append(f'research_themes.short: {k!r} is not one of research_themes.questions')
+        if not isinstance(v, str) or not v.strip() or len(v) > SHORT_MAX:
+            errs.append(f'research_themes.short: the name for {k!r} must be 1 to {SHORT_MAX} characters')
+    return errs
+
+
+def check(root=ROOT, themes=None):
+    """Errors in reading-paths.json, as a list of strings (empty when it is fine)."""
+    errs, data = [], load(root)
+    themes = themes if themes is not None else json.load(open(os.path.join(root, 'site.json'), encoding='utf-8')).get(
+        'research_themes', {}).get('questions', [])
+    known = set(os.listdir(os.path.join(root, 'studies'))) if os.path.isdir(os.path.join(root, 'studies')) else set()
+    rel = os.path.join(root, 'distribution', 'releases.toml')
+    if os.path.isfile(rel):
+        known |= {r.get('slug') for r in tomllib.load(open(rel, 'rb')).get('release', [])}
+    seen = set()
+    for p in data.get('paths', []):
+        pid = p.get('id', '')
+        if not SLUG.match(pid): errs.append(f'reading path id {pid!r} must be lowercase letters, digits and hyphens')
+        if pid in seen: errs.append(f'reading path id {pid!r} is used twice')
+        seen.add(pid)
+        for k in ('question', 'group', 'intro'):
+            if not (p.get(k) or '').strip(): errs.append(f'reading path {pid}: {k} is missing')
+        if p.get('group') and p['group'] not in themes:
+            errs.append(f'reading path {pid}: group {p["group"]!r} is not one of site.json research_themes.questions')
+        if not p.get('steps'): errs.append(f'reading path {pid}: no steps')
+        texts = [('intro', p.get('intro', ''))]
+        slugs = []
+        for i, s in enumerate(p.get('steps') or [], 1):
+            if not SLUG.match(s.get('study') or ''): errs.append(f'reading path {pid} step {i}: study must be a slug')
+            if not (s.get('why') or '').strip(): errs.append(f'reading path {pid} step {i}: "why" is missing')
+            texts.append((f'step {i} why', s.get('why', '')))
+            slugs.append(s.get('study'))
+        if len(slugs) != len(set(slugs)): errs.append(f'reading path {pid}: a study appears twice')
+        for i, slug in enumerate(slugs, 1):
+            if slug and SLUG.match(slug) and slug not in known:
+                errs.append(f'reading path {pid} step {i}: {slug!r} is not a study in studies/ or a booking in '
+                            'distribution/releases.toml (a typo, or a renamed study, would hide the step)')
+        for where, t in texts:
+            m = CHAIN.search(t)
+            if m: errs.append(f'reading path {pid} {where}: {m.group(0)!r} reads as a chain of steps; say why the study '
+                              'is in the path instead (founder rule, December 17, 2026)')
+    return errs
+
+
+def steps(root, path, published, booked):
+    """The steps of a path as shown today: published studies in full, booked ones as "Coming", others left out."""
+    out = []
+    for s in path['steps']:
+        slug = s['study']
+        if slug in published:
+            sj = _study(root, slug) or {}
+            out.append({'kind': 'study', 'slug': slug, 'title': published[slug].get('title') or sj.get('title'),
+                        'date': sj.get('date') or published[slug].get('date'), 'finding': sj.get('finding_sentence', ''),
+                        'limit': sj.get('does_not_show', ''), 'why': s['why']})
+        elif slug in booked:
+            b = booked[slug]
+            out.append({'kind': 'coming', 'slug': slug, 'title': b['title'], 'date': b['date'], 'question': b.get('question', ''),
+                        'why': s['why']})
+    return out
+
+
+def visible(root, reg, booked_list):
+    """[(path, steps)] for every path with at least one published step, in file order."""
+    published = {x['slug']: x for x in reg['studies'] if x.get('published')}
+    booked = {b['slug']: b for b in booked_list}
+    out = []
+    for p in load(root).get('paths', []):
+        st = steps(root, p, published, booked)
+        if any(x['kind'] == 'study' for x in st):
+            out.append((p, st))
+    return out
+
+
+def _meta(st):
+    n, pub = len(st), sum(x['kind'] == 'study' for x in st)
+    return f'{n} {"study" if n == 1 else "studies"} · ' + ('all published' if pub == n else f'{pub} published so far')
+
+
+def _step_html(x):
+    e = html.escape
+    if x['kind'] == 'study':
+        return (f'<li><span class="badge b-study">Study</span> <span class="muted">{long_date(x["date"])}</span>\n'
+                f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
+                f'<p class="find">{e(x["finding"])}</p><p class="why"><b>Why it is in this path:</b> {e(x["why"])}</p>'
+                + (f'<p class="lim"><b>What it doesn\'t show:</b> {e(x["limit"])}</p>' if x['limit'] else '') + '</li>')
+    # Booked steps and the published count change with each release, so translations keep them in English
+    # (<!--tr-keep:inline-->, tools/translate/translation.py) instead of going offline until the next review.
+    return (f'<!--tr-keep:inline--><li class="soon"><span class="badge">Coming</span> <span class="muted">Booked for {long_date(x["date"])}</span>\n'
+            f'<span class="pt">{e(x["title"])}</span>\n'
+            + (f'<p class="find">{e(x["question"])}</p>' if x['question'] else '')
+            + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
+
+
+def body(S, root, reg, booked_list, explore_card=''):
+    """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
+    filters and "Show more" for when there are many."""
+    e = html.escape
+    vis = visible(root, reg, booked_list)
+    groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
+    out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
+           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
+           '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
+           'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
+    if not vis:
+        out.append('<p>No reading paths yet.</p></div>')
+        return '\n'.join(out)
+    short = S.get('research_themes', {}).get('short', {})
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}">{e(short.get(g, g))} <b></b></button>' for i, g in enumerate(groups))
+    out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
+               'aria-label="Find a reading path" autocomplete="off"></div>'
+               f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
+               '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
+    out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
+               + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
+    for i, g in enumerate(groups):
+        ps = [(p, st) for p, st in vis if p['group'] == g]
+        out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
+        for p, st in ps:
+            words = ' '.join([p['question'], p['intro']] + [x['title'] for x in st]).lower()
+            out.append(f'<section class="path" id="{e(p["id"])}" data-t="{e(words)}" aria-labelledby="{e(p["id"])}-h">'
+                       f'<h3 id="{e(p["id"])}-h">{e(p["question"])}</h3><p class="intro">{e(p["intro"])}</p>'
+                       '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
+        out.append('</section>')
+    out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
+    out.append(explore_card)  # shared with the research register; empty before the explorer launches
+    out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
+               'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
+               '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
+    out.append('<p class="muted small">Prefer a full list? See the <a href="/research/">research register</a>.</p></div>')
+    out.append(SCRIPT.replace('__STEPS__', str(STEPS_SHOWN)).replace('__PATHS__', str(PATHS_SHOWN)))
+    return '\n'.join(out)
+
+
+# Progressive enhancement: without JavaScript every path shows in full. The script never removes content, it only hides.
+SCRIPT = r'''<script>(function(){var R=document.querySelector('.rp');if(!R)return;
+var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(R.querySelectorAll('.chips button')),
+paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
+F.hidden=false;if(paths.length>8)R.querySelector('.qs').hidden=true;
+paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
+ li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
+ b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');
+ b.addEventListener('click',function(){li.forEach(function(x){x.hidden=false});b.remove()});p.querySelector('ol').after(b)});
+groups.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='more more-p';b.hidden=true;
+ b.addEventListener('click',function(){open[s.dataset.g]=1;run()});s.appendChild(b)});
+function hit(p){var t=q.value.trim().toLowerCase();return(g===''||p.closest('.pgroup').dataset.g===g)&&(!t||p.dataset.t.indexOf(t)>-1)}
+function run(){var t=q.value.trim().toLowerCase(),n=0;
+ chips.forEach(function(c){var k=c.dataset.g,m=paths.filter(function(p){return(k===''||p.closest('.pgroup').dataset.g===k)&&(!t||p.dataset.t.indexOf(t)>-1)}).length;
+  c.querySelector('b').textContent=m;c.setAttribute('aria-pressed',String(k===g))});
+ groups.forEach(function(s){var ps=paths.filter(function(p){return p.closest('.pgroup')===s}),shown=0,lim=(t||g!==''||open[s.dataset.g])?1e9:P,m=0;
+  ps.forEach(function(p){var ok=hit(p);if(ok)m++;p.hidden=!ok||shown>=lim;if(ok&&shown<lim)shown++});
+  s.hidden=m===0;n+=m;var b=s.querySelector('.more-p');b.hidden=m<=shown;b.textContent='Show all '+m+' paths'});
+ R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
+q.addEventListener('input',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
+function reveal(){var h=decodeURIComponent(location.hash.slice(1)),p=h&&document.getElementById(h);
+ if(p&&p.classList.contains('path')&&p.hidden){q.value='';g='';open[p.closest('.pgroup').dataset.g]=1;run();p.scrollIntoView()}}
+run();reveal();addEventListener('hashchange',reveal)})();</script>'''
+
+
+def ld(S, root, reg, booked_list):
+    """An ItemList of the paths, for search engines."""
+    base = S['base_url']
+    return [{'@type': 'ItemList', '@id': base + '/reading-paths/#paths', 'name': 'Reading paths',
+             'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': p['question'], 'url': f'{base}/reading-paths/#{p["id"]}'}
+                                 for i, (p, _) in enumerate(visible(root, reg, booked_list), 1)]}]
+
+
+def main(argv):
+    if argv[1:2] == ['check']:
+        errs = check()
+        for x in errs: print('ERROR:', x)
+        print(f'reading-paths.json: {len(load()["paths"])} paths, {len(errs)} errors')
+        return 1 if errs else 0
+    print(__doc__); return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

@@ -2,21 +2,23 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # Does anyone price in bitcoin?
 
+$50 is a familiar round amount in dollars. In bitcoin it becomes an awkward-looking number, like 0.00052381 BTC. A round bitcoin amount, like 0.001 BTC, looks just as awkward in dollars. Bitcoin's public record keeps every amount its transactions have paid out, whether a payment, change or a move between someone's own wallets. So which unit do the amounts recorded on the network look round in today: dollars or bitcoin?
+
 ## The finding in one sentence
 
-Small bitcoin payments are now more often round in dollars than in bitcoin's main round units, mainly because those round-bitcoin amounts have become much rarer.
+Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.
 
 ## In 30 seconds
 
-Small amounts sent (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.
+Round bitcoin amounts faded: among small amounts recorded (under $100) in simple transactions, the share round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. The decline holds in both checks we set in advance and in one further check (table in "Methods and full results").
 
-Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in "Methods and full results"). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.
+Where small amounts stand, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.
 
-Large amounts sent (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.
+Large amounts recorded (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.
 
 ## What we measured
 
-People tend to pick round numbers in the money they count in. Someone counting in dollars sends $50, which shows up on the chain as an odd amount like 0.00052381 BTC. Someone counting in bitcoin sends a clean 0.001 BTC. So we went through every block in Bitcoin's history and asked, for each output (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in sats: one sat is a hundred-millionth of a bitcoin.
+Amounts set in a currency tend to be round in that currency, which is the trace this study follows. We went through every block in Bitcoin's history and asked, for each output (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in sats: one sat is a hundred-millionth of a bitcoin.
 
 The headline numbers use simple transactions (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in "Methods and full results". Batches can come from any exchange, payment processor or custodial service.
 
@@ -26,19 +28,19 @@ Whether dollars or bitcoin "win" depends on a choice that looks technical: how r
 
 ## The strongest counterargument
 
-What the evidence suggests: among small on-chain outputs, round amounts in bitcoin have become rare, and round amounts in dollars now outnumber the main round-bitcoin measure.
+The evidence suggests that, among small on-chain outputs, round amounts in bitcoin have become rare, and round amounts in dollars now outnumber the main round-bitcoin measure.
 
-What else could explain it: the two measures could be drifting for mechanical reasons, not behavioral ones. Two mechanisms matter most.
+But the two measures could be drifting for mechanical reasons, not behavioral ones. Two mechanisms matter most.
 
 Dollar detection. We value each output at the day's closing price. When bitcoin swings within a day, a payment typed as exactly $50 can land outside our ±1% band and go uncounted. Volatility therefore hides dollar rounding, and it changes from year to year.
 
 The fixed sat step. The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.
 
-What would tell them apart: for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.
+Two checks would tell these apart. For detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.
 
-What the checks found: the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.
+The calm-day check found that the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.
 
-What remains unresolved: how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.
+What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.
 
 ## What it means
 
