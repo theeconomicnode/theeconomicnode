@@ -4,7 +4,7 @@ postqueue.py: loads and checks the distribution post queue (distribution/queue/<
 Standard library only, so the pull-request check needs no installs. See distribution/queue/README.md for the format
 and distribution/PLAYBOOK.md for the rules these checks enforce.
 """
-import datetime as dt, json, os, re, struct, tomllib, unicodedata
+import datetime as dt, json, os, re, struct, sys, tomllib, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
@@ -105,6 +105,12 @@ CAUTION = [
     (r'(?<![!=])!(?![=\[(])', 'no exclamation marks (VOICE.md)'),
     (r'\bdebunk(?:s|ed|ing)?\b', 'we describe what the evidence shows; we do not debunk (VOICE.md)'),
 ]
+try:   # the evidence-boundary list (VOICE.md section 5, founder, December 18, 2026), shared with build.py --check
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    from evidence_words import RULES as _EVIDENCE_RULES
+    CAUTION += [(p, f'evidence boundary (VOICE.md section 5): say {w}') for p, w in _EVIDENCE_RULES]
+except ImportError:
+    pass
 ADDRESS_RE = re.compile(r'\b(?:bc1|tb1)[02-9ac-hj-np-z]{8,87}\b|\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b', re.I)
 HEX64_RE = re.compile(r'\b[0-9a-fA-F]{64}\b')
 IPV4_RE = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}\b')
