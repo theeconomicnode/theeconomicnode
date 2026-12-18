@@ -475,7 +475,7 @@
   {
    "kind": "text",
    "en": "But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
-   "tr": "但其他因素也可能产生同样的结果。矿工或矿池扣留空间，同样可能抬高手续费，并首先冲击费率最低的交易。某种同时推动挖矿和需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。"
+   "tr": "但其他因素也可能产生同样的结果。矿工或矿池扣留空间，同样可能抬高手续费，并首先冲击费率最低的交易。某种同时影响挖矿和交易需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。"
   },
   {
    "kind": "text",
@@ -675,7 +675,7 @@
   {
    "kind": "text",
    "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
-   "tr": "基于截至高度 979,892 的每个区块的逐区块统计（getblockstats 手续费费率百分位数，由 Bitcoin Core 按区块权重计算、不含 coinbase；区块权重；coinbase 标签），我们构建完整的 2,016 个区块的难度周期：供给 = 2,015 个间隔 ÷ 以天计的时间戳跨度（每日区块数）；手续费费率 q = 周期内各区块第 q 百分位手续费费率的中位数（q = 10, 50, 90）。对相邻周期，用 OLS 估计 Δlog 手续费<sub>q</sub> = a + b·Δlog(区块数/天) + c·(BTC 价格对数收益)，2016–2024 年（241 对）。P020 方案在对同一批数据进行三轮探索后冻结，正式分析仍使用这批历史数据，设定了四个假设及其判定规则；区间为循环移动块 bootstrap（每块 8 对，重抽样 2,000 次，百分位法）。结果：H1 中位手续费费率的回归斜率 -2.89（95%：-3.62 至 -1.82；门槛：上界 &lt; −0.5）：<b>得到支持</b>。H1b p10 − p90 斜率 -4.10（-5.11 至 -2.53）：<b>得到支持</b>。H2 较满周期组的斜率减去较空周期组的斜率，所得差值占 |中位手续费费率的回归斜率| 的比例 -49%（-144% 至 +14%）：<b>仍未解决</b>。H3 HHI 上升一个四分位距时斜率的变化，占 |斜率| 的比例：集中度下界情景 +44%（-13% 至 +148%），仍未解决；集中度上界情景 +28%（+12% 至 +199%），方向相反；总体<b>仍未解决</b>。2025–26 年（手续费下限，描述性，26 对）：中位手续费费率的回归斜率 +0.00。"
+   "tr": "基于截至高度 979,892 的每个区块的逐区块统计（getblockstats 手续费费率百分位数，由 Bitcoin Core 按区块权重计算、不含 coinbase；区块权重；coinbase 标签），我们构建完整的 2,016 个区块的难度周期：供给 = 2,015 个间隔 ÷ 以天计的时间戳跨度（每日区块数）；手续费费率 q = 周期内各区块第 q 百分位手续费费率的中位数（q = 10, 50, 90）。对相邻周期，用 OLS 估计 Δlog 手续费费率<sub>q</sub> = a + b·Δlog(区块数/天) + c·(BTC 价格对数收益)，2016–2024 年（241 对）。P020 方案设定了四个假设及其判定规则；该方案在对同一批数据进行三轮探索后冻结，正式分析仍使用这批历史数据；区间为循环移动块 bootstrap（每块 8 对，重抽样 2,000 次，百分位法）。结果：H1 中位手续费费率的回归斜率 -2.89（95%：-3.62 至 -1.82；门槛：上界 &lt; −0.5）：<b>得到支持</b>。H1b p10 − p90 斜率 -4.10（-5.11 至 -2.53）：<b>得到支持</b>。H2 较满周期组的斜率减去较空周期组的斜率，所得差值占 |中位手续费费率的回归斜率| 的比例 -49%（-144% 至 +14%）：<b>仍未解决</b>。H3 HHI 上升一个四分位距时斜率的变化，占 |斜率| 的比例：集中度下界情景 +44%（-13% 至 +148%），仍未解决；集中度上界情景 +28%（+12% 至 +199%），方向相反；总体<b>仍未解决</b>。2025–26 年（手续费下限，描述性，26 对）：中位手续费费率的回归斜率 +0.00。"
   },
   {
    "kind": "text",
@@ -700,7 +700,7 @@
   {
    "kind": "text",
    "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
-   "tr": "<b>非盲测，也非留出数据：</b>H1、H1b、满载划分以及两种集中度交互项的点估计，都已在同一批区块上的第 3 次探索会话中看到。运行中新出现的是 bootstrap 区间、固定的满载划分、低费率端与高费率端斜率之差的区间，以及满载程度对斜率的相对影响区间，以及各项敏感性分析。这些是对已探索过的数据进行的预先设定检验，不是使用留出数据的确认。唯一的样本外检验是计划中的 2027 年检验。其单年运行脚本、对合格样本量的最低要求和解读规则，将在检查任何 2027 年周期之前完成版本化、测试并加盖时间戳；按现有写法，冻结的脚本无法对单年数据运行检验。"
+   "tr": "<b>非盲测，也非留出数据：</b>H1、H1b、满载划分以及两种集中度交互项的点估计，都已在同一批区块上的第 3 次探索会话中看到。运行中新出现的是 bootstrap 区间、固定的满载划分、低费率端与高费率端斜率之差的区间、较满组与较空组的斜率之差占中位手续费费率回归斜率绝对值之比的区间，以及各项敏感性分析。这些是对已探索过的数据进行的预先设定检验，不是使用留出数据的确认。唯一的样本外检验是计划中的 2027 年检验。其单年运行脚本、对合格样本量的最低要求和解读规则，将在检查任何 2027 年周期之前完成版本化、测试并加盖时间戳；按现有写法，冻结的脚本无法对单年数据运行检验。"
   },
   {
    "kind": "text",
@@ -760,7 +760,7 @@
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Classification · <b>Unresolved</b></span><br>Fuller minus slacker periods&#x27; slope as a share of the median slope: -49% (-144% to +14%).",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 分类 · <b>仍未解决</b></span><br>较满周期组的斜率减去较空周期组的斜率，以中位手续费费率的回归斜率为基准表示：-49%（-144% 至 +14%）。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 分类 · <b>仍未解决</b></span><br>较满周期组的斜率减去较空周期组的斜率，所得差值占中位手续费费率回归斜率绝对值的比例：-49%（-144% 至 +14%）。"
   },
   {
    "kind": "text",
@@ -805,7 +805,7 @@
   {
    "kind": "text",
    "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
-   "tr": "H1b：p10 斜率减 p90 斜率。上界 &lt; 0 则得到支持；下界 &gt; 0 则被否定"
+   "tr": "H1b：p10 斜率减 p90 斜率。上界 &lt; 0 则得到支持；下界 &gt; 0 则判为“结果与假设相矛盾”"
   },
   {
    "kind": "text",
@@ -925,7 +925,7 @@
   {
    "kind": "text",
    "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from roughly week-long episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 (equivalent to an elasticity of about 0.35) is steeper than that range, measured over every difficulty period of nine years rather than two episodes, and with the cheap and dear ends measured separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
-   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin（2018）</a>把 2017年八月和11月的出块率下降作为自然实验，根据大约为期一周的事件，估计比特币交易需求弹性约为 0.4–0.7；反过来看，这相当于容量每变化 1%，手续费反应约 1.4–2.5%。我们的中位手续费费率的回归斜率 2.9（相当于约 0.35 的弹性）比这一范围更陡，是在九年的每个难度周期而不是两次事件上测量的，并且分别测量了便宜一端和昂贵一端。<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown、Chiu 和 Koeppl（加拿大银行，2022）</a>利用 2016–2021 年的数据，估计每日手续费费率与拥堵程度、价格和 SegWit 采用率的关系，发现有效区块大小每增加 1%，手续费约低 7.7%；这是容量的长期变化，而不是我们使用的区块到达的短期波动，手续费衡量方式也不同（美元/KB）。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar 和 Parlour</a> 展示了在交易等待时区块部分空置、优先级违规，以及随矿池集中度上升的手续费价差和“超额手续费”，并对矿工延迟低手续费交易进行了建模；他们没有估计手续费如何对区块供给作出反应。我们检验了他们机制的一个预测，即矿池越集中，手续费对区块供给变化的反应就越强；这项检验未得出定论。这不是对供给与手续费关系的首次估计。"
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin（2018）</a>把 2017年八月和11月的出块率下降作为自然实验，根据大约为期一周的事件，估计比特币交易需求弹性约为 0.4–0.7；反过来看，这相当于容量每变化 1%，手续费反应约 1.4–2.5%。我们的中位手续费费率的回归斜率 2.9（相当于约 0.35 的弹性）比这一范围更陡，是在九年的每个难度周期而不是两次事件上测量的，并且分别测量了便宜一端和昂贵一端。<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown、Chiu 和 Koeppl（加拿大银行，2022）</a>利用 2016–2021 年的数据，估计每日手续费费率与拥堵程度、价格和 SegWit 采用率的关系，发现有效区块大小每增加 1%，手续费约低 7.7%；这是容量的长期变化，而不是我们使用的区块到达的短期波动，手续费衡量方式也不同（美元/KB）。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar 和 Parlour</a> 展示了在交易等待时区块部分空置、交易纳入顺序偏离优先级的情况，以及随矿池集中度上升的手续费价差和“超额手续费”，并对矿工延迟低手续费交易进行了建模；他们没有估计手续费如何对区块供给作出反应。我们检验了他们机制的一个预测，即矿池越集中，手续费对区块供给变化的反应就越强；这项检验未得出定论。这不是对供给与手续费关系的首次估计。"
   },
   {
    "kind": "text",
@@ -1155,7 +1155,7 @@
   {
    "kind": "text",
    "en": "The article was rewritten in the house voice: a new opening, a finding that carries the headline number, the limits as a short list, and the counterargument as plain prose. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
-   "tr": "文章按照本站的行文风格重写：新的开头、承载标题数字的发现、以简短列表呈现的局限，以及以平实文字写成的反驳意见。<span class=\"muted\">原因：行文风格与写作指南（2026年12月17日）：先提出问题，再给出答案，最后说明我们如何知道。</span>"
+   "tr": "文章按照本站的行文风格重写：新的开头、载有核心数字的发现、以简短列表呈现的局限，以及以平实文字写成的反驳意见。<span class=\"muted\">原因：行文风格与写作指南（2026年12月17日）：先提出问题，再给出答案，最后说明我们如何知道。</span>"
   },
   {
    "kind": "text",

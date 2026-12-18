@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.",
-   "tr": "Em 2016–2024, as taxas por byte subiram com blocos mais espaçados e caíram com blocos mais frequentes, mais na faixa barata. Ocupação e concentração: em aberto."
+   "tr": "2016–2024: as taxas por byte do Bitcoin subiram com blocos mais espaçados e caíram com mais frequentes, mais na ponta barata. Ocupação e pools: em aberto."
   },
   {
    "kind": "text",
@@ -40,7 +40,7 @@
   {
    "kind": "text",
    "en": "<b>From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.</b>",
-   "tr": "<b>De 2016 a 2024, quando os blocos vieram 10% mais devagar, a taxa por byte típica ficou cerca de 36% mais alta, e as transações mais baratas foram as que mais variaram.</b>"
+   "tr": "<b>De 2016 a 2024, quando os blocos vieram 10% mais devagar, a taxa por byte típica ficou cerca de 36% mais alta, e as taxas por byte das transações mais baratas foram as que mais variaram.</b>"
   },
   {
    "kind": "attr",
@@ -480,7 +480,7 @@
   {
    "kind": "text",
    "en": "Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.",
-   "tr": "Separá-las exigiria dois tipos de evidência: se as taxas sobem enquanto os blocos ficam parcialmente vazios com transações esperando, algo que este estudo não testou, e se o efeito cresce com a concentração dos pools. Nosso teste de concentração ficou sem resolução, e uma verificação extra que levou em conta a passagem do tempo apontou no sentido contrário ao da restrição. Assim, a pergunta em aberto é se algum minerador restringiu o espaço, e por quê."
+   "tr": "Distinguir essas explicações exigiria dois tipos de evidência: se as taxas sobem enquanto os blocos ficam parcialmente vazios com transações esperando, algo que este estudo não testou, e se o efeito cresce com a concentração dos pools. Nosso teste de concentração ficou sem resolução, e uma verificação extra que levou em conta a passagem do tempo apontou no sentido contrário ao da restrição. Assim, a pergunta em aberto é se algum minerador restringiu o espaço, e por quê."
   },
   {
    "kind": "text",
@@ -675,7 +675,7 @@
   {
    "kind": "text",
    "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
-   "tr": "A partir de estatísticas por bloco de cada bloco até a altura 979.892 (percentis da taxa por byte do getblockstats, que o Bitcoin Core calcula sobre o peso do bloco excluindo a coinbase; peso do bloco; tag da coinbase), construímos períodos de dificuldade completos de 2.016 blocos: oferta = 2.015 intervalos ÷ duração entre carimbos de tempo em dias (blocos por dia); taxa por byte q = mediana, entre os blocos do período, do percentil q da taxa por byte de cada bloco (q = 10, 50, 90). Para períodos consecutivos, Δlog taxa por byte<sub>q</sub> = a + b·Δlog(blocos/dia) + c·(retorno logarítmico do preço do BTC) por MQO, 2016–2024 (241 pares). O protocolo P020, uma análise dos mesmos dados históricos que foi congelada após três sessões de exploração desses dados, define quatro hipóteses com regras de decisão; os intervalos são bootstrap circular por blocos móveis (blocos de 8 pares, 2.000 reamostragens, percentil). Resultados: H1 inclinação da mediana -2,89 (95%: de -3,62 a -1,82; limiar: limite superior &lt; −0,5): <b>sustentada</b>. H1b inclinação p10 − p90 -4,10 (de -5,11 a -2,53): <b>sustentada</b>. H2 diferença por ocupação como fração de |inclinação| -49% (de -144% a +14%): <b>em aberto</b>. H3 interação da concentração ao longo do intervalo interquartil do HHI, fração de |inclinação|: limite inferior +44% (de -13% a +148%), em aberto; limite superior +28% (de +12% a +199%), direção oposta; no conjunto, <b>em aberto</b>. 2025–26 (piso de taxas, descritivo, 26 pares): inclinação da mediana +0,00."
+   "tr": "A partir de estatísticas por bloco de cada bloco até a altura 979.892 (percentis da taxa por byte do getblockstats, que o Bitcoin Core calcula sobre o peso do bloco excluindo a coinbase; peso do bloco; tag da coinbase), construímos períodos de dificuldade completos de 2.016 blocos: oferta = 2.015 intervalos ÷ tempo total decorrido no período, em dias, segundo os carimbos de tempo dos blocos (blocos por dia); taxa por byte q = mediana, entre os blocos do período, do percentil q da taxa por byte de cada bloco (q = 10, 50, 90). Para períodos consecutivos, Δlog taxa por byte<sub>q</sub> = a + b·Δlog(blocos/dia) + c·(retorno logarítmico do preço do BTC) por MQO, 2016–2024 (241 pares). O protocolo P020, uma análise dos mesmos dados históricos que foi congelada após três sessões de exploração desses dados, define quatro hipóteses com regras de decisão; os intervalos são bootstrap circular por blocos móveis (blocos de 8 pares, 2.000 reamostragens, percentil). Resultados: H1 inclinação da mediana -2,89 (95%: de -3,62 a -1,82; limiar: limite superior &lt; −0,5): <b>sustentada</b>. H1b inclinação p10 − p90 -4,10 (de -5,11 a -2,53): <b>sustentada</b>. H2 diferença por ocupação como fração de |inclinação| -49% (de -144% a +14%): <b>em aberto</b>. H3 interação da concentração ao longo do intervalo interquartil do HHI, fração de |inclinação|: limite inferior +44% (de -13% a +148%), em aberto; limite superior +28% (de +12% a +199%), direção oposta; no conjunto, <b>em aberto</b>. 2025–26 (piso de taxas, descritivo, 26 pares): inclinação da mediana +0,00."
   },
   {
    "kind": "text",
@@ -865,7 +865,7 @@
   {
    "kind": "text",
    "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
-   "tr": "<b>Ocupação com 3.990.000 WU:</b> +31% (de -16% a +114%), classe \"sem diferença material\". O sinal se inverte em relação à definição principal; isso não mostra que não haja diferença."
+   "tr": "<b>Ocupação com limiar de 3.990.000 WU para definir um bloco cheio:</b> +31% (de -16% a +114%), classe \"sem diferença material\". O sinal se inverte em relação à definição principal; isso não mostra que não haja diferença."
   },
   {
    "kind": "text",
@@ -910,12 +910,12 @@
   {
    "kind": "text",
    "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
-   "tr": "<b>Concentração:</b> índice de Herfindahl sobre os blocos do período por pool atribuído, a partir de tags da coinbase escritas pelos próprios pools e cruzadas com uma lista de pools registrada em um commit antes de qualquer resultado sobre taxas. Limite inferior: cada bloco sem tag ou sem correspondência é um minerador separado; limite superior: todos eles são um único minerador à parte. São cenários de atribuição condicionais, não limites da concentração verdadeira: atribuir os blocos sem tag ao maior pool conhecido daria um número mais alto, e nenhum dos dois trata tags erradas nem pools sob controle comum. Os nomes dos pools não são publicados."
+   "tr": "<b>Concentração:</b> índice de Herfindahl sobre os blocos do período por pool atribuído, a partir de tags da coinbase escritas pelos próprios pools e cruzadas com uma lista de pools registrada em um commit antes de qualquer resultado sobre taxas. Limite inferior: cada bloco sem tag ou sem correspondência é atribuído a um minerador distinto; limite superior: todos esses blocos são atribuídos a um único minerador à parte. São cenários de atribuição condicionais, não limites da concentração verdadeira: atribuir os blocos sem tag ao maior pool conhecido daria um número mais alto, e nenhum dos dois trata tags erradas nem pools sob controle comum. Os nomes dos pools não são publicados."
   },
   {
    "kind": "text",
    "en": "<b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.",
-   "tr": "<b>Excluído da interpretação:</b> o peso de bloco usado por dia como medida de oferta (por refletir a demanda, não é informativo como medida de oferta), registrado na exploração."
+   "tr": "<b>Excluído da interpretação:</b> o peso efetivamente ocupado nos blocos por dia como medida de oferta (por depender da demanda, não é informativo), registrado na exploração."
   },
   {
    "kind": "text",
