@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "交易形态是一种结构类别，而不是对其用途的标注。一笔简单交易可能承载一次支付、一次提现或一次自我转账。一笔批量交易可能来自任何交易所、支付处理商或托管服务。按形态划分可以缩小各组所含实际活动的范围，但不能据此确定单笔交易的目的。"
+   "tr": "交易形态是一种结构类别，而不是对这笔交易实际是什么活动的标注。一笔简单交易可能承载一次支付、一次提现或一次自我转账。一笔批量交易可能来自任何交易所、支付处理商或托管服务。按形态划分可以缩小各组所含实际活动的范围，但不能据此确定单笔交易的目的。"
   },
   {
    "kind": "text",
@@ -140,12 +140,12 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "链上分析工作长期以来使用经验法则来猜测哪个输出是找零。最早的比特币支付研究之一，<a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn 及其同事（2013）</a>，使用了一种基于从未出现过的地址的规则。另一条被广泛描述的规则假定金额为整额的输出是支付、金额不为整额的输出是找零（<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>）。"
+   "tr": "链上分析工作长期以来使用经验法则来猜测哪个输出是找零。最早的比特币支付研究之一，<a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn 及其同事（2013）</a>，使用了一种基于从未出现过的地址的规则。另一条被广泛描述的规则假定金额为整额的那部分是支付、金额不为整额的那部分是找零（<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>）。"
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能使用按金额是否为整额来挑选支付的规则；否则规则本身就会决定结果。因此，该研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而数据无法把它分离出来。"
+   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能使用按金额是否为整额来判定哪个输出代表支付的规则；否则规则本身就会决定结果。因此，该研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而数据无法把它分离出来。"
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "上表来自该研究公布的数据文件 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0），该文件按 UTC 日、交易形态和美元金额档统计输出数量。下面的脚本只使用 Python 标准库，输出每种形态在全部输出中的份额，以及每种形态的输出中恰好为10,000 sats整数倍的份额："
+   "tr": "上表来自该研究公布的数据文件 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0），该文件按 UTC 日、交易形态和美元金额档统计输出数量。下面的脚本只使用 Python 标准库，输出来自每种形态交易的输出占全部输出的份额，以及每种形态交易的输出中恰好为10,000 sats整数倍的份额："
   },
   {
    "kind": "text",
