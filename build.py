@@ -82,7 +82,6 @@ def subs(text):
                 .replace('{{home_signup}}', home_signup())
                 .replace('{{studies_published}}', studies_published())
                 .replace('{{trust_summary}}', trust_summary())
-                .replace('{{trust_record}}', trust_record())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
                 .replace('{{territories}}', territories_html())
                 .replace('{{subscribe_form}}', subscribe_form())
@@ -353,30 +352,6 @@ def trust_summary():
     elif not h: b = ', and so far every study has tested its rules on data we had already explored'
     else: b = f', and {_n(len(h))} of our {_n(n)} studies tested {"its" if len(h) == 1 else "their"} rules on held-out data'
     return a + b + ' (<a href="/about/#check">the record for each study</a>).'
-
-def trust_record():
-    """About, "How to check us": for each published study, how its tests were fixed, whether the test used held-out data
-    and which reviews it received, generated from the records (see study_trust)."""
-    e = html.escape; out = []
-    for r in (study_trust(x) for x in published_studies()):
-        link = f'<a href="/research/{e(r["slug"])}/materials/#protocol">{e(r["title"])}</a>'
-        stamp = {'before': 'protocol timestamped on Bitcoin before the run',
-                 'after': ('protocol frozen by a dated commit in our internal record, which outsiders cannot check; its Bitcoin '
-                           'timestamp was made after the run, so it proves only that the protocol existed by then'
-                           + (' (proof still being confirmed)' if r['pending'] else '')),
-                 'during': 'protocol timestamped on Bitcoin while the run was still collecting data',
-                 'unknown': 'protocol frozen by a dated internal commit; whether its Bitcoin timestamp came before the run is not established',
-                 'unrecorded': 'no entry in our public timestamp record'}[r['stamp']]
-        held = {True: 'its test used held-out data', False: 'its test used data we had already explored',
-                None: 'whether its test used held-out data is not recorded'}[r['held_out'] if isinstance(r['held_out'], bool) or r['held_out'] is None else True]
-        if isinstance(r['held_out'], str): held = 'held-out data: ' + e(r['held_out'])
-        dev = len(r['families'])  # model families counted from the record; the names stay in each study's materials (founder, Dec 13, 2026)
-        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} '
-              f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
-        rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
-        out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
-    return ('<!--tr-keep--><ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
-            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p><!--/tr-keep-->') if out else ''
 
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
