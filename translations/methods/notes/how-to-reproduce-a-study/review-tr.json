@@ -1,101 +1,73 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "tr",
- "translation_sha256": "bf07fb5a39e971751fb7ddfb1d6ae0de04faf972ab29c59ceebf48246d1e2838",
+ "translation_sha256": "c548d53821b877b3ca85af5da7dd7e47648c58aa13858157c1e776a829dd6dc9",
  "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32826,
- "tokens_in": 8059,
- "tokens_out": 4401,
- "cost_usd": 0.0301,
+ "bytes_sent": 32988,
+ "tokens_in": 8096,
+ "tokens_out": 2555,
+ "cost_usd": 0.0209,
  "usage": {
-  "prompt_tokens": 8059,
-  "completion_tokens": 4401,
-  "total_tokens": 12460,
+  "prompt_tokens": 8096,
+  "completion_tokens": 2555,
+  "total_tokens": 10651,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3221,
+   "reasoning_tokens": 1978,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation makes a daily price series sound like a one-day series, blurs the distinction between reproduction and independent replication, and obscures which code the protocol fixed before confirmation.",
+ "verdict": "Only after the fixes below. The description broadens a statement about the study’s numbers into one about trusting the authors generally, and the instructions need to distinguish more clearly how the published files are used and what the fingerprint example refers to.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Körü körüne güvenmeyin” tells readers not to trust the numbers blindly. The English instead says they do not have to rely on trust and introduces a guide, rather than issuing the commands “yeniden oluşturup karşılaştırın.”",
-   "fix": "Rakamlarımızın doğruluğu konusunda yalnızca bizim sözümüze güvenmek zorunda değilsiniz: bu not, bir Bitcoin çalışmasının her tablosunu ve grafiğini yayımlanmış veri ve koddan nasıl yeniden oluşturup yayımlananlarla karşılaştırabileceğinizi gösterir."
+   "problem": "“Sözümüze güvenmek zorunda değilsiniz” changes “our numbers” to the authors’ word in general. The subject of “anlatır” is also unclear after the colon.",
+   "fix": "Rakamlarımızın doğruluğunu yalnızca bizim sözümüze dayanarak kabul etmek zorunda değilsiniz. Bu not, bir Bitcoin çalışmasının her tablosunu ve grafiğini, çalışmanın yayımlanmış verileri ve koduyla nasıl yeniden oluşturup yayımlananlarla karşılaştıracağınızı anlatır."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 12,
-   "problem": "“Çoğaltma” suggests copying rather than independently rebuilding the data. “Bize nasıl göndereceğinizi” also leaves unclear that what readers can submit is an independent replication.",
-   "fix": "<b>Bağımsız yineleme (replikasyon):</b> başka biri veriyi kendi koduyla blokzincirden yeniden oluşturur ve aynı sonuca ulaşır. Bu, en güçlü kontroldür ve yalnızca proje dışından bir araştırmacı tarafından yapılabilir. <a href=\"/challenge/\">İtiraz sayfamız</a>, bağımsız yineleme çalışmanızı bize nasıl iletebileceğinizi açıklar."
+   "segment": 5,
+   "problem": "“Körü körüne güvenmeniz” adds a judgment about blind trust. The English simply says readers need not accept the numbers without verifying them.",
+   "fix": "Rakamlarımızı doğrulamadan kabul etmek zorunda değilsiniz."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 15,
-   "problem": "“3. katmanın altında” can direct readers below Layer 3 rather than to the Layer 3 section itself.",
-   "fix": "Her çalışmanın materyalleri kendi sayfasındaki 3. katman bölümünde yayımlanır:"
+   "segment": 18,
+   "problem": "“Yayımlanmış dosyalara karşı çalıştırıldığında” is a literal rendering of “run against” that reads as running the script in opposition to the files rather than using them.",
+   "fix": "Betik, yayımlanmış dosyalarla çalıştırıldığında şunu yazdırır:"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 23,
-   "problem": "In “kodun aynısı olan çalışmanın test betiğini,” the modifier can attach to “çalışmanın,” making the study itself sound identical to the code. The English says it is the test script that is the same code fixed by the protocol.",
-   "fix": "Yeniden oluşturma betiği, çalışmanın test betiğini günlük tablo üzerinde çalıştırır. Bu test betiği, doğrulama amacıyla çalıştırılmadan önce protokolde sabitlenen kodun aynısıdır. Yeniden oluşturma betiği daha sonra sonuçlardan sayfadaki tabloları ve grafikleri oluşturur."
+   "segment": 21,
+   "problem": "“Dış fiyat dosyaları” can be read as files of foreign-market prices. “Outside” describes the source of the files, not the market the prices come from.",
+   "fix": "dış kaynaklardan alınan ve çalışmada kullanılan fiyat dosyalarının"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Testlerimize neden zaman damgası vuruyoruz” replaces the English reference to the project's own page. The glossary requires retaining the English reference and adding the translation in square brackets.",
-   "fix": "(<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [testlerimize neden zaman damgası vuruyoruz])"
-  },
-  {
-   "id": "F6",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“Bir günlük en yüksek ve en düşük fiyat serisi” can mean a price series covering one day. The check requires a series containing each day's high and low prices.",
-   "fix": "Sakin gün kontrolü, yeniden dağıtma hakkımızın bulunmadığı, günlük en yüksek ve en düşük fiyatları içeren bir seriye ihtiyaç duyar."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“Çoğaltma ve tartışma” obscures what is needed to address the stated limitation: independent replication, not copying, and a reasoned argument, not just discussion.",
-   "fix": "Bunlar için bağımsız yineleme ve gerekçeli bir tartışma gerekir; ikisini de memnuniyetle karşılarız."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“Her yayımla birlikte” reads as a timing statement about each act of publication. The English says the note is listed alongside all the other publications.",
-   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 43,
-   "problem": "The citation leaves out the bracketed Turkish title required for the project's own pages and leaves the publication type “Methods note” in English instead of using the fixed label “Yöntem notu.”",
-   "fix": "The Economic Node (2026). Check our results yourself, on your own computer [Sonuçlarımızı kendi bilgisayarınızda kendiniz kontrol edin]. Yöntem notu. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+   "segment": 21,
+   "problem": "“Tek bir sayı” refers to any number, whereas “a single count” specifically refers to a count recorded in the daily table.",
+   "fix": "Tablodaki tek bir sayım değeri değişmiş olsaydı, parmak izi tamamen farklı olurdu."
   }
  ],
  "could_not_verify": [
-  "The script and sample output introduced in segments 17–18 were not included, so their preservation in the translation could not be checked."
+  "The script and its printed output introduced in segments 17–18 were not included in the supplied material."
  ],
  "responses": {}
 }
