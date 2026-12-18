@@ -1,73 +1,80 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "es",
- "translation_sha256": "31e4284dfd1b94cf88f3e6eccef38748b5d30915d084bb73ad844d8aa969e61d",
+ "translation_sha256": "505dce73e1e047c5c838a9d86b43fde442bc29c214628067f7cbb5cc248318a8",
  "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34777,
- "tokens_in": 8419,
- "tokens_out": 3687,
- "cost_usd": 0.0269,
+ "bytes_sent": 34854,
+ "tokens_in": 8437,
+ "tokens_out": 2923,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 8419,
-  "completion_tokens": 3687,
-  "total_tokens": 12106,
+  "prompt_tokens": 8437,
+  "completion_tokens": 2923,
+  "total_tokens": 11360,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3119,
+   "reasoning_tokens": 2322,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits the scope of the measures, and several passages need to be clearer about what the blockchain records and what cannot be inferred from it.",
+ "verdict": "Only after the fixes below. The description omits how the project’s own studies handle the patterns, and several passages need clearer wording to preserve the distinction between what the chain records and what can be inferred from it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "\"cómo sesgan las medidas\" omits that these are measures of Bitcoin and narrows \"distort\" to bias.",
-   "fix": "cómo distorsionan las mediciones sobre Bitcoin"
+   "problem": "“Cómo se tratan” omits “our studies,” turning a specific description of the project's methods into a generic statement about how the patterns are handled.",
+   "fix": "cómo los tratan nuestros estudios."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "\"una moneda de 100 000 sats\" reads like a coin denomination. The example is about spending an existing output worth 100 000 sats in full and returning the remainder as change.",
-   "fix": "Para pagar 30 000 sats gastando una salida anterior de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma."
+   "segment": 9,
+   "problem": "“Si cambiaron de manos bienes o servicios” reads as a change of ownership, even for services. The English also covers whether any service was provided.",
+   "fix": "ni si se transfirió algún bien o se prestó algún servicio."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 13,
-   "problem": "\"muchas monedas pequeñas\" can suggest small-denomination coins rather than the separate low-value outputs that become inputs in the consolidation.",
-   "fix": "Una billetera con muchas salidas de bajo importe puede combinarlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas."
+   "segment": 26,
+   "problem": "“No una etiqueta de lo que fue” is an opaque calque. The contrast is between classifying a transaction by its structure and labeling the activity it represents.",
+   "fix": "La forma de una transacción es una clase estructural, no una etiqueta que indique qué actividad representa."
   },
   {
    "id": "F4",
-   "severity": "major",
+   "severity": "critical",
    "segment": 26,
-   "problem": "\"La forma acota la mezcla\" leaves it unclear what is being narrowed. The point is that classifying by shape narrows the mix of activities represented without identifying the purpose of any individual transaction.",
-   "fix": "Clasificar las transacciones por su forma acota la mezcla de tipos de actividad representados, pero no permite identificar la finalidad de una transacción."
+   "problem": "“No identifica el propósito de cada transacción” can be read as saying that shape identifies the purpose of some transactions, just not all of them. The English says that shape does not identify purpose.",
+   "fix": "No permite identificar el propósito de una transacción."
   },
   {
    "id": "F5",
    "severity": "major",
+   "segment": 28,
+   "problem": "“Importe irregular” can mean an anomalous or suspicious amount. Here “odd amount” means an amount that is not round.",
+   "fix": "supone que el importe redondo corresponde al pago y que el importe no redondo corresponde al cambio"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
    "segment": 29,
-   "problem": "\"los datos no pueden separarlo\" leaves the referent unclear. The limitation is that the data cannot distinguish change outputs from other outputs.",
-   "fix": "y que los datos no permiten distinguir las salidas de cambio de las demás."
+   "problem": "“Elige el pago por lo redondo que es” makes it sound as though the rule selects a known payment based on how round the payment itself is. The rule uses the roundness of an output’s amount to decide which output to treat as a payment.",
+   "fix": "no puede usar una regla que decide qué salida tratar como pago según lo redondo que sea su importe"
   }
  ],
  "could_not_verify": [
-  "The annual table's data rows and the Python script described in segments 37–38 were not supplied, so their translations could not be checked."
+  "The table’s data rows and the Python script itself were not included in the supplied segments."
  ],
  "responses": {}
 }

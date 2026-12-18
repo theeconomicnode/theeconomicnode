@@ -1,24 +1,26 @@
 # Translation review: /es/methods/notes/when-a-transaction-is-not-a-payment/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `31e4284dfd1b94cf88f3e6eccef38748b5d30915d084bb73ad844d8aa969e61d`; 8419 tokens in, 3687 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `505dce73e1e047c5c838a9d86b43fde442bc29c214628067f7cbb5cc248318a8`; 8437 tokens in, 2923 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description omits the scope of the measures, and several passages need to be clearer about what the blockchain records and what cannot be inferred from it.
+Only after the fixes below. The description omits how the project’s own studies handle the patterns, and several passages need clearer wording to preserve the distinction between what the chain records and what can be inferred from it.
 
 ## Findings
 
-- **F1** (major, segment 2): "cómo sesgan las medidas" omits that these are measures of Bitcoin and narrows "distort" to bias.  
-  Proposed fix: cómo distorsionan las mediciones sobre Bitcoin
-- **F2** (major, segment 11): "una moneda de 100 000 sats" reads like a coin denomination. The example is about spending an existing output worth 100 000 sats in full and returning the remainder as change.  
-  Proposed fix: Para pagar 30 000 sats gastando una salida anterior de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma.
-- **F3** (major, segment 13): "muchas monedas pequeñas" can suggest small-denomination coins rather than the separate low-value outputs that become inputs in the consolidation.  
-  Proposed fix: Una billetera con muchas salidas de bajo importe puede combinarlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas.
-- **F4** (major, segment 26): "La forma acota la mezcla" leaves it unclear what is being narrowed. The point is that classifying by shape narrows the mix of activities represented without identifying the purpose of any individual transaction.  
-  Proposed fix: Clasificar las transacciones por su forma acota la mezcla de tipos de actividad representados, pero no permite identificar la finalidad de una transacción.
-- **F5** (major, segment 29): "los datos no pueden separarlo" leaves the referent unclear. The limitation is that the data cannot distinguish change outputs from other outputs.  
-  Proposed fix: y que los datos no permiten distinguir las salidas de cambio de las demás.
+- **F1** (major, segment 2): “Cómo se tratan” omits “our studies,” turning a specific description of the project's methods into a generic statement about how the patterns are handled.  
+  Proposed fix: cómo los tratan nuestros estudios.
+- **F2** (major, segment 9): “Si cambiaron de manos bienes o servicios” reads as a change of ownership, even for services. The English also covers whether any service was provided.  
+  Proposed fix: ni si se transfirió algún bien o se prestó algún servicio.
+- **F3** (major, segment 26): “No una etiqueta de lo que fue” is an opaque calque. The contrast is between classifying a transaction by its structure and labeling the activity it represents.  
+  Proposed fix: La forma de una transacción es una clase estructural, no una etiqueta que indique qué actividad representa.
+- **F4** (critical, segment 26): “No identifica el propósito de cada transacción” can be read as saying that shape identifies the purpose of some transactions, just not all of them. The English says that shape does not identify purpose.  
+  Proposed fix: No permite identificar el propósito de una transacción.
+- **F5** (major, segment 28): “Importe irregular” can mean an anomalous or suspicious amount. Here “odd amount” means an amount that is not round.  
+  Proposed fix: supone que el importe redondo corresponde al pago y que el importe no redondo corresponde al cambio
+- **F6** (major, segment 29): “Elige el pago por lo redondo que es” makes it sound as though the rule selects a known payment based on how round the payment itself is. The rule uses the roundness of an output’s amount to decide which output to treat as a payment.  
+  Proposed fix: no puede usar una regla que decide qué salida tratar como pago según lo redondo que sea su importe
 
 ## Could not verify
 
-- The annual table's data rows and the Python script described in segments 37–38 were not supplied, so their translations could not be checked.
+- The table’s data rows and the Python script itself were not included in the supplied segments.
