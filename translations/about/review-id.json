@@ -1,185 +1,80 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "df84536492b633ee435334ab548c9abeec4216ab7d80843d7af69cc3ba8679fa",
+ "translation_sha256": "612a27891d1c65455636699c0501e09499907cfc9affea64942ec16dd1f1134b",
  "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32787,
- "tokens_in": 7719,
- "tokens_out": 6863,
- "cost_usd": 0.042,
+ "bytes_sent": 33151,
+ "tokens_in": 7793,
+ "tokens_out": 4764,
+ "cost_usd": 0.0316,
  "usage": {
-  "prompt_tokens": 7719,
-  "completion_tokens": 6863,
-  "total_tokens": 14582,
+  "prompt_tokens": 7793,
+  "completion_tokens": 4764,
+  "total_tokens": 12557,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4443,
+   "reasoning_tokens": 4021,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below. The translation blurs what the evidence establishes versus what it might suggest, makes critical review sound like rebuttal, and changes parts of the investment disclaimer and verification commitments.",
+ "verdict": "Only after the fixes below. The translation blurs the distinction between reviewing and challenging the research, weakens the timing claim in one heading, and leaves room for misreading who makes design decisions and who uses custom data extracts.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Menjalankan ekonomi Bitcoin empiris” sounds like operating an economy. The English describes conducting empirical research in Bitcoin economics.",
-   "fix": "The Economic Node melakukan riset empiris di bidang ekonomi Bitcoin: studi tentang Bitcoin sebagai sistem moneter dan ekonomi berdasarkan sejarah, struktur, dan perilakunya yang dapat diamati."
+   "segment": 15,
+   "problem": "“Ditelaah secara kritis” says the tests are critically reviewed, but does not say that the separate AI reviewers actively challenge them.",
+   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu peninjau AI yang terpisah berupaya menyanggahnya.</span>"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 7,
-   "problem": "“Ditetapkan oleh bukti Bitcoin” can sound like the evidence sets or stipulates something, while “disarankannya bagi ekonomi” sounds like advice for the economy. The English distinguishes what the evidence establishes from what it might imply for economics as a discipline.",
-   "fix": "Bitcoin adalah instrumennya; implikasinya bisa lebih luas. Setiap studi memisahkan tiga hal: apa yang dapat dipastikan berdasarkan bukti dari Bitcoin, apa yang mungkin diisyaratkan oleh bukti itu bagi ilmu ekonomi secara lebih luas, dan apa yang masih memerlukan bukti dari sistem moneter lain sebelum dapat kami nyatakan."
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Hasil ditelaah secara kritis” describes critical review, rather than an active attempt to challenge the results as part of the evidence standard.",
+   "fix": "Replace “hasil ditelaah secara kritis” with “ada upaya untuk menyanggah hasilnya”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Orang asing” is readily read as foreign nationals. “Strangers” means people who do not know one another. “Bank menyimpan rekeningnya” also suggests storing accounts rather than maintaining them.",
-   "fix": "Uang adalah salah satu cara tertua bagi manusia untuk berkoordinasi dengan orang yang tidak mereka kenal, dan biasanya bertumpu pada otoritas pusat: bank sentral menerbitkan uang, bank mengelola rekening, dan para ekonom mempelajari uang melalui survei, sampel, dan statistik resmi."
+   "segment": 24,
+   "problem": "“Mengambil keputusan desain yang diajukan kepadanya” can suggest that someone submits proposed decisions for the director to adopt. The English says that the director makes the decisions on the design questions put to them.",
+   "fix": "Pendiri sekaligus Direktur Riset juga mengambil keputusan atas persoalan desain yang diajukan kepadanya."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Tanpa ada yang memimpin” says no one leads, rather than no one being in charge. “Berstempel waktu” also departs from the fixed term “cap waktu” used in segment 27.",
-   "fix": "Sejak 2009, Bitcoin memungkinkan orang di seluruh dunia berkoordinasi soal uang tanpa ada pihak yang memegang kendali, dan setiap transaksi di buku besarnya bersifat publik, diberi cap waktu, dan dapat diperiksa dari full node milik kami sendiri."
+   "segment": 27,
+   "problem": "“Uji ditetapkan sebelum dijalankan” can mean that each test is fixed before that test is executed. The heading refers to the confirming run as a whole, as the next sentence makes clear.",
+   "fix": "<b>Uji ditetapkan sebelum proses konfirmasi dijalankan.</b>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 10,
-   "problem": "In “pada catatan yang lengkap, bukan sampel, dan diamati, bukan dilaporkan sendiri,” the observed-versus-self-reported contrast can attach to the record. In English it is the behavior that is observed rather than self-reported.",
-   "fix": "Itulah yang menjadikan Bitcoin salah satu dari sedikit tempat yang memungkinkan perilaku ekonomi diukur dengan presisi seperti ini: pengukuran didasarkan pada catatan lengkap, bukan pada sampel, dan perilaku itu diamati, bukan dilaporkan sendiri oleh orang yang bersangkutan."
+   "segment": 36,
+   "problem": "“Riset pesanan” can suggest research ordered to produce a preferred result. “Commissioned research” says only that a client commissions the work.",
+   "fix": "Replace “riset pesanan” with “riset atas penugasan klien”."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Apa artinya bagi uang itu sendiri” can be read as what this means for money or how it affects money. The English asks what observing that behavior reveals about money.",
-   "fix": "Ini kesempatan langka untuk melihat bagaimana orang menabung, membelanjakan, dan mengatur uang ketika tidak ada otoritas pusat yang menetapkan aturan, serta apa yang dapat dipahami tentang uang itu sendiri dari perilaku tersebut."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 15,
-   "problem": "“Disanggah” can imply that the reviewers rebutted the tests. The English describes adversarial scrutiny without saying the tests were refuted.",
-   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum pengujian konfirmasi dijalankan, lalu ditelaah secara kritis oleh peninjau AI yang terpisah untuk mencari kelemahannya.</span>"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Hasil disanggah” can imply that the results were rebutted. The English says they are subjected to challenge, not that the challenge overturns them.",
-   "fix": "hasil ditelaah secara kritis untuk mencari kelemahannya"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Standar bukti tetap menuntut” is a literal calque that leaves it unclear what the standard demands. The condition is that the evidentiary standard must remain stringent.",
-   "fix": "tetapi hanya jika standar bukti tetap ketat"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Apa yang bukan kami” reads as “what is not us.” The heading introduces activities and roles the project disclaims.",
-   "fix": "Yang tidak kami lakukan"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“Menahan apa pun” means restraining or withholding something. In the investment disclaimer, “hold” means continuing to own what one already holds.",
-   "fix": "<b>Bukan nasihat investasi.</b> Tidak ada satu pun di sini yang merupakan rekomendasi untuk membeli, menjual, atau mempertahankan kepemilikan atas apa pun."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Pendiri dan Direktur Riset” can refer to two people in Indonesian. The English assigns question selection, publication approval, accountability and design decisions to one person holding both roles.",
-   "fix": "Use “Pendiri sekaligus Direktur Riset kami” in the first sentence and “Pendiri sekaligus Direktur Riset” in the sentence about design decisions."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 24,
-   "problem": "In “model yang digunakan secara persis,” “secara persis” appears to describe how the models were used. The disclosure is about identifying exactly which models were used.",
-   "fix": "Materi riset setiap studi menyebutkan dengan tepat model apa saja yang digunakan."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“Sebelum proses konfirmasinya” blurs the distinction between the confirming run and the wider confirmation process. “Cap waktunya muncul” can also be read as when the timestamp appeared to readers rather than when the protocol was timestamped. The record compares the timing of the timestamp with the confirming run.",
-   "fix": "<b>Uji ditetapkan sebelum dijalankan.</b> Protokol setiap studi ditetapkan sebelum pengujian konfirmasi dijalankan dan diterbitkan bersama studi. Jika protokol juga diberi cap waktu di Bitcoin, buktinya menunjukkan kapan cap waktu itu diberikan; <a href=\"/methods/timestamps/\">catatan cap waktu</a> mencantumkan setiap protokol yang telah kami bekukan dan apakah protokol itu diberi cap waktu sebelum atau sesudah pengujian konfirmasi dijalankan."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“Hasil nihil” and “yang nihil” omit “(null)” from the fixed result label. Without it, readers may take “nihil” to mean that no result was obtained rather than that a null result was obtained and published.",
-   "fix": "<b>Hasil nihil (null) diterbitkan.</b> <a href=\"/research/\">Daftar riset</a> mencantumkan setiap hasil, termasuk hasil nihil (null), hasil yang lebih sempit, dan hasil yang tidak konklusif."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“Setelah diunggah” makes uploading the trigger for showing the DOI. The English makes completed deposit in the archive the trigger, not merely uploading files.",
-   "fix": "DOI suatu studi dicantumkan pada halaman studi tersebut setelah pengarsipannya di Zenodo selesai."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Dipimpin oleh Pendiri dan Direktur Riset” can imply two leaders. The English attributes both leadership roles and the stated experience to one person.",
-   "fix": "Proyek ini dipimpin oleh Pendiri sekaligus Direktur Risetnya, yang memiliki pengalaman"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Penjaminan kredit” refers to guaranteeing loans. Credit underwriting refers to assessing credit risk and eligibility, not providing a guarantee.",
-   "fix": "latar belakang di bidang penjualan, operasional, dan penilaian kelayakan kredit di lembaga keuangan besar"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Produk keuangan, bursa, kustodian, atau analitik” uses terms for an exchange and a custodian, rather than for the exchange and custody product categories. In particular, a custodian is a provider, not the service it provides.",
-   "fix": "The Economic Node tidak menjual produk di bidang keuangan, pertukaran, kustodi, atau analitik yang ditelitinya."
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“Dukungan tanpa syarat” says the support comes with no conditions at all. “Unrestricted support” refers to support without restrictions on how it may be used.",
-   "fix": "Proyek ini menyambut dukungan tanpa pembatasan penggunaan, hibah riset, dan pendanaan institusional."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
    "segment": 36,
-   "problem": "“Potongan data khusus … dari ukuran-ukurannya” is a calque that obscures what is offered: a custom extract or maintained feed drawn from the project's metrics for the organization's own use.",
-   "fix": "Proyek ini juga dapat menyiapkan data dari metriknya sesuai kebutuhan suatu organisasi untuk digunakan sendiri oleh organisasi tersebut, baik berupa hasil ekstraksi satu kali maupun umpan data yang dikelola secara berkelanjutan dan didokumentasikan."
+   "problem": "“Untuk penggunaan organisasi itu sendiri” has no clear antecedent other than The Economic Node, so it can sound as though the project prepares the data for its own use. The English refers to use by the organization for which the data are prepared.",
+   "fix": "Proyek ini juga dapat menyiapkan potongan data khusus dari metriknya untuk keperluan internal suatu organisasi: ekstrak satu kali atau umpan data yang dipelihara dan didokumentasikan."
   }
  ],
  "could_not_verify": [
-  "Segment 33: The English phrase “early-stage investor in Bitcoin and technology companies” can refer either to investment in Bitcoin itself and in technology companies, or to investment in Bitcoin companies and technology companies. The translation chooses the latter; the supplied text does not settle the intended reading."
+  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can refer either to investment in Bitcoin itself and in technology companies, or to investment in companies in the Bitcoin and technology sectors. The translation adopts the second reading; the supplied text does not establish which was intended."
  ],
  "responses": {}
 }

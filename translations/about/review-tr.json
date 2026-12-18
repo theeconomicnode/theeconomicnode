@@ -1,186 +1,116 @@
 {
  "page": "/about/",
  "lang": "tr",
- "translation_sha256": "1fcb9638f5c8f0940102a615f65a8ca66b19eb32b7483dde9d8bd485e14cf5a7",
+ "translation_sha256": "369921322674460add4bd4a59a036a737c073da42adc00e69d0eb8becc918eff",
  "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33331,
- "tokens_in": 7922,
- "tokens_out": 7373,
- "cost_usd": 0.0448,
+ "bytes_sent": 33520,
+ "tokens_in": 7960,
+ "tokens_out": 5525,
+ "cost_usd": 0.0356,
  "usage": {
-  "prompt_tokens": 7922,
-  "completion_tokens": 7373,
-  "total_tokens": 15295,
+  "prompt_tokens": 7960,
+  "completion_tokens": 5525,
+  "total_tokens": 13485,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5079,
+   "reasoning_tokens": 4037,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes the strength of a claim about what has been demonstrated and makes several descriptions of the evidence, review process, and disclosures less precise than the English.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the scope of the economic claims and state more precisely who performs the AI reviews, what the timestamp record documents, and whose measures are used in custom data extracts.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Ampirik Bitcoin ekonomisi yapar” treats a field of research as something the project does in the literal sense of “doing economics”; “ekonomi yapmak” can also mean economizing in Turkish.",
-   "fix": "The Economic Node, ampirik Bitcoin ekonomisi alanında çalışır: Bitcoin'i gözlemlenebilir tarihi, yapısı ve davranışı üzerinden parasal ve ekonomik bir sistem olarak inceler."
+   "segment": 7,
+   "problem": "“Çıkarımlar daha geniş olabilir” suggests that the authors can draw broader inferences. The English says the research may have broader implications, while the next sentence limits what can be inferred from Bitcoin evidence alone. “Bitcoin kanıtı” can also be read as proof of Bitcoin rather than evidence drawn from it.",
+   "fix": "Bitcoin araştırmanın aracıdır; araştırmanın sonuçları daha geniş bir anlam taşıyabilir. Her çalışma üç şeyi birbirinden ayrı tutar: Bitcoin’den elde edilen kanıtların neyi ortaya koyduğunu, bu kanıtların daha genel olarak iktisat açısından neyi düşündürebileceğini ve hangi iddiaları dile getirebilmek için başka parasal sistemlerden kanıt gerekeceğini."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "“Ekonomi için daha genel olarak” can mean implications for the economy, whereas the English refers to what the evidence might suggest for economics as a discipline.",
-   "fix": "bunun daha geniş anlamda iktisat bilimi açısından neye işaret edebileceğini"
+   "segment": 10,
+   "problem": "“İnsanların parasını nasıl biriktirdiğini, harcadığını ve düzenlediğini” frames all three activities as managing one's own money. The English does not restrict the organization of money to personal finances.",
+   "fix": "Hiçbir merkezî otorite kuralları belirlemediğinde insanların nasıl tasarruf ettiklerini, nasıl harcama yaptıklarını ve parasal işlerini nasıl düzenlediklerini, ayrıca bunun paranın kendisi hakkında ne söylediğini görmek için nadir bir fırsattır."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Yabancılarla” can be read as “with foreigners.” The distinction in the English is that the people do not know one another, not that they have different nationalities.",
-   "fix": "Para, birbirini tanımayan insanların eşgüdüm sağlamasının en eski yollarından biridir"
+   "segment": 14,
+   "problem": "“Taslakların ... çoğunu” describes a majority of the drafts rather than a majority of the drafting work. The disclosure is about who does the work, not how many documents each party produces.",
+   "fix": "<b>Yapay zekâ öncülüğünde, insan onaylı</b><span>Analiz, kod yazımı, taslak hazırlama ve inceleme işlerinin çoğunu yapay zekâ sistemleri yapar; soruları bir insan editör seçer ve her yayını o onaylar.</span>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Parayı kimse yönetmeden koordine etmesine” makes money itself the object being coordinated and obscures the point that no one is in charge of the coordination.",
-   "fix": "Bitcoin, 2009'dan beri dünyanın dört bir yanındaki insanların, kimse başta olmadan, parasal faaliyetlerini koordine etmesine olanak veriyor"
+   "segment": 17,
+   "problem": "“Kanıt standardının talepkâr kalması” reads as a literal calque and obscures the condition that the standard for evidence must remain high.",
+   "fix": "Yapay zekânın, iddialı ampirik araştırmayı çok daha küçük bir ölçekte mümkün kılabileceğini düşünüyoruz; ancak bunun için kanıt standardının yüksek kalması şarttır:"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“Örnekleme değil eksiksiz bir kayıt üzerinde” can be read as contrasting the record with the act of sampling rather than with a sample. “Beyana dayalı değil gözlemlenmiş olarak” also obscures that the comparison is with people's reports of their own behavior.",
-   "fix": "Bu sayede Bitcoin, ekonomik davranışın bu hassasiyetle ölçülebildiği az sayıdaki ortamdan biridir: ölçüm, bir örneklem yerine eksiksiz bir kayda ve kişilerin kendi beyanları yerine gözleme dayanır."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Ayrıca ... de inceleme yapar” presents the reviews by the second developer's AI systems as an additional layer of review. The English identifies who performs the reviews without asserting a separate first layer.",
+   "fix": "Araştırma çalışmasının çoğunu (analiz, kod yazımı, taslak hazırlama, yeniden üretim ve incelemeler) yapay zekâ sistemleri yürütür; incelemeleri ikinci ve ayrı bir geliştiricinin yapay zekâ sistemleri yapar."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Parayı nasıl ... düzenlediğini” can imply that people regulate money. The English refers to how they organize their own money.",
-   "fix": "Hiçbir merkezî otorite kuralları belirlemediğinde insanların nasıl tasarruf ettiğini, nasıl harcama yaptığını ve paralarını nasıl yönettiğini, ayrıca bunun paranın kendisi hakkında ne söylediğini görmek için nadir bir fırsattır."
+   "segment": 24,
+   "problem": "“Gerçekte aldığı kontrolleri” does not clearly say that the study lists the checks actually applied to it, rather than checks merely planned or available.",
+   "fix": "Her çalışma, kendisine fiilen uygulanan kontrolleri listeler."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Tam bir Bitcoin düğümünü” can read as “a complete Bitcoin node” rather than the specific node type consistently called “tam düğüm” elsewhere on the page.",
-   "fix": "bir Bitcoin tam düğümünü"
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Zaman damgasının ... alındığını” can refer to when someone obtained the timestamp rather than when the protocol was timestamped on Bitcoin. The latter is what the record compares with the time of the run.",
+   "fix": "<a href=\"/methods/timestamps/\">Zaman damgası kaydı</a>, dondurduğumuz her protokolü listeler ve o protokole çalıştırmadan önce mi yoksa sonra mı zaman damgası vurulduğunu belirtir."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“Kanıtlanmış olanı” means what has been proven, which is stronger than what has been demonstrated.",
-   "fix": "Üç şeyi birbirinden ayrı tutuyoruz: tasarlananı, inşa edileni ve gösterilmiş olanı."
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Birini nasıl doğrulayacağınızı” leaves the reader without a clear object of verification. The English “one” also has an unclear antecedent, so the Turkish should not pick one without clarification.",
+   "fix": "<a href=\"/methods/\">Yöntemlerimiz</a>, bu doğrulamanın nasıl yapılacağını açıklar."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“İncelemeleri ise ikinci, ayrı bir geliştiricinin yapay zekâ sistemleri yürütür” implies that the second developer's systems conduct all the reviews. The English says there are reviews by those systems without assigning every review to them.",
-   "fix": "Araştırma çalışmasının çoğunu (analiz, kod, taslak hazırlama, yeniden üretim ve incelemeler) yapay zekâ sistemleri yürütür. Ayrı bir ikinci geliştiricinin yapay zekâ sistemleri de inceleme yapar."
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Sıfır sonuç (null), daha dar ve sonuçsuz olanlar” can group narrower and inconclusive results into a single category of results that are both. The English lists three separate categories.",
+   "fix": "<a href=\"/research/\">Araştırma kaydı</a>, sıfır sonuçlar (null), daha dar sonuçlar ve sonuçsuz kalanlar da dahil olmak üzere tüm sonuçları listeler."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Kendisine sunulan tasarım kararlarını” can suggest that completed decisions are presented to the director. The English says the director makes the decisions on design matters put to them.",
-   "fix": "Kurucu ve Araştırma Direktörü, kendisine iletilen tasarım konularında da karar verir."
+   "segment": 31,
+   "problem": "“Bu site olmasa bile çalışma atıf yapılabilir kalır” is grammatically unclear and does not explicitly convey the point of the archive: the study can still be cited if the existing site ceases to be available.",
+   "fix": "Böylece bu site yayında kalmasa bile çalışmaya atıf yapılabilir."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Bizi nasıl kontrol edersiniz” can be read as asking how readers can control the project rather than how they can check its work.",
-   "fix": "Çalışmalarımızı nasıl kontrol edebilirsiniz?"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“Zaman damgası aldığı yerlerde” reads as a reference to places and obscures the condition: the proof establishes when the protocol was timestamped in cases where it was also timestamped on Bitcoin.",
-   "fix": "Protokole ayrıca Bitcoin üzerinde zaman damgası vurulmuşsa, kanıt bunun ne zaman yapıldığını gösterir;"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“Düzeltmeler açıkta” can mean that corrections are left exposed or unattended, not that they are made public.",
-   "fix": "<b>Düzeltmeler herkese açık.</b>"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Sıfır sonuçlar” and “sıfır” can be read as numerically zero results. The English refers to the statistical result category “null,” for which the glossary specifies “sıfır sonuç (null).”",
-   "fix": "<b>Sıfır sonuçlar (null) yayımlanır.</b> <a href=\"/research/\">Araştırma kaydı</a>, sıfır sonuç (null), daha dar ve sonuçsuz kategorilerindekiler de dahil olmak üzere her sonucu listeler."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 31,
-   "problem": "In “Bir çalışmanın DOI'si, depolandıktan sonra,” the DOI appears to be what is deposited. The study's deposit is what triggers display of the DOI.",
-   "fix": "Çalışma Zenodo'da arşivlendikten sonra DOI'si kendi sayfasında görünür."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 34,
-   "problem": "“Bitcoin ve Bitcoin ile ilgili şirketlerde yatırımlar tutmaktadır” blurs two separate disclosures: the founder holds bitcoin itself and also has investments in Bitcoin-related companies.",
-   "fix": "Kurucu bitcoin sahibidir; ayrıca Bitcoin ile ilgili şirketlerde yatırımları vardır."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“Bir iş birliğinden önce” can limit client disclosure to collaborations. The English applies it before a client engagement, whether or not the work is collaborative.",
-   "fix": "Bir çalışmayla ilgili çıkar, o çalışmanın sayfasında okurlara, bir iş üstlenilmeden önce de müşterilere açıklanır."
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“Yöntemleri, bulguları veya yayını asla onlar belirlemez” says funders and clients do not make those determinations. The English also rules out their exercising control without formally making the decision.",
-   "fix": "Finansörler ve müşteriler soru önerebilir veya bir incelemeyi finanse edebilir; ancak yöntemler, bulgular veya yayım üzerinde hiçbir zaman kontrol sahibi olmazlar."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Bağımsızlık ilkemize” describes the linked document as an independence principle rather than the project's independence policy.",
-   "fix": "<a href=\"/independence/\">Bağımsızlık politikamıza</a> bakın."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
    "segment": 36,
-   "problem": "“Bazı profesyonel işler” omits that engagements are selected, “ısmarlama araştırma” can suggest research tailored to a desired result, and “bilgilendirme toplantıları” limits briefings to meetings.",
-   "fix": "The Economic Node ayrıca seçtiği profesyonel işleri de üstlenir. Bunlar arasında talep üzerine yürütülen araştırmalar, bilgilendirmeler, bağımsız değerlendirmeler, stratejik ve ekonomik danışmanlık, danışmanlık hizmetleri ve araştırma danışmanlığı yer alır."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Ölçümlerinin tek seferlik bir çıktısı” could be any one-time output, not a data extract. The sentence also does not clearly say that the maintained feed, like the extract, consists of the project's own measures.",
-   "fix": "Ayrıca bir kurumun kendi kullanımı için kendi ölçüm verilerinden tek seferlik bir veri kesiti ya da bakımı sürdürülen ve belgelenen bir veri akışı hazırlayabilir."
+   "problem": "In “bir kurumun kendi kullanımı için kendi ölçümlerinden,” the second “kendi” can make the measures sound like the client organization's own. The English refers to The Economic Node's measures.",
+   "fix": "Ayrıca bir kuruluşun kendi kullanımına yönelik özel veri kesitleri de hazırlayabilir: The Economic Node’un ölçümlerinden tek seferlik bir veri kesiti ya da bakımı yapılan ve belgelenen bir veri akışı."
   }
  ],
  "could_not_verify": [
-  "Segment 27: The English does not unambiguously identify what “one” refers to in “Our methods explain how to verify one.” The linked methods page was not provided.",
-  "Segment 33: “An early-stage investor in Bitcoin and technology companies” can mean an investor in Bitcoin itself and in technology companies, or an investor in both Bitcoin companies and technology companies. The Turkish favors the latter reading; the supplied text does not settle which is intended."
+  "Segment 27: The English does not specify what “one” refers to in “how to verify one.”",
+  "Segment 33: “An early-stage investor in Bitcoin and technology companies” can mean an investor in Bitcoin itself and in technology companies, or an investor in Bitcoin companies and technology companies. The intended scope cannot be determined from the segment."
  ],
  "responses": {}
 }

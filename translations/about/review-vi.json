@@ -1,172 +1,95 @@
 {
  "page": "/about/",
  "lang": "vi",
- "translation_sha256": "630ff0a41ff9929e0e14e4e5361fbc388df409802c037acc0b245c44c700dd47",
+ "translation_sha256": "6dbfab9599249558953f2f0b5c3af7327e5bd93b6a529b94350b993d0cf745b8",
  "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35337,
- "tokens_in": 8002,
- "tokens_out": 9100,
- "cost_usd": 0.0535,
+ "bytes_sent": 35608,
+ "tokens_in": 8058,
+ "tokens_out": 5383,
+ "cost_usd": 0.035,
  "usage": {
-  "prompt_tokens": 8002,
-  "completion_tokens": 9100,
-  "total_tokens": 17102,
+  "prompt_tokens": 8058,
+  "completion_tokens": 5383,
+  "total_tokens": 13441,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6802,
+   "reasoning_tokens": 4400,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the disclosures about who reviews the research, what has been demonstrated, what readers can verify, and when clients are told about relevant interests. The founder’s investment experience also needs clarification before that sentence is finalized.",
+ "verdict": "Only after the fixes below. The translation should preserve the distinction between centralized control and government authority, make clear what has been demonstrated, and resolve the scope of the founder’s investment background before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 6,
-   "problem": "The first use of “full node” leaves the infrastructure term in English instead of using the glossary’s Vietnamese term with its English equivalent. The same untranslated term recurs in segments 9, 12, 13 and 18.",
-   "fix": "Use “nút đầy đủ (full node)” at first mention and “nút đầy đủ” thereafter. In segment 12, use “một nút đầy đủ của mạng Bitcoin”."
+   "segment": 9,
+   "problem": "“cơ quan trung ương” suggests a national-level government body. “Central authority” refers to an authority in which control is centralized, whether or not it is a government body.",
+   "fix": "Replace “thường dựa vào một cơ quan trung ương” with “thường dựa vào một cơ quan nắm quyền điều hành tập trung”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 15,
-   "problem": "“Các bên rà soát AI riêng biệt” can mean separate parties that review AI. The English says separate AI systems act as the reviewers and challenge the tests.",
-   "fix": "<b>Phương pháp có thể kiểm tra</b><span>Các kiểm định được ấn định trước lần chạy xác nhận, sau đó được các hệ thống AI riêng biệt xem xét và phản biện.</span>"
+   "segment": 9,
+   "problem": "“ngân hàng giữ tài khoản” suggests that banks hold the accounts rather than maintain the account records.",
+   "fix": "các ngân hàng quản lý sổ sách tài khoản"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Các lần rà soát” refers to occasions when reviews took place. What is released with each study is the content of the reviews, alongside the project’s responses.",
-   "fix": "<b>Đầu ra mở</b><span>Mỗi nghiên cứu được phát hành cùng mã phân tích, dữ liệu tổng hợp, nội dung rà soát và phản hồi của chúng tôi.</span>"
+   "segment": 10,
+   "problem": "“không có cơ quan trung ương nào đặt ra quy tắc” can be read as saying that no national government body sets the rules. The English says that no central authority does so.",
+   "fix": "khi không có cơ quan nào nắm quyền đặt ra quy tắc cho toàn hệ thống"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Các lần rà soát … đều được ghi lại” can mean that the review events are logged. The English includes the reviews themselves among the materials documented for others to examine.",
-   "fix": "Quy trình được thiết kế để có thể kiểm tra: giao thức, mã, dữ liệu tổng hợp, nội dung rà soát và các phát hiện đều được ghi lại để người khác có thể xem xét, tái lập và mở rộng công trình."
+   "segment": 12,
+   "problem": "“điều tra có AI hỗ trợ” can suggest a formal inquiry or a survey. Here “investigation” is the project's research activity, not a particular method of gathering evidence.",
+   "fix": "The Economic Node kết hợp một nút đầy đủ (full node) của mạng Bitcoin, hoạt động nghiên cứu có AI hỗ trợ và các phương pháp thực nghiệm được ấn định trước để nghiên cứu Bitcoin như một hệ thống kinh tế."
   },
   {
    "id": "F5",
    "severity": "critical",
    "segment": 18,
-   "problem": "“Điều đã được chứng minh” reads as what has been proved. The English distinguishes what has been shown in practice from what has merely been designed or built; it does not claim proof.",
-   "fix": "<b>Hiện trạng.</b> Chúng tôi phân biệt rõ những gì đã được thiết kế, những gì đã được xây dựng và những gì thực tế đã cho thấy."
+   "problem": "“điều thực tế đã cho thấy” means what has been observed in practice. The English distinguishes what has been demonstrated from what has merely been designed or built.",
+   "fix": "Chúng tôi phân biệt ba điều: những gì đã được thiết kế, những gì đã được xây dựng và những gì đã được chứng minh."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Các giao thức đóng băng” can be read as protocols for freezing something. “Frozen protocols” are protocols that have already been frozen and are now in use.",
-   "fix": "Nút đầy đủ, hoạt động quét dữ liệu và các giao thức đã được đóng băng hiện đều đang vận hành."
+   "segment": 33,
+   "problem": "“đầu tư giai đoạn đầu vào các công ty Bitcoin và công nghệ” treats both Bitcoin and technology as types of companies. The English can also mean that the founder invested in Bitcoin itself and in technology companies. The choice changes which investments the biography describes.",
+   "fix": "If Bitcoin itself is meant: “cùng kinh nghiệm đầu tư vào Bitcoin từ sớm và đầu tư vào các công ty công nghệ ở giai đoạn đầu”. If both categories are companies: “cùng kinh nghiệm đầu tư từ giai đoạn đầu vào các công ty trong lĩnh vực Bitcoin và các công ty công nghệ”."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Nguồn dữ liệu” means data sources generally. “Data feeds” are streams of supplied data, so the Vietnamese broadens the statement about what the project does not sell.",
-   "fix": "Chúng tôi không bán bảng điều khiển hay luồng dữ liệu."
+   "segment": 35,
+   "problem": "“sản phẩm … giao dịch” uses the glossary term for “transaction” and can cover transaction products generally. “Exchange” identifies the narrower category of products for exchanging assets.",
+   "fix": "The Economic Node không bán các sản phẩm tài chính, sản phẩm phục vụ việc mua bán và trao đổi tài sản, sản phẩm lưu ký hay sản phẩm phân tích mà dự án nghiên cứu."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Do hệ thống AI của một nhà phát triển thứ hai” reads as one AI system. The disclosure explicitly refers to AI systems from a second, separate developer.",
-   "fix": "Phần lớn công việc nghiên cứu (phân tích, viết mã, soạn thảo, tái lập và rà soát) do các hệ thống AI thực hiện; việc rà soát do các hệ thống AI của một nhà phát triển thứ hai, tách biệt với nhà phát triển thứ nhất, thực hiện."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Đưa ra các quyết định thiết kế được trình lên” can suggest that decisions already made are submitted for approval. The English says design questions are put to the Founder and Research Director, who makes the decisions.",
-   "fix": "Khi được trình các vấn đề về thiết kế, Người sáng lập kiêm Giám đốc Nghiên cứu cũng là người đưa ra quyết định."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Những kiểm tra mà nó thực sự đã nhận được” makes the checks sound like items delivered to the study. The disclosure is about which checks were actually performed on it.",
-   "fix": "Mỗi nghiên cứu liệt kê những bước kiểm tra thực sự đã được thực hiện đối với nghiên cứu đó."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“Xác minh một giao thức” resolves the ambiguous “verify one” as verifying the protocol itself. The preceding sentences concern verifying a timestamp and its relation to the run, so the translation can misdirect readers about what the methods page explains.",
-   "fix": "<a href=\"/methods/\">Phần phương pháp của chúng tôi</a> giải thích cách thực hiện việc xác minh này."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Kết quả rỗng” without the required “(null)” can be read as an empty or missing result rather than a published null result. The register lists null and inconclusive results as distinct categories.",
-   "fix": "<b>Công bố cả kết quả rỗng (null).</b> <a href=\"/research/\">Sổ đăng ký nghiên cứu</a> liệt kê mọi kết quả, kể cả kết quả rỗng (null), kết quả hẹp hơn và kết quả chưa kết luận được."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“Cùng dấu vân tay” leaves the reader to guess that the fingerprints are digital identifiers of the listed materials, not biometric fingerprints.",
-   "fix": "Replace “được liệt kê cùng dấu vân tay” with “được liệt kê kèm dấu vân tay số tương ứng”."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 31,
-   "problem": "In “DOI của một nghiên cứu xuất hiện trên trang của nó sau khi được nộp lưu trữ”, the unstated subject of “được nộp lưu trữ” can be read as the DOI. It is the study that is deposited and whose page then shows the DOI.",
-   "fix": "Sau khi một nghiên cứu được nộp lưu trữ, DOI của nghiên cứu đó sẽ xuất hiện trên trang của nghiên cứu."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Vào các công ty Bitcoin và công nghệ” takes “Bitcoin and technology companies” to mean two kinds of companies. The English can also mean Bitcoin itself and technology companies. The choice changes the founder’s stated investment experience.",
-   "fix": "Confirm the intended scope. If Bitcoin itself is meant, use “cùng kinh nghiệm đầu tư từ giai đoạn đầu vào Bitcoin và vào các công ty công nghệ”. If both objects are companies, use “cùng kinh nghiệm đầu tư từ giai đoạn đầu vào các công ty trong lĩnh vực Bitcoin và các công ty công nghệ”."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 34,
-   "problem": "“Trước khi nhận một hợp đồng” limits the client disclosure to accepting a contract and ties its timing to contract acceptance. The English requires disclosure before an engagement, without specifying a contract.",
-   "fix": "Lợi ích liên quan đến một nghiên cứu được công bố cho độc giả trên trang của nghiên cứu đó và được thông báo cho khách hàng trước khi bắt đầu công việc với họ."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
    "segment": 35,
-   "problem": "“Các sản phẩm tài chính, sàn giao dịch, lưu ký hay phân tích” makes “sàn giao dịch” an exchange platform rather than a category of product. In English, all four categories modify “products”.",
-   "fix": "The Economic Node không bán những sản phẩm mà mình nghiên cứu trong các lĩnh vực tài chính, giao dịch, lưu ký hoặc phân tích."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Hợp đồng chuyên môn chọn lọc” restricts the professional engagements to contracts, and “buổi trình bày” makes briefings sound like generic presentations rather than a service providing concise information.",
-   "fix": "The Economic Node cũng nhận thực hiện một số công việc chuyên môn có chọn lọc, như nghiên cứu theo đặt hàng, cung cấp thông tin tóm lược, đánh giá độc lập, tư vấn chiến lược và kinh tế, tư vấn nói chung và tư vấn nghiên cứu. Dự án hoan nghênh các đề xuất liên quan đến công việc của mình."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Một nguồn dữ liệu được duy trì và có tài liệu” does not clearly identify the second option as a maintained feed with documentation, as distinct from a one-off extract.",
-   "fix": "Dự án cũng có thể cung cấp dữ liệu từ các thước đo của mình theo yêu cầu để một tổ chức sử dụng riêng: dưới dạng bản trích xuất một lần hoặc luồng dữ liệu được duy trì và có tài liệu mô tả."
+   "problem": "“tài trợ một cuộc điều tra” suggests funding a formal inquiry rather than funding research into a question.",
+   "fix": "Bên tài trợ và khách hàng có thể đề xuất câu hỏi hoặc tài trợ cho việc nghiên cứu một vấn đề; họ không bao giờ kiểm soát phương pháp, phát hiện hay việc công bố."
   }
  ],
  "could_not_verify": [
-  "Segment 27: Whether “verify one” specifically means verifying a timestamp or verifying a protocol through its proof.",
-  "Segment 33: Whether the founder’s early-stage investment experience includes Bitcoin itself or refers only to investments in companies."
+  "Segment 27: The English does not specify whether “verify one” refers to a timestamp, a proof, or a protocol. The Vietnamese leaves the object unspecified.",
+  "Segment 33: The supplied text does not resolve whether “Bitcoin” names an investment in its own right or modifies “companies”."
  ],
  "responses": {}
 }
