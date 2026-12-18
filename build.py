@@ -22,7 +22,7 @@ FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
           ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
-FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
+FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -241,13 +241,13 @@ def footer():
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
-            items += f'<li class="social">{" · ".join(social)}</li>'
+            items += ''.join(f'<li class="social">{a}</li>' for a in social)
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
-<div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
-<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
+<div class="flegal"><p>Research, not financial advice.</p>
+<p>© {dt.date.today().year} {S['name']}</p>
 <p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
 
@@ -643,14 +643,15 @@ def episode_for(path):
 def minutes(sec):
     return f'{max(1, round(sec / 60))} min'
 
-def listen(path):
-    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script."""
+def listen(path, duration=True):
+    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script.
+    Study pages leave the length out (founder, Dec 18, 2026): the "N-minute read" line under the title already says it."""
     ep = episode_for(path)
     if not ep: return ''
     url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
     # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
     # segment lists leave this line out.
-    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"])} · read by an AI voice</summary>'
+    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"]) + " · " if duration else ""}read by an AI voice</summary>'
             f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
             f'<p>An AI-generated voice reads this page\'s published text, without additions. '
             f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
@@ -1585,7 +1586,7 @@ BUILD_CSS = ('<style id="build-parts">'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
-             'footer li.social a{padding:6px 2px}code,kbd,samp{overflow-wrap:anywhere}'
+             'code,kbd,samp{overflow-wrap:anywhere}'
              '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
              'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
              '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
@@ -2196,8 +2197,7 @@ PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question w
                    ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Outside review and final checks before release.'),
-                   ('Approved', 'Accepted for investigation; work has not started.')]
+                   ('Final review', 'Outside review and final checks before release.')]
 
 def pipeline_entries():
     f = os.path.join(ROOT, 'distribution', 'pipeline.json')
@@ -2205,10 +2205,10 @@ def pipeline_entries():
 
 def releases_page():
     """/releases/, the research program (founder, December 16, 2026): published research, booked releases with dates,
-    active investigations and the approved pipeline. In-progress studies show their question and stage only, from
+    and active investigations (the approved-pipeline list was dropped December 18, 2026: accepted questions open at once, so it was always empty). In-progress studies show their question and stage only, from
     distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
     e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
-    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']; approved = [p for p in pipe if p.get('section') == 'approved']
+    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
         return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
@@ -2233,9 +2233,6 @@ def releases_page():
     body.append(f'<h2 id="active">Active investigations <span class="muted">({len(active)})</span></h2>'
                 '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
-    body.append(f'<h2 id="approved">Approved pipeline <span class="muted">({len(approved)})</span></h2>'
-                '<p>Questions accepted for future investigation, before any work on them starts.</p>'
-                + (qlist(approved) if approved else '<p class="muted">None waiting right now: accepted questions are opened as soon as there is room.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
@@ -2315,6 +2312,7 @@ def data_page():
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
             'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
+            '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
             + ''.join(secs))
     ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
@@ -2690,11 +2688,29 @@ def add_shared(doc, slug):
             return doc.replace(anchor, anchor + '\n' + line, 1)
     return doc
 
+def lift_lede(doc):
+    """One header order on every study page (founder, Dec 18, 2026): badge and version line, title, "N-minute read",
+    lede, Listen line, byline, then the article. A lede written as the first paragraph of the article moves up to sit
+    right under the title, so the Listen line and byline always follow it. Display only; the signed source is untouched."""
+    if re.search(r'</h1>\s*(?:<[^>]+>\s*)*?<p class="lede"', doc.split('<div id="article">')[0]): return doc
+    m = re.search(r'(<div id="article">\s*)(<p class="lede">.*?</p>\n?)', doc, re.S)
+    if not m: return doc
+    doc = doc[:m.start(2)] + doc[m.end(2):]
+    return re.sub(r'(</h1>)', lambda h: h.group(1) + '\n' + m.group(2).strip(), doc, count=1)
+
+def standard_version_line(doc):
+    """The same version line on every study page: "Version 1.0 · Published December 17, 2026", then " · Last revised <date>"
+    when there is one. A whole version number gets ".0", and a first-publication date always says "Published"."""
+    def fix(m):
+        v = m.group(1) if '.' in m.group(1) else m.group(1) + '.0'
+        return f'Version {v} · Published '
+    return re.sub(r'Version (\d+(?:\.\d+)?) · (?:Published )?(?=[A-Z][a-z]+ \d{1,2}, \d{4})', fix, doc, count=1)
+
 def add_study_markup(entry, dest):
     """Inserts study_head() into the copied study page unless that page already carries citation tags."""
     page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
-    doc = open(page_f, encoding='utf-8').read()
+    doc = lift_lede(open(page_f, encoding='utf-8').read())
     if 'citation_title' in doc or '</head>' not in doc:
         if (bl := add_shared(add_byline(doc), entry['slug'])) != doc:
             open(page_f, 'w', encoding='utf-8').write(bl)
@@ -2702,7 +2718,7 @@ def add_study_markup(entry, dest):
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
     doc = add_byline(doc)
     head = doc.split('</head>')[0]
-    if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
+    if (lb := listen(f'/research/{entry["slug"]}/', duration=False)) and 'class="listen"' not in doc:
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
     doc = add_shared(doc, entry['slug'])
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
@@ -2790,7 +2806,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
-            new = add_read_time(new)
+            new = add_read_time(standard_version_line(new))
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
