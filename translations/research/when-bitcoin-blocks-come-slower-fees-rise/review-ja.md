@@ -1,40 +1,36 @@
 # Translation review: /ja/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a5600736733f9e824c6f2fb38ea809236c1811ba68162e0c43174a80f1b3b647`; 30719 tokens in, 9656 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `56b59c9670b2d381cadd97b9caedfdef38c50eded2f7ee3f60eee0216247ea32`; 30803 tokens in, 10172 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The headline finding needs to state what changed and what the percentages refer to. The translation also needs to restore the limit on unseen-data testing, preserve the uncertainty of the proposed explanations, and clarify several technical definitions.
+Only after the fixes below. The main numerical results and the unresolved conclusions are preserved, but the translation needs to clarify which changes the independence caveat applies to, how the study defines its measures and applies its decision rules, and which version will be retained.
 
 ## Findings
 
-- **F1** (critical, segment 8): 「ブロックが 10% 遅く来た」 can mean that blocks took 10% longer to arrive; the study means 10% fewer blocks per day, as segment 11 specifies. 「最も安いトランザクションが最も大きく動きました」 also leaves it unclear that the largest change was in fee rates, not in the movement of transactions.  
-  Proposed fix: <b>2016年から2024年まで、一日あたりのブロック数が 10% 少ないとき、典型的な手数料率は約 36% 高く、手数料率の変化が最も大きかったのは、手数料率が最も低いトランザクションでした。</b>
-- **F2** (critical, segment 51): 「検定のやり方をどう変えても」 can be read as saying that the gap would hold however the test was changed. The English limits the claim to the versions the researchers actually ran.  
-  Proposed fix: 実際に行ったどの検定でも、安い側と高い側の差は保たれました。
-- **F3** (major, segment 64): 「入札額を上げ」 suggests raising the total amount offered. In this explanation, bidding up means offering a higher fee rate for the block space used.  
-  Proposed fix: ブロックに入るには、提示する手数料率を引き上げなければなりません。
-- **F4** (critical, segment 92): 「誰もまだ見ていないデータでの検定は、2027年の各期間のデータで行います」 omits “the only test.” It gives the year but does not say that no other test uses unseen data.  
-  Proposed fix: まだ誰も見ていないデータを使う唯一の検定は、2027年の各期間のデータを使って行います。
-- **F5** (major, segment 94): 「最も低い手数料率で入札していた人たち」 describes the lowest bidders, which could include bids that were never accepted. The English refers to those who had actually been paying the least.  
-  Proposed fix: 価格の上昇が最も大きいのは、それまで最も低い手数料率で支払っていた入札者です。
-- **F6** (critical, segment 95): 「手数料は上がり、…真っ先に打撃を受けます」 states the consequences of withholding space as definite. The English says withholding space could produce both effects.  
-  Proposed fix: マイナーやプールがスペースを出し惜しみすることでも、手数料が上がり、手数料率が最も低いトランザクションが真っ先に打撃を受ける可能性があります。
-- **F7** (major, segment 135): 「タイムスタンプの期間（日数）」 does not clearly identify the denominator as the elapsed time measured from the timestamps, rather than the nominal length of the difficulty period.  
-  Proposed fix: 供給 = 2,015 個の間隔 ÷ タイムスタンプから求めた経過日数（一日あたりブロック数）。
-- **F8** (critical, segment 135): 「p10 − p90 の傾き -4.10」 reads as the slope of the difference between the percentile values. The number labels the difference between the two estimated slopes, in the order specified in segment 161.  
-  Proposed fix: H1b p10 の傾きから p90 の傾きを引いた差は -4.10（-5.11 から -2.53）：<b>支持</b>。
-- **F9** (major, segment 141): 「実質的な基準」 does not identify the numbers as thresholds for whether an effect is large enough to matter economically. That distinction is part of the disclosure about what was set after exploration.  
-  Proposed fix: 効果が経済的に意味のある大きさかどうかを判定する閾値（H1 は −0.5、H2 と H3 は傾きの 25%）は、セッション 1–3 の結果を見た後に定めました。
-- **F10** (major, segment 143): 「入札額の変化」 suggests a change in the total fee bid, although the sentence contrasts changes in offered fee rates with changes in which transactions are included. That distinction matters because the paragraph explicitly separates fee-rate changes from changes in total fees.  
-  Proposed fix: したがって、提示される手数料率の変化と、ブロックに取り込まれるトランザクションの選別は、どちらも考えられる仕組みです。
-- **F11** (major, segment 179): 「期間の値はそのブロック群の中央値です」 names the blocks but not the values whose median is taken. The period statistic takes the median of the corresponding per-block fee-rate percentile values.  
-  Proposed fix: 期間ごとの値は、対象となる各ブロックの対応するパーセンタイルの手数料率を取り、その中央値を求めたものです。
-- **F12** (critical, segment 182): 「それらすべてを同じ一人のマイナーとする」 says that the blocks are grouped under one miner but omits that this miner is separate from the mapped pools. Assigning those blocks to a known pool would give a different concentration estimate.  
-  Proposed fix: 上限：それらすべてを、照合済みのプールとは別の単一のマイナーに割り当てます。
-- **F13** (major, segment 231): 「見出しの数字を示す知見」 points readers to a number in the headline. “Headline number” here means the main numerical result, which is stated in the finding rather than in the headline.  
-  Proposed fix: 主要な数値を盛り込んだ知見
+- **F1** (critical, segment 20): In 「それがブロックスペースへの需要に影響するあらゆるものから独立している保証はありません」, 「それ」 can point to the immediately preceding variation in block-space supply. The English applies this limitation specifically to changes in mining power.  
+  Proposed fix: こうしたマイニング能力の変化は、ブロックスペースの供給に有用な変動をもたらします。ただし、こうした変化が、ブロックスペースへの需要に影響するあらゆる要因から独立している保証はありません。
+- **F2** (major, segment 51): 「実際に行ったどの検定でも」 suggests several distinct tests. The English says the gap held across different ways of running the same test.  
+  Proposed fix: 検定の実施方法を変えても、安い側と高い側の差は保たれました。
+- **F3** (major, segment 68): 「同じ一人のマイナー」 makes the assumed miner a single person. The English specifies one miner for counting purposes, not one identified or assumed human being.  
+  Proposed fix: ラベルのない各ブロックを別々のマイナーに割り当てる方法と、それらすべてを単一のマイナーに割り当てる方法です。
+- **F4** (major, segment 83): 「二つの測り方が一致する」 makes the agreement sound like a requirement for the methods themselves to match. The rule requires the results from the two measures to support the same conclusion.  
+  Proposed fix: 集中度については、二つの測り方で得た結果が同じ結論を裏付けることを、判定ルールで求めていました。
+- **F5** (major, segment 96): 「マイナーがスペースを制限したのかどうか」 can be read as a question about miners collectively. The English leaves open whether even an individual miner restricted space, and why if so.  
+  Proposed fix: したがって、未解決の問いは、スペースを制限したマイナーがいたのか、いたとすればなぜ制限したのか、ということです。
+- **F6** (major, segment 120): After introducing the new version, 「このバージョンも残します」 can point to that new version. The English explicitly promises to retain the current version alongside it.  
+  Proposed fix: 2027年の検定は日付入りの新しいバージョンとして公開し、現行版も残します。
+- **F7** (major, segment 138): 「ブロック 979,892 まで」 does not clearly identify 979,892 as a block height rather than a block count. The cutoff is a height, as specified in segment 135.  
+  Proposed fix: すべての完全な難易度期間、ブロック高 979,892 まで（2026年12月）
+- **F8** (major, segment 140): 「分析に必要な適格ペアの最小数」 specifies that the planned 2027 minimum will be expressed in pairs. The English commits to setting a minimum eligible sample but does not specify its unit here.  
+  Proposed fix: 適格なサンプルの最小規模
+- **F9** (major, segment 179): 「累積ブロックウェイトの第 10、50、90 パーセンタイル」 can read as percentiles of cumulative weight itself. The reported values are fee-rate percentiles within each block, with transaction weight determining the percentile positions.  
+  Proposed fix: <b>手数料率：</b>getblockstats の手数料率パーセンタイル（Bitcoin Core が coinbase を除外し、各ブロック内のトランザクションのウェイトで重み付けした手数料率の第 10、50、90 パーセンタイルを算出。単位は sat/vB）。
+- **F10** (major, segment 182): 「プールごとに集計したハーフィンダール指数」 can be read as an index calculated separately for each pool. The English defines one index per period, calculated across the shares of blocks assigned to the pools.  
+  Proposed fix: <b>集中度：</b>期間内のブロックを割り当て先のプール別に集計し、各プールのブロック占有率からハーフィンダール指数を算出します。
+- **F11** (major, segment 195): 「979,892 までのすべてのブロック」 leaves the unit of the cutoff implicit. It is block height, not the number of blocks collected.  
+  Proposed fix: （ブロック高 979,892 までのすべてのブロック）
 
 ## Could not verify
 
-- The rendered charts and linked pages were not supplied, so I could not compare chart labels with the plotted figures or verify whether linked wording is an official page title.
+- Whether the rendered scatterplot axes match their captions. The English in segment 38 labels both axes as changes, while segment 44 labels them as levels; the Japanese follows each corresponding source segment.

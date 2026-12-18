@@ -1,88 +1,101 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "pt-BR",
- "translation_sha256": "5a3c000c0c4f9a793fa72ee2e3682c7a56eecdf4fa6ece8a64141fb7ed7b1b5b",
+ "translation_sha256": "f2c142c7bb9972cd8b08d13313a557ba7fa12d539258a6d26543701924eb9c53",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 103553,
- "tokens_in": 26556,
- "tokens_out": 8190,
- "cost_usd": 0.0675,
+ "bytes_sent": 103694,
+ "tokens_in": 26587,
+ "tokens_out": 6552,
+ "cost_usd": 0.0593,
  "usage": {
-  "prompt_tokens": 26556,
-  "completion_tokens": 8190,
-  "total_tokens": 34746,
+  "prompt_tokens": 26587,
+  "completion_tokens": 6552,
+  "total_tokens": 33139,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4245,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7213,
+   "reasoning_tokens": 5450,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the scope of the summary and clarify what was measured, how block supply was calculated, and how the concentration scenarios assigned blocks.",
+ "verdict": "Only after the fixes below. The description omits which property of mining pools was tested, the chart labels can be read as transaction ranks rather than market tenths, and two passages need to clarify which result or decision rule they refer to.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Ocupação e concentração” omits what the two unresolved questions concern: block fullness and mining-pool concentration. The description also drops “Bitcoin,” and “mais na faixa barata” can suggest where the changes occurred rather than where they were largest.",
-   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram mais devagar e caíram quando chegaram mais rápido, com as maiores variações na ponta barata do mercado. Ocupação dos blocos e concentração dos pools de mineração: em aberto."
+   "problem": "“Ocupação e pools: em aberto” omits concentration, so it no longer identifies what remains unresolved about mining pools. “Caíram com mais frequentes” also leaves the faster-block comparison grammatically incomplete.",
+   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência, com as maiores variações na ponta barata do mercado. Ocupação dos blocos e concentração dos pools de mineração: questões em aberto."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 8,
-   "problem": "“As transações mais baratas foram as que mais variaram” leaves unclear what varied. The finding is about the fee rates of those transactions, not their number or size.",
-   "fix": "<b>De 2016 a 2024, quando os blocos vieram 10% mais devagar, a taxa por byte típica ficou cerca de 36% mais alta, e as taxas por byte das transações mais baratas foram as que mais variaram.</b>"
+   "segment": 54,
+   "problem": "“Décimo mais barato” and “décimo mais caro” can be read as the tenth-cheapest and tenth-most-expensive items. The chart refers to the cheapest and most expensive tenths of block space.",
+   "fix": "Gráfico de pontos da resposta da taxa por byte a 1% a mais de blocos por dia, com intervalos de 95%: décima parte mais barata -5,5%, mediana -2,9%, décima parte mais cara -1,4%."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 96,
-   "problem": "“Separá-las” points back to “outras coisas” in the preceding segment, making it sound as though the evidence would distinguish only the alternative explanations from one another, rather than also distinguishing them from ordinary scarcity.",
-   "fix": "Distinguir essas explicações exigiria dois tipos de evidência:"
+   "segment": 55,
+   "problem": "“Décimo mais barato” can be read as the tenth-cheapest item rather than the cheapest tenth of block space.",
+   "fix": "Décima parte mais barata"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Duração entre carimbos de tempo em dias” does not make clear that the denominator is the full difficulty period’s timestamp span, not the time between adjacent block timestamps.",
-   "fix": "oferta = 2.015 intervalos ÷ tempo total decorrido no período, em dias, segundo os carimbos de tempo dos blocos (blocos por dia)"
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Décimo mais caro” can be read as the tenth-most-expensive item rather than the most expensive tenth of block space.",
+   "fix": "Décima parte mais cara"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 173,
-   "problem": "“Ocupação com 3.990.000 WU” can be read as referring to blocks weighing exactly that amount. The number is the alternative threshold for classifying a block as full.",
-   "fix": "<b>Ocupação com limiar de 3.990.000 WU para definir um bloco cheio:</b>"
+   "segment": 58,
+   "problem": "“Décimo mais barato” and “décimo mais caro” can be read as the tenth-cheapest and tenth-most-expensive items. The chart refers to the cheapest and most expensive tenths of block space.",
+   "fix": "Gráfico de pontos da resposta da taxa por byte a 1% a mais de blocos por dia, com intervalos de 95%: décima parte mais barata -5,5%, mediana -2,9%, décima parte mais cara -1,4%."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 182,
-   "problem": "“Cada bloco sem tag ou sem correspondência é um minerador separado” and “todos eles são um único minerador” state identities rather than describing how the blocks are assigned for the two concentration calculations.",
-   "fix": "Limite inferior: cada bloco sem tag ou sem correspondência é atribuído a um minerador distinto; limite superior: todos esses blocos são atribuídos a um único minerador à parte."
+   "segment": 59,
+   "problem": "“Décimo mais barato” can be read as the tenth-cheapest item rather than the cheapest tenth of block space.",
+   "fix": "Décima parte mais barata"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 183,
-   "problem": "In “o peso de bloco usado por dia como medida de oferta,” “usado” can attach to “como medida de oferta.” That obscures which measure was excluded: the block weight actually used each day, rather than the weight available.",
-   "fix": "<b>Excluído da interpretação:</b> o peso efetivamente ocupado nos blocos por dia como medida de oferta (por depender da demanda, não é informativo como medida de oferta), registrado na exploração."
+   "segment": 61,
+   "problem": "“Décimo mais caro” can be read as the tenth-most-expensive item rather than the most expensive tenth of block space.",
+   "fix": "Décima parte mais cara"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "“Só se ambos forem opostos” can mean the two bounds must point in opposite directions to each other. The rule instead uses the direction opposite to the restriction prediction as a classification for each bound.",
+   "fix": "“não sustentada” só se, para ambos os limites, a classificação for de direção oposta à prevista pela hipótese de restrição ou de ausência de interação de magnitude relevante; caso contrário, em aberto"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "In “é mais acentuada que essa faixa, estimada com dados de todos os períodos de dificuldade ao longo de nove anos”, “estimada” can attach to “essa faixa”, attributing nine years of data to Buterin's range. The nine years belong to this study's estimate; Buterin's range came from two episodes.",
+   "fix": "Nossa inclinação para a taxa por byte mediana, de 2,9 (equivalente a uma elasticidade de cerca de 0,35), foi estimada com dados de todos os períodos de dificuldade ao longo de nove anos, em vez de dois episódios, e com as pontas barata e cara medidas separadamente. Essa inclinação é mais acentuada do que a faixa estimada por Buterin."
   }
  ],
  "could_not_verify": [
-  "The English in segment 87 does not explicitly give the units for the range “roughly −1 to +1.”",
-  "The rendered charts and linked materials were not supplied, so only their supplied text and link markup could be checked."
+  "The official titles of linked project pages were not supplied, so I could not verify whether any descriptive link text is also a page title subject to the bilingual citation rule."
  ],
  "responses": {}
 }

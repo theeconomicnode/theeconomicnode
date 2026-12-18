@@ -1,129 +1,115 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ja",
- "translation_sha256": "a5600736733f9e824c6f2fb38ea809236c1811ba68162e0c43174a80f1b3b647",
+ "translation_sha256": "56b59c9670b2d381cadd97b9caedfdef38c50eded2f7ee3f60eee0216247ea32",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 113125,
- "tokens_in": 30719,
- "tokens_out": 9656,
- "cost_usd": 0.079,
+ "bytes_sent": 113467,
+ "tokens_in": 30803,
+ "tokens_out": 10172,
+ "cost_usd": 0.0817,
  "usage": {
-  "prompt_tokens": 30719,
-  "completion_tokens": 9656,
-  "total_tokens": 40375,
+  "prompt_tokens": 30803,
+  "completion_tokens": 10172,
+  "total_tokens": 40975,
   "prompt_tokens_details": {
    "cached_tokens": 4245,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7937,
+   "reasoning_tokens": 8726,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The headline finding needs to state what changed and what the percentages refer to. The translation also needs to restore the limit on unseen-data testing, preserve the uncertainty of the proposed explanations, and clarify several technical definitions.",
+ "verdict": "Only after the fixes below. The main numerical results and the unresolved conclusions are preserved, but the translation needs to clarify which changes the independence caveat applies to, how the study defines its measures and applies its decision rules, and which version will be retained.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 8,
-   "problem": "「ブロックが 10% 遅く来た」 can mean that blocks took 10% longer to arrive; the study means 10% fewer blocks per day, as segment 11 specifies. 「最も安いトランザクションが最も大きく動きました」 also leaves it unclear that the largest change was in fee rates, not in the movement of transactions.",
-   "fix": "<b>2016年から2024年まで、一日あたりのブロック数が 10% 少ないとき、典型的な手数料率は約 36% 高く、手数料率の変化が最も大きかったのは、手数料率が最も低いトランザクションでした。</b>"
+   "segment": 20,
+   "problem": "In 「それがブロックスペースへの需要に影響するあらゆるものから独立している保証はありません」, 「それ」 can point to the immediately preceding variation in block-space supply. The English applies this limitation specifically to changes in mining power.",
+   "fix": "こうしたマイニング能力の変化は、ブロックスペースの供給に有用な変動をもたらします。ただし、こうした変化が、ブロックスペースへの需要に影響するあらゆる要因から独立している保証はありません。"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 51,
-   "problem": "「検定のやり方をどう変えても」 can be read as saying that the gap would hold however the test was changed. The English limits the claim to the versions the researchers actually ran.",
-   "fix": "実際に行ったどの検定でも、安い側と高い側の差は保たれました。"
+   "problem": "「実際に行ったどの検定でも」 suggests several distinct tests. The English says the gap held across different ways of running the same test.",
+   "fix": "検定の実施方法を変えても、安い側と高い側の差は保たれました。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 64,
-   "problem": "「入札額を上げ」 suggests raising the total amount offered. In this explanation, bidding up means offering a higher fee rate for the block space used.",
-   "fix": "ブロックに入るには、提示する手数料率を引き上げなければなりません。"
+   "segment": 68,
+   "problem": "「同じ一人のマイナー」 makes the assumed miner a single person. The English specifies one miner for counting purposes, not one identified or assumed human being.",
+   "fix": "ラベルのない各ブロックを別々のマイナーに割り当てる方法と、それらすべてを単一のマイナーに割り当てる方法です。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 92,
-   "problem": "「誰もまだ見ていないデータでの検定は、2027年の各期間のデータで行います」 omits “the only test.” It gives the year but does not say that no other test uses unseen data.",
-   "fix": "まだ誰も見ていないデータを使う唯一の検定は、2027年の各期間のデータを使って行います。"
+   "severity": "major",
+   "segment": 83,
+   "problem": "「二つの測り方が一致する」 makes the agreement sound like a requirement for the methods themselves to match. The rule requires the results from the two measures to support the same conclusion.",
+   "fix": "集中度については、二つの測り方で得た結果が同じ結論を裏付けることを、判定ルールで求めていました。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 94,
-   "problem": "「最も低い手数料率で入札していた人たち」 describes the lowest bidders, which could include bids that were never accepted. The English refers to those who had actually been paying the least.",
-   "fix": "価格の上昇が最も大きいのは、それまで最も低い手数料率で支払っていた入札者です。"
+   "segment": 96,
+   "problem": "「マイナーがスペースを制限したのかどうか」 can be read as a question about miners collectively. The English leaves open whether even an individual miner restricted space, and why if so.",
+   "fix": "したがって、未解決の問いは、スペースを制限したマイナーがいたのか、いたとすればなぜ制限したのか、ということです。"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 95,
-   "problem": "「手数料は上がり、…真っ先に打撃を受けます」 states the consequences of withholding space as definite. The English says withholding space could produce both effects.",
-   "fix": "マイナーやプールがスペースを出し惜しみすることでも、手数料が上がり、手数料率が最も低いトランザクションが真っ先に打撃を受ける可能性があります。"
+   "severity": "major",
+   "segment": 120,
+   "problem": "After introducing the new version, 「このバージョンも残します」 can point to that new version. The English explicitly promises to retain the current version alongside it.",
+   "fix": "2027年の検定は日付入りの新しいバージョンとして公開し、現行版も残します。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 135,
-   "problem": "「タイムスタンプの期間（日数）」 does not clearly identify the denominator as the elapsed time measured from the timestamps, rather than the nominal length of the difficulty period.",
-   "fix": "供給 = 2,015 個の間隔 ÷ タイムスタンプから求めた経過日数（一日あたりブロック数）。"
+   "segment": 138,
+   "problem": "「ブロック 979,892 まで」 does not clearly identify 979,892 as a block height rather than a block count. The cutoff is a height, as specified in segment 135.",
+   "fix": "すべての完全な難易度期間、ブロック高 979,892 まで（2026年12月）"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "「p10 − p90 の傾き -4.10」 reads as the slope of the difference between the percentile values. The number labels the difference between the two estimated slopes, in the order specified in segment 161.",
-   "fix": "H1b p10 の傾きから p90 の傾きを引いた差は -4.10（-5.11 から -2.53）：<b>支持</b>。"
+   "severity": "major",
+   "segment": 140,
+   "problem": "「分析に必要な適格ペアの最小数」 specifies that the planned 2027 minimum will be expressed in pairs. The English commits to setting a minimum eligible sample but does not specify its unit here.",
+   "fix": "適格なサンプルの最小規模"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 141,
-   "problem": "「実質的な基準」 does not identify the numbers as thresholds for whether an effect is large enough to matter economically. That distinction is part of the disclosure about what was set after exploration.",
-   "fix": "効果が経済的に意味のある大きさかどうかを判定する閾値（H1 は −0.5、H2 と H3 は傾きの 25%）は、セッション 1–3 の結果を見た後に定めました。"
+   "segment": 179,
+   "problem": "「累積ブロックウェイトの第 10、50、90 パーセンタイル」 can read as percentiles of cumulative weight itself. The reported values are fee-rate percentiles within each block, with transaction weight determining the percentile positions.",
+   "fix": "<b>手数料率：</b>getblockstats の手数料率パーセンタイル（Bitcoin Core が coinbase を除外し、各ブロック内のトランザクションのウェイトで重み付けした手数料率の第 10、50、90 パーセンタイルを算出。単位は sat/vB）。"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 143,
-   "problem": "「入札額の変化」 suggests a change in the total fee bid, although the sentence contrasts changes in offered fee rates with changes in which transactions are included. That distinction matters because the paragraph explicitly separates fee-rate changes from changes in total fees.",
-   "fix": "したがって、提示される手数料率の変化と、ブロックに取り込まれるトランザクションの選別は、どちらも考えられる仕組みです。"
+   "segment": 182,
+   "problem": "「プールごとに集計したハーフィンダール指数」 can be read as an index calculated separately for each pool. The English defines one index per period, calculated across the shares of blocks assigned to the pools.",
+   "fix": "<b>集中度：</b>期間内のブロックを割り当て先のプール別に集計し、各プールのブロック占有率からハーフィンダール指数を算出します。"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 179,
-   "problem": "「期間の値はそのブロック群の中央値です」 names the blocks but not the values whose median is taken. The period statistic takes the median of the corresponding per-block fee-rate percentile values.",
-   "fix": "期間ごとの値は、対象となる各ブロックの対応するパーセンタイルの手数料率を取り、その中央値を求めたものです。"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "「それらすべてを同じ一人のマイナーとする」 says that the blocks are grouped under one miner but omits that this miner is separate from the mapped pools. Assigning those blocks to a known pool would give a different concentration estimate.",
-   "fix": "上限：それらすべてを、照合済みのプールとは別の単一のマイナーに割り当てます。"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 231,
-   "problem": "「見出しの数字を示す知見」 points readers to a number in the headline. “Headline number” here means the main numerical result, which is stated in the finding rather than in the headline.",
-   "fix": "主要な数値を盛り込んだ知見"
+   "segment": 195,
+   "problem": "「979,892 までのすべてのブロック」 leaves the unit of the cutoff implicit. It is block height, not the number of blocks collected.",
+   "fix": "（ブロック高 979,892 までのすべてのブロック）"
   }
  ],
  "could_not_verify": [
-  "The rendered charts and linked pages were not supplied, so I could not compare chart labels with the plotted figures or verify whether linked wording is an official page title."
+  "Whether the rendered scatterplot axes match their captions. The English in segment 38 labels both axes as changes, while segment 44 labels them as levels; the Japanese follows each corresponding source segment."
  ],
  "responses": {}
 }

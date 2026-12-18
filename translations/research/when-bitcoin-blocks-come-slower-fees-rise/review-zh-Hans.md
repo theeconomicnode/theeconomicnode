@@ -1,32 +1,31 @@
 # Translation review: /zh/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b2640c9b75618061af5d8f815414134e0d312901d12959840d6c87f47aa7e8fc`; 26797 tokens in, 8416 out; about $0.07.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `44aff95c2246be2677ca8639a2a93042971b17f98697af41294e39df282890a7`; 26841 tokens in, 7559 out; about $0.06.
 
 ## Verdict
 
-Only after the fixes below. The translation needs corrections to the regression specification, the description of when the hypotheses were set, and the wording of several statistical results and decision rules.
+Only after the fixes below. The main findings and limitations are preserved overall, but several passages leave the direction or denominator of an estimate unclear, and one makes a decision rule more explicit than the English warrants.
 
 ## Findings
 
-- **F1** (major, segment 95): “同时推动挖矿和需求” suggests that a confounding factor increases both mining and demand. “Moves mining and demand together” does not specify an upward direction.  
-  Proposed fix: 同时影响挖矿和交易需求
-- **F2** (critical, segment 135): “Δlog 手续费<sub>q</sub>” can be read as the log change in the total fee. The English equation uses “fee” as shorthand for the q-th percentile fee rate defined immediately before it.  
-  Proposed fix: Δlog 手续费费率<sub>q</sub>
-- **F3** (critical, segment 135): In “正式分析仍使用这批历史数据，设定了四个假设及其判定规则,” the formal analysis reads as the subject of “设定了.” The English assigns the four hypotheses and decision rules to the frozen P020 protocol, not to the formal analysis.  
-  Proposed fix: P020 方案设定了四个假设及其判定规则。该方案在对同一批数据进行三轮探索后冻结，正式分析仍使用这批历史数据；
-- **F4** (critical, segment 140): “满载程度对斜率的相对影响区间” frames the interval as measuring the effect of fullness on the slope. The English refers to the interval for a relative difference between the fuller and slacker groups’ slopes, not an identified causal effect.  
-  Proposed fix: 较满组与较空组的斜率之差占中位手续费费率回归斜率绝对值的比例区间
-- **F5** (critical, segment 152): “以中位手续费费率的回归斜率为基准表示” does not say that −49% and its interval are a ratio. The English says “as a share,” and the H2 rule in segment 164 specifies the absolute value of the median slope as the denominator.  
-  Proposed fix: 较满周期组的斜率减去较空周期组的斜率，所得差值占中位手续费费率回归斜率绝对值的比例：-49%（-144% 至 +14%）。
-- **F6** (critical, segment 161): “则被否定” can read as saying the hypothesis is disproved. “Contradicted” is the test’s classification for a result in the opposite direction, not a claim of conclusive disproof.  
-  Proposed fix: 下界 &gt; 0 则判为“结果与假设相矛盾”
-- **F7** (critical, segment 167): “两个边界各自属于……之一” explicitly allows a mixed pair: one opposite-direction result and one no-material-interaction result. The English “both are opposite or no material interaction” does not unambiguously say whether that combination qualifies. This affects the overall decision rule.  
-  Proposed fix: 在核对 P020 的规则前，保留原文的范围：只有两种情景的判定均为方向相反或无实质性交互时，总体才判为“不支持”；否则仍无定论。
-- **F8** (major, segment 185): “优先级违规” can be read as a breach of a formal rule or of the Bitcoin protocol. The cited observation concerns departures from the priority order in which transactions would be included.  
-  Proposed fix: 交易纳入区块的顺序偏离优先顺序的情况
-- **F9** (major, segment 231): “承载标题数字的发现” says the number appears in the title. “Headline number” means the key figure in the finding; the supplied English title contains no number.  
-  Proposed fix: 写明关键数字的发现
+- **F1** (major, segment 8): “区块来得慢 10%” can be read as a 10% longer interval between blocks. The headline estimate refers to 10% fewer blocks per day, as segment 11 specifies.  
+  Proposed fix: <b>2016 至 2024 年间，每日区块数减少 10% 时，典型手续费费率约高 36%，其中费率最低的交易变化最大。</b>
+- **F2** (major, segment 94): “原本出价（费率）最低的人” refers to those who bid least. The English refers to those who were paying least; an offered bid and a fee rate actually paid are not interchangeable.  
+  Proposed fix: 价格上涨，其中原本支付费率最低的人面临的涨幅最大。
+- **F3** (major, segment 135): “由 Bitcoin Core 按区块权重计算” can read as weighting whole blocks when calculating percentiles. Bitcoin Core calculates the percentiles within each block over the weight occupied by its transactions, excluding coinbase.  
+  Proposed fix: getblockstats 手续费费率百分位数，由 Bitcoin Core 在每个区块内按各笔交易所占权重计算，不计 coinbase
+- **F4** (critical, segment 150): “每日区块数每变化一个对数点，……变化 -2.89 个对数点” leaves the direction of the change in block supply unspecified. The negative slope describes the fee-rate change per one-log-point increase in daily block count; a decrease has the opposite fitted response.  
+  Proposed fix: 2016–2024 年，在控制价格收益率后，相邻难度周期之间，每日区块数每增加一个对数点，区块中位数手续费费率的估计变动为 -2.89 个对数点（-3.62 至 -1.82）。
+- **F5** (critical, segment 152): “回归斜率绝对值” adds an absolute value to the denominator. This English segment says “the median slope,” not its absolute value. Segment 164 explicitly specifies an absolute value for H2, so the discrepancy should not be silently resolved in the translation.  
+  Proposed fix: 较满周期组的斜率减去较空周期组的斜率，所得差值占中位手续费费率回归斜率的比例：-49%（-144% 至 +14%）。
+- **F6** (critical, segment 167): “两个边界各自属于……之一” explicitly assigns a mixed case—one bound opposite and the other with no material interaction—to “not supported.” The English “both are opposite or no material interaction” does not unambiguously resolve that case.  
+  Proposed fix: 只有两个边界的判定均为“方向相反”或“无实质性交互”时，总体才判为“不支持”；否则仍未解决。
+- **F7** (major, segment 175): “相对于基准斜率” introduces an undefined baseline. “Fullness share” refers to the defined H2 measure in segment 164, not a ratio to a baseline that could be read as the slacker group's slope.  
+  Proposed fix: 较满组与较空组的斜率之差占中位手续费费率回归斜率绝对值的比例为 -29% 至 -68%
+- **F8** (major, segment 185): “交易纳入顺序偏离优先级” narrows “priority violations” to a problem with ordering. The English does not limit the cited finding to sequence; it can also cover higher-priority transactions being passed over.  
+  Proposed fix: 未按交易优先级纳入交易的情况
 
 ## Could not verify
 
-- Whether P020 classifies a mixed pair of one opposite-direction result and one no-material-interaction result as overall “not supported.” The full protocol is not included, and the English summary in segment 167 is ambiguous on that point.
+- Whether “median slope” in segment 152 is intentionally signed or is shorthand for the absolute-value denominator specified in segment 164.
+- How the frozen P020 rule classifies a mixed case in segment 167 where one bound is opposite and the other shows no material interaction.

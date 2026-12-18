@@ -1,241 +1,129 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ko",
- "translation_sha256": "f3d87368492208dce2353ed69df4160d4f7f70147fc584a3473615e8f262c375",
+ "translation_sha256": "37907f46be37aede320f277f19c64d36cf294aaac8d8610e37f3f51b98643f66",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 106897,
- "tokens_in": 28638,
- "tokens_out": 11121,
- "cost_usd": 0.0842,
+ "bytes_sent": 107580,
+ "tokens_in": 28819,
+ "tokens_out": 9716,
+ "cost_usd": 0.0774,
  "usage": {
-  "prompt_tokens": 28638,
-  "completion_tokens": 11121,
-  "total_tokens": 39759,
+  "prompt_tokens": 28819,
+  "completion_tokens": 9716,
+  "total_tokens": 38535,
   "prompt_tokens_details": {
    "cached_tokens": 4245,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7038,
+   "reasoning_tokens": 7883,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean sometimes changes what a result measures or how it should be read. In particular, it can make the transaction itself sound like the thing that changed, confuse the slope for the median fee rate with a median of slopes, and make an open question about miner behavior sound as if restriction had already been established.",
+ "verdict": "Only after the fixes below. The translation preserves the main findings and their qualifications, but several passages leave the measured quantity, the decision rule, or the commitment to retain the current version open to misreading.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "The standalone description omits “Bitcoin” before “수수료율.” It also calls the two open questions “블록 포화와 풀 집중도의 영향,” without making clear that the question is whether they strengthen the reported response.",
-   "fix": "2016년부터 2024년까지 비트코인 수수료율은 블록 생성 속도가 느려질 때 오르고 빨라질 때 내렸으며, 수수료율이 낮은 쪽에서 변화가 가장 컸습니다. 블록 포화나 마이닝 풀 집중도가 이 반응을 더 강하게 만드는지는 아직 결론이 나지 않았습니다."
+   "problem": "“낮은 쪽” does not identify the low-fee-rate end of the market. “반응을 키우는지는 미해결입니다” also adds a directional qualification to the English description’s unqualified “Fullness and pool concentration: unresolved.”",
+   "fix": "2016년부터 2024년까지 비트코인 수수료율은 블록 생성 속도가 느릴 때 오르고 빠를 때 내렸으며, 수수료율이 낮은 쪽에서 변화가 가장 컸습니다. 블록 포화와 마이닝 풀 집중도: 미해결."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“들어가는 값” can mean an input value. The question is about the price of getting a transaction included in a block.",
-   "fix": "공급되는 블록 공간이 줄면, 트랜잭션을 블록에 넣는 데 드는 가격은 어떻게 될까요?"
+   "segment": 29,
+   "problem": "“블록이 늦게 오면” can mean that an individual block arrives late. The finding concerns a lower rate of block production, not a block arriving later than expected.",
+   "fix": "블록 생성 속도가 느려지면 수수료가 오릅니다"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 8,
-   "problem": "“트랜잭션이 가장 크게 움직였습니다” makes the transactions themselves the thing that moved. The finding concerns the change in fee rates at the low end.",
-   "fix": "<b>2016년부터 2024년까지 하루 블록 수가 10% 적었을 때 대표 수수료율은 약 36% 높았고, 수수료율이 가장 낮은 트랜잭션에서 수수료율 변화가 가장 컸습니다.</b>"
+   "severity": "major",
+   "segment": 71,
+   "problem": "“더 꽉 찬 블록, 집중도 하한과 상한의 추정치” makes the plotted estimates sound like estimates of fullness or concentration themselves. The chart plots changes in the fee response under those conditions, relative to the usual response.",
+   "fix": "평소 수수료 반응 대비 반응 변화의 추정치와 95% 구간을 보여 주는 점 그래프입니다. 항목은 블록이 더 꽉 찬 경우와 집중도 하한 및 상한 시나리오입니다. -25%~+25% 구간에는 음영을 표시했습니다. 어느 구간으로도 해당 질문에 결론을 내릴 수 없습니다."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 15,
-   "problem": "“2016–2024년 역사의 서로 다른 구간을 재표본추출” reads as resampling stretches of history itself, rather than blocks of historical data.",
-   "fix": "이 범위는 2016–2024년 데이터에서 서로 다른 구간을 재표본추출할 때 각 추정치가 얼마나 달라지는지를 보여 줍니다."
+   "segment": 77,
+   "problem": "“더 꽉 찬 블록, 집중도 하한과 상한의 추정치” again identifies fullness or concentration as the estimated quantities, rather than the changes in the fee response associated with them.",
+   "fix": "평소 수수료 반응 대비 반응 변화의 추정치와 95% 구간을 보여 주는 점 그래프입니다. 항목은 블록이 더 꽉 찬 경우와 집중도 하한 및 상한 시나리오입니다. -25%~+25% 구간에는 음영을 표시했습니다. 어느 구간으로도 해당 질문에 결론을 내릴 수 없습니다."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 19,
-   "problem": "In “트랜잭션을 고릅니다. 이것이 <b>수수료율</b>입니다,” “이것이” can point to the selection process rather than to the fee per unit of space.",
-   "fix": "각 블록에 담을 수 있는 양은 제한되어 있으며, 채굴자는 주로 사용한 공간 한 단위당 수수료를 가장 많이 내는 트랜잭션을 고릅니다. 이 단위 공간당 수수료가 <b>수수료율</b>입니다."
+   "segment": 101,
+   "problem": "“용량 제한 가설” can be read as a hypothesis about the protocol’s block-size limit. The prediction being tested concerns miners withholding block space, as described in the preceding sentence.",
+   "fix": "Replace “용량 제한 가설에서 도출한 검정 가능한 예측 하나” with “채굴자가 블록 공간 공급을 제한한다는 가설에서 도출한 검정 가능한 예측 하나”."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“비용이 가장 낮은 십분의 일” and “비용이 가장 높은 십분의 일” can be read as ranking by total cost. The tenths refer to each block’s space ranked by the fee rate paid for that space.",
-   "fix": "우리는 세 지점에서 반응을 측정했습니다. 수수료율이 낮은 쪽(각 블록에서 가장 낮은 수수료율로 사용된 공간 십분의 일에 해당하는 수수료율), 가운데, 수수료율이 높은 쪽(각 블록에서 가장 높은 수수료율로 사용된 공간 십분의 일에 해당하는 수수료율)입니다."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“블록이 늦게 올 때” can make the 2027 test sound like a test of late individual blocks, rather than a test of whether fees still rise when the block arrival rate falls.",
+   "fix": "아직 아무도 본 적 없는 2027년의 기간별 데이터로 검정해도, 블록 생성 속도가 느려질 때 수수료가 여전히 오를까요?"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“싼 쪽과 비싼 쪽의 격차” can be read as the gap between fee levels. What held across the test variants was the difference in how strongly the two ends responded.",
-   "fix": "수수료율이 낮은 쪽과 높은 쪽의 반응 차이는 우리가 실시한 모든 검정 방식에서 유지되었습니다."
+   "severity": "major",
+   "segment": 120,
+   "problem": "In “이 검정은 날짜가 붙은 새 버전으로 발표하고, 이 버전은 그대로 남깁니다,” the second “이 버전” can refer to the newly mentioned version. The English promises to retain the current version.",
+   "fix": "2027년 검정은 날짜를 명시한 새 버전으로 발표하고, 현재 버전은 그대로 보존합니다."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 71,
-   "problem": "The colon in “음영 구역: 더 꽉 찬 블록, 집중도 하한과 상한” makes the three estimates sound like labels for the shaded zone. The zone is a separate chart feature.",
-   "fix": "블록이 더 꽉 찬 경우와 집중도 하한·상한 시나리오의 추정치 및 95% 구간을 평소 수수료 반응에 대한 비율로 나타낸 점 그래프입니다. -25%~+25% 구간에는 음영을 표시했습니다. 어느 추정 구간도 해당 질문에 결론을 내리지 못합니다."
+   "segment": 135,
+   "problem": "“동일 역사 분석” is an opaque calque. It does not clearly convey the methodological limitation that P020 used the same historical data that had already been explored.",
+   "fix": "프로토콜 P020은 세 차례 탐색에 사용한 데이터를 다시 분석하는 프로토콜로, 그 탐색을 마친 뒤 동결되었습니다. 네 가지 가설과 각 가설의 판정 규칙을 정합니다."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 77,
-   "problem": "The colon in “음영 구역: 더 꽉 찬 블록, 집중도 하한과 상한” makes the three estimates sound like labels for the shaded zone. The zone is a separate chart feature.",
-   "fix": "블록이 더 꽉 찬 경우와 집중도 하한·상한 시나리오의 추정치 및 95% 구간을 평소 수수료 반응에 대한 비율로 나타낸 점 그래프입니다. -25%~+25% 구간에는 음영을 표시했습니다. 어느 추정 구간도 해당 질문에 결론을 내리지 못합니다."
+   "segment": 167,
+   "problem": "“음수 = 제한 예측” does not say that a negative estimate is in the direction predicted by the restriction hypothesis. A negative sign is not itself a prediction that miners restricted space.",
+   "fix": "Replace “각 집중도 경계별(음수 = 제한 예측)” with “집중도 하한·상한 시나리오 각각에 대해 산출(음수는 블록 공간 공급 제한 가설이 예측하는 방향)”."
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 96,
-   "problem": "“어떤 채굴자가 … 제한했는지, 그리고 왜 제한했는지” can be read as asking which miner restricted space and why, presupposing that someone did. “공급 제한과 반대 방향” also obscures that the extra check pointed against the restriction hypothesis’s prediction.",
-   "fix": "집중도 검정은 결론이 나지 않았고, 시간의 흐름을 감안한 추가 점검은 블록 공간 공급 제한 가설의 예측과 반대 방향을 가리켰습니다. 따라서 아직 답이 나오지 않은 질문은 블록 공간 공급을 제한한 채굴자가 있었는지, 있었다면 그 이유가 무엇인지입니다."
+   "segment": 180,
+   "problem": "“수수료 백분위수가 영인” can make the zero-value exclusion rule refer to a percentile of total fees. Here “fee percentile” refers to the fee-rate percentiles defined in segment 179.",
+   "fix": "가격 수익률이 없거나 수수료율 백분위수 값이 0인 쌍은 제외합니다."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 98,
-   "problem": "“시장의 낮은 쪽” does not say what is low and can be read as a lower level of activity or demand. The largest percentage increase occurred at the low-fee-rate end.",
-   "fix": "수수료율의 퍼센트 상승폭은 수수료율이 낮은 쪽에서 가장 컸습니다."
+   "segment": 185,
+   "problem": "In “기울기 2.9 …는 그 범위보다 가파르며, 두 사례가 아니라 아홉 해의 모든 난이도 기간에 걸쳐, 싼 쪽과 비싼 쪽을 따로 측정했습니다,” the nine-year coverage attaches to the separate measurement of the cheap and dear ends. The English explicitly says the median slope was measured over that longer span as well.",
+   "fix": "수수료율 중앙값에 대한 기울기 2.9(탄력성 약 0.35에 해당)는 그 범위보다 가파릅니다. 이 기울기는 두 사례가 아니라 아홉 해의 모든 난이도 기간에 걸쳐 추정했으며, 수수료율이 낮은 쪽과 높은 쪽의 반응도 각각 측정했습니다."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“블록 무게에 대해 계산함” does not clearly say that block weight is the basis used to calculate the fee-rate percentiles. It can be read as referring to percentiles of block weight itself.",
-   "fix": "블록 높이 979,892까지의 모든 블록에서 얻은 블록별 통계(getblockstats의 수수료율 백분위수—Bitcoin Core가 coinbase를 제외한 블록 가중치를 기준으로 계산—및 블록 가중치와 coinbase 태그)를 바탕으로 2,016개 블록으로 이루어진 완전한 난이도 기간을 구성합니다."
+   "severity": "major",
+   "segment": 186,
+   "problem": "“용량 제한 가설” can suggest a hypothesis about the protocol’s block-size limit, rather than the hypothesis that miners withhold block space.",
+   "fix": "Replace “용량 제한 가설에서 도출한 검정 가능한 예측 하나” with “채굴자가 블록 공간 공급을 제한한다는 가설에서 도출한 검정 가능한 예측 하나”."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“H1 중앙값 기울기” can denote the median of several slopes. H1 is the slope for the median fee rate.",
-   "fix": "H1 수수료율 중앙값의 기울기 -2.89(95%: -3.62~-1.82; 기준: 상한 &lt; −0.5): <b>뒷받침됨</b>."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“기술적 서술만 제공” can mean that only a technical account is provided. “Descriptive” limits the evidentiary role of the 2025–26 analysis; it does not characterize the prose as technical.",
-   "fix": "2025–26년(수수료 하한, 기술 통계로만 제시, 26쌍): 수수료율 중앙값의 기울기 +0.00."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 140,
-   "problem": "“싼 쪽 빼기 비싼 쪽의 기울기 차이와 상대적 블록 포화의 구간” can make the cheap-minus-dear point estimate sound new, although it had already been seen. Both new items are intervals, and the second concerns the relative slope difference associated with fullness, not a range of fullness values.",
-   "fix": "이번 실행에서 새로 나온 것은 부트스트랩 구간, 고정된 블록 포화 구분 기준, 수수료율이 낮은 쪽과 높은 쪽의 기울기 차이에 대한 구간, 블록 포화에 따른 상대적 기울기 차이에 대한 구간, 그리고 민감도 분석입니다."
-  },
-  {
-   "id": "F16",
    "severity": "major",
-   "segment": 143,
-   "problem": "“기준이 낮은 쪽” can suggest a lower decision threshold. The comparison is between percentage changes from different starting fee rates.",
-   "fix": "출발점인 수수료율이 더 낮은 쪽에서 변화율이 더 크더라도, sat/vB로 표시한 변화폭이나 총수수료의 변화폭이 반드시 더 큰 것은 아닙니다."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 144,
-   "problem": "“중앙값 기울기에 대한 비율” can mean that the denominator is a median of slopes. The denominator is the slope for the median fee rate.",
-   "fix": "H2와 H3은 수수료율 중앙값의 기울기에 대한 비율로 표시합니다."
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“역사의 특정 구간(약 16주 블록)” and “블록 길이” can be read as referring to Bitcoin blocks. The roughly 16-week units are chunks of historical data used for bootstrap resampling, and the block-length variants vary those chunks.",
-   "fix": "구간은 추정치가 과거 데이터의 특정 구간(재표본추출에 쓰는 약 16주 길이의 묶음)에 얼마나 좌우되는지를 보여 줍니다. 적격한 모든 기간이 포함되어 있으므로 모집단 표본추출 구간이 아닙니다. 재표본추출은 같은 과거 데이터를 탐색한 뒤 모형과 기준을 고른 점도 바로잡지 않습니다. 2,000회의 재표본추출과 재표본추출 묶음의 길이 및 블록 포화 기준을 달리한 경우를 재현한 감사에서, 추정치가 정의되지 않거나 회귀 설계행렬의 랭크가 부족한 재표본은 발견되지 않았습니다. 따라서 프로토콜의 미정의 재표본에 관한 2.5% 규칙은 적용되지 않았고, 판정은 바뀌지 않았습니다."
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 150,
-   "problem": "“하루 블록 수의 로그 포인트당” does not make clear that -2.89 relates two changes between consecutive periods, rather than the fee rate to the level of daily block supply.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 관찰 · <b>뒷받침됨</b></span><br>2016–2024년에는 가격 수익률을 통제했을 때, 연속된 난이도 기간 사이에서 하루 블록 수의 로그값이 한 포인트 증가할 때마다 블록별 수수료율 중앙값은 -2.89 로그 포인트 변했습니다(-3.62~-1.82)."
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 152,
-   "problem": "“중앙값 기울기 대비” can be read as using the median of the slopes as the denominator, rather than the slope for the median fee rate.",
-   "fix": "더 꽉 찬 기간의 기울기에서 덜 찬 기간의 기울기를 뺀 값이 수수료율 중앙값의 기울기에서 차지하는 비율: -49%(-144%~+14%)."
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“두 시나리오가 모두 … 예측 방향을 뒷받침할 때” replaces a condition on two predefined classifications with a general statement about what the scenarios support. The overall label requires both scenarios to fall in the class for a response of material size in the predicted direction.",
-   "fix": "두 시나리오의 판정이 모두 ‘공간 제한 가설의 예측과 같은 방향이며 실질적 크기임’에 해당할 때만 전체를 \"부합\"으로 판정합니다."
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 172,
-   "problem": "“중앙값 기울기” leaves it unclear whether the interval is for a median of slopes or for the slope of the median fee rate. The English refers to the latter.",
-   "fix": "수수료율 중앙값의 기울기 -3.56~-2.22"
-  },
-  {
-   "id": "F23",
-   "severity": "critical",
-   "segment": 175,
-   "problem": "“중앙값 기울기” can denote the median of the slopes obtained by dropping years. The range is for the slope of the median fee rate across those runs.",
-   "fix": "수수료율 중앙값의 기울기 -2.41~-3.11"
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "“블록 가중치의 10번째, 50번째, 90번째 백분위” can be read as percentiles of a distribution of block weights. These are within-block fee-rate percentiles calculated using weight, with the coinbase excluded.",
-   "fix": "<b>수수료율:</b> getblockstats 수수료율 백분위수(Bitcoin Core가 coinbase를 제외한 블록 가중치를 기준으로 계산한 10번째, 50번째, 90번째 수수료율 백분위수, 단위는 sat/vB)."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 181,
-   "problem": "“분석 기간 중앙값” does not specify the variable whose median sets the split and can be read as the midpoint of the analysis window. The threshold is the median of the full-block shares across the analysis window.",
-   "fix": "더 꽉 찬 기간과 덜 찬 기간은 분석 기간에 속하는 난이도 기간별 꽉 찬 블록 비율의 중앙값(0.095)을 기준으로 구분합니다."
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "“공동 지배 아래의 풀” can imply pools jointly controlled by several parties. The limitation is that separate pool labels can belong to multiple pools controlled by the same actor.",
-   "fix": "어느 시나리오도 잘못 표기된 태그나 동일한 주체가 지배하는 여러 풀을 고려하지 않습니다."
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“우리의 중앙값 기울기 2.9” can be read as a median of slopes. The comparison with Buterin uses the estimated slope for the median fee rate.",
-   "fix": "수수료율 중앙값을 대상으로 추정한 우리의 기울기 2.9(탄력성 약 0.35에 해당)는 그 범위보다 가파릅니다."
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“캐나다 은행” can be read as an unspecified Canadian bank rather than the named central bank. “일일 수수료율을 … 채택에 대해 추정” also obscures the role of congestion, price and SegWit adoption in the cited analysis.",
-   "fix": "<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a>은 혼잡도, 가격, SegWit 채택을 설명 변수로 사용해 2016–2021년의 일일 수수료율을 추정했으며, 유효 블록 크기가 1% 클 때 수수료가 약 7.7% 낮다는 결과를 얻었습니다."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 211,
-   "problem": "“이를 사용하는 모든 연구와 함께 … 실려 있습니다” can make it sound as though the studies themselves are reproduced on the measures page. The page lists the definitions and the studies that use each one.",
-   "fix": "공통으로 사용하는 정의입니다. <a href=\"/methods/measures/\">지표 페이지</a>에는 각 정의와 그 정의를 사용하는 모든 연구의 목록이 실려 있습니다."
+   "segment": 205,
+   "problem": "“수수료 백분위수” can identify the published columns as percentiles of total fees. The measure defined in segment 179 and linked in segment 213 is a fee-rate percentile.",
+   "fix": "Replace “수수료 백분위수” with “수수료율 백분위수”."
   }
  ],
  "could_not_verify": [
-  "The rendered charts and linked materials were not supplied, so I could check the translated labels, descriptions and link targets as written, but not their correspondence to the live visuals or linked contents."
+  "Segment 167: The English alone does not establish whether one concentration scenario classified as “opposite” and the other as “no material interaction” together qualify as “not supported.” The Korean allows that combination; the protocol text was not supplied to verify it."
  ],
  "responses": {}
 }

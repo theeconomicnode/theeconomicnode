@@ -1,101 +1,88 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "04ca49d02c23c7e09ab398057a9d2a43dfcda0d334c9b14b5f2661fcc66944e6",
+ "translation_sha256": "dfca114e5fe71981a0e1d6a1465435ac6391360d045c4ad9812cfb2469dd70ab",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 106204,
- "tokens_in": 26883,
- "tokens_out": 6682,
- "cost_usd": 0.0603,
+ "bytes_sent": 106320,
+ "tokens_in": 26911,
+ "tokens_out": 5211,
+ "cost_usd": 0.053,
  "usage": {
-  "prompt_tokens": 26883,
-  "completion_tokens": 6682,
-  "total_tokens": 33565,
+  "prompt_tokens": 26911,
+  "completion_tokens": 5211,
+  "total_tokens": 32122,
   "prompt_tokens_details": {
    "cached_tokens": 4245,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5683,
+   "reasoning_tokens": 4183,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation loses scope in the title and description and introduces ambiguities about what changed, what the study can rule out, and what the two-hour figure measures.",
+ "verdict": "Only after the fixes below. The title and two summaries of the headline result should identify block arrival frequency unambiguously. The description also confuses fee rates with total fees and omits what was measured about mining pools. The remaining fixes clarify a follow-up question and two methodological disclosures.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Bloques menos frecuentes, comisiones más altas” drops “bitcoin,” so the standalone title no longer identifies the network the finding applies to.",
+   "problem": "“Bloques de bitcoin más lentos” can suggest that individual blocks are slower to process or propagate. The English title refers to blocks arriving less often.",
    "fix": "Cuando los bloques de bitcoin llegan con menor frecuencia, suben las comisiones"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“Las tasas de comisión” omits Bitcoin, “bajaron con más” does not clearly say that rates fell when blocks arrived more frequently, and “concentración” omits that the unresolved question concerns mining pools.",
-   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios fueron mayores en el extremo barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
+   "problem": "“Las comisiones” replaces “fee rates” with fees, and “con bloques más lentos” blurs the change in arrival frequency. “Ocupación y pools” also omits that the unresolved questions concern block fullness and mining-pool concentration.",
+   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los mayores cambios se dieron en el extremo barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "critical",
    "segment": 8,
-   "problem": "“Las transacciones más baratas fueron las que más cambiaron” can be read as a change in the transactions themselves. “Moved most” refers to the movement in their fee rates.",
-   "fix": "y las tasas de comisión de las transacciones más baratas fueron las que más cambiaron."
+   "problem": "“Los bloques llegaron un 10 % más lento” can be read as blocks taking 10 % longer to arrive. The 10 % refers to fewer blocks per day, as segment 11 specifies.",
+   "fix": "<b>De 2016 a 2024, cuando llegaron un 10 % menos de bloques al día, la tasa de comisión típica fue alrededor de un 36 % más alta, y las tasas de comisión de las transacciones más baratas fueron las que más cambiaron.</b>"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 90,
-   "problem": "“No podemos descartar cualquier otra influencia” can be read as saying that no other influence can be ruled out. The English says the study cannot rule out all other influences, not that it cannot rule out any.",
-   "fix": "Tuvimos en cuenta los movimientos del precio, pero no podemos descartar todas las demás influencias sobre ambos."
+   "segment": 31,
+   "problem": "“Los bloques llegaron un 10 % más lento” leaves the denominator unclear: the headline estimate is for a 10 % decrease in blocks per day, not a 10 % increase in the time between blocks.",
+   "fix": "De 2016 a 2024, cuando llegaron un 10 % menos de bloques al día, la tasa de comisión típica (mediana) fue alrededor de un 36 % más alta, con un rango de 21 % a 46 %."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 94,
-   "problem": "“Sobre todo para quienes pagaban menos” says the rise affected those bidders especially, but does not clearly preserve the comparison in “most”: their price increase was the largest.",
-   "fix": "los precios suben, y la mayor subida se da entre quienes pagaban menos."
+   "segment": 104,
+   "problem": "“Limita cuánto pueden bajar las comisiones” can describe a floor that sets a lower bound but has not been reached. “When the fee floor binds” asks specifically about when the floor is preventing a further decline.",
+   "fix": "Cuando el piso de comisiones impide que bajen más, ¿cuánto espacio de bloque queda sin usar y quién paga por encima del piso?"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 145,
-   "problem": "“El aumento de la comisión ofrecida por una transacción pendiente” suggests changing the pending transaction’s own fee. “Fee-bumping” also covers mechanisms that raise its effective fee without changing that transaction’s fee.",
-   "fix": "los mecanismos para aumentar la comisión efectiva asociada a una transacción pendiente"
+   "severity": "critical",
+   "segment": 120,
+   "problem": "In “su propio script de ejecución y reglas fijadas antes de ver esos periodos,” the feminine plural “fijadas” applies only to the rules. The advance commitment also covers the runner, as segment 140 makes explicit.",
+   "fix": "Una prueba sobre los periodos de 2027, con su propio script de ejecución y sus propias reglas, ambos fijados antes de examinar esos periodos, se publicará como una versión nueva y fechada, conservando esta."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 145,
-   "problem": "In “algunos sobre todo en el extremo barato,” “algunos” can attach to the protocol changes alone. “Some of them” refers to the full list of untested factors.",
-   "fix": "o cuánto cabe en un bloque; algunos de estos factores pueden hacerlo sobre todo en el extremo barato del mercado."
-  },
-  {
-   "id": "F8",
    "severity": "critical",
-   "segment": 178,
-   "problem": "“Pueden estar desordenados hasta unas dos horas” can mean the timestamps remain out of order for up to two hours. The figure refers to the size of the timestamp discrepancy, not how long the disorder lasts.",
-   "fix": "Los mineros fijan los sellos de tiempo de los bloques, que pueden quedar fuera de orden por desfases de hasta unas dos horas, poco en comparación con un periodo de dos semanas."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“Comisiones excesivas” reads as a judgment that the fees were too high. The quoted term “excess fees” refers to a measured excess.",
-   "fix": "diferenciales de comisiones y «exceso de comisiones»"
+   "segment": 145,
+   "problem": "“No controla la demanda de transacciones” can mean that the price return does not govern demand. The English states a limitation of the statistical adjustment: it does not control for demand, volatility or regime changes.",
+   "fix": "El ajuste por el rendimiento del precio de bitcoin del segundo periodo no tiene en cuenta la demanda de transacciones, la volatilidad ni los cambios de régimen."
   }
  ],
  "could_not_verify": [
-  "Segment 90: The English does not explicitly identify the two quantities referred to by “both,” so the proposed wording preserves that reference without naming them."
+  "Whether P020 classifies H3 as “not supported” when one concentration scenario points in the opposite direction and the other shows no material interaction. The English in segment 167 is ambiguous about that mixed case, and the protocol text was not supplied.",
+  "Whether the link text in segment 124 is the formal title of the linked methods note or a description. The English-title-plus-bracketed-translation rule applies if it is the title."
  ],
  "responses": {}
 }
