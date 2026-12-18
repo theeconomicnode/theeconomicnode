@@ -406,7 +406,7 @@ class PostReviewBatchTests(unittest.TestCase):
                 RP.main([])   # a synchronous run collects first and pays nothing more
                 self.assertFalse(os.path.isfile(RP.STATE))
                 rec = json.load(open(os.path.join(d, 'review.json')))
-                self.assertEqual(rec['cost_usd'], TR.PRICE[0])   # batch rate, not twice it
+                self.assertEqual(rec['cost_usd'], RP.PRICE[0])   # the posts route's batch rate, not twice it
                 self.assertEqual(len(rec['findings']), 1)
                 self.assertNotIn(('POST', '/chat/completions'), calls)
 
