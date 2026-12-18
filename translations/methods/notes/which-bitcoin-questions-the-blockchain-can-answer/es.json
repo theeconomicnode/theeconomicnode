@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
-   "tr": "Mapa en cuatro partes: qué responde o no el registro público de Bitcoin, cómo lo usamos antes de diseñar estudios y cómo aplicarlo a toda afirmación on-chain."
+   "tr": "Mapa en cuatro partes de lo que el registro de Bitcoin puede y no puede responder, cómo lo usamos antes de un estudio y cómo aplicarlo a afirmaciones on-chain."
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "La cadena no tiene precios. Cualquier pregunta sobre dólares necesita una serie de precios externa. Ese estudio pregunta si los importes son redondos en dólares, así que valora cada salida a un precio de cierre diario de una fuente externa, y su comprobación de los días tranquilos usa el máximo y el mínimo de cada día de un exchange. Ambos se identifican en la página como datos externos, con sus limitaciones."
+   "tr": "La cadena no tiene precios. Cualquier pregunta sobre dólares necesita una serie de precios externa. Ese estudio pregunta si los importes son redondos en dólares, así que valora cada salida a un precio de cierre diario de una fuente externa, y su comprobación de los días tranquilos usa el máximo y el mínimo de cada día de un exchange. Ambos conjuntos de datos se identifican en la página como datos externos, con sus limitaciones."
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
-   "tr": "Lo que hacemos: usar datos externos solo donde hacen avanzar de forma sustancial una pregunta sobre Bitcoin, documentar su fuente y su licencia, y etiquetar cada afirmación que se apoya en ellos como <b>conjunto de datos externo</b>, junto a <b>datos del nodo</b> y <b>proxy</b> (una medida indirecta que se usa para inferir comportamientos)."
+   "tr": "Lo que hacemos: usar datos externos solo donde ayudan de forma sustancial a responder una pregunta sobre Bitcoin, documentar su fuente y su licencia, y etiquetar cada afirmación que se apoya en ellos como <b>conjunto de datos externo</b>, junto a <b>datos del nodo</b> y <b>proxy</b> (una medida indirecta que se usa para inferir comportamientos)."
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "A veces la respuesta está en los datos, pero el instrumento de medida es demasiado tosco. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?] vincula cada salida con el precio de cierre del día, así que un pago escrito como un importe redondo en dólares puede pasar desapercibido cuando el precio se mueve mucho dentro del día. En los días más tranquilos de 2025, el 5.5 % de las salidas pequeñas eran redondas en dólares (descontado el azar); en los días más volátiles, el 1.2 %. Parte de esa diferencia es detección fallida y parte es actividad distinta, ya que la proporción de salidas con importes redondos en bitcoin también aumentó en los días volátiles. Con precios diarios, ambas cosas no se pueden separar del todo; con precios por hora, o por bloque, se podría."
+   "tr": "A veces la respuesta está en los datos, pero el instrumento de medida es demasiado tosco. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?] vincula cada salida con el precio de cierre del día, así que un pago cuyo importe se escribió como una cifra redonda en dólares puede pasar desapercibido cuando el precio se mueve mucho dentro del día. En los días más tranquilos de 2025, el 5.5 % de las salidas pequeñas eran redondas en dólares (descontado el azar); en los días más volátiles, el 1.2 %. Parte de esa diferencia es detección fallida y parte es actividad distinta, ya que la proporción de salidas con importes redondos en bitcoin también aumentó en los días volátiles. Con precios diarios, ambas cosas no se pueden separar del todo; con precios por hora, o por bloque, se podría."
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
-   "tr": "Un límite puede argumentarse o demostrarse. Mantenemos esa diferencia. Algunos límites se demuestran con datos, por ejemplo aplicando la medida a datos sintéticos cuya respuesta verdadera se conoce, o comparando una muestra con la cadena completa. Otros solo se sospechan, por cómo se generan los datos. Un límite sospechado es un motivo para probar una medida antes de fiarse de ella, no para abandonar una pregunta. Llevamos un registro interno continuo de cada límite que encontramos, su tipo y si se demostró o solo se sospechó, y lo leemos antes de diseñar cualquier estudio nuevo."
+   "tr": "Un límite puede sostenerse con argumentos o demostrarse. Mantenemos esa diferencia. Algunos límites se demuestran con datos, por ejemplo aplicando la medida a datos sintéticos cuya respuesta verdadera se conoce, o comparando una muestra con la cadena completa. Otros solo se sospechan, por cómo se generan los datos. Un límite sospechado es un motivo para probar una medida antes de fiarse de ella, no para abandonar una pregunta. Llevamos un registro interno continuo de cada límite que encontramos, su tipo y si se demostró o solo se sospechó, y lo leemos antes de diseñar cualquier estudio nuevo."
   },
   {
    "kind": "text",
