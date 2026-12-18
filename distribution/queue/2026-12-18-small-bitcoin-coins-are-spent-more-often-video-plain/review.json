@@ -1,107 +1,99 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "c68c8215616be55aa901945e1f3521f80d257e02d8da8c1212e547e9ca7be45a",
+ "post_sha256": "ec85048df2f4a9305179ba695802e50ee2fce46a5fb927b078bbca8be6a5986e",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0581,
+ "cost_usd": 0.0601,
  "usage": {
-  "prompt_tokens": 25567,
-  "completion_tokens": 6497,
-  "total_tokens": 32064,
+  "prompt_tokens": 25667,
+  "completion_tokens": 6877,
+  "total_tokens": 32544,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4199,
+   "reasoning_tokens": 4991,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the Bluesky and X versions: they broaden the small-coin finding and blur both what slowed and what the 39%–96% range measures. The YouTube description preserves those distinctions, with a few precision and presentation fixes.",
+ "verdict": "Hold publication until the slowdown’s population is explicit and the video title says what the small pieces were compared with. The figures are supported for the populations the study actually measured.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X, part 1",
-   "problem": "“About one extra spend a year per five or six coins under 0.01 BTC” presents the figure as applying to any coin under 0.01 BTC. The study counted only coins of at least 1,000 sats that already existed at the start of each three-month period. Part 2 gives that scope for the slowdown, not where the small-coin figure first appears.",
-   "fix": "Attach the limits to the figure in part 1: “Among coins already there at each three-month start, those from 1,000 sats to under 0.01 BTC saw about one extra spend a year for every five or six coins.”"
+   "where": "Bluesky and X, part 2",
+   "problem": "“All those coins’ value” refers back to coins from 1,000 sats to under 0.01 BTC. Neither the whole-value figure nor the two-thirds figure is for that size group alone. The same ambiguity carries into “the slowdown” in part 3.",
+   "fix": "At a yearly rate, bitcoin spent from coins of 1,000 sats or more already there at each three-month start fell from about their whole value in 2016–17 to about two thirds in 2023–25."
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X, part 1",
-   "problem": "“Small bitcoin coins were spent more often” drops the qualification that the result passed only narrowly. The short versions state the small-coin finding without any indication that it is not firmly established.",
-   "fix": "Add “This passed the test we set, but only narrowly.”"
+   "where": "YouTube description, slowdown paragraph",
+   "problem": "“Among those coins” can point to the small coins just discussed rather than to all the coins the study followed. The rates apply across all eligible coin sizes.",
+   "fix": "Replace “Among those coins” with “Among all coins of 1,000 sats or more already there at the start of each three-month period.”"
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X, parts 1–2",
-   "problem": "“Spent more often” and “less bitcoin was spent” can read as findings about payments. Saying that a coin is used up by a later transaction does not tell readers that moves between the same owner's wallets also count.",
-   "fix": "At first use, add “Moves between one owner's own wallets count as spending.”"
+   "where": "Video title",
+   "problem": "“Small pieces moved more often at the same age” leaves out what they moved more often than. Read alone, it can imply that small pieces moved more often than larger pieces of the same age. The finding is a comparison with same-age small pieces in an earlier period.",
+   "fix": "Bitcoin: Same age, small pieces moved more often than before"
   },
   {
    "id": "F4",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
    "where": "Bluesky and X, part 2",
-   "problem": "“Less bitcoin was spent from all coins we followed … 2016–17 against 2023–25” sounds like a comparison of total amounts spent. The study measures the yearly rate of spending relative to the value of the coins already there at the start of each three-month period.",
-   "fix": "Keep the scope and say “At a yearly rate, bitcoin worth about the coins' whole value was spent in 2016–17, against about two thirds in 2023–25.”"
+   "problem": "“It passed the test we set, but only narrowly” matches the published verdict, but leaves out why that verdict is tentative: the bar was chosen after the researchers saw rough estimates, and another way of working out the range would leave the result unsettled.",
+   "fix": "Add “We set the bar after seeing rough estimates. Another way to work out the range leaves the result unsettled.”"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky and X, part 2",
-   "problem": "“Older coins' share of that is 39% to 96%” can be read as the share of bitcoin spent that came from older coins, or as an established attribution. It is a range for how much of the fall older coins alone would explain if spending at each age stayed at 2013–16 rates.",
-   "fix": "Say “If coins at each age were spent as often as in 2013–16, older coins alone would explain about half the slowdown. That estimate ranges from 39% to 96%, depending on which three-month periods are included.”"
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, third chart",
+   "problem": "“Actual value velocity of existing coins falls from about 0.99 … to 0.63” gives the values and dates but not what the values measure. The alt says the charts retain their published captions, but does not establish whether this chart retains its units.",
+   "fix": "Retain the published unit line in the chart and use it in the description: “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.”"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube description, small-coin result",
-   "problem": "“This passed the test we set, but narrowly: we set the bar after seeing rough estimates” makes the non-blind setup sound like the reason for the narrow pass. The following clause also leaves out that the four-period check is compared with the study's two-period rule.",
-   "fix": "Say “This passed the test we set, but only narrowly. We set the bar after seeing rough estimates. Using runs of four three-month periods instead of two to work out the range would leave the result unsettled.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, opening",
+   "problem": "“Small bitcoin coins” uses the study’s special meaning of “coin” before the next paragraph explains it. The exact size range and starting population also come after the opening.",
+   "fix": "Introduce “coins” as “separate pieces of bitcoin” in the opening and state there that the comparison covers pieces from 1,000 sats to under 0.01 BTC already there at each three-month start."
   },
   {
    "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "Video title",
-   "problem": "“Small pieces moved more often at the same age” leaves the comparison unstated and can sound as though the same pieces moved repeatedly.",
-   "fix": "Make the title a question the description answers immediately: “Bitcoin: Did small pieces of a given age move more often?”"
+   "where": "YouTube description, small-coin caveat",
+   "problem": "“Using runs of four three-month periods to work out the range” makes the reader infer which range is meant and what changed.",
+   "fix": "Use “If we worked out the range for the small-coin test using four three-month periods in a row instead of two, the result would be unsettled.”"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt, third chart",
-   "problem": "“Actual value velocity of existing coins falls from about 0.99 … to 0.63” gives the values without stating their units. The alt says the published caption appears in the video, but does not itself explain what the numbers measure.",
-   "fix": "Add the study's unit to the chart description: “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.”"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "rule": 2,
+   "severity": "note",
+   "rule": 4,
    "where": "Claim table",
-   "problem": "“The share of bitcoin spent each year” can be read as a share measured over a full year. The cited finding sentence does not document the three-month calculation or the two comparison windows.",
-   "fix": "Say “the yearly rate of bitcoin spent from those coins fell from about their whole value in 2016–17 to about two thirds in 2023–25,” and cite the study's value-by-window table."
+   "problem": "The cited “finding_sentence” gives the broad result but does not document the population, dates, or figures used in the post and video description.",
+   "fix": "Also cite the page sections “Small coins are spent more often than before,” “Less bitcoin moves, and the coins got older,” and “How much is just older coins? Not settled.”"
   }
  ],
  "could_not_verify": [
-  "The video itself was not supplied, so the AI narration, on-screen wording, and display of all three charts with their published captions, units and credits cannot be checked against the alt description."
+  "Whether the video uses an AI-generated voice, whether the narration matches the on-screen words, and whether the rendered charts retain their source credits, units, date ranges, and published captions; the video itself was not supplied."
  ],
  "responses": {}
 }
