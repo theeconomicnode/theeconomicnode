@@ -362,5 +362,14 @@ class AddedLanguages(unittest.TestCase):
                          ('vi', 'Đã qua bình duyệt.'), ('hi', 'सहकर्मी समीक्षा हुई।')):
             self.assertTrue(any('peer review' in e for e in T.check_pairs(seg, [tr], lang)), lang)
 
+
+class TestAssembleLinks(Base):
+    def test_shortened_example_href_stays_and_relative_links_resolve(self):
+        # Friday log Dec 18 #1: the embed note's shortened snippet href="…" was rewritten to a path and broke build.py --check
+        doc = PAGE.replace('<pre><code>sha256sum protocol.md</code></pre>', '<pre><code>&lt;a href="…"&gt;x&lt;/a&gt;</code></pre><a href="…">example</a>')
+        out = T.assemble(doc, '/research/t/', 'es', [], [], 'https://example.org', ['es'])
+        self.assertIn('<a href="…">example</a>', out)
+        self.assertIn('href="/research/t/data/x.csv"', out)
+
 if __name__ == '__main__':
     unittest.main()
