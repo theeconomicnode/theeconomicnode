@@ -13,7 +13,10 @@ const PAGES = ['/', '/research/', '/research/?topic=monetary-structure', '/resea
   '/research/small-bitcoin-coins-are-spent-more-often/', '/methods/', '/methods/notes/how-to-cite-our-research/', '/about/',
   '/contact/', '/subscribe/', '/support/', '/verify/',
   // Added in the Dec 16, 2026 audit: pages new that day, plus the newest study and the corrections page.
-  '/data/', '/charts/', '/releases/', '/research-index/', '/corrections/', '/research/when-bitcoin-blocks-come-slower-fees-rise/'];
+  '/data/', '/charts/', '/releases/', '/research-index/', '/corrections/', '/research/when-bitcoin-blocks-come-slower-fees-rise/',
+  // Added in the Dec 17, 2026 audit: pages new that day, a chart page, the media kit and two pages with wide content.
+  '/reading-paths/', '/glossary/', '/ai/', '/media-kit/', '/charts/does-anyone-price-in-bitcoin-trend/',
+  '/methods/notes/when-a-transaction-is-not-a-payment/', '/privacy/'];
 const SIZES = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]];
 const IGNORE_CONSOLE = /goatcounter|gc\.zgo\.at/i;
 const lines = [`# Live UI/UX check: ${base}`, '', `Run ${new Date().toISOString()}.`, ''];
