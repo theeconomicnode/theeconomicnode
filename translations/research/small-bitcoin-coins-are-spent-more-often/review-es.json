@@ -1,96 +1,81 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "es",
- "translation_sha256": "c755177026fe18ef7487f3a9797e3b299d19de262d44b4a5762f044bd72b06b2",
+ "translation_sha256": "19e88b4751235a86088f2d48d25c7827d6d6f0eaf4eee5ea72826a45589fec36",
  "source_sha256": "1ca6fb09b8d235c40afbd54be5159a6f49aa76f59c89b1c04baf59dc7eb8b916",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 143839,
- "tokens_in": 37572,
- "tokens_out": 7236,
- "cost_usd": 0.0738,
+ "bytes_sent": 143895,
+ "tokens_in": 37584,
+ "tokens_out": 6497,
+ "cost_usd": 0.0701,
  "usage": {
-  "prompt_tokens": 37572,
-  "completion_tokens": 7236,
-  "total_tokens": 44808,
+  "prompt_tokens": 37584,
+  "completion_tokens": 6497,
+  "total_tokens": 44081,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6117,
+   "reasoning_tokens": 5512,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title drops Bitcoin from the description of the small coins, the page description blurs spending frequency and the unresolved role of older coins, and several passages make passing the H3 test sound like establishing the hypothesis. The direction of the correction in segment 193 also needs author confirmation.",
+ "verdict": "Only after the fixes below. The translation needs to identify what declined in the title and description, preserve the period-specific denominator and the scope of the 2009 correction, and keep the timing of the methods-review disclosure. The direction of the comparison in segment 193 also needs to be resolved against the English record.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Monedas pequeñas” omits “bitcoin” from “small bitcoin coins.” Read on its own, the title can sound as though it contrasts small coins generally with bitcoin.",
-   "fix": "Las monedas pequeñas de bitcoin se mueven más; el bitcoin en conjunto, menos"
+   "problem": "“El total, menos” leaves the referent unstated: it could mean the total for small coins rather than movement of bitcoin as a whole.",
+   "fix": "Las monedas pequeñas de bitcoin se mueven más; el bitcoin en conjunto se mueve menos"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Se gastan más” can mean that more bitcoin is spent, rather than that the coins are spent more often. “Cuánto es solo edad” also drops the direction of the age change: the unresolved question is how much of the decline is due to coins being older.",
-   "fix": "Las monedas pequeñas de bitcoin (menos de 0.01 BTC) se gastan con más frecuencia de lo que se gastaban las monedas de la misma edad en 2013-16. El bitcoin en conjunto se gasta menos; aún no está resuelto qué parte de esa disminución se debe solo a que las monedas son más antiguas."
+   "problem": "“Monedas pequeñas” omits that these are bitcoin coins, and “En total, menos” does not state that less bitcoin is spent overall. “Solo a la edad” also loses the point that the coins have grown older.",
+   "fix": "Las monedas pequeñas de bitcoin (menos de 0.01 BTC) se gastan más a menudo de lo que se gastaban las monedas de la misma edad en 2013-16. El bitcoin en conjunto se gasta menos; sigue sin resolverse qué parte de esa disminución se debe solo a que las monedas han envejecido."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 180,
-   "problem": "“El hecho de que H3 se cumpla” presents H3 itself as true. The English says H3 passed the test, and immediately limits what passing a threshold chosen after exploration shows.",
-   "fix": "Así que el hecho de que H3 haya superado la prueba muestra que la estimación se mantuvo por encima de un umbral elegido con esas estimaciones a la vista; el umbral no era independiente de ellas."
+   "segment": 12,
+   "problem": "“Unos dos tercios de ese valor” points back to the value of the 2016–17 stock. The English compares annual spending with the value of the existing coins in each respective period.",
+   "fix": "<b>El bitcoin en conjunto se gasta menos:</b> el bitcoin gastado cada año a partir de monedas existentes equivalía aproximadamente al valor total de esas monedas en 2016–17. En 2023–25 equivalía a unos dos tercios del valor de las monedas existentes en ese periodo."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 191,
-   "problem": "“El umbral […] ni se cumple ni se contradice” makes the threshold itself sound like something the data could contradict. The distinction is that the result does not meet the rule for support, but the interval does not rule out aging explaining at least half of the decline.",
-   "fix": "No se cumple el criterio de respaldo (límite inferior de al menos 0.5), pero tampoco se descarta que el envejecimiento explique al menos la mitad de la caída; la estimación fue de la mitad o más en 12 de 27 especificaciones."
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“Cada uno de esos totales superaba” explicitly applies the comparison to each stock total. The English places “more than all the bitcoin ever created” immediately after the 352,633 bitcoin included in those totals and does not explicitly assign the comparison to each total.",
+   "fix": "Así que todos los totales desde 2010 incluían 352 633 bitcoin que ya no existían, más que todo el bitcoin jamás creado."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 228,
-   "problem": "“H3 se cumple por poco” makes the hypothesis sound established, rather than saying that it narrowly passed the specified test.",
-   "fix": "Las revisiones también mostraron que H3 supera por poco la prueba y que ese resultado depende de la longitud de los bloques del bootstrap"
+   "segment": 193,
+   "problem": "“Al sustituir el fechado de las salidas al inicio de su intervalo … por datos con cortes exactos” reverses the comparison stated in this English segment, which says bin-start dating was used “instead of” exact quarter starts. The Spanish follows the chronology elsewhere on the page, but not the direction stated here.",
+   "fix": "To match this English segment as written: “Fechar las salidas al inicio de su intervalo de 1000 bloques, en lugar de usar cortes exactos al inicio de cada trimestre, hizo que la proporción de la caída atribuible al envejecimiento pasara de 0.74 (respaldada) a 0.54 (sin resolver): la lectura económica del resultado en valor depende de esta decisión de medición.”"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 230,
-   "problem": "“Las edades de las monedas de Unchained” can attribute the coins to Unchained. The English attributes the analysis of coin ages to Unchained, not the coins.",
-   "fix": "<a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">el trabajo de Unchained sobre la \"geología\" de las edades de las monedas</a> siguió el envejecimiento del stock."
-  },
-  {
-   "id": "F7",
    "severity": "critical",
-   "segment": 289,
-   "problem": "“H3 se cumplió por poco” says the hypothesis itself was borne out. The correction record says it narrowly passed the test and would be unresolved under a different bootstrap block length.",
-   "fix": "La página dice ahora que H3 superó por poco la prueba y que quedaría sin resolver con bloques de bootstrap de cuatro trimestres"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 305,
-   "problem": "“Cada fuente leída indica ahora” makes it sound as though the cited publications were updated to discuss this study. The change is to this page’s discussion of each source.",
-   "fix": "Ahora también se explica, para cada fuente leída, cómo se relaciona con ella el resultado de este estudio (control de publicación 29, que se muestra en el índice de investigación)."
+   "segment": 281,
+   "problem": "“Aún no se habían sometido” moves the lack of a methods review to an earlier, unspecified point. The English says that the review was still outstanding as of this revision-log entry.",
+   "fix": "el registro de auditoría muestra que los datos corregidos y la nueva ejecución de la versión 2 aún no se han sometido a una revisión de métodos"
   }
  ],
  "could_not_verify": [
-  "Segment 193: Read literally, the English attributes the move from 0.74 to 0.54 to using bin-start dating instead of exact quarter starts. The Spanish describes the reverse change in method, consistent with segments 152, 196–200 and 274. The intended wording in segment 193 needs author confirmation."
+  "Whether the English comparison “more than all the bitcoin ever created” in segment 100 is intended to refer to the 352,633 bitcoin or to the stock totals that included them.",
+  "Whether the direction stated in the English of segment 193 is intentional: segments 99 and 274 describe the move from bin-start dating to exact quarter starts, not the reverse."
  ],
- "responses": {
-  "F4": "rejected: the Spanish follows the English classification wording (bar not met and not contradicted); the interval limits are stated in the same sentence."
- }
+ "responses": {}
 }

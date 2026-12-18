@@ -1,61 +1,49 @@
 # Translation review: /ja/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `9becbf29351f33e043b974e80b9f3f9fd4f97a49a07736b013363aaff3fab9cb`; 42322 tokens in, 10584 out; about $0.10.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d6b79eb09849d7618d9d1f911c844c505f9c3cbb40c8fb8b7baff0720d82e87d`; 42405 tokens in, 10164 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below and clarification of the comparison in segment 100. The Japanese needs to distinguish the amount of BTC moved from the number of outputs spent, and to preserve the study’s limits on what coin age can tell us.
+Only after the fixes below. The Japanese changes the apparent subject of the issuance comparison in segment 100, makes some headline-level statements more specific than the English, and leaves several measurement definitions and limitations open to misreading.
 
 ## Findings
 
-- **F1** (major, segment 5): 「ビットコインの手が替わる回数」makes it sound as though bitcoin itself has hands. The opening refers to reports that bitcoin changes owners less often, before distinguishing that claim from what the blockchain measures.  
-  Proposed fix: ビットコインの持ち主が替わる頻度はますます下がっている、という話を読んだことがあるかもしれません。
-- **F2** (major, segment 8): 「使われています。一方」splits the lead into two sentences, contrary to the one-sentence label in segment 7 and the format documented in segment 297.  
-  Proposed fix: <b>ビットコインの小口コインは以前の同じ年齢のコインより頻繁に使われていますが、ビットコイン全体では使われる割合が下がっており、その低下のどこまでがコインが古くなったことだけで説明できるかは、まだ分かっていません。</b>
-- **F3** (major, segment 17): 「コインが使われる頻度が下がった」narrows “less spending” to the frequency with which coins are spent. The heading also introduces the slowdown measured by the amount of BTC moved.  
-  Proposed fix: ビットコインの使用が減ったのでしょうか。それとも、コインが古くなったためでしょうか？
-- **F4** (critical, segment 19): 「年ごとに同じ年齢のコインどうしを比べます」can mean a separate comparison within each year. The method compares same-age coins across different years.  
-  Proposed fix: この二つを見分けるために、人口研究の標準的な方法（<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>）を使い、異なる年の同じ年齢のコインどうしを比較します。
-- **F5** (major, segment 19): The first technical definition, 「未使用トランザクション出力」, omits the glossary’s required first-use form 「出力（アウトプット）」.  
-  Proposed fix: （技術的には、コインは「未使用トランザクション出力（アウトプット）」です。）
-- **F6** (major, segment 26): 「件数ベースの年間支出頻度の残差」does not identify what is counted. The chart shows extra spends per coin per year, not transactions or payments per year.  
-  Proposed fix: コインの金額帯別に、コイン一枚当たりの年間使用回数の残差を示す折れ線グラフ（2014 年から 2026 年）
-- **F7** (major, segment 31): The repeated alt text 「件数ベースの年間支出頻度の残差」again leaves the per-coin denominator unclear.  
-  Proposed fix: コインの金額帯別に、コイン一枚当たりの年間使用回数の残差を示す折れ線グラフ（2014 年から 2026 年）
-- **F8** (major, segment 61): 「変わったのはコインの年齢だけ」can suggest following the same individual coins as they age. The first comparison changes the stock’s age mix while holding age-specific spending rates fixed. In the second comparison, 「以前より使われなくなった」can suggest coins ceased to be spent rather than being spent less often.  
-  Proposed fix: Replace 「変わったのはコインの年齢だけだった」 with 「変わったのはストックの年齢構成だけだった」 and 「同じ年齢のコインが以前より使われなくなったかどうか」 with 「同じ年齢のコインが以前より使われる頻度が下がったかどうか」.
-- **F9** (major, segment 64): 「実際の価値流通速度」does not tell a reader relying on the alt text that this is the study’s BTC-amount-based spending rate. 「流通速度」is also used for the different, broader measure discussed in segment 18.  
-  Proposed fix: Replace 「既存のコインの実際の価値流通速度」 with 「既存のコインの金額ベース（BTC 建て）の支出速度の実測値」.
-- **F10** (major, segment 69): The repeated alt text 「実際の価値流通速度」again obscures the distinction between the study’s BTC-amount-based rate and the broader velocity measure.  
-  Proposed fix: Replace 「既存のコインの実際の価値流通速度」 with 「既存のコインの金額ベース（BTC 建て）の支出速度の実測値」.
-- **F11** (major, segment 96): 「最初の六か月をまとめると」can be read as pooling six months of observations. The sensitivity check instead puts coins less than six months old into one age group.  
-  Proposed fix: 作成から六か月未満のコインを一つのグループにまとめると 47% から 51%、作成から一年未満のコインをすべて一つのグループにまとめると 37% から 43% です。
-- **F12** (critical, segment 100): 「期初合計はそれまでに発行されたビットコインの総量を上回っていました」makes the comparison apply to the entire starting total. In this English sentence, “more than all the bitcoin ever created” can attach to the immediately preceding 352,633 BTC, while segments 178, 228 and 289 explicitly compare the entire stock with issuance. The referent changes the numerical claim.  
-  Proposed fix: Confirm the referent before publication. If the English compares the 352,633 BTC itself with issuance, replace the disputed clause with 「この 352,633 BTC は、これまでに作られたビットコインの総量を上回る額でした」. If it compares the entire starting total, retain the current Japanese wording.
-- **F13** (major, segment 105): 「年間に使われた価値を保有価値で割った値」can be read as a ratio of market valuations. The numerator and denominator are amounts of bitcoin, not fiat valuations.  
-  Proposed fix: Replace 「年間に使われた価値を保有価値で割った値」 with 「一年当たりに使われたビットコインの量を、対象のコインに含まれるビットコインの総量で割った値」.
-- **F14** (major, segment 113): The repeated alt text 「年間に使われた価値を保有価値で割った値」again leaves it unclear that both quantities are measured in BTC.  
-  Proposed fix: Replace 「年間に使われた価値を保有価値で割った値」 with 「一年当たりに使われたビットコインの量を、対象のコインに含まれるビットコインの総量で割った値」.
-- **F15** (critical, segment 125): 「誰がどれだけ保有していたか」naturally reads as who held bitcoin and how much they held. The English limitation is specifically that the chain does not show how long anyone held bitcoin.  
-  Proposed fix: Replace 「チェーンからは誰がどれだけ保有していたかは分かりません」 with 「ブロックチェーンからは、誰かがビットコインをどのくらいの期間保有していたかは分かりません」.
-- **F16** (major, segment 140): 「作成後もっと月日がたった時期」only says “a later time.” It drops the contrast between the first few weeks and the later months of the coin’s first year.  
-  Proposed fix: コインが作られてから最初の一年のうち、使用の中心は最初の数週間から、その後の月へと移ったのでしょうか？
-- **F17** (critical, segment 143): 「大半だとは確定していません」can imply that only an overwhelming share remains unproven. The English says the evidence does not establish that aging accounts for most of the slowdown, even in the ordinary sense of more than half.  
-  Proposed fix: すでに存在するビットコインについては、コインが古くなったことが鈍化の一部を説明しますが、過半を占めるとまでは確定していません。
-- **F18** (major, segment 178): The two formulas use 「今四半期」, which can mean the current calendar quarter. Both formulas use the quarter being evaluated, for every quarter in the series. The H3 label 「件数ベース」also leaves the thing counted unspecified.  
-  Proposed fix: Use 「M（当該四半期の年齢構成 × H）」 and 「F（基準期間の年齢構成 × 当該四半期のハザード）」. Replace 「件数ベースの支出速度の残差」 with 「出力数ベースの支出速度の残差」.
-- **F19** (major, segment 180): 「件数の結果」and 「価値の結果」do not clearly identify the two weighting bases in the formal outcome label. The former counts outputs; the latter measures amounts of BTC.  
-  Proposed fix: Replace 「混合：件数の結果は」 with 「結果は一様ではありません。出力数ベースの結果は」, 「価値の結果は二つとも未解決」 with 「BTC の金額ベースの結果は二つとも未解決」, and 「価値流通速度」 with 「金額ベースの支出速度」.
-- **F20** (major, segment 189): 「出力は…年 +0.18 回多く使われました」can be read as individual outputs being spent repeatedly. The difference is in the annual spending rate per output across the two same-age groups.  
-  Proposed fix: 2023–25 年、0.01 BTC 未満の出力の年間使用回数は、一つ当たりで見ると、2013–16 年の同じ年齢の出力より +0.18 回多くなりました（+0.10 から +0.28）。
-- **F21** (major, segment 204): 「件数ベースの支出速度の残差」does not specify that H3(a) counts outputs, rather than transactions or payments.  
-  Proposed fix: H3：(a) 2023–25 年の出力数ベースの支出速度の残差 ≥ 0.05。
-- **F22** (major, segment 254): 「区間レベルの表」can be read as tables by time period, including the quarter-level tables that the sentence says are public. The withheld tables are the finer tables by creation-block bin.  
-  Proposed fix: 作成ブロック区間ごとの表は、一部のセルが一つの出力だけを表すため公開していません
+- **F1** (major, segment 2): 「使われる割合が下がりました」 turns the description's broad “is spent less” into a claim about a proportion without naming its denominator. In isolation, it can be read as a claim about the share of the entire Bitcoin supply.  
+  Proposed fix: ビットコイン全体では以前ほど使われていませんが、その減少のうち、単にコインが古くなったことで説明できる分がどれほどかは、まだ分かっていません。
+- **F2** (major, segment 8): 「既存のコインに含まれるビットコインのうち使われる割合」 inserts a specific denominator into the one-sentence finding. The English leaves that metric to the detailed summary and says only “bitcoin overall is spent less.”  
+  Proposed fix: <b>ビットコインの小口コインは過去の同じ年齢のコインより頻繁に使われていますが、ビットコイン全体では以前ほど使われておらず、その減少のうち単にコインが古くなったことで説明できる分がどれほどかは、まだ分かっていません。</b>
+- **F3** (critical, segment 20): 「それらのコインの十分の一に当たる価値」 and 「それらの 40% に当たる価値」 can be read as the value of a tenth or 40% of the coins by count. The example is about a fraction of the total BTC amount, regardless of how many coins were spent.  
+  Proposed fix: たとえば、四半期中に、それらのコインに含まれるビットコインの総量の十分の一が使われた場合、年率は 0.4 です。そのペースなら、一年間でその総量の 40% に当たるビットコインが使われることになります。
+- **F4** (major, segment 36): 「各線は一つのコインの大きさを表します」 reads as though each line describes one individual coin's size. Each line represents a size class.  
+  Proposed fix: 各線は一つの金額帯を表します。
+- **F5** (major, segment 43): The standalone chart description uses 「価値」 for both the denominator and the age group's share without identifying BTC as the unit. This can be read as a chart of market valuation rather than the distribution of the BTC held in existing coins.  
+  Proposed fix: 既存のコイン（1,000 sats 以上、各四半期の初めに数えたもの）に含まれるビットコインの総量を、年齢帯別の割合で示した積み上げ面グラフです。期間は 2012 年から 2026 年までです。作成から四年以上経ったコインに含まれるビットコインは、総量のうち 2016 年には 21%、2025 年には 39% を占めています。
+- **F6** (major, segment 51): The duplicate accessible description also uses 「価値」 without identifying BTC as the unit, leaving the chart open to a market-value reading.  
+  Proposed fix: 既存のコイン（1,000 sats 以上、各四半期の初めに数えたもの）に含まれるビットコインの総量を、年齢帯別の割合で示した積み上げ面グラフです。期間は 2012 年から 2026 年までです。作成から四年以上経ったコインに含まれるビットコインは、総量のうち 2016 年には 21%、2025 年には 39% を占めています。
+- **F7** (major, segment 64): 「既存のコインの実際の価値流通速度」 is an opaque label for the chart's BTC-amount measure. It also obscures the distinction between this measure and the broader 「流通速度」 figure the article explicitly does not test.  
+  Proposed fix: 既存のコインの金額ベース（BTC）の支出速度は、実測で約 0.99（2016–17 年）から 0.63（2023–25 年）に低下。
+- **F8** (critical, segment 68): 「検定には含めていません」 says the points were excluded from the test, but does not retain the explicit limitation “descriptive only.” Exclusion from the test does not by itself rule out an inferential use.  
+  Proposed fix: 白抜きの点：2026 年12月11日までのデータを記述するためだけのもので、検定には含めていません。網掛け：検定で比較した期間。
+- **F9** (major, segment 69): The duplicate accessible description uses the same opaque label 「既存のコインの実際の価値流通速度」 instead of identifying the observed BTC-amount measure.  
+  Proposed fix: 既存のコインの金額ベース（BTC）の支出速度は、実測で約 0.99（2016–17 年）から 0.63（2023–25 年）に低下。
+- **F10** (critical, segment 100): 「期初合計はそれまでに発行されたビットコインの総量を上回っていました」 explicitly makes the starting totals the subject of the comparison. In the English, “more than all the bitcoin ever created” most directly attaches to “352,633 bitcoin.” The Japanese silently chooses a different referent and changes “ever” to issuance up to each date.  
+  Proposed fix: On the direct reading of the English: そのため、2010 年以降のどの期初合計にも、すでに存在しなくなっていた 352,633 BTC が含まれていました。この 352,633 BTC は、これまでに作られたビットコインの総量を上回っていました。 Confirm the intended subject before publication.
+- **F11** (major, segment 126): 「それらを選び出すことができません」 can mean the researchers cannot select or remove the lost coins. The limitation is that they cannot tell which coins are lost in the first place.  
+  Proposed fix: どのコインが失われたものなのかは判別できません。
+- **F12** (major, segment 131): 「誰が選んだわけでもなく」 can be read as saying that no one selected the lost coins. “Without anyone choosing it” refers to the coins getting older without anyone choosing that outcome.  
+  Proposed fix: 鈍化については、失われたコインは、誰かがそうなることを選んだわけではなくても、時間とともに古くなっていきます。
+- **F13** (critical, segment 178): In the formula, 「四半期中に使われた価値」 divided by 「期初の価値」 can imply valuation at two different dates. The numerator and denominator are BTC amounts; the measure does not incorporate a change in market price.  
+  Proposed fix: 既存ストックの四半期ごとの支出速度を年齢帯別に計算します：4 × 期初に存在した出力から四半期中に使われたビットコインの量 ÷ それらの出力に期初時点で含まれていたビットコインの総量。
+- **F14** (major, segment 186): 「出力の移動であって経済的な移転ではない」 can read as ruling out economic transfers whenever outputs move. The disclosure is about what the study measures, not a classification of every movement as non-economic.  
+  Proposed fix: <b>測っているのは出力の移動であり、経済的な移転ではありません。</b>使うのは UTXO の年齢であって、保有期間ではありません。対象は既存ストックに限ります。
+- **F15** (major, segment 230): 「別個の件数の結果」 leaves the counted object unidentified just after a discussion of economically meaningful transactions. The separate count result concerns outputs, not a count of transactions.  
+  Proposed fix: この研究が新たに示すのは、この方法を適用した結果、その結果が年齢のグループ分けや作成時点の割り当て方にどれだけ左右されるか、そして別に得られた出力数ベースの結果です。
+- **F16** (major, segment 294): 「コインの移動は経済的な移転ではない」 reads as a categorical exclusion. The caution is that observing a coin move is not equivalent to observing an economic transfer.  
+  Proposed fix: 新しい情報源は、既存の注意点（コインの移動は必ずしも経済的な移転を意味しないこと、コインの年齢は保有期間を示すものではないこと）を裏付けるものです。
+- **F17** (major, segment 301): In the quoted historical headline, 「ビットコイン全体では動く割合が下がっている」 replaces the general “bitcoin as a whole moves less” with an explicit claim about a proportion. The revision log should preserve the wording's level of specificity.  
+  Proposed fix: 「小口のコインは以前よりよく動く一方、ビットコイン全体の動きは減っている」
 
 ## Could not verify
 
-- The intended comparison in segment 100: the 352,633 BTC itself versus the entire starting stock. The English admits both attachments, and the surrounding technical passages explicitly use the latter.
-- The intended direction in segment 193 from that English sentence alone. Its “instead of” construction can imply the reverse of the correction documented in segments 99 and 274. The Japanese follows the documented direction.
-- Which page version and terminal-block date should be shown. Segment 3 says version 2.2, while segments 225 and 305 say 2.3; segment 181 gives December 9, while segments 215 and 289 give December 11. The Japanese follows the English in each segment.
-- The linked files, charts, review records and archives were not provided for inspection; their contents could not be checked against the supplied labels and descriptions.
+- The intended subject of “more than all the bitcoin ever created” in segment 100. Its nearest grammatical referent is 352,633 BTC, but segments 178, 228 and 289 explicitly say the published stock totals exceeded scheduled issuance. Those statements do not settle which comparison segment 100 was intended to make.
+- The contents of linked pages, data files and archives were not supplied. The review covers the supplied text and link markup, not what the destinations contain.

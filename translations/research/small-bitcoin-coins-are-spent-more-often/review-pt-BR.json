@@ -1,92 +1,73 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "pt-BR",
- "translation_sha256": "b9a0f2eca360cffc8bfa9bc12cec9f37036b848b9bc26df5e45ac06b0c78ce4b",
+ "translation_sha256": "85aa3c6d4da74a2971e30619ef00a9e6769ec0e68d61684e376f688d942fa333",
  "source_sha256": "1ca6fb09b8d235c40afbd54be5159a6f49aa76f59c89b1c04baf59dc7eb8b916",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 141482,
- "tokens_in": 37163,
- "tokens_out": 7330,
- "cost_usd": 0.0738,
+ "bytes_sent": 141520,
+ "tokens_in": 37168,
+ "tokens_out": 7097,
+ "cost_usd": 0.0727,
  "usage": {
-  "prompt_tokens": 37163,
-  "completion_tokens": 7330,
-  "total_tokens": 44493,
+  "prompt_tokens": 37168,
+  "completion_tokens": 7097,
+  "total_tokens": 44265,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6103,
+   "reasoning_tokens": 6226,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publicar como tradução identificada somente após as correções abaixo e a confirmação do sentido da mudança metodológica no segmento 193.",
+ "verdict": "Only after the fixes below. The title and description need to state the aggregate finding explicitly, and the correction record needs to identify what the reported totals and estimates are being compared with.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "O título omite «de bitcoin» em «Moedas pequenas», de modo que a primeira afirmação, lida isoladamente, não identifica quais moedas foram estudadas.",
-   "fix": "Moedas pequenas de bitcoin se movem mais; o bitcoin como um todo, menos"
+   "problem": "“o total, menos” leaves the subject of the second finding unclear. It could mean the total movement of small coins rather than the movement of bitcoin as a whole.",
+   "fix": "Moedas pequenas de bitcoin se movem mais; o bitcoin como um todo se move menos"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "«São gastas mais» não distingue maior frequência de maior volume gasto. «Quanto é só idade» também não deixa claro que a questão em aberto é a parcela da desaceleração atribuível a moedas mais velhas.",
-   "fix": "Moedas pequenas de bitcoin (abaixo de 0,01 BTC) são gastas com mais frequência do que eram gastas as moedas da mesma idade em 2013–16. O bitcoin como um todo é gasto menos; ainda não se sabe quanto dessa redução se deve apenas ao envelhecimento das moedas."
+   "problem": "“No total, menos” does not state that bitcoin as a whole is spent less and can be read as another claim about small coins. “Quanto disso é só idade” also leaves out that the unresolved question is how much of the decline is explained by the coins being older.",
+   "fix": "Moedas pequenas de bitcoin (abaixo de 0,01 BTC) são gastas com mais frequência do que moedas da mesma idade eram gastas em 2013-16. O bitcoin como um todo é gasto menos; ainda não se sabe quanto dessa redução se deve apenas ao envelhecimento das moedas."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 193,
-   "problem": "«Passar de datar as saídas pelo início [...] para contar exatamente» faz a correção exata produzir a mudança de 0,74 para 0,54. A construção inglesa «Dating outputs at the start [...] instead of exactly [...] moved» atribui essa mudança ao uso da aproximação. A tradução segue a sequência descrita em outros segmentos, mas inverte a relação expressa neste. A correção abaixo segue o inglês local; é preciso confirmar a direção antes de publicar.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretação · <b>Sustentado</b></span><br>Datar as saídas pelo início de sua faixa de 1.000 blocos, em vez de identificar com exatidão quais existiam no início de cada trimestre, alterou a parcela da queda atribuível ao envelhecimento de 0,74 (sustentada) para 0,54 (em aberto): a leitura econômica do resultado em valor depende dessa escolha de medição."
+   "segment": 100,
+   "problem": "“Excediam o total de bitcoin criado até então” supplies a historical cutoff that “more than all the bitcoin ever created” does not specify. The technical sections indicate that the comparison concerns the published totals, not the 352.633 BTC included in them.",
+   "fix": "Assim, todos os totais a partir de 2010 incluíam 352.633 bitcoins que já não existiam. Esses totais superavam a quantidade total de bitcoin já criada."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 246,
-   "problem": "«Varredura exata dos inícios de trimestre» dá a entender que a varredura examinou os limites dos trimestres, em vez de refazer a varredura com as faixas divididas nesses limites.",
-   "fix": "Nova varredura com cortes exatos no início de cada trimestre; o mesmo código congelado executado novamente sobre os dados corrigidos (uma correção dos dados de entrada, não uma mudança no protocolo, nas hipóteses, nos limiares ou nos períodos de teste)"
+   "segment": 141,
+   "problem": "“Essa hipótese” introduces a backward reference absent from the English. The preceding question is about spending within a coin’s first year, whereas the proposed test here is about whether older coins explain at least half of the slowdown.",
+   "fix": "Em um teste com os dados do primeiro semestre de 2027, que ninguém viu ainda, o envelhecimento das moedas explica pelo menos metade da desaceleração?"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 254,
-   "problem": "«Da varredura exata dos inícios de trimestre» identifica os inícios dos trimestres como objeto da varredura, em vez de dizer que ela usou esses limites como pontos de corte.",
-   "fix": "da varredura com cortes exatos no início de cada trimestre"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 255,
-   "problem": "«O script do teste congelado» atribui o congelamento ao teste, deixando de informar que o próprio script foi congelado.",
-   "fix": "o script congelado do teste"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 305,
-   "problem": "«Cada fonte lida agora também diz» pode levar o leitor a atribuir a comparação aos autores das fontes citadas. O registro descreve uma mudança na apresentação dessas fontes no próprio estudo.",
-   "fix": "O texto sobre cada fonte lida agora também explica como o resultado deste estudo se relaciona com ela (verificação de publicação 29, mostrada no índice de pesquisa)."
+   "severity": "critical",
+   "segment": 193,
+   "problem": "“Passar de datar ... para contar exatamente” states a direction opposite to a literal reading of “dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts.” The English revision log nevertheless assigns 0.74 to the first run and 0.54 to the exact quarter-start run, as the translation does. Pair each estimate with its method explicitly rather than relying on the conflicting directional phrasing.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretação · <b>Sustentado</b></span><br>A parcela da queda atribuível ao envelhecimento foi de 0,74 (sustentada) com a datação das saídas pelo início de suas faixas de 1.000 blocos e de 0,54 (em aberto) com a contagem exata das saídas existentes em cada início de trimestre: a leitura econômica do resultado em valor depende dessa escolha de medição."
   }
  ],
  "could_not_verify": [
-  "Nos segmentos 38, 178 e 189, a tradução explicita que a referência é o maior resíduo das duas outras classes, conforme a regra do segmento 204. O inglês abreviado, sobretudo «the larger of the two other size classes» no 189, também permite ler a referência como a classe de moedas de maior valor.",
-  "No segmento 100, «more than all the bitcoin ever created» não explicita a data de referência da comparação. A tradução adota «até então»; os segmentos 178 e 228 esclarecem que o excedente se refere aos totais publicados.",
-  "No segmento 139, «do fee conditions change when they move?» pode perguntar se as condições de taxas alteram o momento da movimentação ou se mudam quando as moedas se movem. A tradução adota a segunda leitura.",
-  "O original identifica a página como versão 2.2 no segmento 3 e como versão 2.3 no 225. Também associa o bloco 979.718 a 9 de dezembro no segmento 181 e a 11 de dezembro no 215. A tradução reproduz essas divergências; o material não permite confirmar quais valores devem prevalecer."
+  "The rendered charts, the referenced “What survives the alternatives” table, and the contents of linked materials and archives were not supplied. Only the provided text, markup and link destinations could be checked."
  ],
- "responses": {
-  "F3": "rejected: the Portuguese says that switching from bin-start dating to exact quarter-start counting moved the share from 0.74 (first run, proxy) to 0.54 (exact), which is the direction of the correction record; the reviewer's rewording is no clearer than the English."
- }
+ "responses": {}
 }
