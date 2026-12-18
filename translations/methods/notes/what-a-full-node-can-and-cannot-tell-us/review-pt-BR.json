@@ -1,52 +1,45 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "pt-BR",
- "translation_sha256": "6666be467a7a0804f08f92e68941bb2376d56bacc6f2cca536ba648540e1436a",
+ "translation_sha256": "1ee2f5867ff1949ee7195d2aa6980bb3abf7c7a1128181b891f84a6e3416a5dc",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33455,
- "tokens_in": 8074,
- "tokens_out": 2775,
- "cost_usd": 0.0219,
+ "bytes_sent": 33434,
+ "tokens_in": 8072,
+ "tokens_out": 2602,
+ "cost_usd": 0.0211,
  "usage": {
-  "prompt_tokens": 8074,
-  "completion_tokens": 2775,
-  "total_tokens": 10849,
+  "prompt_tokens": 8072,
+  "completion_tokens": 2602,
+  "total_tokens": 10674,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2469,
+   "reasoning_tokens": 2405,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description must preserve the limit on what a full node can observe, and the payments section should not narrow the meaning of batching.",
+ "verdict": "Only after the fix below. The description should specify that the evidence labels are used in the studies.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“O que nunca observa” says what the node never observes, but the English says what it can never observe. The translation drops the distinction between what does not happen and what the node cannot do.",
-   "fix": "o que ele nunca pode observar"
-  },
-  {
-   "id": "F2",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Agrupamento de pagamentos em uma única transação” specifies that the items being batched are payments. The English says only “batching” and does not make that classification in a paragraph that distinguishes payments from outputs.",
-   "fix": "agrupamento em uma única transação"
+   "segment": 2,
+   "problem": "“Como rotulamos cada tipo de evidência” omits “our studies,” leaving out where the evidence labels are applied.",
+   "fix": "e como nossos estudos rotulam cada tipo de evidência."
   }
  ],
  "could_not_verify": [
-  "In segment 35, the English “the machine it runs on” could refer to the machine running the full node or the machine running the data extraction. The Portuguese “a máquina em que ela roda” selects the data extraction; the English does not settle that choice."
+  "Segment 35: The English “the machine it runs on” does not clearly identify whether “it” refers to the full node or the data extraction process. The Portuguese “a máquina em que ela roda” points to the extraction process."
  ],
  "responses": {}
 }

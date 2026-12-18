@@ -1,59 +1,43 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "es",
- "translation_sha256": "c59ebbfcd3c08c3638749d4f843c468cea614839eeb5c6e42bfd0003204bf16e",
+ "translation_sha256": "8fe86072184fd0d60f5e86896752dc0ac543d9e16a0d26039de367344b2826d3",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33606,
- "tokens_in": 8076,
- "tokens_out": 1905,
- "cost_usd": 0.0176,
+ "bytes_sent": 33626,
+ "tokens_in": 8079,
+ "tokens_out": 1151,
+ "cost_usd": 0.0138,
  "usage": {
-  "prompt_tokens": 8076,
-  "completion_tokens": 1905,
-  "total_tokens": 9981,
+  "prompt_tokens": 8079,
+  "completion_tokens": 1151,
+  "total_tokens": 9230,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1536,
+   "reasoning_tokens": 1021,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description should preserve the scope and limits of the evidence, and the off-chain example should make clear that payments move from on-chain to off-chain.",
+ "verdict": "Only after the fix below. The page description should make clear that the project’s studies use these evidence labels.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Los registros de Bitcoin” omits “own,” blurring the distinction between Bitcoin’s own records and records about Bitcoin from other sources.",
-   "fix": "Lo que los propios registros de Bitcoin pueden y no pueden decirnos"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
    "segment": 2,
-   "problem": "“Lo que solo se infiere” describes what is inferred rather than what can only be inferred. “Lo que nunca ve” states what the node does not see without making explicit that it cannot observe it.",
-   "fix": "Lo que un nodo completo de Bitcoin registra con exactitud, lo que solo se puede inferir y lo que el nodo nunca puede observar, y cómo nuestros estudios etiquetan cada tipo de evidencia."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“Un desplazamiento de los pagos pequeños fuera de la cadena” can be read as a shift among payments already made off-chain. The English describes payments moving from on-chain to off-chain, which makes it look as though small payments have fallen.",
-   "fix": "Cuando algunos pagos pequeños pasan de realizarse en la cadena a realizarse fuera de ella, en la cadena parece que hay menos pagos pequeños."
+   "problem": "“Cómo etiquetamos cada tipo de evidencia” omits “our studies” and no longer specifies where the labels are applied.",
+   "fix": "y cómo etiquetamos cada tipo de evidencia en nuestros estudios."
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: the fixed title would be 67 characters, over the 62-character es title limit; the title already says Bitcoin's records."
- }
+ "responses": {}
 }

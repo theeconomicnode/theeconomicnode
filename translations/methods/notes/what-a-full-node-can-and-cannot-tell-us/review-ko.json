@@ -1,52 +1,57 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "ko",
- "translation_sha256": "bf69aec753f59771d78076fa5cf8e4f6057bf7f94238b9a912c6ed0ff921d8ba",
+ "translation_sha256": "99136c606883bb56ffe917331797c9dec001650447d6acaac8eb9f1d14131f0b",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34639,
- "tokens_in": 8524,
- "tokens_out": 3605,
- "cost_usd": 0.0265,
+ "bytes_sent": 34691,
+ "tokens_in": 8533,
+ "tokens_out": 3026,
+ "cost_usd": 0.0237,
  "usage": {
-  "prompt_tokens": 8524,
-  "completion_tokens": 3605,
-  "total_tokens": 12129,
+  "prompt_tokens": 8533,
+  "completion_tokens": 3026,
+  "total_tokens": 11559,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3237,
+   "reasoning_tokens": 2634,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The ownership paragraph can be read as predicting future control rather than inferring who currently controls the coins, and the final scope statement needs to name what runs on the hardware it does not describe.",
+ "verdict": "Only after the fixes below. The Korean needs to preserve the distinction between joint control and control by a single entity, and to describe what the project publishes and how it groups those data without introducing a misleading implication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 21,
-   "problem": "“함께 통제될 가능성이 높은 코인” can read as coins likely to come under common control in the future. The English describes a heuristic for grouping coins that are probably already under common control.",
-   "fix": "경험칙으로 같은 주체가 통제하고 있을 가능성이 높은 코인을 묶을 수는 있지만"
+   "problem": "“같은 주체가 통제하고 있을 가능성이 높은” narrows “probably controlled together” to probable control by one and the same entity. The English does not specify a single controller.",
+   "fix": "경험칙으로 함께 통제되고 있을 가능성이 높은 코인을 묶을 수는 있지만"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 35,
-   "problem": "“그것이 실행되는 기계” points most readily to the data extraction just mentioned. If the English “it” refers to the full node, as the paragraph suggests, this misdirects the reader about which hardware the note does not describe.",
-   "fix": "If “it” refers to the full node: “우리가 데이터를 어떻게 추출하는지는 자세히 설명하지 않으며, 풀 노드를 구동하는 기계에 대해서는 전혀 설명하지 않습니다.”"
+   "segment": 32,
+   "problem": "“노드에서 얻은 데이터 중” makes the heading sound as though the project publishes a subset of the data read from the node, rather than publishing aggregates derived from those data.",
+   "fix": "노드 데이터를 바탕으로 우리가 공개하는 것"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“날짜, 크기 구간, 트랜잭션 형태별” drops the explicit “or” and can make the general description sound as though all releases are grouped jointly by all three dimensions. The next sentence gives joint grouping as a specific example.",
+   "fix": "우리가 공개하는 데이터는 집계값뿐입니다. 날짜별, 크기 구간별 또는 트랜잭션 형태별로 집계한 건수와 합계입니다."
   }
  ],
- "could_not_verify": [
-  "Segment 35: The English does not explicitly say whether “it” in “the machine it runs on” means the full node or the data extraction process."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
