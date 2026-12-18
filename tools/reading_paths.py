@@ -199,7 +199,10 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
         ps = [(p, st) for p, st in vis if p['group'] == g]
         out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
         for p, st in ps:
-            words = ' '.join([p['question'], p['intro']] + [x['title'] for x in st]).lower()
+            # Search reads the question, intro and each step's title, finding and reason (Dec 18, 2026 audit: "difficulty"
+            # found nothing because only titles were searched).
+            words = ' '.join([p['question'], p['intro']] + [' '.join([x['title'], x.get('finding') or x.get('question') or '', x.get('why') or ''])
+                                                             for x in st]).lower()
             out.append(f'<section class="path" id="{e(p["id"])}" data-t="{e(words)}" aria-labelledby="{e(p["id"])}-h">'
                        f'<h3 id="{e(p["id"])}-h">{e(p["question"])}</h3><p class="intro">{e(p["intro"])}</p>'
                        '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
@@ -234,7 +237,7 @@ function run(){var t=q.value.trim().toLowerCase(),n=0;
   ps.forEach(function(p){var ok=hit(p);if(ok)m++;p.hidden=!ok||shown>=lim;if(ok&&shown<lim)shown++});
   s.hidden=m===0;n+=m;var b=s.querySelector('.more-p');b.hidden=m<=shown;b.textContent='Show all '+m+' paths'});
  R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
-q.addEventListener('input',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
+q.addEventListener('input',run);q.addEventListener('search',run);q.addEventListener('change',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
 function reveal(){var h=decodeURIComponent(location.hash.slice(1)),p=h&&document.getElementById(h);
  if(p&&p.classList.contains('path')&&p.hidden){q.value='';g='';open[p.closest('.pgroup').dataset.g]=1;run();p.scrollIntoView()}}
 run();reveal();addEventListener('hashchange',reveal)})();</script>'''
