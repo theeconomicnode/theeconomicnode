@@ -440,7 +440,7 @@
   {
    "kind": "text",
    "en": "An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. An exact multiple of 10,000 sats counts as round in bitcoin. We also report the 1,000-sat level.",
-   "tr": "その日の終値で換算した金額が、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）の 1% 以内に入る出力を数えます。ドルで切りのいい出力の推定件数は、この件数から、偶然その範囲に入ると見込まれる件数を差し引いたものです。金額が 10,000 sats の整数倍なら、ビットコインで切りがいいと数えます。1,000 sats の整数倍を基準にした結果も報告します。"
+   "tr": "その日の終値で換算した金額が、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）から上下 1% 以内の範囲に入る出力を数えます。ドルで切りのいい出力の推定件数は、この件数から、偶然その範囲に入ると見込まれる件数を差し引いたものです。金額が 10,000 sats の整数倍なら、ビットコインで切りがいいと数えます。1,000 sats の整数倍を基準にした結果も報告します。"
   },
   {
    "kind": "text",
@@ -450,7 +450,7 @@
   {
    "kind": "text",
    "en": "We fixed in advance that the headline uses 10,000 sats and that the 1,000-sat result is shown beside it. At 1,000 sats bitcoin rounding still leads. We say so rather than pick the level that flatters one answer.",
-   "tr": "見出しの数値には 10,000 sats を使い、1,000 sats の結果をその横に示すことを事前に決めていました。1,000 sats の整数倍を基準にすると、ビットコインで切りのいい金額の割合が今も上回っています。一方の答えに都合のよい水準を選ぶのではなく、そのことをはっきり述べています。"
+   "tr": "主な比較には 10,000 sats の基準を使い、1,000 sats の結果をその横に示すことを事前に決めていました。1,000 sats の整数倍を基準にすると、ビットコインで切りのいい金額の割合が今も上回っています。一方の答えに都合のよい水準を選ぶのではなく、そのことをはっきり述べています。"
   },
   {
    "kind": "text",
@@ -720,7 +720,7 @@
   {
    "kind": "text",
    "en": "Exact multiple of 10,000 sats (headline) or of 1,000 sats (reported beside it)",
-   "tr": "10,000 sats の整数倍（見出しの数値）、または 1,000 sats の整数倍（横に併記）"
+   "tr": "10,000 sats の整数倍（主な比較に使う基準）、または 1,000 sats の整数倍（横に併記）"
   },
   {
    "kind": "text",
@@ -745,7 +745,7 @@
   {
    "kind": "text",
    "en": "<b>Relative against absolute.</b> The dollar test is relative: within 1% of a round figure, equally strict at any size. The bitcoin test is absolute: a multiple of 10,000 sats. Outputs below 10,000 sats (about $10 at a $100,000 price) can't pass it at all, and as the price rose, more small outputs fell below that grid. Above the grid, whether an amount is an exact multiple depends on how amounts are distributed, not on size alone. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. Part of the size pattern and part of the decline can come from this rather than from behavior. How much, this data can't say: the share of small outputs too small for the 10,000-sat grid isn't in the frozen tables. A test that scales with the amount, applied to both currencies, is planned for the next scan.",
-   "tr": "<b>相対と絶対。</b>ドルの検定は相対的です。切りのいい額の 1% 以内であり、どの規模でも同じ厳しさです。ビットコインの検定は絶対的で、10,000 sats の整数倍です。10,000 sats（ビットコイン価格が 100,000 ドルのとき約 10 ドル）未満の出力はこの基準をまったく満たせず、価格が上がるにつれて、この最小の刻みを下回る小口出力が増えました。刻みを超える金額が整数倍になるかどうかは、金額の大きさだけでは決まらず、金額の分布に左右されます。1,000 sats の指標では、金額が刻みに届かないために基準を満たせない出力はありません。集計対象はすべて 1,000 sats 以上だからです。規模別のパターンの一部と減少の一部は、行動ではなくこの点から来ているかもしれません。どれだけかは、このデータでは分かりません。10,000 sats の最小の刻みに届かない小口出力の割合は、凍結した表に含まれていないからです。次のスキャンでは、金額に応じて尺度が変わる検定を両方の通貨に適用する予定です。"
+   "tr": "<b>相対と絶対。</b>ドルの検定は相対的です。切りのいい額から上下 1% 以内の範囲に入ることを条件とし、どの規模でも同じ厳しさです。ビットコインの検定は絶対的で、10,000 sats の整数倍です。10,000 sats（ビットコイン価格が 100,000 ドルのとき約 10 ドル）未満の出力はこの基準をまったく満たせず、価格が上がるにつれて、この最小の刻みを下回る小口出力が増えました。刻みを超える金額が整数倍になるかどうかは、金額の大きさだけでは決まらず、金額の分布に左右されます。1,000 sats の指標では、金額が刻みに届かないために基準を満たせない出力はありません。集計対象はすべて 1,000 sats 以上だからです。規模別のパターンの一部と減少の一部は、行動ではなくこの点から来ているかもしれません。どれだけかは、このデータでは分かりません。10,000 sats の最小の刻みに届かない小口出力の割合は、凍結した表に含まれていないからです。次のスキャンでは、金額に応じて尺度が変わる検定を両方の通貨に適用する予定です。"
   },
   {
    "kind": "text",
@@ -1670,7 +1670,7 @@
   {
    "kind": "text",
    "en": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now named a pre-specified check on previously explored data, with the protocol&#x27;s own class &quot;confirmed, narrower&quot; kept beside it; &quot;Confirmed&quot; and &quot;Not confirmed&quot; in the results list became &quot;Held&quot; and &quot;Did not hold&quot;; our own rerun is no longer called independent; the page says the after-the-fact effect-size statement promised on our methods page is still to come (version 1.1); internal file paths are marked as not public. <span class=\"muted\">Why: Accuracy and disclosure: credibility audit H3, M2, M4 and referee audit R1, R7 (December 13, 2026), approved by the founder.</span>",
-   "tr": "言い回しのみの変更です。私たち自身の AI エージェントが、公開している主張を二回監査した結果によります（敵対的な信頼性レビューと、審査員の観点を模したレビュー）。結果は、すでに探索したデータに対する事前に定めたチェックと呼ぶことにし、その横にプロトコル自体の区分&quot;確認、より限定的&quot;を残しました。結果一覧の&quot;確認されたこと&quot;と&quot;確認されなかったこと&quot;は&quot;成り立ったこと&quot;と&quot;成り立たなかったこと&quot;に改めました。私たち自身の再実行は、もう独立したものとは呼びません。方法ページで約束した事後の効果の大きさの説明がまだであること（バージョン 1.1）をページに記しました。内部ファイルのパスは非公開と明記しました。<span class=\"muted\">理由：正確さと開示のため。信頼性監査 H3、M2、M4 と審査員型監査 R1、R7（2026年12月13日）。創設者が承認。</span>"
+   "tr": "言い回しのみの変更です。私たち自身の AI エージェントが、公開している主張を二回監査した結果によります（敵対的な信頼性レビューと、審査員の観点を模したレビュー）。結果は、すでに探索したデータに対する事前に定めたチェックと呼ぶことにし、その横にプロトコル自体の区分&quot;確認、より限定的&quot;を残しました。結果一覧の&quot;確認されたこと&quot;と&quot;確認されなかったこと&quot;は&quot;成り立ったこと&quot;と&quot;成り立たなかったこと&quot;に改めました。私たち自身の再実行は、もう独立したものとは呼びません。方法ページで約束した、結果が出た後の効果の大きさの説明がまだ出ていないこと（バージョン 1.1 で追加予定）をページに記しました。内部ファイルのパスは非公開と明記しました。<span class=\"muted\">理由：正確さと開示のため。信頼性監査 H3、M2、M4 と審査員型監査 R1、R7（2026年12月13日）。創設者が承認。</span>"
   },
   {
    "kind": "text",
@@ -1770,12 +1770,12 @@
   {
    "kind": "text",
    "en": "Version 1.2. A &quot;What survives the alternatives&quot; table in &quot;Methods and full results&quot; sets every finding against the reasonable alternatives already run and recorded for this study (calm days, transaction shapes, the 1,000-sat level, the chance-band and sat adjustments, the token sensitivity), including the ones that weaken or overturn a result and the ones never tested. Each source read also now says how this study&#x27;s result relates to it (release check 29, shown on the research index). No new analysis was run. <span class=\"muted\">Why: Release check 25 (founder decision, December 13, 2026), applied to this study now rather than at its next version (founder, December 16, 2026).</span>",
-   "tr": "バージョン 1.2。「方法と詳細な結果」に「別の方法でも残る結果」の表を加えました。この研究ですでに実行・記録した妥当な代替方法（値動きの小さい日、トランザクションの形、1,000 sats の水準、偶然帯と sats の補正、トークンの感度分析）と各知見を照らし合わせています。結果を弱めたり覆したりするものや、一度も検証していないものも含めています。読んだ各資料について、この研究の結果がどう関係するかも示すようになりました（公開チェック 29、研究インデックスに表示）。新たな分析は行っていません。<span class=\"muted\">理由：公開チェック 25（創設者の決定、2026年12月13日）を、次のバージョンを待たずにこの研究に適用しました（創設者、2026年12月16日）。</span>"
+   "tr": "バージョン 1.2。「方法と全結果」に「別の方法でも残る結果」の表を加えました。この研究ですでに実行・記録した妥当な代替方法（値動きの小さい日、トランザクションの形、1,000 sats の水準、偶然帯と sats の補正、トークンの感度分析）と各知見を照らし合わせています。結果を弱めたり覆したりするものや、一度も検証していないものも含めています。読んだ各資料について、この研究の結果がどう関係するかも示すようになりました（公開チェック 29、研究インデックスに表示）。新たな分析は行っていません。<span class=\"muted\">理由：公開チェック 25（創設者の決定、2026年12月13日）を、次のバージョンを待たずにこの研究に適用しました（創設者、2026年12月16日）。</span>"
   },
   {
    "kind": "text",
    "en": "No. No number, test, finding or conclusion changed. The table restates results already published on this page or in its outputs.",
-   "tr": "いいえ。数値、検定、知見、結論は一切変わっていません。この表は、このページまたはその出力ですでに公開した結果をまとめ直したものです。"
+   "tr": "いいえ。数値、検定、知見、結論は一切変わっていません。この表は、このページまたはこの研究の公開済みの成果物ですでに公開した結果をまとめ直したものです。"
   },
   {
    "kind": "text",
