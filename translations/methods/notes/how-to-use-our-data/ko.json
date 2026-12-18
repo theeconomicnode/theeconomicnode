@@ -14,8 +14,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
-   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 12일</span>"
+   "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-guide\">안내서</span> <span class=\"muted\">2026년 12월 12일</span>"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "연구의 근거가 된 수치를 직접 살펴보거나, 자신이 궁금한 점을 데이터로 알아보고 싶으신가요? 우리가 발표하는 모든 연구에는 그 근거가 된 데이터가 함께 제공되며, 어떤 목적으로든 무료로 사용할 수 있습니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]를 예로 들어, 데이터를 불러오는 방법, 발표된 발견을 몇 줄로 재현하는 방법, 그리고 더 나아가는 방법을 보여 줍니다. 소개하는 도구는 모두 무료 오픈 소스(Python, DuckDB, R)이며, 각 예제는 발표된 파일로 실제 실행해 보았습니다."
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "연구 뒤에 있는 숫자를 직접 살펴보거나 자신만의 질문을 시험해 보고 싶으신가요? 우리가 발표하는 모든 연구에는 그 근거가 된 데이터가 함께 제공되며, 가입 없이 어떤 목적으로든 무료로 사용할 수 있습니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]를 예로 들어, 데이터를 불러오는 방법, 발표된 발견을 몇 줄로 재현하는 방법, 그리고 더 나아가는 방법을 보여 줍니다. 소개하는 도구는 모두 무료 오픈 소스(Python, DuckDB, R)이며, 각 예제는 공개된 파일로 실행했습니다."
   },
   {
    "kind": "attr",
@@ -34,8 +34,33 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>방법론 노트: 우리 연구를 재사용하기 위한 안내서이며 실증적 발견이 아닙니다.</b> 우리가 발표하는 것을 사용하는 방법을 보여 줍니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>안내서: 우리 연구를 사용하는 방법을 안내하며, 실증적 발견이 아닙니다.</b> 우리가 발표하는 것을 사용하는 방법을 보여 줍니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href=\"/methods/notes/asking-an-ai-about-a-study/\">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.",
+   "tr": "<b>연구자가 아니어도 됩니다.</b> 아래의 코드 섹션은 숫자를 직접 다루고 싶은 분들을 위한 것입니다. 연구에서 무엇을 발견했는지만 알고 싶다면 그 연구를 읽거나 <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI 어시스턴트에게 설명해 달라고 해 보세요</a>. 데이터를 탐색하는 일이 어떤 모습인지 보려면 코드 없이 이렇게 해 보세요. 아무 스프레드시트(Excel, Google Sheets, LibreOffice)에서 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>를 엽니다. 각 행은 하루입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.",
+   "tr": "<code>shape</code>가 <code>simple</code>, <code>size</code>가 <code>small</code>이고 <code>day</code>가 2025로 시작하는 행만 남깁니다."
+  },
+  {
+   "kind": "text",
+   "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
+   "tr": "<code>n</code>, <code>usd_near</code>, <code>usd_bg</code> 열을 각각 합산합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
+   "tr": "(<code>usd_near</code>에서 <code>usd_bg</code>의 절반을 뺀 값)을 <code>n</code>으로 나눕니다. 3.9%가 나와야 합니다. 이는 우연에 따른 몫을 보정한 뒤, 이 출력들 가운데 달러 기준으로 딱 떨어지는 금액이었던 것의 비율이며, 연구에 나오는 수치입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI guide</a> shows how to have a study's data explained in conversation.",
+   "tr": "코드를 조금 다루는 데 익숙하거나, AI에게 대신 시키고 싶으신가요? 아래 섹션에서는 Python, DuckDB, R을 다루며, <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI 안내서</a>에서는 연구 데이터를 대화로 설명받는 방법을 보여 줍니다."
   },
   {
    "kind": "text",
@@ -209,8 +234,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
-   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 우리 연구를 재사용하기 위한 안내서이며 실증적 발견이 아님"
+   "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-guide\">안내서</span> 우리 연구를 재사용하기 위한 안내서이며 실증적 발견이 아님"
   },
   {
    "kind": "text",
@@ -259,8 +284,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [무료 도구로 우리 데이터를 직접 탐색하기]. 방법론 노트. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [무료 도구로 우리 데이터를 직접 탐색하기]. 안내서. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }
