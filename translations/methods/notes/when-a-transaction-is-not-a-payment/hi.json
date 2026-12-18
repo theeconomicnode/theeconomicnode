@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "ऑन-चेन आउटपुट भुगतान क्यों नहीं हैं: चेंज, बैचिंग, समेकन और स्व-हस्तांतरण, ये Bitcoin के मापों को कैसे बिगाड़ते हैं, और हम इन्हें कैसे संभालते हैं।"
+   "tr": "ऑन-चेन आउटपुट भुगतान क्यों नहीं हैं: चेंज, बैचिंग, समेकन और स्व-हस्तांतरण, ये Bitcoin के मापों को कैसे बिगाड़ते हैं, और हमारे अध्ययन इन्हें कैसे संभालते हैं।"
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Bitcoin चेन लेनदेन और आउटपुट दर्ज करती है, भुगतान नहीं। एक भुगतान दो आउटपुट बना सकता है, एक लेनदेन सौ लोगों को भुगतान कर सकता है, और कई लेनदेन किसी को भी भुगतान नहीं करते। ऑन-चेन डेटा से बना हर माप इस अंतर को विरासत में पाता है, इसलिए जहाँ दूसरे \"भुगतान\" या \"लोग\" कह सकते हैं, वहाँ हमारे अध्ययन \"आउटपुट\" और \"लेनदेन\" कहते हैं। यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">क्या कोई बिटकॉइन में कीमत तय करता है?</a> के प्रकाशित डेटा का उपयोग करके बताता है कि ऐसा क्यों है।"
+   "tr": "Bitcoin चेन लेनदेन और आउटपुट दर्ज करती है, भुगतान नहीं। एक भुगतान दो आउटपुट बना सकता है, एक लेनदेन सौ लोगों को भुगतान कर सकता है, और कई लेनदेन किसी को भी भुगतान नहीं करते। ऑन-चेन डेटा से बना हर माप इस अंतर को विरासत में पाता है, इसलिए जहाँ दूसरे \"भुगतान\" या \"लोग\" कह सकते हैं, वहाँ हमारे अध्ययन \"आउटपुट\" और \"लेनदेन\" कहते हैं। यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [क्या कोई बिटकॉइन में कीमत तय करता है?]</a> के प्रकाशित डेटा का उपयोग करके बताता है कि ऐसा क्यों है।"
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
-   "tr": "एक Bitcoin लेनदेन पहले के आउटपुट खर्च करता है (ये उसके इनपुट हैं) और नए आउटपुट बनाता है। हर आउटपुट बिटकॉइन की एक राशि है जो किसी खर्च की शर्त से बंद होती है, आमतौर पर एक कुंजी से। चेन बस इतना ही जानती है। वह यह दर्ज नहीं करती कि लेनदेन किसने भेजा, हर आउटपुट किसे मिला, उसे क्यों भेजा गया, या कोई वस्तु अथवा सेवा हाथ बदली या नहीं।"
+   "tr": "एक Bitcoin लेनदेन पहले के आउटपुट खर्च करता है (ये उसके इनपुट हैं) और नए आउटपुट बनाता है। हर आउटपुट बिटकॉइन की एक राशि है जिसे तभी खर्च किया जा सकता है जब एक खर्च की शर्त पूरी हो; आमतौर पर यह शर्त किसी कुंजी से जुड़ी होती है। चेन बस इतना ही जानती है। वह यह दर्ज नहीं करती कि लेनदेन किसने भेजा, हर आउटपुट किसे मिला, उसे क्यों भेजा गया, या किसी को कोई वस्तु या सेवा दी गई या नहीं।"
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "इन पैटर्न का मिश्रण स्थिर नहीं रहता। उस अध्ययन की दैनिक तालिका हर पात्र आउटपुट (1,000 sats या अधिक, डेटा-वाहक आउटपुट नहीं, और कॉइनबेस लेनदेन में नहीं) को उसके लेनदेन के आकार के अनुसार वर्गीकृत करती है: <b>सरल</b> (एक या दो आउटपुट, समेकन नहीं), <b>बैच</b> (दस या अधिक आउटपुट), <b>समेकन</b> (तीन या अधिक इनपुट से एक आउटपुट) और <b>अन्य</b>। उस प्रकाशित तालिका को वर्ष के अनुसार जोड़ने पर:"
+   "tr": "इन पैटर्न का मिश्रण स्थिर नहीं रहता। उस अध्ययन की दैनिक तालिका हर पात्र आउटपुट (1,000 sats या अधिक, डेटा-वाहक आउटपुट नहीं, और कॉइनबेस लेनदेन में नहीं) को उसके लेनदेन की संरचना (इनपुट और आउटपुट की बनावट) के आधार पर वर्गीकृत करती है: <b>सरल</b> (एक या दो आउटपुट, समेकन नहीं), <b>बैच</b> (दस या अधिक आउटपुट), <b>समेकन</b> (तीन या अधिक इनपुट से एक आउटपुट) और <b>अन्य</b>। उस प्रकाशित तालिका को वर्ष के अनुसार जोड़ने पर:"
   },
   {
    "kind": "text",
@@ -120,17 +120,17 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "बैच-आकार वाले लेनदेन में आउटपुट का हिस्सा 2013 में 16% से बढ़कर 2021 में 42% हुआ, फिर 2025 में घटकर 30% रह गया। सभी आउटपुट पर औसत निकालने वाला कोई भी माप इन समूहों को मिला देता है, इसलिए वह इस कारण बदल सकता है कि मिश्रण बदल गया, भले ही किसी समूह के भीतर कुछ न बदला हो। \"गोल डॉलर राशि वाले आउटपुट\" में वृद्धि का मतलब यह हो सकता है कि अधिक लोग डॉलर राशियाँ चुन रहे हैं, या बस यह कि डॉलर राशियों की बैच निकासी अधिक हुई।"
+   "tr": "सभी आउटपुट में से बैच श्रेणी के लेनदेन में आने वाले आउटपुट का हिस्सा 2013 में 16% से बढ़कर 2021 में 42% हुआ, फिर 2025 में घटकर 30% रह गया। सभी आउटपुट पर औसत निकालने वाला कोई भी माप इन समूहों को मिला देता है, इसलिए वह इस कारण बदल सकता है कि मिश्रण बदल गया, भले ही किसी समूह के भीतर कुछ न बदला हो। \"गोल डॉलर राशि वाले आउटपुट\" में वृद्धि का मतलब यह हो सकता है कि अधिक लोग डॉलर राशियाँ चुन रहे हैं, या बस यह कि डॉलर राशियों की बैच निकासी अधिक हुई।"
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "ये समूह सचमुच अलग व्यवहार करते हैं। 2025 की उसी तालिका में, सभी डॉलर आकारों को मिलाकर, सरल लेनदेन के 4.5% आउटपुट 10,000 sats के ठीक गुणज थे, जबकि बैच में 3.8% और समेकन में 2.7%। इसीलिए अध्ययन अपनी मुख्य संख्याएँ केवल सरल लेनदेन के लिए बताता है और बैच तथा अन्य आकारों को अलग से रिपोर्ट करता है।"
+   "tr": "ये समूह सचमुच अलग व्यवहार करते हैं। 2025 की उसी तालिका में, डॉलर में मूल्य की सभी श्रेणियों को मिलाकर देखें तो सरल लेनदेन के 4.5% आउटपुट की राशि 10,000 sats का ठीक-ठीक गुणज थी, जबकि बैच श्रेणी के आउटपुट में यह हिस्सा 3.8% और समेकन श्रेणी के आउटपुट में 2.7% था। इसीलिए अध्ययन अपनी मुख्य संख्याएँ केवल सरल लेनदेन के लिए बताता है और बैच तथा बाकी संरचनात्मक वर्गों के आँकड़े अलग से देता है।"
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "किसी लेनदेन का आकार एक संरचनात्मक वर्ग है, यह बताने वाला लेबल नहीं कि वह क्या था। एक सरल लेनदेन भुगतान, निकासी या स्व-हस्तांतरण हो सकता है। एक बैच किसी भी एक्सचेंज, भुगतान प्रोसेसर या कस्टोडियल सेवा से आ सकता है। आकार मिश्रण को सीमित करता है। वह उद्देश्य की पहचान नहीं करता।"
+   "tr": "लेनदेन की संरचना उसका वर्ग बताती है, यह नहीं कि उस लेनदेन के ज़रिए वास्तव में क्या किया गया। एक सरल लेनदेन के ज़रिए भुगतान, निकासी या स्व-हस्तांतरण किया जा सकता है। एक बैच किसी भी एक्सचेंज, भुगतान प्रोसेसर या कस्टोडियल सेवा से आ सकता है। संरचना के आधार पर वर्गीकरण करने से मिश्रण का दायरा सीमित होता है, लेकिन इससे उद्देश्य का पता नहीं चलता।"
   },
   {
    "kind": "text",
@@ -140,17 +140,17 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "चेन-विश्लेषण के काम में लंबे समय से अनुमानित नियमों का उपयोग होता आया है कि कौन सा आउटपुट चेंज है। Bitcoin भुगतानों पर शुरुआती अध्ययनों में से एक, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn और सहयोगी (2013)</a>, ने ऐसे पतों पर आधारित एक नियम इस्तेमाल किया जो पहले कभी देखे नहीं गए थे। एक और व्यापक रूप से वर्णित नियम मानता है कि गोल राशि भुगतान है और बेतरतीब राशि चेंज (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)।"
+   "tr": "चेन-विश्लेषण के काम में लंबे समय से ऐसे व्यावहारिक नियमों का उपयोग होता आया है जिनसे अंदाज़ा लगाया जाता है कि कौन-सा आउटपुट चेंज है। Bitcoin भुगतानों पर शुरुआती अध्ययनों में से एक, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn और सहयोगी (2013)</a>, ने ऐसे पतों पर आधारित एक नियम इस्तेमाल किया जो पहले कभी देखे नहीं गए थे। एक और व्यापक रूप से वर्णित नियम मानता है कि गोल राशि भुगतान है और जो राशि गोल नहीं है, वह चेंज (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)।"
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "हम अपने मापों में ऐसे अनुमानों का उपयोग नहीं करते, इसके दो कारण हैं। पहला, ये अनुमान ही हैं: आधुनिक वॉलेट इन्हें विफल करने के लिए बने हैं, और वॉलेट सॉफ़्टवेयर बदलने के साथ इनकी त्रुटि दरें समय के साथ बदलती हैं, जो अपने आप में एक रुझान जोड़ देगा। दूसरा, कुछ नियम उत्तर को पहले से मान लेते हैं। जो अध्ययन यह पूछता है कि राशियाँ बिटकॉइन में गोल हैं या डॉलर में, वह ऐसा नियम नहीं अपना सकता जो भुगतान को उसकी गोलाई से चुनता हो; नियम ही नतीजा तय कर देता। इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है, और साफ़ कहता है कि चेंज डॉलर हिस्से को भी और बिटकॉइन हिस्से को भी खिसका सकता है तथा डेटा इसे अलग नहीं कर सकता।"
+   "tr": "हम अपने मापों में ऐसे अनुमानों का उपयोग नहीं करते, इसके दो कारण हैं। पहला, ये अनुमान ही हैं: आधुनिक वॉलेट इन्हें नाकाम करने के उपाय करते हैं, और वॉलेट सॉफ़्टवेयर बदलने के साथ इनकी त्रुटि दरें समय के साथ बदलती हैं, जो अपने आप में एक रुझान जोड़ देगा। दूसरा, कुछ नियम उत्तर को पहले से मान लेते हैं। जो अध्ययन यह पूछता है कि राशियाँ बिटकॉइन में गोल हैं या डॉलर में, वह ऐसा नियम नहीं अपना सकता जो भुगतान को उसकी गोलाई से चुनता हो; नियम ही नतीजा तय कर देता। इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है, और साफ़ कहता है कि चेंज डॉलर में गोल राशि वाले आउटपुट के हिस्से को या बिटकॉइन में गोल राशि वाले आउटपुट के हिस्से को बदल सकता है, और डेटा से चेंज को अलग नहीं किया जा सकता।"
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": "इस चुनाव की कीमत सटीकता है। एक मापा गया हिस्सा आउटपुट का वर्णन करता है, जो भुगतान, चेंज और हस्तांतरण का मिश्रण है, न कि उन राशियों का जो लोग चुकाना चाहते थे। बदले में माप 2013 और 2025 में एक जैसा रहता है, और उसके भीतर किसी की धारणाएँ छिपी नहीं होतीं।"
+   "tr": "इस चुनाव की कीमत सटीकता है। एक मापा गया हिस्सा आउटपुट का वर्णन करता है, जो भुगतान, चेंज और हस्तांतरण का मिश्रण है, न कि उन राशियों का जो लोग चुकाना चाहते थे। बदले में 2013 और 2025 दोनों के लिए माप की परिभाषा एक ही है, और उसके भीतर किसी की धारणाएँ छिपी नहीं होतीं।"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
-   "tr": "मुख्य संख्याएँ अपनी जनसंख्या का नाम बताती हैं, जैसे \"सरल लेनदेन में 100 डॉलर से कम मूल्य के आउटपुट\"।"
+   "tr": "मुख्य संख्याओं के साथ बताया जाता है कि वे किस समूह पर आधारित हैं, जैसे \"सरल लेनदेन में 100 डॉलर से कम मूल्य के आउटपुट\"।"
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "ऊपर की तालिका अध्ययन की प्रकाशित डेटा फ़ाइल <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0) से आती है, जो आउटपुट को UTC दिन, लेनदेन के आकार और डॉलर आकार वर्ग के अनुसार गिनती है। यह स्क्रिप्ट केवल Python की मानक लाइब्रेरी का उपयोग करती है और हर आकार का आउटपुट में हिस्सा, तथा हर आकार के उन आउटपुट का हिस्सा छापती है जो 10,000 sats के ठीक गुणज हैं:"
+   "tr": "ऊपर की तालिका अध्ययन की प्रकाशित डेटा फ़ाइल <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0) से आती है, जो हर UTC दिन के लिए, लेनदेन की संरचना और डॉलर में मूल्य की श्रेणी के अनुसार, आउटपुट की गिनती देती है। यह स्क्रिप्ट केवल Python की मानक लाइब्रेरी का उपयोग करती है और हर संरचनात्मक वर्ग के लिए दो हिस्से छापती है: सभी आउटपुट में उस वर्ग के आउटपुट का हिस्सा, और उस वर्ग के आउटपुट में उन आउटपुट का हिस्सा जिनकी राशि 10,000 sats का ठीक-ठीक गुणज है:"
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
-   "tr": "यह नोट बताता है कि लेनदेन की संरचना किसी ऑन-चेन माप के अर्थ को कैसे सीमित करती है। यह अनुमान नहीं लगाता कि कितने आउटपुट चेंज हैं या कितने लेनदेन भुगतान हैं; चेन यह नहीं बता सकती, और हमने इसका अंदाज़ा लगाने की कोशिश नहीं की है। ऊपर के हिस्से अध्ययन की प्रकाशित तालिका के समुच्चय हैं, जो बात समझाने के लिए दिए गए हैं, नए निष्कर्ष नहीं।"
+   "tr": "यह नोट बताता है कि लेनदेन की संरचना किसी ऑन-चेन माप के अर्थ को कैसे सीमित करती है। यह अनुमान नहीं लगाता कि कितने आउटपुट चेंज हैं या कितने लेनदेन भुगतान हैं; चेन यह नहीं बता सकती, और हमने इसका अंदाज़ा लगाने की कोशिश नहीं की है। ऊपर दिए गए अनुपात अध्ययन की प्रकाशित तालिका के आँकड़ों को जोड़कर निकाले गए हैं; वे बात समझाने के लिए दिए गए हैं, नए निष्कर्ष नहीं।"
   },
   {
    "kind": "text",

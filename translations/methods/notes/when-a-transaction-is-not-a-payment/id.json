@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Mengapa output on-chain bukan pembayaran: kembalian, batching, konsolidasi, transfer ke diri sendiri, dampaknya pada ukuran Bitcoin, dan cara kami menanganinya."
+   "tr": "Mengapa output on-chain bukan pembayaran: kembalian, batching, konsolidasi, transfer ke diri sendiri, distorsi metrik Bitcoin, dan penanganan di studi kami."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Rantai Bitcoin mencatat transaksi dan output, bukan pembayaran. Satu pembayaran dapat menghasilkan dua output, satu transaksi dapat membayar seratus orang, dan banyak transaksi tidak membayar siapa pun. Setiap ukuran yang dibangun dari data on-chain mewarisi kesenjangan ini, sehingga studi kami menulis \"output\" dan \"transaksi\" di tempat yang oleh pihak lain mungkin ditulis \"pembayaran\" atau \"orang\". Catatan ini menjelaskan alasannya, dengan memakai data terbitan studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Apakah ada yang memasang harga dalam bitcoin?</a>."
+   "tr": "Rantai Bitcoin mencatat transaksi dan output, bukan pembayaran. Satu pembayaran dapat menghasilkan dua output, satu transaksi dapat membayar seratus orang, dan banyak transaksi tidak membayar siapa pun. Setiap ukuran yang dibangun dari data on-chain mewarisi kesenjangan ini, sehingga studi kami menulis \"output\" dan \"transaksi\" di tempat yang oleh pihak lain mungkin ditulis \"pembayaran\" atau \"orang\". Catatan ini menjelaskan alasannya, dengan memakai data terbitan studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Apakah ada yang memasang harga dalam bitcoin?]</a>."
   },
   {
    "kind": "attr",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
-   "tr": "<b>Transfer ke diri sendiri.</b> Memindahkan koin antar dompet milik sendiri, ke penyimpanan dingin, atau antar akun pada suatu layanan tampak sama di rantai dengan membayar orang asing."
+   "tr": "<b>Transfer ke diri sendiri.</b> Memindahkan koin antar dompet milik sendiri, ke penyimpanan dingin, atau antar akun pada suatu layanan tampak sama di rantai dengan membayar orang yang tidak dikenal."
   },
   {
    "kind": "text",
@@ -125,12 +125,12 @@
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Kelompok-kelompok itu memang berperilaku berbeda. Dalam tabel yang sama untuk 2025, di semua ukuran dolar, 4,5% output dalam transaksi sederhana adalah kelipatan tepat dari 10.000 sats, dibandingkan 3,8% dalam batch dan 2,7% dalam konsolidasi. Itulah sebabnya studi hanya menyatakan angka utamanya untuk transaksi sederhana dan melaporkan batch serta bentuk lain secara terpisah."
+   "tr": "Kelompok-kelompok itu memang berperilaku berbeda. Dalam tabel yang sama untuk 2025, jika semua kategori nilai dalam dolar digabungkan, 4,5% output dalam transaksi sederhana adalah kelipatan tepat dari 10.000 sats, dibandingkan 3,8% dalam batch dan 2,7% dalam konsolidasi. Itulah sebabnya studi hanya menyatakan angka utamanya untuk transaksi sederhana dan melaporkan batch serta bentuk lain secara terpisah."
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "Bentuk sebuah transaksi adalah kelas struktural, bukan label tentang untuk apa transaksi itu. Transaksi sederhana dapat membawa pembayaran, penarikan, atau transfer ke diri sendiri. Sebuah batch dapat berasal dari bursa, pemroses pembayaran, atau layanan kustodian mana pun. Bentuk mempersempit campuran. Bentuk tidak mengidentifikasi tujuan."
+   "tr": "Bentuk sebuah transaksi adalah kelas struktural, bukan label yang menyatakan jenis aktivitas yang sebenarnya terjadi. Transaksi sederhana dapat membawa pembayaran, penarikan, atau transfer ke diri sendiri. Sebuah batch dapat berasal dari bursa, pemroses pembayaran, atau layanan kustodian mana pun. Pengelompokan berdasarkan bentuk mempersempit campuran aktivitas dalam tiap kelompok. Bentuk tidak mengidentifikasi tujuan transaksi mana pun."
   },
   {
    "kind": "text",
@@ -140,17 +140,17 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "Karya analisis rantai sudah lama memakai aturan praktis untuk menebak output mana yang merupakan kembalian. Salah satu studi paling awal tentang pembayaran Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn dan kolega (2013)</a>, memakai aturan yang didasarkan pada alamat yang belum pernah terlihat sebelumnya. Aturan lain yang banyak dijelaskan mengasumsikan bahwa jumlah bulat adalah pembayaran dan jumlah yang janggal adalah kembalian (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+   "tr": "Karya analisis rantai sudah lama memakai aturan praktis untuk menebak output mana yang merupakan kembalian. Salah satu studi paling awal tentang pembayaran Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn dan kolega (2013)</a>, memakai aturan yang didasarkan pada alamat yang belum pernah terlihat sebelumnya. Aturan lain yang banyak dijelaskan mengasumsikan bahwa jumlah bulat adalah pembayaran dan jumlah yang tidak bulat adalah kembalian (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Kami tidak memakai tebakan semacam itu dalam ukuran kami, karena dua alasan. Pertama, itu hanyalah tebakan: dompet modern berupaya menggagalkannya, dan tingkat kesalahannya berubah seiring waktu ketika perangkat lunak dompet berubah, yang akan menimbulkan tren tersendiri. Kedua, sebagian aturan sudah mengandaikan jawabannya. Studi yang menanyakan apakah jumlah bulat dalam bitcoin atau dalam dolar tidak dapat memakai aturan yang memilih pembayaran berdasarkan kebulatannya; aturan itulah yang akan menentukan hasilnya. Maka studi menghitung setiap output, termasuk kembalian, dan menyatakan dengan jelas bahwa kembalian dapat menggeser porsi dolar maupun porsi bitcoin dan bahwa data tidak dapat memisahkannya."
+   "tr": "Kami tidak memakai tebakan semacam itu dalam ukuran kami, karena dua alasan. Pertama, itu hanyalah tebakan: dompet modern berupaya menggagalkannya, dan tingkat kesalahannya berubah seiring waktu ketika perangkat lunak dompet berubah, yang akan menimbulkan tren tersendiri. Kedua, sebagian aturan sudah mengandaikan jawabannya. Studi yang menanyakan apakah jumlah bulat dalam bitcoin atau dalam dolar tidak dapat memakai aturan yang memilih pembayaran berdasarkan kebulatannya; aturan itulah yang akan menentukan hasilnya. Maka studi menghitung setiap output, termasuk kembalian, dan menyatakan dengan jelas bahwa kembalian dapat menggeser proporsi output yang jumlahnya bulat dalam dolar atau proporsi output yang jumlahnya bulat dalam bitcoin, dan bahwa data tidak dapat memisahkan output kembalian dari output lainnya."
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": "Pilihan ini mengorbankan presisi. Porsi yang terukur menggambarkan output, campuran pembayaran, kembalian, dan transfer, bukan jumlah yang dimaksudkan orang untuk dibayarkan. Sebagai gantinya, ukuran itu sama pada 2013 dan 2025, dan tidak ada asumsi siapa pun yang tersembunyi di dalamnya."
+   "tr": "Pilihan ini mengorbankan presisi. Porsi yang terukur menggambarkan output, campuran pembayaran, kembalian, dan transfer, bukan jumlah yang dimaksudkan orang untuk dibayarkan. Sebagai gantinya, cara pengukurannya sama untuk data 2013 dan 2025, dan tidak ada asumsi siapa pun yang tersembunyi di dalamnya."
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "Tabel di atas berasal dari berkas data terbitan studi, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), yang menghitung output per hari UTC, bentuk transaksi, dan kelas ukuran dolar. Skrip ini hanya memakai pustaka standar Python dan mencetak porsi output tiap bentuk, serta porsi output tiap bentuk yang merupakan kelipatan tepat dari 10.000 sats:"
+   "tr": "Tabel di atas berasal dari berkas data terbitan studi, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), yang menghitung output per hari UTC, bentuk transaksi, dan kategori nilai dalam dolar. Skrip ini hanya memakai pustaka standar Python dan mencetak, untuk setiap bentuk transaksi, dua proporsi: proporsi seluruh output yang berasal dari transaksi berbentuk itu, dan proporsi di antara output berbentuk itu yang merupakan kelipatan tepat dari 10.000 sats:"
   },
   {
    "kind": "text",

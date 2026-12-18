@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Warum Outputs keine Zahlungen sind: Wechselgeld, Batching, Konsolidierung, Eigentransfers, ihre Verzerrung von Bitcoin-Messgrößen und unser Umgang damit."
+   "tr": "Warum On-Chain-Outputs keine Zahlungen sind: Wechselgeld, Batching, Konsolidierung, Eigentransfers, Verzerrung von Messgrößen und der Umgang unserer Studien."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Die Bitcoin-Chain zeichnet Transaktionen und Outputs auf, keine Zahlungen. Eine Zahlung kann zwei Outputs erzeugen, eine Transaktion kann hundert Personen bezahlen, und viele Transaktionen bezahlen niemanden. Jede aus On-Chain-Daten gebildete Messgröße erbt diese Lücke. Deshalb sprechen unsere Studien von „Outputs“ und „Transaktionen“, wo andere vielleicht „Zahlungen“ oder „Personen“ sagen würden. Diese Notiz erklärt, warum, anhand der veröffentlichten Daten unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Preist jemand in Bitcoin?</a>."
+   "tr": "Die Bitcoin-Blockchain zeichnet Transaktionen und Outputs auf, keine Zahlungen. Eine Zahlung kann zwei Outputs erzeugen, eine Transaktion kann hundert Personen bezahlen, und viele Transaktionen bezahlen niemanden. Jede aus On-Chain-Daten gebildete Messgröße erbt diese Lücke. Deshalb sprechen unsere Studien von „Outputs“ und „Transaktionen“, wo andere vielleicht „Zahlungen“ oder „Personen“ sagen würden. Diese Notiz erklärt, warum, anhand der veröffentlichten Daten unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Legt jemand Preise in Bitcoin fest?]</a>."
   },
   {
    "kind": "attr",
@@ -40,22 +40,22 @@
   {
    "kind": "text",
    "en": "What the chain actually records",
-   "tr": "Was die Chain tatsächlich aufzeichnet"
+   "tr": "Was die Blockchain tatsächlich aufzeichnet"
   },
   {
    "kind": "text",
    "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
-   "tr": "Eine Bitcoin-Transaktion gibt frühere Outputs aus (ihre Inputs) und erzeugt neue. Jeder Output ist ein Bitcoin-Betrag, der an eine Ausgabebedingung gebunden ist, meist an einen Schlüssel. Mehr weiß die Chain nicht. Sie zeichnet nicht auf, wer die Transaktion gesendet hat, wer jeden Output erhalten hat, warum sie gesendet wurde oder ob Waren oder Dienstleistungen den Besitzer gewechselt haben."
+   "tr": "Eine Bitcoin-Transaktion gibt frühere Outputs aus (ihre Inputs) und erzeugt neue. Jeder Output ist ein Bitcoin-Betrag, der an eine Ausgabebedingung gebunden ist, meist an einen Schlüssel. Mehr weiß die Blockchain nicht. Sie zeichnet nicht auf, wer die Transaktion gesendet hat, wer den jeweiligen Output erhalten hat, warum sie gesendet wurde oder ob dabei Waren den Besitzer gewechselt haben oder Dienstleistungen erbracht wurden."
   },
   {
    "kind": "text",
    "en": "Four ordinary patterns break the link between an output and a payment:",
-   "tr": "Vier gewöhnliche Muster trennen einen Output von einer Zahlung:"
+   "tr": "Bei vier gewöhnlichen Mustern lassen sich Outputs und Zahlungen nicht eins zu eins einander zuordnen:"
   },
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>Wechselgeld.</b> Inputs werden ganz ausgegeben. Um 30.000 sats aus einer Coin mit 100.000 sats zu zahlen, erzeugt eine Wallet zwei Outputs: 30.000 an den Empfänger und den Rest, abzüglich der Gebühr, zurück an sich selbst. Beabsichtigt sein mag eine einzige Zahlung, doch die Chain zeichnet zwei Outputs auf und kann nicht erkennen, welcher davon, wenn überhaupt, eine Zahlung darstellt."
+   "tr": "<b>Wechselgeld.</b> Inputs werden ganz ausgegeben. Um 30.000 sats aus einer Coin mit 100.000 sats zu zahlen, erzeugt eine Wallet zwei Outputs: 30.000 an den Empfänger und den Rest, abzüglich der Gebühr, zurück an sich selbst. Beabsichtigt sein mag eine einzige Zahlung, doch die Blockchain zeichnet zwei Outputs auf und kann nicht erkennen, welcher davon, wenn überhaupt, eine Zahlung darstellt."
   },
   {
    "kind": "text",
@@ -70,12 +70,12 @@
   {
    "kind": "text",
    "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
-   "tr": "<b>Eigentransfers.</b> Coins zwischen den eigenen Wallets, in die Cold Storage oder zwischen Konten bei einem Dienst zu verschieben, sieht auf der Chain genauso aus wie die Zahlung an einen Fremden."
+   "tr": "<b>Eigentransfers.</b> Coins zwischen den eigenen Wallets, in die Cold Storage oder zwischen Konten bei einem Dienst zu verschieben, sieht auf der Blockchain genauso aus wie die Zahlung an einen Fremden."
   },
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "Und manche Zahlungen finden gar nicht auf der Chain statt: Zahlungen über Lightning oder innerhalb von Verwahrkonten sind nur über die Transaktionen sichtbar, die sie finanzieren oder abwickeln."
+   "tr": "Und manche Zahlungen finden gar nicht auf der Blockchain statt: Zahlungen über Lightning oder innerhalb von Verwahrkonten sind nur über die Transaktionen sichtbar, mit denen die Mittel dafür bereitgestellt oder die Zahlungen endgültig abgewickelt werden."
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "Die Mischung dieser Muster ist nicht konstant. Die Tagestabelle jener Studie ordnet jeden berücksichtigten Output (1.000 sats oder mehr, kein Datenträger-Output, nicht in einer Coinbase-Transaktion) nach der Form seiner Transaktion ein: <b>einfach</b> (ein oder zwei Outputs, keine Konsolidierung), <b>Batch</b> (zehn oder mehr Outputs), <b>Konsolidierung</b> (ein Output aus drei oder mehr Inputs) und <b>sonstige</b>. Summiert man diese veröffentlichte Tabelle nach Jahren:"
+   "tr": "Die Mischung dieser Muster ist nicht konstant. Die Tagestabelle jener Studie ordnet jeden Output, der die Auswahlkriterien erfüllt (mindestens 1.000 sats, kein zur Aufnahme von Daten bestimmter Output, nicht Teil einer Coinbase-Transaktion), nach der Form seiner Transaktion einer Kategorie zu: <b>einfach</b> (ein oder zwei Outputs, keine Konsolidierung), <b>Batch</b> (zehn oder mehr Outputs), <b>Konsolidierung</b> (ein Output aus drei oder mehr Inputs) und <b>sonstige</b>. Summiert man diese veröffentlichte Tabelle nach Jahren:"
   },
   {
    "kind": "text",
@@ -120,17 +120,17 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "Der Anteil der Outputs in Transaktionen mit Batch-Form stieg von 16 % im Jahr 2013 auf 42 % im Jahr 2021 und fiel dann bis 2025 auf 30 %. Jede Messgröße, die über alle Outputs gemittelt wird, vermischt diese Gruppen. Sie kann sich daher ändern, weil sich die Mischung geändert hat, auch wenn sich innerhalb keiner Gruppe etwas geändert hat. Ein Anstieg bei „Outputs mit runden Dollarbeträgen“ könnte bedeuten, dass mehr Menschen Dollarbeträge wählen, oder schlicht, dass mehr Auszahlungen von Dollarbeträgen gebündelt wurden."
+   "tr": "Der Anteil der Outputs in Transaktionen mit Batch-Form stieg von 16 % im Jahr 2013 auf 42 % im Jahr 2021 und fiel dann auf 30 % im Jahr 2025. Jede Messgröße, die über alle Outputs gemittelt wird, vermischt diese Gruppen. Sie kann sich daher ändern, weil sich die Mischung geändert hat, auch wenn sich innerhalb keiner Gruppe etwas geändert hat. Ein Anstieg bei „Outputs mit rundem Dollar-Gegenwert“ könnte bedeuten, dass mehr Menschen Beträge in Dollar wählen, oder schlicht, dass mehr Bitcoin-Auszahlungen mit solchen Dollar-Gegenwerten gebündelt wurden."
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Die Gruppen verhalten sich tatsächlich unterschiedlich. In derselben Tabelle waren für 2025, über alle Dollar-Größenklassen hinweg, 4,5 % der Outputs in einfachen Transaktionen exakte Vielfache von 10.000 sats, gegenüber 3,8 % in Batches und 2,7 % in Konsolidierungen. Deshalb nennt die Studie ihre Hauptzahlen nur für einfache Transaktionen und berichtet Batches und andere Formen getrennt."
+   "tr": "Die Gruppen verhalten sich tatsächlich unterschiedlich. In derselben Tabelle waren für 2025, über alle Dollar-Größenklassen hinweg, 4,5 % der Outputs in einfachen Transaktionen exakte Vielfache von 10.000 sats, gegenüber 3,8 % in Batches und 2,7 % in Konsolidierungen. Deshalb nennt die Studie ihre Hauptzahlen nur für einfache Transaktionen und weist die Zahlen für Batches und andere Transaktionsformen getrennt aus."
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "Die Form einer Transaktion ist eine strukturelle Klasse, kein Etikett dafür, was sie war. Eine einfache Transaktion kann eine Zahlung, eine Auszahlung oder einen Eigentransfer enthalten. Ein Batch kann von jeder Börse, jedem Zahlungsdienstleister oder jedem Verwahrdienst stammen. Die Form grenzt die Mischung ein. Sie bestimmt nicht den Zweck."
+   "tr": "Die Form einer Transaktion bezeichnet eine strukturelle Klasse, nicht die Art des zugrunde liegenden Vorgangs. Eine einfache Transaktion kann eine Zahlung, eine Auszahlung oder einen Eigentransfer enthalten. Ein Batch kann von jeder Börse, jedem Zahlungsdienstleister oder jedem Verwahrdienst stammen. Die Form grenzt die mögliche Zusammensetzung der Gruppe ein. Den Zweck der einzelnen Transaktion lässt sie aber nicht erkennen."
   },
   {
    "kind": "text",
@@ -140,17 +140,17 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "Die Chain-Analyse nutzt seit Langem Faustregeln, um zu erraten, welcher Output das Wechselgeld ist. Eine der frühesten Studien zu Bitcoin-Zahlungen, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn und Kollegen (2013)</a>, verwendete eine Regel, die auf noch nie zuvor gesehenen Adressen beruhte. Eine weitere, vielfach beschriebene Regel nimmt an, dass der runde Betrag die Zahlung und der krumme Betrag das Wechselgeld ist (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+   "tr": "Die Blockchain-Analyse nutzt seit Langem Faustregeln, um zu erraten, welcher Output das Wechselgeld ist. Eine der frühesten Studien zu Bitcoin-Zahlungen, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn und Kollegen (2013)</a>, verwendete eine Regel, die auf noch nie zuvor gesehenen Adressen beruhte. Eine weitere, vielfach beschriebene Regel nimmt an, dass der runde Betrag die Zahlung und der krumme Betrag das Wechselgeld ist (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Wir verwenden solche Vermutungen in unseren Messgrößen nicht, aus zwei Gründen. Erstens sind es Vermutungen: Moderne Wallets arbeiten darauf hin, sie zu vereiteln, und ihre Fehlerraten ändern sich im Lauf der Zeit mit der Wallet-Software, was einen eigenen Trend einführen würde. Zweitens setzen manche von ihnen die Antwort voraus. Eine Studie, die fragt, ob Beträge in Bitcoin oder in Dollar rund sind, kann keine Regel verwenden, die die Zahlung anhand ihrer Rundheit auswählt; die Regel würde das Ergebnis bestimmen. Deshalb zählt die Studie jeden Output, Wechselgeld eingeschlossen, und sagt klar, dass Wechselgeld sowohl den Dollaranteil als auch den Bitcoin-Anteil verschieben kann und dass die Daten dies nicht trennen können."
+   "tr": "Wir verwenden solche Vermutungen in unseren Messgrößen nicht, aus zwei Gründen. Erstens sind es Vermutungen: Moderne Wallets arbeiten darauf hin, sie zu vereiteln, und ihre Fehlerraten ändern sich im Lauf der Zeit mit der Wallet-Software, was einen eigenen Trend einführen würde. Zweitens setzen manche von ihnen die Antwort voraus. Eine Studie, die fragt, ob Beträge in Bitcoin oder in Dollar rund sind, kann keine Regel verwenden, die die Zahlung anhand ihrer Rundheit auswählt; die Regel würde das Ergebnis bestimmen. Deshalb zählt die Studie jeden Output, Wechselgeld eingeschlossen, und sagt klar, dass Wechselgeld den Dollaranteil oder den Bitcoin-Anteil verschieben kann und sich anhand der Daten nicht von anderen Outputs unterscheiden lässt."
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": "Diese Entscheidung kostet Genauigkeit. Ein gemessener Anteil beschreibt Outputs, eine Mischung aus Zahlungen, Wechselgeld und Transfers, nicht die Beträge, die Menschen zahlen wollten. Dafür ist die Messgröße 2013 und 2025 dieselbe, und die Annahmen niemandes sind in ihr verborgen."
+   "tr": "Diese Entscheidung geht auf Kosten der Genauigkeit. Ein gemessener Anteil beschreibt Outputs, eine Mischung aus Zahlungen, Wechselgeld und Transfers, nicht die Beträge, die Menschen zahlen wollten. Dafür ist die Messgröße 2013 und 2025 dieselbe, und die Annahmen niemandes sind in ihr verborgen."
   },
   {
    "kind": "text",
@@ -160,7 +160,7 @@
   {
    "kind": "text",
    "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
-   "tr": "Wir schreiben <b>Outputs</b> und <b>Transaktionen</b>, nie „Zahlungen“ oder „Personen“, es sei denn, die Evidenz geht weiter als die Chain."
+   "tr": "Wir schreiben <b>Outputs</b> und <b>Transaktionen</b>, nie „Zahlungen“ oder „Personen“, es sei denn, die Belege gehen über das hinaus, was die Blockchain erfasst."
   },
   {
    "kind": "text",
@@ -170,7 +170,7 @@
   {
    "kind": "text",
    "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
-   "tr": "Der Abschnitt „Was sie nicht zeigt“ jeder Studie nennt, was die Chain nicht beobachten kann, einschließlich Wechselgeld und Off-Chain-Zahlungen, wo sie von Bedeutung sind."
+   "tr": "Der Abschnitt „Was sie nicht zeigt“ jeder Studie nennt, was die Blockchain nicht beobachten kann, einschließlich Wechselgeld und Off-Chain-Zahlungen, wo sie von Bedeutung sind."
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
-   "tr": "Die Notiz beschreibt, wie die Struktur von Transaktionen begrenzt, was eine On-Chain-Messgröße bedeuten kann. Sie schätzt nicht, wie viele Outputs Wechselgeld sind oder wie viele Transaktionen Zahlungen sind; die Chain kann das nicht sagen, und wir haben nicht versucht, es zu erraten. Die obigen Anteile sind Aggregate der veröffentlichten Tabelle der Studie, zur Veranschaulichung angegeben, keine neuen Befunde."
+   "tr": "Die Notiz beschreibt, wie die Struktur von Transaktionen begrenzt, was eine On-Chain-Messgröße bedeuten kann. Sie schätzt nicht, wie viele Outputs Wechselgeld sind oder wie viele Transaktionen Zahlungen sind; die Blockchain kann das nicht sagen, und wir haben nicht versucht, es zu erraten. Die obigen Anteile sind Aggregate der veröffentlichten Tabelle der Studie, zur Veranschaulichung angegeben, keine neuen Befunde."
   },
   {
    "kind": "text",
@@ -255,7 +255,7 @@
   {
    "kind": "text",
    "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
-   "tr": "Mit jeder Publikation im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+   "tr": "Zusammen mit allen Publikationen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
   },
   {
    "kind": "text",

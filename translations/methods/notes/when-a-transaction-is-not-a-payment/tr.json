@@ -5,12 +5,12 @@
   {
    "kind": "title",
    "en": "When a transaction is not a payment",
-   "tr": "İşlem ne zaman ödeme değildir"
+   "tr": "Bir işlemin ödeme olmadığı durumlar"
   },
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Çıktılar neden ödeme değildir: para üstü, toplu işlem, birleştirme ve kendine aktarım Bitcoin ölçümlerini nasıl bozar ve çalışmalarımız bunları nasıl ele alır."
+   "tr": "Zincirdeki çıktılar neden ödeme değildir: para üstü, toplu ödeme, birleştirme, kendine aktarım; Bitcoin ölçümlerini bozmaları ve çalışmalarımızın yaklaşımı."
   },
   {
    "kind": "text",
@@ -20,12 +20,12 @@
   {
    "kind": "text",
    "en": "When a transaction is not a payment",
-   "tr": "İşlem ne zaman ödeme değildir"
+   "tr": "Bir işlemin ödeme olmadığı durumlar"
   },
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Bitcoin zinciri ödemeleri değil, işlemleri ve çıktıları kaydeder. Tek bir ödeme iki çıktı oluşturabilir, tek bir işlem yüz kişiye ödeme yapabilir ve birçok işlem hiç kimseye ödeme yapmaz. Zincir üzerindeki verilerden üretilen her ölçüm bu boşluğu devralır; bu yüzden çalışmalarımız, başkalarının \"ödeme\" ya da \"kişi\" diyebileceği yerde \"çıktı\" ve \"işlem\" der. Bu not, nedenini <a href=\"/research/does-anyone-price-in-bitcoin/\">Bitcoin cinsinden fiyatlama yapan var mı?</a> çalışmamızın yayımlanmış verilerini kullanarak açıklar."
+   "tr": "Bitcoin zinciri ödemeleri değil, işlemleri ve çıktıları kaydeder. Tek bir ödeme iki çıktı oluşturabilir, tek bir işlem yüz kişiye ödeme yapabilir ve birçok işlem hiç kimseye ödeme yapmaz. Zincir üzerindeki verilerden üretilen her ölçüm bu boşluğu devralır; bu yüzden çalışmalarımız, başkalarının \"ödeme\" ya da \"kişi\" diyebileceği yerde \"çıktı\" ve \"işlem\" der. Bu not, nedenini <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Bitcoin cinsinden fiyatlama yapan var mı?]</a> çalışmamızın yayımlanmış verilerini kullanarak açıklar."
   },
   {
    "kind": "attr",
@@ -55,12 +55,12 @@
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>Para üstü.</b> Girdiler bütün olarak harcanır. 100.000 sat'lık bir coin'den 30.000 sat ödemek için bir cüzdan iki çıktı oluşturur: alıcıya 30.000 ve kalanı, ücret düşüldükten sonra, kendisine geri. Amaçlanan tek bir ödeme olabilir, ancak zincir iki çıktı kaydeder ve bunlardan hangisinin, eğer biri ise, bir ödemeyi temsil ettiğini belirleyemez."
+   "tr": "<b>Para üstü.</b> Girdiler bütün olarak harcanır. 100.000 sats değerindeki bir coin'den 30.000 sats ödemek için bir cüzdan iki çıktı oluşturur: alıcıya 30.000 ve kalanı, ücret düşüldükten sonra, kendisine geri. Amaçlanan tek bir ödeme olabilir, ancak zincir iki çıktı kaydeder ve bu çıktılardan herhangi birinin ödemeyi temsil edip etmediğini, ediyorsa hangisinin temsil ettiğini belirleyemez."
   },
   {
    "kind": "text",
    "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
-   "tr": "<b>Toplu işlem.</b> Birçok müşteriye aynı anda ödeme yapan bir hizmet, örneğin para çekme taleplerini işleyen bir hizmet, ücretten tasarruf etmek için tek bir işleme düzinelerce ya da yüzlerce çıktı koyabilir. Tek işlem, çok sayıda ödeme ve genellikle bir de para üstü çıktısı."
+   "tr": "<b>Ödemelerin toplu işlenmesi.</b> Birçok müşteriye aynı anda ödeme yapan bir hizmet, örneğin para çekmeleri işleyen bir hizmet, ücretten tasarruf etmek için tek bir işleme düzinelerce ya da yüzlerce çıktı koyabilir. Tek işlem, çok sayıda ödeme ve genellikle bir de para üstü çıktısı."
   },
   {
    "kind": "text",
@@ -70,12 +70,12 @@
   {
    "kind": "text",
    "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
-   "tr": "<b>Kendine aktarımlar.</b> Coin'leri kişinin kendi cüzdanları arasında, soğuk depolamaya veya bir hizmetteki hesaplar arasında taşımak, zincir üzerinde bir yabancıya ödeme yapmakla aynı görünür."
+   "tr": "<b>Kendine aktarımlar.</b> Coin'leri kişinin kendi cüzdanları arasında, soğuk depolamaya veya bir hizmetteki hesaplar arasında taşımak, zincir üzerinde kişinin tanımadığı birine ödeme yapmasıyla aynı görünür."
   },
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "Bazı ödemeler ise hiç zincir üzerinde değildir: Lightning üzerinden ya da saklama hesaplarının içinde yapılan ödemeler yalnızca onları fonlayan veya sonuçlandıran işlemler aracılığıyla görünür."
+   "tr": "Bazı ödemeler ise hiç zincir üzerinde değildir: Lightning üzerinden ya da saklama hesaplarının içinde yapılan ödemeler yalnızca bu ödemeleri fonlayan veya bunlara ilişkin hesaplaşmayı sağlayan işlemler aracılığıyla görünür."
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "Bu örüntülerin karışımı sabit değildir. O çalışmanın günlük tablosu, uygun her çıktıyı (1.000 sat veya daha fazla, veri taşıyıcı çıktı olmayan ve coinbase işleminde bulunmayan) işleminin biçimine göre sınıflandırır: <b>basit</b> (bir veya iki çıktı, birleştirme değil), <b>toplu</b> (on veya daha fazla çıktı), <b>birleştirme</b> (üç veya daha fazla girdiden tek çıktı) ve <b>diğer</b>. Yayımlanmış bu tabloyu yıllara göre toplarsak:"
+   "tr": "Bu örüntülerin karışımı sabit değildir. O çalışmanın günlük tablosu, uygun her çıktıyı (1.000 sats veya daha fazla, veri taşıyıcı çıktı olmayan ve coinbase işleminde bulunmayan) işleminin biçimine göre sınıflandırır: <b>basit</b> (bir veya iki çıktı, birleştirme değil), <b>toplu</b> (on veya daha fazla çıktı), <b>birleştirme</b> (üç veya daha fazla girdiden tek çıktı) ve <b>diğer</b>. Yayımlanmış bu tabloyu yıllara göre toplarsak:"
   },
   {
    "kind": "text",
@@ -120,17 +120,17 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "Toplu biçimli işlemlerdeki çıktıların payı 2013'te %16'dan 2021'de %42'ye yükseldi, ardından 2025'te %30'a geriledi. Tüm çıktılar üzerinden ortalaması alınan her ölçüm bu grupları karıştırır; bu nedenle hiçbir grubun içinde bir şey değişmemiş olsa bile, karışım değiştiği için değişebilir. \"Yuvarlak dolar tutarlı çıktılar\"daki bir artış, dolar tutarlarını seçen daha fazla kişi anlamına gelebilir ya da yalnızca dolar tutarlı daha fazla toplu para çekme işlemi anlamına gelebilir."
+   "tr": "Toplu biçimli işlemlerdeki çıktıların payı 2013'te %16'dan 2021'de %42'ye yükseldi, ardından 2025'te %30'a geriledi. Tüm çıktılar üzerinden ortalaması alınan her ölçüm bu grupları karıştırır; bu nedenle hiçbir grubun içinde bir şey değişmemiş olsa bile, karışım değiştiği için değişebilir. \"Yuvarlak dolar tutarlı çıktılar\"daki bir artış, dolar tutarlarını seçen daha fazla kişi anlamına gelebilir ya da yalnızca dolar tutarları için toplu yapılan daha fazla para çekme anlamına gelebilir."
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Gruplar gerçekten farklı davranır. 2025 için aynı tabloda, tüm dolar büyüklükleri birlikte alındığında, basit işlemlerdeki çıktıların %4,5'i 10.000 sat'ın tam katıydı; toplu işlemlerde bu oran %3,8, birleştirmelerde %2,7 idi. Çalışmanın ana sayılarını yalnızca basit işlemler için vermesinin ve toplu işlemleri ile diğer biçimleri ayrı bildirmesinin nedeni budur."
+   "tr": "Gruplar gerçekten farklı davranır. 2025 için aynı tabloda, dolar cinsinden tüm büyüklük sınıfları birlikte alındığında, basit işlemlerdeki çıktıların %4,5'i 10.000 sats tutarının tam katıydı; toplu işlemlerde bu oran %3,8, birleştirmelerde %2,7 idi. Çalışmanın ana sayılarını yalnızca basit işlemler için vermesinin ve toplu işlemleri ile diğer biçimleri ayrı bildirmesinin nedeni budur."
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "Bir işlemin biçimi yapısal bir sınıftır, işlemin ne olduğunu gösteren bir etiket değildir. Basit bir işlem bir ödeme, bir para çekme ya da bir kendine aktarım taşıyabilir. Toplu bir işlem herhangi bir borsadan, ödeme işlemcisinden veya saklama hizmetinden gelebilir. Biçim karışımı daraltır. Amacı belirlemez."
+   "tr": "Bir işlemin biçimi yapısal bir sınıftır, işlemin ne olduğunu gösteren bir etiket değildir. Basit bir işlem bir ödeme, bir para çekme ya da bir kendine aktarım taşıyabilir. Toplu bir işlem herhangi bir borsadan, ödeme işlemcisinden veya saklama hizmetinden gelebilir. İşlemleri biçime göre gruplamak, bir arada değerlendirilen işlemlerin çeşitliliğini azaltır. Ancak amacı belirlemez."
   },
   {
    "kind": "text",
@@ -140,17 +140,17 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "Zincir analizi çalışmaları, hangi çıktının para üstü olduğunu tahmin etmek için uzun süredir pratik kurallar kullanır. Bitcoin ödemeleri üzerine ilk çalışmalardan biri olan <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn ve ark. (2013)</a>, daha önce hiç görülmemiş adreslere dayanan bir kural kullandı. Yaygın biçimde anlatılan bir diğer kural, yuvarlak tutarın ödeme, tuhaf tutarın para üstü olduğunu varsayar (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+   "tr": "Zincir analizi çalışmaları, hangi çıktının para üstü olduğunu tahmin etmek için uzun süredir pratik kurallar kullanır. Bitcoin ödemeleri üzerine ilk çalışmalardan biri olan <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn ve ark. (2013)</a>, daha önce hiç görülmemiş adreslere dayanan bir kural kullandı. Yaygın biçimde anlatılan bir diğer kural, yuvarlak tutarın ödeme, yuvarlak olmayan tutarın para üstü olduğunu varsayar (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Ölçümlerimizde bu tür tahminleri kullanmıyoruz; iki nedenimiz var. Birincisi, bunlar tahmindir: modern cüzdanlar onları boşa çıkarmak için çalışır ve hata oranları cüzdan yazılımı değiştikçe zaman içinde değişir; bu da başlı başına bir eğilim ekler. İkincisi, bazıları cevabı baştan varsayar. Tutarların bitcoin cinsinden mi yoksa dolar cinsinden mi yuvarlak olduğunu soran bir çalışma, ödemeyi yuvarlaklığına göre seçen bir kural kullanamaz; sonuca kural karar vermiş olurdu. Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını da bitcoin payını da kaydırabileceğini, verilerin bunu ayıramadığını açıkça belirtir."
+   "tr": "Ölçümlerimizde bu tür tahminleri kullanmıyoruz; iki nedenimiz var. Birincisi, bunlar tahmindir: modern cüzdanlar onları boşa çıkarmak için çalışır ve hata oranları cüzdan yazılımı değiştikçe zaman içinde değişir; bu kuralları kullansaydık, bu da başlı başına bir eğilim getirirdi. İkincisi, bazıları cevabı baştan varsayar. Tutarların bitcoin cinsinden mi yoksa dolar cinsinden mi yuvarlak olduğunu soran bir çalışma, ödemeyi yuvarlaklığına göre seçen bir kural kullanamaz; sonuca kural karar vermiş olurdu. Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını da bitcoin payını da kaydırabileceğini, verilerin para üstünü ayıramadığını açıkça belirtir."
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": "Bu tercih hassasiyetten ödün verir. Ölçülen bir pay, insanların ödemek istediği tutarları değil, ödemelerden, para üstünden ve aktarımlardan oluşan bir karışım olan çıktıları tanımlar. Karşılığında ölçüm 2013'te ve 2025'te aynıdır ve içinde kimsenin varsayımı gizlenmez."
+   "tr": "Bu tercih hassasiyetten ödün verir. Ölçülen bir pay, insanların ödemek istediği tutarları değil, ödemelerden, para üstünden ve aktarımlardan oluşan bir karışım olan çıktıları tanımlar. Karşılığında ölçüm 2013'te ve 2025'te aynı biçimde tanımlanır ve içinde kimsenin varsayımı gizlenmez."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
-   "tr": "Ana sayılar kendi popülasyonunu belirtir, örneğin \"basit işlemlerde 100 doların altındaki değere sahip çıktılar\"."
+   "tr": "Ana sayılar, hangi çıktı grubunu kapsadıklarını belirtir, örneğin \"basit işlemlerde 100 doların altındaki değere sahip çıktılar\"."
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "Yukarıdaki tablo, çalışmanın yayımlanmış veri dosyasından gelir: <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0). Bu dosya çıktıları UTC günü, işlem biçimi ve dolar büyüklüğü sınıfı başına sayar. Aşağıdaki betik yalnızca Python'un standart kütüphanesini kullanır ve her biçimin çıktılar içindeki payını ve her biçimin çıktıları içinde 10.000 sat'ın tam katı olanların payını yazdırır:"
+   "tr": "Yukarıdaki tablo, çalışmanın yayımlanmış veri dosyasından gelir: <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0). Bu dosya çıktıları UTC günü, işlem biçimi ve dolar cinsinden tutar aralığının her bir birleşimi için sayar. Aşağıdaki betik yalnızca Python'un standart kütüphanesini kullanır ve her biçimin çıktılar içindeki payını ve her biçimin çıktıları içinde 10.000 sats tutarının tam katı olanların payını yazdırır:"
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
-   "tr": "Not, işlem yapısının bir zincir üzerindeki ölçümün neyi ifade edebileceğini nasıl sınırladığını anlatır. Kaç çıktının para üstü olduğunu ya da kaç işlemin ödeme olduğunu tahmin etmez; zincir bunu söyleyemez ve biz tahmin etmeye çalışmadık. Yukarıdaki paylar, çalışmanın yayımlanmış tablosunun toplamlarıdır; konuyu açıklamak için verilmiştir, yeni bulgu değildir."
+   "tr": "Not, işlem yapısının bir zincir üzerindeki ölçümün neyi ifade edebileceğini nasıl sınırladığını anlatır. Kaç çıktının para üstü olduğunu ya da kaç işlemin ödeme olduğunu tahmin etmez; zincir bunu söyleyemez ve biz tahmin etmeye çalışmadık. Yukarıdaki paylar, çalışmanın yayımlanmış tablosundaki verilerin toplulaştırılmasıyla elde edilmiştir; konuyu açıklamak için verilmiştir, yeni bulgu değildir."
   },
   {
    "kind": "text",
@@ -265,7 +265,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
-   "tr": "The Economic Node (2026). When a transaction is not a payment [İşlem ne zaman ödeme değildir]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+   "tr": "The Economic Node (2026). When a transaction is not a payment [Bir işlemin ödeme olmadığı durumlar]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ]
 }
