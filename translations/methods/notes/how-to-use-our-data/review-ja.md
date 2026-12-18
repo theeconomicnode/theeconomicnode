@@ -1,19 +1,26 @@
 # Translation review: /ja/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8b34ab9617dff30bddd6f2935dfc39d111e981559819dcd12b628560b8f3dfba`; 8908 tokens in, 2912 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `e7ddde1943e3a2279950c977d82aace3817de801800a214381cbe3559f6cada2`; 8926 tokens in, 4077 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish the absence of a result-type label from the absence of a reported result, and to make clear that the counting rule uses exact divisibility rather than rounding the amounts.
+Only after the fixes below. The Japanese should make clear that readers can investigate their own questions, avoid adding specificity to the study’s decision rules, and state explicitly which payments the table cannot observe.
 
 ## Findings
 
-- **F1** (major, segment 7): 「結果の種類も持たず」 reads as though the note has no kinds of results. The English makes a separate point: the note is not assigned a result type.  
-  Proposed fix: 結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えられません。
-- **F2** (major, segment 18): 「その最大の切りのよい単位で」 does not clearly say how the unit is chosen. A reader could take it as an instruction to round the amount rather than to count the output in the largest denomination of which its amount is already an exact multiple.  
-  Proposed fix: 各出力は、その金額がちょうど整数倍になる単位のうち、最も大きい単位に対応する列に一度だけ計上されます。
+- **F1** (major, segment 2): 「自分の問いを試せます」 sounds like testing the question itself. The English invites readers to use the data to investigate a question they come up with.  
+  Proposed fix: 自分で立てた問いの答えをデータから探せます。
+- **F2** (major, segment 5): 「自分の問いを試してみたい」 repeats the ambiguity in segment 2: the question is what the reader investigates, not what they test.  
+  Proposed fix: 研究の基になった数字を自分で見たり、自分で立てた問いの答えをデータから探したりしてみたいと思いませんか。
+- **F3** (major, segment 36): 「研究の検定」 implies formal statistical tests. The English says only that the study’s tests were fixed before the confirming run.  
+  Proposed fix: 研究で行うテストの内容は、確認のための分析を実行する前に固定されていました。
+- **F4** (major, segment 36): 「ドル換算で切りのよい出力の割合が初めて比較対象を上回る年」 specifies the measure used by the decision rule. The English says only “the year in which dollars first lead” and leaves the rule’s details to the protocol.  
+  Proposed fix: ドル側が初めて優勢になる年を判定するルールなど、研究自体の判定ルールはそのプロトコルにあります。
+- **F5** (critical, segment 37): 「Lightning やカストディアルの支払いは見えません」 can be read as saying the table cannot observe Lightning at all. The English limitation concerns payments: those made over Lightning and those made through custodial services.  
+  Proposed fix: Lightning での支払いや、カストディアルサービスを介した支払いは、このテーブルでは把握できません。
 
 ## Could not verify
 
-- The example code blocks were not supplied, so their preservation could not be checked.
-- The study's Japanese text was not supplied, so I could not check whether 「示していないこと」 in segment 37 matches the heading it refers to.
+- The code examples are not included in the supplied segments, so their preservation could not be checked.
+- The study protocol is not supplied, so the specific measure added to the decision-rule description in segment 36 could not be verified.
+- The Japanese study page is not supplied, so the cross-reference 「示していないこと」 could not be checked against its actual section heading.
