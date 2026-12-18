@@ -1,558 +1,235 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "vi",
- "translation_sha256": "75ba1b585759f25a32286e8285dc8cb234f17c4cf16f4b227b16c1a57ebaea9a",
+ "translation_sha256": "f7cd0385980ca237d825264c2ac6887e95620a8be27791723725e1f79d3d3177",
  "source_sha256": "0a42f7f095c741a766e5a1022dce847897c32638c45ddd6e5471a0345c37bb54",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 137413,
- "tokens_in": 37428,
- "tokens_out": 15044,
- "cost_usd": 0.1126,
+ "bytes_sent": 139727,
+ "tokens_in": 37903,
+ "tokens_out": 10947,
+ "cost_usd": 0.0926,
  "usage": {
-  "prompt_tokens": 37428,
-  "completion_tokens": 15044,
-  "total_tokens": 52472,
+  "prompt_tokens": 37903,
+  "completion_tokens": 10947,
+  "total_tokens": 48850,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6154,
+   "reasoning_tokens": 7720,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Vietnamese changes the strength of several findings and blurs distinctions between coin size and turnover, spending volume and spending rate, and data retained versus data withheld for a test. The statistical conditions, chart labels, and audit disclosures need to convey those distinctions before publication.",
+ "verdict": "Only after the fixes below. The Vietnamese translation needs corrections to the turnover comparisons, the scope of the 2026 result, and several descriptions of what the tests and published data establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Coin lớn” omits “bitcoin,” leaving the subject of the standalone title unspecified.",
-   "fix": "Coin bitcoin cỡ lớn di chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp"
+   "segment": 2,
+   "problem": "“Kích thước coin có cho biết tần suất di chuyển?” drops “bitcoin” and asks whether size tells the reader the frequency rather than whether size predicts it.",
+   "fix": "Có thể dự đoán tần suất di chuyển của một coin bitcoin dựa vào kích thước của nó không?"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 2,
-   "problem": "“Tần suất chi tiêu” replaces the broader “how often it moves,” “nhanh hơn” drops “far,” and “54 lần” drops “about.” The question also omits the predictive sense of “predict.”",
-   "fix": "Có thể dự đoán tần suất di chuyển của một coin bitcoin dựa vào kích thước của nó không? Trong giai đoạn 2014–2025, coin lớn luân chuyển nhanh hơn nhiều, nhưng mức chênh lệch đã giảm từ khoảng 54 lần xuống còn 6,5 lần trong giai đoạn 2023–25."
+   "segment": 20,
+   "problem": "“Nó đã sai” states that the prediction was wrong rather than saying that it did not hold on this measure. “Đó” also follows the sentence saying the opposite of what was predicted.",
+   "fix": "Từ cách tiền mặt lưu thông, chúng tôi dự đoán các coin lớn sẽ ít luân chuyển. Chúng tôi ghi lại dự đoán này trước khi mở dữ liệu, nhưng theo thước đo này, dự đoán đó không đứng vững: coin càng lớn thì càng được chi tiêu thường xuyên."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“Coin lớn” omits “bitcoin” from the article heading.",
-   "fix": "Coin bitcoin cỡ lớn di chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp"
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Tám nhóm xếp theo đúng thứ tự kích thước” says the groups are ordered by size but does not say that their turnover follows that order. That is the finding, not a description of how the groups were listed.",
+   "fix": "Xét toàn bộ giai đoạn, vòng quay tăng dần theo kích thước qua cả tám nhóm: vòng quay của nhóm lớn nhất gấp khoảng 39 lần vòng quay của nhóm nhỏ nhất."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“Cộng tất cả coin được tạo ra và được chi tiêu” reads as adding created and spent coins together, possibly as counts, rather than tallying the bitcoin added to and removed from holdings.",
-   "fix": "Do đó, bằng cách cộng lượng bitcoin trong mọi coin được tạo ra và trừ lượng bitcoin trong mọi coin đã chi tiêu kể từ khối đầu tiên, chúng tôi biết mỗi nhóm nắm giữ bao nhiêu bitcoin vào từng ngày."
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Tăng thêm khoảng cùng một bội số” can be read as adding an increment. Each shade step represents roughly the same multiplicative factor.",
+   "fix": "Mỗi bậc đậm hơn tương ứng với việc nhân vòng quay với một hệ số gần như nhau."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“Nắm giữ vào một ngày trung bình” can mean holdings on a representative day. The denominator is average daily holdings.",
-   "fix": "Đó là lượng bitcoin được chi tiêu từ một nhóm kích thước trong một năm, chia cho lượng bitcoin mà nhóm đó nắm giữ trung bình mỗi ngày trong năm đó."
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Mỗi bước trên thang đo là một phép nhân: 1, 3, 10, 30, 100” makes the listed values sound like successive multipliers. They are tick labels on a multiplicative scale.",
+   "fix": "Thang đo là thang logarit, với các mốc 1, 3, 10, 30, 100."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Khoảng cách kích thước” reads as a difference in coin sizes rather than a difference in turnover between size bands.",
-   "fix": "Chênh lệch vòng quay rõ rệt giữa các nhóm kích thước, năm này qua năm khác"
+   "segment": 79,
+   "problem": "“Các coin lớn nhất” loses the distinction between the largest regular size band and the very largest coins within it, which are the subject of this chart.",
+   "fix": "Các coin cực lớn: một đợt chi tiêu lại nhanh và dồn dập"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“Rất nhanh” strengthens “quickly.” Also, “cùng một tỷ lệ các loại giao dịch” can suggest a single ratio instead of the same distribution of transaction types for every size band.",
-   "fix": "Khi một khoản thanh toán lớn tạo ra khoản tiền thừa lớn, hoặc một dịch vụ gom nhiều coin thành một, các coin lớn được tạo ra và chi tiêu nhanh. […] Khi chuẩn hóa mọi nhóm kích thước theo cùng một cơ cấu các loại giao dịch, chênh lệch về tuổi thu hẹp từ khoảng 14 lần xuống khoảng 5 lần."
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Các coin từ 100 BTC trở lên là 43,7, 74,4, 16,8” predicates the numbers of the coins themselves. The numbers are the groups’ turnover in the three periods.",
+   "fix": "Vòng quay của nhóm coin từ 100 BTC trở lên lần lượt là 43,7, 74,4 và 16,8; của nhóm coin nhỏ nhất lần lượt là 0,66, 0,65 và 1,95."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "“Khoảng cách khép lại” suggests that the gap disappeared. Here “the gap closed” refers to the substantial narrowing shown in the results, not elimination.",
-   "fix": "Từng năm: nhóm giữa chậm lại, chênh lệch thu hẹp"
+   "severity": "major",
+   "segment": 108,
+   "problem": "“Các coin từ 100 BTC trở lên là 43,7, 74,4, 16,8” predicates the numbers of the coins themselves. The numbers are the groups’ turnover in the three periods.",
+   "fix": "Vòng quay của nhóm coin từ 100 BTC trở lên lần lượt là 43,7, 74,4 và 16,8; của nhóm coin nhỏ nhất lần lượt là 0,66, 0,65 và 1,95."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Được giữ lại đến khi kiểm định” can mean the data were retained, without conveying that they were set aside before the test.",
-   "fix": "*Dữ liệu năm 2026 đến ngày 8 tháng 12 được để riêng cho đến khi kiểm định; số liệu được quy đổi theo năm."
+   "severity": "critical",
+   "segment": 133,
+   "problem": "“Xu hướng 2023–25 tiếp tục” can mean turnover continued to converge or the gap continued to narrow. The English says the 2026 result is consistent with the pattern observed in 2023–25 persisting, not with a directional trend continuing.",
+   "fix": "Kết quả này phù hợp với khả năng đặc điểm quan sát được trong giai đoạn 2023–25 vẫn duy trì đến hết ngày 8 tháng 12 năm 2026, nhưng dữ liệu của một năm chưa trọn vẹn không đủ để kết luận rằng đặc điểm đó đã được duy trì."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 48,
-   "problem": "“Được giữ lại đến khi kiểm định” can mean the data were retained, without conveying that they were set aside before the test.",
-   "fix": "*Dữ liệu năm 2026 đến ngày 8 tháng 12 được để riêng cho đến khi kiểm định; số liệu được quy đổi theo năm."
+   "segment": 140,
+   "problem": "“Làm các coin nhỏ đắt hơn hoặc rẻ hơn để di chuyển” can be read as making the coins themselves more or less expensive. The hypothesis concerns the cost of moving them.",
+   "fix": "Ở những năm khác nhau, phí có thể khiến chi phí chuyển các coin nhỏ cao hơn hoặc thấp hơn."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Nhanh hơn khoảng cùng một bội số” obscures the heatmap legend: each darker step multiplies turnover by approximately the same factor.",
-   "fix": "Mỗi bậc đậm hơn tương ứng với mức tăng vòng quay theo một hệ số gần như không đổi."
+   "segment": 141,
+   "problem": "“Cũng có thể như vậy” does not clearly say what the listed mechanisms might explain. “Dịch chuyển số tiền giữa các nhóm bitcoin cố định” can also suggest that existing coins change bands; the English refers to amounts falling into different bands while the thresholds in bitcoin stay fixed.",
+   "fix": "Chênh lệch cũng có thể thu hẹp do các thiết lập mặc định của ví về cách chọn coin và xử lý tiền thừa, việc gộp nhiều khoản thanh toán vào một giao dịch, việc hợp nhất (gộp nhiều coin nhỏ thành một), hoặc biến động giá khiến số tiền giao dịch rơi vào các nhóm kích thước khác nhau dù các ngưỡng tính bằng bitcoin vẫn cố định."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 53,
-   "problem": "“Khoảng cách kích thước,” “2023–25 vẫn nhỏ hơn,” and “khoảng cách giữa giai đoạn cao nhất và thấp nhất” leave it unclear what is being compared. The 6-to-11 figure is the ratio of the largest to the smallest period-level turnover gap, not the turnover gap between the two coin bands in a single period.",
-   "fix": "Khi chia mười hai năm thành ba giai đoạn, chênh lệch vòng quay giữa các nhóm kích thước thu hẹp mạnh ở giai đoạn cuối. […] Thứ tự của hai giai đoạn đầu đảo ngược, nhưng theo cả hai cách tính, chênh lệch trong 2023–25 vẫn nhỏ hơn nhiều. Ngay cả khi tính đến mức độ dao động do từng tháng cụ thể, tỷ số giữa mức chênh lệch lớn nhất và nhỏ nhất trong ba giai đoạn vẫn vào khoảng 6 đến 11 lần."
+   "severity": "major",
+   "segment": 144,
+   "problem": "“Kích thước coin của Bitcoin không xếp theo cách đó” sounds like a statement about how coin sizes are arranged or denominated. The comparison is about how denomination or size relates to spending and holding.",
+   "fix": "Mối liên hệ giữa kích thước coin và mức độ luân chuyển của bitcoin không giống mối liên hệ giữa mệnh giá và cách sử dụng tiền mặt."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 54,
-   "problem": "“Khoảng cách kích thước” makes it sound as if the coin sizes themselves became more similar.",
-   "fix": "Chênh lệch vòng quay giữa các nhóm kích thước đã thu hẹp sau 2022"
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“Khoảng cách kích thước” makes the reported figure sound like a difference in the sizes of coins. The figure is the gap in turnover between size bands, and it is that gap that changed by period.",
+   "fix": "Ban đầu, chúng tôi dùng một con số duy nhất cho giai đoạn 2014 đến 2025 để báo cáo chênh lệch vòng quay giữa các nhóm kích thước. Khi xem xét từng giai đoạn, chúng tôi thấy chính mức chênh lệch này đã thay đổi. Chênh lệch rất lớn trước năm 2023 và nhỏ hơn nhiều kể từ đó."
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 74,
-   "problem": "“Kích thước đó đã thay đổi nhiều” says the coin size changed. The dots show a change in turnover within the same size band.",
-   "fix": "Các chấm cách xa nhau cho thấy vòng quay của nhóm kích thước đó thay đổi nhiều giữa các giai đoạn."
+   "severity": "critical",
+   "segment": 147,
+   "problem": "“Các coin lớn nhất” can refer to the 100+ BTC band as a whole. The bound concerns the very largest subset within that band.",
+   "fix": "Nghiên cứu cũng xác định cận trên cho mức đóng góp của các coin cực lớn vào đỉnh 2020–22."
   },
   {
    "id": "F15",
-   "severity": "major",
-   "segment": 76,
-   "problem": "“Khoảng cách kích thước không phải là một đặc điểm cố định” can be read as saying that the size bands or their boundaries are not fixed. The finding is that the difference in turnover is not fixed.",
-   "fix": "Nhưng mức chênh lệch vòng quay thay đổi rất nhiều, nên chênh lệch này không phải là một đặc điểm cố định của hệ thống."
+   "severity": "critical",
+   "segment": 160,
+   "problem": "“Các coin 10.000 BTC” reads as coins of exactly 10,000 BTC. The English question uses shorthand for the previously defined group of coins of 10,000 BTC or more.",
+   "fix": "Vậy các coin từ 10.000 BTC trở lên khi đó không quan trọng sao?"
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 78,
-   "problem": "“Ngay sau khi” changes “soon after” to “immediately after,” a stronger timing claim. “Những nơi khác” also attributes the description to places rather than to other sources.",
-   "fix": "Việc các coin rất lớn được chi tiêu không lâu sau khi được tạo ra góp phần đáng kể vào mức hoạt động đó. […] Việc các coin rất lớn di chuyển nhanh có thể giống với sự luân chuyển nội bộ trong các ví của sàn giao dịch và đơn vị lưu ký mà <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> và các nguồn khác mô tả."
+   "segment": 163,
+   "problem": "“Số liệu tổng hợp theo ngày” can include daily averages or other aggregate statistics. The publication disclosure is narrower: only daily totals by size band are published.",
+   "fix": "Không. Chúng tôi chỉ công bố các tổng số hằng ngày của từng nhóm kích thước. Không công bố danh tính người nắm giữ hay thông tin nhận diện bất kỳ địa chỉ hoặc giao dịch nào."
   },
   {
    "id": "F17",
    "severity": "critical",
-   "segment": 80,
-   "problem": "“Tỷ trọng chi tiêu … đến từ” obscures the denominator and can suggest a share of spending events. “Của chúng” does not clearly identify the coins whose mean age is shown.",
-   "fix": "Phần do các coin từ 10.000 BTC trở lên đóng góp vào tổng lượng bitcoin đã chi tiêu từ các coin từ 100 BTC trở lên, cùng tuổi trung bình khi chi tiêu của nhóm từ 10.000 BTC trở lên"
+   "segment": 183,
+   "problem": "“Một phép kiểm tra sau khi chạy trên lưới theo ngày” can mean the original run used the daily grid. The daily grid was used for the separate check carried out after the run.",
+   "fix": "một phép kiểm tra trên lưới theo ngày, thực hiện sau lần chạy, cho kết quả 47,2%"
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 81,
-   "problem": "“Tỷ trọng toàn bộ chi tiêu” does not clearly identify the share as a share of bitcoin value, and “của chúng” leaves the age cohort unclear.",
-   "fix": "Các cột: phần do các coin từ 10.000 BTC trở lên đóng góp vào tổng lượng bitcoin đã chi tiêu từ các coin 100+ BTC: 5% trong 2014-19, 54% trong 2020-22, 14% trong 2023-25, 22% trong năm 2026 đến ngày 8 tháng 12. Tuổi trung bình khi chi tiêu của các coin từ 10.000 BTC trở lên: 31 ngày, 0,7 ngày, 19 ngày, 11 ngày."
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Độ dốc theo kích thước được ủng hộ” makes the result sound like support for a fitted slope. The size-gradient result concerns turnover rising with size; the fitted slope is used separately for the period comparison.",
+   "fix": "Kết quả ủng hộ nhận định rằng vòng quay tăng theo kích thước coin;"
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 86,
-   "problem": "“Tỷ trọng toàn bộ chi tiêu” does not clearly identify the share as a share of bitcoin value, and “của chúng” leaves the age cohort unclear.",
-   "fix": "Các cột: phần do các coin từ 10.000 BTC trở lên đóng góp vào tổng lượng bitcoin đã chi tiêu từ các coin 100+ BTC: 5% trong 2014-19, 54% trong 2020-22, 14% trong 2023-25, 22% trong năm 2026 đến ngày 8 tháng 12. Tuổi trung bình khi chi tiêu của các coin từ 10.000 BTC trở lên: 31 ngày, 0,7 ngày, 19 ngày, 11 ngày."
+   "severity": "major",
+   "segment": 228,
+   "problem": "“H1 độ dốc theo kích thước” labels H1 as a slope test, although its listed criteria are the end-band turnover ratio and Spearman’s rank correlation.",
+   "fix": "H1 vòng quay tăng theo kích thước coin trong giai đoạn 2014–2025: cận dưới 95% của vòng quay b8 ÷ b1 ≥ 2 và Spearman ρ ≥ 0,7"
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 91,
-   "problem": "“Tỷ trọng toàn bộ bitcoin … đến từ” obscures the distinction between the subset in the numerator and the total in the denominator.",
-   "fix": "<b>Cách đọc:</b> mỗi cột cho biết các coin từ 10.000 BTC trở lên đóng góp bao nhiêu phần trong tổng lượng bitcoin đã chi tiêu từ các coin từ 100 BTC trở lên. Bên dưới mỗi cột là tuổi trung bình của các coin từ 10.000 BTC trở lên khi được chi tiêu, tính với trọng số như nhau cho mỗi coin."
+   "segment": 241,
+   "problem": "“Quy tắc quyết định đã viết sẽ quyết định” puts the decision in the future. The written rule already governs the corrected verdicts stated here.",
+   "fix": "Theo quy tắc quyết định đã ghi, H3 không được ủng hộ và phép kiểm tra thứ cấp vẫn chưa có kết luận."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 95,
-   "problem": "“Các kích thước coin tiến lại gần nhau” suggests the amounts in the size bands converged. The comparison is between the bands' turnover rates.",
-   "fix": "Sau 2022, vòng quay của các nhóm kích thước coin xích lại gần nhau, không chỉ ở những nhóm lớn nhất."
+   "segment": 243,
+   "problem": "“Phép kiểm tra cấu trúc các khối 276.000–931.000” reads as a check of block structure. The check concerns transaction construction and covers that block range.",
+   "fix": "phép kiểm tra cấu trúc giao dịch: các khối 276.000–931.000 (2014–2025)"
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 96,
-   "problem": "“Coin lớn và coin nhỏ hội tụ” does not say what converged and can suggest that the coins' sizes converged.",
-   "fix": "Vòng quay của coin lớn và coin nhỏ xích lại gần nhau"
+   "segment": 283,
+   "problem": "“Tỷ lệ gộp 2014–2025 của các loại giao dịch” sounds like a single pooled ratio. The standardization uses the pooled distribution across all listed transaction types.",
+   "fix": "được chuẩn hóa theo cơ cấu các loại giao dịch trong dữ liệu gộp của giai đoạn 2014–2025"
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 98,
-   "problem": "“Khoảng cách từ trên xuống dưới theo đường khớp” can be read as vertical distance on the chart. The multiples are fitted turnover ratios between the largest and smallest size bands.",
-   "fix": "Các đường xích lại gần nhau trong 2023-25: tỷ số vòng quay giữa nhóm lớn nhất và nhóm nhỏ nhất, tính theo đường xu hướng khớp với dữ liệu, lần lượt là 54 lần, 38 lần và 6,5 lần."
+   "segment": 283,
+   "problem": "“Hiệu ứng có ý nghĩa được cố định từ trước” sounds as though the effect itself was fixed, or as though the protocol specifies statistical significance. The group fixed the minimum effect size it would treat as meaningful.",
+   "fix": "Ngưỡng để coi hiệu ứng là đủ lớn được đặt trước ở hệ số 2."
   },
   {
    "id": "F24",
    "severity": "critical",
-   "segment": 107,
-   "problem": "“Khoảng cách từ trên xuống dưới theo đường khớp” does not identify the multiples as fitted turnover ratios between the two extreme size bands.",
-   "fix": "Tỷ số vòng quay giữa nhóm lớn nhất và nhỏ nhất, tính theo đường xu hướng khớp với dữ liệu: 54× trong 2014–19, 38× trong 2020–22, 6,5× trong 2023–25."
+   "segment": 298,
+   "problem": "“Các coin lớn nhất” can mean the entire 100+ BTC band. The bound applies to the very largest subset within it.",
+   "fix": "Nghiên cứu cũng xác định cận trên cho mức đóng góp của các coin cực lớn vào đỉnh 2020–22."
   },
   {
    "id": "F25",
-   "severity": "critical",
-   "segment": 108,
-   "problem": "“Khoảng cách từ trên xuống dưới theo đường khớp” can be read as vertical distance on the chart. The multiples are fitted turnover ratios between the largest and smallest size bands.",
-   "fix": "Các đường xích lại gần nhau trong 2023-25: tỷ số vòng quay giữa nhóm lớn nhất và nhóm nhỏ nhất, tính theo đường xu hướng khớp với dữ liệu, lần lượt là 54 lần, 38 lần và 6,5 lần."
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Độ nghỉ” and “độ nghỉ trung bình” are opaque calques for Bitcoin dormancy. The passages describe a measure of how long coins remain unmoved, not a measure of pauses in network activity.",
+   "fix": "Replace “độ nghỉ trung bình” with “thời gian trung bình coin không di chuyển” and “độ nghỉ và tuổi coin” with “thời gian coin không di chuyển và tuổi coin”."
   },
   {
    "id": "F26",
-   "severity": "critical",
-   "segment": 117,
-   "problem": "“Khoảng cách từ trên xuống dưới theo đường khớp” does not identify the multiples as fitted turnover ratios between the two extreme size bands.",
-   "fix": "Tỷ số vòng quay giữa nhóm lớn nhất và nhỏ nhất, tính theo đường xu hướng khớp với dữ liệu: 54×, 38×, 6,5×."
+   "severity": "major",
+   "segment": 316,
+   "problem": "“Quy tắc quyết định đã viết sẽ quyết định H3” presents the H3 determination as pending. The English says the written rule governs the determination.",
+   "fix": "kết luận về H3 căn cứ vào quy tắc quyết định đã ghi"
   },
   {
    "id": "F27",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“Tăng khoảng từ 2,7 đến 4,6 lần” can be read as an increment rather than a final-to-initial multiple. “Điều đó giải thích” also risks turning the accounting decomposition into the causal explanation the preceding sentence disclaims.",
-   "fix": "Với các coin từ 0,001 đến 1 BTC, lượng nắm giữ tăng lên khoảng 2,7 đến 4,6 lần mức ban đầu. Theo phép phân tách này, phần tăng đó chiếm khoảng một nửa mức giảm vòng quay, hoặc hơn."
+   "severity": "major",
+   "segment": 333,
+   "problem": "“Mọi chỉnh sửa” and “trang chỉnh sửa” refer to edits generally. The second sentence specifically promises a research-wide record of corrections, distinct from the revision log for all changes to this study.",
+   "fix": "Mọi đính chính trong các nghiên cứu của chúng tôi đều được liệt kê trên <a href=\"/corrections/\">trang đính chính</a>."
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 122,
-   "problem": "“Quy luật” strengthens “pattern” in both statements limiting the scope of the 2026 check.",
-   "fix": "Phép kiểm tra này dễ vượt qua: mức của 2023–25 vốn đã thấp hơn ngưỡng rất nhiều, nên kết quả cho thấy chưa có sự trở lại mức hoạt động cao trước đây, chứ không phải là một phép kiểm định mới đối với xu hướng đã quan sát. Các coin nhỏ nhất vẫn ở mức khoảng 2 lần mỗi năm, như trong 2023–25. Phép kiểm tra này chỉ xem xét mức vòng quay của một nhóm, không kiểm tra toàn bộ xu hướng giữa các nhóm kích thước, và không thể loại trừ một đợt tăng ngắn trong năm."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 125,
-   "problem": "“Được giữ lại đến khi kiểm định” does not clearly distinguish data set aside for the test from data merely retained.",
-   "fix": "… và 18,0 trong năm 2026 đến ngày 8 tháng 12. Dữ liệu năm 2026 được để riêng cho đến khi kiểm định."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 126,
-   "problem": "“Được giữ lại” in this standalone label reads as “retained,” not “held out.”",
-   "fix": "2026 (dữ liệu để riêng cho phép kiểm định)"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 128,
-   "problem": "“Được giữ lại đến khi kiểm định” does not clearly distinguish data set aside for the test from data merely retained.",
-   "fix": "… và 18,0 trong năm 2026 đến ngày 8 tháng 12. Dữ liệu năm 2026 được để riêng cho đến khi kiểm định."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 129,
-   "problem": "“Được giữ lại” in this standalone label reads as “retained,” not “held out.”",
-   "fix": "2026 (dữ liệu để riêng cho phép kiểm định)"
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 133,
-   "problem": "“Quy luật” upgrades the observed “pattern” to a rule, despite the explicit limitation about an incomplete year.",
-   "fix": "Kết quả này phù hợp với khả năng xu hướng quan sát được trong 2023–25 tiếp diễn đến hết ngày 8 tháng 12 năm 2026, nhưng một năm chưa trọn vẹn không thể xác lập rằng xu hướng đó đã tiếp diễn."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Một nhóm có vẻ sôi động” adds “appears.” The limitation applies even to a group with measured high turnover, not merely one that appears active.",
-   "fix": "Một nhóm có vòng quay cao vẫn có thể chứa nhiều coin không bao giờ di chuyển."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“Giá đóng cửa trung bình hằng ngày của mỗi năm” blurs the averaging period. The conversion uses the average of each year's daily closing prices.",
-   "fix": "Tính theo trung bình các mức giá đóng cửa hằng ngày trong từng năm, 1.000–10.000 sats trị giá khoảng nửa cent đến năm cent vào năm 2014 và khoảng 1 đến 10 đô la Mỹ vào năm 2025."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 141,
-   "problem": "“Các mặc định chọn coin và tiền thừa” obscures that these are wallet settings. “Gom giao dịch theo lô” suggests grouping already separate transactions rather than batching payments in one transaction.",
-   "fix": "Các thiết lập mặc định của ví về cách chọn coin và xử lý tiền thừa, việc gộp nhiều khoản thanh toán vào một giao dịch, việc hợp nhất (gộp nhiều coin nhỏ thành một) và biến động giá làm dịch chuyển các số tiền giữa những nhóm có ranh giới cố định tính bằng bitcoin cũng có thể làm chênh lệch thu hẹp."
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“Vì được chi tiêu ít hơn” can mean the largest coins were spent less often. The decomposition attributes their slower turnover mostly to a fall in the amount of bitcoin spent.",
-   "fix": "Phép phân tách này làm rõ được phần nào: vòng quay của các nhóm cỡ trung giảm phần lớn vì lượng bitcoin nắm giữ trong đó tăng, còn vòng quay của các nhóm lớn nhất giảm chủ yếu vì lượng bitcoin được chi tiêu từ các nhóm này giảm."
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 144,
-   "problem": "“Số dư dùng để giao dịch” can mean trading balances or balances used for any on-chain transaction; “working balances” refers back to money held for paying. “Các thực thể được ước tính nắm giữ nhiều coin hơn” also attaches the estimate to the size of their holdings rather than to the identification of the entities.",
-   "fix": "Replace “số dư dùng để giao dịch” with “số dư dùng để thanh toán” and “các thực thể được ước tính nắm giữ nhiều coin hơn di chuyển chúng nhanh hơn” with “trong số các thực thể được xác định bằng ước tính, những thực thể nắm giữ nhiều coin hơn luân chuyển coin nhanh hơn”."
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“Ngay sau khi” makes “soon after” an assertion of immediate spending.",
-   "fix": "Giai đoạn có vòng quay cao nhất của nhóm coin lớn nhất ghi nhận một đợt các coin rất lớn được chi tiêu không lâu sau khi được tạo ra."
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 147,
-   "problem": "“Khoảng cách kích thước” puts the change in the sizes themselves, and “giới hạn phạm vi mà đỉnh … dựa vào” obscures that the study estimates a bound on the largest coins' contribution.",
-   "fix": "Nghiên cứu cho thấy chênh lệch vòng quay giữa các nhóm kích thước đã thu hẹp mạnh trong 2023–25. Nghiên cứu cũng xác định được cận trên cho mức đóng góp của các coin lớn nhất vào đỉnh vòng quay trong 2020–22."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 152,
-   "problem": "“Quy luật” is stronger than “pattern.” “Người nắm giữ lớn” also leaves implicit that these are holders of large amounts, not holders of large individual coins.",
-   "fix": "Coin lớn di chuyển không đồng nghĩa với việc những người nắm giữ nhiều bitcoin đang chi tiêu, và xu hướng quan sát được trong một giai đoạn có thể không lặp lại ở giai đoạn sau."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 155,
-   "problem": "The definition leaves “unspent transaction output” untranslated instead of using the glossary term and uses “dùng hết nguyên vẹn,” which can sound as though something survives intact after being used up.",
-   "fix": "Một phần bitcoin riêng biệt: một số tiền được tạo ra trong một giao dịch và được dùng hết trong một giao dịch sau đó. (Về mặt kỹ thuật, đó là một đầu ra (output) chưa được chi tiêu của giao dịch.) Số dư của một ví thường gồm nhiều coin."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 163,
-   "problem": "“Tổng số” can refer only to counts. The disclosure applies to all published daily totals, including totals of bitcoin amounts.",
-   "fix": "Không. Chúng tôi chỉ công bố số liệu tổng hợp theo ngày cho từng nhóm kích thước. Không địa chỉ, giao dịch hay người nắm giữ nào được xác định."
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "“Thông báo về bất kỳ chỉnh sửa nào” promises a notice for any edit. The English promises notice of any correction, not every edit.",
-   "fix": "Mỗi tuần một email, chỉ vào những tuần có ấn phẩm mới, cộng với thông báo mỗi khi có đính chính."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 183,
-   "problem": "“Tổng lượng tồn cuối ngày của giai đoạn đó” can read as the stock at the end of the period rather than the sum over all days. “Tỷ số trên-dưới theo đường khớp” does not identify the two bands, and the opening uses “output” without the glossary term.",
-   "fix": "Use “đầu ra (output)” for “output.” Write the formula as “Vòng quay giá trị = 365,25 × số sats được chi tiêu trong một giai đoạn ÷ tổng các mức tồn cuối ngày của tất cả các ngày trong giai đoạn đó.” For H2 use “tỷ số vòng quay giữa nhóm lớn nhất và nhóm nhỏ nhất theo đường xu hướng khớp với dữ liệu (hàm exp áp dụng cho tích của 7 và độ dốc của ln vòng quay qua b1–b8)”."
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“Dấu ngược nhau” says the observed signs were opposite to each other. The claim is that the sign of each observed relationship was opposite to its prediction.",
-   "fix": "P09 (dự đoán theo tiền giấy không được ủng hộ: dấu của từng mối liên hệ quan sát được đều ngược với dự đoán)"
-  },
-  {
-   "id": "F47",
-   "severity": "major",
-   "segment": 186,
-   "problem": "“Output” and “full node” in the coverage and provenance label omit the Vietnamese glossary terms.",
-   "fix": "Use “mọi đầu ra (output) được tạo ra và được chi tiêu” and “Dữ liệu từ nút đầy đủ (full node) của chính chúng tôi”."
-  },
-  {
-   "id": "F48",
-   "severity": "major",
-   "segment": 188,
-   "problem": "“Output tiền thừa” omits the glossary term in a limitation that distinguishes change outputs from economic transfers.",
-   "fix": "các đầu ra (output) trả lại tiền thừa"
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 191,
-   "problem": "“Lặp lại, hạn chế hoặc bác bỏ” obscures the status criteria: later evidence can replicate the finding, qualify its scope, or contradict it without necessarily disproving it. “Quy luật” also strengthens “pattern” in the definition of interpretation.",
-   "fix": "… còn diễn giải nêu ý nghĩa của xu hướng quan sát được. Trạng thái chỉ thay đổi khi bằng chứng về sau tái lập một phát hiện, cho thấy cần giới hạn phạm vi của phát hiện đó, hoặc mâu thuẫn với phát hiện đó; báo cáo này không bao giờ được viết lại."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 192,
-   "problem": "“Kích thước output” omits the glossary term in a finding that specifically reports turnover by transaction output size.",
-   "fix": "kích thước đầu ra (output)"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 195,
-   "problem": "“Có điều kiện” implies a conditional status rather than a finding qualified by exceptions. “Thứ tự chỉ tăng chặt chẽ” does not clearly identify what increased strictly.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Quan sát · <b>Có giới hạn</b></span><br>Trong mọi năm, nhóm nhỏ nhất có vòng quay thấp nhất và nhóm lớn nhất có vòng quay cao hơn nhóm nhỏ nhất; vòng quay chỉ tăng nghiêm ngặt theo thứ tự kích thước trong các năm 2016, 2017 và 2019 (kết quả khám phá)."
-  },
-  {
-   "id": "F52",
-   "severity": "critical",
-   "segment": 196,
-   "problem": "“Già hơn 4,78 lần” and “già hơn 4,40 lần” can read as increments above the reference ages. The figures are age ratios.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Quan sát · <b>Được ủng hộ</b></span><br>Trong 2014–2025, khi giữ cố định cơ cấu các loại giao dịch, tuổi khi chi tiêu của các coin 1.000–9.999 sats bằng 4,78 lần tuổi khi chi tiêu của các coin từ 100 BTC trở lên (khoảng 95%: 3,91–5,99; tỷ số chưa điều chỉnh: 13,9). Trong các lần gửi đơn giản chỉ dùng một đầu vào, tỷ số này là 4,40 (2,89–7,16)."
-  },
-  {
-   "id": "F53",
-   "severity": "major",
-   "segment": 198,
-   "problem": "“Có điều kiện” makes the result label sound conditional rather than qualified by the limitations stated below it.",
-   "fix": "<b>Có giới hạn</b>"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 200,
-   "problem": "“Tỷ số vòng quay trên-dưới theo đường khớp” does not clearly identify the fitted comparison as the largest band divided by the smallest band.",
-   "fix": "Tỷ số vòng quay giữa nhóm lớn nhất và nhóm nhỏ nhất, tính theo đường xu hướng khớp với dữ liệu, là 53,9 (2014–19), 38,5 (2020–22) và 6,5 (2023–25); max ÷ min là 8,3 (5,9–11,3)."
-  },
-  {
-   "id": "F55",
-   "severity": "critical",
-   "segment": 201,
-   "problem": "“Có trọng số theo coin” does not specify that each coin has equal weight, rather than weighting by the bitcoin value of the coin.",
-   "fix": "(tuổi trung bình 0,7 ngày, với trọng số như nhau cho mỗi coin)"
-  },
-  {
-   "id": "F56",
-   "severity": "critical",
-   "segment": 204,
-   "problem": "“Có trọng số theo coin” leaves the table's basis of weighting ambiguous.",
-   "fix": "Vòng quay giá trị mỗi năm; tuổi trung bình khi chi tiêu tính theo ngày, với trọng số như nhau cho mỗi coin."
-  },
-  {
-   "id": "F57",
-   "severity": "critical",
-   "segment": 231,
-   "problem": "“Tỷ số trên-dưới theo đường khớp” obscures the endpoints of the tested statistic. “Exp của 7 × độ dốc” also leaves the scope of the exponential unclear.",
-   "fix": "H2 sự phụ thuộc vào thời kỳ: tỷ số vòng quay giữa nhóm lớn nhất và nhóm nhỏ nhất theo đường xu hướng khớp với dữ liệu (hàm exp áp dụng cho tích của 7 và độ dốc của ln vòng quay qua b1–b8) khác nhau từ 2 lần trở lên giữa các giai đoạn (cận dưới 95% của max ÷ min)"
-  },
-  {
-   "id": "F58",
-   "severity": "critical",
-   "segment": 237,
-   "problem": "“Ngoài phần khám phá” can mean outside an exploratory section of the report. The qualification is that the data were not part of the exploration.",
-   "fix": "H4 năm 2026 đến ngày 8 tháng 12 (mô tả, dùng dữ liệu chưa được xem trong giai đoạn khám phá): vòng quay b8 ≤ một nửa mức của 2020–22"
-  },
-  {
-   "id": "F59",
-   "severity": "critical",
-   "segment": 240,
-   "problem": "“Tuổi trung bình có trọng số theo coin” does not distinguish equal weight per coin from weighting by value. “Ngăn 1.000 khối” also obscures that creation dates are assigned to ranges of blocks.",
-   "fix": "Use “vì dữ liệu toàn chuỗi chỉ ghi nhận thời điểm tạo coin theo khoảng 1.000 khối và thời điểm chi tiêu theo tháng” and “tuổi trung bình khi chi tiêu là 31, 0,7 và 19 ngày, với trọng số như nhau cho mỗi coin”."
-  },
-  {
-   "id": "F60",
-   "severity": "major",
-   "segment": 241,
-   "problem": "“Được ủng hộ” and “đúng” replace the literal values written by the script. This makes the disclosure unusable for identifying those values in the original machine-readable output.",
-   "fix": "… khi đó tập lệnh phân tích đã ghi \"supported\" cho H3 và \"true\" cho phép kiểm tra thứ cấp."
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“Đếm theo ngày lẻ” can mean counting odd-numbered days or leftover whole days. The original bounds count fractions of a day.",
-   "fix": "Các cận ban đầu tính cả phần lẻ của ngày, trong khi mẫu số của nhóm 100+ BTC dùng lượng nắm giữ cuối ngày."
-  },
-  {
-   "id": "F62",
-   "severity": "critical",
-   "segment": 248,
-   "problem": "“Ba output coinbase đầu tiên” says these were the first three coinbase outputs; “early” does not say that. “Có thể chi tiêu từ 1.000 sats trở lên” can make 1.000 sats sound like the amount an output can spend rather than the amount it contains. The definition also omits the glossary term.",
-   "fix": "<b>Coin:</b> một đầu ra (output) của giao dịch, có thể chi tiêu được và chứa ít nhất 1.000 sats, từ bất kỳ giao dịch nào, kể cả giao dịch coinbase. Các đầu ra (output) dữ liệu OP_RETURN (loại script nulldata, bất kể chứa số tiền nào) và các đầu ra (output) có giá trị bằng không không được tính. Ba đầu ra (output) coinbase từ thời kỳ đầu không bao giờ có thể chi tiêu được — đầu ra của khối khởi nguyên và hai đầu ra coinbase bị trùng lặp năm 2010 (tổng cộng 150 BTC) — vẫn được tính vào lượng tồn của nhóm 10–100 BTC, chiếm 0,003% lượng tồn của nhóm này và không làm thay đổi kết quả nào."
-  },
-  {
-   "id": "F63",
-   "severity": "critical",
-   "segment": 250,
-   "problem": "“Không có nhóm-ngày nào âm” leaves unclear what must not be negative. The stop rule concerns reconstructed stock for each size band on each day.",
-   "fix": "T0: lượng tồn dựng lại nằm trong khoảng từ 99,9% đến 100% lượng phát hành tại khối 979.414, và lượng tồn không âm ở bất kỳ nhóm nào vào bất kỳ ngày nào; nếu không thì dừng. Kết quả: đạt (99,9996%)."
-  },
-  {
-   "id": "F64",
-   "severity": "critical",
-   "segment": 295,
-   "problem": "“Được ủng hộ (yếu đi)” can say that support for the finding weakened. The verdict supports a weakening of the age gap.",
-   "fix": "Được ủng hộ (chênh lệch về tuổi thu hẹp)"
-  },
-  {
-   "id": "F65",
-   "severity": "major",
-   "segment": 296,
-   "problem": "“Chỉ là phía chi tiêu” is unclear about what the adjustment covers, and “độ dốc vẫn còn sau khi tính đến cấu trúc” does not identify transaction construction or the age gradient that survives it.",
-   "fix": "Use “Loại kết quả được cố định từ trước: <b>xu hướng tuổi khi chi tiêu giảm theo kích thước vẫn còn sau khi điều chỉnh theo cấu trúc giao dịch</b>.” Replace “Đây chỉ là phía chi tiêu; vòng quay (dòng ÷ lượng tồn), thước đo chính của nghiên cứu, không được tính lại ở đây” with “Phép kiểm tra này chỉ xét các coin đã được chi tiêu; ở đây không tính lại vòng quay (lượng chi tiêu ÷ lượng tồn), thước đo chính của nghiên cứu”."
-  },
-  {
-   "id": "F66",
-   "severity": "critical",
-   "segment": 298,
-   "problem": "“Khoảng cách kích thước” puts the change in the sizes themselves, and “giới hạn phạm vi mà đỉnh … dựa vào” obscures that the study estimates a bound on the largest coins' contribution.",
-   "fix": "Nghiên cứu cho thấy chênh lệch vòng quay giữa các nhóm kích thước đã thu hẹp mạnh trong 2023–25. Nghiên cứu cũng xác định được cận trên cho mức đóng góp của các coin lớn nhất vào đỉnh vòng quay trong 2020–22."
-  },
-  {
-   "id": "F67",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Tự xoay vòng” does not clearly convey internal re-sending; “vận tốc cao hơn” does not identify monetary velocity; and “có tường phí không được tìm kiếm” obscures the scope of the literature search. “Output” and “full node” also bypass the glossary in the descriptions of earlier work.",
-   "fix": "Use “các đầu ra (output) trả lại tiền thừa”, “kích thước đầu ra (output)”, “nút đầy đủ (full node)”, and “coi việc gửi lại coin trong vòng khoảng một giờ là luân chuyển nội bộ”. Replace “các tác nhân được gom cụm giàu hơn có vận tốc cao hơn” with “các tác nhân được xác định bằng phương pháp gom cụm có tốc độ luân chuyển coin cao hơn nếu nắm giữ nhiều tài sản hơn”. Replace the final clause with “việc tìm kiếm không bao gồm các bảng dữ liệu chỉ truy cập được khi trả phí”."
-  },
-  {
-   "id": "F68",
-   "severity": "major",
-   "segment": 309,
-   "problem": "“Độ dốc vẫn còn sau khi tính đến cấu trúc” does not identify the age gradient or the transaction-construction adjustment in this standalone audit result.",
-   "fix": "Đã xong (ngày 12 tháng 12 năm 2026, 19:08 UTC): xu hướng tuổi khi chi tiêu giảm theo kích thước vẫn còn sau khi điều chỉnh theo cấu trúc giao dịch"
-  },
-  {
-   "id": "F69",
-   "severity": "major",
-   "segment": 312,
-   "problem": "“Các phép kiểm tra nghiên cứu trước” can be read as checks performed earlier in this study, not checks of prior work. “Khi mở dữ liệu” also specifies an object that “at opening” does not name.",
-   "fix": "Rà soát các công trình trước đây: giai đoạn A khi bắt đầu, giai đoạn B trước phép kiểm định theo giai đoạn, và lần rà soát cuối về đóng góp của nghiên cứu"
-  },
-  {
-   "id": "F70",
-   "severity": "major",
-   "segment": 318,
-   "problem": "“Rà soát kỹ thuật các tạo phẩm” makes the review technical rather than identifying technical materials as its subject. The red-team term also omits the glossary form.",
-   "fix": "Rà soát các sản phẩm kỹ thuật, đội đỏ (red team) AI, rà soát AI bên ngoài đối với phương pháp của phiên bản 1.0"
-  },
-  {
-   "id": "F71",
-   "severity": "major",
-   "segment": 319,
-   "problem": "“Mọi phát hiện đều đã được trả lời” conflates points raised by the reviewer with research findings. The disclosure is that the authors responded to each point from the review.",
-   "fix": "Đã xong (ngày 10–11 tháng 12 năm 2026); rà soát AI bên ngoài đối với phiên bản này (ngày 12 tháng 12 năm 2026), mọi điểm nêu trong bản rà soát đều đã được phản hồi"
-  },
-  {
-   "id": "F72",
-   "severity": "major",
-   "segment": 329,
-   "problem": "“Kích thước output” omits the glossary term in the name of the measure.",
-   "fix": "<a href=\"/methods/measures/#value-turnover-by-band\">Vòng quay giá trị theo nhóm kích thước đầu ra (output)</a> <span class=\"muted\">(phiên bản 1)</span>"
-  },
-  {
-   "id": "F73",
-   "severity": "major",
-   "segment": 330,
-   "problem": "“Kích thước output” omits the glossary term in the name of the measure.",
-   "fix": "<a href=\"/methods/measures/#count-turnover-by-band\">Vòng quay theo số lượng, phân theo nhóm kích thước đầu ra (output)</a> <span class=\"muted\">(phiên bản 1)</span>"
-  },
-  {
-   "id": "F74",
    "severity": "major",
    "segment": 341,
-   "problem": "“Các phép kiểm tra nghiên cứu trước” can mean earlier checks on this study rather than review of earlier research.",
-   "fix": "Replace “các phép kiểm tra nghiên cứu trước” with “việc rà soát các công trình nghiên cứu trước đây”."
+   "problem": "In “các bản rà soát, được người sáng lập phê duyệt,” the approval can attach to the reviews. The English says the founder approved publication.",
+   "fix": "Công bố lần đầu. <span class=\"muted\">Lý do: Người sáng lập phê duyệt việc công bố sau các phép kiểm định đã đóng băng P09, P009b và P009c, các phiên khám phá, việc rà soát các công trình nghiên cứu trước đây và các bản rà soát.</span>"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart shows a 2026 share and mean age for the 10,000+ BTC coins. The supplied English alt text in segments 81 and 86 gives both values, while segment 242 says neither is shown.",
-  "Whether “outside review” in segment 242 attributes the check to an external review or says it was conducted outside the review process. The Vietnamese chooses the first reading.",
-  "What exactly was opened at stage A in segment 312. The English says only “at opening.”"
+  "The rendered charts and tables were not supplied, so I could compare their captions, alternative text and labels only against the supplied English segments, not against the visuals.",
+  "The destination pages were not supplied, so I could not verify whether the link wording in segments 172 and 173 is a formal page title subject to the glossary’s English-title-plus-bracketed-translation rule."
  ],
  "responses": {}
 }
