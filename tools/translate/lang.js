@@ -63,8 +63,9 @@
     set(KEY, here);
     // the header, footer and body links to English pages open the reader's own language where that page is live in it
     var liveHere = {}; L[here].live.forEach(function (p) { liveHere[p] = 1; });
-    var ens = document.querySelectorAll('a[hreflang="en"][href^="/"]:not(.flang a)');
+    var ens = document.querySelectorAll('a[hreflang="en"][href^="/"]');
     for (var q = 0; q < ens.length; q++) {
+      if (ens[q].closest('.flang, .tr-label') || ens[q].getAttribute('lang') === 'en') continue;   // the language menu and "read the original" stay English
       var hm = ens[q].getAttribute('href').match(/^(\/[^#?]*)(.*)$/);
       if (hm && liveHere[hm[1]]) { ens[q].setAttribute('href', trPath(hm[1], here) + hm[2]); ens[q].setAttribute('hreflang', here); }
     }
