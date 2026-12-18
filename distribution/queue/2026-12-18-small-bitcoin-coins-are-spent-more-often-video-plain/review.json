@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
+ "post_sha256": "0178001281f0041d6b5585883eab3fdc78c2620e390eff6aa4fb9fdb286abac8",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.1009,
+ "usage": {
+  "prompt_tokens": 24907,
+  "completion_tokens": 5105,
+  "total_tokens": 30012,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3946,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blockers. The figures and study links check out; the main edits are to clarify what narrowly passed and distinguish the best estimate for aging from its wide range.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X parts 3–4; YouTube description",
+   "problem": "“The test needed at least 0.05 extra spends per coin per year” does not say that the low end of the range, not just the best estimate, had to clear that bar. “The test only just passed” is accurate overall, but it was this all-sizes condition that made the pass narrow, not the gap between small coins and the other sizes.",
+   "fix": "Say: “The test also required the low end of the range for coins of all sizes, counted one by one, to be at least 0.05 extra spends per coin per year above what their ages alone would predict. It was 0.052.” Keep the caveat about using four periods instead of two to work out the range."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and X part 6; YouTube description",
+   "problem": "“Older coins alone would explain about half the slowdown” is conditional, and the post does say the result is unsettled. But “about half” should be named as the best estimate, especially in the thread, where the colon in “about half the slowdown: 39% to 96%” makes the range read like a restatement of half.",
+   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, our best estimate is that older coins would explain 54% of the fall in the amount of bitcoin spent. The range is 39% to 96%, depending on which three-month periods are included.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, opening sentence",
+   "problem": "“Small pieces of bitcoin” gets its exact size range only in the next paragraph. The description does give the correct scope, but the lead would be more precise with the size limits beside the finding.",
+   "fix": "Change “small pieces of bitcoin” to “small pieces of bitcoin (1,000 sats to under 0.01 BTC).”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X parts 2–5; YouTube description",
+   "problem": "The numerical test details come before the economic contrast. Readers get to “about their whole value” versus “about two thirds” only after several sentences about how the small-coin result was tested.",
+   "fix": "State the contrast just after the small-coin finding: “Small coins are spent more often than coins of the same age used to be, even as less bitcoin moves from coins that already existed.” Then give the evidence and caveats."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, caveat",
+   "problem": "“A coin's age is not how long anyone held bitcoin” appears twice in consecutive paragraphs.",
+   "fix": "Keep it once, under “What it does not show.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video title",
+   "problem": "“Did small pieces of the same age move more often?” leaves the time comparison implicit: more often than when?",
+   "fix": "Use “Bitcoin: Small pieces move more at the same age than before.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt text, third chart",
+   "problem": "“Corrected totals of 1.01 and 0.64” calls yearly rates totals. Both figures are supported, but the unit and period should stay clear.",
+   "fix": "Use “Yearly rates with spends made in 2009 deducted: 1.01 in 2016–17 and 0.64 in 2023–25. No conclusion changed.”"
+  },
+  {
+   "id": "F8",
+   "severity": "note",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The cited finding sentence supports the broad contrast. The exact coin-size cutoff, start-of-period rule, and comparison windows in the claim are supported elsewhere in the source.",
+   "fix": "Add study.json’s discovery sentence, unit field, and finding F2 to the support entry."
+  }
+ ],
+ "could_not_verify": [
+  "The study text and metadata do not show whether the finished video uses AI narration, whether the narration matches the on-screen text, or whether all three charts display the stated source credits and published captions."
+ ],
+ "responses": {}
+}
