@@ -2,19 +2,17 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.05 (one call shared by 2 posts on the same source).
 
-Hold publication until the opening names the smallest coins the study included. The three period figures are supported, but the thread should make clear that they come from the line across all eight sizes, not from comparing the two groups directly.
+No publication blocker. The finding and figures are supported, but the thread should distinguish the all-size comparison from the chart’s observed rates, carry the chart credit, and keep the X version text only.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): The standalone opening compares large coins with “small coins” without saying that the study left out coins under 1,000 sats. Part 2 names the smallest group, but a reader who only sees part 1 gets a broader finding than the study measured.  
-  Fix: Add “Coins under 1,000 sats were left out” to part 1. Keep the sentence about moves between one owner's own wallets.
-- **F2** (major, rule 3, Bluesky, Nostr and X, part 2): “Drawing one line through all eight sizes” is supported, but “bitcoin in the largest group … moved about 54 times as often” can still read as a direct comparison of the two groups. The direct comparison gave about 66, 115 and 9 times: it rose before falling, whereas the estimate from the line fell across all three periods.  
-  Fix: Make the line the subject: “One line through all eight coin sizes gives a gap between the largest and smallest of about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”
-- **F3** (major, rule 4, Bluesky, Nostr and X, part 2): The post follows the article's shorthand “1,000–10,000 sats,” but the exact smallest group ends at 9,999 sats. A coin of 10,000 sats belongs to the next group.  
-  Fix: Use “1,000–9,999 sats.”
-- **F4** (major, rule 5, Bluesky and Nostr, part 2 chart): The supplied chart copy gives the dates and rates, but it has no source credit. “Turnover per year” also leaves out that the rate is measured against the bitcoin held in each size group.  
-  Fix: Retain the chart's period labels and add the published caption wording “How many times a year each coin size was spent, for the amount held, in three periods” and “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
-- **F5** (minor, rule 0, X, part 2 image): The supplied X version includes a “part 2 image alt,” which indicates a chart attachment despite the house rule that X posts are text only.  
-  Fix: Keep part 2 as text and omit the chart attachment on X.
-- **F6** (minor, rule 0, Bluesky, Nostr and X, part 3): The thread goes straight from the figures to “This is about coins, not people.” It gives the caveat but skips the study's practical point about how to read a size gap that changes over time.  
-  Fix: Before the caveat, add “A pattern from one period may not hold in the next.”
+- **F1** (major, rule 3, Bluesky, Nostr and X, part 2): “One line through all eight coin sizes gives a gap” signals that the numbers come from a line, but it does not clearly distinguish them from a direct comparison of the largest and smallest groups shown in the chart. That distinction matters: the direct comparison puts the two earlier periods in the opposite order.  
+  Fix: Say: “Using one line to sum up all eight sizes, bitcoin in the largest coins moved about 54 times as often as in the smallest, for the amount held, in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”
+- **F2** (major, rule 5, Bluesky and Nostr, part 2 chart and image alt text): “Dot plot of turnover per year by coin size” gives the dates and the chart’s takeaway, but the supplied copy has no source credit and leaves out “for the amount held” from the unit. “The smallest coins turned over 0.66, 0.65 and 1.95 times a year” can then sound like a count of how often individual coins moved.  
+  Fix: Keep the periods and the takeaway. Use the page’s unit line, “How many times a year each coin size was spent, for the amount held,” and retain “Source: The Economic Node” on the chart and in its accessible description.
+- **F3** (minor, rule 0, X, part 2 image): The “part 2 image alt” indicates a chart attachment, but the X version is text only under the house rule.  
+  Fix: Remove the X chart attachment and its alt text. Keep the comparison in the post text.
+- **F4** (minor, rule 0, Bluesky, Nostr and X, parts 2–3): The thread goes from the numbers straight to “This is about coins, not people.” That caveat is useful, but the thread leaves out what the changing gap means for how to read coin size.  
+  Fix: Before the caveat, add: “Coin size alone can’t tell us which balances are kept for paying and which are kept for saving.”
+- **F5** (minor, rule 7, Bluesky, Nostr and X versions): The versions repeat “From 2014 to 2025” and the same three-part text verbatim, apart from the study link on Bluesky and Nostr.  
+  Fix: Keep the finding and caveats, but vary the emphasis. For example, use the source’s observation that the middle sizes slowed while the smallest sped up in one version.
