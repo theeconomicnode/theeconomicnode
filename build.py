@@ -395,15 +395,15 @@ def not_yet_in_place():
     if not items: return ''
     return 'Not yet in place: ' + (', '.join(items[:-1]) + ' and ' + items[-1] if len(items) > 1 else items[0]) + '.'
 
-def home_signup():
+def home_signup(page='/', fid='sub-email-home', cls=' home'):
     """The study pages' "Get the next finding" box, on the homepage beneath the featured research (site UI/UX audit,
     founder decision Dec 13, 2026: a visible route to subscribe; no pop-ups, sticky prompts or new email automation)."""
     if not (S.get('newsletter') or {}).get('buttondown_username'):
         return ''
     lead = S.get('promise') or 'Get new research when it is published.'
-    return (f'<aside class="follow-box home" aria-label="Get the next finding"><h2>Get the next finding</h2>'
+    return (f'<aside class="follow-box{cls}" aria-label="Get the next finding"><h2>Get the next finding</h2>'
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
-            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form('/', 'sub-email-home') + '</aside>')
+            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form(page, fid) + '</aside>')
 
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
@@ -3018,12 +3018,13 @@ def build():
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
-    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'start',
+    pages.append(({'title': 'Start here', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
-                   'seo_title': f'Bitcoin research reading paths | {S["name"]}',
-                   'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
+                   'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
+                   'description': 'New to Bitcoin economics? Start with a plain question, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
-                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))))))
+                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
+                              home_signup('/reading-paths/', 'sub-email-start', ''))))
     pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
