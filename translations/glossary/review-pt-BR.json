@@ -1,0 +1,79 @@
+{
+ "page": "/glossary/",
+ "lang": "pt-BR",
+ "translation_sha256": "fa1504103cf76749b4ac5f440939bddcb0330a97d3d893615dedcdb7f2b7c8a4",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 82952,
+ "tokens_in": 22691,
+ "tokens_out": 5191,
+ "cost_usd": 0.0486,
+ "usage": {
+  "prompt_tokens": 22691,
+  "completion_tokens": 5191,
+  "total_tokens": 27882,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4597,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Restore the three inline formulas verbatim and clarify the disclosure about older protocols and the choice of percentile in the fee-rate definition.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 89,
+   "problem": "The translation changes «100,000,000» and «10,000» inside inline code. The formula must be kept verbatim, even though the surrounding prose uses Brazilian number formatting.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 188,
+   "problem": "The translation changes the modulus from «1,000 sats» to «1.000 sats» inside inline code, where the original notation must be preserved.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 202,
+   "problem": "The translation changes the modulus from «10,000 sats» to «10.000 sats» inside inline code, where the original notation must be preserved.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 265,
+   "problem": "«Os declaram o limite depois do fato, e dizem isso» obscures the disclosure: some older protocols state the threshold after the test and explicitly say that they did so.",
+   "fix": "Alguns protocolos mais antigos declaram esse limite depois do teste e deixam isso explícito."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 314,
+   "problem": "«E as da décima parte mais cara» changes the English «or» to «and», making the three groups sound like a joint input rather than alternatives for the selected percentile.",
+   "fix": "Quanto as transações da décima parte mais barata, as do meio da distribuição ou as da décima parte mais cara pagaram por espaço em um bloco, em um período de duas semanas."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the separately supplied Portuguese accessibility labels are applied in the rendered page."
+ ],
+ "responses": {
+  "F1": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
+  "F2": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
+  "F3": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
+  "F4": "rejected: round 3 final; wording is a faithful rendering of the English",
+  "F5": "rejected: round 3 final; wording is a faithful rendering of the English"
+ }
+}
