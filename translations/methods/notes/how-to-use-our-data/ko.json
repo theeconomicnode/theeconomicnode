@@ -1,0 +1,266 @@
+{
+ "lang": "ko",
+ "source": "/methods/notes/how-to-use-our-data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "무료 도구로 우리 데이터를 직접 탐색하기"
+  },
+  {
+   "kind": "description",
+   "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
+   "tr": "비트코인 연구 뒤에 있는 숫자를 직접 살펴보세요. 데이터를 내려받고, 발표된 발견을 몇 줄로 재현하고, 자신이 궁금한 점도 이 데이터로 살펴볼 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 12일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "무료 도구로 우리 데이터를 직접 탐색하기"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "연구의 근거가 된 수치를 직접 살펴보거나, 자신이 궁금한 점을 데이터로 알아보고 싶으신가요? 우리가 발표하는 모든 연구에는 그 근거가 된 데이터가 함께 제공되며, 어떤 목적으로든 무료로 사용할 수 있습니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]를 예로 들어, 데이터를 불러오는 방법, 발표된 발견을 몇 줄로 재현하는 방법, 그리고 더 나아가는 방법을 보여 줍니다. 소개하는 도구는 모두 무료 오픈 소스(Python, DuckDB, R)이며, 각 예제는 발표된 파일로 실제 실행해 보았습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "발행물 유형"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>방법론 노트: 우리 연구를 재사용하기 위한 안내서이며 실증적 발견이 아닙니다.</b> 우리가 발표하는 것을 사용하는 방법을 보여 줍니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Where the data lives",
+   "tr": "데이터가 있는 곳"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "각 연구의 데이터는 고정된 버전별 주소 <code>/data/&lt;study&gt;/v1/</code>에 있습니다. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]의 경우 이 폴더에는 다음이 들어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>: 일별 표이며, <code>.parquet</code>(더 작고 빠름)와 <code>.json</code>으로도 제공됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, which explains every column in words;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>: 모든 열을 말로 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<code>datapackage.json</code>, the same description in the open <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> format, so software can read the column types and meanings;",
+   "tr": "<code>datapackage.json</code>: 같은 설명을 개방형 <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> 형식으로 담은 것으로, 소프트웨어가 열의 유형과 의미를 읽을 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "a zip of everything, and <code>index.json</code>, which lists the files.",
+   "tr": "모든 것을 담은 zip 파일과, 파일 목록을 보여 주는 <code>index.json</code>."
+  },
+  {
+   "kind": "text",
+   "en": "The data is released under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, with no API key or sign-up: they are plain files. A list of every published dataset is at <a href=\"/data/index.json\">/data/index.json</a>.",
+   "tr": "데이터는 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>로 공개되며, API 키나 가입이 필요 없습니다. 그냥 파일입니다. 발표된 모든 데이터 세트의 목록은 <a href=\"/data/index.json\">/data/index.json</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
+   "tr": "<b>이 주소의 내용은 절대 바뀌지 않습니다.</b> <code>/v1/</code>의 데이터는 발표 시점에 고정됩니다. 연구가 정정되거나 확장되면 새 데이터는 새 경로(<code>/v2/</code>)를 받으므로, 버전 1을 가리키는 코드는 처음부터 대상으로 삼은 그 버전의 수치를 계속 반환합니다. 변경 사항은 데이터 변경 피드(<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)에서 알립니다."
+  },
+  {
+   "kind": "text",
+   "en": "Read the README first",
+   "tr": "README부터 읽기"
+  },
+  {
+   "kind": "text",
+   "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
+   "tr": "이 표는 트랜잭션 출력을 UTC 날짜, 트랜잭션 형태(<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>), 달러 규모 구간(<code>small</code>은 100달러 미만, <code>mid</code>, <code>large</code>는 10,000달러 초과)별로 셉니다. 각 행에는 비중이 아니라 건수가 들어 있으므로, 비중은 건수를 합한 뒤 나누어 계산합니다. 주의가 필요한 열이 두 가지 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
+   "tr": "<code>btc_round_*</code> 열들은 상호 배타적입니다. 각 출력은 그 금액이 나누어떨어지는 집계 단위 중 가장 큰 단위에 해당하는 열에서 한 번만 셉니다. \"10,000 sats의 배수\"는 10,000 sats 이상의 단위에 해당하는 열의 건수를 합한 것이고, \"1,000 sats의 배수\"는 여기에 <code>btc_round_1000</code> 열의 건수를 더한 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
+   "tr": "달러 기준으로 딱 떨어지는 금액에 가까운 출력의 비중을 구할 때는 우연의 영향을 보정합니다. 일부 금액은 우연히 그런 값에 가까워지기 때문에 순비중은 <code>(usd_near − usd_bg / 2) / n</code>입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Skipping these two rules is the quickest way to get numbers that don't match the study.",
+   "tr": "이 두 규칙을 건너뛰는 것이 연구와 맞지 않는 숫자를 얻는 가장 빠른 길입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild a published finding",
+   "tr": "발표된 발견 재현하기"
+  },
+  {
+   "kind": "text",
+   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "이 연구의 발견 F1은 다음과 같습니다. \"2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 달러 기준으로 딱 떨어지는 금액에 가까운 출력의 비중은 우연에 의한 비중을 빼면 3.9%였고, 10,000 sats의 배수인 출력의 비중은 2.0%였다.\" 발견 N1은 5.6%가 1,000 sats의 배수였다고 덧붙입니다. 아래의 각 예제는 이 세 숫자를 모두 재현합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Python, standard library only",
+   "tr": "Python, 표준 라이브러리만 사용"
+  },
+  {
+   "kind": "text",
+   "en": "Nothing to install. This reads the file straight from the site:",
+   "tr": "설치할 것이 없습니다. 다음 코드는 사이트에서 파일을 바로 읽습니다."
+  },
+  {
+   "kind": "text",
+   "en": "DuckDB SQL",
+   "tr": "DuckDB SQL"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://duckdb.org/\">DuckDB</a> is a free, open-source database that runs on a laptop with no server. It can query the Parquet file over the web without downloading it first:",
+   "tr": "<a href=\"https://duckdb.org/\">DuckDB</a>는 무료 오픈 소스 데이터베이스로, 서버 없이 노트북에서 실행됩니다. Parquet 파일을 먼저 내려받지 않고도 웹을 통해 바로 조회할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "R",
+   "tr": "R"
+  },
+  {
+   "kind": "text",
+   "en": "It prints the same 3.9%, 2.0% and 5.6%.",
+   "tr": "똑같이 3.9%, 2.0%, 5.6%가 출력됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Python, with our package",
+   "tr": "Python, 저희 패키지 사용"
+  },
+  {
+   "kind": "text",
+   "en": "If you use Python often, our small open-source package <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a> fetches any study's tables from these same addresses, so you don't need to copy URLs:",
+   "tr": "Python을 자주 쓴다면, 저희의 작은 오픈 소스 패키지 <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a>가 바로 이 주소들에서 어떤 연구의 표든 가져오므로 URL을 복사할 필요가 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The rules above still apply: the package loads the published table and does no calculation of its own.",
+   "tr": "위의 규칙은 그대로 적용됩니다. 패키지는 발표된 표를 불러올 뿐이며 자체적으로 어떤 계산도 하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
+   "tr": "노트북 환경을 선호한다면, 연구의 전체 재현 과정도 <a href=\"https://jupyter.org/\">Jupyter</a> 노트북으로 발표되어 있으며 데이터 세트의 README에서 링크됩니다. README에는 스프레드시트에서 한 줄로 데이터를 불러오는 방법도 나와 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Take it further",
+   "tr": "더 나아가기"
+  },
+  {
+   "kind": "text",
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "발표된 숫자와 일치하면 한 번에 하나씩만 바꿔 보세요. <code>year(day) = 2025</code>를 <code>GROUP BY year(day)</code>로 바꾸면 연도별 계열을 얻을 수 있습니다. <code>size</code> 필터의 값을 <code>large</code>로 바꾸면 대액 출력에서 반대 패턴을 볼 수 있습니다(발견 F4). <code>shape</code> 필터의 값을 <code>batch</code>로 바꾸면 일괄 트랜잭션이 어떻게 다른지 볼 수 있습니다(그것이 왜 중요한지는 <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [트랜잭션이 지불이 아닐 때]에서 설명합니다)."
+  },
+  {
+   "kind": "text",
+   "en": "Two cautions when you do:",
+   "tr": "그렇게 할 때 주의할 점이 두 가지 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>데이터를 새 기준으로 나누어 살펴보는 것은 탐색적 분석입니다.</b> 연구의 검정은 확인 분석을 실행하기 전에 정해 두었습니다. 데이터를 본 뒤에 고른 비교는 새로운 관찰이지 확인된 발견이 아니며, 그렇게 기술해야 합니다. 달러가 처음으로 앞서는 연도를 정하는 규칙 같은 연구 자체의 판정 규칙은 그 프로토콜에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>한계는 데이터와 함께 따라갑니다.</b> 이 표는 거스름돈 출력을 포함해 출력 건수를 세고, 일별 종가로 각 출력의 가치를 환산합니다. 이 표로는 Lightning을 통한 지불이나 수탁 서비스를 통한 지불을 관측할 수 없습니다. 연구의 \"보여 주지 않는 것\" 섹션에 명시된 모든 한계는 이 데이터로 만드는 모든 것에 적용됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Citing what you build",
+   "tr": "데이터를 활용한 작업에서 데이터 세트 인용하기"
+  },
+  {
+   "kind": "text",
+   "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
+   "tr": "CC0이므로 인용은 필수가 아닙니다. 데이터를 바탕으로 만든 것을 발표한다면, 데이터 세트와 그 버전을 인용하면 독자가 어떤 데이터를 사용했는지 정확히 찾아볼 수 있습니다. 각 연구 페이지의 인용 파일에는 데이터 세트용 항목이 따로 들어 있습니다. 데이터에서 문제를 발견하거나, 결과를 다시 계산했는데 다른 답이 나왔다면 <a href=\"/challenge/\">알려 주세요</a>. 확인된 오류는 날짜가 표시된 새 버전에서 정정합니다."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "이 노트에 대하여"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 우리 연구를 재사용하기 위한 안내서이며 실증적 발견이 아님"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026년 12월 12일"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "발행처"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "라이선스"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "본문 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href=\"/licence/\">자세히</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "색인"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "모든 발행물과 함께 <a href=\"/research/#methods-notes\">연구 등록부</a>에 수록"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "인용 방법"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [무료 도구로 우리 데이터를 직접 탐색하기]. 방법론 노트. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ]
+}
