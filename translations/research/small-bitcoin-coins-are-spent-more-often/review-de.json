@@ -1,0 +1,362 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "de",
+ "translation_sha256": "81f0173c7194042ebe9bb4e057666c2f28986eab3c69b0ebd2eaca9b25a8fefe",
+ "source_sha256": "1ca6fb09b8d235c40afbd54be5159a6f49aa76f59c89b1c04baf59dc7eb8b916",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 140642,
+ "tokens_in": 37147,
+ "tokens_out": 10477,
+ "cost_usd": 0.0895,
+ "usage": {
+  "prompt_tokens": 37147,
+  "completion_tokens": 10477,
+  "total_tokens": 47624,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5597,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation confuses spending by value with spending by count in several places, misidentifies the comparator for the small-coin result, and obscures parts of the methods and correction record.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Kleine Coins” drops “bitcoin” from the name of the coins being studied. In a standalone title, this can mean small coins from any cryptocurrency.",
+   "fix": "Kleine Bitcoin-Coins bewegen sich häufiger, Bitcoin insgesamt weniger"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin gesamt weniger” omits what decreased and can be read as saying there is less Bitcoin overall. “Wie viel an älteren Coins liegt” then has no clear reference to the slowdown.",
+   "fix": "Insgesamt wird weniger Bitcoin ausgegeben. Wie viel von diesem Rückgang allein auf ältere Coins zurückgeht, ist ungeklärt."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Kleine Coins” omits that the first part of the headline is specifically about pieces of bitcoin.",
+   "fix": "Kleine Bitcoin-Coins bewegen sich häufiger, Bitcoin insgesamt weniger"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Die zweite Frage [kann] alles verlangsamen” makes the question itself the cause and adds “alles.” The cause in the English is an older stock of coins; the slowdown concerns spending.",
+   "fix": "Ältere Coins werden seltener ausgegeben. Ein älterer Coin-Bestand kann daher die Ausgaberate senken, selbst wenn die Antwort auf die erste Frage „keine Veränderung“ lautet."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Bitcoin im Wert von 40 % von ihnen” does not clearly say that 40% refers to the Bitcoin value of the starting stock, not the number of coins.",
+   "fix": "In diesem Tempo würde in einem Jahr Bitcoin im Umfang von 40 % des Gesamtwerts dieser Coins zu Quartalsbeginn ausgegeben."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Vor der größeren der beiden anderen Gruppen” identifies the comparison group by its size. The gap is to whichever of the two other groups has the higher residual, as specified in segment 204.",
+   "fix": "(bei kleinen Coins lag das Residuum pro Jahr um +0,22 über dem höheren der beiden Residuen der anderen Größenklassen; Spanne +0,14 bis +0,33)"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Das Ergebnis wäre unentschieden” suggests a tie. Under the alternative bootstrap setting, the evidence would leave the result unresolved.",
+   "fix": "Hätten wir die Spanne aus Läufen mit vier statt zwei Quartalen berechnet, hätte das untere Ende bei 0,042 gelegen, und das Ergebnis wäre ungeklärt geblieben."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Oder es werden heute andere Arten kleiner Coins erzeugt” states the final possible explanation in the indicative, dropping the explicit “might.”",
+   "fix": "Oder es könnten heute andere Arten kleiner Coins erzeugt werden."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Als Anteil dieser Coins” reads as a share of the number of coins. The chart divides the Bitcoin amount spent by the Bitcoin value of the existing coins.",
+   "fix": "Pro Jahr aus bestehenden Coins ausgegebener Bitcoin-Betrag als Anteil ihres Gesamtwerts, 2012 bis 2026"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Die Altersmischung der Coins von 2013–16 bleibt erhalten” can mean retaining the coins from those years. The comparison holds their period’s age distribution fixed, not the coins themselves.",
+   "fix": "Die schwarze Linie zeigt den zweiten Vergleich mit unveränderter Altersverteilung: Die Altersverteilung des Coin-Bestands bleibt auf dem Stand von 2013–16, während sich die Ausgaberaten je Altersgruppe ändern können."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“Als Anteil dieser Coins” makes the denominator sound like the number of coins. The slowdown is in a value-based rate.",
+   "fix": "der Rückgang betrifft den pro Jahr aus bestehenden Coins ausgegebenen Bitcoin-Betrag als Anteil des Gesamtwerts dieser Coins"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Als Anteil dieser Coins” makes the denominator sound like the number of coins. The slowdown is in a value-based rate.",
+   "fix": "der Rückgang betrifft den pro Jahr aus bestehenden Coins ausgegebenen Bitcoin-Betrag als Anteil des Gesamtwerts dieser Coins"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 94,
+   "problem": "“Mindest-Coin-Größen, die sich kaum unterscheiden” says the minimum sizes themselves are nearly the same. The English attachment is ambiguous, but segments 185 and 217 clarify that the thresholds differ and have little effect on the estimates.",
+   "fix": "Jede Zeile steht für eine Altersgruppierung, jeder Punkt für einen Testlauf (mit drei verschiedenen Basiszeiträumen und drei Mindestgrößen für Coins; die Wahl der Mindestgröße ändert die Ergebnisse kaum)."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "In “352.633 Bitcoin, die nicht mehr existierten, mehr als jemals Bitcoin erzeugt wurde,” the final comparison reads as if 352.633 BTC alone exceeded all issuance. The technical summary identifies the inflated stock total as what exceeded issuance.",
+   "fix": "Dadurch enthielt jede Bestandssumme ab 2010 noch 352.633 Bitcoin, die bereits ausgegeben worden waren. Jede dieser Summen lag damit über der bis dahin insgesamt erzeugten Bitcoin-Menge."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“Häufiger ausgegeben” makes the heading a claim about spending frequency. This section reports an increase in the share of Bitcoin value spent, not the share of coins spent.",
+   "fix": "Bei alten Coins wird ein größerer Wertanteil ausgegeben als früher"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“Ältere Coins werden häufiger ausgegeben” turns a descriptive value-based result into a count-based frequency claim. The 2% and 22% are shares of the Bitcoin held in the age group.",
+   "fix": "Ein weiteres Muster, das wir nur beschreiben und das nicht Teil der Tests ist: Bei älteren Coins wird ein größerer Anteil des darin gehaltenen Bitcoin-Betrags ausgegeben als früher."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“Häufiger ausgegeben” gives the chart a count-based heading, although its lines show the share of value spent.",
+   "fix": "Bei alten Coins wird ein größerer Wertanteil ausgegeben als früher"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Logarithmische Linien” describes the lines as logarithmic rather than identifying the scale on which the rates are plotted.",
+   "fix": "Liniendiagramm mit logarithmischer Skala: pro Jahr ausgegebener Wert geteilt durch den gehaltenen Wert, nach Coin-Alter, für 2013–16, 2017–21 und 2022–25."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 113,
+   "problem": "“Logarithmische Linien” describes the lines as logarithmic rather than identifying the scale on which the rates are plotted.",
+   "fix": "Liniendiagramm mit logarithmischer Skala: pro Jahr ausgegebener Wert geteilt durch den gehaltenen Wert, nach Coin-Alter, für 2013–16, 2017–21 und 2022–25."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Um das Zehnfache” does not clearly express a factor of ten between adjacent gridline values. “Seltene und häufige Ausgaben” also invites a reading based on the number of spends rather than the value-based rate on the axis.",
+   "fix": "Je tiefer die Linie liegt, desto kleiner ist der ausgegebene Wertanteil. Jede Gitterlinie steht für das Zehnfache des Werts der darunterliegenden Linie. So passen niedrige und hohe Ausgaberaten in dasselbe Diagramm."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "“Wie lange jemand ihn gehalten hat” refers to the individual coin. The limitation is that the blockchain does not show how long anyone held bitcoin, including through moves that replace the original coin.",
+   "fix": "Die Blockchain zeigt nicht, wie lange jemand Bitcoin gehalten hat."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 130,
+   "problem": "“Weniger Ausgaben in jedem Alter” can mean fewer spending events. Here the alternatives explain the slowdown in the amount of Bitcoin moved.",
+   "fix": "Beim bewegten Bitcoin-Betrag sind die Ergebnisse sowohl mit einem älteren Coin-Bestand als auch mit einem niedrigeren ausgegebenen Wertanteil je Altersgruppe vereinbar. Wie viel beide Faktoren jeweils erklären, lässt sich aus den Daten nicht ableiten."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Ob sich weniger bewegender Bitcoin zeigt, dass” obscures the opening research question, and “eine ungeklärte Hälfte” makes the revised estimate and its uncertainty unclear.",
+   "fix": "Unsere Ausgangsfrage war, ob weniger Bitcoin bewegt wird, weil die Halter ihre Coins behalten. Ein erster Lauf deutete darauf hin, dass der Rückgang überwiegend auf ältere Coins zurückging. Als wir genau erfassten, welche Coins zu Beginn jedes Quartals bereits existierten, sank der geschätzte Anteil auf etwa die Hälfte. Wie groß er tatsächlich war, blieb ungeklärt. Der Befund zu den kleinen Coins blieb nach der Korrektur bestehen."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Ältere Coins, getestet an der ersten Hälfte von 2027” attaches the test to the coins rather than to the hypothesis and does not clearly identify the first-half data as the unseen test data.",
+   "fix": "Wenn wir das anhand der Daten für das erste Halbjahr 2027 prüfen, die noch niemand gesehen hat: Erklären ältere Coins dann mindestens die Hälfte des Rückgangs?"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 143,
+   "problem": "“Nicht als deren größter Teil geklärt” obscures the limitation. The English says aging explains part of the slowdown, but it has not been established that it explains most of it.",
+   "fix": "Bei den bereits vorhandenen Coins erklärt die Alterung einen Teil des Rückgangs. Ob sie den Rückgang überwiegend erklärt, bleibt ungeklärt."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 150,
+   "problem": "“Coins jedes Alters seltener ausgegeben werden” implies lower frequency by coin count. The unresolved comparison here concerns the amount spent at each age relative to the value held.",
+   "fix": "Bei den bereits vorhandenen Coins ließ sich nicht klären, wie viel des Rückgangs auf ältere Coins zurückgeht und wie viel darauf, dass je Altersgruppe ein geringerer Anteil des Bitcoin-Werts ausgegeben wird."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 162,
+   "problem": "“Die noch keine Studie getestet hat” can attach to “unseren früheren Studien,” making it sound as if the earlier studies, rather than the proposed links, have not been tested.",
+   "fix": "Mögliche Zusammenhänge zwischen diesem Ergebnis und unseren früheren Studien. Keiner dieser Zusammenhänge wurde bisher in einer Studie geprüft. Jeder ist eine offene Frage, kein Befund; diese Fragen fließen in unsere Liste künftiger Studien ein."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 178,
+   "problem": "In the formula, “÷ dieser Wert” points to “der im Quartal ausgegebene Wert,” which would divide the amount spent by itself. The denominator is the total starting value of the eligible outputs.",
+   "fix": "4 × im Quartal ausgegebener Wert aus den zu Quartalsbeginn vorhandenen Outputs ÷ Gesamtwert dieser Outputs zu Quartalsbeginn."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 178,
+   "problem": "“Abstand zur größeren der anderen Größen” points to the size of the outputs. H3 compares the small-output residual with the higher of the other two residuals.",
+   "fix": "Outputs unter 0,01 BTC +0,18, Abstand zum höheren Residuum der beiden anderen Größenklassen +0,22 (+0,14 bis +0,33)"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 178,
+   "problem": "“Planmäßige Ausgabemenge” can be read as a scheduled spending amount, especially after “Ausgaben” has been used for spends. This is a comparison with cumulative Bitcoin issuance.",
+   "fix": "und damit über der bis dahin laut Emissionsplan erzeugten Bitcoin-Menge liegt"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“Korrekturdatensatz” says a dataset replaced the first run. The first run was superseded by the published correction record based on the exact data, not by the dataset alone.",
+   "fix": "Der erste Lauf mit einem Bin-Start-Proxy wurde durch einen Korrektureintrag abgelöst, der auf den exakten Daten zum Quartalsbeginn beruht. Beide sind veröffentlicht."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Die Daten sind jeder Output” is not intelligible as a description of coverage. The point is that the intervals do not reflect sampling individual outputs: all eligible outputs are included.",
+   "fix": "Diese Intervalle zeigen die Abhängigkeit von bestimmten Quartalen; die Daten umfassen sämtliche Outputs, die die Auswahlkriterien erfüllen."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“Mit der Ausgabemenge abgeglichen” can mean checked against the amount spent. The missing validation was a reconciliation of the stock against Bitcoin issuance as of each quarter start.",
+   "fix": "Die Bestandssummen wurden zu Quartalsbeginn nicht mit der bis dahin erzeugten Bitcoin-Menge abgeglichen. Bei diesem Abgleich wurde nach der Veröffentlichung der Loader-Fehler bei den Ausgaben aus dem Jahr 2009 entdeckt."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“Um +0,18 Mal häufiger” can be read as a relative increase, and “zur größeren der beiden anderen Größenklassen” selects a comparator by coin size. The estimate is an absolute difference in annual spends per output, and the gap is to the higher residual.",
+   "fix": "Für Outputs unter 0,01 BTC betrug der Unterschied zwischen 2023–25 und gleich alten Outputs in 2013–16 +0,18 Ausgaben pro Output und Jahr (+0,10 bis +0,28); der Abstand zum höheren der beiden Residuen der anderen Größenklassen betrug +0,22 (+0,14 bis +0,33)."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 193,
+   "problem": "“Datierung … statt genau auf den Quartalsbeginn verschob … von 0,74 … auf 0,54” suggests that adopting the proxy lowered the estimate and that the alternative dates all outputs to quarter start. The correction instead determined which outputs were in stock at quarter start. The English construction is also ambiguous in isolation; the correction history establishes the direction.",
+   "fix": "Der Wechsel von der Datierung der Outputs auf den Beginn ihres 1.000-Block-Bins zur exakten Bestimmung des Bestands zu Quartalsbeginn senkte den durch Alterung erklärten Anteil von 0,74 (gestützt) auf 0,54 (ungeklärt)."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 228,
+   "problem": "“Die planmäßige Ausgabemenge übersteigt” can be read as exceeding planned spending. The stock exceeded scheduled issuance.",
+   "fix": "und damit über der bis dahin laut Emissionsplan erzeugten Bitcoin-Menge liegt"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 228,
+   "problem": "“Drei Tage vor seinen Ausgaben endete” can mean the exposure ended three days before the quarter’s spending occurred. The comparison is between the end of the exposure period and the cutoff through which spending was counted.",
+   "fix": "und dass der Beobachtungszeitraum für die Rate des letzten Quartals drei Tage vor dem Stichtag endete, bis zu dem die Ausgaben dieses Quartals erfasst wurden"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 230,
+   "problem": "“Zulässiger Quartalsbeginn-Outputs” can mean outputs created at quarter start. The novelty claim concerns eligible outputs already in the stock at quarter start.",
+   "fix": "Unter den Arbeiten, die wir gelesen haben, wendet keine eine referenzbasierte Altersstandardisierung auf den langfristigen Rückgang der Umschlagsrate von Outputs an, die zu Quartalsbeginn bereits vorhanden sind und die Auswahlkriterien erfüllen;"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“Korrekturdatensatz” promises a corrected dataset in place of the record documenting the correction. The data are already listed separately.",
+   "fix": "die Dokumentation der Korrektur"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“Frühere Forschungsprüfungen” means research checks performed earlier. This audit entry is about checking prior research against the study at successive stages.",
+   "fix": "Prüfung der bisherigen Forschung: Stufe A zu Beginn, Stufe B anhand des Ergebnisses, abschließende Prüfung des eigenen Forschungsbeitrags"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 246,
+   "problem": "“Scan der Quartalsbeginne” suggests rescanning the quarter boundaries themselves. The rescan determines which outputs were in stock at those boundaries.",
+   "fix": "Erneuter Scan zur exakten Bestimmung der Bestände zu Quartalsbeginn; derselbe eingefrorene Code wurde auf den korrigierten Daten erneut ausgeführt (eine Korrektur der Eingabedaten, keine Änderung von Protokoll, Hypothesen, Schwellen oder Testzeiträumen)"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 254,
+   "problem": "“Ein loaderkorrigierter Begleitlauf … mit seiner Ausgabe” describes a run and its output, not the companion data and corresponding results available for download.",
+   "fix": "die Begleitdaten aus dem korrigierten Loader (Ausgaben aus dem Jahr 2009 abgezogen; Version 2.1) mit den zugehörigen Laufresultaten"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 285,
+   "problem": "“Begriffe und Daten für Leser werden aus dem Datensatz erzeugt” says both the terms and the data are generated from a dataset. The entry describes reader-facing terminology and dates generated from the revision record.",
+   "fix": "<span class=\"muted\">Grund: Website-Audit, Entscheidung des Gründers vom 13. Dezember 2026: verständliche Begriffe für Leser und Datumsangaben aus dem Änderungsprotokoll.</span>"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 289,
+   "problem": "“Die planmäßige Ausgabemenge überstieg” can be read as exceeding planned spending. The inflated stock exceeded scheduled issuance.",
+   "fix": "und damit über der bis dahin laut Emissionsplan erzeugten Bitcoin-Menge lag"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 290,
+   "problem": "“Feste Mischung 0,92 -&gt; 0,90” makes the numbers sound like changes to the fixed age mix. They refer to the spending velocity computed with that mix held fixed.",
+   "fix": "Wert-Umschlagsrate bei fester Altersverteilung 0,92 -&gt; 0,90"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 305,
+   "problem": "“Jede gelesene Quelle sagt nun auch” attributes statements about this study to the earlier sources themselves. The publication added a comparison for each source.",
+   "fix": "Zu jeder gelesenen Quelle wird nun auch erläutert, wie sich das Ergebnis dieser Studie zu ihr verhält (Veröffentlichungsprüfung 29, im Forschungsindex aufgeführt)."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 139: The English can ask either whether fees affect when coins move or whether fee conditions change when coins move. The German chooses the first reading.",
+  "Segment 305: The English describes alternatives as already run and recorded while also including ones never tested. The segments do not establish precisely what the table includes under untested alternatives.",
+  "The rendered charts, linked materials and archive copies were not supplied; their contents could not be checked against the translated labels and descriptions."
+ ],
+ "responses": {}
+}
