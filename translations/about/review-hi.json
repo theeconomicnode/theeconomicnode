@@ -1,0 +1,179 @@
+{
+ "page": "/about/",
+ "lang": "hi",
+ "translation_sha256": "4bf735cd3e9c32c5f39d71f383ba1b72540d41717964532ce5864b4d450fd9ad",
+ "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 42605,
+ "tokens_in": 8008,
+ "tokens_out": 6645,
+ "cost_usd": 0.0412,
+ "usage": {
+  "prompt_tokens": 8008,
+  "completion_tokens": 6645,
+  "total_tokens": 14653,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4275,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish aggregate data from complete data, state the accountability and disclosure commitments accurately, and clarify several methodological and publication labels.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“अनुभवजन्य Bitcoin अर्थशास्त्र करता है” reads like a literal calque, and “समझना” changes the definition from studying Bitcoin through observable evidence to understanding it.",
+   "fix": "The Economic Node अनुभवजन्य Bitcoin अर्थशास्त्र पर काम करता है: यानी Bitcoin के अवलोकन योग्य इतिहास, संरचना और व्यवहार के आधार पर उसका एक मौद्रिक और आर्थिक व्यवस्था के रूप में अध्ययन करता है।"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“समग्र रूप में” and “समग्र डेटा” can mean comprehensively and complete data. The English limits both the reporting and the disclosed data to the aggregate level.",
+   "fix": "एक स्वतंत्र शोध परियोजना। हम सार्वजनिक Bitcoin बहीखाते को अपने ही फुल नोड से पढ़ते हैं और पैसे, व्यवहार और आर्थिक व्यवस्थाओं के बारे में उससे जो पता चलता है, उसे समेकित स्तर पर प्रकाशित करते हैं। साथ में हर परिणाम की दोबारा गणना के लिए ज़रूरी समेकित डेटा और विश्लेषण कोड भी प्रकाशित करते हैं।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“बिना किसी के नियंत्रण के पैसे का तालमेल करने दिया है” makes money itself the object of an unclear coordination process and can imply an absence of all control. The English describes people coordinating with one another without anyone running the system.",
+   "fix": "2009 से Bitcoin ने दुनिया भर के लोगों के लिए किसी केंद्रीय संचालक के बिना पैसे से जुड़े कामों में आपसी तालमेल बिठाना संभव बनाया है"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“लोगों के बताए के बजाय देखे गए रूप में” does not clearly convey the distinction between observing behavior and relying on people’s reports of their own behavior.",
+   "fix": "नमूने के बजाय पूरे रिकॉर्ड के आधार पर, और लोगों से उनके अपने व्यवहार का ब्यौरा लेने के बजाय उस व्यवहार के अवलोकन के आधार पर"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“एक फुल Bitcoin नोड” breaks up the fixed Hindi term “फुल नोड,” and “समझने के लिए” replaces the explicit research activity “to study” with a broader aim.",
+   "fix": "The Economic Node एक आर्थिक व्यवस्था के रूप में Bitcoin का अध्ययन करने के लिए तीन चीज़ों का साथ में उपयोग करता है: Bitcoin का एक फुल नोड, AI की मदद से की जाने वाली जाँच और पहले से तय अनुभवजन्य तरीके।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“खुले परिणाम” narrows “Open outputs” to results and misses the publication of the study and its supporting materials. “समग्र डेटा” can also be read as the complete dataset rather than aggregate data.",
+   "fix": "<b>अध्ययन और उनकी सामग्री सार्वजनिक</b><span>हर अध्ययन उसके विश्लेषण कोड, समेकित डेटा, समीक्षाओं और हमारे उत्तरों के साथ जारी किया जाता है।</span>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“समग्र डेटा” can imply that the complete dataset is documented. The English specifies aggregate data.",
+   "fix": "समेकित डेटा"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“बहुत छोटे पैमाने पर” is an absolute claim about a very small scale. “At a much smaller scale” is a comparison, not a claim that the scale is small in absolute terms.",
+   "fix": "हमारा मानना है कि AI महत्वाकांक्षी अनुभवजन्य शोध को कहीं छोटे पैमाने पर संभव बना सकता है"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“हमारे संस्थापक और शोध निदेशक … चुनते हैं” can describe two people, and “उनके सामने” does not resolve who makes the design decisions. The English assigns all of these responsibilities to one person who holds both roles.",
+   "fix": "Replace the first sentence with “हमारे संस्थापक, जो हमारे शोध निदेशक भी हैं, शोध के सवाल चुनते हैं, हर प्रकाशन को जारी होने से पहले स्वीकृति देते हैं और हमारी प्रकाशित सामग्री के लिए जवाबदेह हैं।” Replace the design sentence with “डिज़ाइन से जुड़े जिन मामलों को फ़ैसले के लिए उनके सामने रखा जाता है, उनका फ़ैसला भी वही करते हैं।”"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“जो उसे वास्तव में मिलीं” makes it sound as if a study received checks as items. The disclosure concerns which checks were actually performed on the study.",
+   "fix": "हर अध्ययन में उन जाँचों की सूची दी जाती है जो उस पर वास्तव में की गईं।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“परीक्षण रन से पहले तय” can be parsed as something being fixed before a test run, rather than the tests themselves being fixed before the run.",
+   "fix": "<b>रन शुरू होने से पहले परीक्षण तय किए जाते हैं।</b>"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“जहाँ उस पर Bitcoin पर टाइमस्टैम्प … वहाँ प्रमाण बताता है कि कब” obscures both the condition and what the proof dates. The proof gives the time of timestamping only for protocols also timestamped on Bitcoin.",
+   "fix": "अगर प्रोटोकॉल पर Bitcoin के ज़रिए टाइमस्टैम्प भी लगाया गया है, तो प्रमाण दिखाता है कि टाइमस्टैम्प कब लगाया गया था;"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“शून्य परिणाम” and “शून्य” omit the glossary’s “(null)” and can be read as results with a numerical value of zero rather than the designated null result type.",
+   "fix": "<b>शून्य परिणाम (null) भी प्रकाशित किए जाते हैं।</b> <a href=\"/research/\">शोध रजिस्टर</a> में हर परिणाम दर्ज है, जिनमें शून्य परिणाम (null), अधिक सीमित परिणाम और अनिर्णायक परिणाम भी शामिल हैं।"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“अध्ययन का DOI जमा होने के बाद” reads as if the DOI is deposited. In context, the study is deposited and its DOI then appears on its page.",
+   "fix": "अध्ययन जमा किए जाने के बाद उसका DOI उसके पृष्ठ पर दिखाई देता है।"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“इसके संस्थापक और शोध निदेशक करते हैं, जिन्हें” can imply that two people lead the project and share the listed credentials. The English attributes the leadership and credentials to one person.",
+   "fix": "इसका नेतृत्व इसके संस्थापक करते हैं, जो इसके शोध निदेशक भी हैं। उन्हें दस साल से अधिक का ऑन-चेन शोध अनुभव है, बड़ी वित्तीय संस्थाओं में बिक्री, संचालन और क्रेडिट अंडरराइटिंग की पृष्ठभूमि है, और Bitcoin व टेक्नोलॉजी कंपनियों में शुरुआती चरण के निवेशक के रूप में अनुभव है।"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“किसी काम को स्वीकार करने से पहले” makes acceptance of an assignment the specific disclosure deadline. The English says disclosure is made before an engagement, without specifying acceptance as the trigger.",
+   "fix": "किसी अध्ययन से संबंधित हित की जानकारी उस अध्ययन के पृष्ठ पर पाठकों को दी जाती है, और ग्राहकों को उनके साथ पेशेवर काम शुरू होने से पहले दी जाती है।"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“बिना शर्त सहयोग” suggests unconditional collaboration. In this funding context, “unrestricted support” means support without restrictions on its use.",
+   "fix": "परियोजना ऐसी सहायता का स्वागत करती है जिसके इस्तेमाल पर कोई पाबंदी न हो, और शोध अनुदानों तथा संस्थागत वित्तपोषण का भी स्वागत करती है।"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "In “उस अध्ययन के साथ बताए जाते हैं जिन्हें वे प्रभावित कर सकते हैं,” the plural “जिन्हें” does not clearly refer back to the singular “उस अध्ययन.” The disclosure must accompany the study that the conflict could affect.",
+   "fix": "हितों का कोई महत्वपूर्ण टकराव हो, तो उसकी जानकारी उस अध्ययन के साथ दी जाती है जिस पर उसका असर पड़ सकता है।"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“कमीशन किया गया शोध” can suggest commission-based work rather than research that an outside party has commissioned.",
+   "fix": "किसी बाहरी पक्ष के अनुरोध पर किया गया शोध"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“कस्टम डेटा कट … अपने मापों का एकबारगी एक्सट्रैक्ट” obscures the service and leaves “अपने” open to being read as the client organization’s measurements. Both formats use The Economic Node’s measures.",
+   "fix": "The Economic Node अपने मापों से किसी संगठन की ज़रूरत के मुताबिक, उसी के उपयोग के लिए डेटा भी तैयार कर सकता है: या तो एक बार निकाला गया डेटा, या ऐसी डेटा फ़ीड जिसका रखरखाव किया जाता है और जिसके बारे में दस्तावेज़ उपलब्ध कराए जाते हैं।"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 27: The supplied English does not unambiguously identify what “one” refers to in “verify one”: a timestamp, its proof, or a protocol.",
+  "Segment 33: “Bitcoin and technology companies” can mean Bitcoin companies and technology companies, or Bitcoin itself and technology companies. The supplied text does not settle the intended scope."
+ ],
+ "responses": {}
+}
