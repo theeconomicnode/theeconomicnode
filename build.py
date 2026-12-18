@@ -28,12 +28,18 @@ FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
-# The two publication types (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
+# The publication labels (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
 # explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
     'study': ('Study', 'Original empirical findings, tested against a protocol fixed before the run.'),
     'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
+    # Guides to reusing our research (founder, Dec 18, 2026): a third label. In page headers they stay "kind": "methods-note"
+    # with "series": "use" (addresses, markup and checks unchanged); note_kind() turns that into 'guide' for every label.
+    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. Not findings.'),
 }
+
+def note_kind(meta):
+    return 'guide' if meta.get('series') == 'use' else 'methods-note'
 
 def badge(kind):
     return f'<span class="badge b-{kind}">{CATS[kind][0]}</span>'
@@ -577,7 +583,7 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
-NOTE_SERIES = [('process', 'How we work'), ('use', 'Using our research')]
+NOTE_SERIES = [('use', 'Guides'), ('process', 'Methods notes')]
 
 def notes_list():
     """Methods notes explain how we work. A separate category: not research, not counted with studies.
@@ -590,7 +596,7 @@ def notes_list():
         group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
         if group:
             out.append(f'<h3 id="notes-{key}">{label}</h3><!--tr-keep:list--><ul class="pubs">' + ''.join(
-                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
+                pub_item(note_kind(m), m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
     return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
@@ -599,8 +605,8 @@ def pub_item(kind, href, title, date, summary):
 
 NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
               'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
-# Guides in the "Using our research" series carry a plainer label (founder, Dec 12, 2026); same publication type.
-NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a guide to reusing our research, not an empirical finding.</b> '
+# Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
                   'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
 
 def note_type(meta):
@@ -611,7 +617,7 @@ def note_type(meta):
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
     'About this note' block at the end. Every methods note gets the same frame."""
-    kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+    kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
@@ -620,12 +626,12 @@ def note_page(meta, body):
     year = meta['date'][:4]
     upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
     about = (f'<section class="pubmeta" aria-labelledby="about-note"><h2 id="about-note">About this note</h2><dl>'
-             f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
+             f'<dt>Type</dt><dd>{badge(note_kind(meta))} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
              f'<dt>License</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
              f'<dt>Index</dt><dd>Listed in the <a href="/research/#methods-notes">research register</a> with every publication</dd>'
-             f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
+             f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. {CATS[note_kind(meta)][0]}. {url}</dd>'
              f'</dl></section>\n')
     return kicker + body + about
 
@@ -803,7 +809,7 @@ def feed():
     e = html.escape
     items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '', kind_of(s))
              for s in REG['studies'] if s.get('published') and s.get('date')]
-    items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], 'methods-note') for m in NOTES]
+    items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
                f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
@@ -1909,8 +1915,8 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
-    out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
+    out.append('<h2 id="methods-notes">Guides and methods notes</h2>'
+               '<p>Guides show how to use what we publish; methods notes explain how we work. Neither reports findings, and both are listed apart from studies.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
                '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; each study also has a permanent DOI.</li>'
@@ -3173,7 +3179,7 @@ def build():
     llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
             f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
+            'Three publication labels: studies (original empirical findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
@@ -3206,8 +3212,8 @@ def build():
              'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
              f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
              f'Facts files: {S["base_url"]}/data/<study>/facts.json states each finding with its population, period, measure, outcome and "does not show" line, word for word from the study. Use it to cite a finding correctly.']
-    llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
-    llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
+    llms += ['', '## Guides and methods notes', 'Guides show how to use what we publish; methods notes explain how we work (tools and procedures). Not research findings, and listed apart from them in the research register.']
+    llms += [f'- {CATS[note_kind(m)][0]}: [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
              '## License', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
