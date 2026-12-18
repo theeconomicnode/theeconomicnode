@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Zincirdeki çıktılar neden ödeme değildir: para üstü, toplu ödeme, birleştirme, kendine aktarım; Bitcoin ölçümlerini bozmaları ve çalışmalarımızın yaklaşımı."
+   "tr": "Zincirdeki çıktılar neden ödeme değildir: para üstü, toplu işleme, birleştirme, kendine aktarım; ölçümleri bozmaları ve çalışmalarımızın yaklaşımı."
   },
   {
    "kind": "text",
@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "Bazı ödemeler ise hiç zincir üzerinde değildir: Lightning üzerinden ya da saklama hesaplarının içinde yapılan ödemeler yalnızca bu ödemeleri fonlayan veya bunlara ilişkin hesaplaşmayı sağlayan işlemler aracılığıyla görünür."
+   "tr": "Bazı ödemeler ise hiç zincir üzerinde değildir: Lightning üzerinden ya da bir saklama hizmeti nezdindeki hesaplarda yapılan ödemeler yalnızca bu ödemeleri fonlayan veya bunların hesaplaşmasını gerçekleştiren işlemler aracılığıyla görünür."
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "Toplu biçimli işlemlerdeki çıktıların payı 2013'te %16'dan 2021'de %42'ye yükseldi, ardından 2025'te %30'a geriledi. Tüm çıktılar üzerinden ortalaması alınan her ölçüm bu grupları karıştırır; bu nedenle hiçbir grubun içinde bir şey değişmemiş olsa bile, karışım değiştiği için değişebilir. \"Yuvarlak dolar tutarlı çıktılar\"daki bir artış, dolar tutarlarını seçen daha fazla kişi anlamına gelebilir ya da yalnızca dolar tutarları için toplu yapılan daha fazla para çekme anlamına gelebilir."
+   "tr": "Toplu biçimli işlemlerdeki çıktıların payı 2013'te %16'dan 2021'de %42'ye yükseldi, ardından 2025'te %30'a geriledi. Tüm çıktılar üzerinden ortalaması alınan her ölçüm bu grupları karıştırır; bu nedenle hiçbir grubun içinde bir şey değişmemiş olsa bile, karışım değiştiği için değişebilir. \"Yuvarlak dolar tutarlı çıktılar\"daki bir artış, dolar tutarlarını seçen daha fazla kişi anlamına gelebilir ya da yalnızca dolar cinsinden tutarlarda daha çok para çekme işleminin toplu işlenmesi anlamına gelebilir."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Ölçümlerimizde bu tür tahminleri kullanmıyoruz; iki nedenimiz var. Birincisi, bunlar tahmindir: modern cüzdanlar onları boşa çıkarmak için çalışır ve hata oranları cüzdan yazılımı değiştikçe zaman içinde değişir; bu kuralları kullansaydık, bu da başlı başına bir eğilim getirirdi. İkincisi, bazıları cevabı baştan varsayar. Tutarların bitcoin cinsinden mi yoksa dolar cinsinden mi yuvarlak olduğunu soran bir çalışma, ödemeyi yuvarlaklığına göre seçen bir kural kullanamaz; sonuca kural karar vermiş olurdu. Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını da bitcoin payını da kaydırabileceğini, verilerin para üstünü ayıramadığını açıkça belirtir."
+   "tr": "Ölçümlerimizde bu tür tahminleri kullanmıyoruz; iki nedenimiz var. Birincisi, bunlar tahmindir: modern cüzdanlar onları boşa çıkarmak için çalışır ve hata oranları cüzdan yazılımı değiştikçe zaman içinde değişir; bu kuralları kullansaydık, bu da başlı başına bir eğilim getirirdi. İkincisi, bazıları cevabı baştan varsayar. Tutarların bitcoin cinsinden mi yoksa dolar cinsinden mi yuvarlak olduğunu soran bir çalışma, ödemeyi yuvarlaklığına göre seçen bir kural kullanamaz; sonuca kural karar vermiş olurdu. Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar payını ya da bitcoin payını kaydırabileceğini, verilerin para üstünü ayıramadığını açıkça belirtir."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
-   "tr": "Ana sayılar, hangi çıktı grubunu kapsadıklarını belirtir, örneğin \"basit işlemlerde 100 doların altındaki değere sahip çıktılar\"."
+   "tr": "Ana sayılar, hangi grubu kapsadıklarını belirtir, örneğin \"basit işlemlerde 100 doların altındaki değere sahip çıktılar\"."
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "Interpretations about behavior (\"consistent with amounts chosen in dollars\") are labeled as interpretations and kept apart from what was counted.",
-   "tr": "Davranışa ilişkin yorumlar (\"dolar cinsinden seçilen tutarlarla tutarlı\") yorum olarak etiketlenir ve sayılan şeyden ayrı tutulur."
+   "tr": "Davranışa ilişkin yorumlar (\"tutarların dolar cinsinden seçilmiş olmasıyla uyumlu\") yorum olarak etiketlenir ve sayılan şeyden ayrı tutulur."
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "Yukarıdaki tablo, çalışmanın yayımlanmış veri dosyasından gelir: <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0). Bu dosya çıktıları UTC günü, işlem biçimi ve dolar cinsinden tutar aralığının her bir birleşimi için sayar. Aşağıdaki betik yalnızca Python'un standart kütüphanesini kullanır ve her biçimin çıktılar içindeki payını ve her biçimin çıktıları içinde 10.000 sats tutarının tam katı olanların payını yazdırır:"
+   "tr": "Yukarıdaki tablo, çalışmanın yayımlanmış veri dosyasından gelir: <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0). Bu dosya çıktıları UTC günü, işlem biçimi ve dolar cinsinden tutar aralığının her bir birleşimi için sayar. Aşağıdaki betik yalnızca Python'un standart kütüphanesini kullanır ve her işlem biçimi için, o biçime ait çıktıların tüm çıktılar içindeki payını ve o biçime ait çıktılardan 10.000 sats tutarının tam katı olanların payını yazdırır:"
   },
   {
    "kind": "text",
