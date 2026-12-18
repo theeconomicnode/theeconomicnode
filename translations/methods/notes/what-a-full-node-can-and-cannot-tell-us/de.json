@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
-   "tr": "Jede unserer Studien beginnt mit Daten, die aus unserem eigenen Bitcoin Full Node gelesen werden: einer vollständigen Kopie der Blockchain, geprüft anhand der Regeln von Bitcoin. Das ergibt eine ungewöhnlich vollständige Aufzeichnung einer Ökonomie. Sie ist zugleich eine ungewöhnlich enge. Diese Notiz legt dar, was der Node exakt aufzeichnet, was sich nur daraus erschließen lässt und was er nie sehen kann."
+   "tr": "Jede unserer Studien beginnt mit Daten, die aus unserem eigenen Bitcoin Full Node gelesen werden: einer vollständigen Kopie der Blockchain, geprüft anhand der Regeln von Bitcoin. Das ergibt eine ungewöhnlich vollständige Aufzeichnung einer Ökonomie. Zugleich ist der Umfang dessen, was sie erfasst, ungewöhnlich begrenzt. Diese Notiz legt dar, was der Node exakt aufzeichnet, was sich nur daraus erschließen lässt und was er nie sehen kann."
   },
   {
    "kind": "attr",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
-   "tr": "die Art der Ausgabebedingung, die jeder Output trägt (sein Script-Typ), und damit, welche Outputs Datenträger und keine Bitcoin-Beträge sind;"
+   "tr": "die Art der Ausgabebedingung, die jeder Output trägt (sein Script-Typ), und damit, welche Outputs Daten statt eines Bitcoin-Betrags enthalten;"
   },
   {
    "kind": "text",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "Daraus lassen sich manche Größen exakt rekonstruieren. Am deutlichsten ist der Bestand an Coins: Zieht man von allen bis zu einem beliebigen Block erzeugten Outputs alle bis dahin ausgegebenen ab, erhält man die vollständige Menge der nicht ausgegebenen Coins, jeweils mit Alter und Größe. Unsere Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Große Bitcoin-Coins bewegen sich schneller, aber der Abstand ist kleiner geworden] tut genau das. Vor allen ihren Tests, wurde geprüft, ob der rekonstruierte Bestand mit den vom Protokoll ausgegebenen Bitcoin übereinstimmt; bei Block 979.414 lag er bei 99,9996 % der ausgegebenen Bitcoin. Eine solche Prüfung ist nur möglich, weil die Aufzeichnung vollständig ist."
+   "tr": "Daraus lassen sich manche Größen exakt rekonstruieren. Am deutlichsten ist der Bestand an Coins: Zieht man von allen bis zu einem beliebigen Block erzeugten Outputs alle bis dahin ausgegebenen ab, erhält man die vollständige Menge der nicht ausgegebenen Coins, jeweils mit Alter und Größe. Unsere Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Große Bitcoin-Coins bewegen sich schneller, aber der Abstand ist kleiner geworden] tut genau das. Noch bevor einer ihrer Tests durchgeführt wurde, prüfte die Studie, ob der rekonstruierte Bestand mit den vom Protokoll ausgegebenen Bitcoin übereinstimmte; bei Block 979.414 lag er bei 99,9996 % der ausgegebenen Bitcoin. Eine solche Prüfung ist nur möglich, weil die Aufzeichnung vollständig ist."
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
-   "tr": "<b>Unbestätigte Transaktionen.</b> Ein Node sieht Transaktionen, die auf ihre Bestätigung warten, nur in seinem Mempool und nur solange sie warten, und führt keine Historie darüber. Frühere Warteschlangen sowie ersetzte oder nie bestätigte Gebührengebote stehen nicht in der Blockchain."
+   "tr": "<b>Unbestätigte Transaktionen.</b> Ein Node sieht Transaktionen, die auf ihre Bestätigung warten (sein Mempool), nur solange sie warten, und führt keine Historie darüber. Frühere Warteschlangen sowie ersetzte oder nie bestätigte Gebührengebote stehen nicht in der Blockchain."
   },
   {
    "kind": "text",
@@ -105,7 +105,7 @@
   {
    "kind": "text",
    "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
-   "tr": "<b>Eigentum.</b> Faustregeln können Coins gruppieren, die wahrscheinlich gemeinsam kontrolliert werden, aber das sind Vermutungen, Wallet-Software arbeitet darauf hin, sie zu vereiteln, und ihre Genauigkeit ändert sich im Lauf der Zeit. Unsere Studien beschreiben Coins und Transaktionen, nie Personen, und wir versuchen nicht, jemanden zu identifizieren."
+   "tr": "<b>Eigentum.</b> Faustregeln können Coins gruppieren, die wahrscheinlich unter derselben Kontrolle stehen, aber das sind Vermutungen, Wallet-Software arbeitet darauf hin, sie zu vereiteln, und ihre Genauigkeit ändert sich im Lauf der Zeit. Unsere Studien beschreiben Coins und Transaktionen, nie Personen, und wir versuchen nicht, jemanden zu identifizieren."
   },
   {
    "kind": "text",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Manche Fragen lassen sich aus dem Node überhaupt nicht beantworten. Die Chain kennt keine Preise: Um zu wissen, ob ein Betrag in Dollar rund war, bewertet unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Setzt irgendjemand Preise in Bitcoin an?] jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle. Dieser Preis ist ein <b>externer Datensatz</b>, und die Studie sagt das, einschließlich der Grenzen, die er mitbringt: Ein Tagesschlusskurs verfehlt an Tagen mit starken Preisbewegungen manche Beträge, die in Dollar rund sind."
+   "tr": "Manche Fragen lassen sich aus dem Node überhaupt nicht beantworten. Die Chain kennt keine Preise: Um zu wissen, ob ein Betrag in Dollar rund war, bewertet unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Setzt irgendjemand Preise in Bitcoin an?] jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle. Dieser Preis ist ein <b>externer Datensatz</b>, und die Studie sagt das, einschließlich der Grenzen, die er mitbringt: Mit einem Tagesschlusskurs lassen sich an Tagen mit starken Kursbewegungen manche in Dollar runde Beträge nicht als solche erkennen."
   },
   {
    "kind": "text",
