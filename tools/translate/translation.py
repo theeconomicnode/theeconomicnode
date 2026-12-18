@@ -634,8 +634,8 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
 def mark_english(doc, path, base, langs):
-    """Adds hreflang links to the English page. No visible language switch (founder, Dec 12, 2026): readers reach
-    their language's page through search engines and AI tools (hreflang, sitemap, llms files), not through links."""
+    """Adds hreflang links to the English page. Readers reach their language's page through search engines and AI tools
+    (hreflang, sitemap, llms files) and, since Dec 18, 2026, through the footer language menu (build.py add_language_menu)."""
     # remove a language switch left by an earlier pass; the page's own <!--tr-->/<!--en-only--> blocks (byline,
     # listen box, use-this-study bar, per-chart embed links, support box) belong to the English page and must stay
     doc = re.sub(r'<!--tr--><p class="langs">.*?<!--/tr-->\n?', '', doc, flags=re.S)
