@@ -1,0 +1,406 @@
+{
+ "id": "13",
+ "slug": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+ "kind": "study",
+ "title": "Repeated bitcoin amounts keep their dollar value more often",
+ "version": "1.0",
+ "date": "2026-12-28",
+ "reader_question": "When bitcoin's price swings, do repeated bitcoin amounts keep their dollar value or their bitcoin amount?",
+ "question": "Did recurring receiving-script output series (\"payment-like amounts\") increasingly keep their dollar value rather than their amount in sats through bitcoin price moves of 20% or more, 2011 to 2026, measured as excess over a stratified permutation baseline on the held-out half of scripts?",
+ "short_answer": "Dollar-side excess per 100 move pairs rose from 0.16 (2011–15) to 5.77 (2024–26; 95% interval 5.59 to 5.95); the bitcoin-side excess fell from 42.75 to 18.39; H1, H2 and H3 supported, class confirmed.",
+ "finding_sentence": "Repeated payment-like amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often.",
+ "does_not_show": "Keeping a dollar value doesn't show that anyone thinks in dollars.",
+ "why_it_matters": "Over 15 years, repeated amounts on Bitcoin's network held steady in bitcoin through price swings less often. Keeping a dollar value became more common, though it stayed small.",
+ "for_you": "Is bitcoin used to count in, not only to pay with? This gives one dated measure. Repeated amounts on the network kept their dollar value through price swings a little more often than they used to, and held steady in bitcoin less often. It does not tell you which unit to use, or why anyone set an amount the way they did.",
+ "discovery": {
+  "number": "0.2 → 5.8",
+  "sentence": "The dollar side rose in every period: about 0.2 per 100 big swings in 2011–15, 1.8 in 2016–20, 2.9 in 2021–23 and 5.8 in 2024–26."
+ },
+ "surprise": {
+  "text": "So the dollar pattern is not just a response to huge moves. It showed up most after modest swings.",
+  "chart": "moves.svg"
+ },
+ "counterargument": "The strongest objection is that nothing about amounts changed: perhaps the kinds of addresses changed. Newer addresses might belong more often to services that convert at the dollar price, while older ones held bitcoin amounts. If so, the rise would come from differences between addresses, not from amounts following the dollar.",
+ "finding_type": "confirmed",
+ "outcome": "Confirmed: H1, H2 and H3 supported",
+ "unit": "recurring receiving-script output series (4 to 500 counted outputs at least seven days apart); move pairs of consecutive counted outputs with a daily-close BTC/USD change of 20% or more; excess over a stratified permutation baseline, in percentage points of move pairs",
+ "population": "Receiving scripts whose plain SHA-256 has an odd first byte (the held-out half), outputs above 1,000 sats, coinbase excluded, blocks 1 to 980,300",
+ "period": "2011 to 2026-12 (2026 partial, to December 15)",
+ "claim_type": "descriptive",
+ "territory": "Monetary structure",
+ "provenance": {
+  "block_range": [
+   1,
+   980300
+  ],
+  "test_code_sha256": "7867b8e485665535fcbf353be745799b0dd6801a7e20e1d3b936bfb339d82e36",
+  "scan_code_sha256": "9e26f2d30167cc66b3cb4db06868e23822c150e3a4f636b77a2c1262e5c96158",
+  "scan_script": "collect013_odd.py (frozen held-out collector, published under /research/extraction/)",
+  "scan_script_sha256": "9e26f2d30167cc66b3cb4db06868e23822c150e3a4f636b77a2c1262e5c96158",
+  "results_sha256": "73212f655fdd893bb3f55966e5af244c5b2fd7d4bfbacaffcc9bd4af52150ad3",
+  "run_utc": "2026-12-18T19:59Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "13df7e0a2538860f32038d1eeed8a1b346b5c9a6d6b93d9b07e7eec3c4d78425",
+  "manifest": "protocol/MANIFEST-P013.txt",
+  "manifest_sha256": "3daa47b8d52b40c1b5cfe7fe6de79b816eebbd6a1da88e0cb57411239fa8ee42",
+  "attested_block": 980333
+ },
+ "reviews": [],
+ "limitations": [
+  "Series, not people: a receiving script can belong to an exchange, a service, a shop or an automatic system; no claim about who set any amount or why.",
+  "Keeping a dollar value does not show dollar thinking: a service converting at the dollar price produces the same pattern.",
+  "The bitcoin side includes amounts nothing changed (price-blind), so it means \"did not follow the dollar\", never \"priced in bitcoin\".",
+  "Excesses are lower bounds: the method recovered about four-fifths of a known effect in synthetic tests, and daily closing prices miss dollar amounts set at other hours.",
+  "Swaps within each series keep the rise, but changes in the kinds of services or systems represented are not ruled out.",
+  "Held-out confirmation on a separate half of scripts from the same chain and years, not an independent replication."
+ ],
+ "references": [],
+ "prior_work": [
+  {
+   "citation": "Christin, N. (2012), Traveling the Silk Road: a measurement analysis of a large anonymous online marketplace (CMU-CyLab-12-018; arXiv 1207.7139)",
+   "status": "read",
+   "how": "full text (arXiv version), read December 18, 2026",
+   "url": "https://arxiv.org/abs/1207.7139",
+   "data": "Daily crawls of one online marketplace, February to July 2012 (24,385 items, 1,239 sellers)",
+   "period": "2012",
+   "finding": "The marketplace offered sellers automatic pegging of listing prices to the US dollar; bitcoin prices of its best-selling items moved inversely with the exchange rate and stayed within about 10% in dollars.",
+   "comparison": "They show dollar-pegged posted prices at one venue through a platform feature in 2012; we measure whether repeated on-chain amounts keep their dollar value through price moves, chain-wide, 2011 to 2026, against a chance baseline.",
+   "note": "Closest precedent: dollar tracking of posted prices, not of on-chain amounts.",
+   "relation": "extends"
+  },
+  {
+   "citation": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
+   "status": "read",
+   "how": "full text (the post as republished at farside.co.uk)",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+   "data": "Precision of transaction output values, 2009 to 2019",
+   "period": "2009-2019",
+   "finding": "The share of outputs with one-satoshi precision rose from about 40% to over 70%, read as bitcoin not becoming a unit of account.",
+   "comparison": "Their single-output precision trend and our falling bitcoin-side excess point the same way; neither tests anyone's reasons.",
+   "note": "Agrees in direction.",
+   "relation": "agrees"
+  },
+  {
+   "citation": "Yermack, D. (2013), \"Is Bitcoin a real currency? An economic appraisal\", NBER Working Paper 19747 (version revised in 2014)",
+   "status": "read",
+   "how": "full text of the NBER working paper (version revised in 2014)",
+   "url": "https://www.nber.org/papers/w19747",
+   "data": "Exchange prices, currency and gold prices, retail price examples, 2010 to 2014",
+   "period": "2010-2014",
+   "finding": "Bitcoin behaved more like a speculative investment than a currency; retail prices in bitcoin needed four or more decimal places.",
+   "comparison": "He argues from prices and volatility; we measure repeated on-chain amounts through price moves and find a small dollar side that grew over time.",
+   "note": "Context.",
+   "relation": "context"
+  },
+  {
+   "citation": "Uhlig, H. and Xie, T. (2021), Parallel Digital Currencies and Sticky Prices (Becker Friedman Institute Working Paper 2020-188, version of December 12, 2021; NBER w28300)",
+   "status": "read",
+   "how": "working-paper text read December 18, 2026 (main text and model sections; the closing reference pages not read); the journal version was not read",
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2021/01/BFI_WP_2020188.pdf",
+   "data": "None: a New Keynesian model with several parallel currencies",
+   "period": "theory",
+   "finding": "Firms set sticky prices in one of several parallel currencies; exchange-rate shocks redistribute toward the dollar-priced sector, and currency choice can be endogenous.",
+   "comparison": "Gives the economic frame (which currency amounts are set in, and how sticky they are) without data; we supply an on-chain measurement, not a test of their model.",
+   "note": "Context for the interpretation.",
+   "relation": "context"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-18",
+  "where": [
+   "web search across academic indexes, working papers and research blogs (prior research check, stage A, December 12, 2026)",
+   "stage B check on the preliminary results (December 15, 2026)",
+   "final contribution check on the confirmed result (December 18, 2026)"
+  ],
+  "terms": [
+   "bitcoin unit of account empirical transaction amounts round dollar values on-chain evidence",
+   "recurring bitcoin payments same address fixed fiat amount versus fixed BTC amount",
+   "price stickiness bitcoin denominated prices merchants volatility menu costs",
+   "Silk Road listing prices bitcoin pegged to US dollar"
+  ],
+  "not_included": [
+   {
+    "citation": "Athey, Parashkevov, Sarukkai and Xia (2016), Bitcoin Pricing, Adoption, and Usage (Stanford GSB Working Paper 3469)",
+    "reason": "full text not available to us"
+   },
+   {
+    "citation": "Polasik, Piotrowska, Wisniewski, Kotkowski and Lightfoot (2015), Price Fluctuations and the Use of Bitcoin (International Journal of Electronic Commerce 20(1))",
+    "reason": "journal version not available to us; an earlier conference version, read in full for another of our studies (research index), is about returns, media attention and online sellers accepting bitcoin, not about which unit repeated amounts are kept in"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Chance comparison: swaps within each address (inseries)",
+   "result": "holds",
+   "note": "3.89 (3.74 to 4.03); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Chance comparison: matched by month (month)",
+   "result": "holds",
+   "note": "3.54 (3.40 to 3.69); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Chance comparison: matched by move size and direction (finemove)",
+   "result": "holds",
+   "note": "2.75 (2.62 to 2.88); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Chance comparison: fewer shuffles, earlier seed (base20)",
+   "result": "holds",
+   "note": "5.78 (5.60 to 5.96); direction and period order kept."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Chance comparison: swaps within each address (inseries)",
+   "result": "holds",
+   "note": "3.77 (3.62 to 3.92); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Chance comparison: matched by month (month)",
+   "result": "holds",
+   "note": "3.44 (3.29 to 3.60); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Chance comparison: matched by move size and direction (finemove)",
+   "result": "holds",
+   "note": "2.68 (2.54 to 2.82); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Chance comparison: fewer shuffles, earlier seed (base20)",
+   "result": "holds",
+   "note": "5.62 (5.43 to 5.81); direction and period order kept."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Chance comparison: swaps within each address (inseries)",
+   "result": "holds",
+   "note": "21.95 (21.45 to 22.45); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Chance comparison: matched by month (month)",
+   "result": "holds",
+   "note": "23.40 (22.85 to 23.95); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Chance comparison: matched by move size and direction (finemove)",
+   "result": "holds",
+   "note": "22.37 (21.83 to 22.91); direction and period order kept; lower level, as expected for finer strata."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Chance comparison: fewer shuffles, earlier seed (base20)",
+   "result": "holds",
+   "note": "24.38 (23.79 to 24.96); direction and period order kept."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Changes in which kinds of services or systems produce the series (composition beyond address mix)",
+   "result": "not tested",
+   "note": "Swaps within each series keep the rise (3.89), which rules out a simple change in the mix of addresses, but not every change in the kinds of services represented."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Intraday price instead of the daily close",
+   "result": "not tested",
+   "note": "An amount set in dollars at another hour of a volatile day can be missed, so the dollar side leans low."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Rises and falls separately",
+   "result": "holds",
+   "note": "Re-sets to neither rose with move size in both directions (rises 19.7, falls 23.6, only 62 halving-or-worse falls)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Dollar-side excess in 2024–26: 5.77 points per 100 move pairs (95% interval 5.59 to 5.95), above the preset 1.0.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P013 H1",
+    "note": "held-out half of receiving scripts"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Dollar-side excess 2024–26 minus 2011–15: 5.60 (5.42 to 5.79); the four periods rise in order.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P013 H2",
+    "note": "endpoint comparison; the ordered rise is reported, not tested"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Bitcoin-side excess 2011–15 minus 2024–26: 24.37 (23.79 to 24.94), above the preset 5.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P013 H3",
+    "note": "read as \"did not follow the dollar\", never \"priced in bitcoin\""
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2024–26, doubling-or-halving moves were followed by more re-sets to neither unit and less dollar-keeping than swings of 20–30%, in both directions.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "P013 secondary",
+    "note": "pre-stated descriptive contrast on raw shares, no decision rule"
+   }
+  }
+ ],
+ "keywords": [
+  "unit of account",
+  "denomination",
+  "recurring payments",
+  "price stickiness",
+  "dollar",
+  "sats"
+ ],
+ "charts": [
+  {
+   "file": "dollar.svg",
+   "figure": "chart-dollar",
+   "caption": "The dollar side rose in every period: about 0.2 per 100 big swings in 2011–15, 1.8 in 2016–20, 2.9 in 2021–23 and 5.8 in 2024–26.",
+   "alt": "Column chart: price swings of 20% or more after which the next repeated amount kept its dollar value, beyond chance, per 100 swings: 2011–15 0.16 (0.11 to 0.22); 2016–20 1.84 (1.78 to 1.91); 2021–23 2.95 (2.84 to 3.06); 2024–26 5.77 (5.59 to 5.95); dashed line at 1, the smallest size set in advance as meaningful."
+  },
+  {
+   "file": "bitcoin.svg",
+   "figure": "chart-bitcoin",
+   "caption": "Beyond chance, unchanged bitcoin amounts after big swings fell from about 42.8 per 100 in 2011–15 to 29.0, 22.4 and then 18.4 in 2024–26.",
+   "alt": "Column chart: price swings of 20% or more after which the next repeated amount kept its bitcoin amount, beyond chance, per 100 swings: 2011–15 42.75 (42.28 to 43.25); 2016–20 28.98 (28.74 to 29.24); 2021–23 22.36 (22.07 to 22.64); 2024–26 18.39 (18.11 to 18.68)."
+  },
+  {
+   "file": "moves.svg",
+   "figure": "chart-moves",
+   "caption": "Very large swings mostly bring re-sets to new amounts, whichever way the price went.",
+   "alt": "Dot chart, 2024–26, doubling-or-halving moves compared with swings of 20–30%, per 100 swings: New amount, neither unit kept, price rose: 19.7 (18.8 to 20.7); New amount, neither unit kept, price fell: 23.6 (16.2 to 29.8); Dollar value kept, price rose: 9.1 (8.6 to 9.6); Dollar value kept, price fell: 11.7 (11.3 to 12.2)."
+  },
+  {
+   "file": "variants.svg",
+   "figure": "chart-variants",
+   "caption": "Every version stayed above the 1-in-100 bar in 2024–26.",
+   "alt": "Line chart of the dollar side by period under five versions of the chance comparison, 2024–26 values: Main comparison 5.77; Swaps within each address 3.89; Matched by month 3.54; Matched by move size and direction 2.75; Fewer shuffles, earlier seed 5.78; every line rises from period to period."
+  }
+ ],
+ "key_chart": {
+  "file": "dollar.svg",
+  "figure": "chart-dollar",
+  "caption": "The dollar side rose in every period: about 0.2 per 100 big swings in 2011–15, 1.8 in 2016–20, 2.9 in 2021–23 and 5.8 in 2024–26.",
+  "alt": "Column chart: price swings of 20% or more after which the next repeated amount kept its dollar value, beyond chance, per 100 swings: 2011–15 0.16 (0.11 to 0.22); 2016–20 1.84 (1.78 to 1.91); 2021–23 2.95 (2.84 to 3.06); 2024–26 5.77 (5.59 to 5.95); dashed line at 1, the smallest size set in advance as meaningful."
+ },
+ "measures": [
+  "recurring-amount-dollar-excess"
+ ],
+ "open_questions": [
+  {
+   "id": "who-carries-dollar-rise",
+   "text": "Which repeated amounts carry the rise in dollar-keeping: newer kinds of addresses, larger amounts, or longer-running series?",
+   "origin": {
+    "type": "measurement_limit",
+    "ref": "F1/F2: the rise survives swaps within series, but the kinds of series behind it are not identified"
+   }
+  },
+  {
+   "id": "settling-after-big-swings",
+   "text": "After a very large price swing, how long do repeated amounts take to settle at a new level, and does that differ when the price rises or falls?",
+   "origin": {
+    "type": "unexpected_finding",
+    "ref": "F4: re-sets to neither unit after doubling-or-halving moves"
+   }
+  }
+ ],
+ "what_it_adds": "This study adds a measurement of repeated amounts to the same address, against a shuffled chance baseline, from 2011 to 2026, on series held back from exploration, with the bitcoin side and the dollar side reported separately.",
+ "changelog": [
+  {
+   "date": "2026-12-28",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "Do recurring bitcoin amounts follow the dollar or bitcoin?",
+ "search_description": "From 2011 to 2026, repeated amounts to the same Bitcoin address kept their dollar value through price swings more often. Addresses are not people.",
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "unit of account",
+   "price stickiness",
+   "denomination of repeated amounts"
+  ],
+  "measurement": [
+   "excess over a chance baseline of amounts keeping their dollar value or bitcoin amount through price moves"
+  ]
+ },
+ "related": [
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "relation": "provides_context",
+   "note": "Round-bitcoin single amounts faded; this study follows repeated amounts through price swings."
+  },
+  {
+   "study": "which-currencies-do-bitcoin-amounts-round-to",
+   "relation": "provides_context",
+   "note": "National-currency rounding of single amounts; complementary, not an independent estimate of the same finding."
+  }
+ ],
+ "connections": [],
+ "depends_on": [],
+ "freshness_pending": {
+  "reason": "Series are built from receiving scripts keyed in memory during a full-chain pass; the weekly refresh does not keep script identity, so the frozen analysis cannot rerun on it.",
+  "needs": "A refresh input of recurring-series move pairs for the held-out half (a new collection pass), or a separately dated reassessment."
+ },
+ "mentions": [
+  {
+   "name": "Christin (2012)",
+   "text": [
+    "Christin"
+   ],
+   "url": "https://arxiv.org/abs/1207.7139"
+  },
+  {
+   "name": "BitMEX Research (2020)",
+   "text": [
+    "BitMEX Research"
+   ],
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "name": "Yermack (2013)",
+   "text": [
+    "Yermack"
+   ],
+   "url": "https://www.nber.org/papers/w19747"
+  },
+  {
+   "name": "Uhlig and Xie (2021)",
+   "text": [
+    "Uhlig and Xie"
+   ],
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2021/01/BFI_WP_2020188.pdf"
+  }
+ ]
+}

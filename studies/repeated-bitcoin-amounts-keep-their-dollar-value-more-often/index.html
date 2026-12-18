@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From 2011 to 2026, repeated amounts to the same Bitcoin address kept their dollar value through price swings more often. Addresses are not people.">
+<title>Repeated bitcoin amounts keep their dollar value more often</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 28, 2026</span></p>
+<h1>Repeated bitcoin amounts keep their dollar value more often</h1>
+
+<div id="article">
+<p class="lede">Say the same Bitcoin address receives an amount every few weeks, and between two of them bitcoin's price jumps 30%. If the amount follows a dollar-based convention, the next one holds fewer <dfn>sats</dfn> (hundred-millionths of a bitcoin), so its dollar value stays put. If it follows a bitcoin-based convention, the sats stay put and the dollar value jumps instead. Bitcoin's public record keeps every amount and its date, so we can check which pattern repeated amounts followed. Over 15 years, which was it?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Repeated payment-like amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Dollar value, more often:</b> for every 100 big price swings (moves of 20% or more between two amounts), about 6 more amounts kept their dollar value in 2024–26 than chance alone would give. In 2011–15 it was almost none.</li>
+<li><b>Bitcoin amount, less often:</b> amounts that stayed the same in bitcoin, beyond chance, fell from about 43 to 18 per 100 swings. That is still about three times the dollar side.</li>
+<li><b>Small, but past the bar we set:</b> before collecting the held-out data, we decided that anything under 1 in 100 would be too small to support the main claim. The 2024–26 figure is well above it, and the rise held when we built the chance comparison four other ways.</li>
+<li><b>Addresses, not people:</b> a run of amounts to one address can come from an exchange, a service or an automatic system. Keeping a dollar value does not show that anyone thinks in dollars.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Two ways to keep an amount the same</h2>
+<p>Money does two jobs that are easy to mix up. It is what you pay with, and it is what you count in. A currency can be used to pay while prices, wages and bills are still set in another one. The place to look for the counting unit is amounts that repeat, because a repeated amount has to be kept the same in some unit.</p>
+<p>Bitcoin's record is public, so repeated amounts can be followed. We looked for <dfn>repeated amounts</dfn>: an address (the code that bitcoin is sent to) that received at least four amounts, at least a week apart. We kept only one amount per week from each address, and only amounts above 1,000 sats. These are amounts recorded on the network that look like regular payments. The record does not say whether each one was a payment, a transfer or something else.</p>
+<p>Here is how the two units come apart. Take $100 when one bitcoin costs $50,000: that is 200,000 sats. Now the price rises 30%, to $65,000. If the next amount is kept at $100, it drops to about 153,800 sats. If it stays at 200,000 sats, it is now worth $130. So every big price swing between two amounts is a small test. We counted three outcomes:</p>
+<ul>
+<li><b>Kept its bitcoin amount:</b> the next amount was within 0.5% of the last one in sats.</li>
+<li><b>Kept its dollar value:</b> the next amount was within 2% of the last one in dollars, at each day's closing price.</li>
+<li><b>Neither:</b> the amount changed to a new level.</li>
+</ul>
+<p>One caution matters for everything below. An amount can stay the same in bitcoin simply because nothing changed it, such as a fixed setting nobody touched. So "kept its bitcoin amount" means "did not follow the dollar". It does not mean that anyone priced anything in bitcoin.</p>
+
+<h2>Allowing for chance</h2>
+<p>Some amounts will land near their old dollar value by coincidence. To allow for that, we kept every amount as it was and shuffled the price swings between similar pairs of amounts. Similar means the same year, a similar gap between the two amounts, a series of similar age and a swing of similar size. We did this 100 times and counted how often each outcome happened anyway. Every figure on this page is the real count minus that shuffled average, per 100 big price swings. In tests on made-up data where we knew the answer, this method came out low rather than high, so read the figures as cautious.</p>
+<p>The data are every block from Bitcoin's start to mid-December 2026. We split the addresses in two by a fixed rule before looking. We explored one half. Then, before the other half was collected, we fixed the method and the bar for success, and ran the test once on that unexamined half. Every number here comes from that second half.</p>
+
+<h2>Keeping the dollar value became more common</h2>
+<p>The dollar side rose in every period: about 0.2 per 100 big swings in 2011–15, 1.8 in 2016–20, 2.9 in 2021–23 and 5.8 in 2024–26. In the latest period that comes from 48,323 repeated-amount series and 104,648 big swings.</p>
+
+<figure class="fig" id="chart-dollar">
+<p class="ctitle">Keeping the dollar value: from almost nothing to about 6 in 100</p>
+<p class="csub">Price swings of 20% or more after which the next amount kept its dollar value, beyond chance, per 100 swings</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 282" width="600" height="282" role="img">
+<line x1="40" x2="584" y1="242.0" y2="242.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="34" y="246.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="40" x2="584" y1="179.1" y2="179.1" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="183.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2</text>
+<line x1="40" x2="584" y1="116.3" y2="116.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="120.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">4</text>
+<line x1="40" x2="584" y1="53.4" y2="53.4" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="57.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">6</text>
+<line x1="40" x2="584" y1="210.6" y2="210.6" stroke="currentColor" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="40" x2="66" y1="10.0" y2="10.0" stroke="currentColor" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.4"/>
+<text x="72" y="14.0" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">1 in 100: smallest size set in advance as meaningful</text>
+<path d="M74.0,242.0 V240.9 Q74.0,236.9 78.0,236.9 H138.0 Q142.0,236.9 142.0,240.9 V242.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="108.0" x2="108.0" y1="235.2" y2="238.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="108.0" y="228.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">0.2</text>
+<text x="108.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2011–15</text>
+<path d="M210.0,242.0 V188.1 Q210.0,184.1 214.0,184.1 H274.0 Q278.0,184.1 278.0,188.1 V242.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="244.0" x2="244.0" y1="181.9" y2="186.2" stroke="currentColor" stroke-width="1.5"/>
+<text x="244.0" y="174.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">1.8</text>
+<text x="244.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016–20</text>
+<path d="M346.0,242.0 V153.4 Q346.0,149.4 350.0,149.4 H410.0 Q414.0,149.4 414.0,153.4 V242.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="380.0" x2="380.0" y1="145.9" y2="152.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="380.0" y="138.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2.9</text>
+<text x="380.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021–23</text>
+<path d="M482.0,242.0 V64.7 Q482.0,60.7 486.0,60.7 H546.0 Q550.0,60.7 550.0,64.7 V242.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="516.0" x2="516.0" y1="55.0" y2="66.3" stroke="currentColor" stroke-width="1.5"/>
+<text x="516.0" y="48.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">5.8</text>
+<text x="516.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024–26*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 323" width="420" height="323" role="img">
+<line x1="46" x2="402" y1="277.0" y2="277.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="40" y="281.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="46" x2="402" y1="205.0" y2="205.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="209.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2</text>
+<line x1="46" x2="402" y1="133.0" y2="133.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="137.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">4</text>
+<line x1="46" x2="402" y1="61.0" y2="61.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="65.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">6</text>
+<line x1="46" x2="402" y1="241.0" y2="241.0" stroke="currentColor" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="46" x2="75" y1="12.0" y2="12.0" stroke="currentColor" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.4"/>
+<text x="82" y="16.0" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1 in 100: smallest size set in advance as meaningful</text>
+<path d="M68.2,277.0 V275.1 Q68.2,271.1 72.2,271.1 H108.8 Q112.8,271.1 112.8,275.1 V277.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="90.5" x2="90.5" y1="269.2" y2="272.9" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.5" y="261.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">0.2</text>
+<text x="90.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2011–15</text>
+<path d="M157.2,277.0 V214.7 Q157.2,210.7 161.2,210.7 H197.8 Q201.8,210.7 201.8,214.7 V277.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="179.5" x2="179.5" y1="208.1" y2="213.1" stroke="currentColor" stroke-width="1.5"/>
+<text x="179.5" y="200.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">1.8</text>
+<text x="179.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016–20</text>
+<path d="M246.2,277.0 V174.9 Q246.2,170.9 250.2,170.9 H286.8 Q290.8,170.9 290.8,174.9 V277.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="268.5" x2="268.5" y1="166.9" y2="174.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="268.5" y="158.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">2.9</text>
+<text x="268.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021–23</text>
+<path d="M335.2,277.0 V73.4 Q335.2,69.4 339.2,69.4 H375.8 Q379.8,69.4 379.8,73.4 V277.0 Z" fill="var(--c1, #2f6fb3)" fill-opacity="0.85"/>
+<line x1="357.5" x2="357.5" y1="62.8" y2="75.8" stroke="currentColor" stroke-width="1.5"/>
+<text x="357.5" y="54.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">5.8</text>
+<text x="357.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–26*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column is one period. Its height is how many more of every 100 big price swings were followed by an amount that kept its dollar value than the shuffled comparison gave. The black lines show the range that sampling uncertainty allows; they are narrow. The dashed line is the smallest size we decided in advance would matter. 2026 runs to mid-December.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Period</th><th>Dollar value kept, beyond chance (per 100 swings)</th><th>95% interval</th></tr></thead><tbody><tr><td>2011–15</td><td>0.16</td><td>0.11 to 0.22</td></tr><tr><td>2016–20</td><td>1.84</td><td>1.78 to 1.91</td></tr><tr><td>2021–23</td><td>2.95</td><td>2.84 to 3.06</td></tr><tr><td>2024–26</td><td>5.77</td><td>5.59 to 5.95</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/outputs/periods.csv">The Economic Node, period table</a>.</p>
+</figure>
+
+<p>About 6 in 100 is not much. Most repeated amounts did not track the dollar. But in 2011–15 the dollar side was close to zero, and it rose steadily from there. The 2024–26 figure is nearly six times the smallest size we said in advance would count, and far larger than the change this data could detect. The same method was used in every period. The rise also remains when we compare amounts within the same series, which makes a simple change in the mix of addresses a less complete explanation. But it does not rule out every change in the kinds of services or systems represented.</p>
+
+<h2>Keeping the bitcoin amount became less common</h2>
+<p>The bitcoin side moved the other way. Beyond chance, unchanged bitcoin amounts after big swings fell from about 42.8 per 100 in 2011–15 to 29.0, 22.4 and then 18.4 in 2024–26. The drop between the first and last periods, about 24 per 100, is far larger than the 5 we set in advance as the smallest drop worth reporting.</p>
+
+<figure class="fig" id="chart-bitcoin">
+<p class="ctitle">Keeping the bitcoin amount: still common, but less so</p>
+<p class="csub">Price swings of 20% or more after which the next amount kept its bitcoin amount, beyond chance, per 100 swings</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 282" width="600" height="282" role="img">
+<line x1="40" x2="584" y1="242.0" y2="242.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="34" y="246.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="40" x2="584" y1="198.0" y2="198.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="202.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10</text>
+<line x1="40" x2="584" y1="154.0" y2="154.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="158.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20</text>
+<line x1="40" x2="584" y1="110.0" y2="110.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="114.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30</text>
+<line x1="40" x2="584" y1="66.0" y2="66.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="70.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40</text>
+<line x1="40" x2="584" y1="22.0" y2="22.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="34" y="26.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">50</text>
+<path d="M74.0,242.0 V57.9 Q74.0,53.9 78.0,53.9 H138.0 Q142.0,53.9 142.0,57.9 V242.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="108.0" x2="108.0" y1="51.7" y2="55.9" stroke="currentColor" stroke-width="1.5"/>
+<text x="108.0" y="44.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">42.8</text>
+<text x="108.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2011–15</text>
+<path d="M210.0,242.0 V118.5 Q210.0,114.5 214.0,114.5 H274.0 Q278.0,114.5 278.0,118.5 V242.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="244.0" x2="244.0" y1="113.4" y2="115.6" stroke="currentColor" stroke-width="1.5"/>
+<text x="244.0" y="106.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">29.0</text>
+<text x="244.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016–20</text>
+<path d="M346.0,242.0 V147.6 Q346.0,143.6 350.0,143.6 H410.0 Q414.0,143.6 414.0,147.6 V242.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="380.0" x2="380.0" y1="142.4" y2="144.9" stroke="currentColor" stroke-width="1.5"/>
+<text x="380.0" y="135.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">22.4</text>
+<text x="380.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021–23</text>
+<path d="M482.0,242.0 V165.1 Q482.0,161.1 486.0,161.1 H546.0 Q550.0,161.1 550.0,165.1 V242.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="516.0" x2="516.0" y1="159.8" y2="162.3" stroke="currentColor" stroke-width="1.5"/>
+<text x="516.0" y="152.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">18.4</text>
+<text x="516.0" y="260.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024–26*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 323" width="420" height="323" role="img">
+<line x1="46" x2="402" y1="277.0" y2="277.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="40" y="281.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="46" x2="402" y1="226.6" y2="226.6" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="230.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10</text>
+<line x1="46" x2="402" y1="176.2" y2="176.2" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="180.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20</text>
+<line x1="46" x2="402" y1="125.8" y2="125.8" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="129.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30</text>
+<line x1="46" x2="402" y1="75.4" y2="75.4" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="79.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">40</text>
+<line x1="46" x2="402" y1="25.0" y2="25.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="29.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">50</text>
+<path d="M68.2,277.0 V65.5 Q68.2,61.5 72.2,61.5 H108.8 Q112.8,61.5 112.8,65.5 V277.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="90.5" x2="90.5" y1="59.0" y2="63.9" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.5" y="51.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">42.8</text>
+<text x="90.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2011–15</text>
+<path d="M157.2,277.0 V134.9 Q157.2,130.9 161.2,130.9 H197.8 Q201.8,130.9 201.8,134.9 V277.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="179.5" x2="179.5" y1="129.7" y2="132.2" stroke="currentColor" stroke-width="1.5"/>
+<text x="179.5" y="121.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">29.0</text>
+<text x="179.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016–20</text>
+<path d="M246.2,277.0 V168.3 Q246.2,164.3 250.2,164.3 H286.8 Q290.8,164.3 290.8,168.3 V277.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="268.5" x2="268.5" y1="162.9" y2="165.8" stroke="currentColor" stroke-width="1.5"/>
+<text x="268.5" y="154.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">22.4</text>
+<text x="268.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021–23</text>
+<path d="M335.2,277.0 V188.3 Q335.2,184.3 339.2,184.3 H375.8 Q379.8,184.3 379.8,188.3 V277.0 Z" fill="var(--c0, #c2571a)" fill-opacity="0.85"/>
+<line x1="357.5" x2="357.5" y1="182.8" y2="185.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="357.5" y="174.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">18.4</text>
+<text x="357.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–26*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the same measure as the chart above, for amounts that stayed the same in sats. Note the taller scale: the bitcoin side is much larger than the dollar side in every period. An unchanged amount includes ones nothing changed, so this is "did not follow the dollar", not "priced in bitcoin". 2026 runs to mid-December.</p>
+<p class="src">Source: <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/outputs/periods.csv">The Economic Node, period table</a>.</p>
+</figure>
+
+<p>Put together, the two charts tell one story. Early on, repeated amounts on Bitcoin's network mostly held their bitcoin amount through price swings, and almost none followed the dollar. Over 15 years, the bitcoin side shrank by more than half and a small dollar side appeared. In 2024–26 the bitcoin side was still about three times larger.</p>
+
+<h2>Big swings bring new amounts, not more dollar-keeping</h2>
+<p>If amounts followed the dollar only because someone reacted to a dramatic move, dollar-keeping should be most common after the largest swings. It was the opposite. In 2024–26 we compared swings of 20–30% with doubling-or-halving moves, where the price at least doubled or fell to half or less between two amounts. After those big moves, more amounts changed to a new level, and fewer kept their dollar value.</p>
+
+<figure class="fig" id="chart-moves">
+<p class="ctitle">Bigger swings brought more new amounts, not more dollar-keeping</p>
+<p class="csub">Repeated amounts, 2024–26: doubling-or-halving moves compared with swings of 20–30%, per 100 swings</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" width="600" height="266" role="img">
+<line x1="170.0" x2="170.0" y1="14" y2="230" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="170.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="296.9" x2="296.9" y1="14" y2="230" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="296.9" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10</text>
+<line x1="423.8" x2="423.8" y1="14" y2="230" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="423.8" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20</text>
+<line x1="550.6" x2="550.6" y1="14" y2="230" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="550.6" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30</text>
+<text x="16" y="34.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">More new amounts after doubling or halving</text>
+<text x="160" y="66.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">When the price rose</text>
+<line x1="408.0" x2="433.0" y1="62.0" y2="62.0" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="420.2" cy="62.0" r="6" fill="var(--c2, #5b8c3a)"/>
+<text x="441.0" y="66.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">19.7</text>
+<text x="160" y="106.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">When the price fell</text>
+<line x1="376.1" x2="548.6" y1="102.0" y2="102.0" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="470.0" cy="102.0" r="6" fill="var(--c2, #5b8c3a)"/>
+<text x="556.6" y="106.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">23.6</text>
+<text x="16" y="142.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">Less dollar-keeping after doubling or halving</text>
+<text x="160" y="174.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">When the price rose</text>
+<line x1="278.6" x2="292.2" y1="170.0" y2="170.0" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="285.3" cy="170.0" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="300.2" y="174.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">9.1</text>
+<text x="160" y="214.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">When the price fell</text>
+<line x1="313.2" x2="324.7" y1="210.0" y2="210.0" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="318.6" cy="210.0" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="332.7" y="214.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">11.7</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 305" width="420" height="305" role="img">
+<line x1="172.0" x2="172.0" y1="16" y2="264" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="172.0" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="241.1" x2="241.1" y1="16" y2="264" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="241.1" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10</text>
+<line x1="310.1" x2="310.1" y1="16" y2="264" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="310.1" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20</text>
+<line x1="379.2" x2="379.2" y1="16" y2="264" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="379.2" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30</text>
+<text x="16" y="39.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">More new amounts after doubling or halving</text>
+<text x="162" y="75.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">When the price rose</text>
+<line x1="301.5" x2="315.2" y1="71.0" y2="71.0" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="308.2" cy="71.0" r="6" fill="var(--c2, #5b8c3a)"/>
+<text x="324.2" y="75.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">19.7</text>
+<text x="162" y="121.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">When the price fell</text>
+<line x1="284.2" x2="378.1" y1="117.0" y2="117.0" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="335.3" cy="117.0" r="6" fill="var(--c2, #5b8c3a)"/>
+<text x="387.1" y="121.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">23.6</text>
+<text x="16" y="163.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">Less dollar-keeping after doubling or halving</text>
+<text x="162" y="199.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">When the price rose</text>
+<line x1="231.1" x2="238.5" y1="195.0" y2="195.0" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="234.8" cy="195.0" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="247.5" y="199.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">9.1</text>
+<text x="162" y="245.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">When the price fell</text>
+<line x1="249.9" x2="256.2" y1="241.0" y2="241.0" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45"/>
+<circle cx="252.9" cy="241.0" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="265.2" y="245.0" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">11.7</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is a difference between doubling-or-halving moves and swings of 20–30%, in plain counts per 100 swings (not compared with chance). Green rows: how many more amounts changed to a new level after doubling-or-halving moves. Blue rows: how many fewer kept their dollar value. Lines show the range sampling uncertainty allows. Downward moves of this size (the price halving or more) are rare: there were 62 cases, so that range is wide.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Comparison, 2024–26</th><th>Price</th><th>Per 100 swings</th><th>95% interval</th><th>Swings of 20–30%</th><th>Doubling or halving</th></tr></thead><tbody><tr><td>New amount, neither unit kept</td><td>price rose</td><td>19.7</td><td>18.8 to 20.7</td><td>26,529</td><td>6,323</td></tr><tr><td>New amount, neither unit kept</td><td>price fell</td><td>23.6</td><td>16.2 to 29.8</td><td>23,779</td><td>62</td></tr><tr><td>Dollar value kept</td><td>price rose</td><td>9.1</td><td>8.6 to 9.6</td><td>26,529</td><td>6,323</td></tr><tr><td>Dollar value kept</td><td>price fell</td><td>11.7</td><td>11.3 to 12.2</td><td>23,779</td><td>62</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/outputs/moves.csv">The Economic Node, move-size table</a>.</p>
+</figure>
+
+<p>So the dollar pattern is not just a response to huge moves. It showed up most after modest swings. This is consistent with amounts kept to a dollar-based convention, rather than adjustments made only after unusually large moves, but it does not identify the process producing the pattern. Very large swings mostly bring re-sets to new amounts, whichever way the price went. Both readings are descriptions, not causes: the record shows what the next amount was, never why.</p>
+
+<h2>Is it just different addresses?</h2>
+<p>The strongest objection is that nothing about amounts changed: perhaps the kinds of addresses changed. Newer addresses might belong more often to services that convert at the dollar price, while older ones held bitcoin amounts. If so, the rise would come from differences between addresses, not from amounts following the dollar.</p>
+<p>Before the held-out test, we set four other ways of building the chance comparison. The hardest one shuffles price swings only within the same address, so each address is compared only with itself. The dollar side still rose in every period, reaching 3.9 per 100 in 2024–26. Matching by month instead of year, by the size and direction of the swing, or with fewer shuffles gave the same order.</p>
+
+<figure class="fig" id="chart-variants">
+<p class="ctitle">Every version of the chance comparison shows the same rise</p>
+<p class="csub">Dollar side, per 100 price swings, under the main comparison and four alternatives set in advance</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 278" width="600" height="278" role="img">
+<line x1="36" x2="450" y1="238.0" y2="238.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="30" y="242.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="36" x2="450" y1="175.1" y2="175.1" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="30" y="179.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2</text>
+<line x1="36" x2="450" y1="112.3" y2="112.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="30" y="116.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">4</text>
+<line x1="36" x2="450" y1="49.4" y2="49.4" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="30" y="53.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">6</text>
+<text x="36.0" y="256" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2011–15</text>
+<text x="174.0" y="256" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016–20</text>
+<text x="312.0" y="256" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021–23</text>
+<text x="450.0" y="256" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024–26*</text>
+<polyline points="36.0,235.9 174.0,205.9 312.0,189.7 450.0,151.7" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="36.0" cy="235.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="174.0" cy="205.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="312.0" cy="189.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="450.0" cy="151.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="458.0" y="155.7" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="currentColor">By move size and direction 2.7</text>
+<polyline points="36.0,234.9 174.0,195.5 312.0,170.9 450.0,126.7" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="36.0" cy="234.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="174.0" cy="195.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="312.0" cy="170.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="450.0" cy="126.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="458.0" y="134.9" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="currentColor">Matched by month 3.5</text>
+<polyline points="36.0,234.3 174.0,197.9 312.0,163.9 450.0,115.9" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="36.0" cy="234.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="174.0" cy="197.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="312.0" cy="163.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="450.0" cy="115.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="458.0" y="119.9" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="currentColor">Swaps within each address 3.9</text>
+<polyline points="36.0,232.9 174.0,180.1 312.0,145.4 450.0,56.7" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="1" stroke-width="2.6"/>
+<circle cx="36.0" cy="232.9" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="174.0" cy="180.1" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="312.0" cy="145.4" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="450.0" cy="56.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<text x="458.0" y="60.7" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="currentColor">Main comparison, fewer shuffles 5.8</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 318" width="420" height="318" role="img">
+<line x1="41" x2="285" y1="272.0" y2="272.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="35" y="276.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="41" x2="285" y1="200.0" y2="200.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="35" y="204.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2</text>
+<line x1="41" x2="285" y1="128.0" y2="128.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="35" y="132.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">4</text>
+<line x1="41" x2="285" y1="56.0" y2="56.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="35" y="60.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">6</text>
+<text x="41.0" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2011–15</text>
+<text x="122.3" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016–20</text>
+<text x="203.7" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021–23</text>
+<text x="285.0" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–26*</text>
+<polyline points="41.0,269.6 122.3,235.2 203.7,216.7 285.0,173.1" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="41.0" cy="269.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="122.3" cy="235.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="203.7" cy="216.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="285.0" cy="173.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="294.0" y="177.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">By move size 2.7</text>
+<polyline points="41.0,268.4 122.3,223.3 203.7,195.2 285.0,144.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="41.0" cy="268.4" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="122.3" cy="223.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="203.7" cy="195.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="285.0" cy="144.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="294.0" y="153.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">By month 3.5</text>
+<polyline points="41.0,267.7 122.3,226.0 203.7,187.1 285.0,132.1" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<circle cx="41.0" cy="267.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="122.3" cy="226.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="203.7" cy="187.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="285.0" cy="132.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<text x="294.0" y="136.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">Within address 3.9</text>
+<polyline points="41.0,266.1 122.3,205.7 203.7,165.9 285.0,64.4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="1" stroke-width="2.6"/>
+<circle cx="41.0" cy="266.1" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="122.3" cy="205.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="203.7" cy="165.9" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="285.0" cy="64.4" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<text x="294.0" y="68.4" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Main 5.8</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line is one way of building the chance comparison. The blue line is the main one used above; the grey lines are alternatives, labelled at the right with their 2024–26 value. The version with fewer shuffles sits on top of the main line. Stricter versions give lower levels, as expected when each swing has fewer similar swings to be compared with, so compare the direction, not the height. 2026 runs to mid-December.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Version</th><th>2011–15</th><th>2016–20</th><th>2021–23</th><th>2024–26</th></tr></thead><tbody><tr><td>Main comparison</td><td>0.16</td><td>1.84</td><td>2.95</td><td>5.77</td></tr><tr><td>Swaps within each address</td><td>0.12</td><td>1.28</td><td>2.36</td><td>3.89</td></tr><tr><td>Matched by month</td><td>0.10</td><td>1.35</td><td>2.13</td><td>3.54</td></tr><tr><td>Matched by move size and direction</td><td>0.07</td><td>1.02</td><td>1.54</td><td>2.75</td></tr><tr><td>Fewer shuffles, earlier seed</td><td>0.16</td><td>1.84</td><td>2.94</td><td>5.78</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/outputs/variants.csv">The Economic Node, comparison table</a>.</p>
+</figure>
+
+<p>Every version stayed above the 1-in-100 bar in 2024–26. That rules out the simplest form of the objection. It does not show which services or systems are behind the rise. More amounts from services that convert at the dollar price would look exactly like this, and the record can't tell them apart.</p>
+
+<h2>What it means</h2>
+<p>A unit of account is the unit in which prices and obligations are expressed. Repeated amounts on the chain offer an indirect clue about which unit is used to set amounts, but the record can't show directly which unit a person or business uses to think, price or keep accounts. With that limit, here is what it shows. Over 15 years, repeated amounts on Bitcoin's network held steady in bitcoin through price swings less often. Keeping a dollar value became more common, though it stayed small. The same pattern shows up wherever two currencies are used side by side: one can carry the payment while amounts are set in the other.</p>
+<p>It points the same way as our study of round amounts, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, where round-bitcoin amounts faded over the years. That study looked at single amounts; this one follows amounts that repeat, through price swings, which is where a counting unit has to do its work.</p>
+<p>Our study <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to?</a> looks at rounding to national currencies in single amounts. This one asks a different question: whether repeated amounts to the same address keep their dollar value or their bitcoin amount through price swings. The studies measure complementary sides of which unit amounts are set in, and are not independent estimates of the same finding.</p>
+
+<h2>What we can't tell</h2>
+<p>We can't say who is behind any series. An address is not a person, and a series can be an exchange, a service, a shop or an automatic system. Keeping a dollar value doesn't show that anyone thinks in dollars. A service that converts at the dollar price would look the same. One marketplace offered exactly that option to its sellers in 2012 (<a href="https://arxiv.org/abs/1207.7139">Christin, 2012</a>). The bitcoin side includes amounts that simply never changed, so it is not evidence that anyone prices in bitcoin. We use each day's closing price. On a volatile day, an amount set in dollars at another hour can be missed, so the dollar side leans low. And the final test used a separate, previously unexamined half of addresses from the same Bitcoin record and the same years. It is a held-out check, not an independent repeat of the study on a different dataset.</p>
+
+<h2>Where this came from, and what comes next</h2>
+<p>This study asked which unit repeated amounts on Bitcoin's network are kept in when the price moves. Its open questions are about who carries the rise, and what happens after a big swing.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Which repeated amounts carry the rise in dollar-keeping: newer kinds of addresses, larger amounts, or longer-running series?</li><li>After a very large price swing, how long do repeated amounts take to settle at a new level, and does that differ when the price rises or falls?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>Is bitcoin used to count in, not only to pay with? This gives one dated measure. Repeated amounts on the network kept their dollar value through price swings a little more often than they used to, and held steady in bitcoin less often. It does not tell you which unit to use, or why anyone set an amount the way they did.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Does this mean people think in dollars, not bitcoin?</h3><p>No. It shows what repeated amounts did when the price moved. Services and automatic systems can produce the same pattern, and the record can't show anyone's reasons.</p></div>
+<div class="qa"><h3>Could my address be in this data?</h3><p>Addresses were never stored or published. During the scan each one was replaced by a scrambled code that was deleted afterwards, and only counts were kept.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through mid-December 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Object: recurring receiving-script output series ("payment-like amounts"): outputs to one script, coinbase outputs, outputs of 1,000 sats or less and outputs of transactions paying the same script twice excluded; bursts thinned to the first output per seven days; series of 4 to 500 counted outputs spanning at least 21 days (longer series counted only). Data: blocks 1 to 980,300 (to December 15, 2026), read by a frozen aggregate collector from our own node; scripts keyed in memory by HMAC-SHA256 with an ephemeral salt, deleted with every keyed record after the run. Held-out confirmation on the odd half (odd first byte of the plain SHA-256 of the script); the even half was used for exploration. Pairs: consecutive counted outputs; a move pair has |Δlog p| ≥ log 1.2 at the daily BTC/USD close. Outcomes (primary specification d02): stays in sats if |sats ratio − 1| ≤ 0.5%; else stays in dollars if |USD ratio − 1| ≤ 2%; else neither. Chance baseline: stratified permutation of price log-ratios within calendar year × series-age bucket × gap bucket × move bucket, 100 permutations, seed 13115; dollar side holds the sats change and swaps the price change, bitcoin side holds the dollar change. Excess = observed share of move pairs minus the per-pair placebo mean, in percentage points of move pairs. Uncertainty: series-cluster bootstrap (Poisson(1) weights on series), 2,000 replicates, seed 13114, 95% percentile intervals; permutation quantiles reported separately (dist.csv) and never used as intervals. Periods 2011–15, 2016–20, 2021–23, 2024–26 (2026 to the fixed end height). H1: dollar excess 2024–26, supported if the lower bound ≥ 1.0, contradicted if the upper bound &lt; 0.5. H2: dollar excess 2024–26 minus 2011–15 (same draw), same rule. H3: sats excess 2011–15 minus 2024–26, supported if the lower bound ≥ 5, contradicted if the upper bound &lt; 2.5. Success class "confirmed" required H1 and H2 supported with a 2024–26 point estimate of at least 2.9 (half the exploratory 5.77).</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed: H1, H2 and H3 supported.</b> H1: dollar excess 2024–26 5.77 (95% interval 5.59 to 5.95). H2: 2024–26 minus 2011–15 5.60 (95% interval 5.42 to 5.79). H3: bitcoin-side excess 2011–15 minus 2024–26 24.37 (95% interval 23.79 to 24.94). The 2024–26 point estimate (5.77) is at the exploratory value (5.77), above the 2.9 needed for "confirmed" rather than "confirmed but materially smaller". Reading fixed in advance: the dollar side is the only side that supports a denomination reading, and only as a lower bound; the bitcoin side means "did not follow the dollar value", including price-blind amounts. Series, not people.</p>
+<p><b>Three judgements, kept apart.</b> <i>Statistical:</i> every interval is narrow; the detectable effect (MDE, 80% power, 5% two-sided, 2.8 bootstrap standard errors) is 0.26 points for H1, 0.27 for H2 and 0.82 for H3. <i>Economic size:</i> the smallest meaningful effect, a research judgement fixed before the held-out data were seen, was 1.0 point of dollar excess (5 points for H3); the 2024–26 dollar excess is 5.77, about 5.8 times that bar, but it remains small next to the bitcoin side (18.39). <i>Contribution:</i> see "What this adds to earlier work" below.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · 2011 to December 15, 2026 · Recurring receiving-script output series, held-out half</p>
+<h3>Full results by period (main comparison)</h3>
+<div class="tbl"><table><thead><tr><th>Period</th><th>Series</th><th>Big swings</th><th>Dollar side</th><th>95% interval</th><th>Bitcoin side</th><th>95% interval</th></tr></thead><tbody><tr><td>2011–15</td><td>23,986</td><td>103,947</td><td>0.16</td><td>0.11 to 0.22</td><td>42.75</td><td>42.28 to 43.25</td></tr><tr><td>2016–20</td><td>97,204</td><td>330,837</td><td>1.84</td><td>1.78 to 1.91</td><td>28.98</td><td>28.74 to 29.24</td></tr><tr><td>2021–23</td><td>66,138</td><td>202,170</td><td>2.95</td><td>2.84 to 3.06</td><td>22.36</td><td>22.07 to 22.64</td></tr><tr><td>2024–26</td><td>48,323</td><td>104,648</td><td>5.77</td><td>5.59 to 5.95</td><td>18.39</td><td>18.11 to 18.68</td></tr></tbody></table></div>
+<h3>Sensitivities set in advance (reported with the outcome, never replacing it)</h3>
+<p>Each variant was fixed before the held-out run; they are compared by direction and period order, never by level, because finer strata attenuate (in synthetic tests a dollar-fixed population read 81 under base, 54 under month strata and 48 under move size and direction). All four keep the direction and the period order, and none removes the 2024–26 dollar excess; inseries (swaps within the same series) does not, so the result does not rest on differences between series.</p>
+<div class="tbl"><table><thead><tr><th>Variant</th><th>Dollar 2024–26</th><th>H1 lower bound ≥ 1.0?</th><th>Dollar 2024–26 minus 2011–15</th><th>Bitcoin 2011–15 minus 2024–26</th><th>Order of periods kept?</th></tr></thead><tbody><tr><td>Main comparison (base)</td><td>5.77 (5.59 to 5.95)</td><td>yes</td><td>5.60 (5.42 to 5.79)</td><td>24.37 (23.79 to 24.94)</td><td>yes</td></tr><tr><td>Swaps within each address (inseries)</td><td>3.89 (3.74 to 4.03)</td><td>yes</td><td>3.77 (3.62 to 3.92)</td><td>21.95 (21.45 to 22.45)</td><td>yes</td></tr><tr><td>Matched by month (month)</td><td>3.54 (3.40 to 3.69)</td><td>yes</td><td>3.44 (3.29 to 3.60)</td><td>23.40 (22.85 to 23.95)</td><td>yes</td></tr><tr><td>Matched by move size and direction (finemove)</td><td>2.75 (2.62 to 2.88)</td><td>yes</td><td>2.68 (2.54 to 2.82)</td><td>22.37 (21.83 to 22.91)</td><td>yes</td></tr><tr><td>Fewer shuffles, earlier seed (base20)</td><td>5.78 (5.60 to 5.96)</td><td>yes</td><td>5.62 (5.43 to 5.81)</td><td>24.38 (23.79 to 24.96)</td><td>yes</td></tr></tbody></table></div>
+<p class="read">Strata (main comparison): 266 move strata; 6 move pairs alone in their stratum (each its own placebo, so contributing no excess); 90 in strata of under 10.</p>
+<h3>Move size and direction (secondary, descriptive, no decision)</h3>
+<p>Raw shares among 2024–26 move pairs, not excess over the placebo. "100%+" is a symmetric log-price threshold (|Δlog p| ≥ log 2: a doubling or a halving or more); falls of that size are a halving, never a 100% fall. "Neither" at doubling-or-halving moves minus at 20–30% moves, and "stays in dollars" at 20–30% minus at doubling-or-halving moves, separately for rises and falls, with series-cluster bootstrap intervals. Both directions' "neither" intervals exclude 0, so the pre-set wording "re-sets were more common after large moves" applies; it is a description, not a cause. Dollar-tracking shares were higher after the smaller moves in both directions, so the dollar excess is not concentrated in the largest moves (the pre-set "price-triggered re-sets" reading is not triggered).</p>
+<h3>Held-out design and validation</h3>
+<p>The split by the first byte of the script's plain SHA-256 was fixed on December 12, 2026, before any data were collected; the exploratory collector could read only the even half. The odd half was collected for the first time by the confirmation runner, with a fresh salt. Validation before analysis: series and move-pair counts per period within 0.7× to 1.4× of the explored half (observed ratios 1.002 to 1.013; <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/validation.json">validation output</a>). This is held-out confirmation on the same chain and years, not an independent replication.</p>
+<h3>Definitions</h3>
+<ul>
+<li><b>Address:</b> on the page, "address" stands for a receiving script, the spending condition an output is locked to. Two outputs to the same script are the same "address" here, whatever its format.</li>
+<li><b>Big price swing (move pair):</b> two consecutive counted amounts whose daily closing BTC/USD prices differ by 20% or more, either way. Prices: the exploration's daily close file, unchanged (hashed in the manifest).</li>
+<li><b>Per 100 swings:</b> excess in percentage points of move pairs, never a share of series or of amounts "in dollars". The roughly 0.82 recovery seen in synthetic tests is never used as a correction.</li>
+<li><b>Size of the bar:</b> the 1.0-point smallest meaningful effect means dollar-tracking beyond chance after one big swing in a hundred, against a bitcoin-side excess of 18 to 43 points in the same pairs; below it the dollar side would be a footnote. It was a pre-stated research judgement, not an empirically derived threshold.</li>
+</ul>
+<h3>What was fixed before the held-out test</h3>
+<ul>
+<li><b>December 12 to 15, 2026:</b> exploration on the even half: a repaired chance baseline after the first version failed its synthetic tests, four added sensitivities and a reading protocol fixed before their results were seen.</li>
+<li><b>December 15, 2026, 22:25 UTC:</b> <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/protocol.md">protocol</a> (revision 1) approved and frozen with the collector, analysis and synthetic tests in <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/MANIFEST-P013.txt">MANIFEST-P013.txt</a>, timestamped on Bitcoin (attested in block 980,333; <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/MANIFEST-P013.txt.ots">OpenTimestamps proof</a>).</li>
+<li><b>December 18, 2026, 19:37 to 19:59 UTC:</b> synthetic tests passed, the odd half was collected, the <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/validation.json">validation check</a> passed and the frozen analysis ran once (<a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/RUN.json">run record</a>).</li>
+</ul>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Rebuild:</b> every chart and table is rebuilt from the published run output by a short script. No number was recomputed from the chain.</li>
+<li><b>Literature:</b> compared with earlier work below, after the run.</li>
+<li><b>Nothing else:</b> no further analysis was run on the held-out half.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p>In the work we reviewed, we found no earlier measurement of whether repeated amounts on Bitcoin's network keep their bitcoin amount or their dollar value through price swings. <a href="https://arxiv.org/abs/1207.7139">Christin (2012)</a> found that one marketplace let sellers peg listing prices to the US dollar, and that bitcoin prices of its best-selling items moved against the exchange rate in early 2012: dollar tracking of posted prices, at one venue, through a platform feature. <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research (2020)</a> showed single amounts on the chain becoming more precise, which it read as bitcoin not becoming a unit of account; <a href="https://www.nber.org/papers/w19747">Yermack (2013)</a> argued from prices and volatility that bitcoin behaved more like an investment than a currency. <a href="https://bfi.uchicago.edu/wp-content/uploads/2021/01/BFI_WP_2020188.pdf">Uhlig and Xie (2021)</a> model firms choosing which of two parallel currencies to set sticky prices in, without data. This study adds a measurement of repeated amounts to the same address, against a shuffled chance baseline, from 2011 to 2026, on series held back from exploration, with the bitcoin side and the dollar side reported separately. Our companion study <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to?</a> measures national-currency rounding in single amounts; the two measure complementary sides of denomination and are not independent estimates of the same finding. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the even half of addresses</td><td>Done (December 12 to 15, 2026)</td></tr>
+<tr><td>Protocol, collector, analysis and tests frozen in a manifest timestamped on Bitcoin before the held-out half was collected</td><td>Done (December 15, 2026)</td></tr>
+<tr><td>Confirmation run on the held-out half, once, unchanged</td><td>Done (December 18, 2026): H1, H2 and H3 supported; confirmed</td></tr>
+<tr><td>Rebuild of every table and chart from the published run output</td><td>Done (December 18, 2026): from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Done after the run (December 18, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Requested (December 18, 2026)</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> the run output <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/results.json">results.json</a>, <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/boot.csv">boot.csv</a> and <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/dist.csv">dist.csv</a> exactly as the frozen analysis wrote them, its <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/RUN.json">run record</a> and the <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/validation.json">validation output</a>.</li>
+<li><b>Code (MIT):</b> the frozen collector <a href="/research/extraction/">collect013_odd.py</a> (published unchanged with our other extraction programs), the synthetic <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/code/test_p013.py">tests</a> of the analysis, and <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/code/rebuild.py">the rebuild script</a> for every table and chart. The frozen series code and analysis script are not published, because their usage notes name internal machine settings and frozen files are never edited; their fingerprints are in the <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/MANIFEST-P013.txt">manifest</a>.</li>
+<li><b>Protocol:</b> <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/protocol.md">P013</a>, frozen in <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/MANIFEST-P013.txt">MANIFEST-P013.txt</a> with its <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/protocol/MANIFEST-P013.txt.ots">OpenTimestamps proof</a>.</li>
+<li><b>Reviews:</b> <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Repeated bitcoin amounts keep their dollar value more often: recurring bitcoin amounts and the dollar through price swings, 2011 to 2026. Study, version 1.0. https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>

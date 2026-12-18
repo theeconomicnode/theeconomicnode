@@ -35,6 +35,16 @@ python3 agg16.py build p016_cohort quarter_age_size.csv
 
 The second line uses the study's `code/agg16.py` (with `study016c.py` beside it) to turn the bin-level tables into the published file; the result should match the study's `data/quarter_age_size.csv`. The bin-level tables themselves are not published, because some of their cells describe a single output. The price file only sets a USD class that this study's published tables do not use. `--snapshot` is optional: it checks the unspent stock against a separate UTXO snapshot.
 
+## collect013_odd.py (study: Repeated bitcoin amounts keep their dollar value more often)
+
+The held-out collector. It reads every block's outputs and keeps, for receiving scripts in the held-out half only (plain SHA-256 of the script with an odd first byte), one short binary record per counted output under a run-only keyed hash of the script, so no script or address is stored. The study's protocol manifest lists its fingerprint.
+
+```
+python3 -I collect013_odd.py --cookie <RPC login file> --start 1 --end 980300 --workers 3 --work p013
+```
+
+Its records are deleted after the series are built and are never published. The series code and the analysis script that turned them into the study's `data/results.json` are frozen and not published, because their usage notes name internal machine settings; their fingerprints are in the study's protocol manifest. The study's `code/rebuild.py` turns `results.json` into every published table and chart.
+
 ## About the comments in the code
 
 The description at the top of each file is as it was written while we worked. It names tables by the internal numbers of the studies they were planned for, file locations in our private research record and example paths for the RPC login file. Those are working labels and examples; they reveal nothing about the node and do not change what the code does. Only published studies are in the research register.
