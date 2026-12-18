@@ -1,0 +1,81 @@
+{
+ "_note": "Reading paths (founder decision, December 17, 2026; page /reading-paths/, built by tools/reading_paths.py). One path per reader question, grouped under a big question from site.json research_themes. A path is an editorial reading order, never a chain of proven steps: no \"next\", \"then\", \"builds on\", \"follow-up\" or causal \"so\" (the build refuses them). Each step names a study and says why it is in the path. A step whose study is not published shows only while that study is booked on /releases/ (title, date and reader question from the booking); once published it shows as a normal step, with the finding and \"What it doesn't show\" read from its study.json.",
+ "paths": [
+  {
+   "id": "fees",
+   "question": "Are fees fair to small users?",
+   "group": "The economics of Bitcoin transactions",
+   "intro": "Every Bitcoin transaction pays a fee to get into a block, and each block has limited space. Do small users end up paying more than their share? Each study below covers one part of the answer. We have not run a direct test yet.",
+   "steps": [
+    {
+     "study": "when-bitcoin-blocks-come-slower-fees-rise",
+     "why": "It shows that fee rates rose when blocks came more slowly than usual, most of all for the cheapest transactions."
+    },
+    {
+     "study": "small-bitcoin-coins-are-spent-more-often",
+     "why": "It shows how often small coins are spent. Each spend pays a fee, but this study does not measure fees."
+    },
+    {
+     "study": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+     "why": "It looks at when unusually high fees show up."
+    }
+   ]
+  },
+  {
+   "id": "spent",
+   "question": "Is bitcoin spent or saved?",
+   "group": "How Bitcoin functions as money",
+   "intro": "Is bitcoin mostly a way to pay, or a way to keep value? We can't see people, only coins: how often they move, and what size they are. That gives clues, not the full answer.",
+   "steps": [
+    {
+     "study": "small-bitcoin-coins-are-spent-more-often",
+     "why": "It looks at how often existing bitcoin is spent overall, and asks whether coins simply got older."
+    },
+    {
+     "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+     "why": "It compares how often coins of different sizes are spent."
+    },
+    {
+     "study": "does-anyone-price-in-bitcoin",
+     "why": "It looks at how amounts are written: round in dollars or round in bitcoin."
+    }
+   ]
+  },
+  {
+   "id": "miners",
+   "question": "Can miners game Bitcoin's rules?",
+   "group": "Understanding what the blockchain reveals",
+   "intro": "Bitcoin's rules ask anonymous, competing miners to behave. When the rules reward bending them, do miners bend them?",
+   "steps": [
+    {
+     "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+     "why": "It tests whether miners worked together to bend the two-week difficulty reset."
+    },
+    {
+     "study": "when-bitcoin-blocks-come-slower-fees-rise",
+     "why": "It looks at block timing from the user's side: fee rates were higher when blocks came more slowly."
+    }
+   ]
+  },
+  {
+   "id": "dollars",
+   "question": "Are bitcoin amounts round in dollars or in bitcoin?",
+   "group": "How Bitcoin functions as money",
+   "intro": "A round number like $50 looks awkward in bitcoin, and 0.001 BTC looks awkward in dollars. Rounding shows how amounts are written on the chain, not what anyone was thinking or what anything cost.",
+   "steps": [
+    {
+     "study": "does-anyone-price-in-bitcoin",
+     "why": "It measures how often amounts are round in dollars and how often round in bitcoin."
+    },
+    {
+     "study": "which-currencies-do-bitcoin-amounts-round-to",
+     "why": "It asks a similar question about other currencies."
+    }
+   ]
+  }
+ ],
+ "start": {
+  "study": "does-anyone-price-in-bitcoin",
+  "why": "It starts from something familiar, an everyday amount like $50, and asks whether amounts recorded on Bitcoin's network are round in dollars or round in bitcoin."
+ }
+}

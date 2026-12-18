@@ -1,37 +1,47 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-chain-cannot-tell",
- "post_sha256": "4e6326d60b10baf90a64c705064c24bc0df9621970b230f044ffc65f2366e5dc",
+ "post_sha256": "fbc3b03a16b6b87e3b2ebf24f7424c4e21171705b1ebfb23dbb1e6d2603f766d",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a89bb69d5b3f16d5b6511b34d47312ee00d26790241ea6fcfa754cdd0997cd7f",
  "source_sent": true,
- "cost_usd": 0.0448,
- "verdict": "No publication blocker. The $50 example supports the study’s distinction between amounts and prices, but the posts should make clear that the dollar value is calculated, not recorded on the chain.",
+ "reviewed_with": 1,
+ "cost_usd": 0.058,
+ "usage": {
+  "prompt_tokens": 24955,
+  "completion_tokens": 810,
+  "total_tokens": 25765,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 505,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Ready to publish. All three versions preserve the study’s distinction between an amount recorded on Bitcoin and a price someone charges.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“A round $50 on the chain” can read as if the ledger records an exact dollar amount. The study values outputs at the day’s closing price and uses a band around the round dollar figure. This is a precision issue, not a scope error: $50 is an example, not a reported statistic.",
-   "fix": "Describe the example as an output “within 1% of a round dollar figure at that day’s price”, using $50 as the round figure."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr, and X, part 1 opening",
+   "problem": "“Worth about $50 at bitcoin's price at the end of the day doesn't show that anything costs $50” packs the valuation method and the takeaway into one sentence and uses “price” and “costs” for two different things.",
+   "fix": "An amount recorded on Bitcoin's network can be worth about $50 at that day's closing price. That doesn't tell us what any shop charges."
   },
   {
    "id": "F2",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "Bluesky and Nostr repeat the full “A round $50 on the chain” passage verbatim. X repeats the same example and list, adding a sentence about off-chain evidence.",
-   "fix": "Keep the $50 example on one platform. On Nostr, lead with “Outputs, not payments” and “We count coins created by transactions, and change outputs are included.” On X, lead with the need for “evidence from off the chain, such as merchant price lists and wallet defaults.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A round $50” is an illustration, not a measured finding. The posts explain the limitation on its own but omit the house signature’s measured result with its population and period.",
-   "fix": "Use the approved observation “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance)”, then retain the caveat that “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+   "where": "Bluesky, Nostr, and X, part 2",
+   "problem": "“We'd need evidence from off the chain” leaves the purpose of that evidence implicit.",
+   "fix": "To show what shops charge, we'd need evidence from off the chain, such as merchant price lists."
   }
  ],
  "could_not_verify": [],
