@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
+import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -2542,7 +2542,9 @@ def study_head(entry, sj, files, head_doc=''):
            'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
-           'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'image': b + S['og_image'],
+           'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
+           # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
+           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': 1200, 'height': 675} if 'cards/discovery.png' in files else b + S['og_image'],
            'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
     ids = []
     if doi:
@@ -2553,7 +2555,10 @@ def study_head(entry, sj, files, head_doc=''):
     art['citation'] = [f'{b}/research/{t["slug"]}/' for t, *_ in relations(sj)] or None
     if (sj.get('themes') or {}).get('question'): art['keywords'] = ', '.join([sj['themes']['question']] + list(sj['themes'].get('mechanism') or []))
     art = {k: v for k, v in art.items() if v not in (None, '', [])}
-    ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset]}
+    crumbs = {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u}
+        for i, (n, u) in enumerate([('Home', b + '/'), ('Research', b + '/research/'), (sj['title'], url)])]}
+    ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset, crumbs]}
     return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)
             + f'\n<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"), ensure_ascii=False)}</script>\n')
 
@@ -3162,8 +3167,7 @@ def build():
     preload_fonts()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
-    open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
-                                                     f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(robots_txt())
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
@@ -3355,6 +3359,29 @@ def lang_check():
         want = dirs.get(rel.split(os.sep)[0], 'en-GB')
         if not re.search(f'<html lang="{re.escape(want)}"', doc): bad.append(f'{rel}: html lang is not {want}')
     return bad
+
+# Search-engine crawlers get one more rule (SEO audit, Dec 18, 2026): they skip the machine copies of a study (press.md,
+# ai-context.md, study.json, feeds, citation files, embed snippets), which otherwise compete with the study page itself in
+# search results. Every HTML page, data CSV, chart image and llms.txt stays crawlable, and AI crawlers keep everything.
+SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
+SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
+SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
+
+def robots_txt():
+    ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
+    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+            + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
+            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+
+def robots_blocks(path):
+    """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
+    longest pattern wins, Allow wins a tie)."""
+    def hit(pat):
+        rx = re.escape(pat).replace(r'\*', '.*'); rx = rx[:-2] + '$' if rx.endswith(r'\$') else rx
+        return len(pat) if re.match(rx, path) else -1
+    d = max((hit(p) for p in SEARCH_SKIP), default=-1); a = max([hit(p) for p in SEARCH_KEEP] + [hit('/')])
+    return d > a
 
 AI_CRAWLERS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
                'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
@@ -3556,6 +3583,19 @@ def conversion_check():
             bad.append(f'{where}: declares related studies but shows no Related research block')
     return bad
 
+def robots_check():
+    """robots.txt never keeps search engines off a page we ask them to index, and does keep them off the machine copies."""
+    bad = []
+    sm = open(os.path.join(DIST, 'sitemap.xml'), encoding='utf-8').read()
+    for u in re.findall(r'<loc>([^<]+)</loc>', sm):
+        if robots_blocks(urllib.parse.urlparse(u).path or '/'):
+            bad.append(f'robots.txt blocks search engines from a sitemap page: {u}')
+    for p in ('/research/x/press.md', '/research/x/ai-context.md', '/research/x/study.json', '/feed.json', '/feed.xml'):
+        if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
+    for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
+        if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    return bad
+
 def search_title_check():
     """Every indexable top-level page in content/ states a "seo_title" written for what searchers look for
     (SEARCH-METADATA.md), so a new page can't ship with a brand-only or generic title."""
@@ -3592,6 +3632,7 @@ def check():
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += search_title_check()
+    bad += robots_check()
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
