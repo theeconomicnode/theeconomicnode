@@ -1,0 +1,353 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "de",
+ "translation_sha256": "2a73224df6e250cc40eee4a642ad47b047d87fc1319b339623c7f692eeab039b",
+ "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 101806,
+ "tokens_in": 27188,
+ "tokens_out": 12761,
+ "cost_usd": 0.091,
+ "usage": {
+  "prompt_tokens": 27188,
+  "completion_tokens": 12761,
+  "total_tokens": 39949,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7568,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Nur nach den unten genannten Korrekturen als gekennzeichnete Übersetzung veröffentlichen. Die wichtigsten Änderungen betreffen die Aussagekraft der Befunde, die Zuordnung der Datenhälften und die Definition der Messgrößen. Die unter „could_not_verify“ genannten Passagen sind von diesem Urteil ausgenommen.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "„Anpassung lockt Miner“ lässt offen, was angepasst wird und dass es um Bitcoin geht. „Lockt Miner“ klingt zudem so, als würde die Anpassung Miner anziehen, statt ihnen einen Anreiz zu geben, sie zu beeinflussen.",
+   "fix": "Bitcoins Schwierigkeitsanpassung bietet Minern einen Anreiz, sie zu beeinflussen. Kein Hinweis, dass sie es tun"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„Die nächste Anpassung zu erleichtern“ macht die Anpassung selbst leichter statt das Mining nach der Anpassung. „Effekte möglich“ ersetzt außerdem die ausdrückliche Aussage darüber, was die Studie nicht ausschließen kann.",
+   "fix": "Für 2009 bis 2026 gibt es keinen Beleg dafür, dass Bitcoin-Miner langsamer arbeiten oder die Uhr verstellen, um die Mining-Schwierigkeit bei der nächsten Anpassung zu senken. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "„Lockt Miner“ beschreibt eher, dass die Regel Miner anzieht. Gemeint ist der Anreiz für Miner, die Anpassung zu beeinflussen.",
+   "fix": "Bitcoins Schwierigkeitsanpassung bietet Minern einen Anreiz, sie zu beeinflussen. Kein Hinweis, dass sie es tun"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "„Wie lange die letzten zwei Wochen gedauert haben“ klingt im Deutschen nach einer festen Zeitspanne. Gemeint ist die tatsächliche Dauer des nur ungefähr zweiwöchigen Anpassungszeitraums.",
+   "fix": "Etwa alle zwei Wochen macht Bitcoin diese Arbeit leichter oder schwerer, je nachdem, wie lange der vorige Anpassungszeitraum tatsächlich gedauert hat."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„Blöcke wurden vor Anpassungen nicht nennenswert langsamer“ schreibt die Verlangsamung den Blöcken selbst zu. Gemessen wurde, wie schnell die Blöcke aufeinanderfolgten.",
+   "fix": "Vor den Anpassungen folgten die Blöcke nicht nennenswert langsamer aufeinander"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "In „ein um 5 % langsamerer letzter Tag als der Trend, der … die nächste Schwierigkeit … senken würde“ kann sich „der“ auf den Trend beziehen. Die Senkung um etwa 0,36 % wäre die Folge der angenommenen Verlangsamung am letzten Tag. „Vorgeschoben“ lässt zudem offen, ob der Zeitstempel früher oder später liegt.",
+   "fix": "Für die Verlangsamung: Die Blöcke kommen am letzten Tag 5 % langsamer als nach dem Trend zu erwarten. Unter sonst gleichen Bedingungen würde das die Schwierigkeit bei der nächsten Anpassung um etwa 0,36 % senken (5 % eines von vierzehn Tagen). Für die Uhr: ein Zeitstempel, der im Mittel um 600 Sekunden später liegt als erwartet; das entspricht dem üblichen Abstand zwischen zwei Blöcken."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 30,
+   "problem": "„Letzter Zeitstempel vorgeschoben“ kann als Vorverlegung gelesen werden. Der positive Wert von +74 s steht dafür, dass der Zeitstempel später liegt, nicht früher.",
+   "fix": "Abweichung des letzten Zeitstempels (positiv = später): +74 s (+18 bis +132 s)"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 33,
+   "problem": "„Vorgeschoben“ kann bei einer Zeitangabe als Vorverlegung verstanden werden und damit die Richtung des positiven Werts umkehren.",
+   "fix": "<tspan font-weight=\"650\">Abweichung des letzten Zeitstempels (positiv = später), Bestätigung:</tspan> +74 s (+18 bis +132 s)"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 35,
+   "problem": "„Letzter Zeitstempel vorgeschoben“ benennt keine eindeutige Vorzeichenkonvention. Der negative Wert bedeutet hier, dass der Zeitstempel früher statt später liegt.",
+   "fix": "<tspan font-weight=\"650\">Abweichung des letzten Zeitstempels (positiv = später), Explorationshälfte:</tspan> −48 s (−103 bis +5 s)"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 36,
+   "problem": "„Letzter Zeitstempel vorgeschoben“ kann als Vorverlegung gelesen werden. Der positive Wert von +74 s steht dafür, dass der Zeitstempel später liegt, nicht früher.",
+   "fix": "Abweichung des letzten Zeitstempels (positiv = später): +74 s (+18 bis +132 s)"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 39,
+   "problem": "„Vorgeschoben“ kann bei einer Zeitangabe als Vorverlegung verstanden werden und damit die Richtung des positiven Werts umkehren.",
+   "fix": "<tspan font-weight=\"650\">Abweichung des letzten Zeitstempels (positiv = später), Bestätigung:</tspan> +74 s (+18 bis +132 s)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 41,
+   "problem": "„Letzter Zeitstempel vorgeschoben“ benennt keine eindeutige Vorzeichenkonvention. Der negative Wert bedeutet hier, dass der Zeitstempel früher statt später liegt.",
+   "fix": "<tspan font-weight=\"650\">Abweichung des letzten Zeitstempels (positiv = später), Explorationshälfte:</tspan> −48 s (−103 bis +5 s)"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 52,
+   "problem": "„Vorgeschoben“ kann eine Vorverlegung bezeichnen. Die Tabellenzeile misst eine Abweichung, bei der positive Werte für spätere Zeitstempel stehen.",
+   "fix": "Abweichung des letzten Zeitstempels (Sekunden; positiv = später)"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 58,
+   "problem": "„Vorgeschoben“ kann eine Vorverlegung bezeichnen. Die Tabellenzeile misst eine Abweichung mit derselben Vorzeichenkonvention wie in der Bestätigungshälfte.",
+   "fix": "Abweichung des letzten Zeitstempels (Sekunden; positiv = später)"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "„Innerhalb von etwa 1,5 % des Trends“ kann wie ein Anteil am Trendwert gelesen werden. Die Angabe bezeichnet die maximale ungefähre Abweichung vom Trend in beide Richtungen.",
+   "fix": "Jeder Tageswert weicht um höchstens etwa 1,5 % vom Trend des Zeitraums ab."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "„Das Wachstum der Rechenleistung … berücksichtigt“ setzt ein Wachstum als gegeben voraus. Die Gerade lässt laut Englisch lediglich zu, dass die Rechenleistung im Laufe des Zeitraums zunimmt.",
+   "fix": "(mit der ein möglicher Anstieg der Rechenleistung während des Zeitraums berücksichtigt werden kann)"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 86,
+   "problem": "„Sie zeigen also keine jüngste Änderung“ kann als Befund gelesen werden, dass sich das Verhalten nicht geändert hat. Gemeint ist nur, dass diese Zahlen keine solche Änderung erkennen lassen.",
+   "fix": "Aus diesen Zahlen lässt sich daher keine Verhaltensänderung der Miner in jüngerer Zeit ablesen."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 111,
+   "problem": "„Die frühere Hälfte“ bezeichnet im Deutschen eine chronologisch frühere Datenhälfte. Gemeint ist die zuerst explorativ untersuchte Hälfte; die beiden Hälften bestehen aus abwechselnden Zeiträumen.",
+   "fix": "Die Epochen wurden vorab beschrieben, aber nicht einzeln getestet. In der zuerst explorativ untersuchten Hälfte ergaben sich andere Werte für die Epochen."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "„Über 470 Zeiträume“ kann als „mehr als 470“ gelesen werden. „Innerhalb von 2 % seines Trends“ macht zudem nicht klar, dass die 2 % eine Abweichung vom Trend bezeichnen.",
+   "fix": "Doch für die 470 Zeiträume seit Dezember 2009 lag die mittlere Abweichung vom jeweiligen Trend am letzten Tag vor der Anpassung in beiden Datenhälften innerhalb von ±2 % (−0,8 % in der einen, +1,6 % in der anderen)."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 123,
+   "problem": "Bei „Abstand zum letzten Block“ und „Abstand von ihm weg“ bleiben die Bezugspunkte unklar. Der englische Satz unterscheidet das Intervall vor dem letzten Block vom Intervall danach.",
+   "fix": "Ein größerer Zeitabstand vom vorletzten zum letzten Block oder ein kleinerer Zeitabstand vom letzten zum darauffolgenden Block erhöht den Messwert. Beides könnte auf Mining-Software oder auf Konventionen der Pools beim Übergang zwischen zwei Zeiträumen zurückgehen."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 125,
+   "problem": "„Was beides unterscheiden könnte“ legt genau zwei Möglichkeiten fest, obwohl zuvor mehrere Erklärungen genannt werden. „Das könnte Verhalten finden“ macht zudem unklar, was die vorgeschlagene Auswertung leisten könnte.",
+   "fix": "Um diese Möglichkeiten auseinanderzuhalten, könnte man Blockzahlen und Zeitstempel für jeden Pool rund um jede Anpassung mit den Ankunftszeiten der Blöcke vergleichen, die andere Nodes unabhängig aufgezeichnet haben. So ließen sich möglicherweise Verhaltensweisen erkennen, die im Mittelwert verborgen bleiben; eine Absicht ließe sich damit aber nicht nachweisen."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 132,
+   "problem": "„Schließen wir die Rechenleistung aus den Blockzeiten“ kann so gelesen werden, als werde die Rechenleistung aus den Daten ausgeschlossen. Tatsächlich wird aus den Blockzeiten auf die Rechenleistung geschlossen, statt sie direkt zu beobachten.",
+   "fix": "Blöcke treffen zu zufälligen Zeitpunkten ein. Deshalb schließen wir aus den Blockzeiten auf die Rechenleistung, statt sie direkt zu beobachten."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 134,
+   "problem": "„Die Bereiche behandeln jeden Zeitraum als unabhängig“ lässt offen, welche Bereiche gemeint sind und wo die Unabhängigkeit vorausgesetzt wird. Gemeint ist die Berechnung der Unsicherheitsintervalle.",
+   "fix": "Bei der Berechnung der Intervalle wird jeder Zeitraum als unabhängig behandelt. Wenn die Werte benachbarter Zeiträume gemeinsam schwanken, ist die tatsächliche Unsicherheit etwas größer."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 136,
+   "problem": "„Zeitabfolge“ bezeichnet die Reihenfolge von Ereignissen. Hier geht es darum, wann Blöcke eintreffen beziehungsweise welche Zeiten für sie erfasst werden, nicht um ihre Reihenfolge.",
+   "fix": "Dort waren die Blockzeiten die Ursache. Hier lautete die Frage, ob Miner die Blockzeiten selbst beeinflussen."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 158,
+   "problem": "„Jeder Befund … erneut durchgeführt“ behandelt den Befund als Vorgang. Wiederholt wird die Analyse, nicht der daraus hervorgegangene Befund.",
+   "fix": "<a href=\"/methods/\">Unsere Methoden: wie wir jeden Befund testen, die zugehörige Analyse erneut ausführen und den Befund prüfen.</a>"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 168,
+   "problem": "„Aufteilung vor jedem Blick“ kann eine wiederholte Aufteilung vor jeder Sichtung bezeichnen. Beschrieben wird die einmalige Aufteilung vor der ersten Sichtung.",
+   "fix": "Aufteilung vor der ersten Sichtung der Daten:"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "„Minus einer an die Fenster 9 bis 13 angepassten Geraden bei Fenster 14“ lässt offen, ob Fenster 14 in die Anpassung eingeht, und benennt den abzuziehenden Wert nicht eindeutig. Abgezogen wird der für Fenster 14 geschätzte Wert, nicht die Gerade selbst.",
+   "fix": "Endüberschuss = ln der Dauer des letzten Fensters abzüglich des Werts, den die an die Fenster 9 bis 13 angepasste Gerade für Fenster 14 ergibt"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "„Näherungswert“ kann S als ungefähre Schätzung einer tatsächlichen Uhrenänderung erscheinen lassen. Das Englische kennzeichnet S als indirekte Kenngröße, nicht als Messung einer Änderung der Uhr.",
+   "fix": "S ist eine indirekte Kenngröße in Sekunden, keine Messung einer Änderung der Uhr."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 168,
+   "problem": "„Erreichte die Begrenzung“ kann bedeuten, dass ein Wert genau auf einer Grenze lag. Gemeint ist, ob die Begrenzungsregel angewandt werden musste.",
+   "fix": "Bei keinem Bestätigungszeitraum griff die Begrenzung auf ¼–4 (bei einem Explorationszeitraum griff sie)."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "„10.000 Ziehungen“ kann einzelne Ziehungen von Zeiträumen meinen. Die Zahl bezeichnet vollständige Bootstrap-Stichproben.",
+   "fix": "95-%-Intervalle per Perzentil-Bootstrap über Zeiträume (10.000 Bootstrap-Stichproben, Seed 19)"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 172,
+   "problem": "„Mindestens der Schwelle entspricht“ verbindet eine Untergrenze mit einem Verb, das Gleichheit ausdrückt. Die Entscheidungsregel erfasst ausdrücklich auch Schätzungen oberhalb der Schwelle.",
+   "fix": "gestützt, wenn die Schätzung die Schwelle erreicht oder überschreitet und die untere 95-%-Grenze über 0 liegt"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 173,
+   "problem": "„Denselben Wert“ bedeutet, dass beide Hälften denselben Zahlenwert ergeben. Gemeint ist derselbe Richtwert, berechnet aus der jeweiligen Streuung, mit unterschiedlichen Zahlenwerten.",
+   "fix": "Die eingefrorene Analyse gibt auch an, wie hoch dieser Richtwert auf Grundlage der Streuung in der Bestätigungshälfte ausfällt: 3,4 % (0,033 auf der logarithmischen Skala) und 80 s."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 176,
+   "problem": "„Prozent der Zeit“ klingt nach einem Anteil an der Gesamtdauer statt nach einer prozentualen Abweichung der Dauer. „Logarithmisches Verhältnis“ benennt zudem nicht eindeutig den Logarithmus eines Verhältnisses.",
+   "fix": "<b>Einheiten:</b> H1 ist der Logarithmus eines Verhältnisses von Zeitdauern (die Seite rechnet ihn in eine prozentuale Abweichung der Dauer um: Die Obergrenze 0,0386 entspricht 3,94 %); H2 wird in Sekunden angegeben."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 184,
+   "problem": "„Ein später als die wahre Zeit geschriebener Zeitstempel“ kann heißen, dass der Schreibvorgang später stattfindet. Entscheidend ist, welche Zeit der Zeitstempel angibt. „Abstand von ihm weg“ benennt außerdem das zweite Intervall nicht eindeutig.",
+   "fix": "<b>Zeitstempel-Verschiebung:</b> die Hälfte der Differenz zwischen dem Zeitabstand vom vorletzten zum letzten Block und dem Zeitabstand vom letzten zum darauffolgenden Block, wobei der zweite Abstand auf die alte Schwierigkeit skaliert wird. Ein Zeitstempel, der eine spätere als die tatsächliche Zeit angibt, erhöht diesen Messwert."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 185,
+   "problem": "„Was wir getestet haben, bevor wir hinsahen“ klingt so, als sei der Test vor der Sichtung bereits durchgeführt worden. Vor der Sichtung der Bestätigungsdaten wurde festgelegt, was getestet werden sollte.",
+   "fix": "Was wir vor der Sichtung der Bestätigungsdaten für den Test festlegten"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 190,
+   "problem": "„Bestätigt in Bitcoin-Block“ benennt nicht klar, was bestätigt wurde. Der Block belegt den Zeitstempel des Manifests; er bestätigt kein Studienergebnis.",
+   "fix": "<b>14. Dezember, 21:38:</b> Der Zeitstempel des Manifests wurde eingereicht; <b>22:13:</b> Der Zeitstempel wurde in Bitcoin-Block 980.194 belegt."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 191,
+   "problem": "„Durch ein Tor, das zuerst die Bestätigung prüft“ macht weder die vorgeschaltete Prüfung noch ihren Gegenstand verständlich. Geprüft wurde der Nachweis der Zeitstempelung.",
+   "fix": "<b>15. Dezember, 00:24:28:</b> Erster Ausführungsversuch mit der geraden Hälfte, mit vorgeschalteter Prüfung des Zeitstempelnachweises. Der Versuch brach ab, bevor Ausgaben geschrieben wurden (der Ausgabeordner fehlte)."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 238,
+   "problem": "„Höhenbereiche bei 225.000, 500.000 und 700.000“ lässt nicht erkennen, dass diese Blockhöhen die Epochen voneinander abgrenzen. „Bestätigendes Ergebnis“ kann außerdem bedeuten, dass das Ergebnis eine Hypothese stützt; gemeint ist ein Ergebnis aus dem vorab festgelegten Bestätigungstest.",
+   "fix": "Für 2018 bis 2021 (Blöcke 500.000 bis 699.999; die Epochen sind durch die Blockhöhen 225.000, 500.000 und 700.000 voneinander abgegrenzt) betrug die mittlere Verlangsamung am letzten Tag in der getesteten Hälfte 5,1 % (49 Zeiträume). Das ist ein deskriptiver Mittelwert für eine Teilgruppe, ohne Intervall und ohne Test, und kein Ergebnis eines Bestätigungstests. Das Protokoll sieht nur einen Test der gemeinsamen Schätzung über alle Zeiträume der Bestätigungshälfte vor. In der explorativ untersuchten Hälfte lag der Wert für dieselbe Epoche bei 0,8 %. Die Werte einzelner Epochen unterliegen stärkeren Zufallsschwankungen; das Ergebnis der Bestätigungsanalyse stammt aus dem Test über alle Zeiträume der Bestätigungshälfte."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 240,
+   "problem": "„Abstand zum letzten Block“ und „Abstand von ihm weg“ benennen nicht eindeutig das jeweils andere Ende der beiden Intervalle.",
+   "fix": "Ein größerer Zeitabstand vom vorletzten zum letzten Block oder ein kleinerer Zeitabstand vom letzten zum darauffolgenden Block erhöht den Messwert, auch wenn sich an der Uhr nichts ändert."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 242,
+   "problem": "„Nach der Bestätigung“ kann hier fälschlich als Bestätigung des Studienergebnisses verstanden werden. Gemeint ist der vorherige Nachweis der Zeitstempelung.",
+   "fix": "(00:24:28 UTC, 15. Dezember 2026, nachdem der Zeitstempel am 14. Dezember um 22:13 UTC belegt worden war)"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 251,
+   "problem": "„Vor jedem Blick“ kann eine wiederholte Aufteilung nahelegen; „ungerade Zeiträume explorieren, gerade bestätigen“ macht die Zeiträume selbst zu Handelnden. Der Eintrag dokumentiert die einmalige vorab erfolgte Zuordnung.",
+   "fix": "Daten vor der ersten Sichtung in zwei Hälften aufgeteilt (ungerade Zeiträume zur Exploration, gerade zur Bestätigung)"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 256,
+   "problem": "„Bestätigt in Block 980.194“ lässt den Gegenstand der Bestätigung offen. Belegt wurde der Zeitstempel des Manifests.",
+   "fix": "Erledigt (14. Dezember 2026; Zeitstempel in Block 980.194 belegt)"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 265,
+   "problem": "„Externe KI-Prüfung, Methoden und Redaktion“ kann als Aufzählung dreier unabhängiger Punkte gelesen werden. Methodik und Redaktion bezeichnen die beiden Bereiche der externen KI-Prüfung.",
+   "fix": "Externe KI-Prüfung (methodisch und redaktionell)"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 266,
+   "problem": "„Methoden und Redaktion, mit unseren Antworten“ benennt nicht, dass die Antworten zu den methodischen und redaktionellen Prüfungen gehören; „Redaktion“ kann als beteiligte Stelle gelesen werden.",
+   "fix": "Erledigt (15. Dezember 2026): methodische und redaktionelle Prüfung, mit unseren Antworten"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 275,
+   "problem": "„Aufgelistet bei jeder Studie“ verlegt die Auflistung zu den einzelnen Studien. Auf der verlinkten Seite stehen die gemeinsamen Definitionen jeweils zusammen mit allen Studien, die sie verwenden.",
+   "fix": "Auf unserer <a href=\"/methods/measures/\">Seite zu den Maßen</a> finden Sie die gemeinsamen Definitionen, jeweils mit einer Liste aller Studien, die sie verwenden."
+  }
+ ],
+ "could_not_verify": [
+  "Die Passagen in Segment 25 und 26, die die praktische Ausnutzung der Zeitstempelregel beschreiben, wurden nicht im Detail auf Übersetzungstreue geprüft."
+ ],
+ "responses": {}
+}
