@@ -1,0 +1,157 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "hi",
+ "translation_sha256": "2b7db8903dd30a5225352e9b494bfa3e1158a6e30007cb65fc375984d63d6b16",
+ "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 47219,
+ "tokens_in": 9346,
+ "tokens_out": 7012,
+ "cost_usd": 0.0444,
+ "usage": {
+  "prompt_tokens": 9346,
+  "completion_tokens": 7012,
+  "total_tokens": 16358,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4855,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish observed rounding from an act of rounding, preserve the limits on what findings support, and clarify what can change a finding’s status and what kind of review the studies receive.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“हमारे किसी अध्ययन पर आधारित है” narrows “draws on” to work based on a study. The English also addresses readers who use a study without making it the basis of their work.",
+   "fix": "क्या आप किसी शोध-पत्र, लेख, पोस्ट या रिपोर्ट में हमारे किसी अध्ययन का उपयोग कर रहे हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“वही शर्तें” suggests the same conditions or requirements. “The same qualifications” refers to the caveats and limits that accompany the claims.",
+   "fix": "वही संस्करण, वही संख्याएँ और उनके साथ दिए गए वही स्पष्टीकरण और सीमाएँ।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“तारीख़वार नोट” suggests a note organized chronologically, not a note bearing a date. The date is part of the record that accompanies the earlier versions.",
+   "fix": "यदि कोई बाद का संस्करण किसी अध्ययन में सुधार करता है या उसका विस्तार करता है, तो उसे नया संस्करण क्रमांक मिलता है। पिछले संस्करण तारीख़ वाले एक नोट के साथ उपलब्ध रहते हैं, जिसमें बताया जाता है कि क्या बदला और क्यों (<a href=\"/methods/\">हमारी पद्धतियाँ कैसे काम करती हैं</a>)।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“सिमटे हुए अनुभाग” does not clearly tell readers that the section is closed initially and must be expanded to see the citation options.",
+   "fix": "लेख के बाद <b>Cite this study</b> अनुभाग है, जो शुरू में बंद रहता है। उसमें तीन शैलियों (सादा रूप, APA और Chicago) में उद्धरण, उसे कॉपी करने का एक बटन और दो फ़ाइलें हैं:"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“अनुमानित पते” suggests estimated or approximate addresses. The English gives exact addresses that follow a predictable pattern.",
+   "fix": "दोनों फ़ाइलें अध्ययन के साथ ऐसे वेब पतों पर उपलब्ध हैं जो एक तय ढाँचे का पालन करते हैं: <code>/research/&lt;study&gt;/cite.bib</code> और <code>/research/&lt;study&gt;/cite.ris</code>।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“आप स्वयं संख्याओं के साथ काम करें” puts the emphasis on doing the work yourself. “The numbers themselves” distinguishes working directly with the data from citing the study’s account of it.",
+   "fix": "इसका उपयोग तब करें जब आप सीधे आँकड़ों पर काम करें—जैसे नया चार्ट बनाएँ, रिग्रेशन करें या किसी अन्य स्रोत से तुलना करें।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“आपके पाठक इसी तरह … पा सकते हैं” identifies a way to find the exact table but does not state unambiguously that this is the only way, as the English does.",
+   "fix": "फिर भी हम उद्धरण देने का अनुरोध करते हैं, क्योंकि आपके पाठक केवल इसी तरीके से ठीक वही तालिका ढूँढ़ सकते हैं जिसका आपने उपयोग किया।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“बिटकॉइन गोलाई में गिरावट” is opaque in Hindi: it does not identify round amounts denominated in bitcoin as what is being observed.",
+   "fix": "उस अध्ययन में बिटकॉइन में गोल राशियाँ मिलने में आई गिरावट निष्कर्ष F2 है, जो <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">#finding-F2</a> पर है।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“भविष्यवाणी और निर्णय-नियमों के विरुद्ध” reads as testing in opposition to both the prediction and the rules. The prediction is what the finding is assessed against; the rules govern that assessment.",
+   "fix": "किसी <b>पुष्टिकारक</b> निष्कर्ष को एक पूर्वानुमान के आधार पर, तय निर्णय-नियमों के अनुसार परखा गया था। पूर्वानुमान और निर्णय-नियम दोनों पुष्टि-परीक्षण चलाने से पहले तय किए गए थे।"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“निष्कर्ष को दोहराता है” can mean that a later study merely restates it, rather than obtaining the same finding again. “उसमें शर्तें जोड़ता है” also makes adding conditions the only form of qualification, whereas the English includes clarifying the finding’s limits.",
+   "fix": "स्थिति वर्तमान आकलन है। यदि किसी बाद के अध्ययन में वही निष्कर्ष फिर से मिलता है, उसकी लागू होने की सीमाएँ स्पष्ट होती हैं या उसका खंडन होता है, तो उसकी स्थिति बदल जाती है।"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“उससे उतना अधिक न पढ़ ले जितना अध्ययन समर्थन करता है” misstates the comparison. The point is to prevent readers from drawing conclusions beyond what the study supports, not to keep them from reading as much as it supports.",
+   "fix": "यदि आप कोई संख्या उद्धृत करते हैं, तो उसके साथ “does not show” पंक्ति भी उद्धृत करना यह सुनिश्चित करने का सबसे सरल तरीका है कि पाठक उस संख्या से ऐसा निष्कर्ष न निकालें जिसके लिए अध्ययन में पर्याप्त आधार नहीं है।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“शर्त छोड़ देना” suggests dropping a requirement. The heading refers to leaving out a qualification that limits the scope of the finding.",
+   "fix": "<b>निष्कर्ष की सीमा बताने वाला हिस्सा छोड़ देना।</b>"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“अधिक बार गोल होते हैं” can imply that someone rounds the amounts more often. The study compares how often the observed output amounts are round in dollars with how often they are exact multiples of each stated increment.",
+   "fix": "अध्ययन में पाया गया कि छोटे आउटपुट की राशि के डॉलर में गोल संख्या होने की आवृत्ति उसके 10,000 sats का गुणज होने की आवृत्ति से अधिक है, लेकिन उसके 1,000 sats का गुणज होने की आवृत्ति से अधिक नहीं है।"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“प्रतिकूल समीक्षाओं” suggests that the reviews were unfavorable, rather than designed to challenge the work. “वे पत्रिका की peer review नहीं हैं” also leaves “वे” pointing back to the studies rather than clearly distinguishing the reviews from journal peer review.",
+   "fix": "हमारे अध्ययनों को पहले से तय प्रोटोकॉल के अनुसार परखा जाता है, उनके डेटा और कोड के साथ प्रकाशित किया जाता है, और ऐसी समीक्षाओं में उनकी जाँच की जाती है जिनका उद्देश्य उनके दावों को चुनौती देना है। ये समीक्षाएँ किसी शोध-पत्रिका की सहकर्मी समीक्षा नहीं हैं, और उद्धरण से ऐसा आभास नहीं होना चाहिए।"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“बचा हुआ धन (change)” can mean an unspent balance. Here “change” specifically means value returned to the sender in a transaction output, which explains why not every output is a payment.",
+   "fix": "हमारे माप लेनदेन के आउटपुट गिनते हैं, जिनमें भेजने वाले को लौटाई गई राशि (change) और बैच किए गए ट्रांसफ़र शामिल हैं।"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“सुधार … ठीक किए जाते हैं” makes the corrections themselves sound like what is fixed. The English says citation errors and omissions are handled like other corrections.",
+   "fix": "हमें उद्धृत करने के तरीके से जुड़ी ग़लतियाँ या कमियाँ भी अन्य ग़लतियों या कमियों की तरह ठीक की जाती हैं।"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 49,
+   "problem": "The self-citation retains the English title but omits the required Hindi title in square brackets. It also leaves the publication type as “Methods note” instead of the fixed term “पद्धति नोट”.",
+   "fix": "The Economic Node (2026). Cite our research in your paper or article [अपने शोध-पत्र या लेख में हमारे शोध का हवाला कैसे दें]. पद्धति नोट. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+  }
+ ],
+ "could_not_verify": [
+  "The example citation entries introduced in segments 15 and 19 and the Python snippet and sample output introduced in segments 25–26 were not provided, so their preservation could not be checked."
+ ],
+ "responses": {}
+}
