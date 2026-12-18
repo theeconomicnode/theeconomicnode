@@ -583,8 +583,7 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
-NOTE_SERIES = [('use', 'Guides', 'guides', 'Using our research: how to cite, reuse, embed and reproduce what we publish.'),
-               ('process', 'Methods notes', 'methods-notes', 'How we work: our tools and procedures.')]
+NOTE_SERIES = [('use', 'Guides'), ('process', 'Methods notes')]
 
 def notes_list():
     """Methods notes explain how we work. A separate category: not research, not counted with studies.
@@ -593,7 +592,7 @@ def notes_list():
     if not NOTES:
         return '<p>None yet.</p>'
     out = []
-    for key, label, anchor, blurb in NOTE_SERIES:
+    for key, label in NOTE_SERIES:
         group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
         if group:
             out.append(f'<h3 id="notes-{key}">{label}</h3><!--tr-keep:list--><ul class="pubs">' + ''.join(
@@ -606,7 +605,7 @@ def pub_item(kind, href, title, date, summary):
 
 NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
               'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
-# Guides in the "Using our research" series carry a plainer label (founder, Dec 12, 2026); same publication type.
+# Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
 NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
                   'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
 
