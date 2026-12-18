@@ -19,6 +19,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write  # dispatch the site deploy after landing on main (tools/land_on_main.sh)
 concurrency:
   group: media-${{ github.head_ref || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -86,9 +87,9 @@ jobs:
 
   catch-up:
     # Main branch: narrate every page whose media are missing or stale (a pull request may have skipped or failed it),
-    # upload to draft releases, and open a pull request with the text files. An agent merges it; the site deploy then
-    # publishes the releases (pages.yml, make_media.py publish). Pull requests opened by the workflow token start no
-    # other workflows, so this can't loop.
+    # upload to draft releases, and land the text files on main once checks pass (tools/land_on_main.sh, Dec 18 2026;
+    # it falls back to a branch + escalation issue). It then dispatches the site deploy, which publishes the releases
+    # (pages.yml, make_media.py publish). Pushes by the workflow token start no other workflows, so this can't loop.
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -105,6 +106,8 @@ jobs:
           python3 tools/media/make_media.py pending | tee pending.txt
           open=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("narration/"))]|length')
           if [ "$open" != "0" ]; then echo "A narration pull request is already open; merge it first."; exit 0; fi
+          stuck=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=escalation&per_page=100" --jq '[.[]|select(.title|startswith("Merge narration"))]|length')
+          if [ "$stuck" != "0" ]; then echo "A narration branch is waiting in an escalation issue; land it first."; exit 0; fi
           if [ -s pending.txt ]; then echo "make=true" >> "$GITHUB_OUTPUT"; fi
         shell: bash
       - uses: actions/cache@v4
@@ -122,7 +125,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/media/make_media.py make --missing
-      - name: Open the narration pull request
+      - name: Land the narration on main
         if: steps.todo.outputs.make == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -130,16 +133,20 @@ jobs:
           python3 tools/media/make_media.py check
           git add media/ distribution/queue/
           if git diff --cached --quiet; then echo "No narration change."; exit 0; fi
-          branch="narration/catch-up-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --quiet -b "$branch"
           git commit --quiet -m "Narration: remake missing or stale episodes ($(tr -s ' ' < pending.txt | cut -d' ' -f2 | paste -sd, -))"
-          git push --quiet origin "$branch"
-          body="The main-branch narration catch-up (media.yml, run ${{ github.run_id }}) remade: $(paste -sd';' pending.txt). Audio and long video are in draft releases; merging publishes them on the next deploy. Text files only (transcript, captions, chapters, episode.json). An agent merges this once \`python3 tools/media/make_media.py check\` passes on the branch. Narrated posts in distribution/queue are repointed to the new release automatically."
-          if ! gh api "repos/${{ github.repository }}/pulls" -f title="Narration: remake missing or stale episodes" \
-                -f head="$branch" -f base=main -f body="$body" --jq .html_url; then
-            gh api "repos/${{ github.repository }}/issues" -f title="Merge narration from branch $branch" \
-              -f body="The workflow could not open a pull request. Open one from \`$branch\` and merge it. $body" \
-              -f "labels[]=escalation" --jq .html_url
+          branch="narration/catch-up-${{ github.run_id }}"
+          body="The main-branch narration catch-up (media.yml, run ${{ github.run_id }}) remade: $(paste -sd';' pending.txt). Audio and long video are in draft releases; merging publishes them on the next deploy. Text files only (transcript, captions, chapters, episode.json). Narrated posts in distribution/queue are repointed to the new release automatically."
+          if git diff --quiet HEAD~1 HEAD -- distribution/queue/; then
+            # Media files only: land on main once the checks pass (falls back to a branch + escalation issue).
+            pip install --quiet pyarrow
+            tools/land_on_main.sh "$branch" "narration" "$body" -- python3 tools/media/make_media.py check
+            exit 0
           fi
+          # It also repoints queued posts. The publisher sends a post only when its last change came through a pull
+          # request an approver merged, so this one still goes to an agent.
+          git push --quiet origin "HEAD:refs/heads/$branch"
+          gh api "repos/${{ github.repository }}/issues" -f title="Merge narration from branch $branch" \
+            -f body="The workflow could not open a pull request, and this catch-up repoints queued posts, which need an approver-merged pull request. Open one from \`$branch\` and merge it once \`python3 tools/media/make_media.py check\` passes. $body" \
+            -f "labels[]=escalation" --jq .html_url

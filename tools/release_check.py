@@ -18,7 +18,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  11. Key chart: study.json key_chart names a published chart in outputs/ (not a latest-data chart) with a caption and alt text;
      it is the research register's thumbnail.
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
-     and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
+     and its data end no more than 13 days ago (pipeline-plan: data current within a week). No block: FAIL, unless
+     "freshness_pending" gives a reason and what would unblock it (WARN); studies published or booked by Dec 18,
+     2026 WARN until their next version (FRESHNESS_BEFORE_RULE).
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
      "read" (the full text read and assessed; an abstract or a replication package alone does not count, founder Dec 13, 2026) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication. Literature standard (founder,
@@ -645,6 +647,26 @@ def response_errors(meta):
 DOI_GRACE_DAYS = 2  # the deposit runs on the push that publishes and daily as a retry; 2 days covers a failed day
 
 
+# Check 12, Dec 18, 2026 (founder "All three", thread "Add three missing automations"): the daily audit had flagged
+# every published study for a missing freshness block since Dec 13 and none got one, so the monthly freshness check
+# watched nothing. A new study now needs a "freshness" block, or a "freshness_pending" {"reason": why the frozen
+# code cannot rerun on the weekly refresh yet, "needs": what would unblock it}. Studies published, booked or held on
+# Dec 18 WARN until their next version.
+FRESHNESS_BEFORE_RULE = {'1', '9', '16', '20', '160', 'F19', '6', '68', '154', '8', '22', 'F17', 'F23', '48'}
+
+def freshness_missing(meta):
+    """Check 12 without a freshness block. Returns (level, message)."""
+    fp = meta.get('freshness_pending')
+    if isinstance(fp, dict) and len(str(fp.get('reason') or '')) >= 20 and fp.get('needs'):
+        return 'WARN', f'freshness: pending ({fp["reason"]}; needs {fp["needs"]})'
+    if fp:
+        return 'FAIL', 'freshness: "freshness_pending" needs a "reason" (20+ characters) and "needs"'
+    if str(meta.get('id')) in FRESHNESS_BEFORE_RULE:
+        return 'WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study; add one at the next version (tools/freshness/README.md)'
+    return 'FAIL', ('freshness: no "freshness" block and no "freshness_pending" reason; add the block from the protocol\'s '
+                    'freshness tolerance (tools/freshness/README.md) or say why it must wait')
+
+
 def doi_status(meta, reg=None, today=None):
     """Check 28. Returns (level, message)."""
     if reg is None:
@@ -747,7 +769,8 @@ def main(d):
                    ([] if age <= 13 else [f'data end {st["data_through"]}, {age} days ago: rerun before merge'])
             out('FAIL' if ferr else 'PASS', 'freshness' + (': ' + '; '.join(ferr) if ferr else f': data through {st["data_through"]}, within tolerance'))
     else:
-        out('WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study (tools/freshness/README.md)')
+        lvl, msg = freshness_missing(meta)
+        out(lvl, msg)
     ip = os.path.join(d, 'index.html')
     page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else ''
     pe = prior_work_errors(meta, page)
