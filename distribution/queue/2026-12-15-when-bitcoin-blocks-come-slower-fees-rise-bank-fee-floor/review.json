@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
- "post_sha256": "d9b024fd131dcf264e56994dcac31379fb2725bc40ac1021822555d1fbaca9d1",
+ "post_sha256": "b4f0f6929b15af2c2c970b28b49b71d747dd1dbec79f3c26ab3f01e904f4665f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,40 +8,48 @@
  "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0287,
+ "cost_usd": 0.0296,
  "usage": {
-  "prompt_tokens": 16871,
-  "completion_tokens": 2367,
-  "total_tokens": 19238,
+  "prompt_tokens": 16874,
+  "completion_tokens": 2541,
+  "total_tokens": 19415,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2048,
+   "reasoning_tokens": 2140,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Not ready to publish: the post uses an unexplained technical term. The uneven coverage of 2025 and 2026 also merits clarification.",
+ "verdict": "Block publication until the fee-floor wording and the limited coverage of 2026 are corrected.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Fee rates” is not explained. It means the fee per unit of block space, not the total fee for a transaction.",
-   "fix": "At first use, write “fee rates (fees per unit of block space a transaction uses).”"
+   "problem": "“The lowest level wallets pay” presents the floor as an absolute minimum. The source says it was the lowest level wallets commonly pay.",
+   "fix": "Change to “the lowest level wallets commonly pay.”"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2025–26” does not show how unevenly the two years are represented: 24 of the 26 period pairs are from 2025.",
-   "fix": "Add: “Of the 26 comparisons of consecutive roughly two-week periods, 24 are from 2025.”"
+   "problem": "“In 2025–26” presents the result across both years without saying that 24 of the 26 pairs of periods were from 2025. The evidence barely covers 2026.",
+   "fix": "Add: “Of the 26 pairs of roughly two-week periods, 24 were from 2025.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The text never names Bitcoin, leaving the subject unclear when read on its own, especially on X where there is no link.",
+   "fix": "Change “Fees per unit of block space” to “Bitcoin fees per unit of block space.”"
   }
  ],
  "could_not_verify": [],
