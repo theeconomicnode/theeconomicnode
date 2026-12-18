@@ -1,153 +1,76 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "de",
- "translation_sha256": "d24741cc7a127eb598476e24286853f291aed037ce5e0572d8b79b92b186e1bd",
+ "translation_sha256": "86c06d9af0cd607a6232b5ffb04c8ec237e4c627c5cbe96b037f5381a104936e",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 41235,
- "tokens_in": 9804,
- "tokens_out": 6666,
- "cost_usd": 0.0431,
+ "bytes_sent": 41657,
+ "tokens_in": 9889,
+ "tokens_out": 5673,
+ "cost_usd": 0.0383,
  "usage": {
-  "prompt_tokens": 9804,
-  "completion_tokens": 6666,
-  "total_tokens": 16470,
+  "prompt_tokens": 9889,
+  "completion_tokens": 5673,
+  "total_tokens": 15562,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4657,
+   "reasoning_tokens": 4710,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits a step in the study-design process, obscures the treatment of chance and missed detections in a reported result, and changes the meaning of several methodological limits and disclosures.",
+ "verdict": "Only after the fixes below. The translation needs to restore the scope of the public record, state the non-linking policy unambiguously, and clarify several descriptions of the methods.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“wie wir sie nutzen” omits that the framework is used before designing a study. “Vierer-Karte” also fails to make clear that this is a framework with four categories.",
-   "fix": "Eine Übersicht mit vier Kategorien dazu, was sich anhand von Bitcoins öffentlichem Register beantworten lässt und was nicht, wie wir diese Einteilung vor der Planung einer Studie nutzen und wie Sie sie auf jede On-Chain-Aussage anwenden können."
+   "problem": "“Bitcoins Register” omits “public,” which defines the scope of the note. “Auf On-Chain-Aussagen” also leaves the English “any” implicit.",
+   "fix": "Eine Übersicht in vier Kategorien: welche Fragen sich anhand des öffentlichen Registers von Bitcoin beantworten lassen und welche nicht, wie wir diese Einteilung vor der Planung einer Studie nutzen und wie Sie sie auf jede Aussage anwenden können, die sich auf On-Chain-Daten beruft."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 15,
-   "problem": "In “sie mit bestimmter On-Chain-Aktivität zu verknüpfen,” “sie” can refer to the sources rather than to the evidence they provide. It is the evidence that must be independently tied to specific activity.",
-   "fix": "Nicht anhand der Blockchain. Externe Quellen können zusätzliche Belege liefern. Um diese Belege konkreten On-Chain-Aktivitäten zuzuordnen, braucht es unabhängige Belege für die Zuordnung. Eine solche Zuordnung ist möglicherweise nicht möglich."
+   "segment": 9,
+   "problem": "In “die spätere Transaktionen ausgeben können,” the relative pronoun can be read as the subject, reversing what spends what. The English says that later transactions can spend the outputs.",
+   "fix": "Jede Transaktion erzeugt <b>Outputs</b>: Bitcoin-Beträge, die jeweils an eine Ausgabebedingung gebunden sind und von späteren Transaktionen ausgegeben werden können (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">ein Output ist nicht dasselbe wie eine Zahlung</a>)."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 28,
-   "problem": "In “eine Chain-Messgröße sie zu beantworten scheint,” the pronoun points to “Grenzen,” making it sound as though a measure answers a limit. The apparent answers are to the questions subject to those limits.",
-   "fix": "Manche dieser Grenzen sind leicht zu übersehen, weil eine Messgröße aus Blockchain-Daten die betreffende Frage scheinbar beantwortet."
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Wir nehmen sie … nie vor” does not clearly identify the linking as the action the authors never perform; “sie” can refer to “unabhängige Stützung.” Also, “börsennotiert” and “nicht börsennotiert” make stock-exchange listing the dividing line, although publicly traded shares need not be exchange-listed.",
+   "fix": "Externe Belege können die Informationen aus der Blockchain manchmal ergänzen. So können uns die Angaben, die ein Unternehmen mit öffentlich handelbaren Anteilen selbst offenlegt, zeigen, was es hält. Solche Belege bestimmten Aktivitäten auf der Blockchain zuzuordnen, erfordert jedoch unabhängige Anhaltspunkte für die Zuordnung und ist möglicherweise nicht möglich. Bei Privatpersonen oder Unternehmen ohne öffentlich handelbare Anteile nehmen wir eine solche Zuordnung nie vor."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“geschieht nie für Privatpersonen oder private Unternehmen” can mean the work is never done on their behalf. The disclosure is that the authors never make such a link in cases involving those parties. In contrast to “börsennotiertes Unternehmen,” “private Unternehmen” can also be misread as private-sector companies, including listed ones.",
-   "fix": "Doch um solche Belege konkreten Aktivitäten auf der Blockchain zuzuordnen, braucht es unabhängige Belege für die Zuordnung. Eine solche Zuordnung ist möglicherweise nicht möglich. Bei Privatpersonen oder nicht börsennotierten Unternehmen nehmen wir sie nie vor."
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Baute dann die gesamte Chain neu auf” can suggest that the study built the blockchain anew. In context, it reconstructed the chain from the existing record to measure historical coin stocks.",
+   "fix": "Diese Studie nutzte für die explorative Analyse eine 1-%-Stichprobe und rekonstruierte anschließend die gesamte Blockchain, um für jeden Quartalsbeginn jeden zu diesem Zeitpunkt vorhandenen Coin ab 1.000 sats zu erfassen."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 30,
-   "problem": "“schätzen nie an ihr vorbei” obscures the methodological rule: the authors never use estimates to get around this limit.",
-   "fix": "Wir benennen diese Grenze im Abschnitt „Was sie nicht zeigt“ der Studie und versuchen nie, sie durch Schätzungen zu umgehen."
+   "segment": 36,
+   "problem": "“Ihre Prüfung an ruhigen Tagen” can mean that the check was performed on calm days, rather than that it examines calm days. “Tageshoch und Tagestief” also leaves implicit that the check uses the high and low for each day.",
+   "fix": "Für die Prüfung der ruhigen Tage verwendet sie für jeden Tag den Höchst- und den Tiefstkurs einer Börse."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“um zu Beginn jedes Quartals jeden vorhandenen Coin … zu messen” reads as a schedule for when the researchers took measurements. The start of each quarter is the reference date for which coins were in the stock. “baute … die gesamte Chain neu auf” also makes a reconstruction sound like rebuilding the blockchain itself.",
-   "fix": "Diese Studie nutzte zur Exploration eine Stichprobe von 1 % und rekonstruierte anschließend die gesamte Blockchain, um für jeden Quartalsbeginn alle zu diesem Zeitpunkt vorhandenen Coins mit mindestens 1.000 sats zu erfassen."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“[Preist jemand in Bitcoin?]” does not clearly convey that the study asks whether anyone sets prices in bitcoin. In German, “preisen” ordinarily means “to praise.”",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?]"
-  },
-  {
-   "id": "F8",
    "severity": "major",
    "segment": 38,
-   "problem": "“kennzeichnen jede Aussage … als externen Datensatz” reads as classifying a claim as a dataset. The bold term is a label for claims that rely on an external dataset.",
-   "fix": "Was wir tun: Wir nutzen externe Daten nur, wenn sie bei der Beantwortung einer Frage zu Bitcoin wesentlich weiterhelfen. Wir dokumentieren ihre Quelle und Lizenz und versehen jede Aussage, die darauf beruht, mit der Kennzeichnung <b>Externer Datensatz</b>. Daneben verwenden wir die Kennzeichnungen <b>Node-Daten</b> und <b>Proxy</b> (ein indirektes Maß, mit dem auf Verhalten geschlossen wird)."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“[Preist jemand in Bitcoin?]” again obscures the cited study's question about setting prices in bitcoin.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?]"
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“abzüglich des Zufalls” does not say what was subtracted. The reported share is net of the share expected by chance.",
-   "fix": "An den ruhigsten Tagen 2025 waren 5,5 % der kleinen Outputs in Dollar rund (nach Abzug des zufallsbedingt erwarteten Anteils); an den volatilsten Tagen waren es 1,2 %."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“übersehene Erkennung” is not a failure to detect a round amount. The English attributes part of the gap to round amounts going undetected and part to a difference in activity.",
-   "fix": "Ein Teil dieses Unterschieds geht darauf zurück, dass runde Dollarbeträge nicht erkannt wurden, und ein Teil auf Unterschiede in der Aktivität. Denn an volatilen Tagen stieg auch der Anteil der kleinen Outputs mit in Bitcoin runden Beträgen."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“was eine bessere Messung klären würde” says what an improved measurement would clarify. The English says the authors identify which improved measurement would settle the question.",
-   "fix": "Wir geben das Ergebnis zusammen mit der zugehörigen Unsicherheit an, benennen, welche bessere Messung die Frage klären würde, und lassen sie offen, statt eine Antwort zu geben, die die Daten nicht stützen."
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“behauptet” reduces a reasoned case for a limit to a bare assertion. The English distinguishes a limit that can be supported by reasoning from one that can be demonstrated.",
-   "fix": "Eine Grenze lässt sich argumentativ begründen oder nachweisen."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“die Messgröße an synthetischen Daten laufen lässt, deren wahre Antwort bekannt ist” obscures the validation step. The measure is applied to synthetic data for which the correct answer to the question is known.",
-   "fix": "Manche Grenzen lassen sich anhand von Daten nachweisen, etwa indem man das Messverfahren auf synthetische Daten anwendet, bei denen die richtige Antwort bekannt ist, oder indem man eine Stichprobe mit der vollständigen Blockchain vergleicht."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 44,
-   "problem": "“Am Beispiel einer Aussage” announces a single example rather than inviting readers to apply the method to a claim.",
-   "fix": "Probieren Sie es an einer Aussage aus"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Das vorangegangene Bieten braucht archivierte Mempool-Daten” makes the bidding itself sound dependent on the archive, rather than its retrospective analysis. “die Panik ist eine Absicht” then treats panic as a deliberate intention rather than classifying the claim about panic as a claim about users' motives.",
-   "fix": "Um die vorangegangenen Gebote zu untersuchen, braucht man archivierte Mempool-Daten (die dritte Art). Ob die Nutzer aus Panik handelten, ist eine Frage nach ihren Beweggründen (die erste Art)."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 63,
-   "problem": "“Mit jeder Publikation … aufgeführt” can be read as saying the note is listed again with each publication. The English says the note is listed alongside all the other publications.",
-   "fix": "Zusammen mit allen anderen Publikationen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+   "problem": "“Mit der Kennzeichnung … neben den Kennzeichnungen” can be read as saying that all three labels are applied to the same claim. The English identifies the label for claims based on outside data and names the other labels alongside it.",
+   "fix": "Was wir tun: Wir nutzen externe Daten nur, wenn sie wesentlich zur Beantwortung einer Frage zu Bitcoin beitragen, und dokumentieren ihre Quelle und Lizenz. Jede Aussage, die auf diesen Daten beruht, erhält die Kennzeichnung <b>externer Datensatz</b>. Zu den Kennzeichnungen gehören außerdem <b>Node-Daten</b> und <b>Proxy</b> (ein indirektes Maß, mit dem sich auf Verhalten schließen lässt)."
   }
  ],
  "could_not_verify": [],

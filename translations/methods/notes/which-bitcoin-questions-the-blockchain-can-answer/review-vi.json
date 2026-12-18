@@ -1,167 +1,104 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "vi",
- "translation_sha256": "5e62c76d361413e02763abe9d7633e82048c73642ed2e14a09d1e9f95b6fbd82",
+ "translation_sha256": "d378a1b0bc9a72b54d02411e69d4cc8ce88e6b38870f5345dcf7c4eba70cb580",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 44155,
- "tokens_in": 10269,
- "tokens_out": 6730,
- "cost_usd": 0.0439,
+ "bytes_sent": 44595,
+ "tokens_in": 10349,
+ "tokens_out": 5971,
+ "cost_usd": 0.0402,
  "usage": {
-  "prompt_tokens": 10269,
-  "completion_tokens": 6730,
-  "total_tokens": 16999,
+  "prompt_tokens": 10349,
+  "completion_tokens": 5971,
+  "total_tokens": 16320,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4324,
+   "reasoning_tokens": 4578,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits when the framework is used and obscures several distinctions that matter to the method: what counts as evidence, what causes the observed detection gap, and what measurement would resolve it.",
+ "verdict": "Only after the fixes below. The translation drops the public-record restriction in the description, changes the scope of a disclosure, and risks reversing the distinction between a suspected limit and a limit whose existence is doubted.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“cách chúng tôi dùng nó” omits “before designing a study,” removing the point at which the authors apply the framework.",
-   "fix": "Khung phân loại gồm bốn nhóm cho biết hồ sơ công khai của Bitcoin có thể và không thể trả lời những câu hỏi nào, cách chúng tôi dùng khung này trước khi thiết kế một nghiên cứu và cách áp dụng khung này cho bất kỳ nhận định nào dựa trên dữ liệu on-chain."
+   "severity": "major",
+   "segment": 1,
+   "problem": "In “câu hỏi Bitcoin có thể trả lời từ blockchain”, Bitcoin can be read as the thing answering the question, rather than the subject of the question. The title also omits the fixed Vietnamese term for “blockchain”.",
+   "fix": "Kiểm tra xem có thể trả lời một câu hỏi về Bitcoin dựa trên chuỗi khối (blockchain) hay không"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“ranh giới quan sát được” reads as a boundary that can itself be observed, rather than the boundary of what can be observed.",
-   "fix": "Trước khi thiết kế một nghiên cứu, chúng tôi xếp câu hỏi của nghiên cứu đó vào một trong bốn loại giới hạn, gọi chung là ranh giới của những gì có thể quan sát."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“hồ sơ Bitcoin” omits “public”, expanding the scope beyond the public record. “cho nhận định on-chain” also leaves out the explicit “any”.",
+   "fix": "Cách phân loại theo bốn nhóm: hồ sơ công khai của Bitcoin có thể và không thể trả lời những câu hỏi nào, chúng tôi dùng cách phân loại này ra sao trước khi thiết kế một nghiên cứu, và cách áp dụng nó cho bất kỳ nhận định nào dựa trên dữ liệu trên chuỗi."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 7,
-   "problem": "“không mang loại kết quả nào” obscures the separate point that the note is not assigned a result-type label, as distinct from not reporting a result.",
-   "fix": "Ghi chú không báo cáo kết quả nào, không được gán nhãn loại kết quả và không được tính là một nghiên cứu."
+   "segment": 4,
+   "problem": "The repeated heading “câu hỏi Bitcoin có thể trả lời từ blockchain” again leaves it unclear whether Bitcoin is the topic or the thing answering, and does not use the fixed term for “blockchain”.",
+   "fix": "Kiểm tra xem có thể trả lời một câu hỏi về Bitcoin dựa trên chuỗi khối (blockchain) hay không"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 9,
-   "problem": "The definition switches from “nút đầy đủ (full node)” to the bare English “full node” and uses “Blockchain” alone for the record being defined. In the output definition, “không giống” describes dissimilarity rather than making clear that an output and a payment are not equivalent.",
-   "fix": "Chuỗi khối (blockchain) là danh sách đầy đủ, công khai của mọi giao dịch Bitcoin từng được xác nhận. Nút đầy đủ (full node) là một máy tính kiểm tra các giao dịch và khối của Bitcoin theo quy tắc của mạng; một số nút đầy đủ, trong đó có nút của chúng tôi, còn giữ một bản sao đầy đủ của chuỗi khối. Mỗi giao dịch tạo ra các <b>đầu ra (output)</b>: mỗi đầu ra là một số tiền tính bằng bitcoin, bị khóa theo một điều kiện chi tiêu và có thể được chi tiêu trong giao dịch sau (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">không thể đánh đồng một đầu ra với một khoản thanh toán</a>). Khi một câu hỏi vượt ra ngoài hồ sơ đó, lý do thuộc một trong bốn nhóm:"
+   "problem": "The definition uses only “Blockchain” and “blockchain”, without introducing the glossary term “chuỗi khối (blockchain)”. This leaves the connection to “chuỗi” in the four limit labels implicit.",
+   "fix": "Begin the definition with “Chuỗi khối (blockchain) là danh sách đầy đủ, công khai…”. Use “một bản sao đầy đủ của chuỗi khối” later in this segment, “ghi vào chuỗi khối” and “dữ liệu chuỗi khối” in segment 14, and “không có trong chuỗi khối” in segment 37."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 28,
-   "problem": "In “một thước đo trên chuỗi trông như thể trả lời được chúng,” “chúng” points back to the limits. The point is that an on-chain measure can appear to answer the questions subject to those limits.",
-   "fix": "Một số giới hạn này dễ bị bỏ sót vì một thước đo trên chuỗi có vẻ trả lời được những câu hỏi mà dữ liệu trên chuỗi thực ra không thể trả lời."
+   "segment": 18,
+   "problem": "“quét chuỗi mới” can mean scanning a new chain. The English calls for a new scan of the same chain.",
+   "fix": "Có, nếu quét lại chuỗi."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 30,
-   "problem": "“không bao giờ ước lượng vòng qua nó” is an opaque calque in a methodological disclosure. The authors never use an estimate to get around this limit.",
-   "fix": "Việc chúng tôi làm: nêu giới hạn trong phần \"Những gì nghiên cứu không cho thấy\" và không bao giờ dùng ước lượng để tìm cách vượt qua giới hạn đó."
+   "segment": 29,
+   "problem": "“cá nhân hay công ty tư nhân” changes the scope of the disclosure. It drops the qualification on “private individuals”, and “công ty tư nhân” can be read as a private-sector company rather than a non-public company, which is the contrast with “công ty đại chúng” here.",
+   "fix": "Nhưng việc liên hệ bằng chứng như vậy với hoạt động cụ thể trên chuỗi cần có căn cứ độc lập, có thể không thực hiện được, và chúng tôi không bao giờ thực hiện việc này đối với cá nhân với tư cách riêng hoặc công ty không đại chúng."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 32,
-   "problem": "“toàn bộ lượng coin … phân theo tuổi và kích thước” can be read as an aggregate quantity grouped by physical or data size. The reconstruction concerns the full set of coins then in existence, grouped by age and monetary amount. The paragraph also reverts to the bare English “full node.”",
-   "fix": "Ở câu đầu, dùng “từ một nút đầy đủ (full node)”. Ở câu cuối: “Nhưng mẫu không đủ để dựng lại toàn bộ tập hợp coin còn tồn tại vào một ngày trong quá khứ, phân theo tuổi và số tiền của từng đồng, vì các đồng coin được tạo ra và các đồng coin được chi tiêu được lấy mẫu riêng, và chênh lệch giữa hai nhóm quá nhiễu để có thể tin cậy.”"
+   "segment": 33,
+   "problem": "In “một phép thử về các khoản bitcoin tròn, được điều chỉnh theo độ lớn của từng khoản”, the modifier can attach to the amounts, suggesting that the amounts are adjusted. It is the test that scales with the amount.",
+   "fix": "một phép thử xem số tiền tính bằng bitcoin có tròn hay không cần dữ liệu mà bản trích xuất của nghiên cứu không có, vì phép thử này phải thay đổi theo độ lớn của số tiền"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“có quy mô theo độ lớn của khoản đó” can be read as saying the scope or scale of the study changes. It is the round-amount test that must be adjusted to the size of the amount being tested.",
-   "fix": "Để kiểm tra xem các số tiền tính bằng bitcoin có phải là số tròn hay không bằng một phép thử điều chỉnh theo độ lớn của từng số tiền, cần có dữ liệu mà bản trích xuất của nghiên cứu không chứa. Vì vậy, phần này của câu hỏi vẫn chưa được kiểm tra cho đến một lần quét sau."
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“sau khi trừ yếu tố ngẫu nhiên” suggests that randomness itself is removed. “Net of chance” qualifies what the percentage measures: the share above the share expected to be round by chance.",
+   "fix": "Vào những ngày giá ít biến động nhất năm 2025, tỷ lệ đầu ra nhỏ có số tiền tròn tính theo đô la là 5,5% sau khi trừ tỷ lệ dự kiến có số tiền tròn do ngẫu nhiên; vào những ngày giá biến động mạnh nhất, tỷ lệ sau cùng phép hiệu chỉnh là 1,2%."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“kéo giãn dữ liệu đang có” does not clearly convey the contrast between planning another scan and asking more of the existing data than it can support.",
-   "fix": "Khi câu hỏi đòi hỏi thêm dữ liệu, chúng tôi lên kế hoạch quét chuỗi thay vì cố rút ra từ dữ liệu hiện có một câu trả lời mà dữ liệu đó không đủ sức hỗ trợ."
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“một giới hạn bị nghi ngờ” and “mới chỉ bị nghi ngờ” can mean that an identified limit is being doubted. The English means that the limit's existence is suspected but has not been demonstrated.",
+   "fix": "Với một giới hạn mới chỉ được nêu như một khả năng, chúng tôi cần kiểm tra trước khi tin vào thước đo, chứ không vì thế mà bỏ câu hỏi. Chúng tôi thường xuyên cập nhật hồ sơ nội bộ về từng giới hạn gặp phải, ghi rõ giới hạn đó thuộc loại nào và đã được chỉ ra hay mới chỉ được nêu như một khả năng. Chúng tôi xem lại hồ sơ này trước khi thiết kế bất kỳ nghiên cứu mới nào."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 36,
-   "problem": "“phép kiểm tra những ngày yên ả” reads as a check of the days themselves and does not identify low price volatility as the condition for the check.",
-   "fix": "và phép kiểm tra trên những ngày giá ít biến động sử dụng giá cao nhất và thấp nhất của từng ngày do một sàn giao dịch cung cấp."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“đặt giá phí” can suggest setting a fee schedule, and “những mức giá” can refer to market prices in this section. The source is about fee bids for transaction confirmation and earlier bids that were replaced by higher bids.",
-   "fix": "Mở đoạn bằng “Việc chào mức phí để giao dịch được xác nhận là một ví dụ khác.” Thay câu cuối bằng “Các mức phí đã chào rồi bị thay bằng mức cao hơn và các giao dịch không bao giờ được xác nhận đều không có trên chuỗi khối (blockchain). Vì vậy, muốn nghiên cứu chúng sau sự việc, cần có dữ liệu được lưu trữ riêng về những giao dịch từng chờ xác nhận.”"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 38,
-   "problem": "“chỉ dùng dữ liệu bên ngoài khi nó thực sự giúp trả lời” requires only that the data genuinely help. “Materially advances” requires a substantial contribution, without requiring the outside data to provide an answer.",
-   "fix": "chỉ dùng dữ liệu bên ngoài khi dữ liệu đó giúp đạt được tiến triển đáng kể trong việc giải đáp một câu hỏi về Bitcoin"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“một phần là hoạt động khác” can imply a separate kind of activity. The finding attributes part of the measured gap to missed detections and part to a difference in activity between the groups of days.",
-   "fix": "Một phần chênh lệch là do phép đo bỏ sót một số trường hợp, còn một phần là do hoạt động khác nhau giữa hai nhóm ngày, vì tỷ lệ đầu ra có số tiền tròn tính theo bitcoin cũng tăng vào những ngày giá biến động."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "“nói rõ phép đo tốt hơn sẽ giải quyết điều gì” says to specify what a better measurement would resolve. The English says to specify what better measurement would resolve the open question.",
-   "fix": "Việc chúng tôi làm: báo cáo kết quả kèm theo độ bất định, nêu rõ cần phép đo tốt hơn như thế nào để giải đáp câu hỏi, và để ngỏ câu hỏi thay vì khẳng định một câu trả lời mà dữ liệu không đủ căn cứ để đưa ra."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“Một giới hạn có thể được lập luận” does not clearly distinguish making a case that a limit exists from demonstrating it.",
-   "fix": "Có thể đưa ra lập luận về sự tồn tại của một giới hạn, hoặc chứng minh rằng giới hạn đó tồn tại. Chúng tôi phân biệt hai trường hợp này."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“dữ liệu tổng hợp” can mean aggregated or compiled data. The example calls for synthetic data with a known true answer, not an aggregation of observations.",
-   "fix": "chẳng hạn bằng cách áp dụng phép đo cho dữ liệu nhân tạo mà đáp án đúng đã được biết trước"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“khối lượng giao dịch” can be read as on-chain transaction volume. The example is trading volume, offered as a source of evidence outside the chain.",
-   "fix": "các nguồn bên ngoài, chẳng hạn như khảo sát hoặc số liệu về khối lượng mua bán Bitcoin, có thể bổ sung bằng chứng"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Việc đặt giá diễn ra trước đó” leaves it unclear that the missing history is about bids for transaction fees, not bitcoin pricing.",
-   "fix": "Để nghiên cứu các mức phí đã được chào trước đó, cần có dữ liệu mempool đã lưu trữ (loại thứ ba)"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 52,
-   "problem": "“các hệ thống mà chúng tôi chạy dữ liệu trên đó” is a calque that obscures what is outside the note’s scope: the systems used to process the data.",
-   "fix": "và không mô tả các hệ thống chúng tôi dùng để xử lý dữ liệu."
+   "segment": 65,
+   "problem": "The bracketed title repeats the ambiguity of “câu hỏi Bitcoin có thể trả lời từ blockchain” and omits the fixed Vietnamese term for “blockchain”. Keep the English citation title unchanged.",
+   "fix": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Kiểm tra xem có thể trả lời một câu hỏi về Bitcoin dựa trên chuỗi khối (blockchain) hay không]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ],
  "could_not_verify": [],
