@@ -1,20 +1,26 @@
 # Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.06.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.09.
 
-No publication blocker. The figures and network-wide caveat are supported, but the post should clarify what Bitcoin measures, what the two percentages compare, and what counted as a meaningful slowdown.
+No publication-blocking finding. The figures and network-wide conclusion match the study, but the thread should make the comparison behind 1.6% clearer, especially on the discovery card.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Slower blocks before a reset would make mining easier afterwards” leaves out which clock the reset uses. Bitcoin uses the times miners write into blocks, not the times the network sees them arrive. The study also used those written times.  
-  Fix: Say: “About every two weeks, Bitcoin resets how hard mining is using the times miners write into blocks. A slower or later-dated end to that stretch would make mining easier afterwards, all else equal.”
-- **F2** (major, rule 2, Bluesky, Nostr and X, part 2): “Within 2% of its usual pace” does not say what the pace was compared with. The study compared the last day with what the previous five days suggested, then subtracted the same comparison made in the middle of the stretch.  
-  Fix: Replace “of its usual pace” with “of what the previous five days would suggest, after allowing for the same comparison in the middle of the stretch”.
-- **F3** (major, rule 3, Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt): “−0.8% in one half of the data, +1.6% in the other” leaves the direction of each figure implicit and does not distinguish the half explored first from the 235 stretches used for the formal test.  
-  Fix: Say: “−0.8% (faster) in the half we explored first; 1.6% slower in the 235 stretches we tested.”
-- **F4** (major, rule 2, Bluesky, Nostr and X, parts 1 and 3): “No meaningful slowdown” and “effects smaller than we decided in advance would matter” do not give the study’s 5% benchmark. With “within 2%” as the headline figure, readers could mistake 2% for the cutoff.  
-  Fix: Add in part 3: “We had set 5% in advance as the smallest last-day slowdown that would matter.”
-- **F5** (minor, rule 0, Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt): “Since December 2009” gives the start but not the end of the fixed data range for the 470 stretches.  
-  Fix: Use “from December 30, 2009 to December 12, 2026” for the full set of 470 stretches.
-- **F6** (minor, rule 7, Bluesky, Nostr and X, parts 1–3): All three versions repeat the same copy, beginning “We found no meaningful slowdown”; only the link and image treatment differ.  
-  Fix: Lead one version with the study’s slowdown question and another with the 1.6% result. Keep the network-wide caveat in each.
+- **F1** (major, rule 2, Bluesky, Nostr and X, parts 1–2): “Blocks did not come meaningfully slower on the last day” can sound like a claim about observed arrivals over the final 24 hours. Part 1 does say the test uses the times miners write into blocks, but the study's “last day” is 144 gaps between blocks, ending at the first block after the reset.  
+  Fix: In part 2, add: “We used the times miners wrote into blocks, not when the network saw them arrive. The last day covers 144 gaps between blocks and ends at the first block after the reset.”
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 1): “A slower end would make mining easier until the next reset” can sound like a guarantee that mining gets easier than it was. The reset uses how long the whole period took according to the recorded times. A slower end can make mining easier than it would otherwise have been, even if mining still gets harder at the reset.  
+  Fix: Use: “If a slower end makes the whole period look longer, mining is easier for everyone than it would otherwise be until the next reset.”
+- **F3** (major, rule 3, Bluesky, Nostr and X, part 2): “After subtracting the same check halfway through, blocks came about 1.6% slower” gives the right figure but makes readers infer what was subtracted. The 1.6% is the last day's difference from what the previous five days predict, after allowing for the same difference halfway through.  
+  Fix: Use: “We compared the last day with what the previous 5 days predicted. After allowing for the difference we found doing the same check halfway through, the last day took about 1.6% longer than expected, on average.”
+- **F4** (major, rule 2, Bluesky, Nostr and X, part 3): “The data were consistent with an average from 0.7% faster to 3.9% slower” gives the approved bounds but does not say this is the study's 95% range or that it could be wider if neighboring periods move together.  
+  Fix: Call it “the 95% range of values consistent with the data” and add: “If neighboring periods move together, the range could be wider.”
+- **F5** (major, rule 2, Bluesky, Nostr and X, part 1 discovery-card alt text): “Within 2% of its trend in both halves of the data” repeats the approved discovery line, but on its own it reads as a direct comparison with the prior days. Both figures account for the same comparison halfway through. “In one” and “in the other” also leave out which half was explored and which was tested.  
+  Fix: Use: “After allowing for the same comparison halfway through each period, the last day was 0.8% faster than expected in the half we explored first and 1.6% slower in the half we tested.” Keep the card and alt text aligned.
+- **F6** (minor, rule 0, Bluesky, Nostr and X, part 1 discovery-card alt text): “Since December 2009” leaves the card's end date open, “every two weeks” makes an approximate schedule sound exact, and “offsetting behaviour” uses non-US spelling and is less plain than the caveat in the thread. The source credit gives the correct URL and version but not the current published title.  
+  Fix: Use “December 30, 2009 to December 12, 2026,” “about every two weeks,” and “a network-wide average can hide behavior if miners' changes offset one another.” Credit “Bitcoin's mining reset tempts miners. No sign they act on it,” version 1.0.
+- **F7** (minor, rule 7, Bluesky, Nostr and X, all parts): All three versions repeat the same thread verbatim, from “On average across the network” to the final caveat, apart from X's omitted link.  
+  Fix: Give one version a distinct lead using the study's private cost and shared benefit, while keeping the measured finding in the first two sentences.
+- **F8** (minor, rule 9, X, part 1 image attachment): The supplied “Data discovery card” alt text indicates an image attachment, but the house format for X is text only.  
+  Fix: Remove the card and its alt text from X. Keep the X thread text only, with no study link.
+- **F9** (note, rule 10, Claim table): The table attributes “It sees only the network as a whole, so offsetting behaviour would not show” to `study.json`'s `does_not_show` field. That field supports the preceding sentence, not this one. The page does support both, and it also supports the body figures that the table does not list.  
+  Fix: Cite “What we can't tell” for the offsetting-behavior sentence and “No meaningful slowdown before the reset” or “Full results” for the body figures.
