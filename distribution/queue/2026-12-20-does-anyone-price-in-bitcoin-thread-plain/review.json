@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "e89b4dfa19c695d36ebc5c8b3218970e60d6ec3ada7d426fbb3e660ad12cf0aa",
+ "post_sha256": "b9f664ea0db2c20b2e1fd947f8ad0ebec0b6948f7cf42490b897bd5543a3e9c0",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,64 +8,80 @@
  "source_sha256": "8e56c6d000acf2a01aa9ff8684f7fb99e5de320b28935c0da5b63a41b40ed465",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0445,
+ "cost_usd": 0.048,
  "usage": {
-  "prompt_tokens": 25620,
-  "completion_tokens": 3770,
-  "total_tokens": 29390,
+  "prompt_tokens": 25893,
+  "completion_tokens": 4412,
+  "total_tokens": 30305,
   "prompt_tokens_details": {
-   "cached_tokens": 4428,
+   "cached_tokens": 4497,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 3509,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication pending revisions. The figures need their measured population and dollar-rounding definition, and each thread part must stand alone.",
+ "verdict": "Blocks publication: the thread expands the measured population, and part 2 omits the chance adjustment needed for its comparison. The adjustment also needs a plain-language explanation in part 1.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“amounts under $100” omits the lower limit of 1,000 sats, extending the figures to amounts the study excluded.",
-   "fix": "Say “amounts of at least 1,000 sats and worth under $100.”"
+   "problem": "“Transactions creating 1 or 2 amounts” includes transactions that combine three or more earlier amounts into one. The study excludes those transactions.",
+   "fix": "Add: “excluding transactions that combine 3 or more earlier amounts into 1.” Say the amounts were worth under $100."
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“simple transactions” is a study-specific classification with no plain explanation.",
-   "fix": "Explain that these are transactions with one or two amounts recorded, excluding transactions that combine three or more earlier amounts into one."
+   "problem": "“3.9% (within 1%, minus chance)” uses an unexplained statistical adjustment. The figure is an estimate, not the actual share found near round dollar figures.",
+   "fix": "Write: “3.9% estimated near selected round dollar figures, after subtracting the share expected there by chance.”"
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1 and 2",
-   "problem": "“round dollar figure: 3.9%” and “round dollar figures beat” suggest a count of exact round-dollar amounts. The dollar result is an estimate for amounts within 1% of selected round figures at the day's closing price, after subtracting those expected by chance.",
-   "fix": "Describe 3.9% as the estimated share within 1% of a selected round dollar figure at the day's closing price, after subtracting the number expected by chance."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Small amounts on Bitcoin's network” presents the comparison as applying to all such amounts. The figures cover amounts in the study's eligible one- or two-output transactions, excluding consolidations.",
+   "fix": "Specify amounts of at least 1,000 sats and under $100 in transactions creating 1 or 2 amounts, excluding those combining 3 or more earlier amounts into 1."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "rule": 2,
+   "rule": 1,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Among small bitcoin amounts in 2025” leaves out the measured transaction class and the 1,000-sat lower limit. This part also gives the dollar lead without the finer 1,000-sat comparison, where bitcoin leads.",
-   "fix": "Specify amounts of at least 1,000 sats and under $100 in simple transactions, explain that class in plain language, and add that 5.6% were multiples of 1,000 sats, against an estimated 3.9% round in dollars."
+   "problem": "“More often round in dollars … but less often than multiples of 1,000 sats” omits the chance adjustment. Without it, the raw share near the selected dollar figures was higher than the 1,000-sat share in 2025.",
+   "fix": "Describe the dollar figure as an estimated share after subtracting the share expected near selected round dollar figures by chance."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "rule": 8,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“A round amount on Bitcoin's network doesn't show a price” opens with a caveat rather than a study finding. The part gives no result for that caveat to qualify.",
-   "fix": "Lead with a scoped study result, then retain the explanation that a round amount can be change and does not show a price."
+   "problem": "“Among small amounts” gives neither the size definition nor the transaction restriction. On its own, the part presents the two percentages as applying more broadly than the study measured.",
+   "fix": "Specify amounts of at least 1,000 sats and under $100 in transactions creating 1 or 2 amounts, excluding those combining 3 or more earlier amounts into 1."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“2022–26” does not identify 2026 as a partial year in the annual average.",
+   "fix": "Add: “2026 through December 9.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, parts 1 and 2",
+   "problem": "The comparison depends on a narrow set of dollar figures and the day's closing price. For example, the dollar test does not count $30, and price swings can cause it to miss amounts that were round when recorded.",
+   "fix": "For human approval, consider noting that the dollar test uses selected figures and the day's closing price, which can miss some dollar-round amounts."
   }
  ],
  "could_not_verify": [],
