@@ -1,0 +1,116 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "vi",
+ "translation_sha256": "e31219f6e3c4d8e5ca6f6984c618c3151c4ea421deb13d2c2efdc5ac1f8488c5",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33046,
+ "tokens_in": 8027,
+ "tokens_out": 4570,
+ "cost_usd": 0.0309,
+ "usage": {
+  "prompt_tokens": 8027,
+  "completion_tokens": 4570,
+  "total_tokens": 12597,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3319,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve what the chart measures, avoid strengthening the claim about tracking, and make clear what the six-inch print width applies to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Không mang loại kết quả” does not clearly distinguish the absence of a result-type label from the preceding statement that the note reports no result.",
+   "fix": "Ghi chú không báo cáo kết quả nào, không được gán nhãn loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Giai đoạn của nghiên cứu” can mean a phase of the research project rather than the time period covered by the study and shown in the credit band.",
+   "fix": "<b>Download SVG:</b> biểu đồ kèm một dải ghi nguồn ngay bên dưới, ghi tiêu đề và khoảng thời gian mà nghiên cứu bao quát, giấy phép và địa chỉ của nghiên cứu;"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Để liên kết cùng hình ảnh đó từ trang của bạn” does not clearly say that the reader can display the same image on their own page by linking to it.",
+   "fix": "<b>Copy image URL</b> và <b>Copy HTML embed code</b>, để hiển thị chính hình ảnh đó trên trang của bạn bằng liên kết đến ảnh;"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Hình ảnh, liên kết đến nghiên cứu” can read as a list of separate elements. The English says the image itself links to the study.",
+   "fix": "Đoạn mã HTML là một <code>&lt;figure&gt;</code> chuẩn: hình ảnh có liên kết đến nghiên cứu, kèm chú thích nêu phát hiện, phần ghi nguồn và giấy phép."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Không theo dõi” asserts that no tracking occurs. The English says that the snippet does not require tracking.",
+   "fix": "Đoạn mã này dùng được trên bất kỳ trang nào hoặc trong bất kỳ công cụ xuất bản nào chấp nhận HTML, mà không cần script hay cơ chế theo dõi nào."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "In “khi in rộng sáu inch, chúng có kích thước…”, the nearest referent is the three credit lines, so the six-inch width can be read as applying to the lines rather than the whole image.",
+   "fix": "Kết quả là ảnh 1.200 × 1.376 điểm ảnh của biểu đồ chính của nghiên cứu đó, với đầy đủ ba dòng ghi nguồn ở phía dưới; khi in ảnh với chiều rộng sáu inch, cỡ chữ của ba dòng này xấp xỉ cỡ chữ phần thân văn bản thông thường."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Dòng ‘điều này không cho thấy’” is an unfinished statement. The English identifies a caveat that tells readers what the finding does not show.",
+   "fix": "Mỗi nghiên cứu còn có một thẻ phát hiện: một hình ảnh duy nhất có con số chính, một dòng nêu những điều mà phát hiện này không cho thấy và phần ghi nguồn."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Được phục vụ từ trang của chúng tôi” is a literal rendering of “served” that obscures the distinction between loading the image from the publisher’s site and using a downloaded copy.",
+   "fix": "Khi bạn dùng địa chỉ ảnh để đưa ảnh lên trang của mình, ảnh được tải từ website của chúng tôi và hiển thị đúng như chúng tôi công bố."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Các khoản tiền tròn theo bitcoin đang giảm” can mean that the monetary amounts themselves are getting smaller. The English refers to a decline involving amounts that are round when expressed in bitcoin, but does not specify in this sentence whether the declining measure is a count, a share, or something else.",
+   "fix": "Biểu đồ chính của nghiên cứu cho thấy xu hướng giảm ở nhóm đầu ra (output) có số tiền là số tròn khi tính bằng bitcoin"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Output, không phải thanh toán” leaves the measured unit in English alone instead of using the fixed Vietnamese term for transaction outputs.",
+   "fix": "đầu ra (output), không phải thanh toán."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Ghi chú này không đề cập gì” reads as “This note covers nothing.” The heading introduces specific topics that the note does not cover.",
+   "fix": "Những nội dung ghi chú này không đề cập"
+  }
+ ],
+ "could_not_verify": [
+  "The chart itself was not supplied, so the exact measure that declines in segment 32 could not be verified.",
+  "The live interface was not supplied, so it was not possible to verify whether the English control labels in segments 9–13 match what readers see on the Vietnamese page."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,108 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "tr",
+ "translation_sha256": "fcbd0c3c4f675ed529639a4e3a9babad98d678d4d397236ecc8fcf895d4c1c56",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31729,
+ "tokens_in": 8039,
+ "tokens_out": 3328,
+ "cost_usd": 0.0247,
+ "usage": {
+  "prompt_tokens": 8039,
+  "completion_tokens": 3328,
+  "total_tokens": 11367,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2107,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes exact chart values into integers and leaves the six-inch print width attached to the wrong element. It also needs to clarify several instructions for reusing and citing the charts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Tüm grafikler CC BY 4.0 ile serbesttir” does not clearly say that every chart is free to use under the terms of the license.",
+   "fix": "Her grafik CC BY 4.0 lisansı kapsamında serbestçe kullanılabilir."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Bitcoin ile fiyatlayan var mı?” presents bitcoin as a means of pricing rather than explicitly asking whether prices are denominated in bitcoin.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Kapalı bir denetim” can be read as a disabled control. The English describes a control that is initially collapsed and can be expanded.",
+   "fix": "Bir çalışma sayfasındaki yeniden kullanılabilir her grafiğin altında, başlangıçta daraltılmış durumda olan <b>Embed this chart</b> adlı bir açılır bölüm bulunur. Bu bölüm açıldığında şunlar görünür:"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Aynı görseli kendi sayfanızdan bağlamak” does not clearly explain that the two options let readers reuse the same image on their own page by linking to it.",
+   "fix": "<b>Copy image URL</b> ve <b>Copy HTML embed code</b>: aynı görseli bağlantı yoluyla kendi sayfanıza eklemek için;"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Tam sayılar” means integers. “Exact numbers” refers to the exact underlying values, whether or not they are integers.",
+   "fix": "<b>Data:</b> grafiğin dayandığı sayısal değerler, tam değerleriyle CSV biçiminde;"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Gömülü SVG” suggests an SVG that is already embedded rather than an SVG provided for embedding. “Çalışmanın ‘göstermediği’ satırı” can be read as a line the study does not display rather than a line stating what the study does not show.",
+   "fix": "Her çalışmanın yeniden kullanılabilir tüm grafikleri ayrıca tek bir dosyada, <a href=\"/data/charts.json\">/data/charts.json</a> içinde listelenir. Her grafik için görsel, gömme amaçlı SVG, kod parçası, veri, grafik açıklaması, alternatif metin, kaynak belirtimi, lisans ve çalışmanın neyi göstermediğini belirten satır yer alır."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "In “alttaki üç kaynak satırı eksiksizdir ve altı inç genişliğinde basıldığında,” the grammatical subject is the three credit lines. The six-inch width refers to the entire printed image; it is the credit lines that then appear about the size of body text.",
+   "fix": "Bu işlem, o çalışmanın ana grafiğini gösteren ve alt kısmında üç kaynak satırının tamamı bulunan 1.200 × 1.376 piksellik bir görsel oluşturur. Görsel altı inç genişliğinde basıldığında bu satırlar yaklaşık olarak normal gövde metni boyutunda görünür."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Bu satırı bağlamak” does not clearly tell readers to provide a link to the statement that limits what the chart can support.",
+   "fix": "Bir grafik bir savı desteklemek için kullanıldığında, bu ifadeye bağlantı vermek veya ifadeyi alıntılamak savın kanıtın ötesine geçmesini önler."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Yazıda anmak” means mentioning something in writing, not citing it. The English directs readers to separate notes about citation and working with the data.",
+   "fix": "Bir çalışmaya, o çalışmanın veri setine veya tek bir bulguya yazılı bir metinde atıf yapma ve verinin kendisiyle çalışma konuları için ayrı notlar vardır."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Her yayınla birlikte” can be read as saying the note is listed again with each publication. The English says the note is listed in the same register as all other publications.",
+   "fix": "Tüm diğer yayınlar gibi bu not da <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied segments do not include the example credit band, HTML and Markdown snippets, or the full conversion command, so their translation and preservation could not be checked."
+ ],
+ "responses": {}
+}

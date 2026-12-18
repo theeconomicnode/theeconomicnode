@@ -1,0 +1,102 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "hi",
+ "translation_sha256": "567981eb66f025820e9d1ad1be75d01a72fec5db1c0e7eb3b9b38968a3fd372c",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 39029,
+ "tokens_in": 8089,
+ "tokens_out": 4819,
+ "cost_usd": 0.0322,
+ "usage": {
+  "prompt_tokens": 8089,
+  "completion_tokens": 4819,
+  "total_tokens": 12908,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3643,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi narrows the disclaimer about empirical findings, leaves the main chart’s finding open to a misleading reading, and obscures some instructions for reusing the charts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“कोई प्रायोगिक निष्कर्ष नहीं” says this is not an experimental finding. The English rules out any empirical finding, including findings based on observation rather than experiments.",
+   "fix": "<b>पद्धति नोट: हमारे शोध को दोबारा इस्तेमाल करने की मार्गदर्शिका, कोई अनुभवजन्य निष्कर्ष नहीं।</b>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“बंद रखा गया नियंत्रण” sounds like a disabled or locked control. The English describes a control whose contents are hidden until it is opened.",
+   "fix": "अध्ययन के पृष्ठ पर दोबारा इस्तेमाल किए जा सकने वाले हर चार्ट के नीचे <b>Embed this chart</b> नाम का एक विकल्प होता है। यह शुरू में बंद रहता है; इसे खोलने पर ये चीज़ें दिखती हैं:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“उसी छवि को अपने पृष्ठ से लिंक करने” can be read as linking the image to the reader’s page. The English is about using a link from that page to the existing image.",
+   "fix": "<b>Copy image URL</b> और <b>Copy HTML embed code</b>, उसी छवि का लिंक अपने पृष्ठ पर इस्तेमाल करने के लिए;"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "In the sequence “कॉपी करने, किसी वेब पेज से काटने, दस्तावेज़ में चिपकाने,” “काटने” reads as a clipboard cut. The English refers to cropping the chart out of a web page.",
+   "fix": "श्रेय छवि का ही हिस्सा है, बगल में लिखा कैप्शन नहीं, इसलिए छवि को कॉपी करने, वेब पेज से चार्ट वाला हिस्सा क्रॉप करके निकालने, दस्तावेज़ में चिपकाने या उसका स्क्रीनशॉट लेने पर भी श्रेय बना रहता है।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“अध्ययन से जुड़ी छवि” can mean an image associated with the study. The English specifies that the image itself links to the study.",
+   "fix": "HTML स्निपेट एक मानक <code>&lt;figure&gt;</code> है: इसमें एक छवि है जिस पर क्लिक करने से अध्ययन खुलता है, और एक कैप्शन है जिसमें निष्कर्ष, श्रेय और लाइसेंस दिए गए हैं।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“उसकी चेतावनी” calls the caveat a warning. Here it is a qualification that says what the finding does not establish.",
+   "fix": "अध्ययन के <a href=\"/research/does-anyone-price-in-bitcoin/press.md\">पुनः उपयोग पैकेज</a> में कार्ड, मुख्य चार्ट, निष्कर्ष, उसकी सीमा बताने वाली पंक्ति, डेटा और श्रेय एक ही पृष्ठ पर हैं।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“चेतावनी” mislabels the caveat as a warning rather than a limit on what readers should infer from the chart.",
+   "fix": "निष्कर्ष की सीमा बताने वाली पंक्ति चार्ट के साथ रखें"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“बिटकॉइन में गोल राशियाँ घट रही हैं” does not clearly identify amounts that are round numbers when expressed in bitcoin, and it can imply that the amounts themselves are getting smaller. The English does not specify the exact measure that fell in this sentence.",
+   "fix": "अध्ययन का मुख्य चार्ट दिखाता है कि बिटकॉइन में राउंड संख्या वाली राशियों के लिए माप में गिरावट है, लेकिन \"यहाँ का कोई भी परिणाम यह नहीं दिखाता कि वस्तुओं या सेवाओं की कीमत डॉलर में या बिटकॉइन में तय होती है।\""
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“कोई प्रायोगिक निष्कर्ष नहीं” narrows the publication label’s disclaimer from no empirical finding to no experimental finding.",
+   "fix": "<span class=\"badge b-methods-note\">पद्धति नोट</span> हमारे शोध को दोबारा इस्तेमाल करने की मार्गदर्शिका, कोई अनुभवजन्य निष्कर्ष नहीं"
+  }
+ ],
+ "could_not_verify": [
+  "The chart is not included, so the supplied text does not establish whether the decline in segment 32 refers to a count, a share, or another measure.",
+  "The credit-band text and the embed examples introduced in the prose were not supplied for comparison."
+ ],
+ "responses": {}
+}

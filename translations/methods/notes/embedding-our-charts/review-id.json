@@ -1,0 +1,102 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "id",
+ "translation_sha256": "b0903366c646ed187100cf1a8a8e00b78d0ec5357ee23c08cfaa61920315b81f",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31382,
+ "tokens_in": 7807,
+ "tokens_out": 5567,
+ "cost_usd": 0.0356,
+ "usage": {
+  "prompt_tokens": 7807,
+  "completion_tokens": 5567,
+  "total_tokens": 13374,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4549,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the exact resolution change, clarify what is being compared and measured, and state the finding’s limitation and the code license unambiguously.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Melipatgandakan resolusi” can mean increasing the resolution severalfold. The English specifies exactly twice the resolution.",
+   "fix": "<code>--zoom 2</code> menjadikan resolusi dua kali lipat agar hasil cetak tajam:"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "In “bila dicetak selebar enam inci, ukurannya kira-kira sama dengan teks isi biasa,” “ukurannya” can refer to the image. The six-inch width applies to the printed image, but the comparison with body text applies to the three credit lines.",
+   "fix": "Jika gambar dicetak selebar enam inci, ukuran huruf pada ketiga baris kredit itu kira-kira sama dengan ukuran huruf pada teks isi biasa."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 28,
+   "problem": "In “apa yang tidak ditunjukkan ini,” the placement of “ini” obscures what does not show something. This is the line that states the finding’s limitation.",
+   "fix": "baris \"apa yang tidak ditunjukkan oleh temuan ini\""
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Saat Anda mengunggahnya” means “when you uploaded it.” The English means when the image was posted, including when it was embedded without a separate upload.",
+   "fix": "sehingga cocok untuk penggunaan yang mengharuskan gambar tetap persis seperti saat Anda memublikasikannya."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Jumlah bulat dalam bitcoin menurun” can be read as saying the BTC values themselves fell or that the chart is limited to whole BTC amounts. The English describes a downward trend for the category of amounts that are round when expressed in bitcoin.",
+   "fix": "Grafik utamanya menunjukkan tren penurunan pada kategori jumlah yang bernominal bulat jika dinyatakan dalam bitcoin"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Dihargai dalam dolar, atau dalam bitcoin” can be read as being valued in those currencies, including by conversion. The caveat is about the currency in which prices are set.",
+   "fix": "\"tidak ada hasil di sini yang menunjukkan bahwa harga barang atau jasa ditetapkan dalam dolar atau dalam bitcoin.\""
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Jelaskan ukurannya” can mean “describe its size.” The instruction is to say what the study measures: outputs, not payments.",
+   "fix": "jelaskan apa yang diukur sebagaimana dijelaskan dalam studi: output, bukan pembayaran."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Mengolah datanya sendiri” can mean processing one’s own data, and “mengolah” narrows the scope to processing. The English refers more broadly to working with the study data itself.",
+   "fix": "Ada catatan tersendiri tentang cara mengutip studi, set data studi, atau satu temuan dalam tulisan, serta tentang cara menggunakan data itu sendiri."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Kode dalam catatan MIT” can be read as code in an MIT note. The English says that the code in this note is licensed under MIT.",
+   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not specify the exact statistic behind “bitcoin-round amounts falling,” such as whether the chart shows a count or a share.",
+  "The SVG credit lines and the HTML, Python, Markdown, and image conversion examples referred to in the prose were not included in the supplied segments."
+ ],
+ "responses": {}
+}
