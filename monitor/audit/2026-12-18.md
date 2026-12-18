@@ -1,21 +1,15 @@
 # Daily audit, 2026-12-18
 
-**Result: 34 problem(s)** (run 2026-12-18T10:55Z)
+**Result: 28 problem(s)** (run 2026-12-18T16:30Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Failing: Translation review" (issue 534, https://github.com/theeconomicnode/theeconomicnode/issues/534)
-- Open escalation for 0 day(s): "Merge narration from branch narration/catch-up-50247156657" (issue 531, https://github.com/theeconomicnode/theeconomicnode/issues/531)
-- Open escalation for 0 day(s): "Merge narration from branch narration/catch-up-50181825624" (issue 526, https://github.com/theeconomicnode/theeconomicnode/issues/526)
-- Open escalation for 0 day(s): "Merge narration from branch narration/catch-up-50181706808" (issue 525, https://github.com/theeconomicnode/theeconomicnode/issues/525)
-- Open escalation for 0 day(s): "Merge narration from branch narration/catch-up-50139186050" (issue 482, https://github.com/theeconomicnode/theeconomicnode/issues/482)
-- Open escalation for 1 day(s): "Failing: Monitor: every link" (issue 399, https://github.com/theeconomicnode/theeconomicnode/issues/399)
+- Open escalation for 2 day(s): "Failing: Monitor: every link" (issue 399, https://github.com/theeconomicnode/theeconomicnode/issues/399)
 
 ## Scheduled workflows: problem
-- "Distribution: outside review of posts": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50278971637)
-- "Monitor: every link": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50139915348)
-- "Translation review": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50276086019)
+- "Monitor: every link": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50285278116)
 
-## Posts and releases, next 7 days: ok
+## Posts and releases, next 7 days: problem
+- 2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain: due Sat Dec 19 with no outside review of its current text (dispatch distribution-review.yml, or wait for the nightly run)
 
 ## Independent archive copies: ok
 
