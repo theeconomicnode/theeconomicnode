@@ -1,67 +1,59 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "bbe510012353310c970783ab881ea663993f7104a7ebdcd24be9e5a8fc588441",
+ "post_sha256": "a13f8294042ed97ae2ccf00c168e16f67bf983781f681e1d486b9766074fe654",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0237,
+ "reviewed_with": 2,
+ "cost_usd": 0.0226,
  "usage": {
-  "prompt_tokens": 17479,
-  "completion_tokens": 6004,
-  "total_tokens": 23483,
+  "prompt_tokens": 17923,
+  "completion_tokens": 5460,
+  "total_tokens": 23383,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
+   "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3433,
+   "reasoning_tokens": 4609,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The mining adjustment, target and chart range are supported. Clarify what the variation can tell us about fees, and make the observed variation visible in the post text.",
+ "verdict": "Publication is blocked until the range is scoped to the periods represented in the study. Check the chart’s source attribution as well.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“A natural test of how fees respond, though not one fully separate from demand” blurs the distinction between useful variation and a test that isolates supply. It also treats dependence on demand as established; the study says independence is not guaranteed.",
-   "fix": "Use: “These changes give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Two-week periods ranged from about 104 to 175 blocks a day” presents the range as applying to periods generally. The source chart is limited to eligible pairs.",
+   "fix": "Say: “Among the two-week periods included in the comparison, blocks arrived at about 104 to 175 a day.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 chart material",
-   "problem": "“Line chart of blocks per day in each two-week difficulty period” gives the units, dates, target and range, but the supplied chart material does not give the data source or say that it shows eligible periods only.",
-   "fix": "Retain the description and add the published source line: “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+   "where": "Bluesky, Nostr and X, part 1 chart",
+   "problem": "The supplied post text and chart alt give the units and dates but do not identify the chart’s source. The chart image itself was not supplied for checking.",
+   "fix": "Ensure the chart or its caption says: “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“In between, the pace drifts” explains the mechanism, but the text leaves the measured size of that drift in the image alt text.",
-   "fix": "Add: “From 2016 to 2024, periods ranged from about 104 to 175 blocks a day.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "The supplied “Line chart of blocks per day” alt text indicates an image for a text-only X version.",
-   "fix": "Keep the chart on Bluesky and Nostr and give the published range in the X text."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "The post introduces “a natural test of how fees respond” without giving the answer the study found.",
+   "fix": "Add: “When blocks came 10% slower, the typical fee rate was about 36% higher.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart already carries its published source line and caption."
+  "Whether the attached chart itself retains the source attribution and caption."
  ],
  "responses": {}
 }

@@ -1,67 +1,59 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "3e29864667fd4cbffecb67798f6bd7a1ad5ae49933959ef27abe586d21caf063",
+ "post_sha256": "f67cbc0fddd6d20c497cfe8fd0b058e1647a880d9fc0e8f201d6ba179ce1ccee",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
+ "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.037,
+ "reviewed_with": 2,
+ "cost_usd": 0.0243,
  "usage": {
-  "prompt_tokens": 23423,
-  "completion_tokens": 6422,
-  "total_tokens": 29845,
+  "prompt_tokens": 24382,
+  "completion_tokens": 4840,
+  "total_tokens": 29222,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3250,
+   "reasoning_tokens": 3982,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The 21% and 39% figures match the study, and the post treats unchanged spending by age as a hypothetical comparison, not an observed cause. No finding blocks publication; clarify the comparison period and restore the chart attribution.",
+ "verdict": "Do not publish as written. The counterfactual needs the study’s scope, and its key terms need explanation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“A smaller share of these coins’ bitcoin spent each year” does not name the periods being compared. The 2013–16 dates are the reference for spending at each age, not the starting period for the fall.",
-   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, the yearly share would still have fallen from 2016–17 to 2023–25.”"
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“An older mix alone means a smaller share of bitcoin spent each year” broadens the counterfactual to bitcoin generally. The study’s comparison covers coins of at least 1,000 sats existing at each three-month period’s start and uses an annualized rate.",
+   "fix": "Say that, for coins of 1,000 sats or more existing at each three-month period’s start, aging alone would have produced a lower yearly rate if coins of each age had kept being spent as often as in 2013–16."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "The description gives the chart’s units and age breakdown, but “2012 to 2026” does not say that 2026 is a partial year, and the description omits the source credit.",
-   "fix": "Add: “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“Coins” has a special meaning here, and “spent” includes moves between one owner’s wallets. Neither is explained where used.",
+   "fix": "In part 1, explain that coins are separate pieces of bitcoin. In part 2, explain that spending includes moves between one owner’s own wallets."
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“At each quarter’s start” and “4+ years old” are more compressed than the study’s plain-language wording.",
-   "fix": "Use “at the start of each three-month period” and “4 or more years old.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The “X part 1 image alt” indicates an image attachment, but the house format for X is text only.",
-   "fix": "Keep the finding in the X text and omit the image and its alt text there."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The 21% and 39% figures describe coins counted at each three-month period’s start; “existing coins” does not say when they were counted.",
+   "fix": "Add “counted at each three-month period’s start” to the description of the coins."
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself retains the published source credit, units, date range and caption; only the alt text was supplied."
+  "Whether the attached chart visibly retains its source, units, date range and caption; only its alt text is supplied."
  ],
  "responses": {}
 }

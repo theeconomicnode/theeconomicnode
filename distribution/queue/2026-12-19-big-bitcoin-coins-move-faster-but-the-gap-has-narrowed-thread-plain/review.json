@@ -1,67 +1,51 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "b1547e62b9265f6f2d843a78e78b53740a1c07c6909a649f91753fe2a9b04d7a",
+ "post_sha256": "523297a978b2011feac8fee227efcba50db2f1ed91fef63d942de8f02875f61a",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
+ "model": "gpt-6.1-terra",
  "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
+ "source_sha256": "d6f521a0801149eee668fa3386c815547d001f09127971a690ed09d36c01db83",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0579,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 24240,
-  "completion_tokens": 6728,
-  "total_tokens": 30968,
+  "prompt_tokens": 23870,
+  "completion_tokens": 4446,
+  "total_tokens": 28316,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5345,
+   "reasoning_tokens": 3703,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The figures are supported; distinguish the all-size estimate from the rates shown in the dot plot, and check the chart credit.",
+ "verdict": "Publication is blocked because the thread presents fitted estimates as a direct comparison of the largest and smallest bands.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” gives the study’s estimate across all sizes. The adjacent plot shows the rates for the individual sizes. Comparing just the largest and smallest reverses the order of the first two periods, though both comparisons show a much smaller gap in 2023–25.",
-   "fix": "Call it “the gap estimated from all eight sizes.” If keeping the plot alongside those figures, add: “Comparing only the smallest and largest sizes gives about 66, 115 and 9 times. Either way, 2023–25 is far smaller.”"
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Biggest vs smallest of 8 sizes” presents 54, 38 and 6.5 as direct comparisons of the two bands. Those figures come from a line through all eight sizes; the direct band ratios are about 66, 115 and 9.",
+   "fix": "Use: “Drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. It was about 38 times in 2020–22 and about 6.5 times in 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart and image alt",
-   "problem": "“Dot plot of turnover per year by coin size” supplies the periods, yearly units and takeaway, but the supplied chart copy does not include a source credit. It also leaves out “for the amount held,” which tells readers what the yearly rates measure.",
-   "fix": "Retain “Source: The Economic Node” on the chart or in its caption. Describe the measure in the alt text as “how much bitcoin moved per year, for the amount held in each coin size.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 2 image attachment",
-   "problem": "The X version includes image alt text beginning “Dot plot of turnover per year,” indicating a chart attachment in a text-only version.",
-   "fix": "Remove the chart attachment and its alt text from X. Keep the comparison in the post text."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X parts 3–4",
-   "problem": "The thread goes from “moved about 39 times as often” straight to “This is about coins, not people,” without saying what the changing gap means for the reader.",
-   "fix": "Before the caveat, add the study’s takeaway: “A pattern from one period may not hold in the next.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“How many times as often, for the amount held” does not explain the rate being compared. The study measures spending relative to average daily holdings, not how often an individual coin moves.",
+   "fix": "Explain: “The bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered dot plot already carries the source credit and a visible caption; only its alt text was supplied."
+  "Whether the rendered dot plot retains its source, yearly units, date range and meaningful caption; only its alt text was supplied."
  ],
  "responses": {}
 }

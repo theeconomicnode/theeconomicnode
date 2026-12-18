@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "09a33bd5580289be779a62336cb3a1091ef23bf19d2b84d35799b7f0440e1803",
+ "post_sha256": "7e76139132692569f7a0d267256f1bf861a1a5f50ff56b410fc4ff371fa10266",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,64 +8,56 @@
  "source_sha256": "8cdbc7c663af80734555373ecc41979125c6021f5e0b56a06b27016a9c644946",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0401,
+ "cost_usd": 0.0331,
  "usage": {
-  "prompt_tokens": 17697,
-  "completion_tokens": 4471,
-  "total_tokens": 22168,
+  "prompt_tokens": 17258,
+  "completion_tokens": 3169,
+  "total_tokens": 20427,
   "prompt_tokens_details": {
-   "cached_tokens": 4497,
+   "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3751,
+   "reasoning_tokens": 2572,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the opening does not lead with a finding, and two statements need tighter qualifications.",
+ "verdict": "Publication is blocked pending a plain-language explanation of the mining reset and a correction to what the 1.6% measures.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening, “About every two weeks, Bitcoin resets how hard mining is,” gives background but no finding, surprise or meaningful question.",
-   "fix": "Lead with: “Across 235 two-week periods since 2009, blocks on the last day before Bitcoin’s mining reset came about 1.6% slower than expected, on average.” Then explain the incentive."
+   "problem": "“The two-weekly mining reset” is not explained where it first appears. The later statement about easier mining does not explain what the reset changes or how it works.",
+   "fix": "Explain at first mention: “About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 1,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“If miners slowed down just before a reset, mining would get easier afterward” implies the next period would necessarily be easier than the current one. The reset depends on how long the whole period took.",
-   "fix": "Write: “If miners slowed down just before a reset, mining would be easier afterward than it otherwise would be.”"
+   "problem": "“The average slowdown on the last day was about 1.6%” omits what the figure is measured against. It is not simply a measure of the last day’s slowdown: the test compares it with a trend and adjusts for the same measure in the middle of the period.",
+   "fix": "Say: “Blocks came on average 1.6% slower than the trend of the days before them, compared with the same measure taken in the middle of the period.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“No sign that Bitcoin miners slow blocks” omits the finding’s meaningful-effect qualification. “The last-day slowdown stayed below the 5%” can also suggest that every last day stayed below it, rather than describing the network-wide average. The study cannot rule out smaller effects.",
-   "fix": "Write: “Across 235 two-week periods since 2009, there was no sign of a meaningful network-wide slowdown before Bitcoin’s mining reset. The average last-day slowdown was 1.6%, below the 5% bar we set in advance. Smaller effects, or one miner or pool acting alone, could still hide in the network average.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Miners show no sign of slowing blocks to game” is broader than the study’s finding of no economically meaningful collective response on average. Part 2 supplies the limitation, but the opening would be more precise with that scope.",
+   "fix": "Say: “We found no sign that miners slowed blocks together by an economically meaningful amount before the reset.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 2,
+   "rule": 10,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“We checked 235 of these periods” gives no dates or indication that the tested periods were every other period. That context helps readers understand the reach of the finding.",
-   "fix": "Specify “235 two-week periods, every other period from December 2009 to late November 2026.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "The listed image alt text describes a “Data discovery card,” although X posts are text only by house rule.",
-   "fix": "Remove the image and its alt text from the X version; retain the finding in the post text."
+   "problem": "“Across 235 two-week periods since 2009” does not say that these were every other period in the tested half, ending in late November 2026.",
+   "fix": "Say: “Across 235 two-week periods (every other period from December 2009 to late November 2026).”"
   }
  ],
  "could_not_verify": [],
