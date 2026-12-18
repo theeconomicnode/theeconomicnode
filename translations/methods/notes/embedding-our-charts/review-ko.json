@@ -1,60 +1,52 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "ko",
- "translation_sha256": "d3833dd00721d3246290c5e626a936c4806e5eca6ff9e05a604ea5e0f0f2a7d2",
+ "translation_sha256": "9392192fa405ee527916ecf5d45f9084634ae7c0cae821ca575162712832e455",
  "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32638,
- "tokens_in": 8066,
- "tokens_out": 2666,
- "cost_usd": 0.0214,
+ "bytes_sent": 32634,
+ "tokens_in": 8062,
+ "tokens_out": 2054,
+ "cost_usd": 0.0183,
  "usage": {
-  "prompt_tokens": 8066,
-  "completion_tokens": 2666,
-  "total_tokens": 10732,
+  "prompt_tokens": 8062,
+  "completion_tokens": 2054,
+  "total_tokens": 10116,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2187,
+   "reasoning_tokens": 1689,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean blurs what the main chart shows and can mislead readers about cropping a chart from a web page and which version a linked image displays.",
+ "verdict": "Only after the fixes below. The Korean can be read as saying that the amounts themselves fell, and it can suggest that the attribution survives even when only the plot is cropped from the page.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 16,
-   "problem": "Between “복사하거나” and “붙여 넣거나,” “웹 페이지에서 잘라 내거나” reads like the clipboard Cut operation. The English means cropping the chart out of the web page.",
-   "fix": "Replace “웹 페이지에서 잘라 내거나” with “웹 페이지 화면에서 차트 영역을 잘라 가져오거나”."
+   "problem": "“웹 페이지에서 차트 부분만 잘라 가져오거나” can mean cropping out just the plot, excluding the credit band. The English refers to cropping the chart image from the surrounding web page, not cropping the band off the image.",
+   "fix": "웹 페이지에서 출처 표시가 포함된 이미지 영역을 잘라 가져오거나"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“그 시점에 우리 사이트가 제공하는 버전” can refer to the version available when the link is created, suggesting that the link preserves that version. The English contrasts an image displayed as published on the site with a fixed copy.",
-   "fix": "이미지 주소로 링크한 이미지는 우리 사이트에서 불러오므로, 우리 사이트에 게시되어 있는 모습 그대로 표시됩니다."
-  },
-  {
-   "id": "F3",
    "severity": "critical",
    "segment": 32,
-   "problem": "“딱 떨어지는 금액에 관한 지표가 하락” changes “bitcoin-round amounts falling” into a decline in an unspecified indicator related to those amounts. The English does not introduce a separate indicator.",
-   "fix": "Replace “비트코인으로 표시했을 때 딱 떨어지는 금액에 관한 지표가 하락하는 모습을 보여 주지만” with “비트코인 단위로 딱 떨어지는 금액의 감소를 보여 주지만”."
+   "problem": "“딱 떨어지는 금액이 줄어드는” can mean that the amounts became smaller. The finding is that outputs with amounts that are round in bitcoin became less common. This sentence does not specify an absolute count or a share, so the correction should not introduce either.",
+   "fix": "이 연구의 주요 차트는 비트코인 단위로 표시할 때 딱 떨어지는 금액을 가진 출력이 나타나는 빈도가 낮아지는 추세를 보여 주지만,"
   }
  ],
  "could_not_verify": [
-  "Segment 32 does not specify whether the decline is in the value, count or share of bitcoin-round outputs. The chart and its data were not supplied.",
-  "The credit-band text and the HTML, Markdown and conversion-command examples introduced in the prose were not supplied for comparison."
+  "The supplied segments do not include the credit-band text after segment 16, the HTML example referenced in segments 19–20, the Python script and Markdown example referenced in segments 22–23, or the conversion command introduced in segment 25."
  ],
  "responses": {}
 }

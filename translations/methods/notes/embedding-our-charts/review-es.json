@@ -1,47 +1,53 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "es",
- "translation_sha256": "3dac2bb445b0ddecf16bb2aec9e7a413e059ab1ed95338723db5f98ccd9f6084",
+ "translation_sha256": "43f2a1f847d772fa12765bfc4f88f4bdf7fc2ebbea97d638b78afc253a653ee3",
  "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 31857,
- "tokens_in": 7807,
- "tokens_out": 1861,
- "cost_usd": 0.0171,
+ "bytes_sent": 31825,
+ "tokens_in": 7802,
+ "tokens_out": 2832,
+ "cost_usd": 0.022,
  "usage": {
-  "prompt_tokens": 7807,
-  "completion_tokens": 1861,
-  "total_tokens": 9668,
+  "prompt_tokens": 7802,
+  "completion_tokens": 2832,
+  "total_tokens": 10634,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1609,
+   "reasoning_tokens": 2423,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. Segment 32 makes the chart’s finding more specific than the English by identifying the decline as a decline in frequency.",
+ "verdict": "Only after the fixes below. The translation should distinguish a decline in how often bitcoin-round amounts occur from a decline in the amounts themselves, and make the print-size comparison unambiguous.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "segment": 26,
+   "problem": "In “impresa con seis pulgadas de ancho, tienen más o menos el tamaño del texto normal,” “impresa” refers to the image but “tienen” refers to the credit lines. The abrupt subject change obscures what is six inches wide, and “texto normal” loses the specific comparison with body text.",
+   "fix": "La imagen resultante mide 1200 por 1376 píxeles y muestra el gráfico principal de ese estudio, con las tres líneas de crédito completas en la parte inferior. Si la imagen se imprime con seis pulgadas de ancho, la letra de esas líneas queda aproximadamente del tamaño habitual de la letra del cuerpo del texto."
+  },
+  {
+   "id": "F2",
    "severity": "critical",
    "segment": 32,
-   "problem": "“Una disminución en la frecuencia con que aparecen importes redondos en bitcoin” identifies frequency as the measure that fell. The English “shows bitcoin-round amounts falling” does not specify whether the decline is in a count, a share, or another measure.",
-   "fix": "Su gráfico principal muestra un descenso en la medida correspondiente a los importes redondos en bitcoin"
+   "problem": "“Los importes redondos en bitcoin disminuyen” reads as a decline in the size of those amounts, rather than in how often they occur. The English shorthand does not specify whether the chart measures a count or a share.",
+   "fix": "El gráfico principal del estudio muestra que los importes redondos en bitcoin son cada vez menos frecuentes"
   }
  ],
  "could_not_verify": [
-  "The exact measure plotted in the main chart is not identified in the supplied segments.",
-  "The supplied segments do not show whether the chart controls display the English labels retained in segments 9–13.",
-  "The credit-band text and the HTML, Python, Markdown, and command examples introduced by the prose were not supplied."
+  "Whether the main chart measures a count or a share of outputs with bitcoin-round amounts; the chart and its axis labels were not supplied.",
+  "The labels displayed in the live interface, the credit band, and the HTML and Markdown examples referred to in the text were not supplied."
  ],
  "responses": {}
 }

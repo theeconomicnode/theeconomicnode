@@ -1,18 +1,19 @@
 # Translation review: /es/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3dac2bb445b0ddecf16bb2aec9e7a413e059ab1ed95338723db5f98ccd9f6084`; 7807 tokens in, 1861 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `43f2a1f847d772fa12765bfc4f88f4bdf7fc2ebbea97d638b78afc253a653ee3`; 7802 tokens in, 2832 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. Segment 32 makes the chart’s finding more specific than the English by identifying the decline as a decline in frequency.
+Only after the fixes below. The translation should distinguish a decline in how often bitcoin-round amounts occur from a decline in the amounts themselves, and make the print-size comparison unambiguous.
 
 ## Findings
 
-- **F1** (critical, segment 32): “Una disminución en la frecuencia con que aparecen importes redondos en bitcoin” identifies frequency as the measure that fell. The English “shows bitcoin-round amounts falling” does not specify whether the decline is in a count, a share, or another measure.  
-  Proposed fix: Su gráfico principal muestra un descenso en la medida correspondiente a los importes redondos en bitcoin
+- **F1** (major, segment 26): In “impresa con seis pulgadas de ancho, tienen más o menos el tamaño del texto normal,” “impresa” refers to the image but “tienen” refers to the credit lines. The abrupt subject change obscures what is six inches wide, and “texto normal” loses the specific comparison with body text.  
+  Proposed fix: La imagen resultante mide 1200 por 1376 píxeles y muestra el gráfico principal de ese estudio, con las tres líneas de crédito completas en la parte inferior. Si la imagen se imprime con seis pulgadas de ancho, la letra de esas líneas queda aproximadamente del tamaño habitual de la letra del cuerpo del texto.
+- **F2** (critical, segment 32): “Los importes redondos en bitcoin disminuyen” reads as a decline in the size of those amounts, rather than in how often they occur. The English shorthand does not specify whether the chart measures a count or a share.  
+  Proposed fix: El gráfico principal del estudio muestra que los importes redondos en bitcoin son cada vez menos frecuentes
 
 ## Could not verify
 
-- The exact measure plotted in the main chart is not identified in the supplied segments.
-- The supplied segments do not show whether the chart controls display the English labels retained in segments 9–13.
-- The credit-band text and the HTML, Python, Markdown, and command examples introduced by the prose were not supplied.
+- Whether the main chart measures a count or a share of outputs with bitcoin-round amounts; the chart and its axis labels were not supplied.
+- The labels displayed in the live interface, the credit band, and the HTML and Markdown examples referred to in the text were not supplied.
