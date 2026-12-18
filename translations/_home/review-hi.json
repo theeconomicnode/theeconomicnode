@@ -1,50 +1,37 @@
 {
  "page": "/_home/",
  "lang": "hi",
- "translation_sha256": "605428f4df8250f90fa2535612701fe542b43c3502627a0bff988eac143728bb",
+ "translation_sha256": "82644aae21b425a3fc871a2564a2d82c20a949f41de9017d9d033693e29b6c39",
  "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 22185,
- "tokens_in": 4871,
- "tokens_out": 1345,
- "cost_usd": 0.0116,
+ "bytes_sent": 22235,
+ "tokens_in": 4882,
+ "tokens_out": 864,
+ "cost_usd": 0.0092,
  "usage": {
-  "prompt_tokens": 4871,
-  "completion_tokens": 1345,
-  "total_tokens": 6216,
+  "prompt_tokens": 4882,
+  "completion_tokens": 864,
+  "total_tokens": 5746,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1052,
+   "reasoning_tokens": 769,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi adds an explicit coverage endpoint that the English does not state and omits the English titles of two pages cited by name.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“2009 से अब तक” explicitly says the record covers transactions up to the present. “Dating back to 2009” specifies how far back the record goes without stating an endpoint.",
-   "fix": "बिटकॉइन के सार्वजनिक ब्लॉकचेन पर 2009 से ऑन-चेन लेनदेन का सत्यापन-योग्य रिकॉर्ड उपलब्ध है।"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“हमारे बारे में” and “नया शोध पाएँ” replace the cited page titles “About us” and “Get new research.” The glossary requires retaining the English titles and adding the Hindi translations in square brackets.",
-   "fix": "Use <a href=\"/about/\">About us [हमारे बारे में]</a> and <a href=\"/subscribe/\">Get new research [नया शोध पाएँ]</a>."
-  }
+ "verdict": "Yes. The Hindi version is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
+ "findings": [],
+ "could_not_verify": [
+  "The supplied text does not establish the official titles of the linked pages or show whether the live links open the English versions when Hindi versions are unavailable."
  ],
- "could_not_verify": [],
  "responses": {}
 }
