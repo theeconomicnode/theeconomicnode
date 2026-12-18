@@ -42,6 +42,53 @@ def check_standalone(post):
     return out
 
 
+# Founder, Dec 18, 2026 (new posting standard, PLAYBOOK section 7f): every post AND every thread part stands alone, since
+# feeds and search show replies on their own. A part that opens by pointing back ("That estimate...", "We'd need...",
+# "Yet across...") fails. Threads keep to 3 parts and parts to 2 numbers by default; both are warnings, because the
+# founder allows a longer thread that genuinely adds value and a three-way comparison set out as a short list.
+STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+BACK_OPENER = re.compile(r"^\s*(?:that|this|these|those|it|it's|its|they|yet|but|so|and|also|even so|then|still|"
+                         r"we'd|which|here|there)\b", re.I)
+DEFAULT_MAX_PARTS = 3
+DEFAULT_MAX_NUMBERS = 2
+_YEARS = re.compile(r"\b(?:19|20)\d\d(?:\s*(?:–|-|to)\s*(?:(?:19|20)?\d\d))?\b")
+_FIGURE = re.compile(r"\d[\d,.]*")
+
+
+_SCOPE = re.compile(r"\$\d[\d,.]*|\d[\d,.]*\s*(?:sats?|BTC|blocks?)\b|\d+\s*(?:of|in)\s+\d+|\b(?:one|two|three)\b")
+
+
+def _numbers(line):
+    """Result figures in a line: years, dollar and sat/BTC amounts that set the population, and "8 of 12" style counts
+    are left out, so the count is of the results a reader has to hold in mind."""
+    line = _SCOPE.sub('', re.sub(r'https?://\S+', '', _YEARS.sub('', line)))
+    return len(_FIGURE.findall(line))
+
+
+def check_parts_standalone(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < STANDARD_FROM:
+        return [], []
+    E, W = [], []
+    for platform in post.platforms:
+        if platform == 'youtube':
+            continue
+        parts = post.parts(platform)
+        for i, part in enumerate(parts, 1):
+            text = part.get('text', '')
+            if BACK_OPENER.match(text):
+                E.append(f'standalone: {platform} part {i} opens by pointing back ("{text[:30]}..."); every part must make '
+                         'sense on its own: name its subject (PLAYBOOK 7f, founder Dec 18, 2026)')
+            prose = [ln for ln in text.splitlines() if not ln.lstrip().startswith(('•', '-'))]
+            n = sum(_numbers(ln) for ln in prose)
+            if n > DEFAULT_MAX_NUMBERS:
+                W.append(f'{platform} part {i}: {n} numbers outside a list; two per part is the default (PLAYBOOK 7f)')
+        if len(parts) > DEFAULT_MAX_PARTS and post.kind != 'video':
+            W.append(f'{platform}: {len(parts)} parts; 3 is the default (PLAYBOOK 7f): keep a longer thread only when '
+                     'every extra part adds something a reader would miss')
+    return E, W
+
+
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
 GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
@@ -151,8 +198,9 @@ def main(argv):
         bad = True
     for post in posts:
         E, W = q.check_post(post, published)
-        E += check_plain(post) + check_standalone(post)
-        W += warn_grade(post) + warn_repeat_chart(post, posts)
+        E2, W2 = check_parts_standalone(post)
+        E += check_plain(post) + check_standalone(post) + E2
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)

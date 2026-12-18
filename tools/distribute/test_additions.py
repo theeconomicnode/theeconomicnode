@@ -143,7 +143,7 @@ class FormatTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'limits', 'method', 'next-question', 'surprise'])
+                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'next-question', 'surprise'])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                     self.assertTrue(p.parts('bluesky')[-1]['text'].endswith('https://theeconomicnode.com/research/s/'), p.id)

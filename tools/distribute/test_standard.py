@@ -1,0 +1,45 @@
+"""The posting standard of December 18, 2026 (PLAYBOOK 7f): every thread part stands alone; 3 parts and 2 numbers per
+part are defaults (warnings)."""
+import datetime as dt, os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check  # noqa: E402
+
+
+class FakePost:
+    def __init__(self, parts, when=dt.datetime(2026, 12, 20, 14, 50, tzinfo=dt.timezone.utc), kind='study'):
+        self._parts, self.scheduled, self.kind, self.platforms = parts, when, kind, ['bluesky']
+
+    def parts(self, platform):
+        return [{'text': t} for t in self._parts]
+
+
+class StandardTests(unittest.TestCase):
+    def test_part_pointing_back_fails(self):
+        E, _ = check.check_parts_standalone(FakePost(['Small bitcoin coins move more.', "We'd need evidence from off the chain."]))
+        self.assertEqual(len(E), 1)
+        self.assertIn('part 2', E[0])
+
+    def test_standalone_parts_pass(self):
+        E, W = check.check_parts_standalone(FakePost(['Small bitcoin coins move more than they used to.',
+                                                      'Moves between one owner\'s own wallets count as spending.']))
+        self.assertEqual((E, W), ([], []))
+
+    def test_older_posts_not_checked(self):
+        old = FakePost(['That estimate ranges widely.'], when=dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc))
+        self.assertEqual(check.check_parts_standalone(old), ([], []))
+
+    def test_numbers_and_parts_warn(self):
+        _, W = check.check_parts_standalone(FakePost(['Fees were 36% higher, 79% at the cheap end and 16% at the dear end.',
+                                                      'A.', 'B.', 'C.']))
+        self.assertTrue(any('3 numbers' in w for w in W))
+        self.assertTrue(any('4 parts' in w for w in W))
+
+    def test_years_scope_and_lists_not_counted(self):
+        _, W = check.check_parts_standalone(FakePost(['In 2016–2024, amounts under $100 of 1,000 sats or more:\n'
+                                                      '• cheapest: 79%\n• dearest: 16%\n• middle: 36%']))
+        self.assertEqual(W, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
