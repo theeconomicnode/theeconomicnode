@@ -1,0 +1,65 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
+ "post_sha256": "577919b4a4ae922173ce6690b8607e4327df442d79ce9e167a6743a265c037db",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "42d2f231ac4f74aba173a6eebe37037cdb2ea25079921b70243ce55d32bc9c46",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0556,
+ "usage": {
+  "prompt_tokens": 16723,
+  "completion_tokens": 2218,
+  "total_tokens": 18941,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1643,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until all three versions distinguish the fee per unit of block space from the total fee a transaction pays. The finding of no clear link is supported as an uncertain, separate description of 2025–26, not as a result of the main test.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1, Nostr part 1, and X part 1",
+   "problem": "“Fees in the middle of the market” and “the typical fee” read as total transaction fees. The study measured the typical fee per unit of block space, not the total paid for a transaction. The Bluesky and Nostr openings also leave the market unnamed.",
+   "fix": "Use “the typical Bitcoin fee per unit of block space” at first mention and “that rate” after it."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1 and Nostr part 1",
+   "problem": "“In 2025–26” names both years but leaves out that 24 of the 26 comparisons came from 2025. Readers could give the description more weight for 2026 than the evidence warrants.",
+   "fix": "Add “24 of the 26 comparisons were from 2025.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1",
+   "problem": "“26 comparisons, 24 from 2025” gives the correct count but does not say what was compared.",
+   "fix": "Use “26 comparisons of one two-week period with the next, 24 from 2025.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky part 1, Nostr part 1, and X part 1, closing caveat",
+   "problem": "“Not counted as evidence either way” does not say what the result was kept separate from. X says “reported separately,” but none of the versions names the main test.",
+   "fix": "Use “The result is uncertain. We report these years separately from the 2016–2024 test.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
