@@ -1,0 +1,136 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "de",
+ "translation_sha256": "5fa29f8f3a223cb3af45ef5abad27048cf60d43849368872d5b49bf24890f291",
+ "source_sha256": "8777a0c0557176fcd268f1ce31aad79503ac2dcbf2a218ecd32d929fb3387cf2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37625,
+ "tokens_in": 9193,
+ "tokens_out": 4164,
+ "cost_usd": 0.03,
+ "usage": {
+  "prompt_tokens": 9193,
+  "completion_tokens": 4164,
+  "total_tokens": 13357,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2665,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German drops the requirement that answers stay faithful to the study, obscures the privacy disclosure in two places, and leaves a key condition for the confirmatory label ambiguous.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Über unsere Studien” omits “any,” which tells readers they can choose whichever study they want.",
+   "fix": "Mit einer KI über eine beliebige unserer Studien sprechen"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The description ends at “eigene Entdeckungen” and omits the requirement to keep the AI's answers true to the study.",
+   "fix": "Nutzen Sie eine KI, um sich eine Bitcoin-Studie so erklären zu lassen, wie es für Sie passt, Fragen zu stellen, die Daten der Studie zu erkunden und nach eigenen Entdeckungen zu suchen. Die Antworten sollen dabei dem Inhalt der Studie treu bleiben."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "The repeated heading “über unsere Studien” again omits the reader's choice of any individual study.",
+   "fix": "Mit einer KI über eine beliebige unserer Studien sprechen"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“In Ihren eigenen Worten” suggests using the reader's own wording, rather than tailoring the explanation to the reader. “Die die Seite nicht beantwortet hat” drops “for you,” and “nach eigenen Mustern” can suggest looking for the reader's own patterns rather than looking for patterns independently.",
+   "fix": "Lassen Sie sich die Studie so erklären, wie es für Sie passt, stellen Sie die Fragen, die die Seite für Sie offenlässt, gehen Sie den Daten auf den Grund und suchen Sie selbst nach Mustern."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Über uns gesendet” can mean that information about the publisher is sent. The disclosure says nothing is sent through the publisher as an intermediary.",
+   "fix": "Es wird nichts an uns gesendet, und nichts wird über uns weitergeleitet."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Does anyone price in bitcoin?” is left without the required bracketed German translation for a cited page from The Economic Node.",
+   "fix": "Für <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Setzt jemand Preise in Bitcoin fest?] ist es <a href=\"/research/does-anyone-price-in-bitcoin/ai-context.md\">does-anyone-price-in-bitcoin/ai-context.md</a>."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Einen Link dorthin auf der Seite” can place the link on the study page. The context file contains the link, and the link points to the finding on that page.",
+   "fix": "und einen Link zur entsprechenden Stelle auf der Studienseite."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "In “eine Vorhersage und Entscheidungsregeln, die festgelegt wurden,” the relative clause can apply to the decision rules alone. The English requires both the prediction and the decision rules to be specified before the confirming test is run.",
+   "fix": "<b>Konfirmatorisch</b> bedeutet: Der Befund wurde anhand einer Vorhersage und nach Entscheidungsregeln geprüft. Sowohl die Vorhersage als auch die Entscheidungsregeln wurden vor der Durchführung des Bestätigungstests festgelegt."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Beide Schaltflächen kopieren den Prompt auch, wenn das Feld also leer öffnet” can be read as making the copying conditional on the field opening empty. Both buttons copy the prompt regardless; only the instruction to paste it is conditional.",
+   "fix": "Beide Schaltflächen kopieren den Prompt zusätzlich. Falls das Eingabefeld beim Öffnen leer ist, fügen Sie den Prompt ein."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Über uns gesendet” again fails to say clearly that nothing passes through the publisher.",
+   "fix": "Es wird nichts an uns gesendet, und nichts wird über uns weitergeleitet: Die Schaltflächen sind gewöhnliche Links, und das Gespräch findet vollständig in Ihrem Assistenten statt."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Sich daran zu halten” may mean following instructions in the files. “Stay within them” tells the assistant to limit its answers to their contents.",
+   "fix": "Beide funktionieren wie die Kontextdatei: Hängen Sie die Dateien an oder verlinken Sie sie und bitten Sie den Assistenten, seine Antworten auf deren Inhalt zu beschränken."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Widersprechen Sie ihr” reads as a general invitation to disagree rather than an invitation to raise a challenge through the linked channel. The glossary calls this an “Einspruch.”",
+   "fix": "Wenn Sie meinen, die Studie selbst sei falsch, <a href=\"/challenge/\">erheben Sie Einspruch gegen die Studie</a>."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Mit jeder Publikation” can suggest that the note is listed for each publication. The note is listed alongside all the other publications in the register.",
+   "fix": "Zusammen mit allen anderen Publikationen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The citation lacks the required bracketed German translation of its English title and leaves the publication type as “Methods note” instead of the glossary term “Methodennotiz.”",
+   "fix": "The Economic Node (2026). Chat with an AI about any of our studies [Mit einer KI über eine beliebige unserer Studien sprechen]. Methodennotiz. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/"
+  }
+ ],
+ "could_not_verify": [
+  "The script and the example answer referred to in segments 43–46 were not supplied, so their text and the example's sentence-by-sentence attribution could not be checked."
+ ],
+ "responses": {}
+}
