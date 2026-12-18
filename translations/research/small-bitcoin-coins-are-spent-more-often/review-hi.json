@@ -1,440 +1,398 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "hi",
- "translation_sha256": "7e5a0f1913b29555a5ddc9af63cfeb3ec3fa61c9cd1a82265d38afe6ca882717",
+ "translation_sha256": "a85980ee820423291daa29e566464b4b50b4e64e28c80bc6633df70aa59c9bce",
  "source_sha256": "1ca6fb09b8d235c40afbd54be5159a6f49aa76f59c89b1c04baf59dc7eb8b916",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 200651,
- "tokens_in": 39750,
- "tokens_out": 14149,
- "cost_usd": 0.1105,
+ "bytes_sent": 203806,
+ "tokens_in": 40135,
+ "tokens_out": 11777,
+ "cost_usd": 0.099,
  "usage": {
-  "prompt_tokens": 39750,
-  "completion_tokens": 14149,
-  "total_tokens": 53899,
+  "prompt_tokens": 40135,
+  "completion_tokens": 11777,
+  "total_tokens": 51912,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6679,
+   "reasoning_tokens": 6497,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi changes or obscures several publication-critical details: whether spending is measured by coin count or bitcoin value, which comparison determines H3, how much uncertainty remains, and what the validation and corrections established.",
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish more frequent spending of small coins from a lower total amount spent, preserve the uncertainty around the aging result, and state the statistical rules and validation limits unambiguously.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“ज़्यादा खर्च होते हैं” does not say that small coins are spent more often, and “पुराने सिक्कों का हिस्सा” can mean the share of the stock held in older coins rather than the share of the slowdown attributable to them.",
-   "fix": "छोटे बिटकॉइन सिक्के (0.01 BTC से कम) अब 2013-16 में उतनी ही उम्र के सिक्कों की तुलना में ज़्यादा बार खर्च होते हैं। कुल मिलाकर बिटकॉइन कम खर्च होता है; इस गिरावट का कितना हिस्सा सिर्फ़ सिक्कों के पुराने होने से आता है, यह तय नहीं है।"
+   "severity": "major",
+   "segment": 1,
+   "problem": "“ज़्यादा चलते हैं; कुल बिटकॉइन कम चलता है” does not clearly distinguish the frequency of small-coin movement from the total amount of bitcoin moving.",
+   "fix": "छोटे बिटकॉइन सिक्के ज़्यादा बार खर्च होते हैं; कुल मिलाकर कम बिटकॉइन खर्च होता है"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "“समझा देंगे” presents the aging-only estimate as a definite future explanation rather than a counterfactual estimate.",
-   "fix": "<b>आंशिक रूप से इसलिए कि सिक्के पुराने हो गए, पर कितना, यह हम नहीं बता सकते:</b> अगर सिर्फ़ सिक्कों की उम्र बदली होती, तो उससे इस गिरावट का लगभग आधा हिस्सा समझाया जा सकता था, लेकिन अनुमान की सीमा 39% से 96% तक है।"
+   "severity": "major",
+   "segment": 2,
+   "problem": "“छोटे सिक्के” omits “bitcoin,” and “इसमें कितना सिर्फ़ उम्र से, अनसुलझा” leaves the unresolved share of the slowdown grammatically incomplete.",
+   "fix": "छोटे बिटकॉइन सिक्के (0.01 BTC से कम) अब उतनी ही उम्र के सिक्कों की तुलना में ज़्यादा बार खर्च होते हैं जितनी बार वे 2013-16 में खर्च होते थे। कुल मिलाकर कम बिटकॉइन खर्च होता है; इस गिरावट का कितना हिस्सा सिर्फ़ सिक्कों के पुराने होने से समझाया जा सकता है, यह तय नहीं है।"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“नए सिक्के जल्दी खर्च होते हैं” drops the qualifier “tend to” and reads as a general rule.",
-   "fix": "नए सिक्के आम तौर पर जल्दी खर्च होते हैं; पुराने सिक्के कम ही चलते हैं।"
+   "severity": "major",
+   "segment": 4,
+   "problem": "“ज़्यादा चलते हैं; कुल बिटकॉइन कम चलता है” does not clearly distinguish the frequency of small-coin movement from the total amount of bitcoin moving.",
+   "fix": "छोटे बिटकॉइन सिक्के ज़्यादा बार खर्च होते हैं; कुल मिलाकर कम बिटकॉइन खर्च होता है"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 20,
-   "problem": "“उन सिक्कों के दसवें हिस्से के मूल्य” can mean the value of one tenth of the coins by count. The example takes one tenth of the total bitcoin value.",
-   "fix": "उदाहरण के लिए, यदि तिमाही के दौरान उन सिक्कों में रखे कुल बिटकॉइन का दसवाँ हिस्सा खर्च होता है, तो सालाना दर 0.4 है।"
+   "segment": 13,
+   "problem": "“समझा सकते हैं” presents about half as a possible explanation rather than the estimate under the aging-only comparison. The 39%–96% range supplies the uncertainty.",
+   "fix": "<b>आंशिक रूप से इसलिए कि सिक्के पुराने हो गए, पर कितना, यह हम नहीं बता सकते:</b> अगर केवल सिक्कों के पुराने होने का असर देखें, तो उससे खर्च में आई गिरावट का लगभग आधा हिस्सा समझ में आएगा, लेकिन अनुमान की सीमा 39% से 96% है।"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 26,
-   "problem": "“गणना-अवशेष” means a calculation residual and does not identify the plotted measure as based on counting coins rather than weighting them by value.",
-   "fix": "सिक्कों को एक-एक करके गिनने पर मिली खर्च-दर के अवशेष का रेखा चार्ट, सिक्के के आकार के अनुसार, 2014 से 2026: 0.01 BTC से कम के सिक्कों की रेखा 2018 से शून्य से ऊपर है और 2023–25 में लगभग +0.18 पर है; बड़े सिक्कों की रेखाएँ शून्य के पास या उससे नीचे हैं।"
+   "segment": 14,
+   "problem": "“वॉलेटों के बीच की चाल” obscures the disclosure that moving bitcoin between wallets owned by the same person counts as spending.",
+   "fix": "एक ही मालिक के अपने वॉलेटों के बीच बिटकॉइन भेजना भी खर्च माना जाता है।"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 31,
-   "problem": "“गणना-अवशेष” does not distinguish the coin-count residual from a value-based residual.",
-   "fix": "सिक्कों को एक-एक करके गिनने पर मिली खर्च-दर के अवशेष का रेखा चार्ट, सिक्के के आकार के अनुसार, 2014 से 2026: 0.01 BTC से कम के सिक्कों की रेखा 2018 से शून्य से ऊपर है और 2023–25 में लगभग +0.18 पर है; बड़े सिक्कों की रेखाएँ शून्य के पास या उससे नीचे हैं।"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“12 साल के निचले स्तर” does not clearly identify 12 years as the comparison period over which the reported level was the lowest.",
+   "fix": "पिछले 12 साल के सबसे निचले स्तर पर पहुँच गई थी।"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 38,
-   "problem": "“बाकी दो में से बड़े वाले” makes +0.22 a comparison with the physically larger coin class. H3 uses the larger residual of the two other classes, as specified in segment 204.",
-   "fix": "(छोटे सिक्कों की सालाना खर्च-दर का अवशेष बाकी दो आकार-वर्गों के अवशेषों में से अधिक वाले से +0.22 ऊपर था, सीमा +0.14 से +0.33)"
+   "segment": 20,
+   "problem": "“सौ-मिलियनवाँ हिस्सा” is an opaque rendering of the unit conversion.",
+   "fix": "(एक sat एक बिटकॉइन के सौ मिलियन बराबर हिस्सों में से एक है)"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 38,
-   "problem": "“अक्सर” says wallets might consolidate small coins often, not that they might do so more often than before.",
-   "fix": "हो सकता है कि वॉलेट छोटे सिक्कों को पहले से ज़्यादा बार एक साथ जमा कर रहे हों।"
+   "segment": 23,
+   "problem": "“0.01 से 1 BTC से कम के सिक्के” does not clearly state that the middle class includes 0.01 BTC and excludes 1 BTC.",
+   "fix": "कम से कम 0.01 BTC लेकिन 1 BTC से कम मूल्य वाले सिक्के"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“सिक्कों के पास मौजूद सिक्कों के बिटकॉइन” obscures what the percentages are shares of. The denominator is the total bitcoin held in existing coins.",
-   "fix": "इन्हीं वर्षों में सिक्के पुराने हो गए: मौजूदा सिक्कों में रखे कुल बिटकॉइन का लगभग 21% हिस्सा 2016 में चार या उससे ज़्यादा साल पुराने सिक्कों में था; 2025 में यह हिस्सा 39% था।"
+   "severity": "major",
+   "segment": 26,
+   "problem": "“सिक्कों को एक-एक करके गिनने पर मिले अवशेष” makes the plotted statistic sound like a remainder from counting coins, not a difference in the count-based spending rate relative to the reference.",
+   "fix": "2014 से 2026 तक, सिक्के के आकार के अनुसार गिनती-आधारित खर्च-दर का संदर्भ दर से अंतर दिखाने वाला रेखा चार्ट: 0.01 BTC से कम के सिक्कों का अंतर 2018 से शून्य से ऊपर है और 2023–25 में लगभग +0.18 है; बड़े सिक्कों का अंतर शून्य के पास या उससे नीचे है।"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 63,
-   "problem": "“उन सिक्कों के हिस्से के रूप में” leaves the denominator unclear and can be read as a fraction of the number of coins. The chart uses the bitcoin value held in those coins.",
-   "fix": "मौजूदा सिक्कों में रखे कुल बिटकॉइन का हर साल खर्च होने वाला हिस्सा, 2012 से 2026"
+   "severity": "major",
+   "segment": 31,
+   "problem": "“सिक्कों को एक-एक करके गिनने पर मिले अवशेष” makes the plotted statistic sound like a remainder from counting coins, not a difference in the count-based spending rate relative to the reference.",
+   "fix": "2014 से 2026 तक, सिक्के के आकार के अनुसार गिनती-आधारित खर्च-दर का संदर्भ दर से अंतर दिखाने वाला रेखा चार्ट: 0.01 BTC से कम के सिक्कों का अंतर 2018 से शून्य से ऊपर है और 2023–25 में लगभग +0.18 है; बड़े सिक्कों का अंतर शून्य के पास या उससे नीचे है।"
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 82,
-   "problem": "“उन सिक्कों के हिस्से के रूप में” does not identify the denominator as bitcoin value. “पहले तीन महीने” and “पहले छह महीने” also leave it unclear that the rows use coin-age bands, not calendar periods.",
-   "fix": "डॉट चार्ट: 2016–17 से 2023–25 तक की गिरावट का वह हिस्सा जो सिर्फ़ सिक्कों के पुराने होने से समझाया जाता है, परीक्षण चलाने के 27 तरीकों में। गिरावट उस सालाना हिस्से में है जो मौजूदा सिक्कों में रखे कुल बिटकॉइन में से खर्च हुआ। उम्र के समूहन के अनुसार तीन पंक्तियाँ: तीन महीने से कम उम्र के सिक्कों को अलग समूह में रखने पर 53–60%, छह महीने से कम उम्र के सिक्कों को अलग समूह में रखने पर 47–51%, और एक साल से कम उम्र के सभी सिक्कों को एक साथ रखने पर 37–43%। आधे की सीमा डैश वाली रेखा से दिखाई गई है।"
+   "segment": 38,
+   "problem": "“अपनी उम्र से अनुमानित दर” omits “alone” from the baseline for the 0.05-per-year test condition.",
+   "fix": "परीक्षण में यह भी ज़रूरी था कि सभी आकारों के सिक्कों को एक साथ लेकर, हर सिक्के को अलग गिनने पर, उनकी खर्च-दर केवल उनकी उम्र के आधार पर अनुमानित दर से प्रति सिक्का सालाना कम से कम 0.05 अधिक हो।"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 88,
-   "problem": "“उन सिक्कों के हिस्से के रूप में” obscures the value denominator, and the first three or six months are not explicitly identified as the ages of the coins being grouped.",
-   "fix": "डॉट चार्ट: 2016–17 से 2023–25 तक की गिरावट का वह हिस्सा जो सिर्फ़ सिक्कों के पुराने होने से समझाया जाता है, परीक्षण चलाने के 27 तरीकों में। गिरावट उस सालाना हिस्से में है जो मौजूदा सिक्कों में रखे कुल बिटकॉइन में से खर्च हुआ। उम्र के समूहन के अनुसार तीन पंक्तियाँ: तीन महीने से कम उम्र के सिक्कों को अलग समूह में रखने पर 53–60%, छह महीने से कम उम्र के सिक्कों को अलग समूह में रखने पर 47–51%, और एक साल से कम उम्र के सभी सिक्कों को एक साथ रखने पर 37–43%। आधे की सीमा डैश वाली रेखा से दिखाई गई है।"
+   "severity": "major",
+   "segment": 52,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "8+ साल 25%"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 94,
-   "problem": "“तीन न्यूनतम सिक्का-आकार, जो मुश्किल से अलग होते हैं” says the minimum sizes themselves barely differ. The estimates barely differ when that threshold is changed, as segment 185 explains.",
-   "fix": "हर बिंदु एक रन दिखाता है (तीन अलग शुरुआती अवधियाँ और तीन न्यूनतम सिक्का-आकार; न्यूनतम आकार बदलने से नतीजे में बहुत कम फ़र्क़ पड़ता है)।"
+   "segment": 53,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "4–8 साल 14%"
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 104,
-   "problem": "“हर साल खर्च हुए बिटकॉइन का हिस्सा” reads as a breakdown of all spent bitcoin by age. The chart shows what fraction of the bitcoin held in each age group is spent per year.",
-   "fix": "सिक्कों की उम्र के अनुसार उनमें रखे बिटकॉइन का हर साल खर्च होने वाला हिस्सा, तीन अवधियों में (हर ग्रिडलाइन का मान उसके ठीक नीचे वाली ग्रिडलाइन के मान का दस गुना है)"
+   "severity": "major",
+   "segment": 54,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "2–4 साल 11%"
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 124,
-   "problem": "“बताता है” makes the cited research say that most movement is of this kind; the English says it “suggests” this.",
-   "fix": "सिक्कों की आवाजाही का एक्सचेंजों तक पता लगाने वाले शोध से संकेत मिलता है कि ब्लॉकचेन पर ज़्यादातर आवाजाही इसी तरह की है:"
+   "severity": "major",
+   "segment": 55,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "1–2 साल 12%"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 124,
-   "problem": "“बचा हुआ बदला हुआ पैसा” does not identify transaction change and can be read as exchanged money or ordinary cash change.",
-   "fix": "सिक्के भेजने का मतलब किसी को भुगतान करना नहीं है: एक ही मालिक के अपने वॉलेटों के बीच सिक्के भेजना, लेनदेन में भेजने वाले को वापस मिला बिटकॉइन (चेंज), और सिक्कों को एक साथ जमा करना, सब गिने जाते हैं।"
+   "segment": 56,
+   "problem": "“मा.” does not clearly identify the chart label's unit as months.",
+   "fix": "3–12 महीने 23%"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 125,
-   "problem": "“किसी ने उसे कितने समय तक रखा” refers to holding that individual coin. The limitation is that the blockchain does not show how long anyone held bitcoin, even if it shows the age of a particular coin.",
-   "fix": "एक ही मालिक के अपने वॉलेटों के बीच भेजे जाने पर सिक्के की उम्र फिर से शून्य हो जाती है, और ब्लॉकचेन यह नहीं दिखाती कि किसी ने कितने समय तक बिटकॉइन रखा।"
+   "severity": "major",
+   "segment": 57,
+   "problem": "“मा.” does not clearly identify the chart label's unit as months.",
+   "fix": "3 महीने से कम 15%"
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“अनसुलझे आधे पर आ गई” makes it sound as though half the slowdown is itself unresolved. The estimated share attributable to aging fell to about half, and whether it accounted for at least half became unresolved.",
-   "fix": "पहले रन में लगा कि गिरावट का ज़्यादातर हिस्सा सिक्कों के पुराने होने से आया। हर अवधि की शुरुआत में कौन-से सिक्के मौजूद थे, इसकी सटीक गिनती करने पर यह अनुमान घटकर लगभग आधा रह गया, और यह तय नहीं हो सका कि हिस्सा कम से कम आधा था या नहीं।"
+   "severity": "major",
+   "segment": 64,
+   "problem": "“सिर्फ़ उम्र बढ़ने वाला पूर्वानुमान” can sound like a prediction that only age will increase. The line predicts the spending rate using aging as the only change.",
+   "fix": "सिर्फ़ सिक्कों के पुराने होने के आधार पर अनुमानित खर्च-दर 0.79 से घटकर 0.60 हो जाती है"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 136,
-   "problem": "“धारक अपने सिक्कों पर बैठे हैं” translates the idiom “sitting on their coins” literally instead of conveying that holders keep their coins rather than moving or spending them.",
-   "fix": "हमने इस सवाल से शुरुआत की कि क्या बिटकॉइन की कम आवाजाही यह दिखाती है कि धारक अपने सिक्के खर्च करने के बजाय अपने पास रख रहे हैं।"
+   "segment": 69,
+   "problem": "“सिर्फ़ उम्र बढ़ने वाला पूर्वानुमान” can sound like a prediction that only age will increase. The line predicts the spending rate using aging as the only change.",
+   "fix": "सिर्फ़ सिक्कों के पुराने होने के आधार पर अनुमानित खर्च-दर 0.79 से घटकर 0.60 हो जाती है"
   },
   {
    "id": "F20",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“पहले से ज़्यादा खर्च” can refer to a greater amount, and “बदलती हैं कि वे कब चलते हैं” does not express a coherent relationship between fee conditions and timing. The English permits two readings of the fee question.",
-   "fix": "किस तरह के लेनदेन में छोटे सिक्के पहले से ज़्यादा बार खर्च होते हैं, और जब उनकी आवाजाही होती है, तो क्या शुल्क की स्थितियाँ बदलती हैं? If the authors mean that fees affect timing, use “और क्या शुल्क की स्थितियाँ इस बात पर असर डालती हैं कि छोटे सिक्के कब खर्च होते हैं?” for the second clause instead."
+   "severity": "critical",
+   "segment": 99,
+   "problem": "“इससे सुस्ती बड़ी और पुराने होते सिक्कों के कारण ज़्यादा साफ़ दिखी: लगभग तीन-चौथाई” leaves it unclear what three quarters refers to and whether the first run made the slowdown look larger or actually made it larger.",
+   "fix": "इससे खर्च में आई गिरावट असल से बड़ी दिखी, और सिक्कों के पुराने होने का असर भी ज़्यादा साफ़ दिखा: ऐसा लगा कि गिरावट का लगभग तीन-चौथाई हिस्सा इसी वजह से था।"
   },
   {
    "id": "F21",
    "severity": "critical",
-   "segment": 143,
-   "problem": "“पहले से कम” weakens “less than ever” from an all-time comparison to an unspecified comparison with the past.",
-   "fix": "जब आप पढ़ें कि बिटकॉइन की आवाजाही अब तक के सबसे निचले स्तर पर है, तो पूछिए कि क्या सिक्के बस पुराने हो गए हैं।"
+   "segment": 100,
+   "problem": "In “352,633 बिटकॉइन ऐसे शामिल थे जो अब मौजूद नहीं थे, जो अब तक बने कुल बिटकॉइन से भी ज़्यादा है,” the comparison reads as if the 352,633 BTC alone exceeded all bitcoin created. The technical account identifies the inflated stock total as what exceeded issuance.",
+   "fix": "इसलिए 2010 से आगे के हर कुल योग में 352,633 ऐसे बिटकॉइन शामिल थे जो अब मौजूद नहीं थे। इस वजह से हर कुल योग अब तक बनाए गए सारे बिटकॉइन की राशि से भी ज़्यादा था।"
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 146,
-   "problem": "“unspent transaction output” leaves the technical definition in English instead of using the fixed Hindi terms for transaction and output. The same term is translated in segment 19.",
-   "fix": "(तकनीकी रूप से, ऐसा लेनदेन आउटपुट जो अभी खर्च नहीं हुआ है)"
+   "segment": 114,
+   "problem": "“मा.” does not clearly identify the chart label's unit as months.",
+   "fix": "3 महीने से कम"
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 159,
-   "problem": "The cited study title is left in English without the required Hindi title in square brackets.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [बड़े बिटकॉइन सिक्कों की आवाजाही तेज़ है, लेकिन अंतर घटा है]"
+   "segment": 115,
+   "problem": "“मा.” does not clearly identify the chart label's unit as months.",
+   "fix": "3–12 महीने"
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 163,
-   "problem": "The cited study title is again missing its required Hindi translation in square brackets.",
-   "fix": "<span class=\"muted\"><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [बड़े बिटकॉइन सिक्कों की आवाजाही तेज़ है, लेकिन अंतर घटा है] के साथ।</span>"
+   "segment": 116,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "1–2 साल"
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 167,
-   "problem": "“हमारे काम के तरीके से नए हैं?” is a literal rendering of “new to” and does not naturally ask whether the reader is unfamiliar with the research process.",
-   "fix": "<b>क्या हमारे काम करने का तरीका आपके लिए नया है?</b>"
+   "segment": 117,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "2–4 साल"
   },
   {
    "id": "F26",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "In the formula, “÷ वह मूल्य” can refer to the immediately preceding value spent. The denominator is the total value of the outputs that existed at the start of the quarter.",
-   "fix": "मौजूदा स्टॉक का तिमाही खर्च-वेग आयु-वर्ग के अनुसार निकाला जाता है: 4 × (तिमाही की शुरुआत में मौजूद आउटपुट से उस तिमाही में खर्च हुआ मूल्य) ÷ (तिमाही की शुरुआत में मौजूद उन आउटपुट का कुल मूल्य)।"
+   "severity": "major",
+   "segment": 118,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "4–8 साल"
   },
   {
    "id": "F27",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "“352,633 BTC शामिल है जो पहले ही खर्च हो चुका है और जो निर्धारित जारी-करण से ज़्यादा है” assigns both properties to 352,633 BTC. This sentence says the published stock total exceeds scheduled issuance.",
-   "fix": "संस्करण 2.1: फ़्रीज़ किए गए लोडर ने 2009 में हुए खर्च कभी नहीं घटाए, इसलिए 2010 से हर प्रकाशित स्टॉक में पहले ही खर्च हो चुके 352,633 BTC शामिल हैं, और स्टॉक का कुल योग निर्धारित निर्गम से ज़्यादा है।"
+   "severity": "major",
+   "segment": 119,
+   "problem": "“व.” does not clearly identify the chart label's unit as years.",
+   "fix": "8+ साल"
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "“पैमाने की निचली सीमा ≥ 0.5” attaches the lower bound to the threshold itself. H1's rule compares the lower bound of the estimated interval with the 0.5 threshold.",
-   "fix": "H1 हिस्सा 0.54 (95% तिमाही-ब्लॉक बूटस्ट्रैप अंतराल 0.39–0.96; समर्थन की शर्त: अंतराल की निचली सीमा ≥ 0.5), अनसुलझा"
+   "severity": "major",
+   "segment": 124,
+   "problem": "“सिक्कों को एक साथ जमा करना” can mean saving or depositing coins. Here it is the consolidation of coins that counts as movement without necessarily being a payment.",
+   "fix": "और कई सिक्कों को मिलाकर एक करना, सब गिने जाते हैं।"
   },
   {
    "id": "F29",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "“F देर ÷ शुरुआत” does not identify the numerator and denominator as F in the late and early comparison windows.",
-   "fix": "H2: बाद की अवधि का F ÷ शुरुआती अवधि का F = 0.82 (0.68–0.99; निर्णय-सीमा 0.75), अनसुलझा (v1 0.85, समर्थित); 2020–22 के मुकाबले 0.97।"
+   "severity": "major",
+   "segment": 131,
+   "problem": "“पुराने सिक्के नए दिखते हैं” can suggest new issuance. The point is that an internal move makes the coins appear younger in the age measure.",
+   "fix": "जब कोई बड़ा कस्टोडियन अपने ही सिक्के स्थानांतरित करता है, तो पुराने सिक्के कम उम्र के दिखते हैं।"
   },
   {
    "id": "F30",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "“गणना-अवशेष” does not identify the measure as count-based, and “बाकी आकारों में बड़े वाले से अंतर” makes the +0.22 gap a comparison with the larger size class rather than the larger residual.",
-   "fix": "H3: आउटपुट को एक-एक करके गिनने पर मिली खर्च-दर का अवशेष, 2023–25: +0.13 (+0.05 से +0.21); 0.01 BTC से कम के आउटपुट का अवशेष +0.18, और बाकी आकार-वर्गों के अवशेषों में से अधिक वाले से अंतर +0.22 (+0.14 से +0.33), समर्थित (दोनों शर्तें पास), मामूली अंतर से:"
+   "severity": "major",
+   "segment": 134,
+   "problem": "“लोग ज़्यादा बचा या रोक रहे हैं” can read as people blocking bitcoin movement. The English reports an interpretation about saving or holding bitcoin.",
+   "fix": "जब कम बिटकॉइन की आवाजाही होती है, तो अक्सर इसका मतलब यह निकाला जाता है कि लोग ज़्यादा बचत कर रहे हैं या ज़्यादा बिटकॉइन अपने पास रख रहे हैं।"
   },
   {
    "id": "F31",
-   "severity": "major",
-   "segment": 180,
-   "problem": "“गणना वाला नतीजा” says the calculated result, not the result based on counting outputs rather than weighting by value.",
-   "fix": "पूर्व-निर्धारित नियम के तहत आउटपुट को एक-एक करके गिनने पर मिला नतीजा मामूली अंतर से समर्थित है"
+   "severity": "critical",
+   "segment": 136,
+   "problem": "“यह तय नहीं हो सका कि हिस्सा कम से कम आधा था या नहीं” replaces the unresolved size of the share with the answer to a specific threshold question not stated in this recap.",
+   "fix": "पहले रन के अनुसार गिरावट की मुख्य वजह सिक्कों का पुराना होना था। हर अवधि की शुरुआत में ठीक-ठीक गिनने पर कि कौन-से सिक्के मौजूद थे, यह अनुमान घटकर लगभग आधा रह गया, लेकिन यह तय नहीं हो सका कि हिस्सा कितना बड़ा था।"
   },
   {
    "id": "F32",
    "severity": "critical",
-   "segment": 180,
-   "problem": "“0.5, 0.75 और +0.05 के पैमानों के विरुद्ध” does not clearly identify those three numbers as the decision thresholds chosen after the exploratory estimates were seen.",
-   "fix": "प्रोटोकॉल में बताया गया है कि लगभग 0.7, 0.85 और +0.18 के अन्वेषणात्मक अनुमान देखने के बाद निर्णय की सीमाएँ 0.5, 0.75 और +0.05 तय की गईं।"
+   "segment": 137,
+   "problem": "“बिटकॉइन के पूरे इतिहास में” claims exhaustive historical coverage. “Across Bitcoin's history” describes a comparison across different points in that history.",
+   "fix": "यह अध्ययन बिटकॉइन के इतिहास में अलग-अलग समय पर समान उम्र के सिक्कों की तुलना करता है।"
   },
   {
    "id": "F33",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "“अवधि ... खींचता है” and “अवधियाँ खींचने” can mean stretching the windows, not drawing bootstrap samples from them.",
-   "fix": "मुख्य कोड उसी रैंडम सीड वाले लूप में 2020–22 की अवधि से भी बूटस्ट्रैप नमूने लेता है (बाहरी समीक्षा-बिंदु 3); केवल तीन निर्दिष्ट अवधियों से नमूने लेने वाली जाँच में v1 के अंतराल 0.01 से कम बदले।"
+   "severity": "major",
+   "segment": 139,
+   "problem": "“क्या शुल्क की स्थितियाँ इस पर असर डालती हैं कि वे कब चलते हैं?” commits to a causal question about fees influencing timing. The English can instead ask whether fee conditions change at the times when the coins move.",
+   "fix": "If the temporal reading is intended: किस तरह के लेनदेन छोटे सिक्कों को पहले से ज़्यादा बार खर्च करते हैं, और क्या इन सिक्कों की आवाजाही के समय शुल्क की स्थितियाँ बदलती हैं?"
   },
   {
    "id": "F34",
    "severity": "major",
-   "segment": 183,
-   "problem": "“ऊँचाई के क्रम” does not name block height. This validation limit concerns the fact that block-header times are not always ordered by block height.",
-   "fix": "तिमाही की सीमाएँ ब्लॉक हेडर में दर्ज समय से तय की गईं; ये समय हमेशा ब्लॉक ऊँचाई के क्रम में नहीं होते।"
+   "segment": 159,
+   "problem": "“हर आकार के स्टॉक के सापेक्ष आकार के अनुसार टर्नओवर” obscures the denominator: turnover for each size class is measured relative to that same class's stock.",
+   "fix": "वह अध्ययन हर आकार-वर्ग का टर्नओवर उसी वर्ग के स्टॉक के सापेक्ष मापता है"
   },
   {
    "id": "F35",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“असल में नौ हैं” says there are really only nine specifications. The English says the 27 specifications are effectively equivalent to nine because the minimum-size choice barely affects the estimates.",
-   "fix": "<b>ग्रिड:</b> न्यूनतम आकार बदलने से नतीजों पर बहुत कम असर पड़ता है, इसलिए 27 विनिर्देश व्यावहारिक रूप से नौ के बराबर हैं; इनसे बिंदु अनुमान मिलते हैं, ये न तो अंतराल पर आधारित परीक्षण हैं, न स्वतंत्र दोहराव।"
+   "severity": "major",
+   "segment": 178,
+   "problem": "“आउटपुट को एक-एक करके गिनने पर मिले अवशेष” describes a remainder obtained by counting, not the count-based spending-rate residual.",
+   "fix": "H3: 2023–25 में आउटपुट की गिनती पर आधारित खर्च-दर का अवशेष +0.13 (+0.05 से +0.21)"
   },
   {
    "id": "F36",
    "severity": "critical",
-   "segment": 189,
-   "problem": "“जैसे वे 2013–16 में थे” can imply that the same outputs are tracked across both periods. “बड़े वाले से अंतर” also makes +0.22 a comparison with the larger size class rather than the larger of the two other residuals.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · अवलोकन · <b>समर्थित</b></span><br>2023–25 में 0.01 BTC से कम के आउटपुट, 2013–16 में उतनी ही उम्र के आउटपुट की तुलना में, साल में +0.18 बार ज़्यादा खर्च हुए (+0.10 से +0.28); बाकी दो आकार-वर्गों के अवशेषों में से अधिक वाले के मुकाबले अंतर +0.22 था (+0.14 से +0.33)।"
+   "segment": 180,
+   "problem": "“अंतराल 25% की सीमा को पार करता है” can mean that the interval exceeds the threshold. The result is unresolved because the interval includes declines on both sides of 25%.",
+   "fix": "स्थिर आयु-मिश्रण पर खर्च-दर लगभग 18% कम है, और अंतराल में 25% से कम और उससे अधिक, दोनों तरह की गिरावट शामिल है"
   },
   {
    "id": "F37",
-   "severity": "critical",
-   "segment": 191,
-   "problem": "“गिरावट के 0.54 (0.39–0.96) का अनुमान” can make these figures read as the size of the velocity decline, not the share of that decline predicted by aging alone.",
-   "fix": "सिर्फ़ सिक्कों की उम्र बढ़ने के आधार पर अनुमान है कि मूल्य-वेग में 2016–17 से 2023–25 तक हुई गिरावट का 0.54 (0.39–0.96) हिस्सा इससे समझाया जा सकता है।"
+   "severity": "major",
+   "segment": 180,
+   "problem": "“पहला रन ... एक सुधार रिकॉर्ड से बदल दिया गया है” can suggest that the original run was modified. The correction supersedes it as the basis for the result; both records are published.",
+   "fix": "बिन-स्टार्ट प्रॉक्सी पर पहला रन अब नतीजे का आधार नहीं है; उसकी जगह सटीक तिमाही-शुरुआत डेटा पर आधारित सुधार रिकॉर्ड इस्तेमाल किया गया है। दोनों प्रकाशित हैं।"
   },
   {
    "id": "F38",
    "severity": "critical",
-   "segment": 192,
-   "problem": "“ठोस गिरावट” can mean a clearly established decline. The two labels concern the magnitude of the decline; whether either label is established is a separate question.",
-   "fix": "न &quot;कोई बड़ी गिरावट नहीं&quot; (कम से कम 0.75) और न &quot;बड़ी गिरावट&quot; स्थापित हुई है।"
+   "segment": 183,
+   "problem": "“2,776 कुंजियाँ अलग हैं” can mean there are 2,776 distinct keys, rather than discrepancies for 2,776 keys. “यह पास नहीं है” can also read as a verdict on the check rather than an explanation of what the field reports.",
+   "fix": "और 2,776 कुंजियों के लिए स्कैन और स्नैपशॉट के नतीजे अलग हैं (स्कैन का <code>validation_ok</code> फ़ील्ड इन अंतरों की गिनती बताता है; यह जाँच में सफल होने का संकेत नहीं है)।"
   },
   {
    "id": "F39",
    "severity": "critical",
-   "segment": 198,
-   "problem": "“निचली 95% सीमा” does not clearly identify the lower endpoint of the 95% interval, and “बिंदु ≥ 0.5” does not identify the robustness criterion as applying to the point estimate.",
-   "fix": "समर्थित यदि 95% अंतराल की निचली सीमा ≥ 0.5; समर्थित नहीं यदि अंतराल की ऊपरी सीमा &lt; 0.5; अन्यथा अनसुलझा। मज़बूत यदि 27 में से कम से कम 18 विनिर्देशों में बिंदु अनुमान ≥ 0.5 हो।"
+   "segment": 204,
+   "problem": "“गिनने पर मिला अवशेष” obscures the rate being tested, and “बड़े अवशेष वाले से” blurs whether the comparator is the larger residual or the size class itself.",
+   "fix": "H3: (a) 2023–25 में आउटपुट की गिनती पर आधारित खर्च-दर का अवशेष ≥ 0.05; (b) &lt; 0.01 BTC वाले आउटपुट का अवशेष, 0.01–1 BTC और 1+ BTC वर्गों के अवशेषों में जो अधिक है, उससे ≥ 0.05 अधिक है।"
   },
   {
    "id": "F40",
    "severity": "critical",
-   "segment": 201,
-   "problem": "“ठोस गिरावट” can convey certainty rather than size. H2's 0.75 rule classifies the magnitude of a decline using the interval bounds.",
-   "fix": "\"कोई बड़ी गिरावट नहीं\" यदि निचली सीमा ≥ 0.75; \"बड़ी गिरावट\" यदि ऊपरी सीमा &lt; 0.75; अन्यथा अनसुलझा"
+   "segment": 215,
+   "problem": "“हमारे सत्यापित कर सके सबसे हाल के पहले वाले ब्लॉक” is grammatically broken and does not clearly say which block supplies the cutoff used to calculate the final quarter's rate.",
+   "fix": "और दर की गणना में इस्तेमाल की गई अवधि अब 11 दिसंबर, 01:44 UTC पर खत्म होती है। यह ब्लॉक 979,718 से पहले के उस सबसे हालिया ब्लॉक का समय है जिसे हम सत्यापित कर सके; ब्लॉक 979,718 उसी दिन बाद में आया"
   },
   {
    "id": "F41",
    "severity": "major",
-   "segment": 202,
-   "problem": "“केवल बिंदु” does not convey that 27/27 refers only to point estimates, not to tests using the intervals.",
-   "fix": "0.82 (0.68–0.99); 27/27 (केवल बिंदु अनुमानों के आधार पर); <b>अनसुलझा</b>"
+   "segment": 223,
+   "problem": "“0.01 से 1 BTC से कम” does not clearly express the inclusive lower bound and exclusive upper bound of the middle size class.",
+   "fix": "<b>आकार-वर्ग (H3):</b> 0.01 BTC से कम; कम से कम 0.01 BTC लेकिन 1 BTC से कम; 1 BTC या ज़्यादा। वर्ग आउटपुट के अपने मूल्य से तय होता है।"
   },
   {
    "id": "F42",
-   "severity": "critical",
-   "segment": 204,
-   "problem": "“गणना-अवशेष” does not specify that condition (a) uses a residual based on counting outputs, not on bitcoin value.",
-   "fix": "H3: (a) 2023–25 में आउटपुट को एक-एक करके गिनने पर मिली खर्च-दर का अवशेष ≥ 0.05;"
+   "severity": "major",
+   "segment": 225,
+   "problem": "“What survives the alternatives” is left untranslated, so the Hindi version does not tell readers what the new table covers.",
+   "fix": "और 2.3 में जोड़ी गई \"वैकल्पिक तरीकों में कौन-से निष्कर्ष टिकते हैं\" तालिका के साथ"
   },
   {
    "id": "F43",
-   "severity": "major",
-   "segment": 207,
-   "problem": "“खिड़की” is a literal translation of “window” that does not identify the time periods indexing the table.",
-   "fix": "अवधि के अनुसार मूल्य-वेग (तिमाही की शुरुआत के सटीक डेटा पर आधारित)"
+   "severity": "critical",
+   "segment": 228,
+   "problem": "“कोई आउटपुट किस तिमाही में आता था” makes the validation limit sound like uncertainty about an output's calendar quarter. The limit concerns whether outputs were correctly included in the stock at the start of a quarter.",
+   "fix": "स्नैपशॉट से की गई जाँच यह स्थापित नहीं करती कि तिमाही की शुरुआत में मौजूद स्टॉक में सही आउटपुट शामिल किए गए थे"
   },
   {
    "id": "F44",
    "severity": "major",
-   "segment": 215,
-   "problem": "“वही अवधियाँ 1.85 और 1.06 पढ़ती हैं” does not clearly say that those numbers are rates for the same periods. “तेज़ी से घूमने वाले आउटपुट” also obscures why those outputs inflated the rate: they were spent soon after creation.",
-   "fix": "पहले रन के प्रॉक्सी से उन्हीं अवधियों की दरें 1.85 और 1.06 थीं: हर तिमाही की शुरुआत के ठीक बाद बने और जल्दी खर्च हो गए आउटपुट को गिनने से प्रॉक्सी ने दरों को लगभग दोगुना कर दिया।"
+   "segment": 230,
+   "problem": "“आंतरिक चालें” suggests tactics rather than internal movements of coins. The English does not ascribe a strategy to the intermediaries.",
+   "fix": "क्योंकि स्टॉक का बड़ा हिस्सा मध्यस्थों के पास है, और उनके आंतरिक स्थानांतरणों से सिक्कों की उम्र बचत से असंबंधित कारणों से या तो फिर शून्य हो जाती है या बनी रहती है।"
   },
   {
    "id": "F45",
-   "severity": "critical",
-   "segment": 221,
-   "problem": "“अगले ज़्यादा युवा वर्ग का हैज़र्ड उधार लेता है (प्राथमिक आधार में 8+ साल)” can make 8+ years sound like the next younger band. It is the band below 0.5% in the primary base, so it takes the next younger band's hazard.",
-   "fix": "आधार स्टॉक के 0.5% से कम हिस्से वाले आयु-वर्ग के लिए उससे ठीक छोटे आयु-वर्ग का हैज़र्ड इस्तेमाल होता है। प्राथमिक आधार अवधि में यह नियम 8+ साल वाले वर्ग पर लागू होता है।"
+   "severity": "major",
+   "segment": 230,
+   "problem": "“योग्य तिमाही-शुरुआत आउटपुट” can read as outputs created at quarter start. The novelty claim is about eligible outputs already present at quarter start.",
+   "fix": "जो काम हमने पढ़े, उनमें से किसी ने भी तिमाही की शुरुआत में मौजूद और पात्रता मानदंड पूरे करने वाले आउटपुट की खर्च-दर में दीर्घकालीन गिरावट पर संदर्भ-आधारित आयु-मानकीकरण लागू नहीं किया"
   },
   {
    "id": "F46",
-   "severity": "major",
-   "segment": 227,
-   "problem": "“तिमाही-शुरुआत की सदस्यता” does not explain what was checked. “सीमा पर पड़ने वाला बिन” also does not say that the bin spanned both sides of the quarter boundary.",
-   "fix": "13 दिसंबर 2026: बाहरी समीक्षा study-16-v1-r1 (17 समीक्षा-बिंदु; बिंदु 11: तिमाही की शुरुआत में कौन-से आउटपुट मौजूद थे)। तिमाही की सीमा के दोनों ओर फैले बिन को हटाकर की गई शुरुआती जाँच में H1 का मान 0.52 हो गया।"
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“बिटकॉइन के पूरे इतिहास में” claims exhaustive historical coverage. The English describes a comparison across different points in Bitcoin's history.",
+   "fix": "यह अध्ययन बिटकॉइन के इतिहास में अलग-अलग समय पर समान उम्र के सिक्कों की तुलना करता है।"
   },
   {
    "id": "F47",
-   "severity": "critical",
-   "segment": 228,
-   "problem": "“जो पहले ही खर्च हो चुके हैं और जो निर्धारित जारी-करण से ज़्यादा है” incorrectly attaches the issuance comparison to the spent bitcoin or outputs. The subject of “exceeds” is each published stock total.",
-   "fix": "इसलिए 2010 से हर प्रकाशित स्टॉक में पहले ही खर्च हो चुके 352,633 BTC (2,887 आउटपुट) शामिल हैं, और स्टॉक का कुल योग निर्धारित निर्गम से ज़्यादा है।"
+   "severity": "major",
+   "segment": 261,
+   "problem": "“मूल्य खर्च-वेग” is unclear as a measure label. It should tell readers that the rate is based on the amount spent, as opposed to the count-based rate in segment 262.",
+   "fix": "<a href=\"/methods/measures/#value-velocity-existing-stock\">मौजूदा स्टॉक की राशि-आधारित खर्च-दर</a> <span class=\"muted\">(संस्करण 1)</span>"
   },
   {
    "id": "F48",
-   "severity": "critical",
-   "segment": 228,
-   "problem": "“तिमाही-सदस्यता स्थापित नहीं करती” does not tell the reader what the snapshot check cannot establish.",
-   "fix": "स्नैपशॉट से की गई जाँच यह साबित नहीं करती कि हर आउटपुट को सही तिमाही में रखा गया था"
+   "severity": "major",
+   "segment": 281,
+   "problem": "“विरोधी विश्वसनीयता समीक्षा” can suggest a review by opponents or a review opposed to credibility. The disclosed method was to challenge the claims to assess their credibility.",
+   "fix": "(एक समीक्षा जिसमें दावों को चुनौती देकर उनकी विश्वसनीयता परखी गई, और एक रेफ़री-शैली की समीक्षा)"
   },
   {
    "id": "F49",
    "severity": "major",
-   "segment": 230,
-   "problem": "“अलग से गणना-नतीजा” does not convey that the study adds a separate result based on counting outputs, distinct from the value-based result.",
-   "fix": "यह अध्ययन उस पद्धति का यह नया उपयोग, आयु-समूहन और तारीख़-निर्धारण के प्रति उसकी संवेदनशीलता, और आउटपुट को एक-एक करके गिनने पर मिला अलग नतीजा पेश करता है।"
+   "segment": 297,
+   "problem": "“उसमें जो शर्तें थीं” suggests formal conditions. The edit moved or retained the qualifications on the finding, not conditions of the test.",
+   "fix": "निष्कर्ष के साथ दी गई सीमाएँ और सावधानियाँ &quot;30 सेकंड में&quot; और लेख में बनी हुई हैं।"
   },
   {
    "id": "F50",
    "severity": "major",
-   "segment": 238,
-   "problem": "“गणना बनाम मूल्य” obscures what was contrasted in the exploration sessions: counting outputs versus measuring by bitcoin value.",
-   "fix": "संस्थापक के साथ अन्वेषण सत्र (1% नमूना, फिर पूरी ब्लॉकचेन; आउटपुट की गिनती बनाम उनका मूल्य; रिटेंशन)"
+   "segment": 301,
+   "problem": "“छोटे सिक्के ज़्यादा चलते हैं, जबकि कुल बिटकॉइन कम चलता है” obscures the frequency-versus-total-amount contrast in the quoted headline.",
+   "fix": "[छोटे सिक्के ज़्यादा बार खर्च होते हैं, जबकि कुल मिलाकर कम बिटकॉइन खर्च होता है]"
   },
   {
    "id": "F51",
-   "severity": "critical",
-   "segment": 245,
-   "problem": "“केवल सीमित रूप में” drops the comparative in the review verdict: the acceptable form had to be narrower than the one reviewed, not merely limited.",
-   "fix": "पूरा (13 दिसंबर 2026): \"केवल अधिक सीमित रूप में\", 17 समीक्षा-बिंदु; जवाब प्रकाशित"
-  },
-  {
-   "id": "F52",
-   "severity": "major",
-   "segment": 262,
-   "problem": "“गणना खर्च-वेग” does not name the basis of this registered measure: counting outputs, in contrast to the value-weighted measure in segment 261.",
-   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">मौजूदा स्टॉक का आउटपुट की गिनती पर आधारित खर्च-वेग</a> <span class=\"muted\">(संस्करण 1)</span>"
-  },
-  {
-   "id": "F53",
-   "severity": "major",
-   "segment": 286,
-   "problem": "“निष्कर्ष या निष्कर्ष” collapses the revision log's distinction between individual research findings and the study's conclusion.",
-   "fix": "नहीं। सिर्फ़ शब्दांकन बदला; न कोई संख्या बदली, न कोई विशिष्ट शोध निष्कर्ष, न समग्र निष्कर्ष।"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 289,
-   "problem": "“352,633 BTC शामिल था ... जो निर्धारित जारी-करण से ज़्यादा था” attaches the issuance comparison to the spent amount. The English says each published stock total exceeded scheduled issuance.",
-   "fix": "इसलिए 2010 से हर प्रकाशित स्टॉक में पहले ही खर्च हो चुके 352,633 BTC शामिल थे, और स्टॉक का कुल योग निर्धारित निर्गम से ज़्यादा था।"
-  },
-  {
-   "id": "F55",
-   "severity": "critical",
-   "segment": 289,
-   "problem": "“सटीक तिमाही-शुरुआत सदस्यता के दावे” obscures the claim withdrawn by this correction: that the scan had determined exactly which outputs existed at each quarter start.",
-   "fix": "पृष्ठ अब इस दावे की जगह सत्यापन की सीमाएँ बताता है कि हर तिमाही की शुरुआत में मौजूद आउटपुट की पहचान सटीक थी"
-  },
-  {
-   "id": "F56",
-   "severity": "major",
-   "segment": 301,
-   "problem": "Both historical headlines are quoted only in English, so a Hindi-only reader cannot tell how the headline changed. The English strings should remain as the historical record, with Hindi translations alongside them.",
-   "fix": "शीर्षक को &quot;Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed&quot; [छोटे बिटकॉइन सिक्के ज़्यादा बार खर्च होते हैं, जबकि मौजूदा बिटकॉइन कम खर्च हो रहा है] से छोटा करके &quot;Small coins move more, while bitcoin as a whole moves less&quot; [छोटे सिक्कों की आवाजाही बढ़ी, जबकि कुल मिलाकर बिटकॉइन की आवाजाही घटी] किया गया"
-  },
-  {
-   "id": "F57",
    "severity": "major",
    "segment": 305,
-   "problem": "“पढ़े गए हर स्रोत में अब यह भी बताया गया है” says the cited publications themselves now explain their relationship to this study. The revision adds that comparison to this page's discussion of each source.",
-   "fix": "इस पृष्ठ पर अब पढ़े गए हर स्रोत के बारे में यह भी बताया गया है कि इस अध्ययन का नतीजा उससे कैसे जुड़ता है (रिलीज़ जाँच 29, शोध सूची में दिखाई गई)।"
+   "problem": "“What survives the alternatives” is left untranslated, and “इस पृष्ठ पर पढ़े गए हर स्रोत” says the sources were read on this page rather than that the page now explains how the result relates to each source the authors read.",
+   "fix": "Use &quot;वैकल्पिक तरीकों में कौन-से निष्कर्ष टिकते हैं&quot; for the table title. Replace the sentence about sources with: अब हर उस स्रोत के लिए जिसे हमने पढ़ा, यह भी बताया गया है कि इस अध्ययन का नतीजा उससे कैसे जुड़ता है (रिलीज़ जाँच 29, शोध सूची में दिखाई गई)।"
   }
  ],
  "could_not_verify": [
-  "Segment 139: the English fee question can ask whether fee conditions change when small coins move or whether fee conditions affect when those coins move. The authors need to confirm the intended reading.",
-  "Segment 193: read literally, the English assigns the move from 0.74 to 0.54 to using bin-start dating instead of exact quarter starts. The correction history in segments 99, 152 and 274 gives the opposite direction. The Hindi follows segment 193's wording; the intended wording needs source confirmation.",
-  "The English header in segment 3 says version 2.2, while segments 225 and 305 identify version 2.3. Segment 181 gives December 9 for block 979,718, while segments 215 and 289 identify December 11 as the corrected end date. The Hindi preserves the respective source labels; no authoritative replacement can be chosen from these segments alone.",
-  "The rendered charts, the referenced “What survives the alternatives” table, and the contents of linked pages, files and archives were not supplied. Only the text, attributes and links provided could be reviewed."
+  "Segment 100: The English does not explicitly name the subject of “more than all the bitcoin ever created.” Segments 178, 228 and 289 support reading it as the inflated stock total, not the 352,633 BTC added in error.",
+  "Segment 139: The English does not settle whether “change when they move” asks about fee conditions at the time of movement or about fees changing the timing of movement. The authors should confirm the intended reading.",
+  "Segment 193: The English says “at the start of their 1,000-block bin instead of exactly at quarter starts” but gives the 0.74-to-0.54 change that the surrounding material attributes to moving from the proxy to the exact method. The Hindi follows the English ordering; the intended direction in this sentence needs confirmation.",
+  "The linked pages, archives, review records, data, code and rendered charts were not provided for independent verification."
  ],
  "responses": {}
 }
