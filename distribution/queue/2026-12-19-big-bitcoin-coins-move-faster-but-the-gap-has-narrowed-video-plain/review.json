@@ -1,84 +1,75 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
- "post_sha256": "1f3c0408436881a3147b1a6b14104376a33a917374fd087a175fd7eddc9a4a61",
+ "post_sha256": "3c60f2ab3a8f546115cf84e8d91d0ec5723bc2801829adf44edaed1247c7bbb3",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
+ "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0477,
+ "cost_usd": 0.0579,
  "usage": {
-  "prompt_tokens": 21685,
-  "completion_tokens": 5204,
-  "total_tokens": 26889,
+  "prompt_tokens": 24240,
+  "completion_tokens": 6728,
+  "total_tokens": 30968,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
+   "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3481,
+   "reasoning_tokens": 5345,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The title and headline finding are supported, with no publication blocker in the supplied post text. Give the written versions a dated numerical result, and verify that the video itself retains the own-wallet caveat and chart credits.",
+ "verdict": "No publication blocker. The research claims are supported; make the title’s comparison explicit and distinguish the estimate across all sizes from the direct comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1, X part 1 and YouTube description",
-   "problem": "“Bitcoin held in large coins … is spent far more often … but the gap has narrowed sharply since 2014–19” follows the published summary, but gives neither the measured size groups nor a numerical result. “Since 2014–19” also leaves the end of the comparison unstated; the 2026 check did not establish that the whole size pattern persisted.",
-   "fix": "Use the published comparison: “Over 2014–2025, bitcoin in coins (separate pieces of bitcoin) of 100 BTC or more was spent about 39 times as often, for the amount held, as in coins of 1,000–10,000 sats. The gap narrowed sharply in 2023–25.” Keep the own-wallet caveat."
+   "rule": 10,
+   "where": "YouTube description, second paragraph",
+   "problem": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” is supported, but it is easy to read as a direct comparison of the two sizes shown in the charts. That comparison puts 2020–22 above 2014–19, not below it. Both comparisons show a much smaller gap in 2023–25.",
+   "fix": "Call it “the gap estimated from all eight sizes.” Add: “Comparing only the smallest and largest sizes gives about 66, 115 and 9 times. Either way, 2023–25 is far smaller.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Video title card and narration",
-   "problem": "The title card quoted in the alt text says bitcoin in large coins “is spent far more often,” but the supplied video description does not establish that the on-screen text or narration explains that this is coin movement, not necessarily money changing hands. The written platform descriptions carry the caveat; check that it also travels with the video.",
-   "fix": "If the caveat is absent from the video, put it beside the finding on screen and in the narration: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video title",
+   "problem": "“More moved per BTC held in big pieces. The gap fell” leaves the reader to supply what “more” is compared with and what “the gap” refers to.",
+   "fix": "Name both sides and keep the measure: “Bitcoin: Big vs. small pieces: How much moves per BTC held?”"
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "minor",
    "rule": 5,
-   "where": "Video charts",
-   "problem": "“3 charts from the study, each with its published caption” does not establish that the study's source credit is visible on each chart. No credit appears in the supplied chart descriptions.",
-   "fix": "Retain the credit on all 3 charts: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+   "where": "Video alt, heatmap description",
+   "problem": "“From 2020 the middle sizes … fade while the smallest sizes darken slightly” matches the study’s stored alt text, but can make the smallest sizes’ sustained pickup sound earlier than it was. The published chart commentary places the shift after 2022.",
+   "fix": "Use the published chart caption’s timing: “After 2022, the middle sizes slowed and the smallest sped up a little.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt, slope chart",
-   "problem": "“Slope chart of turnover by coin size across three eras” leaves the dates and per-year unit implicit, and the description cuts off at “The lines converg,” losing the chart's takeaway.",
-   "fix": "Restore the caption and spell out the periods: “How many times a year each coin size was spent, for the amount held, in 2014–19, 2020–22 and 2023–25. Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video alt, heatmap description",
+   "problem": "“Annualised” uses UK spelling.",
+   "fix": "Use “shown at a yearly rate.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description",
-   "problem": "“Spending includes moves between one owner's own wallets” is repeated in the next paragraph. The description could use that space to say what the result means before giving the caveat once.",
-   "fix": "Replace the first own-wallet sentence with “Coin size alone can't be used to tell working balances from savings.” Keep the “What it does not show” paragraph."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation. The promise line is fixed.",
-   "fix": "Set the promise on its own as “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "Bluesky, X and YouTube, after the numerical evidence",
+   "problem": "The copy goes from “moved about 39 times as often” to “This is about coins, not people,” without stating the study’s practical takeaway about the changing gap.",
+   "fix": "Before the caveat, add: “A pattern from one period may not hold in the next.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video and narration include the distinction between coin movement and money changing hands, and whether all 3 charts visibly retain their complete captions, units, dates and source credits.",
-  "Whether the video itself is licensed CC BY 4.0; the supplied study specifies CC0 for its data and MIT for its code, not a licence for the video."
+  "Whether the rendered video displays each chart’s published caption and source credit and whether the AI narration matches the on-screen words; the video itself was not supplied."
  ],
  "responses": {}
 }
