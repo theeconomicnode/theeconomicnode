@@ -33,7 +33,9 @@
     "zenodo_community": null
   },
   "newsletter": {
-    "buttondown_username": "theeconomicnode"
+    "buttondown_username": "theeconomicnode",
+    "welcome_email": true,
+    "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
   "podcast": {
@@ -117,7 +119,13 @@
       "How Bitcoin functions as money",
       "The economics of Bitcoin transactions",
       "Understanding what the blockchain reveals"
-    ]
+    ],
+    "short": {
+      "_note": "Short name for each big question, shown on the topic filter of /reading-paths/ (founder, December 17, 2026: design B). Keep each clear on its own and at most 24 characters; headings keep the full question.",
+      "How Bitcoin functions as money": "Money",
+      "The economics of Bitcoin transactions": "Transactions",
+      "Understanding what the blockchain reveals": "What the chain shows"
+    }
   },
   "research_relations_inverse": {
     "_note": "Label shown on the other study's page when only one side declares the relation (built automatically; build.py --check lists such one-way links).",
