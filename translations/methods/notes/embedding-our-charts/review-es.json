@@ -1,0 +1,56 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "es",
+ "translation_sha256": "43f2a1f847d772fa12765bfc4f88f4bdf7fc2ebbea97d638b78afc253a653ee3",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31825,
+ "tokens_in": 7802,
+ "tokens_out": 2832,
+ "cost_usd": 0.022,
+ "usage": {
+  "prompt_tokens": 7802,
+  "completion_tokens": 2832,
+  "total_tokens": 10634,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2423,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should distinguish a decline in how often bitcoin-round amounts occur from a decline in the amounts themselves, and make the print-size comparison unambiguous.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 26,
+   "problem": "In “impresa con seis pulgadas de ancho, tienen más o menos el tamaño del texto normal,” “impresa” refers to the image but “tienen” refers to the credit lines. The abrupt subject change obscures what is six inches wide, and “texto normal” loses the specific comparison with body text.",
+   "fix": "La imagen resultante mide 1200 por 1376 píxeles y muestra el gráfico principal de ese estudio, con las tres líneas de crédito completas en la parte inferior. Si la imagen se imprime con seis pulgadas de ancho, la letra de esas líneas queda aproximadamente del tamaño habitual de la letra del cuerpo del texto."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Los importes redondos en bitcoin disminuyen” reads as a decline in the size of those amounts, rather than in how often they occur. The English shorthand does not specify whether the chart measures a count or a share.",
+   "fix": "El gráfico principal del estudio muestra que los importes redondos en bitcoin son cada vez menos frecuentes"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the main chart measures a count or a share of outputs with bitcoin-round amounts; the chart and its axis labels were not supplied.",
+  "The labels displayed in the live interface, the credit band, and the HTML and Markdown examples referred to in the text were not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: the sentence is a faithful rendering of the English; nuance only",
+  "F2": "rejected: 'importes redondos ... disminuyen' mirrors the English 'bitcoin-round amounts falling' without specifying count or share, as the English does; reviewer itself concedes the English is unspecified"
+ }
+}
