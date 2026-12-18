@@ -1,331 +1,331 @@
 {
-  "lang": "de",
-  "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-  "segments": [
-    {
-      "kind": "title",
-      "en": "Check whether a Bitcoin question can be answered from the blockchain",
-      "tr": "Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?"
-    },
-    {
-      "kind": "description",
-      "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
-      "tr": "Eine Vierer-Karte dazu, was Bitcoins öffentliches Register beantworten kann und was nicht, wie wir sie nutzen und wie Sie sie auf On-Chain-Aussagen anwenden."
-    },
-    {
-      "kind": "text",
-      "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
-      "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> <span class=\"muted\">13. Dezember 2026</span>"
-    },
-    {
-      "kind": "text",
-      "en": "Check whether a Bitcoin question can be answered from the blockchain",
-      "tr": "Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?"
-    },
-    {
-      "kind": "text",
-      "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-      "tr": "\"On-Chain-Daten zeigen\" gehört zu den häufigsten Formulierungen in Texten über Bitcoin und zu den am seltensten überprüften. Manche Fragen lassen sich tatsächlich aus Bitcoins öffentlichem Register beantworten. Andere sehen nur so aus. Bevor wir eine Studie entwerfen, ordnen wir ihre Frage einer von vier Arten von Grenzen zu, die wir die Beobachtbarkeitsgrenze nennen. Diese Notiz stellt die vier Arten mit Beispielen aus unseren veröffentlichten Studien vor, damit Sie jede Aussage auf dieselbe Weise einordnen können."
-    },
-    {
-      "kind": "attr",
-      "en": "Publication type",
-      "tr": "Publikationstyp"
-    },
-    {
-      "kind": "text",
-      "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-      "tr": "<b>Methodennotiz: eine methodische Erläuterung, kein empirischer Befund.</b> Sie erklärt, wie wir arbeiten. Sie berichtet kein Ergebnis, hat keinen Ergebnistyp und zählt nicht als Studie."
-    },
-    {
-      "kind": "text",
-      "en": "The four kinds of limit",
-      "tr": "Die vier Arten von Grenzen"
-    },
-    {
-      "kind": "text",
-      "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
-      "tr": "Die Blockchain ist die vollständige, öffentliche Liste aller jemals bestätigten Bitcoin-Transaktionen. Ein Full Node ist ein Computer, der die Transaktionen und Blöcke von Bitcoin anhand der Regeln des Netzwerks prüft; einige Full Nodes, darunter unser eigener, halten außerdem eine vollständige Kopie der Blockchain vor. Jede Transaktion erzeugt <b>Outputs</b>: Bitcoin-Beträge, die jeweils an eine Ausgabebedingung gebunden sind und die spätere Transaktionen ausgeben können (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">ein Output ist nicht dasselbe wie eine Zahlung</a>). Wenn eine Frage über dieses Register hinausgeht, fällt der Grund in eine von vier Gruppen:"
-    },
-    {
-      "kind": "text",
-      "en": "Kind of limit",
-      "tr": "Art der Grenze"
-    },
-    {
-      "kind": "text",
-      "en": "What it means",
-      "tr": "Was sie bedeutet"
-    },
-    {
-      "kind": "text",
-      "en": "Can it change?",
-      "tr": "Kann sie sich ändern?"
-    },
-    {
-      "kind": "text",
-      "en": "<b>1. Not on the chain at all</b>",
-      "tr": "<b>1. Gar nicht auf der Chain</b>"
-    },
-    {
-      "kind": "text",
-      "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
-      "tr": "Die Information wurde nie in die Blockchain geschrieben und lässt sich daher nicht allein aus Blockchain-Daten wiederherstellen."
-    },
-    {
-      "kind": "text",
-      "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
-      "tr": "Nicht aus der Chain. Externe Quellen können Belege liefern, aber sie mit bestimmter On-Chain-Aktivität zu verknüpfen, braucht unabhängige Stützung und ist möglicherweise nicht möglich."
-    },
-    {
-      "kind": "text",
-      "en": "<b>2. On the chain, but not in our data yet</b>",
-      "tr": "<b>2. Auf der Chain, aber noch nicht in unseren Daten</b>"
-    },
-    {
-      "kind": "text",
-      "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
-      "tr": "Die Antwort lässt sich aus dem vollständigen Register rekonstruieren, aber die von uns extrahierten Daten enthalten sie nicht."
-    },
-    {
-      "kind": "text",
-      "en": "Yes, with a new scan of the chain.",
-      "tr": "Ja, mit einem neuen Scan der Chain."
-    },
-    {
-      "kind": "text",
-      "en": "<b>3. Needs data from outside the chain</b>",
-      "tr": "<b>3. Braucht Daten von außerhalb der Chain</b>"
-    },
-    {
-      "kind": "text",
-      "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
-      "tr": "Die Chain enthält die Hälfte der Antwort; die andere Hälfte, etwa ein Preis, liegt anderswo."
-    },
-    {
-      "kind": "text",
-      "en": "Yes, if a reliable outside source exists and its license allows the use.",
-      "tr": "Ja, wenn eine verlässliche externe Quelle existiert und ihre Lizenz die Nutzung erlaubt."
-    },
-    {
-      "kind": "text",
-      "en": "<b>4. Observable in principle, not measurable reliably now</b>",
-      "tr": "<b>4. Prinzipiell beobachtbar, derzeit nicht zuverlässig messbar</b>"
-    },
-    {
-      "kind": "text",
-      "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
-      "tr": "Die Antwort steckt in den Daten, aber die verfügbaren Werkzeuge können sie nicht von Messfehlern trennen."
-    },
-    {
-      "kind": "text",
-      "en": "Yes, with better measurement.",
-      "tr": "Ja, mit besserer Messung."
-    },
-    {
-      "kind": "text",
-      "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
-      "tr": "Die erste Art ist für Chain-Daten eine Mauer. Die anderen drei sind Lücken, die sich schließen können. Die vier schließen einander nicht aus: Eine Frage kann auf mehrere zugleich treffen, wie die Beispiele am Ende zeigen. Zu wissen, auf welche eine Frage trifft, entscheidet darüber, ob wir sie untersuchen, neu entwerfen oder beiseitelegen."
-    },
-    {
-      "kind": "text",
-      "en": "1. Not on the chain at all",
-      "tr": "1. Gar nicht auf der Chain"
-    },
-    {
-      "kind": "text",
-      "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
-      "tr": "Eine Transaktion hält Beträge und Ausgabebedingungen fest. Sie hält nicht fest, wer sie gesendet hat, warum, von wo oder was den Besitzer wechselte. Fragen zu Personen, Ländern und Absichten liegen daher außerhalb des Registers. Wie viele Menschen Bitcoin nutzen, aus welchem Land eine Zahlung kam und warum ein Coin bewegt wurde, gehören alle zu dieser Art."
-    },
-    {
-      "kind": "text",
-      "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-      "tr": "Manche dieser Grenzen sind leicht zu übersehen, weil eine Chain-Messgröße sie zu beantworten scheint. Das Alter eines Coins, wenn er ausgegeben wird, ist exakt, aber es besagt nicht, wie lange jemand Bitcoin gehalten hat: Werden Coins zwischen den eigenen Wallets verschoben, beginnt das Alter wieder bei null. Unsere Studie <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Kleine Bitcoin-Coins werden häufiger ausgegeben] misst, wie oft vorhandene Coins ausgegeben werden, und sagt ausdrücklich, dass sie nichts über Menschen aussagt. Sie fügt eine zweite Grenze derselben Art hinzu: Verlorene Coins bleiben in der Zählung und sehen genau aus wie sehr alte Coins, die nie ausgegeben werden, und die Chain bietet keine Möglichkeit, sie herauszugreifen."
-    },
-    {
-      "kind": "text",
-      "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
-      "tr": "Externe Belege können hier manchmal etwas ergänzen. Die eigenen Angaben eines börsennotierten Unternehmens können uns zum Beispiel sagen, was es hält. Doch solche Belege mit bestimmter Aktivität auf der Chain zu verknüpfen, braucht unabhängige Stützung, ist möglicherweise nicht möglich und geschieht nie für Privatpersonen oder private Unternehmen."
-    },
-    {
-      "kind": "text",
-      "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
-      "tr": "Was wir tun: Wir benennen die Grenze im Abschnitt \"Was sie nicht zeigt\" der Studie und schätzen nie an ihr vorbei. Eine Frage, die nur jenseits dieser Mauer Sinn ergibt, wird neu entworfen oder beiseitegelegt, bevor irgendwelche Daten untersucht werden."
-    },
-    {
-      "kind": "text",
-      "en": "2. On the chain, but not in our data yet",
-      "tr": "2. Auf der Chain, aber noch nicht in unseren Daten"
-    },
-    {
-      "kind": "text",
-      "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
-      "tr": "Daten aus einem Full Node zu extrahieren dauert, deshalb beginnen wir oft mit einem kleineren Auszug: Tagessummen oder eine Stichprobe von Transaktionen. Manche Antworten überstehen diese Verkleinerung, andere nicht. Eine Stichprobe genügt, um eine Rate zu schätzen, etwa wie oft Coins eines bestimmten Alters ausgegeben werden. Sie genügt nicht, um den vollständigen Bestand an Coins zu einem vergangenen Datum, nach Alter und Größe sortiert, zu rekonstruieren, weil die erzeugten und die ausgegebenen Coins getrennt gezogen werden und die Differenz zwischen beiden zu verrauscht ist, um ihr zu trauen."
-    },
-    {
-      "kind": "text",
-      "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-      "tr": "Diese Studie erkundete mit einer 1-%-Stichprobe und baute dann die gesamte Chain neu auf, um zu Beginn jedes Quartals jeden vorhandenen Coin ab 1.000 sats zu messen. Unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Preist jemand in Bitcoin?] hält eine Lücke fest, die sie nicht schließen konnte: Ein Test auf runde Bitcoin-Beträge, der mit der Höhe des Betrags skaliert, braucht Daten, die der Auszug der Studie nicht enthält; dieser Teil der Frage bleibt daher bis zu einem späteren Scan ungetestet."
-    },
-    {
-      "kind": "text",
-      "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
-      "tr": "Was wir tun: Wir sagen, auf welchem Auszug ein Ergebnis beruht, und planen den Scan, wenn eine Frage mehr braucht, statt die vorhandenen Daten zu überdehnen."
-    },
-    {
-      "kind": "text",
-      "en": "3. Needs data from outside the chain",
-      "tr": "3. Braucht Daten von außerhalb der Chain"
-    },
-    {
-      "kind": "text",
-      "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-      "tr": "Die Chain kennt keine Preise. Jede Frage zu Dollar braucht eine externe Preisreihe. Diese Studie fragt, ob Beträge in Dollar rund sind, und bewertet deshalb jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle; ihre Prüfung an ruhigen Tagen nutzt Tageshoch und Tagestief einer Börse. Beides ist auf der Seite als externe Daten gekennzeichnet, samt ihren Grenzen."
-    },
-    {
-      "kind": "text",
-      "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
-      "tr": "Gebotsverhalten bei Gebühren ist ein weiteres Beispiel. Transaktionen, die auf Bestätigung warten, liegen im <b>Mempool</b> jedes Nodes (sein Speicherpool unbestätigter Transaktionen). Der Mempool eines Nodes ist eine vorübergehende, lokale Sicht, kein vollständiges historisches Register. Gebote, die durch höhere ersetzt wurden, und Transaktionen, die nie bestätigt werden, stehen nicht in der Blockchain; sie nachträglich zu untersuchen, erfordert gesondert archivierte Daten zu früheren wartenden Transaktionen."
-    },
-    {
-      "kind": "text",
-      "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
-      "tr": "Was wir tun: Wir nutzen externe Daten nur, wo sie eine Frage zu Bitcoin wesentlich voranbringen, dokumentieren Quelle und Lizenz und kennzeichnen jede Aussage, die darauf beruht, als <b>externen Datensatz</b> (external dataset), neben <b>Node-Daten</b> (node data) und <b>Proxy</b> (ein indirektes Maß, um Verhalten zu erschließen)."
-    },
-    {
-      "kind": "text",
-      "en": "4. Observable in principle, not measurable reliably now",
-      "tr": "4. Prinzipiell beobachtbar, derzeit nicht zuverlässig messbar"
-    },
-    {
-      "kind": "text",
-      "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-      "tr": "Manchmal steckt die Antwort in den Daten, aber das Messwerkzeug ist zu grob. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Preist jemand in Bitcoin?] ordnet jedem Output den Schlusskurs des Tages zu; eine Zahlung, die als runder Dollarbetrag eingegeben wurde, kann daher übersehen werden, wenn sich der Kurs innerhalb des Tages stark bewegt. An den ruhigsten Tagen 2025 waren 5,5 % der kleinen Outputs in Dollar rund (abzüglich des Zufalls); an den volatilsten Tagen 1,2 %. Ein Teil dieses Unterschieds ist übersehene Erkennung und ein Teil ist andere Aktivität, denn der Anteil in Bitcoin runder Beträge stieg an volatilen Tagen ebenfalls. Mit Tagespreisen lassen sich beide nicht vollständig trennen; Preise je Stunde oder je Block könnten es."
-    },
-    {
-      "kind": "text",
-      "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
-      "tr": "Was wir tun: Wir berichten das Ergebnis mit der anhängenden Unsicherheit, sagen, was eine bessere Messung klären würde, und halten die Frage offen, statt eine Antwort zu verkünden, die die Daten nicht tragen können."
-    },
-    {
-      "kind": "text",
-      "en": "Shown, or only suspected",
-      "tr": "Gezeigt oder nur vermutet"
-    },
-    {
-      "kind": "text",
-      "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
-      "tr": "Eine Grenze kann behauptet oder nachgewiesen werden. Diesen Unterschied behalten wir bei. Manche Grenzen werden mit Daten gezeigt, etwa indem man die Messgröße an synthetischen Daten laufen lässt, deren wahre Antwort bekannt ist, oder indem man eine Stichprobe mit der vollständigen Chain vergleicht. Andere werden nur vermutet, aus der Art, wie die Daten entstehen. Eine vermutete Grenze ist ein Grund, vor dem Vertrauen in eine Messgröße zu testen, kein Grund, eine Frage fallen zu lassen. Wir führen intern eine laufende Aufzeichnung jeder Grenze, auf die wir stoßen, ihrer Art und ob sie gezeigt oder vermutet wurde, und lesen sie, bevor wir eine neue Studie entwerfen."
-    },
-    {
-      "kind": "text",
-      "en": "Try it on a claim",
-      "tr": "Am Beispiel einer Aussage"
-    },
-    {
-      "kind": "text",
-      "en": "The same four questions work on anything that says \"on-chain data shows\":",
-      "tr": "Dieselben vier Fragen funktionieren bei allem, was \"On-Chain-Daten zeigen\" sagt:"
-    },
-    {
-      "kind": "text",
-      "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
-      "tr": "<b>\"Langfristige Halter verkaufen.\"</b> Die Chain zeigt, dass alte Coins ausgegeben werden (beobachtbar). Ob ihre Eigentümer verkaufen oder sie lange hielten, ist die erste Art von Grenze: Ein alter Coin kann zwischen den eigenen Wallets einer Person wandern, ohne dass jemand verkauft, und sein Alter sagt nichts darüber, wie lange jemand ihn besaß."
-    },
-    {
-      "kind": "text",
-      "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
-      "tr": "<b>\"Die Bitcoin-Nutzung wächst in einem bestimmten Land.\"</b> Die Chain kennt keine Länder. Das ist die erste Art; externe Quellen wie Umfragen oder Handelsvolumen können Belege liefern, aber sie mit bestimmten Chain-Einträgen zu verknüpfen, braucht unabhängige Stützung und ist oft nicht möglich."
-    },
-    {
-      "kind": "text",
-      "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
-      "tr": "<b>\"Nutzer gerieten in Panik und zahlten zu viel, um in den nächsten Block zu kommen.\"</b> Die gezahlten Gebühren stehen auf der Chain. Das vorangegangene Bieten braucht archivierte Mempool-Daten (die dritte Art), und die Panik ist eine Absicht (die erste)."
-    },
-    {
-      "kind": "text",
-      "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
-      "tr": "<b>\"Die meisten kleinen Zahlungen werden heute in Dollar bepreist.\"</b> Outputs, die in Dollar rund sind, lassen sich mit externen Preisen messen (die dritte Art), aber Outputs sind keine Zahlungen (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [Wenn eine Transaktion keine Zahlung ist]), und die Erkennung hängt davon ab, wie gut der Preis in diesem Moment bekannt ist (die vierte)."
-    },
-    {
-      "kind": "text",
-      "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
-      "tr": "Eine Aussage kann auch dann nützlich sein, wenn sie eine dieser Linien überschreitet, solange sie sagt, welche Linie sie überschritten hat und was sie dafür angenommen hat."
-    },
-    {
-      "kind": "text",
-      "en": "What this note does not cover",
-      "tr": "Was diese Notiz nicht behandelt"
-    },
-    {
-      "kind": "text",
-      "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
-      "tr": "Sie beschreibt die Arten von Grenzen und wie wir sie nutzen. Sie ist keine vollständige Liste aller Grenzen, berichtet kein Ergebnis und beschreibt nicht die Systeme, auf denen wir die Daten verarbeiten."
-    },
-    {
-      "kind": "text",
-      "en": "About this note",
-      "tr": "Über diese Notiz"
-    },
-    {
-      "kind": "text",
-      "en": "Type",
-      "tr": "Typ"
-    },
-    {
-      "kind": "text",
-      "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
-      "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> Methodische Erläuterung, kein empirischer Befund"
-    },
-    {
-      "kind": "text",
-      "en": "Published",
-      "tr": "Veröffentlicht"
-    },
-    {
-      "kind": "text",
-      "en": "December 13, 2026",
-      "tr": "13. Dezember 2026"
-    },
-    {
-      "kind": "text",
-      "en": "Publisher",
-      "tr": "Herausgeber"
-    },
-    {
-      "kind": "text",
-      "en": "The Economic Node",
-      "tr": "The Economic Node"
-    },
-    {
-      "kind": "text",
-      "en": "License",
-      "tr": "Lizenz"
-    },
-    {
-      "kind": "text",
-      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
-      "tr": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; Code in der Notiz MIT. <a href=\"/licence/\">Einzelheiten</a>"
-    },
-    {
-      "kind": "text",
-      "en": "Index",
-      "tr": "Verzeichnis"
-    },
-    {
-      "kind": "text",
-      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
-      "tr": "Mit jeder Publikation im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
-    },
-    {
-      "kind": "text",
-      "en": "Cite as",
-      "tr": "Zitieren als"
-    },
-    {
-      "kind": "text",
-      "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-      "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?]. Methodennotiz. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
-    }
-  ]
+ "lang": "de",
+ "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?"
+  },
+  {
+   "kind": "description",
+   "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+   "tr": "Vier Kategorien: was Bitcoins Register beantworten kann und was nicht, wie wir sie vor der Studienplanung nutzen und wie Sie sie auf On-Chain-Aussagen anwenden."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> <span class=\"muted\">13. Dezember 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"On-Chain-Daten zeigen\" gehört zu den häufigsten Formulierungen in Texten über Bitcoin und zu den am seltensten überprüften. Manche Fragen lassen sich tatsächlich aus Bitcoins öffentlichem Register beantworten. Andere sehen nur so aus. Bevor wir eine Studie entwerfen, ordnen wir ihre Frage einer von vier Arten von Grenzen zu, die wir die Beobachtbarkeitsgrenze nennen. Diese Notiz stellt die vier Arten mit Beispielen aus unseren veröffentlichten Studien vor, damit Sie jede Aussage auf dieselbe Weise einordnen können."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Publikationstyp"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Methodennotiz: eine methodische Erläuterung, kein empirischer Befund.</b> Sie erklärt, wie wir arbeiten. Sie berichtet kein Ergebnis, hat keinen Ergebnistyp und zählt nicht als Studie."
+  },
+  {
+   "kind": "text",
+   "en": "The four kinds of limit",
+   "tr": "Die vier Arten von Grenzen"
+  },
+  {
+   "kind": "text",
+   "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+   "tr": "Die Blockchain ist die vollständige, öffentliche Liste aller jemals bestätigten Bitcoin-Transaktionen. Ein Full Node ist ein Computer, der die Transaktionen und Blöcke von Bitcoin anhand der Regeln des Netzwerks prüft; einige Full Nodes, darunter unser eigener, halten außerdem eine vollständige Kopie der Blockchain vor. Jede Transaktion erzeugt <b>Outputs</b>: Bitcoin-Beträge, die jeweils an eine Ausgabebedingung gebunden sind und die spätere Transaktionen ausgeben können (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">ein Output ist nicht dasselbe wie eine Zahlung</a>). Wenn eine Frage über dieses Register hinausgeht, fällt der Grund in eine von vier Gruppen:"
+  },
+  {
+   "kind": "text",
+   "en": "Kind of limit",
+   "tr": "Art der Grenze"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Was sie bedeutet"
+  },
+  {
+   "kind": "text",
+   "en": "Can it change?",
+   "tr": "Kann sie sich ändern?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>1. Not on the chain at all</b>",
+   "tr": "<b>1. Gar nicht auf der Chain</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+   "tr": "Die Information wurde nie in die Blockchain geschrieben und lässt sich daher nicht allein aus Blockchain-Daten wiederherstellen."
+  },
+  {
+   "kind": "text",
+   "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+   "tr": "Nicht aus der Chain. Externe Quellen können Belege liefern, aber um diese Belege bestimmter On-Chain-Aktivität zuzuordnen, braucht es unabhängige Belege für die Zuordnung, und sie ist möglicherweise nicht möglich."
+  },
+  {
+   "kind": "text",
+   "en": "<b>2. On the chain, but not in our data yet</b>",
+   "tr": "<b>2. Auf der Chain, aber noch nicht in unseren Daten</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+   "tr": "Die Antwort lässt sich aus dem vollständigen Register rekonstruieren, aber die von uns extrahierten Daten enthalten sie nicht."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with a new scan of the chain.",
+   "tr": "Ja, mit einem neuen Scan der Chain."
+  },
+  {
+   "kind": "text",
+   "en": "<b>3. Needs data from outside the chain</b>",
+   "tr": "<b>3. Braucht Daten von außerhalb der Chain</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+   "tr": "Die Chain enthält die Hälfte der Antwort; die andere Hälfte, etwa ein Preis, liegt anderswo."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, if a reliable outside source exists and its license allows the use.",
+   "tr": "Ja, wenn eine verlässliche externe Quelle existiert und ihre Lizenz die Nutzung erlaubt."
+  },
+  {
+   "kind": "text",
+   "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+   "tr": "<b>4. Prinzipiell beobachtbar, derzeit nicht zuverlässig messbar</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+   "tr": "Die Antwort steckt in den Daten, aber die verfügbaren Werkzeuge können sie nicht von Messfehlern trennen."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with better measurement.",
+   "tr": "Ja, mit besserer Messung."
+  },
+  {
+   "kind": "text",
+   "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+   "tr": "Die erste Art ist für Chain-Daten eine Mauer. Die anderen drei sind Lücken, die sich schließen können. Die vier schließen einander nicht aus: Eine Frage kann auf mehrere zugleich treffen, wie die Beispiele am Ende zeigen. Zu wissen, auf welche eine Frage trifft, entscheidet darüber, ob wir sie untersuchen, neu entwerfen oder beiseitelegen."
+  },
+  {
+   "kind": "text",
+   "en": "1. Not on the chain at all",
+   "tr": "1. Gar nicht auf der Chain"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+   "tr": "Eine Transaktion hält Beträge und Ausgabebedingungen fest. Sie hält nicht fest, wer sie gesendet hat, warum, von wo oder was den Besitzer wechselte. Fragen zu Personen, Ländern und Absichten liegen daher außerhalb des Registers. Wie viele Menschen Bitcoin nutzen, aus welchem Land eine Zahlung kam und warum ein Coin bewegt wurde, gehören alle zu dieser Art."
+  },
+  {
+   "kind": "text",
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "Manche dieser Grenzen sind leicht zu übersehen, weil eine Chain-Messgröße die betreffenden Fragen zu beantworten scheint. Das Alter eines Coins, wenn er ausgegeben wird, ist exakt, aber es besagt nicht, wie lange jemand Bitcoin gehalten hat: Werden Coins zwischen den eigenen Wallets verschoben, beginnt das Alter wieder bei null. Unsere Studie <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Kleine Bitcoin-Coins werden häufiger ausgegeben] misst, wie oft vorhandene Coins ausgegeben werden, und sagt ausdrücklich, dass sie nichts über Menschen aussagt. Sie fügt eine zweite Grenze derselben Art hinzu: Verlorene Coins bleiben in der Zählung und sehen genau aus wie sehr alte Coins, die nie ausgegeben werden, und die Chain bietet keine Möglichkeit, sie herauszugreifen."
+  },
+  {
+   "kind": "text",
+   "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+   "tr": "Externe Belege können hier manchmal etwas ergänzen. Die eigenen Angaben eines börsennotierten Unternehmens können uns zum Beispiel sagen, was es hält. Doch solche Belege mit bestimmter Aktivität auf der Chain zu verknüpfen, braucht unabhängige Stützung, ist möglicherweise nicht möglich und wir nehmen sie bei Privatpersonen oder nicht börsennotierten Unternehmen nie vor."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+   "tr": "Was wir tun: Wir benennen die Grenze im Abschnitt \"Was sie nicht zeigt\" der Studie und versuchen nie, sie durch Schätzungen zu umgehen. Eine Frage, die nur jenseits dieser Mauer Sinn ergibt, wird neu entworfen oder beiseitegelegt, bevor irgendwelche Daten untersucht werden."
+  },
+  {
+   "kind": "text",
+   "en": "2. On the chain, but not in our data yet",
+   "tr": "2. Auf der Chain, aber noch nicht in unseren Daten"
+  },
+  {
+   "kind": "text",
+   "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+   "tr": "Daten aus einem Full Node zu extrahieren dauert, deshalb beginnen wir oft mit einem kleineren Auszug: Tagessummen oder eine Stichprobe von Transaktionen. Manche Antworten überstehen diese Verkleinerung, andere nicht. Eine Stichprobe genügt, um eine Rate zu schätzen, etwa wie oft Coins eines bestimmten Alters ausgegeben werden. Sie genügt nicht, um den vollständigen Bestand an Coins zu einem vergangenen Datum, nach Alter und Größe sortiert, zu rekonstruieren, weil die erzeugten und die ausgegebenen Coins getrennt gezogen werden und die Differenz zwischen beiden zu verrauscht ist, um ihr zu trauen."
+  },
+  {
+   "kind": "text",
+   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "Diese Studie erkundete mit einer 1-%-Stichprobe und baute dann die gesamte Chain neu auf, um für den Beginn jedes Quartals jeden zu diesem Zeitpunkt vorhandenen Coin ab 1.000 sats zu messen. Unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?] hält eine Lücke fest, die sie nicht schließen konnte: Ein Test auf runde Bitcoin-Beträge, der mit der Höhe des Betrags skaliert, braucht Daten, die der Auszug der Studie nicht enthält; dieser Teil der Frage bleibt daher bis zu einem späteren Scan ungetestet."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+   "tr": "Was wir tun: Wir sagen, auf welchem Auszug ein Ergebnis beruht, und planen den Scan, wenn eine Frage mehr braucht, statt die vorhandenen Daten zu überdehnen."
+  },
+  {
+   "kind": "text",
+   "en": "3. Needs data from outside the chain",
+   "tr": "3. Braucht Daten von außerhalb der Chain"
+  },
+  {
+   "kind": "text",
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "Die Chain kennt keine Preise. Jede Frage zu Dollar braucht eine externe Preisreihe. Diese Studie fragt, ob Beträge in Dollar rund sind, und bewertet deshalb jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle; ihre Prüfung an ruhigen Tagen nutzt Tageshoch und Tagestief einer Börse. Beides ist auf der Seite als externe Daten gekennzeichnet, samt ihren Grenzen."
+  },
+  {
+   "kind": "text",
+   "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+   "tr": "Gebotsverhalten bei Gebühren ist ein weiteres Beispiel. Transaktionen, die auf Bestätigung warten, liegen im <b>Mempool</b> jedes Nodes (sein Speicherpool unbestätigter Transaktionen). Der Mempool eines Nodes ist eine vorübergehende, lokale Sicht, kein vollständiges historisches Register. Gebote, die durch höhere ersetzt wurden, und Transaktionen, die nie bestätigt werden, stehen nicht in der Blockchain; sie nachträglich zu untersuchen, erfordert gesondert archivierte Daten zu früheren wartenden Transaktionen."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
+   "tr": "Was wir tun: Wir nutzen externe Daten nur, wo sie bei der Beantwortung einer Frage zu Bitcoin wesentlich weiterhelfen, dokumentieren Quelle und Lizenz und kennzeichnen jede Aussage, die darauf beruht, mit der Kennzeichnung <b>externer Datensatz</b> (external dataset), neben den Kennzeichnungen <b>Node-Daten</b> (node data) und <b>Proxy</b> (ein indirektes Maß, um Verhalten zu erschließen)."
+  },
+  {
+   "kind": "text",
+   "en": "4. Observable in principle, not measurable reliably now",
+   "tr": "4. Prinzipiell beobachtbar, derzeit nicht zuverlässig messbar"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "Manchmal steckt die Antwort in den Daten, aber das Messwerkzeug ist zu grob. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?] ordnet jedem Output den Schlusskurs des Tages zu; eine Zahlung, die als runder Dollarbetrag eingegeben wurde, kann daher übersehen werden, wenn sich der Kurs innerhalb des Tages stark bewegt. An den ruhigsten Tagen 2025 waren 5,5 % der kleinen Outputs in Dollar rund (nach Abzug des zufallsbedingt erwarteten Anteils); an den volatilsten Tagen 1,2 %. Ein Teil dieses Unterschieds geht darauf zurück, dass runde Dollarbeträge nicht erkannt wurden, und ein Teil auf Unterschiede in der Aktivität, denn an volatilen Tagen stieg auch der Anteil der Outputs mit in Bitcoin runden Beträgen. Mit Tagespreisen lassen sich beide nicht vollständig trennen; Preise je Stunde oder je Block könnten es."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+   "tr": "Was wir tun: Wir berichten das Ergebnis mit der anhängenden Unsicherheit, benennen, welche bessere Messung die Frage klären würde, und halten die Frage offen, statt eine Antwort zu verkünden, die die Daten nicht tragen können."
+  },
+  {
+   "kind": "text",
+   "en": "Shown, or only suspected",
+   "tr": "Gezeigt oder nur vermutet"
+  },
+  {
+   "kind": "text",
+   "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+   "tr": "Eine Grenze lässt sich argumentativ begründen oder nachweisen. Diesen Unterschied behalten wir bei. Manche Grenzen werden mit Daten gezeigt, etwa indem man die Messgröße auf synthetische Daten anwendet, bei denen die richtige Antwort bekannt ist, oder indem man eine Stichprobe mit der vollständigen Chain vergleicht. Andere werden nur vermutet, aus der Art, wie die Daten entstehen. Eine vermutete Grenze ist ein Grund, vor dem Vertrauen in eine Messgröße zu testen, kein Grund, eine Frage fallen zu lassen. Wir führen intern eine laufende Aufzeichnung jeder Grenze, auf die wir stoßen, ihrer Art und ob sie gezeigt oder vermutet wurde, und lesen sie, bevor wir eine neue Studie entwerfen."
+  },
+  {
+   "kind": "text",
+   "en": "Try it on a claim",
+   "tr": "Probieren Sie es an einer Aussage aus"
+  },
+  {
+   "kind": "text",
+   "en": "The same four questions work on anything that says \"on-chain data shows\":",
+   "tr": "Dieselben vier Fragen funktionieren bei allem, was \"On-Chain-Daten zeigen\" sagt:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+   "tr": "<b>\"Langfristige Halter verkaufen.\"</b> Die Chain zeigt, dass alte Coins ausgegeben werden (beobachtbar). Ob ihre Eigentümer verkaufen oder sie lange hielten, ist die erste Art von Grenze: Ein alter Coin kann zwischen den eigenen Wallets einer Person wandern, ohne dass jemand verkauft, und sein Alter sagt nichts darüber, wie lange jemand ihn besaß."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+   "tr": "<b>\"Die Bitcoin-Nutzung wächst in einem bestimmten Land.\"</b> Die Chain kennt keine Länder. Das ist die erste Art; externe Quellen wie Umfragen oder Handelsvolumen können Belege liefern, aber sie mit bestimmten Chain-Einträgen zu verknüpfen, braucht unabhängige Stützung und ist oft nicht möglich."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+   "tr": "<b>\"Nutzer gerieten in Panik und zahlten zu viel, um in den nächsten Block zu kommen.\"</b> Die gezahlten Gebühren stehen auf der Chain. Um die vorangegangenen Gebote zu untersuchen, braucht man archivierte Mempool-Daten (die dritte Art); ob die Nutzer aus Panik handelten, ist eine Frage nach ihren Beweggründen (die erste)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+   "tr": "<b>\"Die meisten kleinen Zahlungen werden heute in Dollar bepreist.\"</b> Outputs, die in Dollar rund sind, lassen sich mit externen Preisen messen (die dritte Art), aber Outputs sind keine Zahlungen (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [Wenn eine Transaktion keine Zahlung ist]), und die Erkennung hängt davon ab, wie gut der Preis in diesem Moment bekannt ist (die vierte)."
+  },
+  {
+   "kind": "text",
+   "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+   "tr": "Eine Aussage kann auch dann nützlich sein, wenn sie eine dieser Linien überschreitet, solange sie sagt, welche Linie sie überschritten hat und was sie dafür angenommen hat."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Was diese Notiz nicht behandelt"
+  },
+  {
+   "kind": "text",
+   "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+   "tr": "Sie beschreibt die Arten von Grenzen und wie wir sie nutzen. Sie ist keine vollständige Liste aller Grenzen, berichtet kein Ergebnis und beschreibt nicht die Systeme, auf denen wir die Daten verarbeiten."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Über diese Notiz"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Typ"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> Methodische Erläuterung, kein empirischer Befund"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Veröffentlicht"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "13. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Herausgeber"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lizenz"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; Code in der Notiz MIT. <a href=\"/licence/\">Einzelheiten</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Verzeichnis"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Zusammen mit allen anderen Publikationen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Zitieren als"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Bitcoin-Frage prüfen: Antwort aus der Blockchain möglich?]. Methodennotiz. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  }
+ ]
 }
