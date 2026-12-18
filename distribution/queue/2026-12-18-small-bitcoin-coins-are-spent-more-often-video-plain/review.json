@@ -1,6 +1,6 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "f235c6b72441b86b32dd9e6c7c194c129a187b6eefc5f87b02dd801b1ffb33b4",
+ "post_sha256": "e9291e27c46026e2737213a8353b35a4cfd40547bb9e41e111ef51a18a645b65",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,108 +8,76 @@
  "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0993,
+ "cost_usd": 0.0951,
  "usage": {
-  "prompt_tokens": 24796,
-  "completion_tokens": 4967,
-  "total_tokens": 29763,
+  "prompt_tokens": 24868,
+  "completion_tokens": 4540,
+  "total_tokens": 29408,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3474,
+   "reasoning_tokens": 3654,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the copy identifies the 54% estimate as a share of the fall in a yearly spending rate, not in the amount of bitcoin spent. The small-coin finding and the reported figures are supported, but the X and Bluesky threads also need to name the population covered by the test across coin sizes.",
+ "verdict": "No publication-blocking issues. The figures and scope match the study, and the post preserves both the narrow pass for small coins and the unresolved estimate for how much older coins explain.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky and X part 6; YouTube description, paragraph beginning 'We counted bitcoin spent'",
-   "problem": "“54% of the fall in the amount of bitcoin spent” attaches the estimate to an absolute amount. The study estimates 54% of the fall in the yearly rate, measured against the value of the eligible coins already there at the start of each three-month period.",
-   "fix": "Replace “54% of the fall in the amount of bitcoin spent” with “54% of the fall in that yearly rate.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X parts 3–4; YouTube test paragraph",
+   "problem": "“Above what their ages alone would predict” leaves the benchmark implicit. The 0.052 is the low end of the range for 2023–25, compared with 2013–16 spending at the same ages. In the threads, “using groups of four periods instead of two” also leaves it unclear that the change is to how the range was worked out, not to which coins were followed.",
+   "fix": "Name the comparison as “2023–25, compared with coins of the same age in 2013–16.” In the threads, say “Had we worked out the range from runs of four three-month periods instead of two, the small-coin result would have been unsettled.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky and X part 3",
-   "problem": "“Coins of all sizes, counted one by one” presents the test without its population limit. Part 1 defines the small-coin group, but does not say that the test across sizes excludes coins under 1,000 sats and coins created during each three-month period. The YouTube description establishes that scope before stating the test.",
-   "fix": "Replace “coins of all sizes, counted one by one” with “coins of 1,000 sats or more already there at the start of each three-month period, counted one by one.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X part 1",
+   "problem": "“At each three-month start” and “Own-wallet moves” are compressed enough to slow down the opening.",
+   "fix": "Use “at the start of each three-month period” and “Moves between one owner's wallets count as spending.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt, title-card summary and three-line chart description",
-   "problem": "“The amount of bitcoin spent at a yearly rate fell” blurs the distinction between an amount and a share of starting value. Calling 1.01 and 0.64 “corrected totals” repeats the unit problem: the figures are correct, but they are rates, not totals.",
-   "fix": "Use “Bitcoin spent each year from existing coins, as a share of their value, fell from 2016–17 to 2023–25” in the summary, and call 1.01 and 0.64 “corrected yearly rates.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X parts 2–5; YouTube description",
+   "problem": "“The test also required…” introduces the pass criteria before readers get the economic contrast: more small coins were spent at the same age, even as less bitcoin by value moved from the coins already there.",
+   "fix": "Move the paragraph beginning “We counted bitcoin spent over the next three months” ahead of the test details. Keep the narrow-pass caveat with the small-coin finding."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky and X part 6; YouTube description, paragraph beginning 'We counted bitcoin spent'",
-   "problem": "“The range is 39% to 96%, depending on which three-month periods are included” correctly describes the uncertainty in the main estimate, but the estimate also changes when coins are grouped differently by age. The copy already says the answer is unsettled, so the omission does not reverse the conclusion.",
-   "fix": "After the range, add “It also depends on how coins are grouped by age.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description",
+   "problem": "“A coin's age is not how long anyone held bitcoin” appears twice in adjacent paragraphs.",
+   "fix": "Keep it once, under “What it does not show.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and X parts 3–4; YouTube description, paragraph beginning 'The difference'",
-   "problem": "“The low end of the range for coins of all sizes” makes readers wait to learn what varies, and “so it only just passed” points to the choice of periods rather than the small gap between 0.052 and 0.05. In the threads, “using groups of four periods instead of two” also leaves implicit what the groups were used to work out.",
-   "fix": "Say “The range changes depending on which three-month periods are included. Its low end was 0.052, just above the 0.05 bar. Working out the range from runs of four periods instead of two would leave the result unsettled.”"
+   "where": "Video title",
+   "problem": "“Now” is less precise than the title card and can suggest that the tested comparison includes 2026. The comparison ends in 2025; the 2026 figures are descriptive.",
+   "fix": "Use “Bitcoin: Did small pieces move more often at the same age?” Keep the comparison dates in the title-card answer."
   },
   {
    "id": "F6",
    "severity": "minor",
-   "rule": 0,
-   "where": "Video title",
-   "problem": "“Did small pieces of the same age move more often?” does not say whether the comparison is with other pieces or with the same age in an earlier period.",
-   "fix": "Use “Bitcoin: Do small pieces of a given age move more often now?”"
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X part 1",
-   "problem": "“Own-wallet moves count as spending” compresses an important distinction into an awkward label.",
-   "fix": "Use “Moves between one owner's own wallets count as spending.”"
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X threads; YouTube description",
-   "problem": "The copy goes from “passed the bar we set” into the test mechanics before giving readers the economic tension: eligible small pieces moved more often at the same age even as less bitcoin moved relative to the value of the existing coins.",
-   "fix": "Move the sentence comparing about the whole value in 2016–17 with about two thirds in 2023–25 up before the test details. After the evidence, add “A coin's age is not how long anyone held bitcoin.”"
-  },
-  {
-   "id": "F9",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube description, final two research paragraphs",
-   "problem": "“A coin's age is not how long anyone held bitcoin” appears twice in consecutive paragraphs.",
-   "fix": "Keep the sentence once, under “What it does not show.”"
-  },
-  {
-   "id": "F10",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and X, parts 1–7",
-   "problem": "Both versions repeat the same seven parts verbatim, from “In 2023–25, small pieces of bitcoin” through “is not settled.” The Bluesky study link is the only difference.",
-   "fix": "Give one version a different emphasis using the study's existing figures and caveats: lead with the fall from about the whole value to about two thirds, then contrast it with the result for small coins of the same age."
+   "rule": 5,
+   "where": "Video alt, chart descriptions",
+   "problem": "The alt says the charts have “each with its published caption,” but supplies descriptions rather than naming those captions. The second description also says “as a share of those coins,” which is less clear than stating that the share is measured by value, not by coin count.",
+   "fix": "Name the captions “The coins got older” and “Older coins explain part of the slowdown.” Use “as a share of their value” for the second chart."
   }
  ],
  "could_not_verify": [
-  "The rendered video was not supplied. The study verifies the chart descriptions and figures, but not whether the video uses an AI-generated voice, displays the stated captions, credits, units and date ranges, or includes the caveat, study link and sign-off in the spoken or on-screen copy."
+  "The supplied text does not let me check the rendered video: whether the AI-generated voice reads the on-screen words or whether the chart credits, units, dates and captions appear as described."
  ],
  "responses": {}
 }
