@@ -1,18 +1,16 @@
 # Outside review of 2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.05 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.06 (one call shared by 2 posts on the same source).
 
-No publication blocker. The figures and main caveats match the study; make the line-based estimate easier to distinguish from the chart’s measured rates, and check the chart credit before posting.
+No publication blocker. The figures are supported; distinguish the all-size estimate from the rates shown in the dot plot, and check the chart credit.
 
 ## Findings
 
-- **F1** (major, rule 10, Bluesky, Nostr and X, part 2): “Using one line to sum up all eight sizes” signals how the figures were derived, but “bitcoin in the largest coins moved about 54 times as often as in the smallest” can still read as a direct comparison of those two sizes. The chart shows the measured rates, which give different ratios.  
-  Fix: “Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”
-- **F2** (major, rule 5, Bluesky and Nostr, part 2 chart): The supplied chart text says “turnover per year” and gives the dates, but it does not say that the rates are relative to the amount held or show the source credit. The alt text describes the dots; it does not establish what caption and credit readers will see.  
-  Fix: Keep the study’s caption and credit with the chart: “How many times a year each coin size was spent, for the amount held, in three periods” and “Source: The Economic Node.”
-- **F3** (minor, rule 0, X, part 2 image): The “Dot plot of turnover per year” is supplied as an image for a text-only X version.  
-  Fix: Remove the image and its alt text from X. Keep the figures in part 2.
-- **F4** (minor, rule 0, Bluesky, Nostr and X, parts 1 and 4): “Moving coins between one owner's own wallets counts too” comes before the numerical evidence, while the ending goes straight from the evidence to “This is about coins, not people.” The thread does not say what the narrowing changes about how to read the finding.  
-  Fix: Keep the 1,000-sat cutoff with the opening. After the figures, add “A pattern from one period may not hold in the next,” then give the coins-not-people and own-wallet caveats before the study link where applicable.
-- **F5** (note, rule 4, Claim table): The table covers the broad finding and the three line-based estimates, but it does not trace “about 39 times” or the dot-plot rates. Both are supported by the supplied study.  
-  Fix: Cite the study’s H1 result for the 39-times comparison and the approved eras.svg alt text for the plotted rates.
+- **F1** (major, rule 10, Bluesky, Nostr and X part 2): “Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” gives the study’s estimate across all sizes. The adjacent plot shows the rates for the individual sizes. Comparing just the largest and smallest reverses the order of the first two periods, though both comparisons show a much smaller gap in 2023–25.  
+  Fix: Call it “the gap estimated from all eight sizes.” If keeping the plot alongside those figures, add: “Comparing only the smallest and largest sizes gives about 66, 115 and 9 times. Either way, 2023–25 is far smaller.”
+- **F2** (major, rule 5, Bluesky and Nostr part 2 chart and image alt): “Dot plot of turnover per year by coin size” supplies the periods, yearly units and takeaway, but the supplied chart copy does not include a source credit. It also leaves out “for the amount held,” which tells readers what the yearly rates measure.  
+  Fix: Retain “Source: The Economic Node” on the chart or in its caption. Describe the measure in the alt text as “how much bitcoin moved per year, for the amount held in each coin size.”
+- **F3** (minor, rule 0, X part 2 image attachment): The X version includes image alt text beginning “Dot plot of turnover per year,” indicating a chart attachment in a text-only version.  
+  Fix: Remove the chart attachment and its alt text from X. Keep the comparison in the post text.
+- **F4** (minor, rule 0, Bluesky, Nostr and X parts 3–4): The thread goes from “moved about 39 times as often” straight to “This is about coins, not people,” without saying what the changing gap means for the reader.  
+  Fix: Before the caveat, add the study’s takeaway: “A pattern from one period may not hold in the next.”

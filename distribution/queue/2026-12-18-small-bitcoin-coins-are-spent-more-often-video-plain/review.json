@@ -1,6 +1,6 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "8ac8aa40d3b67fd03f8221ddccd7e6905545658af6810978bf7e1d57dcd530f7",
+ "post_sha256": "b89f4a897aaac1f06edc463a8c99a48652fbecf71727c2d5016e38f19d2beea6",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
@@ -8,84 +8,92 @@
  "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0965,
+ "cost_usd": 0.1062,
  "usage": {
-  "prompt_tokens": 24525,
-  "completion_tokens": 4742,
-  "total_tokens": 29267,
+  "prompt_tokens": 24745,
+  "completion_tokens": 5675,
+  "total_tokens": 30420,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3566,
+   "reasoning_tokens": 4297,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a correction to how all three versions describe the test that only just passed. The headline figures are supported, but the post makes the test sound as though it required any increase above the rate predicted by coin age, rather than a minimum increase.",
+ "verdict": "Hold the Bluesky and X threads until both all-size measures state the 1,000-sat minimum. YouTube preserves that limit, and the reported figures are supported by the published study.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X parts 2–3; YouTube description, third paragraph",
-   "problem": "The test “required them to be spent more often than their ages alone would predict,” followed by “That condition only just passed,” leaves out the minimum increase. The low end of the range was 0.052 extra spends per coin per year, just above the 0.05 requirement. Using four three-month periods gave 0.042, still above zero but below the requirement. Without the minimum, the post changes what was tested and why the alternative leaves it unsettled.",
-   "fix": "Use: “Counting coins of all sizes together, one by one, the test required at least 0.05 extra spends per coin per year above what their ages alone would predict. The low end of the range was 0.052, so it only just passed.”"
+   "where": "Bluesky and X, part 3",
+   "problem": "“Counting coins of all sizes together” expands the count test to coins below 1,000 sats. Part 1 gives that minimum for the small-coin group, but does not establish it for the study as a whole.",
+   "fix": "Replace the opening with “Counting all coins of 1,000 sats or more that already existed at the start of each three-month period, one by one, …”"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X part 2; YouTube description, third paragraph",
-   "problem": "“The test also required” gives the condition for all sizes together but leaves the main small-coin comparison unstated. The study tested whether small coins were further above what their ages predicted than either larger size group was. Neither larger group showed a clear change on its own.",
-   "fix": "Before the condition for all sizes together, add: “The difference between small coins and the other sizes passed the bar we set. Bigger coins showed no clear change.”"
+   "where": "Bluesky and X, part 5",
+   "problem": "“All those existing coins, not just the small ones” identifies when the coins had to exist but leaves the value comparison open to coins below 1,000 sats. That same comparison is the basis of the slowdown discussed in part 6.",
+   "fix": "Use “We counted bitcoin spent over the next three months from existing coins of 1,000 sats or more, and turned that into a yearly rate.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and X part 5",
-   "problem": "“Depending on the periods” blurs two different sources of uncertainty. The 39% to 96% range reflects which three-month periods are included in the comparison. Grouping coins by age also changes the estimate, but that is separate from this range.",
-   "fix": "Use “39% to 96%, depending on which three-month periods are included in the comparison.” Add: “The estimate also depends on how coins are grouped by age.”"
+   "rule": 3,
+   "where": "Bluesky and X, parts 2–4; YouTube description, third paragraph",
+   "problem": "“Bigger coins showed no clear change” relies on the reader carrying over the same-age comparison. “The low end of the range was 0.052” also leaves readers to infer what varies and that the bar applies to the low end, not just to the main estimate.",
+   "fix": "Use “Bigger coins showed no clear change compared with coins of the same age in 2013–16.” For the all-size test, say “The range depends on which three-month periods are included. Its low end had to be at least 0.05 extra spends per coin per year. It was 0.052, so the test only just passed.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky and X parts 4–5",
-   "problem": "“Own-wallet moves count as spending” helps distinguish movement from payment, but the later discussion of “older coins” never says that coin age is not how long someone held bitcoin. That distinction matters to the economic reading of the slowdown.",
-   "fix": "Add after the aging comparison: “A coin’s age is not how long anyone held bitcoin.”"
+   "rule": 5,
+   "where": "Video alt text, first and third chart descriptions",
+   "problem": "“Coins under 0.01 BTC” and “existing coins” do not carry the 1,000-sat floor into the individual chart descriptions. In the third chart, “the fixed-age-mix line falls less” also leaves unclear what was kept fixed and which line it fell less than.",
+   "fix": "State once before the chart list that all three charts cover coins of 1,000 sats or more already there at the start of each three-month period. Describe the third line as “the line that keeps the 2013–16 mix of coin ages falls less than the line showing what happened.”"
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X parts 1–4; YouTube description, opening through fourth paragraph",
-   "problem": "“We set the bar after seeing rough estimates” and the explanation of four versus two periods arrive before the reader learns the economic contrast: more spending of small pieces at the same age, but less bitcoin spent from existing pieces across all sizes.",
-   "fix": "Move the sentence giving the drop from about the whole value to about two thirds up after the small-coin evidence. Keep the test details with the caveats."
+   "severity": "major",
+   "rule": 10,
+   "where": "Video alt text, third chart description",
+   "problem": "“Actual bitcoin spent … falls from about 0.99 … to 0.63” gives the figures from the retained published run. The study also publishes corrected totals of 1.01 and 0.64 after deducting coins already spent in 2009. The rounded takeaway and verdict are unchanged, but a human editor should confirm which series the video displays.",
+   "fix": "If the video uses 0.99 and 0.63, identify them as figures from the published run and note that the corrected totals are published beside it and change no conclusion."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 5,
-   "where": "Video alt text, third chart",
-   "problem": "“Actual bitcoin spent each year” is less precise than a yearly rate worked out from three-month figures. “The fixed-age-mix line falls less” names the line without saying what it holds fixed.",
-   "fix": "Use “the yearly rate of bitcoin spent from existing coins, as a share of their value.” Describe the last line as “the 2013–16 mix of coin ages kept, with spending at each age allowed to change.”"
+   "severity": "major",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "“The share of bitcoin spent each year from coins” can be read as the share of all bitcoin movement attributable to those coins. The denominator is the value of the eligible coins themselves. The cited finding sentence does not specify that denominator or the comparison dates.",
+   "fix": "Use “The yearly rate of bitcoin spent from coins of 1,000 sats or more already there at the start of each three-month period fell from about their whole value in 2016–17 to about two thirds in 2023–25.” Cite the value-by-window table for this comparison and the discovery sentence for the small-coin finding."
   },
   {
    "id": "F7",
-   "severity": "note",
-   "rule": 4,
-   "where": "Claim table",
-   "problem": "The cited “finding_sentence” supports the broad direction, but it does not give the size cutoff, the test windows, or the yearly rate behind the claim. Those details are supported elsewhere in the source.",
-   "fix": "Cite study.json’s “discovery.sentence” for the small-coin comparison and the page’s “Value velocity by window (exact quarter starts)” table for the drop. Call it a “yearly rate” rather than a “share of bitcoin spent each year.”"
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky and X, parts 1–7",
+   "problem": "The two threads repeat the same seven parts verbatim apart from “The full study” link on Bluesky.",
+   "fix": "Keep the small-coin finding first on both, but give one thread a different emphasis, such as why a coin’s age is not how long anyone held bitcoin. Keep the study link on Bluesky only."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, parts 2–5; YouTube description, paragraphs 3–5",
+   "problem": "The sequence from “passed the bar we set” through “groups of four three-month periods instead of two” puts the test mechanics ahead of the economic contrast: small pieces moved more often at the same age even as less bitcoin moved from existing pieces overall. YouTube then repeats “A coin’s age is not how long anyone held bitcoin.”",
+   "fix": "Put the slowdown comparison immediately after the small-coin evidence, before the test details. Keep the coin-age caveat once in the YouTube description."
   }
  ],
  "could_not_verify": [
-  "The study does not verify the video production details: that an AI-generated voice reads the on-screen words or that the rendered video displays all three charts with the stated credits and captions."
+  "Whether the rendered video uses an AI-generated voice that reads the words on screen, or displays the three charts with the stated credits and published captions. The supplied material includes the alt text but not the rendered video."
  ],
  "responses": {}
 }
