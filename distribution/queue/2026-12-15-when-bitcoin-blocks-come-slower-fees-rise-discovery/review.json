@@ -1,59 +1,41 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "b2ea6fe813591c8b8238791d9983e3f1ae669c4c4fb25b1c811259ca974fd6c4",
+ "post_sha256": "76709482eca5600e12b76f1c6e0050190522ddaa74221959ee08412f1c507391",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "42d2f231ac4f74aba173a6eebe37037cdb2ea25079921b70243ce55d32bc9c46",
+ "source_sha256": "52b099905f61f11e6aa316a79239650d93b0865f6eac9b3adf5f18abac2a6b2a",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0544,
+ "cost_usd": 0.0534,
  "usage": {
-  "prompt_tokens": 17166,
-  "completion_tokens": 2009,
-  "total_tokens": 19175,
+  "prompt_tokens": 15078,
+  "completion_tokens": 2327,
+  "total_tokens": 17405,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1497,
+   "reasoning_tokens": 2018,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The figures and date range match the study, but the post should say what was compared and make clear that the result does not settle why fees were higher.",
+ "verdict": "No publication blocker. The figures and mining-pool caveat match the study, but the opening should make clear that the estimate compares consecutive two-week periods and allows for bitcoin price moves.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“When bitcoin had 10% fewer blocks a day” gives the right measure but leaves the comparison unstated. The estimate compares one roughly two-week period with the next, not one day with the next, and allows for bitcoin price moves.",
-   "fix": "Add: “We compared each two-week period with the one before it, allowing for bitcoin price moves.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“It can't rule out that mining pools sometimes leave block space unused on purpose” is supported, but it leaves the main limit implicit: the fee pattern itself does not tell us why fees were higher.",
-   "fix": "Before the existing caveat, add: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, between the evidence and caveat",
-   "problem": "The post goes from “how much the estimate depends on particular stretches of history” straight to the caveat without explaining why the comparison matters: fewer blocks mean less space arrives each day, even though each block can hold the same amount.",
-   "fix": "Add a short bridge before the caveat: “When fewer blocks arrive each day, there’s less room for transactions. The size limit of each block never changes.”"
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
+   "problem": "“When bitcoin had 10% fewer blocks a day” (or “when blocks came 10% slower” in the alt text) gives the unit of the slowdown but not the comparison period. Readers could mistake the 36% estimate for a comparison of individual days. The study compared consecutive two-week periods and allowed for bitcoin price moves.",
+   "fix": "Use “From 2016 to 2024, 10% fewer blocks per day from one two-week period to the next went with a typical fee per unit of block space about 36% higher, allowing for bitcoin price moves.” Keep the 21% to 46% range."
   }
  ],
- "could_not_verify": [
-  "Whether the discovery card itself shows the source, units, dates and caption described in the alt text; the image was not supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
