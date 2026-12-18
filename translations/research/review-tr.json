@@ -1,0 +1,85 @@
+{
+ "page": "/research/",
+ "lang": "tr",
+ "translation_sha256": "6c74e184ea714cb9c60bbc259108062191b0e6bf4fc9abdc260f3a8c18b69321",
+ "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 23419,
+ "tokens_in": 5670,
+ "tokens_out": 3080,
+ "cost_usd": 0.0211,
+ "usage": {
+  "prompt_tokens": 5670,
+  "completion_tokens": 3080,
+  "total_tokens": 8750,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2344,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation can be published as a labelled translation once it distinguishes null results from numerical zero, preserves the different claims about address stability and DOI permanence, and clarifies how studies and methods notes are checked.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The semicolon in “ampirik çalışmalara; bulgulara, verilere ve koda” presents the findings, data and code as separate browsing categories. The English presents them as materials accompanying the studies.",
+   "fix": "Bitcoin&#x27;in parasal yapısı, ekonomik davranışı, işlem maliyetleri ve değişen kullanımı üzerine ampirik çalışmalara, bu çalışmaların bulguları, verileri ve koduyla birlikte göz atın."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“sıfır ve daha dar sonuçlar” makes “null” sound like a numerical result of zero and drops the glossary’s explicit result label.",
+   "fix": "sıfır sonuçlar (null) ve daha dar sonuçlar dahil"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“yetkili dizini” suggests an authorized index rather than the definitive index to consult for everything the project publishes.",
+   "fix": "Yayımladığımız her şey için esas alınacak dizin; sıfır sonuçlar (null) ve daha dar sonuçlar da bu dizinde yer alır."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“bir protokole karşı sınanan” makes the protocol sound like something the findings are tested in opposition to, rather than the standard used to test them.",
+   "fix": "Analiz yürütülmeden önce sabitlenen bir protokole göre sınanmış özgün ampirik bulgular."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“kalıcı adres” upgrades “stable address” to a permanent address. The English explicitly calls the DOI permanent, but describes the version address as stable.",
+   "fix": "<b>Sürüm ve sabit adres.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“herkese açık kaynaklara karşı kontrol edilir” obscures the role of public sources: they are the references used to check the methods notes, not something the notes are checked in opposition to.",
+   "fix": "herkese açık kaynaklarla karşılaştırılarak kontrol edilir"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Bitcoin zaman damgasının … geldiği” suggests when the timestamp arrived or was received. The disclosure concerns when the protocol was timestamped relative to the run.",
+   "fix": "Herkese açık protokol defterimiz, dondurduğumuz her protokolün parmak izini ve gerçek tarihlerini, Bitcoin zaman damgasının analizden önce mi yoksa sonra mı vurulduğu bilgisiyle birlikte listeler."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

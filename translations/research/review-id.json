@@ -1,0 +1,64 @@
+{
+ "page": "/research/",
+ "lang": "id",
+ "translation_sha256": "262176366735c1ba32e1cc0c8114db24a63307aa5ddb0b21d0bf8905abcb63d2",
+ "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 23286,
+ "tokens_in": 5605,
+ "tokens_out": 1690,
+ "cost_usd": 0.0141,
+ "usage": {
+  "prompt_tokens": 5605,
+  "completion_tokens": 1690,
+  "total_tokens": 7295,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1261,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish null results from an absence of results, make clear that the protocol was fixed before the tests were run, and clarify what is public and what event the timestamp records.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Hasil nihil” omits the glossary’s “(null)” and can be read as saying that there were no results, rather than identifying a type of result.",
+   "fix": "termasuk hasil nihil (null) dan hasil yang lebih sempit."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "In “protokol yang ditetapkan sebelum dijalankan,” the natural reading is that the protocol was fixed before the protocol itself was implemented. The English specifies that it was fixed before the tests were run.",
+   "fix": "Temuan empiris orisinal yang diuji dengan mengacu pada protokol yang telah ditetapkan sebelum pengujian dijalankan."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Buku besar protokol publik kami” can mean a ledger of public protocols. The English says that the ledger itself is public.",
+   "fix": "Buku besar protokol kami tersedia untuk umum dan mencantumkan"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Cap waktu Bitcoin-nya muncul” can refer to when the timestamp became visible rather than when it was made. The distinction matters because the ledger records whether the protocol was timestamped before or after the run.",
+   "fix": "apakah cap waktu Bitcoin untuk protokol tersebut dibuat sebelum atau sesudah pengujian dijalankan."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
