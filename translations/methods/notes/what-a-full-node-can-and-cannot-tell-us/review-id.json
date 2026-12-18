@@ -1,129 +1,109 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "id",
- "translation_sha256": "c78c79c16579ca01a871e40796f355e3a8c8d0ea1cf122dc0231b6849496cc98",
+ "translation_sha256": "849c04dd53fc5258aa2cd9732f4a40ff65e7ecebf0eab61a0140e8fe4af01280",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33372,
- "tokens_in": 8106,
- "tokens_out": 4141,
- "cost_usd": 0.0288,
+ "bytes_sent": 33550,
+ "tokens_in": 8141,
+ "tokens_out": 4741,
+ "cost_usd": 0.0318,
  "usage": {
-  "prompt_tokens": 8106,
-  "completion_tokens": 4141,
-  "total_tokens": 12247,
+  "prompt_tokens": 8141,
+  "completion_tokens": 4741,
+  "total_tokens": 12882,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2928,
+   "reasoning_tokens": 3569,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation obscures a timestamp rule, changes the scope of several evidence limitations, and leaves room for misreading what the published aggregates contain.",
+ "verdict": "Only after the fixes below. The description obscures a key limit on what the node can observe, and several passages need clearer wording about what the data measures or how it is grouped.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” omits “own” and loses the framing of what we can learn from those records.",
+   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” can be read as asking what can be called Bitcoin's own records, rather than what we can learn from those records.",
    "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Apa yang tak pernah bisa diamati” leaves out the observer, making a limitation of the full node sound like a limitation of all observation.",
-   "fix": "apa yang tidak pernah dapat diamati oleh full node tersebut"
+   "problem": "“apa yang tak pernah bisa diamati” leaves out who cannot observe it. The English limits what the full node can observe, not what can be observed by any means.",
+   "fix": "Apa yang dicatat secara persis oleh full node Bitcoin, apa yang hanya dapat disimpulkan dari datanya, apa yang tidak pernah dapat diamati oleh node itu, dan bagaimana kami memberi label pada setiap jenis bukti."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 4,
-   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” omits “own” and loses the framing of what we can learn from those records.",
+   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” can be read as asking what can be called Bitcoin's own records, rather than what we can learn from those records.",
    "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 16,
-   "problem": "“Lebih lambat daripada median sebelas blok sebelumnya” can mean slower rather than later and does not identify the timestamps as the values whose median sets the lower bound.",
-   "fix": "(lebih akhir daripada median cap waktu sebelas blok sebelumnya dan tidak lebih dari dua jam setelah waktu jaringan)"
+   "severity": "major",
+   "segment": 5,
+   "problem": "“luar biasa lengkap” and “luar biasa sempit” turn the comparison with what is usual into emphatic claims. In particular, “luar biasa lengkap” sounds promotional.",
+   "fix": "Data itu memberi kita catatan tentang suatu ekonomi yang lebih lengkap daripada lazimnya. Namun, cakupan catatan itu juga lebih sempit daripada lazimnya."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 20,
-   "problem": "The link replaces the cited page title “when a transaction is not a payment” with “ketika transaksi bukan pembayaran” instead of keeping the English title and adding the translation in brackets.",
-   "fix": "(<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika transaksi bukan pembayaran])"
+   "segment": 10,
+   "problem": "“beserta jumlah persisnya” can refer to a combined amount. The English refers to the exact amount of each earlier and new output.",
+   "fix": "output terdahulu mana yang dibelanjakan oleh transaksi itu (input-nya) dan output baru mana yang dihasilkannya, beserta jumlah pasti setiap output dalam satuan satoshi;"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Kemungkinan dikendalikan bersama” can suggest joint control by multiple parties, rather than the inference that the grouped coins are under the same control.",
-   "fix": "koin-koin yang kemungkinan berada di bawah kendali yang sama"
+   "segment": 11,
+   "problem": "“pembawa data, bukan sejumlah bitcoin” contrasts the outputs themselves with an unspecified quantity of bitcoin, rather than distinguishing what the outputs carry.",
+   "fix": "jenis syarat pembelanjaan pada setiap output (jenis script-nya), sehingga dapat diketahui output mana yang membawa data alih-alih memuat suatu jumlah bitcoin;"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Penutupan harian melewatkan beberapa jumlah yang bulat dalam dolar pada hari-hari ketika harga bergerak banyak” obscures that using the closing price misses some dollar-round amounts on days with large price changes, not necessarily frequent changes.",
-   "fix": "penggunaan harga penutupan harian membuat sebagian jumlah yang bernilai bulat dalam dolar tidak terdeteksi pada hari-hari ketika perubahan harga besar"
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Penyimpanan” and “berapa lama seseorang menyimpan bitcoin” suggest storage or custody. The point is that moving a coin can reset its recorded age without ending the owner's holding period.",
+   "fix": "<b>Lama memegang bitcoin.</b> Usia koin saat dibelanjakan dapat diketahui secara persis. Itu berbeda dari lamanya seseorang memegang bitcoin: koin dapat dipindahkan dari satu dompet ke dompet lain milik orang yang sama, sehingga usianya dihitung ulang dari awal, tanpa ada yang menjual."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Catatan ini tidak pernah menyajikan” narrows the disclosure to this methods note. In context, “The article” refers to the article reporting a study.",
-   "fix": "Dalam setiap artikel studi, proksi atau hasil dari sumber eksternal tidak pernah disajikan sebagai sesuatu yang diamati secara langsung."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“sebuah jumlah bulat” and “jumlah yang bernilai bulat” can be read as any whole-dollar amount. The English refers to round dollar amounts without defining roundness as an integer test.",
+   "fix": "Use “untuk mengetahui apakah suatu jumlah merupakan nominal bulat jika dinyatakan dalam dolar” and “harga penutupan harian tidak menangkap sebagian nominal bulat dalam dolar pada hari-hari ketika harga banyak berubah.”"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 28,
-   "problem": "“Akun kustodian, seperti bursa” makes an exchange itself an example of an account, rather than identifying accounts held at exchanges.",
-   "fix": "di dalam akun kustodian, misalnya akun di bursa,"
+   "segment": 33,
+   "problem": "“kelas ukuran dolar” does not clearly identify the grouping variable as the size of the amount expressed in dollars.",
+   "fix": "memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas berdasarkan besarnya jumlah dalam dolar"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“Bukan memperkirakan di sekitarnya” does not convey the commitment to state the data limitations rather than use estimates to work around them.",
-   "fix": "Ini adalah keterbatasan data, bukan akibat kurangnya upaya kami. Karena itu, kami menyatakannya alih-alih mencoba mengatasinya dengan perkiraan."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Hitungan dan jumlah” can read as two ways of saying counts, losing the distinction between counts and sums.",
-   "fix": "hitungan dan total per hari, kelas ukuran, atau bentuk transaksi"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“Satu baris per hari UTC, bentuk transaksi, dan kelas ukuran dolar” can be read as one row per day, with the other dimensions merely listed. The row is for each combination of all three dimensions.",
-   "fix": "memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas ukuran berdasarkan nilai dalam dolar"
-  },
-  {
-   "id": "F13",
    "severity": "major",
    "segment": 48,
-   "problem": "The bracketed title “Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin” repeats the title's omission of “own” and loses the framing of what we can learn from the records.",
-   "fix": "[Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri]"
+   "problem": "The bracketed title “Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” repeats the ambiguity in segments 1 and 4.",
+   "fix": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ],
  "could_not_verify": [
-  "In segment 35, “the machine it runs on” could refer to the machine running the data extraction or to the machine running the full node. The translation chooses the former."
+  "Segment 25 does not specify the exact criterion for classifying a dollar amount as round.",
+  "In segment 35, “the machine it runs on” could refer to the machine running the data extraction or the full node. The translation chooses data extraction."
  ],
  "responses": {}
 }
