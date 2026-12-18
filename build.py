@@ -395,20 +395,20 @@ def not_yet_in_place():
     if not items: return ''
     return 'Not yet in place: ' + (', '.join(items[:-1]) + ' and ' + items[-1] if len(items) > 1 else items[0]) + '.'
 
-def home_signup():
+def home_signup(page='/', fid='sub-email-home', cls=' home'):
     """The study pages' "Get the next finding" box, on the homepage beneath the featured research (site UI/UX audit,
     founder decision Dec 13, 2026: a visible route to subscribe; no pop-ups, sticky prompts or new email automation)."""
     if not (S.get('newsletter') or {}).get('buttondown_username'):
         return ''
     lead = S.get('promise') or 'Get new research when it is published.'
-    return (f'<aside class="follow-box home" aria-label="Get the next finding"><h2>Get the next finding</h2>'
+    return (f'<aside class="follow-box{cls}" aria-label="Get the next finding"><h2>Get the next finding</h2>'
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
-            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form('/', 'sub-email-home') + '</aside>')
+            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form(page, fid) + '</aside>')
 
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
 TERRITORIES = [('Monetary structure', 'What Bitcoin money is actually made of, and what it can do.'),
-               ('Human economic behavior', 'How people save, spend, price and plan, as recorded on the ledger.'),
+               ('Human economic behavior', 'What the ledger\'s coins, amounts and timing can show about saving, spending and pricing.'),
                ('Economic constraints', 'Costs, limits and trade-offs built into the system.'),
                ('Emergence and coordination', 'Order that arises without a central authority.'),
                ('Monetary evolution', 'Transitions, shocks, layers and regimes over time.')]
@@ -2142,8 +2142,8 @@ def chartbook_body(ed, eds, home):
     new = [i for i in ed['items'] if i['new']] if not first else []
     out = [f'<h1>The Economic Node chartbook</h1>',
            '<p class="lede">What our research has found about Bitcoin\'s economy so far, in one chart per study.</p>',
-           '<p>Bitcoin\'s ledger is public, so how people actually hold, spend and price bitcoin, and what they pay to use it, can be '
-           'measured directly. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
+           '<p>Bitcoin\'s public ledger records coins, transactions and fees. It cannot tell us directly who holds them, what is '
+           'bought, or how people think about prices. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
            'published study, the chart that best shows its answer, with what the chart doesn\'t show.</p>',
            f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
            f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
@@ -2293,13 +2293,25 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
-        files = []
+        files, known = [], {}
+        readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
+        rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
                 n = sum(1 for _ in fh) - 1
             cols = measured_variables(slug, [f'data/{f}'])
-            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description", ""))}</td></tr>' for c in cols)
+            # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
+            for c in cols:
+                if c.get('description'): known.setdefault(c['name'], c['description'])
+                elif known.get(c['name']): c['description'] = known[c['name']]
+            # The file's own README note (status, how it differs), so its status is visible before download (Dec 18, 2026).
+            sec = re.search(r'^##\s+' + re.escape(f) + r'\b.*?$(.*?)(?=^##\s|\Z)', rtext, re.M | re.S)
+            note = ' '.join(l.strip() for l in (sec.group(1) if sec else '').strip().split('\n\n')[0].splitlines()
+                            if l.strip() and not l.lstrip().startswith('|')) if sec else ''
+            note = re.sub(r'`([^`]+)`', r'\1', note)
+            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description") or "See the data README.")}</td></tr>' for c in cols)
             files.append(f'<li><a href="/research/{slug}/data/{f}"><code>{e(f)}</code></a>, {n:,} rows, {len(cols)} columns'
+                         + (f'<p class="data-note"><b>How this file differs:</b> {e(note)}</p>' if note and f != csvs[0] else '') +
                          f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
                          f'<tbody>{table}</tbody></table></details></li>')
         oq = [q['text'] for q in (sj.get('open_questions') or []) if q.get('text')][:2]
@@ -3018,12 +3030,13 @@ def build():
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
-    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'start',
+    pages.append(({'title': 'Start here', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
-                   'seo_title': f'Bitcoin research reading paths | {S["name"]}',
-                   'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
+                   'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
+                   'description': 'New to Bitcoin economics? Start with a plain question, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
-                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))))))
+                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
+                              home_signup('/reading-paths/', 'sub-email-start', ''))))
     pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
@@ -3571,6 +3584,13 @@ def check():
     bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
+    # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import evidence_words
+    for rel, hit, why in evidence_words.scan(DIST):
+        msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
+        if os.environ.get('TEN_STRICT_EVIDENCE') == '1': bad.append(msg)
+        else: print('WARNING: ' + msg)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
