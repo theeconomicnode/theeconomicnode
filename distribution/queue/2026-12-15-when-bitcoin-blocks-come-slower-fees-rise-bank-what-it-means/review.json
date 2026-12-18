@@ -1,71 +1,79 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-what-it-means",
- "post_sha256": "8599eab066f28ba4a8ae7a54e800c5f0640e00aa1754cb6260834466d9978d06",
+ "post_sha256": "d5fafce1ae22eb0811c89d3da4582cc8542ff9eaf512baefd60f8d9984cf5ec3",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sha256": "42d2f231ac4f74aba173a6eebe37037cdb2ea25079921b70243ce55d32bc9c46",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0372,
+ "reviewed_with": 1,
+ "cost_usd": 0.0664,
  "usage": {
-  "prompt_tokens": 15091,
-  "completion_tokens": 4419,
-  "total_tokens": 19510,
+  "prompt_tokens": 16700,
+  "completion_tokens": 3299,
+  "total_tokens": 19999,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3270,
+   "reasoning_tokens": 2495,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Both percentages match the study, but every version needs to say what the 79% measures. Bluesky and Nostr must also make clear that the estimates allow for changes in the bitcoin price.",
+ "verdict": "Block publication until all three versions explain what a fee rate measures and Bluesky and Nostr identify the 79% figure as a change in that rate, not in total cost. Both headline figures are supported by the study.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“At the cheap end, about 79%” leaves the study’s specific measure unexplained. The estimate is for the fee rate at the cheapest tenth of each block’s space, not for what low-fee transactions generally paid.",
-   "fix": "Use “The fee rate for the cheapest tenth of each block’s space was about 79% higher.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr, and X part 1, opening sentence",
+   "problem": "“The typical fee rate” is not explained. A reader who knows what a transaction fee is still needs to know that this figure is about the fee for the space a transaction uses, not the total fee.",
+   "fix": "Replace “the typical fee rate” with “the typical fee per unit of space a transaction uses in a block.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“About 36% higher. At the cheap end, about 79%” presents the estimates without the adjustment for bitcoin price moves. “This shows a pattern, not its cause” addresses causation but does not tell readers that both figures come from comparisons that allowed for those moves.",
-   "fix": "Introduce both figures with “Allowing for bitcoin price moves”."
+   "rule": 1,
+   "where": "Bluesky and Nostr part 1, 79% finding",
+   "problem": "“The cheapest tenth of each block’s space cost about 79% more” reads as a change in the total cost of that slice of space. The study estimated a change in the fee rate at the cheap end, not in total fees.",
+   "fix": "Write “At the cheap end, the fee per unit of space was about 79% higher.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“When bitcoin blocks came 10% slower” leaves both the measure of speed and the comparison unstated. The study compared blocks per day in consecutive roughly two-week periods, not the wait between individual blocks.",
-   "fix": "Say “10% fewer blocks per day” and specify that the comparison is with the previous roughly two-week period."
+   "where": "Bluesky, Nostr, and X part 1, opening sentence",
+   "problem": "“Blocks came 10% slower” leaves the comparison implicit. The study measured 10% fewer blocks per day from one roughly two-week period to the next, not a 10% longer wait for an individual block.",
+   "fix": "Write “when there were 10% fewer blocks per day than in the previous two-week period.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "X, part 1",
-   "problem": "“Allowing for price moves” is ambiguous immediately after the fee rate is defined as a price. The adjustment was for changes in the price of bitcoin itself.",
-   "fix": "Use “allowing for bitcoin price moves.”"
+   "where": "X part 1, price adjustment",
+   "problem": "“Allowing for price moves” does not say which price. The study allowed for changes in the bitcoin price, not changes in transaction demand or other influences on fees.",
+   "fix": "Write “allowing for bitcoin price moves.”"
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "X part 1, 79% finding",
+   "problem": "“For the cheapest tenth of each block’s space, about 79%” relies on the previous paragraph to supply both the measure and the direction. Naming the rate here would make clear that 79% is the estimated increase at the cheap end.",
+   "fix": "Write “At the cheap end, the fee per unit of space was about 79% higher.”"
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "The post jumps from “At the cheap end, about 79%” to “This shows a pattern, not its cause,” skipping the economic interpretation that gives the post its angle.",
-   "fix": "Before the caveat, add “Block space behaves like a scarce good.”"
+   "where": "Bluesky and Nostr part 1, closing caveat",
+   "problem": "“A pattern, not a cause” is terse about what the evidence leaves open. The study does not say that scarcity had no effect; it says the pattern fits ordinary competition but does not establish why fees rose.",
+   "fix": "Write “Ordinary competition for space fits, but the pattern does not tell us why fees rose.”"
   }
  ],
  "could_not_verify": [],
