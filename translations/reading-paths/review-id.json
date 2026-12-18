@@ -1,71 +1,66 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "a5c5ef0efba9738eae70993b54e3a17fd024cce9d834da705d62dc96302e9708",
+ "translation_sha256": "2c5656f76e063c194441ab4b412d615543f7eafbf33645815578ee05d09cca47",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36093,
- "tokens_in": 9073,
- "tokens_out": 4612,
- "cost_usd": 0.0321,
+ "bytes_sent": 36159,
+ "tokens_in": 9089,
+ "tokens_out": 4553,
+ "cost_usd": 0.0319,
  "usage": {
-  "prompt_tokens": 9073,
-  "completion_tokens": 4612,
-  "total_tokens": 13685,
+  "prompt_tokens": 9089,
+  "completion_tokens": 4553,
+  "total_tokens": 13642,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4012,
+   "reasoning_tokens": 3930,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Restore the description of each path as a short list, clarify what the studies measure or ask, and avoid making the difficulty reset sound as though it follows an exact calendar schedule.",
+ "verdict": "Only after the fixes below. The translation needs to restore whose studies are listed, preserve the question about whether the coins simply got older, and avoid narrowing the limitation about mining pools withholding block space.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Tiap jalur memuat studi kami” omits “a short list,” leaving out the description of each path as a brief selection of relevant studies.",
-   "fix": "Setiap jalur bacaan memuat daftar singkat studi kami yang berkaitan dengan pertanyaan itu, beserta temuan dan hal-hal yang tidak ditunjukkan oleh masing-masing studi."
+   "problem": "“Daftar singkat studi terkait” omits “our,” so the description no longer says that the paths list The Economic Node’s own studies.",
+   "fix": "Tiap jalur bacaan memuat daftar singkat studi kami yang berkaitan dengan pertanyaan itu, beserta temuan tiap studi dan apa yang tidak ditunjukkannya."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Bagaimana sistem ini tetap utuh” reads as how the system stays intact, rather than how it continues to function as a whole.",
-   "fix": "dan bagaimana sistem ini tetap berfungsi sebagai satu kesatuan"
+   "segment": 19,
+   "problem": "“Apakah pola itu semata-mata mencerminkan usia koin yang lebih tua” asks what explains the spending pattern but drops the explicit question of whether the coins themselves simply got older over time.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini melihat seberapa sering bitcoin yang ada dibelanjakan secara keseluruhan dan menanyakan apakah yang terjadi hanyalah bahwa koin-koin itu bertambah tua."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Apakah koin hanya bertambah tua” reads as asking whether the coins did nothing but age. In context, the study asks whether the age of the coins alone explains the spending pattern.",
-   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini melihat seberapa sering bitcoin yang sudah ada dibelanjakan secara keseluruhan dan menanyakan apakah pola itu semata-mata mencerminkan usia koin yang lebih tua."
+   "severity": "critical",
+   "segment": 41,
+   "problem": "“Sengaja membiarkan sebagian ruang blok kosong” narrows “hold back space” to one specific behavior: deliberately leaving block space empty. “Dampaknya” also shifts the detectability caveat from the withholding itself to its effects.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> Studi ini tidak dapat menunjukkan bahwa pool penambangan tidak pernah menahan sebagian kapasitas blok. Jika hanya satu pool yang melakukannya, tindakan itu belum tentu terdeteksi dari angka agregat ini."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“Menunjukkan bagaimana jumlah dibulatkan” can be read as saying that the blockchain reveals the procedure people use to round amounts. What it shows here is the pattern in the recorded amounts.",
-   "fix": "Bahkan orang yang membayar dengan bitcoin mungkin berpikir dalam dolar. Blockchain menunjukkan pola pembulatan pada jumlah yang tercatat."
-  },
-  {
-   "id": "F5",
    "severity": "critical",
-   "segment": 51,
-   "problem": "“Yang dilakukan setiap dua minggu” presents the reset as occurring on a fixed two-week schedule. “The two-week difficulty reset” refers to the cycle without asserting that exact schedule.",
-   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menguji apakah penambang bekerja sama untuk menyiasati penyesuaian ulang tingkat kesulitan dalam siklus dua mingguan."
+   "segment": 56,
+   "problem": "“Sengaja membiarkan sebagian ruang blok kosong” narrows “hold back space” to one specific behavior: deliberately leaving block space empty. “Dampaknya” also shifts the detectability caveat from the withholding itself to its effects.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> Studi ini tidak dapat menunjukkan bahwa pool penambangan tidak pernah menahan sebagian kapasitas blok. Jika hanya satu pool yang melakukannya, tindakan itu belum tentu terdeteksi dari angka agregat ini."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The supplied segments do not establish whether “hold back space” in segments 41 and 56 was intended to refer specifically to leaving block space empty."
+ ],
  "responses": {}
 }

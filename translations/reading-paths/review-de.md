@@ -1,28 +1,34 @@
 # Translation review: /de/reading-paths/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `919aaadbb8f3d4feb488247c5f19195321b58ea63471e82bd7c4388221181a93`; 8964 tokens in, 5622 out; about $0.04.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6def0ce2bcb9546bbae0743b573d58c72290813b7b6e61c933f4790f2fafc3c0`; 8977 tokens in, 4483 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The repeated study summaries and titles narrow an aggregate spending result to frequency, and the mining section changes how the behavioral premise and a limitation are stated.
+Only after the fixes below. The German blurs a spending-frequency finding, changes how the comparison of round amounts is defined, and leaves one of the mining study’s limitations incomplete.
 
 ## Findings
 
-- **F1** (critical, segment 17): “Bitcoin insgesamt bewegt sich seltener” specifies that bitcoin moves less frequently. The English title says “bitcoin overall moves less,” without specifying frequency for the aggregate result.  
-  Proposed fix: Replace the bracketed translation with “[Kleine Bitcoin-Coins bewegen sich häufiger; insgesamt ist Bitcoin weniger in Bewegung]”.
-- **F2** (critical, segment 18): “Bitcoin insgesamt seltener ausgegeben wird” makes the aggregate finding a claim about frequency. The English explicitly says “more often” for small coins but only “spent less” for bitcoin overall.  
-  Proposed fix: Replace “während Bitcoin insgesamt seltener ausgegeben wird” with “während Bitcoin insgesamt in geringerem Umfang ausgegeben wird”.
-- **F3** (major, segment 22): “seit 2014–19” leaves the time reference unclear in German. The full 2014–19 period is the reference for the narrowing gap.  
-  Proposed fix: Replace “doch der Abstand ist seit 2014–19 stark kleiner geworden” with “doch seit dem Zeitraum 2014–19 hat sich der Abstand stark verringert”.
-- **F4** (critical, segment 42): “Bitcoin insgesamt bewegt sich seltener” again specifies lower frequency where the English title says only that bitcoin overall moves less.  
-  Proposed fix: Replace the bracketed translation with “[Kleine Bitcoin-Coins bewegen sich häufiger; insgesamt ist Bitcoin weniger in Bewegung]”.
-- **F5** (critical, segment 43): “Bitcoin insgesamt seltener ausgegeben wird” again narrows “bitcoin overall is spent less” to a claim about how often spending occurs.  
-  Proposed fix: Replace “während Bitcoin insgesamt seltener ausgegeben wird” with “während Bitcoin insgesamt in geringerem Umfang ausgegeben wird”.
-- **F6** (critical, segment 48): “verlangen” makes the expected behavior sound like a protocol requirement rather than something the rules ask of miners. “Die Regeln … beugen” is also a literal calque that can suggest changing the rules themselves rather than exploiting the leeway they allow.  
-  Proposed fix: Die Regeln von Bitcoin erwarten von anonymen, miteinander konkurrierenden Minern, dass sie sich korrekt verhalten. Wenn es sich nach diesen Regeln auszahlt, ihren Spielraum auszunutzen, tun Miner das dann?
-- **F7** (critical, segment 52): “einzelne Manipulationen” makes the limitation sound like it applies to individual incidents. In context, “isolated manipulation by one miner or pool” contrasts action by a lone miner or pool with coordinated action, not occasional manipulation with repeated manipulation.  
-  Proposed fix: <b>Was sie nicht zeigt:</b> Sie kann nicht ausschließen, dass ein einzelner Miner oder Pool allein manipuliert hat. Ebenso wenig kann sie Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben.
+- **F1** (major, segment 2): “mit ihren Befunden und dem, was sie nicht zeigen” does not make clear that each study is presented with its own findings and limits. The second “sie” can also refer to the findings rather than the studies.  
+  Proposed fix: Beginnen Sie mit einer Frage zu Bitcoin als Geld. Jeder Lesepfad enthält eine kurze Liste unserer Studien zu dieser Frage. Zu jeder Studie erfahren Sie, welche Befunde sie erbracht hat und was sie nicht zeigt.
+- **F2** (major, segment 5): “die einschlägigen Studien zu erkunden, was sie gefunden haben und was sie nicht zeigen können” does not clearly connect the studies, their findings, and their limits: the clauses are tacked onto “die Studien zu erkunden” without a grammatical link.  
+  Proposed fix: Wählen Sie unten eine Frage aus, um sich über die einschlägigen Studien, ihre Befunde und die Grenzen ihrer Aussagekraft zu informieren.
+- **F3** (critical, segment 18): “in geringerem Umfang ausgegeben” reads as a decrease in the volume spent. The finding is about how often bitcoin is spent overall, as segment 19 makes clear.  
+  Proposed fix: während Bitcoin insgesamt seltener ausgegeben wird
+- **F4** (critical, segment 26): “entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” reads as matching specific Bitcoin amount levels. The English compares whether amounts are round in dollars with whether they are round when expressed in Bitcoin’s main round units.  
+  Proposed fix: Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind.
+- **F5** (major, segment 30): “ob und in welcher Währung die erfassten Beträge rund sind” narrows “how amounts are rounded” and can suggest that the blockchain identifies a particular currency for each amount. The English describes observable rounding patterns.  
+  Proposed fix: Die Blockchain zeigt, welche Rundungsmuster die Beträge aufweisen.
+- **F6** (critical, segment 32): “entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” makes the Bitcoin side of the comparison sound like a match to specific amount levels, rather than a test of roundness in Bitcoin’s main round units.  
+  Proposed fix: Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind.
+- **F7** (critical, segment 43): “in geringerem Umfang ausgegeben” reads as a decrease in the volume spent rather than in how often bitcoin is spent overall.  
+  Proposed fix: während Bitcoin insgesamt seltener ausgegeben wird
+- **F8** (major, segment 48): “ihren Spielraum auszunutzen” suggests using discretion the rules allow. “Bending them” asks whether miners bend the rules themselves.  
+  Proposed fix: Wenn es sich nach diesen Regeln auszahlt, sie zurechtzubiegen, tun Miner das dann?
+- **F9** (major, segment 49): “verlockt Miner zur Manipulation” explicitly names manipulation as the action in the translated title. The English title leaves the action implicit.  
+  Proposed fix: [Die Anpassung der Mining-Schwierigkeit bei Bitcoin ist für Miner eine Versuchung. Es gibt keinen Hinweis darauf, dass sie ihr nachgeben]
+- **F10** (critical, segment 52): “Ebenso wenig kann sie Effekte unterhalb der Schwellen, die wir vorab festgelegt haben” is missing “ausschließen,” leaving the second limitation incomplete. “Allein” also describes who acted without explicitly preserving the isolated nature of the manipulation.  
+  Proposed fix: <b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben.
 
 ## Could not verify
 
-- The excerpts do not define the exact aggregate measure behind “bitcoin overall moves less” and “bitcoin overall is spent less” in segments 17, 18, 42 and 43. The proposed wording preserves the English without choosing a measure.
+Nothing listed.

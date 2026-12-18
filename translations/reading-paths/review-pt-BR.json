@@ -1,129 +1,57 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "d3bbd7adcf1a5e49bd29c8f91ff82651d8b8dd20e267476d78ab7b27d3bc58ca",
+ "translation_sha256": "67157dfe35a0b3559f70391e5e4b5e53a4c0ee5b6a9d26c3ebf5c4f2005722d7",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35431,
- "tokens_in": 8877,
- "tokens_out": 4239,
- "cost_usd": 0.0301,
+ "bytes_sent": 35574,
+ "tokens_in": 8903,
+ "tokens_out": 3265,
+ "cost_usd": 0.0252,
  "usage": {
-  "prompt_tokens": 8877,
-  "completion_tokens": 4239,
-  "total_tokens": 13116,
+  "prompt_tokens": 8903,
+  "completion_tokens": 3265,
+  "total_tokens": 12168,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2874,
+   "reasoning_tokens": 2825,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation drops part of the comparison used in the rounding finding, gives a direction where two summaries report only the size of a change, and makes several limitations and scope distinctions less clear.",
+ "verdict": "Only after the fixes below. The description should explicitly distinguish what each study found from what it does not show, and both summaries of the fee study should identify where fee rates rose most.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“O que cada um achou e seus limites” replaces the explicit distinction between what each study found and what it does not show with a generic reference to its limitations. “Achou” can also be read as an opinion.",
-   "fix": "Cada roteiro traz uma lista breve de estudos nossos pertinentes à pergunta, com o que cada estudo constatou e o que ele não mostra."
+   "problem": "“O que cada um achou e seus limites” replaces the specific distinction between what each study found and what it does not show with a generic reference to study limitations.",
+   "fix": "Cada roteiro traz uma lista breve dos nossos estudos sobre a pergunta, com os achados de cada estudo e o que ele não mostra."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“Usuários de pequeno porte” suggests small businesses or organizations rather than users whose Bitcoin activity is on a small scale.",
-   "fix": "<a href=\"#fees\">As taxas são justas para quem usa bitcoin em pequena escala?</a>"
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. Segment 40 makes clear that the cheapest transactions saw the largest increase.",
+   "fix": "De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 26,
-   "problem": "“Nas principais unidades do bitcoin” drops “round” as a qualifier of the units themselves. The English comparison is with bitcoin’s main round units, not its main units generally.",
-   "fix": "Os valores pequenos registrados na rede do Bitcoin agora são mais frequentemente redondos em dólares do que nas principais unidades redondas do bitcoin, principalmente porque os valores redondos em bitcoin se tornaram muito mais raros."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Nas principais unidades do bitcoin” again omits “round” from the units used in the comparison.",
-   "fix": "Os valores pequenos registrados na rede do Bitcoin agora são mais frequentemente redondos em dólares do que nas principais unidades redondas do bitcoin, principalmente porque os valores redondos em bitcoin se tornaram muito mais raros."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Usuários de pequeno porte” again suggests the size of a business or organization rather than the scale of Bitcoin use.",
-   "fix": "As taxas são justas para quem usa bitcoin em pequena escala?"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Remetentes de pequeno porte” suggests the size of the sender as an organization, rather than the scale at which they send bitcoin.",
-   "fix": "Esse lance custa mais do que deveria a quem envia bitcoin em pequena escala?"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“O maior aumento ocorreu” adds a direction to “moved most.” The English gives a direction for the typical fee rate but describes the cheapest transactions here by the magnitude of the change.",
-   "fix": "De 2016 a 2024, quando os blocos chegavam 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais variaram."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“Retêm espaço nos blocos” can be read as reserving space for later use. The limitation concerns pools deliberately leaving block space unused.",
-   "fix": "<b>O que não mostra:</b> Não pode mostrar que os pools nunca deixam deliberadamente parte do espaço dos blocos sem uso e, se um único pool o fizesse, isso não apareceria necessariamente nesses totais."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Quem as força ao limite” describes pushing rules to their limit, which can mean using them as written. “Bending them” asks whether miners bend or circumvent the rules when rewarded for doing so.",
-   "fix": "Quando as regras recompensam quem as contorna, os mineradores fazem isso?"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 49,
-   "problem": "In “cedam a ele,” “ele” refers to the difficulty reset. “Act on it” refers to acting on the temptation, not giving in to the reset itself.",
-   "fix": "[O reajuste de dificuldade do Bitcoin é uma tentação para os mineradores. Nenhum sinal de que cedam à tentação]"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“Que ocorre a cada duas semanas” can be read as a fixed calendar schedule. The English describes the reset by its two-week cycle without asserting that it occurs on an exact two-week schedule.",
-   "fix": "<b>Por que está neste roteiro:</b> Testa se os mineradores agiram em conjunto para manipular o reajuste de dificuldade do ciclo de duas semanas."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
    "segment": 54,
-   "problem": "“O maior aumento ocorreu” again turns “moved most” into a directional claim about the cheapest transactions.",
-   "fix": "De 2016 a 2024, quando os blocos chegavam 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais variaram."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 56,
-   "problem": "“Retêm espaço nos blocos” again risks confusing deliberately unused space with space reserved for later use.",
-   "fix": "<b>O que não mostra:</b> Não pode mostrar que os pools nunca deixam deliberadamente parte do espaço dos blocos sem uso e, se um único pool o fizesse, isso não apareceria necessariamente nesses totais."
+   "problem": "“Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. The same study is described in segment 40 as finding the largest increase for the cheapest transactions.",
+   "fix": "De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
   }
  ],
- "could_not_verify": [
-  "The English does not define whether “small users” and “small senders” are classified by individual transfer amounts or by overall activity. The suggested wording leaves that distinction open."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

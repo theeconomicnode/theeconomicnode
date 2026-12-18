@@ -1,92 +1,94 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "504de7fafdf7035347cb1b3ab92f8f15a386622aaed060a128ed28a59f7a7b96",
+ "translation_sha256": "61955c5f9f2fd9cbb5bf4032e5311e065df3fe27069d791ec68ab4557ac2117e",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36040,
- "tokens_in": 9240,
- "tokens_out": 5084,
- "cost_usd": 0.0347,
+ "bytes_sent": 36150,
+ "tokens_in": 9264,
+ "tokens_out": 6932,
+ "cost_usd": 0.0439,
  "usage": {
-  "prompt_tokens": 9240,
-  "completion_tokens": 5084,
-  "total_tokens": 14324,
+  "prompt_tokens": 9264,
+  "completion_tokens": 6932,
+  "total_tokens": 16196,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4075,
+   "reasoning_tokens": 5942,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between what a study did not show and what it cannot show, between observing round amounts and observing how they were rounded, and between Bitcoin’s difficulty adjustment and a reset to zero.",
+ "verdict": "Only after the fixes below. The translation should make clear that the mining study observed very little shift in recorded times, not that it established that someone altered them. The fee questions and the comparisons involving coin age and round amounts also need clarification.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Çalışmalarımızı, ne bulduklarını ve neyi göstermediklerini kısaca listeler” can be read as describing the studies’ collective findings and limits. The English specifies what each study found and what each does not show, and describes the list itself as short.",
-   "fix": "Bitcoin'i para olarak ele alan bir soruyla başlayın. Her okuma yolu, o soruyla ilgili çalışmalarımızın kısa bir listesini sunar ve her çalışmanın ne bulduğunu ve neyi göstermediğini belirtir."
+   "segment": 10,
+   "problem": "“Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.",
+   "fix": "<a href=\"#fees\">Ücretler küçük ölçekli kullanıcılar için adil mi?</a>"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“Neleri gösteremediklerini” reads as what the studies failed to show, whereas “what they cannot show” states a limit on what the studies can establish.",
-   "fix": "Aşağıdan bir soru seçin; ilgili çalışmaları, bu çalışmaların bulgularını ve neleri gösteremeyeceğini inceleyin."
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Coin'lerin yalnızca yaşlanıp yaşlanmadığını sorar” can read as asking only whether the coins aged. The question is whether aging alone accounts for the change in spending frequency.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığına bakar ve bu sıklıktaki değişimin yalnızca coin'lerin yaşlanmasıyla açıklanıp açıklanamayacağını sorgular."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“Tutarların nasıl yuvarlandığını gösterir” reads as saying that the chain reveals the rounding procedure. The English wording is ambiguous in isolation, but the surrounding segments describe an observable pattern: the units in which recorded amounts are round.",
-   "fix": "Zincir, tutarların hangi birimlerde yuvarlak değerlere denk geldiğini gösterir."
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Bitcoin'in ana yuvarlak birimleri cinsinden” reads as expressing amounts in a different unit and then checking whether they are round. The comparison is between amounts that match round dollar values and amounts that match the main round values in bitcoin.",
+   "fix": "Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 37,
-   "problem": "“Doğrudan bir test henüz yapılmadı” says only that a direct test has not been conducted. It drops the forward-looking statement that a direct test is still to come.",
-   "fix": "Bu sorunun doğrudan testi ise daha sonra gelecek."
+   "segment": 32,
+   "problem": "“Bitcoin'in ana yuvarlak birimleri cinsinden” obscures the comparison by making the round bitcoin values sound like units into which the amounts are converted.",
+   "fix": "Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 48,
-   "problem": "“Kurallara uymalarını bekler” narrows “to behave” to formal rule compliance, even though miners can game the rules without breaking them. “Kuralları esnetmek kazanç sağladığında” also drops the point that the rules themselves provide the reward.",
-   "fix": "Bitcoin'in kuralları, anonim ve birbiriyle rekabet eden madencilerden düzgün davranmalarını bekler. Kurallar, onları esnetenlere kazanç sağladığında, madenciler kuralları esnetiyor mu?"
+   "segment": 36,
+   "problem": "“Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.",
+   "fix": "Ücretler küçük ölçekli kullanıcılar için adil mi?"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Madencilik zorluğu sıfırlaması” suggests resetting difficulty to zero or to an initial value rather than readjusting it. “Bunu kullandıklarına” can then read as using the adjustment itself, rather than acting on the temptation to game it.",
-   "fix": "[Bitcoin'de madencilik zorluğunun yeniden ayarlanması, madencileri bu ayarı kendi lehlerine çevirmeye özendiriyor. Bunu yaptıklarına dair bir işaret yok]"
+   "segment": 37,
+   "problem": "“Küçük gönderenlere” describes the senders as small without making clear that the question concerns people sending bitcoin on a small scale.",
+   "fix": "Bu teklif, küçük ölçekli gönderim yapanlara olması gerekenden daha pahalıya mı mal oluyor?"
   },
   {
    "id": "F7",
    "severity": "critical",
    "segment": 50,
-   "problem": "“Sıfırlamalardan önce” misidentifies the events before which the study found no meaningful slowdown: they are difficulty readjustments, not resets to zero.",
-   "fix": "blokların geliş hızı, zorluk yeniden ayarlanmadan önce kayda değer ölçüde düşmedi"
+   "problem": "“Kaydedilen zamanlar çok az kaydırıldı” reads as a finding that someone altered the recorded times. The English reports very little displacement without establishing that anyone deliberately changed the records.",
+   "fix": "ve kaydedilen zamanlarda çok az kayma görüldü."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 51,
-   "problem": "“İki haftada bir yapılan zorluk sıfırlamasını kendi lehlerine çevirmek” suggests a reset on a fixed two-week schedule and can include merely benefiting from it. The study tests for coordinated manipulation of the difficulty readjustment in the two-week cycle.",
-   "fix": "<b>Bu yolda yer almasının nedeni:</b> Madencilerin iki haftalık döngüde yeniden yapılan zorluk ayarını manipüle etmek için birlikte hareket edip etmediğini test eder."
+   "segment": 59,
+   "problem": "“Bir çalışmayı soruya uydurmaya çalışmak” suggests changing the study to fit the question. The English is about not presenting a study as answering more than its evidence supports.",
+   "fix": "Bir soru daha fazla kanıt gerektirdiğinde, bir çalışmayı kapsamını aşan bir soruya yanıt olarak sunmak yerine bunu söyleriz."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The English does not specify whether “small users” and “small senders” are defined by the amount sent, overall activity, or another measure of scale."
+ ],
  "responses": {}
 }

@@ -1,62 +1,69 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "ef29963ab7462a402a9bdff23eca3edfad059e640ba816063bf94ac5529a6604",
+ "translation_sha256": "90f1bef6143a737b12683a1c9a8f0129c47695b0d060f60b48dc6c5c2e04ce74",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35734,
- "tokens_in": 8975,
- "tokens_out": 3495,
- "cost_usd": 0.0264,
+ "bytes_sent": 35746,
+ "tokens_in": 8977,
+ "tokens_out": 4261,
+ "cost_usd": 0.0303,
  "usage": {
-  "prompt_tokens": 8975,
-  "completion_tokens": 3495,
-  "total_tokens": 12470,
+  "prompt_tokens": 8977,
+  "completion_tokens": 4261,
+  "total_tokens": 13238,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3009,
+   "reasoning_tokens": 3635,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that the spending comparison is relative to the amount of bitcoin held, preserve the wording of the fee-rate finding, and avoid presenting the difficulty reset as following an exact calendar schedule.",
+ "verdict": "Only after the fixes below. The main issues are ambiguity about what was measured in the mining study and wording that changes what the study tested.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "In a comparison between large and small coins, “en proporción a la cantidad que se mantiene” leaves unclear whether the denominator is the number of coins or the amount of bitcoin held. The English refers to the amount of bitcoin.",
-   "fix": "En proporción al monto de bitcoin que se mantiene en cada grupo, el bitcoin en monedas grandes se gasta mucho más a menudo que el bitcoin en monedas pequeñas, pero la brecha se ha reducido notablemente desde 2014–19."
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Y sus límites” describes each study’s limits in general, rather than telling readers that each entry explains what the study does not show.",
+   "fix": "Cada ruta es una lista breve de nuestros estudios pertinentes para esa pregunta, con lo que halló cada uno y lo que no muestra."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“Fue la que más subió” states the direction of the change. This sentence says “moved most”; segment 40 separately makes the direction explicit.",
-   "fix": "y la tasa de comisión de las transacciones más baratas fue la que más varió."
+   "severity": "major",
+   "segment": 37,
+   "problem": "In “¿Cuesta esa puja más de lo debido a los remitentes pequeños?”, “a los remitentes pequeños” can attach to “lo debido,” making it sound as if something is owed to the senders. “Remitentes pequeños” also reads like a literal rendering rather than a description of people who send bitcoin on a small scale.",
+   "fix": "¿Les cuesta esa puja más de lo debido a quienes hacen envíos a pequeña escala?"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“Que se produce cada dos semanas” turns “the two-week difficulty reset” into a claim that the reset occurs on a fixed two-week calendar schedule.",
-   "fix": "<b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad del ciclo de dos semanas."
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Premian forzarlas” and “¿las fuerzan los mineros?” do not clearly convey bending the rules to gain an advantage. “Forzar las reglas” can instead suggest imposing or enforcing them.",
+   "fix": "Cuando las propias reglas recompensan a quienes se aprovechan de su flexibilidad, ¿lo hacen los mineros?"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 54,
-   "problem": "“Fue la que más subió” turns “moved most” into “rose most,” making the direction of the largest change explicit where the English does not.",
-   "fix": "y la tasa de comisión de las transacciones más baratas fue la que más varió."
+   "segment": 50,
+   "problem": "“Los tiempos registrados apenas se alteraron” can be read as saying that measured durations barely changed. The second observation is about how little the times recorded in the blocks were shifted, not how little the intervals between blocks changed.",
+   "fix": "En 235 períodos de dos semanas desde 2009, no encontramos señales de que los mineros lo hicieran en conjunto: los bloques no llegaron a un ritmo apreciablemente más lento antes de los reajustes y las horas consignadas en los bloques apenas se desplazaron."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Forzar el reajuste” suggests making the reset happen. The study tested whether miners acted together to manipulate the reset, not whether they acted together to trigger it.",
+   "fix": "<b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad que se realiza cada dos semanas."
   }
  ],
  "could_not_verify": [],

@@ -1,87 +1,106 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "919aaadbb8f3d4feb488247c5f19195321b58ea63471e82bd7c4388221181a93",
+ "translation_sha256": "6def0ce2bcb9546bbae0743b573d58c72290813b7b6e61c933f4790f2fafc3c0",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35818,
- "tokens_in": 8964,
- "tokens_out": 5622,
- "cost_usd": 0.0371,
+ "bytes_sent": 35917,
+ "tokens_in": 8977,
+ "tokens_out": 4483,
+ "cost_usd": 0.0314,
  "usage": {
-  "prompt_tokens": 8964,
-  "completion_tokens": 5622,
-  "total_tokens": 14586,
+  "prompt_tokens": 8977,
+  "completion_tokens": 4483,
+  "total_tokens": 13460,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4750,
+   "reasoning_tokens": 3383,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The repeated study summaries and titles narrow an aggregate spending result to frequency, and the mining section changes how the behavioral premise and a limitation are stated.",
+ "verdict": "Only after the fixes below. The German blurs a spending-frequency finding, changes how the comparison of round amounts is defined, and leaves one of the mining study’s limitations incomplete.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Bitcoin insgesamt bewegt sich seltener” specifies that bitcoin moves less frequently. The English title says “bitcoin overall moves less,” without specifying frequency for the aggregate result.",
-   "fix": "Replace the bracketed translation with “[Kleine Bitcoin-Coins bewegen sich häufiger; insgesamt ist Bitcoin weniger in Bewegung]”."
+   "severity": "major",
+   "segment": 2,
+   "problem": "“mit ihren Befunden und dem, was sie nicht zeigen” does not make clear that each study is presented with its own findings and limits. The second “sie” can also refer to the findings rather than the studies.",
+   "fix": "Beginnen Sie mit einer Frage zu Bitcoin als Geld. Jeder Lesepfad enthält eine kurze Liste unserer Studien zu dieser Frage. Zu jeder Studie erfahren Sie, welche Befunde sie erbracht hat und was sie nicht zeigt."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“Bitcoin insgesamt seltener ausgegeben wird” makes the aggregate finding a claim about frequency. The English explicitly says “more often” for small coins but only “spent less” for bitcoin overall.",
-   "fix": "Replace “während Bitcoin insgesamt seltener ausgegeben wird” with “während Bitcoin insgesamt in geringerem Umfang ausgegeben wird”."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“die einschlägigen Studien zu erkunden, was sie gefunden haben und was sie nicht zeigen können” does not clearly connect the studies, their findings, and their limits: the clauses are tacked onto “die Studien zu erkunden” without a grammatical link.",
+   "fix": "Wählen Sie unten eine Frage aus, um sich über die einschlägigen Studien, ihre Befunde und die Grenzen ihrer Aussagekraft zu informieren."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“seit 2014–19” leaves the time reference unclear in German. The full 2014–19 period is the reference for the narrowing gap.",
-   "fix": "Replace “doch der Abstand ist seit 2014–19 stark kleiner geworden” with “doch seit dem Zeitraum 2014–19 hat sich der Abstand stark verringert”."
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“in geringerem Umfang ausgegeben” reads as a decrease in the volume spent. The finding is about how often bitcoin is spent overall, as segment 19 makes clear.",
+   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 42,
-   "problem": "“Bitcoin insgesamt bewegt sich seltener” again specifies lower frequency where the English title says only that bitcoin overall moves less.",
-   "fix": "Replace the bracketed translation with “[Kleine Bitcoin-Coins bewegen sich häufiger; insgesamt ist Bitcoin weniger in Bewegung]”."
+   "segment": 26,
+   "problem": "“entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” reads as matching specific Bitcoin amount levels. The English compares whether amounts are round in dollars with whether they are round when expressed in Bitcoin’s main round units.",
+   "fix": "Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“Bitcoin insgesamt seltener ausgegeben wird” again narrows “bitcoin overall is spent less” to a claim about how often spending occurs.",
-   "fix": "Replace “während Bitcoin insgesamt seltener ausgegeben wird” with “während Bitcoin insgesamt in geringerem Umfang ausgegeben wird”."
+   "severity": "major",
+   "segment": 30,
+   "problem": "“ob und in welcher Währung die erfassten Beträge rund sind” narrows “how amounts are rounded” and can suggest that the blockchain identifies a particular currency for each amount. The English describes observable rounding patterns.",
+   "fix": "Die Blockchain zeigt, welche Rundungsmuster die Beträge aufweisen."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 48,
-   "problem": "“verlangen” makes the expected behavior sound like a protocol requirement rather than something the rules ask of miners. “Die Regeln … beugen” is also a literal calque that can suggest changing the rules themselves rather than exploiting the leeway they allow.",
-   "fix": "Die Regeln von Bitcoin erwarten von anonymen, miteinander konkurrierenden Minern, dass sie sich korrekt verhalten. Wenn es sich nach diesen Regeln auszahlt, ihren Spielraum auszunutzen, tun Miner das dann?"
+   "segment": 32,
+   "problem": "“entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” makes the Bitcoin side of the comparison sound like a match to specific amount levels, rather than a test of roundness in Bitcoin’s main round units.",
+   "fix": "Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind."
   },
   {
    "id": "F7",
    "severity": "critical",
+   "segment": 43,
+   "problem": "“in geringerem Umfang ausgegeben” reads as a decrease in the volume spent rather than in how often bitcoin is spent overall.",
+   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“ihren Spielraum auszunutzen” suggests using discretion the rules allow. “Bending them” asks whether miners bend the rules themselves.",
+   "fix": "Wenn es sich nach diesen Regeln auszahlt, sie zurechtzubiegen, tun Miner das dann?"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“verlockt Miner zur Manipulation” explicitly names manipulation as the action in the translated title. The English title leaves the action implicit.",
+   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin ist für Miner eine Versuchung. Es gibt keinen Hinweis darauf, dass sie ihr nachgeben]"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
    "segment": 52,
-   "problem": "“einzelne Manipulationen” makes the limitation sound like it applies to individual incidents. In context, “isolated manipulation by one miner or pool” contrasts action by a lone miner or pool with coordinated action, not occasional manipulation with repeated manipulation.",
-   "fix": "<b>Was sie nicht zeigt:</b> Sie kann nicht ausschließen, dass ein einzelner Miner oder Pool allein manipuliert hat. Ebenso wenig kann sie Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben."
+   "problem": "“Ebenso wenig kann sie Effekte unterhalb der Schwellen, die wir vorab festgelegt haben” is missing “ausschließen,” leaving the second limitation incomplete. “Allein” also describes who acted without explicitly preserving the isolated nature of the manipulation.",
+   "fix": "<b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben."
   }
  ],
- "could_not_verify": [
-  "The excerpts do not define the exact aggregate measure behind “bitcoin overall moves less” and “bitcoin overall is spent less” in segments 17, 18, 42 and 43. The proposed wording preserves the English without choosing a measure."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

@@ -1,101 +1,78 @@
 {
  "page": "/reading-paths/",
  "lang": "zh-Hans",
- "translation_sha256": "c525c9da91ce25b6452af5b29c5a7f247e7371fb2f89fcc588f38333f9b9acab",
+ "translation_sha256": "812565eac3c45ff2fb96013c9d47506fd1e17fb22c32e9e56eae2db80e56664b",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34688,
- "tokens_in": 8993,
- "tokens_out": 4964,
- "cost_usd": 0.0338,
+ "bytes_sent": 34766,
+ "tokens_in": 9014,
+ "tokens_out": 4379,
+ "cost_usd": 0.0309,
  "usage": {
-  "prompt_tokens": 8993,
-  "completion_tokens": 4964,
-  "total_tokens": 13957,
+  "prompt_tokens": 9014,
+  "completion_tokens": 4379,
+  "total_tokens": 13393,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4050,
+   "reasoning_tokens": 3641,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation narrows who the fee question is about, obscures the basis of the spending comparison, and changes how some findings and limitations are stated.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the open question about older coins, make clear that thinking in dollars is only a possibility, and describe the difficulty reset without implying an exact calendar schedule.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 10,
-   "problem": "“小额用户” defines small users by the amounts they transact. The English does not specify that criterion.",
-   "fix": "<a href=\"#fees\">手续费对使用规模较小的用户公平吗？</a>"
+   "segment": 6,
+   "problem": "“便于跟读” suggests reading aloud after someone or following a model text. The English says the editors chose an order that readers would find easy to follow.",
+   "fix": "<b>如何阅读一条路径。</b>编号表示编辑为方便读者阅读而安排的顺序，并不是一连串已被证明的步骤。每项研究都是独立的，彼此互不依赖。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“被储存” can mean that bitcoin is placed in storage, whereas “saved” contrasts keeping it as savings with spending it.",
-   "fix": "<a href=\"#spent\">比特币是被花掉，还是被存下来？</a>"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“只是因为币龄增加” frames the unresolved explanation as coins becoming older. The English leaves open how much of the overall result can be explained by older coins; it does not specify an increase in coin age as the explanation being tested.",
+   "fix": "如今小额币被花费的频率高于过去同币龄的币，而比特币整体被花费得更少；整体的下降有多少仅仅可由币龄较长的币解释，仍无定论。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 15,
-   "problem": "“被储存” suggests storage rather than saving as the alternative to spending.",
-   "fix": "比特币是被花掉，还是被存下来？"
+   "segment": 30,
+   "problem": "“按美元思考” is a literal rendering that obscures the point: someone may pay in bitcoin while mentally reckoning amounts in dollars.",
+   "fix": "即使用比特币支付的人，心里也可能是按美元算的。区块链显示的是金额呈现出的整额模式。"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 22,
-   "problem": "“相对于所持数量” leaves the denominator unclear and can be read as the number of coins held. The comparison is relative to the amount of bitcoin held in each size group.",
-   "fix": "按两类币各自所含的比特币总量衡量，大额币中的比特币被花费的频率远高于小额币中的比特币，但自 2014–19 年以来，这一差距已大幅缩小。"
+   "segment": 43,
+   "problem": "“只是因为币龄增加” replaces the open question about how much older coins explain with a more specific question about the effect of coin age increasing.",
+   "fix": "如今小额币被花费的频率高于过去同币龄的币，而比特币整体被花费得更少；整体的下降有多少仅仅可由币龄较长的币解释，仍无定论。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 36,
-   "problem": "“小额用户” limits “small users” to users who transact in small amounts, a criterion the heading does not specify.",
-   "fix": "手续费对使用规模较小的用户公平吗？"
+   "segment": 50,
+   "problem": "“记录的时间也几乎没有被推移” is unclear in Chinese: “时间推移” normally refers to the passage of time. The finding concerns how little the times recorded in blocks were shifted.",
+   "fix": "区块中记录的时间也几乎没有出现偏移。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“小额发送者” treats small transaction amounts as the defining feature of “small senders.” The English leaves the measure of scale open.",
-   "fix": "这种出价是否让发送规模较小的用户承担了超出应有水平的成本？"
-  },
-  {
-   "id": "F7",
    "severity": "critical",
-   "segment": 41,
-   "problem": "“无法证明” says the study cannot prove that pools never withhold space, leaving open whether it can nevertheless show this. The English says the study cannot show it.",
-   "fix": "<b>它没有说明的：</b>这项研究不能说明矿池从不故意让部分区块空间空着；即使单个矿池这样做，也不一定会反映在这些汇总数据中。"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 50,
-   "problem": "“记录的时间也几乎没有偏移” reads as a finding about time drift. “Were barely pushed” refers to how little the recorded times were shifted.",
-   "fix": "记录的时间也几乎没有被推移。"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 56,
-   "problem": "“无法证明” limits only what the study can prove. “Cannot show” also rules out treating the study as showing that pools never withhold space.",
-   "fix": "<b>它没有说明的：</b>这项研究不能说明矿池从不故意让部分区块空间空着；即使单个矿池这样做，也不一定会反映在这些汇总数据中。"
+   "segment": 51,
+   "problem": "“每两周一次” states an exact calendar frequency. The English describes a two-week difficulty reset without specifying that it occurs once every two calendar weeks.",
+   "fix": "<b>为什么列入此路径：</b>它检验矿工是否联手操纵两周周期的难度重置。"
   }
  ],
- "could_not_verify": [
-  "The excerpts do not define how “small users” or “small senders” are classified, so a more specific Chinese label cannot be verified."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

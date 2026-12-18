@@ -1,141 +1,80 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "8a146039d2911f2d42fe420830840f118c4e9f398219eec22c9134b101df0ede",
+ "translation_sha256": "e07435fe8803d979107e0cfc5cdbc2966f7de0cac52a320257148a105a00a3cf",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38342,
- "tokens_in": 9413,
- "tokens_out": 5562,
- "cost_usd": 0.0372,
+ "bytes_sent": 38343,
+ "tokens_in": 9410,
+ "tokens_out": 4966,
+ "cost_usd": 0.0342,
  "usage": {
-  "prompt_tokens": 9413,
-  "completion_tokens": 5562,
-  "total_tokens": 14975,
+  "prompt_tokens": 9410,
+  "completion_tokens": 4966,
+  "total_tokens": 14376,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3844,
+   "reasoning_tokens": 4239,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish individual coins by the amount of bitcoin they contain, preserve the comparator in the round-amount finding, and keep the typical fee rate separate from the result for the cheapest transactions.",
+ "verdict": "Only after the fixes below. The translation omits whose studies the paths list, narrows the scope of an unresolved finding, and changes how the mining rules and the relationship between two studies are described.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Liệt kê các nghiên cứu … về câu hỏi đó, kết quả và giới hạn” omits that the list is short, narrows relevant studies to studies specifically about the question, and replaces what each study does not show with general limitations.",
-   "fix": "Bắt đầu từ một câu hỏi về Bitcoin với vai trò là tiền. Mỗi lộ trình gồm một danh sách ngắn các nghiên cứu của chúng tôi có liên quan đến câu hỏi đó, nêu rõ từng nghiên cứu phát hiện được gì và không cho thấy điều gì."
+   "problem": "“các nghiên cứu liên quan” omits “our,” so the description no longer says that the paths list The Economic Node’s own studies.",
+   "fix": "Mỗi lộ trình là một danh sách ngắn các nghiên cứu của chúng tôi liên quan đến câu hỏi đó, nêu rõ từng nghiên cứu phát hiện được gì và không cho thấy điều gì."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Có kích cỡ ra sao” can be read as physical or data size. Here size is the amount of bitcoin in a coin.",
-   "fix": "Nhưng tần suất các coin di chuyển và số tiền trong mỗi coin cho biết khá nhiều điều."
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“trong mức giảm đó” makes the unresolved explanation apply specifically to the overall drop in spending. The English “how much of that” leaves the reference implicit.",
+   "fix": "vẫn chưa rõ chỉ riêng việc các coin có tuổi đời cao hơn có thể giải thích được bao nhiêu phần của kết quả này."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Các đồng bitcoin nhỏ” does not clearly identify individual coins containing a small amount of bitcoin; “đồng bitcoin” can instead be read as the currency unit.",
-   "fix": "Replace the bracketed translation with [Các coin chứa ít bitcoin di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]."
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“trong mức giảm đó” makes the unresolved explanation apply specifically to the overall drop in spending. The English “how much of that” leaves the reference implicit.",
+   "fix": "vẫn chưa rõ chỉ riêng việc các coin có tuổi đời cao hơn có thể giải thích được bao nhiêu phần của kết quả này."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Các đồng bitcoin nhỏ” leaves the basis for the size classification unclear. The finding concerns coins containing small amounts of bitcoin.",
-   "fix": "Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn mức ghi nhận trước đây ở các coin cùng độ tuổi, trong khi xét chung, bitcoin được chi tiêu ít hơn; vẫn chưa rõ bao nhiêu trong mức giảm đó chỉ là do các coin có tuổi đời cao hơn."
+   "segment": 48,
+   "problem": "“đòi hỏi … phải cư xử đúng mực” makes good behavior sound like a formal requirement. The English “ask … to behave” describes an expectation, which matters because the next sentence asks whether miners bend the rules.",
+   "fix": "Các quy tắc của Bitcoin đặt ra kỳ vọng rằng các thợ đào ẩn danh đang cạnh tranh với nhau sẽ hành xử đúng mực."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Các đồng bitcoin lớn” does not make clear that the coins are large by the amount of bitcoin they contain.",
-   "fix": "Replace the bracketed translation with [Các coin chứa nhiều bitcoin di chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp]."
+   "segment": 49,
+   "problem": "“Đợt đặt lại độ khó” reads as one reset event, whereas the English title refers to Bitcoin’s recurring reset mechanism.",
+   "fix": "[Cơ chế đặt lại độ khó của Bitcoin tạo cám dỗ cho thợ đào. Không có dấu hiệu họ tận dụng cơ hội đó]"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Các đồng coin lớn” and “các đồng coin nhỏ” can be read as categories of cryptocurrencies rather than groups of individual coins distinguished by how much bitcoin they contain.",
-   "fix": "Tính theo lượng nắm giữ, bitcoin trong các coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn nhiều so với bitcoin trong các coin chứa ít bitcoin, nhưng chênh lệch đã thu hẹp mạnh kể từ giai đoạn 2014–19."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Có kích cỡ khác nhau” can suggest differences in data size rather than differences in the amount of bitcoin in each coin.",
-   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu so sánh tần suất chi tiêu giữa các nhóm coin chứa lượng bitcoin khác nhau."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Các đơn vị chính dùng để xét độ tròn theo bitcoin” describes units used for an analytical procedure. The comparison is specifically with amounts that are round in Bitcoin’s main round units.",
-   "fix": "Các số tiền nhỏ được ghi trên mạng Bitcoin hiện thường là số tròn theo đô la hơn là số tròn theo các đơn vị tròn chính của bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Các đơn vị chính dùng để xét độ tròn theo bitcoin” describes units used for an analytical procedure. The comparison is specifically with amounts that are round in Bitcoin’s main round units.",
-   "fix": "Các số tiền nhỏ được ghi trên mạng Bitcoin hiện thường là số tròn theo đô la hơn là số tròn theo các đơn vị tròn chính của bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“Đơn giá này” points back to the typical fee rate, making the final clause sound like another claim about that same statistic. The 36% applies to the typical rate; the largest change was among the cheapest transactions.",
-   "fix": "Từ năm 2016 đến 2024, khi các khối xuất hiện chậm hơn 10%, đơn giá phí điển hình cao hơn khoảng 36%; nhóm giao dịch rẻ nhất có mức thay đổi về đơn giá phí lớn nhất."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 42,
-   "problem": "“Các đồng bitcoin nhỏ” does not clearly identify individual coins containing a small amount of bitcoin; “đồng bitcoin” can instead be read as the currency unit.",
-   "fix": "Replace the bracketed translation with [Các coin chứa ít bitcoin di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“Các đồng bitcoin nhỏ” leaves the basis for the size classification unclear. The finding concerns coins containing small amounts of bitcoin.",
-   "fix": "Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn mức ghi nhận trước đây ở các coin cùng độ tuổi, trong khi xét chung, bitcoin được chi tiêu ít hơn; vẫn chưa rõ bao nhiêu trong mức giảm đó chỉ là do các coin có tuổi đời cao hơn."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 44,
-   "problem": "“Các đồng coin nhỏ” commonly suggests small cryptocurrencies. Here it means individual coins containing small amounts of bitcoin, which is why the study offers another angle on small amounts.",
-   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu nói về các coin chứa ít bitcoin, một góc nhìn khác về các số tiền nhỏ. Nghiên cứu này không xem xét phí."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 50,
-   "problem": "“Hầu như không bị chỉnh lệch” can be read as saying that changes to recorded times were rare. “Barely pushed” describes the small size of the shift, not how often it happened.",
-   "fix": "Replace “các thời điểm được ghi lại hầu như không bị chỉnh lệch” with “các thời điểm được ghi lại chỉ bị dịch đi rất ít”."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Đơn giá này” points back to the typical fee rate, making the final clause sound like another claim about that same statistic. The 36% applies to the typical rate; the largest change was among the cheapest transactions.",
-   "fix": "Từ năm 2016 đến 2024, khi các khối xuất hiện chậm hơn 10%, đơn giá phí điển hình cao hơn khoảng 36%; nhóm giao dịch rẻ nhất có mức thay đổi về đơn giá phí lớn nhất."
+   "segment": 55,
+   "problem": "“không phải phần tiếp theo” says this is not another installment. “Not a follow-up” specifically says it is not a study undertaken to follow up on the preceding study.",
+   "fix": "Đây là một nghiên cứu riêng với phương pháp riêng, không phải là nghiên cứu tiếp nối nghiên cứu trước đó."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The supplied English does not specify whether “that” in segments 18 and 43 refers only to the overall decline in spending."
+ ],
  "responses": {}
 }

@@ -1,115 +1,71 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "6ee6ba5369fed5cc4b6a8d4bde211ca3c75da4913a360a743c4a91c824d3b728",
+ "translation_sha256": "66d7b2075aecec1ea418dff6537e08766877f2c88f98c41b855bf83bd9e4ddf3",
  "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 45691,
- "tokens_in": 9425,
- "tokens_out": 6008,
- "cost_usd": 0.0395,
+ "bytes_sent": 45817,
+ "tokens_in": 9437,
+ "tokens_out": 4276,
+ "cost_usd": 0.0308,
  "usage": {
-  "prompt_tokens": 9425,
-  "completion_tokens": 6008,
-  "total_tokens": 15433,
+  "prompt_tokens": 9437,
+  "completion_tokens": 4276,
+  "total_tokens": 13713,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4852,
+   "reasoning_tokens": 3521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation shifts the start of the mining study’s observation period, obscures a finding about how often round amounts occur, and changes the scope or meaning of several other passages.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish rounding patterns from how amounts are displayed, make clear what the aggregate figures may miss, and avoid adding time bounds or exact timing that the English does not state.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“हर रास्ते में हमारे अध्ययनों की सूची है” omits both that the list is short and that it is limited to studies relevant to the starting question.",
-   "fix": "पढ़ने के हर रास्ते में उस सवाल से जुड़े हमारे अध्ययनों की एक छोटी सूची है। साथ में बताया गया है कि हर अध्ययन में क्या पाया गया और वह क्या नहीं दिखाता।"
+   "segment": 30,
+   "problem": "“राशियाँ किस तरह गोल संख्याओं में दिखती हैं” makes the observation sound like a matter of how amounts are displayed. The English says the blockchain shows the rounding patterns in the amounts themselves.",
+   "fix": "ब्लॉकचेन दिखाता है कि दर्ज राशियों में राउंडिंग का क्या पैटर्न है।"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“हर अध्ययन को अलग से पढ़ा जा सकता है” says each study can be read separately. The English says each study stands on its own, not just that readers can skip ahead.",
-   "fix": "हर अध्ययन अपने आप में स्वतंत्र है, और कोई भी अध्ययन किसी दूसरे पर निर्भर नहीं है।"
+   "severity": "critical",
+   "segment": 41,
+   "problem": "In “वह इन कुल आँकड़ों में ज़रूरी नहीं कि दिखे,” “वह” reads as referring to the pool. The limitation is that a single pool’s act of holding back space might not be detectable in the aggregate figures.",
+   "fix": "<b>यह क्या नहीं दिखाता:</b> यह नहीं दिखा सकता कि पूल कभी जगह रोककर नहीं रखते। अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि उसका ऐसा करना इन कुल आँकड़ों में दिखे।"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“ज़्यादा बार स्थानांतरित होते हैं” can be read as a claim about the number of transfers. The headline describes a higher movement rate, which the next segment relates to the amount held.",
-   "fix": "[बड़े बिटकॉइन कॉइन के स्थानांतरण की दर ज़्यादा है, लेकिन अंतर कम हुआ है]"
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“2009 से अब तक के 235 दो-सप्ताह के दौरों” implies that the 235 periods cover the span from 2009 through the present. The English says the study examined 235 two-week periods since 2009 without specifying coverage through the present.",
+   "fix": "2009 से आगे की दो-दो हफ़्ते की 235 अवधियों में हमें इस बात का कोई संकेत नहीं मिला कि माइनरों ने ऐसा मिलकर किया: रीसेट से पहले ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं आई, और दर्ज किए गए समय में बस नाममात्र का खिसकाव दिखा।"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 26,
-   "problem": "“बिटकॉइन में गोल राशियाँ पहले से बहुत कम हो गई हैं” can mean the amounts became smaller or their absolute count fell. The finding is that such amounts occur much less often.",
-   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।"
+   "segment": 51,
+   "problem": "“हर दो हफ़्ते पर होने वाले” states that the reset occurs on an exact two-week calendar schedule. The English calls it the “two-week difficulty reset” without making that stronger timing claim.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह परखता है कि क्या माइनरों ने दो हफ़्ते के चक्र वाले कठिनाई रीसेट में हेराफेरी करने के लिए मिलकर काम किया।"
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 32,
-   "problem": "“बिटकॉइन में गोल राशियाँ पहले से बहुत कम हो गई हैं” can mean the amounts became smaller or their absolute count fell. The finding is that such amounts occur much less often.",
-   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“सबसे कम शुल्क वाले लेनदेन” can be read as ranking transactions by total fee paid. “The cheapest transactions” does not specify that ranking basis.",
-   "fix": "और सबसे सस्ते लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“नियमों का चालाकी से फ़ायदा उठाने” covers taking advantage of the rules as written. The question here is specifically whether miners bend the rules when doing so pays.",
-   "fix": "जब नियमों को अपने हिसाब से मोड़ने से फ़ायदा मिलता हो, तो क्या माइनर ऐसा करते हैं?"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“इस प्रलोभन का फ़ायदा उठाते हों” makes the temptation itself what miners exploit. The English says there is no sign that they act on the temptation.",
-   "fix": "[Bitcoin का माइनिंग रीसेट माइनरों को लुभाता है। माइनर इस मौके का फ़ायदा उठाते हों, इसका कोई संकेत नहीं है।]"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“2009 के बाद के” means after 2009 and excludes that year. “Since 2009” gives 2009 as the starting point for the 235 periods.",
-   "fix": "2009 से लेकर अब तक के 235 दो-सप्ताह के दौरों में"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 54,
-   "problem": "“सबसे कम शुल्क वाले लेनदेन” can be read as ranking transactions by total fee paid. “The cheapest transactions” does not specify that ranking basis.",
-   "fix": "और सबसे सस्ते लेनदेन की शुल्क दरों में सबसे ज़्यादा बदलाव हुआ।"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 55,
-   "problem": "“ब्लॉक की गति” can mean the speed at which a block travels through the network. “Block pace” means how quickly blocks arrive.",
-   "fix": "यह देखता है कि ब्लॉक आने की रफ़्तार का शुल्क से क्या संबंध है।"
+   "segment": 56,
+   "problem": "In “वह इन कुल आँकड़ों में ज़रूरी नहीं कि दिखे,” “वह” reads as referring to the pool. The English says that the pool’s act of holding back space, not the pool itself, might go undetected in the aggregate figures.",
+   "fix": "<b>यह क्या नहीं दिखाता:</b> यह नहीं दिखा सकता कि पूल कभी जगह रोककर नहीं रखते। अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि उसका ऐसा करना इन कुल आँकड़ों में दिखे।"
   }
  ],
- "could_not_verify": [
-  "Segments 39 and 54 do not establish whether “the cheapest transactions” are grouped by total fee or by fee rate."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

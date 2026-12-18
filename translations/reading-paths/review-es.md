@@ -1,21 +1,23 @@
 # Translation review: /es/reading-paths/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ef29963ab7462a402a9bdff23eca3edfad059e640ba816063bf94ac5529a6604`; 8975 tokens in, 3495 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `90f1bef6143a737b12683a1c9a8f0129c47695b0d060f60b48dc6c5c2e04ce74`; 8977 tokens in, 4261 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should make clear that the spending comparison is relative to the amount of bitcoin held, preserve the wording of the fee-rate finding, and avoid presenting the difficulty reset as following an exact calendar schedule.
+Only after the fixes below. The main issues are ambiguity about what was measured in the mining study and wording that changes what the study tested.
 
 ## Findings
 
-- **F1** (critical, segment 22): In a comparison between large and small coins, “en proporción a la cantidad que se mantiene” leaves unclear whether the denominator is the number of coins or the amount of bitcoin held. The English refers to the amount of bitcoin.  
-  Proposed fix: En proporción al monto de bitcoin que se mantiene en cada grupo, el bitcoin en monedas grandes se gasta mucho más a menudo que el bitcoin en monedas pequeñas, pero la brecha se ha reducido notablemente desde 2014–19.
-- **F2** (critical, segment 39): “Fue la que más subió” states the direction of the change. This sentence says “moved most”; segment 40 separately makes the direction explicit.  
-  Proposed fix: y la tasa de comisión de las transacciones más baratas fue la que más varió.
-- **F3** (critical, segment 51): “Que se produce cada dos semanas” turns “the two-week difficulty reset” into a claim that the reset occurs on a fixed two-week calendar schedule.  
-  Proposed fix: <b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad del ciclo de dos semanas.
-- **F4** (critical, segment 54): “Fue la que más subió” turns “moved most” into “rose most,” making the direction of the largest change explicit where the English does not.  
-  Proposed fix: y la tasa de comisión de las transacciones más baratas fue la que más varió.
+- **F1** (major, segment 2): “Y sus límites” describes each study’s limits in general, rather than telling readers that each entry explains what the study does not show.  
+  Proposed fix: Cada ruta es una lista breve de nuestros estudios pertinentes para esa pregunta, con lo que halló cada uno y lo que no muestra.
+- **F2** (major, segment 37): In “¿Cuesta esa puja más de lo debido a los remitentes pequeños?”, “a los remitentes pequeños” can attach to “lo debido,” making it sound as if something is owed to the senders. “Remitentes pequeños” also reads like a literal rendering rather than a description of people who send bitcoin on a small scale.  
+  Proposed fix: ¿Les cuesta esa puja más de lo debido a quienes hacen envíos a pequeña escala?
+- **F3** (major, segment 48): “Premian forzarlas” and “¿las fuerzan los mineros?” do not clearly convey bending the rules to gain an advantage. “Forzar las reglas” can instead suggest imposing or enforcing them.  
+  Proposed fix: Cuando las propias reglas recompensan a quienes se aprovechan de su flexibilidad, ¿lo hacen los mineros?
+- **F4** (critical, segment 50): “Los tiempos registrados apenas se alteraron” can be read as saying that measured durations barely changed. The second observation is about how little the times recorded in the blocks were shifted, not how little the intervals between blocks changed.  
+  Proposed fix: En 235 períodos de dos semanas desde 2009, no encontramos señales de que los mineros lo hicieran en conjunto: los bloques no llegaron a un ritmo apreciablemente más lento antes de los reajustes y las horas consignadas en los bloques apenas se desplazaron.
+- **F5** (major, segment 51): “Forzar el reajuste” suggests making the reset happen. The study tested whether miners acted together to manipulate the reset, not whether they acted together to trigger it.  
+  Proposed fix: <b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad que se realiza cada dos semanas.
 
 ## Could not verify
 
