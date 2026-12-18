@@ -105,7 +105,7 @@
     {
       "kind": "text",
       "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
-      "tr": "Angka panjang di baris pertama adalah sidik jari SHA-256 dari tabel harian. Studi mencatat nilai yang sama di <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, pada <code>provenance.data_sha256</code>, bersama sidik jari kode pengujian, berkas harga eksternal yang dipakai, dan rentang blok yang dipindai (0 sampai 979.414). Jika sidik jari Anda cocok, Anda memiliki tabel yang sama dengan yang dipakai dalam pengujian, sejauh jaminan praktis yang diberikan SHA-256. Jika satu angka hitungan saja di dalamnya berubah, sidik jarinya akan sama sekali berbeda."
+      "tr": "Angka panjang di baris pertama adalah sidik jari SHA-256 dari tabel harian. Studi mencatat nilai yang sama di <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, pada <code>provenance.data_sha256</code>, bersama sidik jari kode pengujian dan sidik jari berkas harga eksternal yang dipakai, serta rentang blok yang dipindai (0 sampai 979.414). Jika sidik jari Anda cocok, Anda memiliki tabel yang sama dengan yang dipakai dalam pengujian, sejauh jaminan praktis yang diberikan SHA-256. Jika satu angka hitungan saja di dalamnya berubah, sidik jarinya akan sama sekali berbeda."
     },
     {
       "kind": "text",
@@ -115,7 +115,7 @@
     {
       "kind": "text",
       "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
-      "tr": "Skrip pembangunan ulang menjalankan skrip pengujian studi, yaitu kode yang sama yang dibekukan protokol sebelum pengujian konfirmasi, pada tabel harian, lalu menggambar tabel dan grafik halaman dari hasilnya. Skrip ini berjalan di folder sementara dan tidak memerlukan jaringan. Membacanya adalah cara tercepat untuk melihat persis bagaimana setiap angka di halaman dihitung. Protokol yang diterapkannya, dan bukti kapan protokol itu dibekukan, ada dalam materi yang sama (<a href=\"/methods/notes/why-we-timestamp-protocols/\">mengapa kami memberi cap waktu pada pengujian kami</a>)."
+      "tr": "Skrip pembangunan ulang menjalankan skrip pengujian studi, yaitu kode yang sama yang dibekukan protokol sebelum pengujian konfirmasi, pada tabel harian, lalu menggambar tabel dan grafik halaman dari hasilnya. Skrip ini berjalan di folder sementara dan tidak memerlukan jaringan. Membacanya adalah cara tercepat untuk melihat persis bagaimana setiap angka di halaman dihitung. Protokol yang diterapkannya, dan bukti kapan protokol itu dibekukan, ada dalam materi yang sama (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [mengapa kami memberi cap waktu pada pengujian kami])."
     },
     {
       "kind": "text",
@@ -130,7 +130,7 @@
     {
       "kind": "text",
       "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
-      "tr": "Ini bukan hanya pilihan pembaca. Pemeriksaan otomatis membangun ulang setiap studi yang memiliki skrip pembangunan ulang, yang wajib dimiliki setiap studi sebelum dapat dipublikasikan. Pemeriksaan ini berjalan di folder baru tanpa jaringan, pada setiap perubahan yang diusulkan untuk sebuah studi atau untuk alat yang membangunnya, sebelum setiap pembaruan situs, dan setiap hari Senin meskipun tidak ada yang berubah. Pemeriksaan ini membandingkan seluruh folder keluaran dua arah: berkas yang hilang, berlebih, atau berubah akan menggagalkannya. Kegagalan menghentikan pembaruan situs, dan proses mingguan yang gagal ditandai oleh audit harian kami, sehingga grafik yang dipublikasikan dan berhenti dapat dibangun ulang akan ketahuan dalam seminggu. Pemeriksaan otomatis tidak menghitung ulang sidik jari data; untuk itulah langkah di atas."
+      "tr": "Ini bukan hanya pilihan pembaca. Pemeriksaan otomatis membangun ulang setiap studi yang memiliki skrip pembangunan ulang, yang wajib dimiliki setiap studi sebelum dapat dipublikasikan. Pemeriksaan ini berjalan di folder baru tanpa jaringan, pada setiap perubahan yang diusulkan untuk sebuah studi atau untuk alat yang membangunnya, sebelum setiap pembaruan situs, dan setiap hari Senin meskipun tidak ada yang berubah. Pemeriksaan ini membandingkan seluruh folder keluaran dua arah: berkas yang hilang, berlebih, atau berubah akan menggagalkannya. Kegagalan menghentikan pembaruan situs, dan proses mingguan yang gagal ditandai oleh audit harian kami, sehingga grafik yang telah dipublikasikan tetapi tidak lagi dapat dibangun ulang akan ketahuan dalam seminggu. Pemeriksaan otomatis tidak menghitung ulang sidik jari data; untuk itulah langkah di atas."
     },
     {
       "kind": "text",
@@ -195,7 +195,7 @@
     {
       "kind": "text",
       "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
-      "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan MIT. <a href=\"/licence/\">Rincian</a>"
+      "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
     },
     {
       "kind": "text",
@@ -215,7 +215,7 @@
     {
       "kind": "text",
       "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
-      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer [Periksa sendiri hasil kami, di komputer Anda]. Catatan metode. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
     }
   ]
 }

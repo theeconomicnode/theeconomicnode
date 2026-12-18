@@ -10,7 +10,7 @@
     {
       "kind": "description",
       "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
-      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen: Bauen Sie jede Tabelle und Grafik einer Bitcoin-Studie aus Daten und Code nach und vergleichen Sie."
+      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen: So bauen Sie jede Tabelle und Grafik einer Bitcoin-Studie aus veröffentlichten Daten und Code nach."
     },
     {
       "kind": "text",
@@ -25,7 +25,7 @@
     {
       "kind": "text",
       "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen. Jede Tabelle und jede Grafik in unseren Studien wird von veröffentlichtem Code aus veröffentlichten Daten erzeugt. Sie können sie also auf Ihrem eigenen Rechner neu aufbauen und prüfen, ob Ihre Kopie mit unserer genau übereinstimmt, Byte für Byte. Diese Notiz zeigt Schritt für Schritt, wie das geht, am Beispiel unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Preist jemand in Bitcoin?]."
+      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen. Jede Tabelle und jede Grafik in unseren Studien wird von veröffentlichtem Code aus veröffentlichten Daten erzeugt. Sie können sie also auf Ihrem eigenen Rechner neu aufbauen und prüfen, ob Ihre Kopie mit unserer genau übereinstimmt, Byte für Byte. Diese Notiz zeigt Schritt für Schritt, wie das geht, am Beispiel unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Legt jemand Preise in Bitcoin fest?]."
     },
     {
       "kind": "attr",
@@ -50,7 +50,7 @@
     {
       "kind": "text",
       "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
-      "tr": "<b>Reproduktion:</b> Der veröffentlichte Code liefert, auf die veröffentlichten Daten angewendet, die veröffentlichten Tabellen und Grafiken. Diese Notiz behandelt sie. Sie zeigt, dass nichts auf der Seite von Hand bearbeitet wurde oder von einem Schritt abhängt, den wir nicht veröffentlicht haben."
+      "tr": "<b>Reproduktion:</b> Der veröffentlichte Code liefert, auf die veröffentlichten Daten angewendet, die veröffentlichten Tabellen und Grafiken. Diese Notiz behandelt die Reproduktion. Sie zeigt, dass nichts auf der Seite von Hand bearbeitet wurde oder von einem Schritt abhängt, den wir nicht veröffentlicht haben."
     },
     {
       "kind": "text",
@@ -105,7 +105,7 @@
     {
       "kind": "text",
       "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
-      "tr": "Die lange Zahl in der ersten Zeile ist der SHA-256-Fingerabdruck der Tagestabelle. Die Studie hält denselben Wert in ihrer <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> unter <code>provenance.data_sha256</code> fest, zusammen mit den Fingerabdrücken des Testcodes und der verwendeten externen Preisdateien sowie dem durchsuchten Blockbereich (0 bis 979.414). Stimmt Ihr Fingerabdruck überein, haben Sie dieselbe Tabelle, die die Tests verwendet haben, soweit SHA-256 dies praktisch sicherstellt. Hätte sich auch nur eine einzige Zahl darin geändert, wäre der Fingerabdruck völlig anders."
+      "tr": "Die lange Zahl in der ersten Zeile ist der SHA-256-Fingerabdruck der Tagestabelle. Die Studie hält denselben Wert in ihrer <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> unter <code>provenance.data_sha256</code> fest, zusammen mit den Fingerabdrücken des Testcodes und der verwendeten externen Preisdateien sowie dem durchsuchten Blockbereich (0 bis 979.414). Stimmt Ihr Fingerabdruck überein, haben Sie dieselbe Tabelle, die die Tests verwendet haben, soweit SHA-256 dies praktisch sicherstellt. Hätte sich auch nur ein einziger Zählwert darin geändert, wäre der Fingerabdruck völlig anders."
     },
     {
       "kind": "text",
@@ -115,7 +115,7 @@
     {
       "kind": "text",
       "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
-      "tr": "Das Neuaufbau-Skript führt das Testskript der Studie, also denselben Code, den das Protokoll vor dem Bestätigungslauf festgelegt hat, auf der Tagestabelle aus und zeichnet dann die Tabellen und Grafiken der Seite aus den Ergebnissen. Es läuft in einem temporären Ordner und braucht kein Netzwerk. Es zu lesen ist der schnellste Weg, genau zu sehen, wie jede Zahl auf der Seite berechnet wird. Das Protokoll, das es umsetzt, und der Nachweis, wann das Protokoll festgelegt wurde, liegen in denselben Materialien (<a href=\"/methods/notes/why-we-timestamp-protocols/\">warum wir unsere Tests mit Zeitstempeln versehen</a>)."
+      "tr": "Das Neuaufbau-Skript führt das Testskript der Studie, also denselben Code, den das Protokoll vor dem Bestätigungslauf festgelegt hat, auf der Tagestabelle aus und zeichnet dann die Tabellen und Grafiken der Seite aus den Ergebnissen. Es läuft in einem temporären Ordner und braucht kein Netzwerk. Es zu lesen ist der schnellste Weg, genau zu sehen, wie jede Zahl auf der Seite berechnet wird. Das Protokoll, das es umsetzt, und der Nachweis, wann das Protokoll festgelegt wurde, liegen in denselben Materialien (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [warum wir unsere Tests mit Zeitstempeln versehen])."
     },
     {
       "kind": "text",
@@ -150,7 +150,7 @@
     {
       "kind": "text",
       "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
-      "tr": "Die Reproduktion einer Studie zeigt, dass ihre veröffentlichten Ergebnisse aus ihren veröffentlichten Daten und ihrem Code folgen. Sie zeigt nicht, dass die Extraktion der Daten aus der Blockchain korrekt war oder dass die Interpretation der Studie stimmt. Dafür braucht es Replikation und Argumente, und beides ist willkommen."
+      "tr": "Die Reproduktion einer Studie zeigt, dass ihre veröffentlichten Ergebnisse aus ihren veröffentlichten Daten und ihrem veröffentlichten Code folgen. Sie zeigt nicht, dass die Extraktion der Daten aus der Blockchain korrekt war oder dass die Interpretation der Studie stimmt. Dafür braucht es Replikation und Argumente, und beides ist willkommen."
     },
     {
       "kind": "text",
@@ -205,7 +205,7 @@
     {
       "kind": "text",
       "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
-      "tr": "Mit jeder Veröffentlichung im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+      "tr": "Zusammen mit allen anderen Veröffentlichungen im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
     },
     {
       "kind": "text",
@@ -215,7 +215,7 @@
     {
       "kind": "text",
       "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
-      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer [Unsere Ergebnisse selbst prüfen, auf Ihrem eigenen Rechner]. Methodennotiz. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
     }
   ]
 }

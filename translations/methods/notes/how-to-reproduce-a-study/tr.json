@@ -10,7 +10,7 @@
     {
       "kind": "description",
       "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
-      "tr": "Rakamlarımıza körü körüne güvenmeyin: bir Bitcoin çalışmasının her tablosunu ve grafiğini yayımlanmış veri ve koddan yeniden oluşturup karşılaştırın."
+      "tr": "Sözümüze güvenmek zorunda değilsiniz: bir Bitcoin çalışmasının her tablosunu ve grafiğini yayımlanmış veri ve koddan yeniden oluşturup karşılaştırmayı anlatır."
     },
     {
       "kind": "text",
@@ -60,7 +60,7 @@
     {
       "kind": "text",
       "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
-      "tr": "<b>Çoğaltma (replikasyon):</b> başka biri veriyi kendi koduyla blokzincirden yeniden oluşturur ve aynı sonuca ulaşır. Bu en güçlü kontroldür ve yalnızca dışarıdaki bir araştırmacının yapabileceği bir kontroldür. <a href=\"/challenge/\">İtiraz sayfamız</a> bize nasıl göndereceğinizi anlatır."
+      "tr": "<b>Replikasyon:</b> başka biri veriyi kendi koduyla blokzincirden yeniden oluşturur ve aynı sonuca ulaşır. Bu en güçlü kontroldür ve yalnızca dışarıdaki bir araştırmacının yapabileceği bir kontroldür. <a href=\"/challenge/\">İtiraz sayfamız</a> bir replikasyonu bize nasıl gönderebileceğinizi anlatır."
     },
     {
       "kind": "text",
@@ -75,7 +75,7 @@
     {
       "kind": "text",
       "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
-      "tr": "Her çalışmanın materyalleri kendi sayfasında, 3. katmanın altında yayımlanır: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içinde."
+      "tr": "Her çalışmanın materyalleri kendi sayfasındaki 3. katman bölümünde yayımlanır: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içinde."
     },
     {
       "kind": "text",
@@ -115,12 +115,12 @@
     {
       "kind": "text",
       "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
-      "tr": "Yeniden oluşturma betiği, protokolün doğrulama çalıştırmasından önce sabitlediği kodun aynısı olan çalışmanın test betiğini günlük tablo üzerinde çalıştırır, ardından sayfadaki tabloları ve grafikleri sonuçlardan çizer. Geçici bir klasörde çalışır ve ağa ihtiyaç duymaz. Sayfadaki her rakamın tam olarak nasıl hesaplandığını görmenin en hızlı yolu betiği okumaktır. Uyguladığı protokol ve protokolün ne zaman sabitlendiğinin kanıtı aynı materyallerdedir (<a href=\"/methods/notes/why-we-timestamp-protocols/\">testlerimize neden zaman damgası vuruyoruz</a>)."
+      "tr": "Yeniden oluşturma betiği, çalışmanın test betiğini (protokolün doğrulama çalıştırmasından önce sabitlediği kodun aynısını) günlük tablo üzerinde çalıştırır, ardından sayfadaki tabloları ve grafikleri sonuçlardan çizer. Geçici bir klasörde çalışır ve ağa ihtiyaç duymaz. Sayfadaki her rakamın tam olarak nasıl hesaplandığını görmenin en hızlı yolu betiği okumaktır. Uyguladığı protokol ve protokolün ne zaman sabitlendiğinin kanıtı aynı materyallerdedir (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [testlerimize neden zaman damgası vuruyoruz])."
     },
     {
       "kind": "text",
       "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-      "tr": "Bu çalışmadaki bir kontrol, yalnızca yayımlanmış dosyalardan yeniden çalıştırılamaz. Sakin gün kontrolü, yeniden dağıtma hakkımızın bulunmadığı bir günlük en yüksek ve en düşük fiyat serisine ihtiyaç duyar. Dondurulmuş çıktısı değiştirilmeden yayımlanmıştır (<code>data/calm_day_results.json</code>), kodu yayımlanmıştır (<code>code/study01_a2.py</code>) ve kullandığı fiyat dosyasının parmak izi kayıtlıdır; dolayısıyla bu seriye sahip olan herkes kontrolü yeniden çalıştırabilir."
+      "tr": "Bu çalışmadaki bir kontrol, yalnızca yayımlanmış dosyalardan yeniden çalıştırılamaz. Sakin gün kontrolü, yeniden dağıtma hakkımızın bulunmadığı, her günün en yüksek ve en düşük fiyatlarını içeren bir seriye ihtiyaç duyar. Dondurulmuş çıktısı değiştirilmeden yayımlanmıştır (<code>data/calm_day_results.json</code>), kodu yayımlanmıştır (<code>code/study01_a2.py</code>) ve kullandığı fiyat dosyasının parmak izi kayıtlıdır; dolayısıyla bu seriye sahip olan herkes kontrolü yeniden çalıştırabilir."
     },
     {
       "kind": "text",
@@ -150,7 +150,7 @@
     {
       "kind": "text",
       "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
-      "tr": "Bir çalışmayı yeniden üretmek, yayımlanmış sonuçlarının yayımlanmış veri ve koddan çıktığını gösterir. Verinin blokzincirden çıkarılmasının doğru olduğunu ya da çalışmanın yorumunun isabetli olduğunu göstermez. Bunlar için çoğaltma ve tartışma gerekir; ikisi de memnuniyetle karşılanır."
+      "tr": "Bir çalışmayı yeniden üretmek, yayımlanmış sonuçlarının yayımlanmış veri ve koddan çıktığını gösterir. Verinin blokzincirden çıkarılmasının doğru olduğunu ya da çalışmanın yorumunun isabetli olduğunu göstermez. Bunlar için replikasyon ve gerekçeli bir tartışma gerekir; ikisini de memnuniyetle karşılarız."
     },
     {
       "kind": "text",
@@ -205,7 +205,7 @@
     {
       "kind": "text",
       "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
-      "tr": "Her yayımla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+      "tr": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
     },
     {
       "kind": "text",
@@ -215,7 +215,7 @@
     {
       "kind": "text",
       "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
-      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer [Sonuçlarımızı kendi bilgisayarınızda kendiniz kontrol edin]. Yöntem notu. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
     }
   ]
 }
