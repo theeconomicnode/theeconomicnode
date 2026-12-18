@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
-   "tr": "Bitcoin kaydının neyi yanıtlayıp yanıtlayamadığının dörtlü haritası; çalışma tasarlamadan önce kullanımımız ve zincir üstü iddialara uygulanışı."
+   "tr": "Bitcoin'in herkese açık kaydının neyi yanıtlayıp yanıtlayamadığının dörtlü haritası; çalışma öncesi kullanımımız ve herhangi bir zincir üstü iddiaya uygulanışı."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "\"Zincir üstü veriler gösteriyor ki\", Bitcoin yazılarında en sık kullanılan ifadelerden biridir ve en az denetlenenlerden biridir. Bazı sorular gerçekten Bitcoin'in herkese açık kaydından yanıtlanabilir. Bazıları ise yalnızca yanıtlanabilirmiş gibi görünür. Bir çalışma tasarlamadan önce sorusunu dört sınır türünden birine göre sınıflandırırız; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz. Bu not, yayımlanmış çalışmalarımızdan örneklerle bu dört türü ortaya koyar; böylece herhangi bir iddiayı siz de aynı şekilde sınıflandırabilirsiniz."
+   "tr": "\"Zincir üstü veriler gösteriyor ki\", Bitcoin yazılarında en sık kullanılan ifadelerden biridir ve en az denetlenenlerden biridir. Bazı sorular gerçekten Bitcoin'in herkese açık kaydından yanıtlanabilir. Bazıları ise yalnızca yanıtlanabilirmiş gibi görünür. Bir çalışma tasarlamadan önce sorusunu dört sınır türünden birine yerleştiririz; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz. Bu not, yayımlanmış çalışmalarımızdan örneklerle bu dört türü ortaya koyar; böylece herhangi bir iddiayı siz de aynı şekilde sınıflandırabilirsiniz."
   },
   {
    "kind": "attr",
@@ -165,12 +165,12 @@
   {
    "kind": "text",
    "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "Bu çalışma %1'lik bir örneklemle keşif yaptı, sonra tüm zinciri yeniden kurup her çeyreğin başında mevcut olan, 1.000 sats veya daha büyük her coin'i ölçtü. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] adlı çalışmamız kapatamadığı bir boşluğu kaydeder: tutarın büyüklüğüyle ölçeklenen bir yuvarlak bitcoin tutarları testi, çalışmanın ayıklanmış verisinde bulunmayan veriye ihtiyaç duyar; bu yüzden sorunun bu kısmı sonraki bir taramaya kadar sınanmamış kalır."
+   "tr": "Bu çalışma %1'lik bir örneklemle keşif yaptı, sonra tüm zinciri yeniden kurup her çeyreğin başında mevcut olan, 1.000 sats veya daha büyük her coin'i ölçtü. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] adlı çalışmamız kapatamadığı bir boşluğu kaydeder: tutarın büyüklüğüyle ölçeklenen bir yuvarlak bitcoin tutarları testi, çalışma için çıkarılan veri kümesinde yer almayan verilere ihtiyaç duyar; bu yüzden sorunun bu kısmı sonraki bir taramaya kadar sınanmamış kalır."
   },
   {
    "kind": "text",
    "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
-   "tr": "Ne yapıyoruz: bir sonucun hangi ayıklanmış veriye dayandığını belirtiriz; bir soru daha fazlasını gerektirdiğinde elimizdeki veriyi zorlamak yerine taramayı planlarız."
+   "tr": "Ne yapıyoruz: bir sonucun hangi çıkarılan veri kümesine dayandığını belirtiriz; bir soru daha fazlasını gerektirdiğinde elimizdeki veriyi zorlamak yerine taramayı planlarız."
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
-   "tr": "Ücret teklifleri başka bir örnektir. Onay bekleyen işlemler her düğümün <b>mempool</b>'unda (onaylanmamış işlemlerin bellek havuzu) durur. Bir düğümün mempool'u geçici, yerel bir görünümdür; eksiksiz bir tarihsel kayıt değildir. Daha yükseğiyle değiştirilen teklifler ve hiç onaylanmayan işlemler blokzincirde yer almaz; bu yüzden onları sonradan incelemek, geçmişte bekleyen işlemlere dair ayrıca arşivlenmiş veri gerektirir."
+   "tr": "Ücret teklifi verme süreci başka bir örnektir. Onay bekleyen işlemler her düğümün <b>mempool</b>'unda (onaylanmamış işlemlerin bellek havuzu) durur. Bir düğümün mempool'u geçici, yerel bir görünümdür; eksiksiz bir tarihsel kayıt değildir. Daha yükseğiyle değiştirilen teklifler ve hiç onaylanmayan işlemler blokzincirde yer almaz; bu yüzden onları sonradan incelemek, geçmişte bekleyen işlemlere dair ayrıca arşivlenmiş veri gerektirir."
   },
   {
    "kind": "text",

@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
-   "tr": "Peta empat bagian: apa yang bisa dan tidak bisa dijawab catatan Bitcoin, cara kami memakainya sebelum merancang studi, dan cara menerapkannya ke klaim on-chain."
+   "tr": "Peta empat bagian: yang bisa dan tidak bisa dijawab catatan publik Bitcoin, cara kami memakainya sebelum merancang studi, dan penerapannya pada klaim apa pun."
   },
   {
    "kind": "text",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
-   "tr": "Blockchain adalah daftar lengkap dan publik dari setiap transaksi Bitcoin yang pernah terkonfirmasi. Full node adalah komputer yang memeriksa transaksi dan blok Bitcoin terhadap aturan jaringan; sebagian full node, termasuk milik kami, juga menyimpan salinan lengkap blockchain. Setiap transaksi menciptakan <b>output</b>: tiap output berisi sejumlah bitcoin yang dikunci pada suatu syarat pembelanjaan dan dapat dibelanjakan oleh transaksi berikutnya (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">output tidak sama dengan pembayaran</a>). Ketika sebuah pertanyaan melampaui catatan itu, alasannya masuk ke salah satu dari empat kelompok:"
+   "tr": "Blockchain adalah daftar lengkap dan publik dari setiap transaksi Bitcoin yang pernah terkonfirmasi. Full node adalah komputer yang memeriksa transaksi dan blok Bitcoin terhadap aturan jaringan; sebagian full node, termasuk milik kami, juga menyimpan salinan lengkap blockchain. Setiap transaksi menciptakan <b>output</b>: tiap output berisi sejumlah bitcoin yang dikunci pada suatu syarat pembelanjaan dan dapat dibelanjakan oleh transaksi yang terjadi kemudian (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">output tidak sama dengan pembayaran</a>). Ketika sebuah pertanyaan melampaui catatan itu, alasannya masuk ke salah satu dari empat kelompok:"
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
-   "tr": "Bukti dari luar kadang dapat melengkapi informasi dari chain. Informasi yang diungkapkan sendiri oleh sebuah perusahaan publik, misalnya, dapat memberi tahu kita apa yang dimilikinya. Namun mengaitkan bukti semacam itu dengan aktivitas tertentu di chain memerlukan dukungan independen, mungkin tidak bisa dilakukan, dan tidak pernah dilakukan untuk perorangan pribadi atau perusahaan swasta."
+   "tr": "Bukti dari luar kadang dapat melengkapi informasi dari chain. Informasi yang diungkapkan sendiri oleh sebuah perusahaan publik, misalnya, dapat memberi tahu kita apa yang dimilikinya. Namun mengaitkan bukti semacam itu dengan aktivitas tertentu di chain memerlukan dukungan independen, mungkin tidak bisa dilakukan, dan tidak pernah dilakukan untuk perorangan pribadi atau perusahaan tertutup."
   },
   {
    "kind": "text",
@@ -160,12 +160,12 @@
   {
    "kind": "text",
    "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
-   "tr": "Mengekstrak data dari full node memerlukan waktu, jadi kami sering memulai dari ekstrak yang lebih kecil: total harian, atau sampel transaksi. Sebagian jawaban bertahan setelah pengurangan itu dan sebagian tidak. Sampel cukup untuk memperkirakan suatu laju, seperti seberapa sering koin dengan usia tertentu dibelanjakan. Namun sampel tidak cukup untuk menyusun ulang seluruh persediaan koin pada tanggal di masa lalu, yang dipilah menurut usia dan jumlah, karena koin yang tercipta dan koin yang dibelanjakan disampel secara terpisah dan selisih di antara keduanya terlalu bervariasi untuk diandalkan."
+   "tr": "Mengekstrak data dari full node memerlukan waktu, jadi kami sering memulai dari ekstrak yang lebih kecil: total harian, atau sampel transaksi. Sebagian jawaban bertahan setelah pengurangan itu dan sebagian tidak. Sampel cukup untuk memperkirakan suatu laju, seperti seberapa sering koin dengan usia tertentu dibelanjakan. Namun sampel tidak cukup untuk menyusun ulang seluruh persediaan koin pada tanggal di masa lalu, yang dipilah menurut usia dan besarnya jumlah bitcoin pada setiap koin, karena koin yang tercipta dan koin yang dibelanjakan disampel secara terpisah dan selisih di antara keduanya terlalu dipengaruhi variasi pengambilan sampel untuk diandalkan."
   },
   {
    "kind": "text",
    "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "Studi itu menjelajah dengan sampel 1%, lalu menyusun ulang seluruh chain untuk mengukur setiap koin yang ada sebesar 1.000 sats atau lebih pada awal setiap kuartal. Studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencatat satu celah yang tidak dapat ditutupnya: uji kebulatan jumlah bitcoin yang disesuaikan dengan besar jumlahnya memerlukan data yang tidak ada dalam ekstrak studi itu, sehingga bagian pertanyaan tersebut tetap belum diuji sampai dilakukan pemindaian di kemudian hari."
+   "tr": "Studi itu menjelajah dengan sampel 1%, lalu menyusun ulang seluruh chain untuk mengukur setiap koin yang ada sebesar 1.000 sats atau lebih pada awal setiap kuartal. Studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencatat satu celah yang tidak dapat ditutupnya: pengujian apakah jumlah bitcoin tergolong bulat, dengan skala pengujian yang mengikuti besarnya jumlah tersebut memerlukan data yang tidak ada dalam ekstrak studi itu, sehingga bagian pertanyaan tersebut tetap belum diuji sampai dilakukan pemindaian di kemudian hari."
   },
   {
    "kind": "text",
@@ -200,12 +200,12 @@
   {
    "kind": "text",
    "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "Kadang jawabannya ada di data, tetapi alat ukurnya terlalu kasar. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencocokkan setiap output dengan harga penutupan hari itu, sehingga pembayaran yang diketik sebagai jumlah dolar bulat dapat terlewat ketika harga bergerak banyak dalam sehari. Pada hari-hari paling tenang di 2025, 5,5% output kecil bulat dalam dolar (setelah dikurangi proporsi yang diperkirakan bulat secara kebetulan); pada hari-hari paling bergejolak, 1,2%. Sebagian selisih itu adalah deteksi yang terlewat dan sebagian adalah aktivitas yang berbeda, karena porsi output dengan jumlah bulat dalam bitcoin juga naik pada hari bergejolak. Dengan harga harian, keduanya tidak dapat dipisahkan sepenuhnya; harga per jam, atau per blok, bisa."
+   "tr": "Kadang jawabannya ada di data, tetapi alat ukurnya terlalu kasar. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencocokkan setiap output dengan harga penutupan hari itu, sehingga pembayaran yang diketik sebagai jumlah dolar bulat dapat terlewat ketika harga bergerak banyak dalam sehari. Pada hari-hari paling tenang di 2025, 5,5% output kecil bulat dalam dolar (setelah dikurangi proporsi yang diperkirakan bulat secara kebetulan); pada hari-hari paling bergejolak, 1,2%. Sebagian selisih itu adalah deteksi yang terlewat dan sebagian adalah aktivitas yang berbeda, karena porsi output dengan jumlah bulat dalam bitcoin juga naik pada hari bergejolak. Dengan harga harian, keduanya tidak dapat dipisahkan sepenuhnya; harga per jam, atau per blok, mungkin dapat."
   },
   {
    "kind": "text",
    "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
-   "tr": "Yang kami lakukan: melaporkan hasil beserta ketidakpastiannya, menyebutkan pengukuran yang lebih baik seperti apa yang dapat menjawab pertanyaan itu, dan membiarkan pertanyaan tetap terbuka alih-alih menyatakan jawaban yang tidak dapat didukung data."
+   "tr": "Yang kami lakukan: melaporkan hasil beserta ketidakpastiannya, menyebutkan pengukuran yang lebih baik seperti apa yang akan menuntaskan pertanyaan itu, dan membiarkan pertanyaan tetap terbuka alih-alih menyatakan jawaban yang tidak dapat didukung data."
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
-   "tr": "Sebuah batasan dapat diargumentasikan atau didemonstrasikan. Kami mempertahankan perbedaan itu. Sebagian batasan ditunjukkan dengan data, misalnya dengan menjalankan ukuran tersebut pada data sintetis yang jawaban sebenarnya diketahui, atau dengan membandingkan sampel dengan seluruh chain. Lainnya baru diduga, dari cara data dibuat. Batasan yang diduga adalah alasan untuk menguji sebelum memercayai suatu ukuran, bukan alasan untuk meninggalkan pertanyaan. Kami menyimpan catatan internal yang terus berjalan tentang setiap batasan yang kami temui, jenisnya, dan apakah ditunjukkan dengan data atau baru diduga, dan membacanya sebelum merancang studi baru apa pun."
+   "tr": "Sebuah batasan dapat diargumentasikan atau didemonstrasikan. Kami mempertahankan perbedaan itu. Sebagian batasan ditunjukkan dengan data, misalnya dengan menerapkan metode pengukuran itu pada data sintetis yang jawaban sebenarnya sudah diketahui, atau dengan membandingkan sampel dengan seluruh chain. Lainnya baru diduga, dari cara data dibuat. Batasan yang diduga adalah alasan untuk menguji sebelum memercayai suatu ukuran, bukan alasan untuk meninggalkan pertanyaan. Kami menyimpan catatan internal yang terus berjalan tentang setiap batasan yang kami temui, jenisnya, dan apakah ditunjukkan dengan data atau baru diduga, dan membacanya sebelum merancang studi baru apa pun."
   },
   {
    "kind": "text",
@@ -230,7 +230,7 @@
   {
    "kind": "text",
    "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
-   "tr": "<b>\"Pemegang jangka panjang sedang menjual.\"</b> Chain menunjukkan koin lama dibelanjakan (teramati). Apakah pemiliknya menjual, atau sudah lama memegangnya, adalah batasan jenis pertama: koin lama dapat berpindah antar dompet milik satu orang tanpa ada yang menjual, dan usianya tidak mengatakan apa pun tentang berapa lama seseorang memilikinya."
+   "tr": "<b>\"Pemegang jangka panjang sedang menjual.\"</b> Chain menunjukkan koin lama dibelanjakan (dapat diamati). Apakah pemiliknya menjual, atau sudah lama memegangnya, adalah batasan jenis pertama: koin lama dapat berpindah antar dompet milik satu orang tanpa ada yang menjual, dan usianya tidak mengatakan apa pun tentang berapa lama seseorang memilikinya."
   },
   {
    "kind": "text",
