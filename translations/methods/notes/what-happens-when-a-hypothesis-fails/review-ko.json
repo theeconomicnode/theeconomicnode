@@ -1,52 +1,45 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "ko",
- "translation_sha256": "b1d266883e69c4b22553eb1689c78c043effee4b1c5d50a613b682dcc49f9c39",
+ "translation_sha256": "7ab6a88e7389f84d2502341d4046245067258396d0bcb3a2b7de698d2e906c24",
  "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33755,
- "tokens_in": 8202,
- "tokens_out": 3305,
- "cost_usd": 0.0247,
+ "bytes_sent": 33779,
+ "tokens_in": 8208,
+ "tokens_out": 2358,
+ "cost_usd": 0.02,
  "usage": {
-  "prompt_tokens": 8202,
-  "completion_tokens": 3305,
-  "total_tokens": 11507,
+  "prompt_tokens": 8208,
+  "completion_tokens": 2358,
+  "total_tokens": 10566,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2933,
+   "reasoning_tokens": 2123,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Preserve the scope of the turnover finding across all eight size bands, and make clear that the null label applies to a test result, not to the test itself.",
+ "verdict": "Only after the fix below. Segment 17 should preserve the scope of the turnover finding without making it explicitly a comparison between size bands.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 17,
-   "problem": "“여덟 개 구간을 비교하면, 금액이 큰 구간일수록 회전율이 높았습니다” states the finding only as a comparison between bands. The English says the relationship held “in every one of eight size bands,” without specifying whether it was also measured within each band.",
-   "fix": "코인 금액이 클수록 회전율이 높아지는 양상은 금액별로 나눈 여덟 개 구간에 걸쳐 예외 없이 나타났습니다."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“약한 검정을 영(null) 결과라고 부르기” reads as classifying the test itself as a null result. The distinction in the English is between a test that lacks the ability to detect a meaningful effect and the result that such a test can justify.",
-   "fix": "<b>검정력이 부족한 검정의 결과를 영(null) 결과라고 부르기.</b>"
+   "problem": "“여덟 개 구간을 비교하면, 구간의 금액이 클수록” makes this explicitly a comparison between bands. The English says turnover rose with coin size “in every one of eight size bands,” which can also describe a pattern within each band. Those are different findings.",
+   "fix": "코인을 금액별로 나눈 여덟 구간 모두에서 코인 금액이 클수록 회전율이 높았습니다."
   }
  ],
  "could_not_verify": [
-  "Segment 17 does not establish whether the turnover relationship was measured within each size band or only across the eight bands."
+  "Segment 17: The wording alone does not establish whether the study measured the turnover pattern within each band or across the eight bands."
  ],
  "responses": {}
 }
