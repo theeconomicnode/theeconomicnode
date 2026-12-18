@@ -1,52 +1,52 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "zh-Hans",
- "translation_sha256": "1da63a5a9deeb2daefd7bac54f465119bb2f1dd2e49cdb57b0b06692831c49f9",
+ "translation_sha256": "9e305c55b83962af62d306680165fa5b789d1167ae383320dd7f5059a649abf0",
  "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35858,
- "tokens_in": 8890,
- "tokens_out": 3188,
- "cost_usd": 0.0248,
+ "bytes_sent": 35882,
+ "tokens_in": 8897,
+ "tokens_out": 3073,
+ "cost_usd": 0.0243,
  "usage": {
-  "prompt_tokens": 8890,
-  "completion_tokens": 3188,
-  "total_tokens": 12078,
+  "prompt_tokens": 8897,
+  "completion_tokens": 3073,
+  "total_tokens": 11970,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2845,
+   "reasoning_tokens": 2741,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation broadens what the browser tools do without user input and what the facts file reproduces verbatim.",
+ "verdict": "Only after the fixes below. The translation should make clear that a confirmatory finding is tested against the prediction and that an embedded chart retains its attribution.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 17,
-   "problem": "“无需任何输入” can imply that no user interaction is needed. The English says only that users do not have to type the citation details.",
-   "fix": "无需手动键入，即可获取标题、作者、日期、版本和报告编号。"
+   "segment": 23,
+   "problem": "“依据……预测和判定规则进行检验” presents the prediction as a basis for conducting the test. The English says the finding was tested against the prediction, with the decision rules specified before the test was run.",
+   "fix": "对于<b>验证性</b>发现，检验时对照预测，并按判定规则作出判断。预测和判定规则均在确认检验开始前规定。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 25,
-   "problem": "“逐字收录了每个发现及其标签、状态、链接和现成的引用” makes the verbatim guarantee apply to the accompanying metadata as well. The English applies it only to the wording of each finding.",
-   "fix": "每项研究的事实文件 <code>/data/&lt;study&gt;/facts.json</code> 逐字收录每个发现的原文，并为每个发现提供标签、状态、链接和可直接复制的引用格式。文件还收录了该研究的“没有表明”一行。"
+   "segment": 36,
+   "problem": "“保留随图附带的出处说明” can be read as retaining only a source reference. The English says to keep the chart’s attribution attached when embedding it.",
+   "fix": "嵌入图表并保留随图附带的署名及来源标注"
   }
  ],
  "could_not_verify": [
-  "The example BibTeX entry, dataset citation entry, five lines of Python and their output are not included in the supplied segments."
+  "The BibTeX and dataset citation examples introduced in segments 15 and 19, and the Python snippet and its output introduced in segments 25–26, were not supplied."
  ],
  "responses": {}
 }
