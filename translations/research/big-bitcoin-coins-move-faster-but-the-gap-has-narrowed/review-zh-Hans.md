@@ -1,55 +1,40 @@
 # Translation review: /zh/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b5ad39fa929fbbb77a14d28f51ff07abfdaeff705dd11d65cde002e765ce1407`; 35283 tokens in, 10822 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f433d3f4a0a957f083ad6923591f46fb114120f2b0c16b18fa6c753a9693cd49`; 35743 tokens in, 7902 out; about $0.08.
 
 ## Verdict
 
-仅在完成以下修正后，才适合作为标明译文的版本发布。需要修正的主要问题涉及倍数和百分比的比较对象、观察结果与用途推断的界线，以及检验和发布流程的表述。
+Only after the fixes below. The main publication blockers are wording that can change how readers understand the fitted turnover ratio, the adjustment for transaction construction, and the comparison after removing the largest coins.
 
 ## Findings
 
-- **F1** (major, segment 17): “把……创建和花费的每枚币加总”容易被理解为把创建量和花费量相加，或只统计既创建又花费的币。这里计算的是各档每天剩余的比特币金额。  
-  Proposed fix: 因此，对每个金额档，从第一个区块起累计创建的比特币金额，再减去累计花费的金额，就能算出该档每天持有多少比特币。
-- **F2** (major, segment 75): “频繁多少变化很大”没有说清变化的是大额币相对于小额币的周转优势，而不是大额币的花费频率本身。  
-  Proposed fix: 在 2014–2025 年，较大额的币被花费得更频繁。但比小额币频繁多少，随时期变化很大，因此按金额划分的周转率差距并不是这个系统的固定特征。
-- **F3** (critical, segment 92): “占花费总量的一半以上”没有限定分母，容易被读成占该时期全链花费量的一半以上。这里的分母只包括从 100 BTC 及以上的币中花费的比特币。  
-  Proposed fix: 所以，2020–22 年从 100 BTC 及以上的币中花费的比特币，有一半以上来自这些超大额币，但数据无法证实，同时剔除这些币的花费和持有量后，该时期这一档的花费率会下降至少一半。
-- **F4** (major, segment 97): “各条线在 2023-25 年汇聚”容易让读者以为各档周转率汇到同一点。原文描述的是各条线彼此靠近，仍有差距。  
-  Proposed fix: 各条线在 2023-25 年彼此靠近：按金额档拟合后，最大金额档与最小金额档的周转率之比依次为 54 倍、38 倍和 6.5 倍。
-- **F5** (critical, segment 106): “拟合的顶部与底部差距”容易被理解为图上最高和最低周转率之差。这里的倍数是按金额档拟合后，最大金额档与最小金额档的周转率之比。  
-  Proposed fix: 拟合后的最大金额档与最小金额档周转率之比：2014–19 年 54×，2020–22 年 38×，2023–25 年 6.5×。
-- **F6** (major, segment 107): “各条线在 2023-25 年汇聚”容易让读者以为各档周转率汇到同一点。原文描述的是各条线彼此靠近，仍有差距。  
-  Proposed fix: 各条线在 2023-25 年彼此靠近：按金额档拟合后，最大金额档与最小金额档的周转率之比依次为 54 倍、38 倍和 6.5 倍。
-- **F7** (critical, segment 116): “拟合的顶部与底部差距”容易被理解为图上最高和最低周转率之差，而不是按金额档拟合后两端档位的周转率之比。  
-  Proposed fix: 拟合后的最大金额档与最小金额档周转率之比：54×、38×、6.5×。
-- **F8** (major, segment 136): “批量”没有说清是把多笔支付批量处理；“使金额在固定的比特币档位之间移动”又容易被理解为已有的币会因价格变化而换档。这里说的是价格变化可能使相关金额落在不同的固定档位。  
-  Proposed fix: 钱包默认如何选币和找零、批量支付、合并（把许多小额币合成一枚）也都可能起作用。价格变化也可能使相关金额落入不同的档位，而这些档位以比特币计，边界不变。
-- **F9** (critical, segment 138): “输出的金额与其用途并不呈现现金的这种对应关系”把对周转模式的观察写成了对实际用途的判断。原文以大额币最活跃为依据，并明确说单凭金额无法区分支付用余额和储蓄。  
-  Proposed fix: 按币的金额来看，比特币并未呈现现金那样的模式。大额币最活跃，而且金额与周转之间关系的强弱随时间变化。
-- **F10** (major, segment 166): “我们为什么在查看结果之前固定检验”只给了译名，漏掉了被引用的本站页面的英文标题。  
-  Proposed fix: <b>初次了解我们的工作方式？</b><a href="/methods/notes/why-we-timestamp-protocols/">Why we fix our tests before looking at the results [为什么要在查看结果之前确定检验规则]</a>。
-- **F11** (major, segment 177): “与钞票预测相反”容易被读成与一项关于钞票的预测相反。被检验的是根据钞票面额规律对比特币作出的预测。  
-  Proposed fix: 与依据钞票面额规律对比特币作出的预测相反。
-- **F12** (major, segment 179): “钞票预测”没有说清预测对象是比特币、钞票面额规律是预测的依据。  
-  Proposed fix: P09（依据钞票面额规律对比特币作出的预测未得到支持，观测结果的符号与预测相反）
-- **F13** (critical, segment 190): “未调整为 13.9”可读成“没有被调整到 13.9”，而原文说 13.9 就是未经调整的币龄之比。  
-  Proposed fix: （95% 区间为 3.91–5.99；未经调整的币龄之比为 13.9）
-- **F14** (critical, segment 231): “在探索范围之外”没有明确说清被排除在此前探索之外的是这部分 2026 年数据，容易被读成只是在描述检验的性质。  
-  Proposed fix: H4 2026 年截至12月8日（描述性；这部分数据未纳入此前的探索分析）：b8 周转 ≤ 其 2020–22 年水平的一半
-- **F15** (major, segment 244): “与钞票预测相反”容易被读成与一项关于钞票的预测相反；这里是根据钞票面额规律预测比特币各金额档的表现。  
-  Proposed fix: 与依据钞票面额规律对比特币作出的预测相反。
-- **F16** (major, segment 277): “通过提交（一种内部记录）冻结”没有说明是版本控制提交，容易让读者误以为方案是通过提交给某人或某机构而冻结的。  
-  Proposed fix: 在收集确认数据之前，通过一次版本控制提交（一项内部记录）冻结
-- **F17** (major, segment 293): “更富有的聚类主体流通速度更高”把流通速度直接归给了主体，也没有说明这些主体是通过聚类识别的。这里比较的是不同主体所持币的流通速度。  
-  Proposed fix: <a href="https://arxiv.org/abs/2201.13416">Campajola、D'Errico 和 Tessone</a> 在另外四条区块链上发现，在通过聚类识别出的主体中，较富有的主体所持的币流通得更快。
-- **F18** (critical, segment 293): “不存在可比的研究”把检索局限缩窄到了研究文献。原文说检索记录不能证明不存在任何可比成果，范围也包括前文提到的商业数据看板。  
-  Proposed fix: 检索记录并不能证明不存在其他可比成果；我们没有检索付费数据看板。
-- **F19** (major, segment 302): “通过提交（一种内部记录）冻结”没有说明是版本控制提交，容易被误解为向某人或某机构提交后冻结。  
-  Proposed fix: 交易构建检查 P009b 在收集确认数据之前，通过一次版本控制提交（一项内部记录）冻结
-- **F20** (critical, segment 335): “在冻结检验 P09、P009b 和 P009c……之后发布”容易读成冻结这些检验后就发布了，原文说的是完成这些事先冻结的检验后才发布。  
-  Proposed fix: 首次发布。<span class="muted">原因：完成事先冻结的 P09、P009b 和 P009c 检验，以及探索分析、既有研究核查和审查后，经创始人批准发布。</span>
+- **F1** (major, segment 56): “按币大小分三个时期” reads as if coin size determines the division into periods. The plot compares annual turnover by size band across three periods.  
+  Proposed fix: 三个时期各金额档年周转率的点图；2023–25 年，各档的点比此前密集得多。
+- **F2** (major, segment 65): “按币大小分三个时期” reads as if coin size determines the division into periods. The plot compares annual turnover by size band across three periods.  
+  Proposed fix: 三个时期各金额档年周转率的点图；2023–25 年，各档的点比此前密集得多。
+- **F3** (major, segment 141): “批量支付” narrows “batching” to payments. The source names a way of constructing transactions without assuming the outputs represent payments.  
+  Proposed fix: Replace “批量支付” with “批量交易”.
+- **F4** (major, segment 163): “不识别任何地址、交易或持有者” can be read as saying the analysis does not recognize or process addresses or transactions. In context, the disclosure is that no individual address, transaction or holder is identified.  
+  Proposed fix: 不会。我们只公布按金额档划分的每日总量，不指明任何具体地址、交易或持有者。
+- **F5** (major, segment 168): “小额比特币的币移动更多” obscures both the unit being compared and the comparison: it is the smaller outputs that move more often, not a larger quantity of bitcoin moving.  
+  Proposed fix: <b>为以下研究提供背景：</b><a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins move more; bitcoin overall moves less [小额比特币输出移动更频繁；比特币整体移动更少]</a>。
+- **F6** (critical, segment 183): “ln 周转斜率” can be read as the logarithm of the turnover slope. The test instead fits a slope to log turnover across all eight bands, multiplies that slope by 7, and exponentiates.  
+  Proposed fix: （对 b1–b8 各档的 ln（周转率）拟合直线，将拟合斜率乘以 7 后取 exp）
+- **F7** (critical, segment 185): “2026 年与 2023–25 年一致” can read as a finding that the periods match. The source says only that the 2026 result is consistent with the earlier period.  
+  Proposed fix: 2026 年的结果与 2023–25 年的情况相符。
+- **F8** (major, segment 197): “经交易构建调整” can suggest that the transactions themselves were modified. The adjustment is statistical: the age comparison is standardized to a common mix of transaction types.  
+  Proposed fix: 按统一的交易类型构成调整后，币龄之比从 2014–2022 年的 9.63 倍降至 2023–2025 年的 1.98 倍（两时期该比值之比为 0.21，95% 区间为 0.15–0.30）。
+- **F9** (critical, segment 231): “各时期分别拟合最大档与最小档的周转率之比” suggests fitting the two end bands directly. The tested ratio uses a fit across b1–b8, not a fit to just the two end bands or their observed ratio.  
+  Proposed fix: H2 时期依赖性：对各时期 b1–b8 各档的 ln（周转率）拟合直线，取 exp（7 × 拟合斜率）作为最大档与最小档的拟合周转率之比；这些比值的最大值除以最小值，其 95% 区间下界须 ≥ 2。
+- **F10** (critical, segment 245): The separate clause “2014–19 年的周转率为 49.4–57.0” can read as the unadjusted comparison value. The largest coins are removed from both periods for this comparison.  
+  Proposed fix: 在两个时期都去掉这些币后，2020–22 年的周转率至少为 39.3，且没有有限的上界；2014–19 年为 49.4–57.0。
+- **F11** (major, segment 296): “在交易构建调整后” can suggest an intervention that changed how transactions were built. The outcome label means the gradient remains after accounting for the mix of transaction types.  
+  Proposed fix: 事先固定的结果类别：<b>按交易类型构成调整后，梯度仍然存在</b>。
+- **F12** (critical, segment 299): “通过聚类识别出的主体……所持的币流通得更快” recasts an entity-level velocity finding as a claim about individual coins circulating faster. The entities were inferred by clustering, not identified as individual holders.  
+  Proposed fix: 在另外四条区块链上发现，在通过聚类推定的实体中，财富较多的实体周转率较高。
+- **F13** (major, segment 309): “梯度在交易构建调整后依然存在” can suggest that transaction construction itself was changed. The result concerns adjustment for the mix of transaction types.  
+  Proposed fix: 已完成（2026年12月12日，19:08 UTC）：按交易类型构成调整后，梯度仍然存在。
 
 ## Could not verify
 
-- 未提供实际渲染的图表，无法核实第 80、85 段替代文本所列的 2026 年份额和币龄是否出现在图中；第 236 段称页面不显示这两项。各段译文均保留了各自英文原文的说法。
-- 未核验链接目标、数据文件、代码或时间戳证明的实际内容。
+- Whether the rendered chart shows the 2026 spending share and mean age for the 10,000+ BTC group. The English descriptions in segments 81 and 86 list those values, while segment 242 says the page does not show them. The translation follows each passage, but the chart itself was not supplied.

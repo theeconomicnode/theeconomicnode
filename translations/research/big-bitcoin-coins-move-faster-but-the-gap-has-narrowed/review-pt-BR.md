@@ -1,30 +1,28 @@
 # Translation review: /pt/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `eb9a457a909fd01efd78bcb60d99b3c9e87ca1e11d1d7a39061b1812a3a6cceb`; 35276 tokens in, 8298 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2ee6fbc062ec2942d47d7c66b4ee2fd918d2f1ffa946a2ba6a59fad3cf75a74f`; 35634 tokens in, 8734 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The title and description omit Bitcoin, the description turns an approximate result into an exact one, and several passages need to distinguish more clearly what was tested, what could explain the result, and what was inferred.
+Only after the fixes below. The description drops an approximation and leaves the final multiplier implicit, and several passages obscure what was tested or how the results should be read.
 
 ## Findings
 
-- **F1** (major, segment 1): “Moedas grandes” omits “bitcoin,” leaving the subject unspecified in the standalone title.  
+- **F1** (major, segment 1): “Moedas grandes” omits “bitcoin” from the title, leaving the subject unspecified when the title is shown on its own.  
   Proposed fix: Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu
-- **F2** (critical, segment 2): “O tamanho da moeda” omits that this is a bitcoin coin, and “de 54 vezes para 6,5” presents the starting estimate as exact and leaves the final multiplier implicit.  
-  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
-- **F3** (major, segment 21): “Envios mais simples, de uma única moeda” can read as a restriction on what is sent. The check is restricted to sends that use one coin as an input, as the technical sections specify.  
-  Proposed fix: Em 2023–25, nos envios mais simples, que usam uma única moeda como entrada, as moedas pequenas deixaram de ser mais velhas do que as grandes no momento do gasto.
-- **F4** (major, segment 136): “Da possibilidade de as taxas terem tornado” makes the possibility itself sound like a cause. After “sem nenhuma mudança na frequência com que alguém gasta,” “O mesmo vale” can carry that condition over to the remaining hypotheses. The English applies that condition only to the scenario in which more bitcoin is held in middle-sized coins.  
-  Proposed fix: A redução da diferença pode decorrer de mudanças na forma como alguns grandes operadores gerenciam suas carteiras. Em anos diferentes, as taxas podem ter tornado mais caro ou mais barato movimentar moedas pequenas. Outra possibilidade é que mais bitcoin tenha passado a ficar guardado em moedas de tamanho intermediário, sem nenhuma mudança na frequência com que alguém gasta. A redução também pode decorrer das configurações padrão das carteiras para seleção de moedas e troco, dos envios em lote e da consolidação (juntar muitas moedas pequenas em uma), ou de variações de preço que deslocam quantias entre faixas fixas em bitcoin.
-- **F5** (major, segment 177): “Previsão das cédulas” can sound like a prediction about banknotes. P09 tested a prediction about Bitcoin derived from the pattern observed for banknotes.  
-  Proposed fix: o oposto da previsão baseada no padrão das cédulas
-- **F6** (major, segment 179): The label “previsão das cédulas” does not make clear that banknotes were the basis for the prediction, not the subject of the test.  
-  Proposed fix: P09 (previsão baseada no padrão das cédulas, não sustentada, sinais opostos)
-- **F7** (major, segment 244): “O oposto da previsão das cédulas” can imply that P09 tested a prediction about banknotes rather than applying a banknote-based prediction to Bitcoin.  
-  Proposed fix: o oposto da previsão baseada no padrão das cédulas
-- **F8** (major, segment 293): “Agentes com maior riqueza, identificados por agrupamento” can suggest that the study identified actual holders. The comparison was among agents inferred by clustering.  
-  Proposed fix: os agentes inferidos por agrupamento que detinham mais riqueza apresentavam maior velocidade de circulação das moedas
+- **F2** (critical, segment 2): “O tamanho da moeda” omits “bitcoin.” In “de 54 vezes para 6,5,” the first multiplier loses “about,” and the second is not explicitly labelled as a multiplier.  
+  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade bem maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
+- **F3** (major, segment 141): “Os padrões das carteiras para seleção de moedas e troco” can mean observed wallet patterns or standards. The English points specifically to default wallet settings as an untested explanation.  
+  Proposed fix: as configurações padrão das carteiras para a seleção de moedas e o troco
+- **F4** (major, segment 240): “Na saída congelada” can be read as referring to a frozen transaction output in a paragraph about coins. Here the English means the frozen result of the analysis run.  
+  Proposed fix: Os valores de 2026 para essas moedas no resultado congelado da execução não estão alinhados com a data de corte e não são usados.
+- **F5** (major, segment 299): “Só as saídas de troco podem superestimar” can imply that only change outputs can cause overstatement. The English says that change outputs can produce the stated overstatement on their own, not that other causes are excluded.  
+  Proposed fix: estima que as saídas de troco, por si sós, podem superestimar o valor transferido por um fator de cinco a dez
+- **F6** (major, segment 300): “Protocolos carimbados no tempo” does not clearly convey that the protocols carry timestamps.  
+  Proposed fix: os protocolos com carimbo de tempo
+- **F7** (major, segment 307): In “H1 e H2 não sustentadas, na direção oposta,” the final phrase can be read as qualifying the lack of support rather than stating the direction of the observed results.  
+  Proposed fix: Concluído (10 de dezembro de 2026): T0 aprovado; H1 e H2 não sustentadas: os resultados foram na direção oposta à prevista.
 
 ## Could not verify
 
-- Segment 236: The English parenthetical “outside review” can denote an external review, as translated by “revisão externa,” or mean that the check was performed outside the review process. The supplied wording does not settle which is intended.
+- Rendered charts and table entries not included in the supplied segments.

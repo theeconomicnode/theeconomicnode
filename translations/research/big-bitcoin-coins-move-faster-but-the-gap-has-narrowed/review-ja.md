@@ -1,52 +1,38 @@
 # Translation review: /ja/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a1cd7d80f25ba146ba166ce3ea3e0083057dff5aad48ab10adea1c63eb22073f`; 39103 tokens in, 10074 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c4d4d3cb8ce68a959082fe4ee3dc7880c830a93bd5160490bcef2ac60d45754e`; 39561 tokens in, 10518 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The title omits Bitcoin, and several passages blur which size bands a result describes, which rate is being compared, or how a statistic is calculated.
+Only after the fixes below. The translation is not ready to publish as a labelled translation: several passages obscure which data were held out, and two passages make a statistical adjustment sound like a change to how transactions were built.
 
 ## Findings
 
-- **F1** (major, segment 1): 「金額の大きいコイン」 omits Bitcoin, so the standalone title no longer identifies the asset studied.  
-  Proposed fix: ビットコインでは、金額の大きいコインのほうが回転が速いものの、その差は縮まりました
-- **F2** (major, segment 4): The page heading also omits Bitcoin from 「金額の大きいコイン」.  
-  Proposed fix: ビットコインでは、金額の大きいコインのほうが回転が速いものの、その差は縮まりました
-- **F3** (major, segment 24): 「小さいほうの複数の帯」 can mean several bands on the smaller side generally. The English locates the slight darkening at the very bottom of the size range.  
-  Proposed fix: 2020 年以降、中間の大きさ（0.01 から 1 BTC）の帯のセルは薄くなり、金額が最も小さい側の帯のセルはわずかに濃くなります。
-- **F4** (major, segment 36): The repeated heatmap description also broadens “the smallest sizes” to 「小さいほうの複数の帯」.  
-  Proposed fix: 2020 年以降、中間の大きさ（0.01 から 1 BTC）の帯のセルは薄くなり、金額が最も小さい側の帯のセルはわずかに濃くなります。
-- **F5** (major, segment 50): 「金額の大きいほうの複数の帯に集まっています」 says the darkest cells are concentrated in several larger bands. The English locates those cells in the largest size bands.  
-  Proposed fix: 2022 年までは、最も濃いセル、つまり回転が最も高かった年のセルは、金額が最も大きい側の帯にあります。
-- **F6** (major, segment 77): 「ウォレット内での資金の移動」 can suggest movement within a single wallet. “Internal shuffling” refers to movement internal to the exchange or custodian and does not impose that restriction.  
-  Proposed fix: 「取引所やカストディアンのウォレット内での資金の移動」を「取引所やカストディアンが自らのウォレットで行う内部の資金移動」に置き換えます。
-- **F7** (critical, segment 92): The last sentence switches from the defined turnover measure 「回転」 to 「支出率」. Next to 「支出額」, this can make the two halves sound like shares of spending, when the point is that more than half of spent value does not establish at least half of turnover.  
-  Proposed fix: つまり、これらのコインは使われたビットコインの総量の半分超を占めていましたが、その期間の回転の少なくとも半分をこれらのコインで説明できるとは、データからは言えません。
-- **F8** (major, segment 121): 「支出率」 introduces an undefined rate in the pre-set check. The quantity compared with the 2020–22 level is the same annual turnover measure used elsewhere.  
-  Proposed fix: 2026 年（12月8日まで）の 100 BTC 以上のコインの回転は、2020–22 年の水準の半分以下だったか、というものです。
-- **F9** (major, segment 134): 「異なる人の間でお金が持ち主を変えることではありません」 can read as a denial that any of the counted movements change ownership. The English distinguishes what the measure tracks from transfers between different people.  
-  Proposed fix: 測っているのはコインの移動であって、異なる人の間でお金が移ったかどうかではありません。
-- **F10** (major, segment 136): 「価格変動によって異なる金額のコインが作られ」 adds a specific coin-creation mechanism. The English only proposes that price changes may shift amounts across the fixed BTC bands.  
-  Proposed fix: 「価格変動によって異なる金額のコインが作られ、ビットコイン建ての固定区分のうち別の帯に入ること」を「価格変動により、ビットコイン建ての固定区分で金額がどの帯に入るかが変わること」に置き換えます。
-- **F11** (critical, segment 177): 「作られた出力の累計から使われた出力の累計を差し引いたもの」 can be read as defining stock only by output count, even though the value-turnover denominator is stock measured in sats.  
-  Proposed fix: 各帯のストックは、件数と金額のそれぞれについて、ジェネシス以降に作られた出力の累計から使われた出力の累計を差し引いたものです。
-- **F12** (critical, segment 177): 「ln 回転の傾きの 7 倍の exp」 does not clearly put the factor of 7 inside the exponential. The tested statistic is exp of seven times the slope, not seven times the exponential of the slope.  
-  Proposed fix: （b1–b8 にわたる回転の自然対数の傾きを 7 倍し、その値を exp の引数としたもの）
-- **F13** (major, segment 177): 「回転はコインの移動を数える」 suggests that turnover tallies individual movements. Here “counts” means that the calculation includes those movements, including internal transfers and change.  
-  Proposed fix: 回転の計算には、内部の送金やお釣りを含むコインの移動が反映されます。
-- **F14** (major, segment 179): 「極端なコインへの感度」 leaves the reader guessing what is extreme about the coins. The outcome label refers to coins at the extreme upper end of the amount range, not coins with unusual behavior.  
-  Proposed fix: 「極端なコインへの感度は不支持」を「最大級のコインへの感度は不支持」に置き換えます。
-- **F15** (major, segment 228): The H3 label 「極端なコインへの感度」 likewise fails to identify amount as the relevant dimension, although the test definition makes the threshold explicit.  
-  Proposed fix: H3 最大級のコインへの感度：
-- **F16** (major, segment 238): 「各コインの作成を…区間の初めに日付付ける」 obscures the key methodological assumption: the records treat creation as occurring at the start of the bin, not on the actual day.  
-  Proposed fix: これらの記録では、各コインの作成時点を、そのコインが属する 1,000 ブロック区間の開始時点として扱います。
-- **F17** (critical, segment 239): After 「それらのコインを除くと」, the new sentence starting 「一方」 makes 49.4–57.0 sound like an unadjusted 2014–19 figure. The English compares the two periods with the largest coins excluded from both.  
-  Proposed fix: それらのコインを除いた場合、2014–19 年の回転は 49.4–57.0 で、2020–22 年の回転は少なくとも 39.3 ですが、後者には有限の上限がありません。
-- **F18** (critical, segment 242): 「累積で作られたコインと sats から使われたものを引いたもの」 makes only creation explicitly cumulative and does not clearly pair coin counts with counts and sats with sats. Stock subtracts cumulative spending from cumulative creation in both units.  
-  Proposed fix: <b>ストック：</b>各帯の各 UTC 日までに作られたコインの累計件数と累計 sats から、その日までに使われたコインの累計件数と累計 sats をそれぞれ差し引いたものです。
-- **F19** (major, segment 242): The broken construction 「それをその帯の日次ストックを年ごとに平均し」 obscures the order of operations. The denominator is the average of the twelve yearly mean daily stocks, not an average of yearly turnover ratios.  
-  Proposed fix: <b>価値回転 V：</b>分子は、2014–2025 年にその帯から使われた sats の合計を 12 で割った値です。分母は、その帯の日次ストックを年ごとに平均し、その十二年分の年平均をさらに平均した値です。V は分子を分母で割った値です（平均の比なので、下の表の年ごとの比の単純平均とは一致しません。b8 は 44.70 対 44.57、b1 は 1.14 対 1.03）。
+- **F1** (major, segment 1): The standalone title 「金額の大きいコインのほうが」 drops “bitcoin,” leaving the subject unspecified.  
+  Proposed fix: ビットコインでは、金額の大きいコインのほうが回転が速いが、その差は縮まった
+- **F2** (major, segment 5): 「その金額は大小さまざまです」 says only that amounts vary, not that coins can be of any size. 「小口のお釣りだけ」 adds “only” and can be read as referring specifically to change outputs rather than small coins circulating. Both changes affect the opening comparison.  
+  Proposed fix: ビットコインは、「コイン」と呼ばれる一つひとつのまとまりとして保有され、コインの金額に決まった大きさはありません。特に金額の大きいコインは動かず、小銭にあたる少額のコインは出回ると思うかもしれません。
+- **F3** (major, segment 18): 「コインは一つずつトランザクションによって作られ」 suggests that transactions create coins one at a time. The English says that each coin is created by a transaction, not that each transaction creates only one.  
+  Proposed fix: どのコインもトランザクションで作られ、後のトランザクションで丸ごと使われます。
+- **F4** (major, segment 141): The construction 「ウォレットのコイン選択とお釣りの既定設定、…価格変動により、…どの帯に入るかが変わる」 makes all the listed mechanisms sound like causes of amounts shifting between bands. In the English, only the price-move hypothesis is described that way; the others are separate possible explanations for the narrowing.  
+  Proposed fix: ほかにも、ウォレットでのコイン選択やお釣りの扱いに関する既定設定、まとめて送る処理（バッチ処理）、コインの統合（多数の小口コインを一つにまとめること）、あるいは固定されたビットコイン建ての帯のどこに金額が入るかを変える価格変動が、差の縮小につながった可能性があります。
+- **F5** (major, segment 157): 「2014–19 年はそれ以前の記録」 leaves 「それ以前」 without a clear referent and can be read as referring to records from before 2014–19. The English identifies 2014–19 itself as the earlier period, before the 2020–22 peak.  
+  Proposed fix: 2014–19 年はピーク前の記録、2020–22 年は最も大きいコインのピーク、2023–25 年はその後の期間です。
+- **F6** (major, segment 168): 「背景となる研究」 makes the linked study sound like background for this one, reversing “Gives context to.” The bracketed title also turns the comparisons “move more” and “moves less” into the noncomparative 「よく動き」 and 「動きが少ない」.  
+  Proposed fix: <b>この研究を背景として読める関連研究：</b> <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins move more; bitcoin overall moves less [ビットコインの小口コインの動きは増え、ビットコイン全体の動きは減った]</a>。
+- **F7** (major, segment 172): 「結果を見る前に検定を固定する理由。」 replaces the cited methods page’s English title. The glossary requires the English title followed by the translation in square brackets.  
+  Proposed fix: <a href="/methods/notes/why-we-timestamp-protocols/">Why we fix our tests before looking at the results. [結果を見る前に検定を固定する理由]</a>
+- **F8** (critical, segment 183): 「2026 年の12月8日までは取っておいた」 can mean that the data were held out until December 8. The date instead specifies which 2026 data were held out.  
+  Proposed fix: P009c（時期：2014–19、2020–22、2023–25。2026 年は12月8日までのデータを検定まで別に取っておいた）：
+- **F9** (critical, segment 186): 「2026 年の12月8日までは取っておいた」 again makes December 8 sound like the date on which the holdout ended, rather than the cutoff for the held-out data.  
+  Proposed fix: 検定は 2014–2025 年の 1,000 sats 以上の帯を対象とし、2026 年は12月8日までのデータを検定まで別に取っておいた
+- **F10** (critical, segment 189): 「2026 年のすべての数字は見ていませんでした」 can mean “we had not seen all the 2026 figures,” allowing that some had been seen. The English says that none had been seen.  
+  Proposed fix: 帯ごとの年間回転（2014–2025 年）は P009c より前に見ていましたが、10,000 BTC 以上のコインを除いた回転は見ておらず、2026 年の数字も一つも見ていませんでした。
+- **F11** (critical, segment 296): 「組み立て方を調整しても」 reads as if the researchers changed how transactions were built. The result is that the gradient remains after accounting for differences in transaction construction.  
+  Proposed fix: <b>トランザクションの組み立て方の違いを考慮しても勾配は残る</b>
+- **F12** (critical, segment 309): The audit trail repeats 「組み立て方を調整しても」, implying that transaction construction itself was changed rather than accounted for in the analysis.  
+  Proposed fix: 完了（2026年12月12日、19:08 UTC）：トランザクションの組み立て方の違いを考慮しても勾配は残る
 
 ## Could not verify
 
-- The rendered charts and tables were not supplied, so I could compare their labels and descriptions only with the English text provided, not with the visuals themselves.
+- The rendered charts and table cells not included in the segments, including which 2026 values, if any, appear in the chart described in segments 81 and 86 and discussed in segment 242.

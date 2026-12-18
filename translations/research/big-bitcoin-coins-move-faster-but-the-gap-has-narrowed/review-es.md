@@ -1,43 +1,42 @@
 # Translation review: /es/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `5e34f384c0a0c44596afc74951d9c776ecf065edd3b9e52bf1550d310e6edfd7`; 35828 tokens in, 8152 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `22f7cddf05725d6d0ab1916e596d631c7abd26bda55cda2abf301bb60d60515e`; 36215 tokens in, 8209 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to restore the Bitcoin reference in the title and description, preserve the scope of several findings and limitations, and distinguish possible explanations from observed results.
+Only after the fixes below. The translation needs to restore the reference to bitcoin in the title and description, make clear which period and rates are being compared, and remove ambiguity about which data were held out and what the correction says about negative turnover.
 
 ## Findings
 
-- **F1** (major, segment 1): “Monedas grandes” omits “bitcoin,” so the standalone title does not identify what kind of coins the study measures. It also differs from the full title in segment 4.  
+- **F1** (major, segment 1): “Monedas grandes” leaves out “bitcoin.” On its own, the title can be read as referring to physically large coins.  
   Proposed fix: Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido
-- **F2** (major, segment 2): “El tamaño de una moneda” drops “bitcoin” from the research question. The final “a 6.5” also leaves the unit of the second ratio implicit, unlike the English.  
-  Proposed fix: ¿Permite el tamaño de una moneda de bitcoin predecir con qué frecuencia se mueve? En 2014–2025, las monedas grandes rotaron mucho más rápido, pero la brecha bajó de unas 54 veces a 6.5 veces en 2023–25.
-- **F3** (major, segment 19): “Las monedas grandes serían las tranquilas” is a literal rendering of “the quiet ones” that obscures the prediction being tested: large coins would have lower spending turnover.  
-  Proposed fix: La analogía con el efectivo sugiere que las monedas grandes serían las de menor rotación. Según esta medida, no lo son.
-- **F4** (critical, segment 77): “En menos de un día” excludes coins spent at the one-day mark. The English limitation concerns the count spent “within a day,” without making that strict exclusion.  
-  Proposed fix: Replace “así que no dice cuántas se gastaron en menos de un día” with “así que ese promedio no indica cuántas se gastaron en el plazo de un día”.
-- **F5** (critical, segment 94): “No solo entre las de mayor tamaño” describes convergence among the largest bands. “Not only at the top” says the changes behind the convergence were not confined to the upper end; it does not say the largest bands converged with one another.  
-  Proposed fix: Después de 2022, las tasas de rotación de las distintas franjas de tamaño se acercaron entre sí. Los cambios no se limitaron a las franjas de mayor tamaño.
-- **F6** (major, segment 134): “Quién tiene una franja de tamaño ni por qué se mueve” makes the band itself sound like the thing people hold and the thing that moves. The limitation concerns the coins classified in each band.  
-  Proposed fix: No podemos decir quién tiene las monedas de cada franja de tamaño ni por qué se mueven, y no intentamos identificar a nadie.
-- **F7** (critical, segment 136): “Podría deberse a […] que las comisiones encarecieron o abarataron […] o a que más bitcoin se asentó” can present those events as established and hedge only whether they explain the narrowing. The English presents the events themselves as possibilities. “Ninguno se prueba aquí” can also mean none is proven, whereas the English says none was tested here.  
-  Proposed fix: Replace the sentence beginning “La reducción podría deberse” with “La reducción podría deberse a que unos pocos operadores grandes hayan cambiado su forma de gestionar las billeteras. Es posible que las comisiones hayan encarecido o abaratado el movimiento de monedas pequeñas en distintos años. O puede que más bitcoin haya quedado en monedas de tamaño medio que se mantienen guardadas, sin que haya cambiado la frecuencia de gasto de ninguna persona.” Replace “y ninguno se prueba aquí” with “y ninguno se pone a prueba aquí”.
-- **F8** (major, segment 138): “Las entidades estimadas” does not clearly convey that the entities in the cited study were inferred. It can be read as referring to an estimated number of entities, obscuring the distinction between inferred holders and directly measured coin sizes.  
-  Proposed fix: Encontró que, entre las entidades inferidas, las que tenían más monedas las movían más rápido.
-- **F9** (major, segment 183): “P009c mide su tamaño y su solidez” leaves “su tamaño” open to being read as coin size. The test measures the magnitude and robustness of the activity observed in 2020–22, not the size of the coins.  
-  Proposed fix: P009c mide la magnitud y la solidez de ese patrón de actividad; no lo descubrió.
-- **F10** (critical, segment 188): “Las dos predicciones […] no están respaldadas” leaves room for the reading that the two were not both supported. The classification is that neither prediction was supported, as segment 244 makes explicit.  
-  Proposed fix: Ninguna de las dos predicciones congeladas (que la rotación disminuye con el tamaño y que la edad aumenta con el tamaño) está respaldada.
-- **F11** (major, segment 226): “No es el estadístico probado” can mean that the observed ratios were not verified. The English distinguishes the observed end-band ratios from the fitted statistic used in the test.  
-  Proposed fix: Cocientes observados entre las franjas extremas (no son los que se usaron como estadístico de la prueba): 65.8, 114.5, 8.6
-- **F12** (major, segment 231): “Fuera de la exploración” can describe the check as non-exploratory rather than saying that the 2026 data were not examined during exploration. The English separately labels the check descriptive.  
-  Proposed fix: H4 2026 hasta el 8 de diciembre (comprobación descriptiva con datos no examinados durante la exploración): rotación de b8 ≤ la mitad de su nivel de 2020–22
-- **F13** (critical, segment 235): “En menos de un día” makes the timing condition strictly less than a day. Later, “eso no significa que sea negativa” says only that negative turnover does not follow, whereas the English explicitly rejects a negative turnover as the result to report.  
-  Proposed fix: Replace “en las monedas que se vuelven a gastar en menos de un día” with “para las monedas que se vuelven a gastar en el plazo de un día”. Replace “un stock residual no positivo significa que la rotación no tiene una cota superior finita; eso no significa que sea negativa” with “un stock residual no positivo implica que la rotación no tiene una cota superior finita, no que corresponda informar una rotación negativa”.
-- **F14** (major, segment 298): “El lote del análisis scan-2” calls scan-2 an analysis. The audit entry refers to the batch from the second scan, which is distinct from the P09 analysis run.  
-  Proposed fix: Protocolo P09 congelado junto con el lote del segundo escaneo (scan-2) y sellado en el tiempo en Bitcoin antes de abrir los datos
+- **F2** (major, segment 2): “El tamaño de una moneda” omits “bitcoin,” leaving the subject of the standalone description unspecified.  
+  Proposed fix: ¿Predice el tamaño de una moneda de bitcoin con qué frecuencia se mueve? En 2014–2025, las monedas grandes rotaron mucho más rápido, pero la brecha bajó de unas 54 veces a 6.5 veces en 2023–25.
+- **F3** (major, segment 13): “Sin volver al nivel anterior” can point to the immediately preceding period, 2023–25, whose rate was in fact close to the 2026 rate. The level that did not return was the earlier peak.  
+  Proposed fix: <b>Por ahora, sin volver al nivel de mayor actividad:</b> en 2026, hasta el 8 de diciembre, las monedas de 100 BTC o más se gastaron 18 veces al año. Esa tasa se acerca a la de 2023–25 (17) y queda muy por debajo de la de 2020–22 (74).
+- **F4** (major, segment 53): “En ambos casos” can refer to the two earlier periods rather than the two ways of measuring the gap. “La mayor brecha entre los tres periodos” can then read as a gap between periods, when the 6-to-11 factor compares the largest and smallest within-period size gaps.  
+  Proposed fix: Los dos primeros periodos intercambian su orden, pero, con cualquiera de las dos formas de medirla, la brecha es mucho menor en 2023–25. Incluso teniendo en cuenta cuánto pueden variar estas cifras por efecto de meses concretos, la mayor de las brechas por tamaño de los tres periodos sigue siendo de unas 6 a 11 veces la menor.
+- **F5** (major, segment 91): “De media sobre las monedas” obscures what is averaged: the ages of the individual very large coins when spent, with each coin given equal weight.  
+  Proposed fix: Debajo de cada columna figura la edad media de esas monedas muy grandes al gastarse, calculada dando el mismo peso a cada moneda.
+- **F6** (major, segment 118): “Cada paso de la escala multiplica” leaves the reader without a clear instruction for reading the scale: a step changes the value by a factor, not by addition.  
+  Proposed fix: Cada paso en la escala multiplica el valor en lugar de sumarle una cantidad fija.
+- **F7** (major, segment 122): “No se volvió al nivel de actividad anterior” can mean that the 2023–25 level did not return. The check instead shows no return to the high activity of 2020–22.  
+  Proposed fix: Era una comprobación fácil de superar: 2023–25 ya estaba muy por debajo del listón, así que muestra que no se volvió al nivel del periodo de mayor actividad, pero no pone a prueba el patrón de nuevo.
+- **F8** (critical, segment 125): The trailing “datos que se reservaron hasta la prueba” can modify the entire list of figures. In English, only the 2026 data through December 8 were held out.  
+  Proposed fix: Gráfico de piruletas de la rotación anual de las monedas de 100 BTC o más: 43.7 en 2014-19, 74.4 en 2020-22 y 16.8 en 2023-25. Los datos de 2026 hasta el 8 de diciembre se reservaron hasta la prueba y dieron una rotación anual de 18.0.
+- **F9** (critical, segment 128): The trailing “datos que se reservaron hasta la prueba” can modify the entire list of figures. In English, only the 2026 data through December 8 were held out.  
+  Proposed fix: Gráfico de piruletas de la rotación anual de las monedas de 100 BTC o más: 43.7 en 2014-19, 74.4 en 2020-22 y 16.8 en 2023-25. Los datos de 2026 hasta el 8 de diciembre se reservaron hasta la prueba y dieron una rotación anual de 18.0.
+- **F10** (major, segment 140): “Sin ningún cambio en la frecuencia con que alguien gasta” can be read as referring to an unspecified individual. The hypothesis is that nobody's spending frequency need have changed.  
+  Proposed fix: O puede que más bitcoin haya quedado en monedas de tamaño medio que se guardan, sin que nadie haya cambiado la frecuencia con que gasta.
+- **F11** (major, segment 141): “La agrupación de varios pagos” narrows “batching” to payments. The English does not classify the grouped sends as economic payments.  
+  Proposed fix: la agrupación de varios envíos en una sola transacción
+- **F12** (critical, segment 142): Using “sobre todo” for both mechanisms makes the larger stock sound like the dominant explanation for the middle bands. The English says it explains the middle-band slowdown to a large extent and reserves “mostly” for the decline in spending in the top bands.  
+  Proposed fix: Nuestro desglose ayuda un poco: la rotación de las franjas intermedias se redujo en gran medida porque acumularon más bitcoin, y la de las franjas de mayor tamaño, sobre todo porque se gastó menos.
+- **F13** (critical, segment 241): In “no tiene una cota superior finita, no una negativa,” “una negativa” reads as a negative upper bound. The correction rules out a negative turnover value, not a negative bound.  
+  Proposed fix: indica que un stock residual no positivo significa que la rotación no tiene una cota superior finita, no que la rotación sea negativa.
 
 ## Could not verify
 
-- Whether the rendered chart displays a 2026 share and mean age for coins of 10,000 BTC or more. The supplied English alt text in segments 80 and 85 includes both figures, while segment 236 says the page does not show them. The translation follows the English in both places.
-- Whether the link text in segment 166 is the linked methods note’s official title or a descriptive label. The linked page’s title is not supplied, so the glossary rule for citations of the project’s own page titles cannot be checked there.
+- Segment 242: “outside review” could identify a review conducted externally or say that the check fell outside the review. “Revisión externa” chooses the first reading; the supplied text does not settle the intended meaning.
+- Segment 172: The linked page was not supplied, so I could not verify whether the link repeats its formal title, which would require the English title followed by the Spanish translation in brackets.
+- The rendered charts and tables were not supplied; only their captions, alternative text, and labels included in the segment list could be checked.

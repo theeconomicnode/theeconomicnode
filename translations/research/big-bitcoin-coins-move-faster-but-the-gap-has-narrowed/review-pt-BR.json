@@ -1,97 +1,87 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "eb9a457a909fd01efd78bcb60d99b3c9e87ca1e11d1d7a39061b1812a3a6cceb",
- "source_sha256": "52098df4aa9c02eee3bc5a7d31e205c85ba701b836cd240b3f591423f739d571",
+ "translation_sha256": "2ee6fbc062ec2942d47d7c66b4ee2fd918d2f1ffa946a2ba6a59fad3cf75a74f",
+ "source_sha256": "0a42f7f095c741a766e5a1022dce847897c32638c45ddd6e5471a0345c37bb54",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 123612,
- "tokens_in": 35276,
- "tokens_out": 8298,
- "cost_usd": 0.0768,
+ "bytes_sent": 124874,
+ "tokens_in": 35634,
+ "tokens_out": 8734,
+ "cost_usd": 0.0793,
  "usage": {
-  "prompt_tokens": 35276,
-  "completion_tokens": 8298,
-  "total_tokens": 43574,
+  "prompt_tokens": 35634,
+  "completion_tokens": 8734,
+  "total_tokens": 44368,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7238,
+   "reasoning_tokens": 7933,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description omit Bitcoin, the description turns an approximate result into an exact one, and several passages need to distinguish more clearly what was tested, what could explain the result, and what was inferred.",
+ "verdict": "Only after the fixes below. The description drops an approximation and leaves the final multiplier implicit, and several passages obscure what was tested or how the results should be read.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Moedas grandes” omits “bitcoin,” leaving the subject unspecified in the standalone title.",
+   "problem": "“Moedas grandes” omits “bitcoin” from the title, leaving the subject unspecified when the title is shown on its own.",
    "fix": "Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“O tamanho da moeda” omits that this is a bitcoin coin, and “de 54 vezes para 6,5” presents the starting estimate as exact and leaves the final multiplier implicit.",
-   "fix": "O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
+   "problem": "“O tamanho da moeda” omits “bitcoin.” In “de 54 vezes para 6,5,” the first multiplier loses “about,” and the second is not explicitly labelled as a multiplier.",
+   "fix": "O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade bem maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Envios mais simples, de uma única moeda” can read as a restriction on what is sent. The check is restricted to sends that use one coin as an input, as the technical sections specify.",
-   "fix": "Em 2023–25, nos envios mais simples, que usam uma única moeda como entrada, as moedas pequenas deixaram de ser mais velhas do que as grandes no momento do gasto."
+   "segment": 141,
+   "problem": "“Os padrões das carteiras para seleção de moedas e troco” can mean observed wallet patterns or standards. The English points specifically to default wallet settings as an untested explanation.",
+   "fix": "as configurações padrão das carteiras para a seleção de moedas e o troco"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 136,
-   "problem": "“Da possibilidade de as taxas terem tornado” makes the possibility itself sound like a cause. After “sem nenhuma mudança na frequência com que alguém gasta,” “O mesmo vale” can carry that condition over to the remaining hypotheses. The English applies that condition only to the scenario in which more bitcoin is held in middle-sized coins.",
-   "fix": "A redução da diferença pode decorrer de mudanças na forma como alguns grandes operadores gerenciam suas carteiras. Em anos diferentes, as taxas podem ter tornado mais caro ou mais barato movimentar moedas pequenas. Outra possibilidade é que mais bitcoin tenha passado a ficar guardado em moedas de tamanho intermediário, sem nenhuma mudança na frequência com que alguém gasta. A redução também pode decorrer das configurações padrão das carteiras para seleção de moedas e troco, dos envios em lote e da consolidação (juntar muitas moedas pequenas em uma), ou de variações de preço que deslocam quantias entre faixas fixas em bitcoin."
+   "segment": 240,
+   "problem": "“Na saída congelada” can be read as referring to a frozen transaction output in a paragraph about coins. Here the English means the frozen result of the analysis run.",
+   "fix": "Os valores de 2026 para essas moedas no resultado congelado da execução não estão alinhados com a data de corte e não são usados."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 177,
-   "problem": "“Previsão das cédulas” can sound like a prediction about banknotes. P09 tested a prediction about Bitcoin derived from the pattern observed for banknotes.",
-   "fix": "o oposto da previsão baseada no padrão das cédulas"
+   "segment": 299,
+   "problem": "“Só as saídas de troco podem superestimar” can imply that only change outputs can cause overstatement. The English says that change outputs can produce the stated overstatement on their own, not that other causes are excluded.",
+   "fix": "estima que as saídas de troco, por si sós, podem superestimar o valor transferido por um fator de cinco a dez"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 179,
-   "problem": "The label “previsão das cédulas” does not make clear that banknotes were the basis for the prediction, not the subject of the test.",
-   "fix": "P09 (previsão baseada no padrão das cédulas, não sustentada, sinais opostos)"
+   "segment": 300,
+   "problem": "“Protocolos carimbados no tempo” does not clearly convey that the protocols carry timestamps.",
+   "fix": "os protocolos com carimbo de tempo"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 244,
-   "problem": "“O oposto da previsão das cédulas” can imply that P09 tested a prediction about banknotes rather than applying a banknote-based prediction to Bitcoin.",
-   "fix": "o oposto da previsão baseada no padrão das cédulas"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 293,
-   "problem": "“Agentes com maior riqueza, identificados por agrupamento” can suggest that the study identified actual holders. The comparison was among agents inferred by clustering.",
-   "fix": "os agentes inferidos por agrupamento que detinham mais riqueza apresentavam maior velocidade de circulação das moedas"
+   "segment": 307,
+   "problem": "In “H1 e H2 não sustentadas, na direção oposta,” the final phrase can be read as qualifying the lack of support rather than stating the direction of the observed results.",
+   "fix": "Concluído (10 de dezembro de 2026): T0 aprovado; H1 e H2 não sustentadas: os resultados foram na direção oposta à prevista."
   }
  ],
  "could_not_verify": [
-  "Segment 236: The English parenthetical “outside review” can denote an external review, as translated by “revisão externa,” or mean that the check was performed outside the review process. The supplied wording does not settle which is intended."
+  "Rendered charts and table entries not included in the supplied segments."
  ],
- "responses": {
-  "F1": "rejected: the longer title would exceed the 62-character title limit.",
-  "F2": "rejected: the longer description would exceed the 160-character limit; the 54 is already written as an approximate figure elsewhere."
- }
+ "responses": {}
 }
