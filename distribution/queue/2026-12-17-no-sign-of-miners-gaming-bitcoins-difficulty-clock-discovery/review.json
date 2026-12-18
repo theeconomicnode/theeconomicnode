@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "09a33bd5580289be779a62336cb3a1091ef23bf19d2b84d35799b7f0440e1803",
+ "post_sha256": "b9e7e877c7ed60d78fb51e70c873c768b4d6b4de414baa314d3b92ea5db148cf",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-18",
@@ -8,64 +8,40 @@
  "source_sha256": "8cdbc7c663af80734555373ecc41979125c6021f5e0b56a06b27016a9c644946",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0401,
+ "cost_usd": 0.0383,
  "usage": {
-  "prompt_tokens": 17697,
-  "completion_tokens": 4471,
-  "total_tokens": 22168,
+  "prompt_tokens": 17407,
+  "completion_tokens": 4170,
+  "total_tokens": 21577,
   "prompt_tokens_details": {
-   "cached_tokens": 4497,
+   "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3751,
+   "reasoning_tokens": 3836,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the opening does not lead with a finding, and two statements need tighter qualifications.",
+ "verdict": "Publication is blocked by an overbroad opening claim. The later caveats help, but the opening should state the finding’s scope.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening, “About every two weeks, Bitcoin resets how hard mining is,” gives background but no finding, surprise or meaningful question.",
-   "fix": "Lead with: “Across 235 two-week periods since 2009, blocks on the last day before Bitcoin’s mining reset came about 1.6% slower than expected, on average.” Then explain the incentive."
+   "problem": "“Bitcoin miners show no sign of slowing blocks to game the mining reset” omits that the finding concerns a meaningful slowdown on average. The study cannot rule out smaller effects or behavior hidden in the network-wide average.",
+   "fix": "Change the opening to: “On average, we found no meaningful sign that miners slowed blocks to game the mining reset.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“If miners slowed down just before a reset, mining would get easier afterward” implies the next period would necessarily be easier than the current one. The reset depends on how long the whole period took.",
-   "fix": "Write: “If miners slowed down just before a reset, mining would be easier afterward than it otherwise would be.”"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“No sign that Bitcoin miners slow blocks” omits the finding’s meaningful-effect qualification. “The last-day slowdown stayed below the 5%” can also suggest that every last day stayed below it, rather than describing the network-wide average. The study cannot rule out smaller effects.",
-   "fix": "Write: “Across 235 two-week periods since 2009, there was no sign of a meaningful network-wide slowdown before Bitcoin’s mining reset. The average last-day slowdown was 1.6%, below the 5% bar we set in advance. Smaller effects, or one miner or pool acting alone, could still hide in the network average.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“We checked 235 of these periods” gives no dates or indication that the tested periods were every other period. That context helps readers understand the reach of the finding.",
-   "fix": "Specify “235 two-week periods, every other period from December 2009 to late November 2026.”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "The listed image alt text describes a “Data discovery card,” although X posts are text only by house rule.",
-   "fix": "Remove the image and its alt text from the X version; retain the finding in the post text."
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 2 image and alt text",
+   "problem": "“offsetting behaviour” uses British rather than house US spelling.",
+   "fix": "Change “behaviour” to “behavior” on the card and in its alt text."
   }
  ],
  "could_not_verify": [],
