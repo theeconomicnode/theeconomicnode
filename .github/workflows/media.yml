@@ -95,6 +95,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the newest main, not the push that queued this run (an earlier run may have landed already)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

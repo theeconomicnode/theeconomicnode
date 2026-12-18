@@ -33,6 +33,10 @@ commit=$(git rev-parse HEAD)
 for i in 1 2 3 4 5; do
   git fetch --quiet origin main || { sleep $((i * 5)); continue; }
   git reset --quiet --hard origin/main
+  # Main already has exactly these files (another run landed the same change): nothing to do.
+  if git diff --quiet HEAD "$commit" -- $(git diff --name-only "$commit~1" "$commit"); then
+    echo "Already on main: nothing to land ($title)"; exit 0
+  fi
   if ! git cherry-pick --allow-empty "$commit" >/dev/null; then
     git cherry-pick --abort; git reset --quiet --hard "$commit"; escalate "the commit no longer applies to main"
   fi
