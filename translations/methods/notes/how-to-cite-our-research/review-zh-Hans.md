@@ -1,20 +1,18 @@
 # Translation review: /zh/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ce546b10e43de33f14bbfdcb6b74b0d116234f73e2dda6fe47f0bb4fe39f3b23`; 8890 tokens in, 3445 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1da63a5a9deeb2daefd7bac54f465119bb2f1dd2e49cdb57b0b06692831c49f9`; 8890 tokens in, 3188 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation should make clear how the citation-file addresses are formed, how dataset versions relate to study versions, and what the “contradicted” status means.
+Only after the fixes below. The translation broadens what the browser tools do without user input and what the facts file reproduces verbatim.
 
 ## Findings
 
-- **F1** (major, segment 15): “放在研究页面所在的目录下，地址分别为” describes a directory location but leaves out the practical point that the file URLs follow a predictable pattern for each study.  
-  Proposed fix: 这两个文件都与研究页面放在一起，网址遵循固定格式，分别为 <code>/research/&lt;study&gt;/cite.bib</code> 和 <code>/research/&lt;study&gt;/cite.ris</code>。
-- **F2** (major, segment 20): “数据集的版本与研究的版本一致” can be read as saying the version identifiers are identical. The English says dataset versions follow study versions, not that the identifiers must match.  
-  Proposed fix: 数据集的版本与研究版本相对应：
-- **F3** (major, segment 24): “与证据相矛盾” can be read as a judgment about the evidence as a whole. “Contradicted” is a status that can be assigned when a later study contradicts the finding.  
-  Proposed fix: 发现的<b>状态</b>（得到支持、有所限定、受到反驳等）与研究的版本不同。
+- **F1** (major, segment 17): “无需任何输入” can imply that no user interaction is needed. The English says only that users do not have to type the citation details.  
+  Proposed fix: 无需手动键入，即可获取标题、作者、日期、版本和报告编号。
+- **F2** (major, segment 25): “逐字收录了每个发现及其标签、状态、链接和现成的引用” makes the verbatim guarantee apply to the accompanying metadata as well. The English applies it only to the wording of each finding.  
+  Proposed fix: 每项研究的事实文件 <code>/data/&lt;study&gt;/facts.json</code> 逐字收录每个发现的原文，并为每个发现提供标签、状态、链接和可直接复制的引用格式。文件还收录了该研究的“没有表明”一行。
 
 ## Could not verify
 
-- The BibTeX examples referred to in segments 15 and 19 and the Python example and its output referred to in segments 25–26 were not supplied.
+- The example BibTeX entry, dataset citation entry, five lines of Python and their output are not included in the supplied segments.

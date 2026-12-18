@@ -1,45 +1,45 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "es",
- "translation_sha256": "0e3bb9169231ed881adf29522745bcaabdd0322c5feffe70c1d1083f5846a072",
+ "translation_sha256": "527e061f0e4a5518deb1d1b4b3539909e8b34f9a4a46be7500b33842bc174618",
  "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36885,
- "tokens_in": 8950,
- "tokens_out": 2027,
- "cost_usd": 0.0191,
+ "bytes_sent": 36887,
+ "tokens_in": 8949,
+ "tokens_out": 2484,
+ "cost_usd": 0.0214,
  "usage": {
-  "prompt_tokens": 8950,
-  "completion_tokens": 2027,
-  "total_tokens": 10977,
+  "prompt_tokens": 8949,
+  "completion_tokens": 2484,
+  "total_tokens": 11433,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1793,
+   "reasoning_tokens": 2267,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The guidance on when to cite the all-versions DOI should distinguish the study as an ongoing work from the collection of its versions.",
+ "verdict": "Only after the fix below. The Spanish wording narrows the condition for citing the all-versions DOI by suggesting that the study must still be in progress.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 29,
-   "problem": "«Al estudio en su conjunto, a lo largo de sus sucesivas versiones» can imply that the all-versions DOI is only for references that cover the study’s entire version history. The English says to use it when referring to the study as an ongoing work rather than to a specific version.",
-   "fix": "Use el DOI de todas las versiones solo cuando se refiera al estudio como un trabajo en curso, no a una versión específica."
+   "problem": "\"Un trabajo en curso\" can imply that the study is unfinished or still actively being worked on. The English distinguishes citing the study as a continuing work across versions from citing one specific version.",
+   "fix": "Use el DOI de todas las versiones solo cuando se refiera al estudio como un trabajo que continúa de una versión a otra."
   }
  ],
  "could_not_verify": [
-  "The BibTeX example introduced in segment 15 and the Python snippet and its output introduced in segments 25–26 were not included in the supplied segments."
+  "The BibTeX examples introduced in segments 15 and 19 and the Python example and its output introduced in segments 25 and 26 were not included."
  ],
  "responses": {}
 }
