@@ -1,69 +1,41 @@
 {
  "page": "/research/",
  "lang": "de",
- "translation_sha256": "3cc6a850d891d47a1428d389859d98d34718c432d0942257ae69303cba6b76e2",
+ "translation_sha256": "94741ad1f045839801d794e29fa0bd2c4c76181e5c35560e1a5fb7f6634bfc1b",
  "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 23455,
- "tokens_in": 5573,
- "tokens_out": 1914,
- "cost_usd": 0.0151,
+ "bytes_sent": 23492,
+ "tokens_in": 5581,
+ "tokens_out": 1443,
+ "cost_usd": 0.0128,
  "usage": {
-  "prompt_tokens": 5573,
-  "completion_tokens": 1914,
-  "total_tokens": 7487,
+  "prompt_tokens": 5581,
+  "completion_tokens": 1443,
+  "total_tokens": 7024,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1528,
+   "reasoning_tokens": 1285,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish a study’s current version from a reference to it, clarify what was tested and what is published as a review, and preserve the protocol ledger’s terminology and date references.",
+ "verdict": "Only after the fixes below. The page description omits the English invitation to browse the studies.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Die Seite jeder Studie nennt ihre aktuelle Version” says the page identifies the current version. The English says the page contains the current version itself.",
-   "fix": "Auf der Seite jeder Studie steht ihre aktuelle Fassung; Korrekturen sind unten aufgeführt."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Getestet gegen ein Protokoll” reads as though the protocol were a comparison target rather than the basis for testing the findings.",
-   "fix": "Originäre empirische Befunde, geprüft anhand eines Protokolls, das vor dem Testlauf festgelegt wurde."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“Prüfungen” and “Jede Prüfung” can be read as referring to the study’s tests rather than to reviews of the study. “Unbearbeitet” can suggest pending processing rather than publication without edits.",
-   "fix": "<b>Reviews und Antworten.</b> Alle Reviews im unveränderten Wortlaut und unsere Antwort auf jeden Punkt."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Protokollregister” replaces the glossary term for “ledger” and can make this record sound like the research register itself.",
-   "fix": "Unser öffentliches Protokoll-Hauptbuch"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Mit seinen tatsächlichen Daten” can mean “with its actual data.” The English refers to calendar dates, not protocol data.",
-   "fix": "mit den tatsächlichen Datumsangaben"
+   "segment": 2,
+   "problem": "“Empirische Studien zu …” describes the studies but omits “Browse,” which tells readers what they can do on the page.",
+   "fix": "Sehen Sie sich empirische Studien zu Bitcoins monetärer Struktur, ökonomischem Verhalten, Transaktionskosten und sich wandelnder Nutzung an – mit Befunden, Daten und Code."
   }
  ],
  "could_not_verify": [],

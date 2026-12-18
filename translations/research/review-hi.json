@@ -1,90 +1,41 @@
 {
  "page": "/research/",
  "lang": "hi",
- "translation_sha256": "0b4ac7b3dc769c41d88d1cf462ef8e065bcbda2af80bce2b78793a67f5aa06fc",
+ "translation_sha256": "ec89ec6d627952b57081f62c97b5a6bbd496ead4d9a9e331ea490b2bfd17a165",
  "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 26821,
- "tokens_in": 5684,
- "tokens_out": 2178,
- "cost_usd": 0.0166,
+ "bytes_sent": 26975,
+ "tokens_in": 5701,
+ "tokens_out": 1071,
+ "cost_usd": 0.0111,
  "usage": {
-  "prompt_tokens": 5684,
-  "completion_tokens": 2178,
-  "total_tokens": 7862,
+  "prompt_tokens": 5701,
+  "completion_tokens": 1071,
+  "total_tokens": 6772,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1251,
+   "reasoning_tokens": 822,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish null results from numerical zero, previously explored data from data that were merely found, and aggregate datasets from comprehensive ones. It also needs to clarify what the register makes available and how each study identifies the evidence for when its protocol was fixed.",
+ "verdict": "Only after the fix below. The translation should make clear when the study cites a pre-run Bitcoin timestamp and when it relies on the internal record instead.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“शून्य और अधिक सीमित परिणाम” can be read as results with a numerical value of zero and omits the glossary’s explicit null-result label.",
-   "fix": "हम जो कुछ भी प्रकाशित करते हैं उसकी प्रामाणिक सूची, जिसमें शून्य परिणाम (null) और अधिक सीमित परिणाम भी शामिल हैं।"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“हर अध्ययन का अपना पृष्ठ उसका वर्तमान संस्करण बताता है” says the page identifies the current version. The English says the current version itself is available on that page.",
-   "fix": "हर अध्ययन का वर्तमान संस्करण उसी के पृष्ठ पर उपलब्ध है, और सुधार नीचे सूचीबद्ध हैं।"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“प्रोटोकॉल के विरुद्ध परखा गया है” can read as testing in opposition to the protocol, rather than using the protocol as the standard for the test.",
-   "fix": "मूल अनुभवजन्य निष्कर्ष, जिन्हें रन से पहले तय किए गए प्रोटोकॉल को कसौटी बनाकर परखा गया है।"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 16,
-   "problem": "“पहले से खोजा गया डेटा” can mean data that had already been found. The distinction is whether the data had already been explored or had been held out.",
-   "fix": "<b>सवाल और एक छोटा उत्तर,</b> साथ में परिणाम का प्रकार, जो बताता है कि परीक्षण में उस डेटा का उपयोग किया गया जिसकी पहले ही पड़ताल की जा चुकी थी या उस डेटा का जिसे अलग रखा गया था।"
-  },
-  {
-   "id": "F5",
    "severity": "major",
    "segment": 18,
-   "problem": "“जहाँ हमारे पास है वहाँ” leaves the condition implicit, and “अध्ययन बताता है कि कौन सा” does not clearly say that the study identifies which of the two sources it uses as evidence.",
-   "fix": "<b>पद्धति और उसका फ़्रीज़ किया गया प्रोटोकॉल।</b> इसमें परीक्षण, पास/फ़ेल के नियम और इस बात का साक्ष्य शामिल है कि वे कब तय किए गए थे। अगर हमारे पास रन से पहले लगाया गया Bitcoin टाइमस्टैम्प है, तो वही साक्ष्य दिया जाता है; नहीं तो हमारा आंतरिक रिकॉर्ड दिया जाता है। अध्ययन में बताया जाता है कि इन दोनों में से किसका इस्तेमाल किया गया है।"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“वह जो कोई परिणाम नहीं दिखाता” can mean what no result shows. The English refers to what the particular result does not show.",
-   "fix": "<b>साक्ष्य हमें क्या नहीं बता सकता:</b> परिभाषाएँ, सीमाएँ और वे बातें जो उस परिणाम से पता नहीं चलतीं।"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“समग्र डेटासेट” can mean comprehensive or complete datasets. The English specifies datasets containing aggregated data.",
-   "fix": "<b>डेटा और कोड।</b> समेकित डेटासेट और वह कोड जो हर चार्ट और तालिका को दोबारा बनाता है।"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“अध्ययन पर” can be read as ‘about the study’ rather than identifying the study page as one of the two places where dated corrections appear.",
-   "fix": "<b>सुधार,</b> तारीख़ के साथ, अध्ययन के पृष्ठ पर और नीचे दी गई सूची में।"
+   "problem": "In “जहाँ हमारे पास है वहाँ,” the object of “हमारे पास है” is unstated. A reader could take it to mean that evidence in general is available, rather than that a Bitcoin timestamp applied before the run is available. That distinction determines which record the study cites.",
+   "fix": "<b>पद्धति और उसका फ़्रीज़ किया गया प्रोटोकॉल।</b> परीक्षण और पास/फ़ेल के नियम, साथ ही यह प्रमाण कि उन्हें कब तय किया गया था। अगर हमारे पास रन से पहले लगाया गया Bitcoin टाइमस्टैम्प है, तो वही प्रमाण दिया जाता है; नहीं तो हमारा आंतरिक रिकॉर्ड दिया जाता है। अध्ययन बताता है कि इन दोनों में से कौन-सा प्रमाण दिया गया है।"
   }
  ],
  "could_not_verify": [],
