@@ -1,69 +1,62 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "ja",
- "translation_sha256": "2f7e68f70c76e17513c799eab704c3a0b3f217b4fe139318409bf3395bc3c83f",
+ "translation_sha256": "ef7282c464bfffe40248c107d5d66a86b391a6755f925b603949ff75bffbf79f",
  "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34641,
- "tokens_in": 8585,
- "tokens_out": 5507,
- "cost_usd": 0.0361,
+ "bytes_sent": 34683,
+ "tokens_in": 8589,
+ "tokens_out": 6446,
+ "cost_usd": 0.0408,
  "usage": {
-  "prompt_tokens": 8585,
-  "completion_tokens": 5507,
-  "total_tokens": 14092,
+  "prompt_tokens": 8589,
+  "completion_tokens": 6446,
+  "total_tokens": 15035,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4848,
+   "reasoning_tokens": 5669,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish a test with frozen rules from a suspended test, keep the rounding comparison within the study period, and preserve the scope of the coin exclusion and the meaning of an unsupported hypothesis.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish the comparison in the cited title from the finding across the eight size bands, make clear that the exploration disclosure is part of the frozen protocol, and preserve who or what produces the benefits of publishing failed results.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 16,
-   "problem": "「最初の凍結した検定」 can read as a test that was put on hold. The English refers to the first test whose rules were frozen before it was run.",
-   "fix": "最初にルールを凍結した検定では、ビットコインでも同じ傾向が見られると予測しました。"
+   "problem": "The bracketed title says 「金額の大きいコインほど速く動く」, which claims that the larger a coin is, the faster it moves. The English title compares large coins with smaller ones without making that claim across the full range of sizes.",
+   "fix": "[ビットコインでは、金額の大きいコインは小さいコインより速く動くが、その差は縮まっている]"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 20,
-   "problem": "「今も」 suggests that bitcoin rounding continues to lead at the time of publication. The English reports the lead under the finer measure in the same 2025 comparison.",
-   "fix": "一方、同じ年の小口の出力について、ビットコイン側をより細かい1,000 satsの整数倍で判定すると、ビットコインで切りのいい金額のほうが多く見られます。"
+   "segment": 17,
+   "problem": "「金額別の八つの区分すべてについて、コインの金額が大きいほど回転率が高く」 can read as a finding that turnover rose with size within each band. The English compares turnover across the eight bands, with the annual rates referring to the smallest and largest bands.",
+   "fix": "金額別の八つの区分を比べると、コインの金額が大きい区分ほど回転率が高く、最小の区分では年に約1.1回、最大の区分では年に約45回でした。"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 21,
-   "problem": "「今もビットコインが上回る」 makes the quoted finding sound like an assertion about the present rather than a qualification about which measure is used.",
-   "fix": "「ビットコイン側の基準をより細かくすると、ビットコインで切りのいい金額のほうが多い」。"
+   "segment": 25,
+   "problem": "「実行前に凍結して、探索ですでに見ていたことを明記します」 can be read as freezing the protocol first and documenting the exploratory observations afterward. The English requires the disclosure to be in the protocol that is frozen before the test is run.",
+   "fix": "新しい問いごとに、探索ですでに観察していたことを明記したプロトコルを用意し、検定を実行する前に凍結します。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "「とりわけ金額の大きいコイン」 means particularly large coins, not necessarily the very largest. This changes which coins were excluded to obtain the reported reduction.",
-   "fix": "「とりわけ金額の大きいコインを除いても」を「金額が最上位のコインを除いても」に置き換えてください。"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "「外れた仮説」 suggests that the hypothesis was shown to be wrong. Here the English describes how a hypothesis that fails its test is reported, not how a hypothesis is established to be false.",
-   "fix": "このノートは、検定で支持されなかった仮説を研究の中でどう報告するかを説明するものです。"
+   "severity": "major",
+   "segment": 28,
+   "problem": "In 「読者は…見ることができ、…繰り返すのを防ぎ、…記録を正直に保てます」, 「読者は」 can carry through all three clauses, making readers responsible for preventing repeat tests and keeping the record accurate. In English, publishing the results does both.",
+   "fix": "予測を支持しなかった結果や、予測がより限定的な形で成り立った結果を、検定した予測とともに公開すれば、読者は各知見が実際にどの程度裏づけられているかを確かめられます。こうした公開は、すでに予測を支持しなかった検定をほかの人が繰り返すのを防ぎ、後の研究が同じ問いを改めて検討するときにも、記録の正確さを保ちます。"
   }
  ],
  "could_not_verify": [],
