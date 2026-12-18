@@ -3118,7 +3118,7 @@ def build():
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review
-    # for the current English text are built; the English page then gets hreflang links (no visible language switch).
+    # for the current English text are built; the English page then gets hreflang links and the footer language menu.
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
     # finish_study_pages runs first: build_translations must read the same English page that translate.py reads
@@ -3128,6 +3128,7 @@ def build():
     compact_top_translated()
     localize_release_notes()
     serve_versions()
+    add_language_menu()
     add_lang_support()
     add_image_sizes()
     focusable_tables()
@@ -3243,6 +3244,36 @@ def focusable_tables():
         doc = open(f, encoding='utf-8').read()
         if '<div class="tblwrap">' in doc:
             open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
+
+FLANG_CSS = ('.flang{flex-basis:100%;margin:0;color:var(--ink3);line-height:1.9}.flang a{margin:0 2px;white-space:nowrap}'
+             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}')
+
+def add_language_menu():
+    """Footer language menu (founder, Dec 18, 2026: "do it footer", reversing his Dec 12 no-visible-switch rule). Every page that
+    has live translations gets a quiet line at the bottom of its footer linking its equivalents: English first, then the
+    languages the page is live in, each in its own name. The list is read from the page's own hreflang block, so it can
+    never offer a page that is not built, and it appears on the translated pages too (language names are never translated).
+    Choosing English records that choice (tools/translate/lang.js) so a reader is not sent back."""
+    from translation import LANGS as TL
+    by_html = {v['html_lang']: v for v in TL.values()}
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
+        alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
+        if not any(h in by_html for h, _ in alts): continue
+        canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
+        items = []
+        for h, u in alts:
+            if h == 'en': items.append(('English', 'en', u))
+            elif h in by_html: items.append((by_html[h]['name'], h, u))
+        links = []
+        for name, h, u in items:
+            if u == canon: links.append(f'<span aria-current="true" lang="{h}">{name}</span>')
+            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{name}</a>')
+        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}</p>'
+        doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
+        if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
+        open(f, 'w', encoding='utf-8').write(doc)
 
 def add_lang_support():
     """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
