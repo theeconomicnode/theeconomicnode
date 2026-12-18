@@ -10,7 +10,7 @@
     {
       "kind": "description",
       "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
-      "tr": "Sözümüze güvenmek zorunda değilsiniz: bir Bitcoin çalışmasının her tablosunu ve grafiğini yayımlanmış veri ve koddan yeniden oluşturup karşılaştırmayı anlatır."
+      "tr": "Rakamlarımızı doğrulamadan kabul etmeniz gerekmez: Bitcoin çalışmasının tablo ve grafiklerini yayımlanmış veri ve koddan yeniden oluşturup karşılaştırma yolu."
     },
     {
       "kind": "text",
@@ -25,7 +25,7 @@
     {
       "kind": "text",
       "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-      "tr": "Rakamlarımıza körü körüne güvenmeniz gerekmez. Çalışmalarımızdaki her tablo ve grafik, yayımlanmış veriden yayımlanmış kodla üretilir; böylece bunları kendi bilgisayarınızda yeniden oluşturabilir ve kopyanızın bizimkiyle bayt bayt aynı olduğunu kontrol edebilirsiniz. Bu not, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyatlama yapan var mı?] çalışmamızı örnek alarak bunun nasıl yapılacağını adım adım gösterir."
+      "tr": "Rakamlarımızı doğrulamadan kabul etmeniz gerekmez. Çalışmalarımızdaki her tablo ve grafik, yayımlanmış veriden yayımlanmış kodla üretilir; böylece bunları kendi bilgisayarınızda yeniden oluşturabilir ve kopyanızın bizimkiyle bayt bayt aynı olduğunu kontrol edebilirsiniz. Bu not, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyatlama yapan var mı?] çalışmamızı örnek alarak bunun nasıl yapılacağını adım adım gösterir."
     },
     {
       "kind": "attr",
@@ -74,8 +74,8 @@
     },
     {
       "kind": "text",
-      "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
-      "tr": "Her çalışmanın materyalleri kendi sayfasındaki 3. katman bölümünde yayımlanır: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içinde."
+      "en": "Each study's materials are published with it, linked from the research materials part of its page: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Her çalışmanın materyalleri çalışmayla birlikte yayımlanır ve sayfasındaki araştırma materyalleri bölümünden bağlantılıdır: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içindedir."
     },
     {
       "kind": "text",
@@ -90,7 +90,7 @@
     {
       "kind": "text",
       "en": "Run against the published files, it prints:",
-      "tr": "Yayımlanmış dosyalara karşı çalıştırıldığında şunu yazdırır:"
+      "tr": "Yayımlanmış dosyalarla çalıştırıldığında şunu yazdırır:"
     },
     {
       "kind": "text",
@@ -105,7 +105,7 @@
     {
       "kind": "text",
       "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
-      "tr": "İlk satırdaki uzun sayı, günlük tablonun SHA-256 parmak izidir. Çalışma aynı değeri <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> dosyasında, <code>provenance.data_sha256</code> altında kaydeder; yanında test kodunun ve kullanılan dış fiyat dosyalarının parmak izlerini ve taranan blok aralığını (0 ile 979.414 arası) da verir. Parmak iziniz eşleşiyorsa, SHA-256'nın sağladığı pratik güvence ölçüsünde, testlerde kullanılan tablonun aynısına sahipsiniz demektir. İçindeki tek bir sayı değişmiş olsaydı parmak izi tamamen farklı olurdu."
+      "tr": "İlk satırdaki uzun sayı, günlük tablonun SHA-256 parmak izidir. Çalışma aynı değeri <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> dosyasında, <code>provenance.data_sha256</code> altında kaydeder; yanında test kodunun ve dış kaynaklardan alınıp kullanılan fiyat dosyalarının parmak izlerini ve taranan blok aralığını (0 ile 979.414 arası) da verir. Parmak iziniz eşleşiyorsa, SHA-256'nın sağladığı pratik güvence ölçüsünde, testlerde kullanılan tablonun aynısına sahipsiniz demektir. Tablodaki tek bir sayım değeri değişmiş olsaydı parmak izi tamamen farklı olurdu."
     },
     {
       "kind": "text",

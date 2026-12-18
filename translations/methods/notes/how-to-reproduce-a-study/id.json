@@ -10,7 +10,7 @@
     {
       "kind": "description",
       "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
-      "tr": "Anda tak perlu percaya begitu saja pada angka kami: bangun ulang setiap tabel dan grafik studi Bitcoin dari data dan kode yang dipublikasikan, lalu bandingkan."
+      "tr": "Anda tak perlu percaya begitu saja pada angka kami: cara membangun ulang tabel dan grafik studi Bitcoin dari data dan kode terpublikasi, lalu membandingkannya."
     },
     {
       "kind": "text",
@@ -74,8 +74,8 @@
     },
     {
       "kind": "text",
-      "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
-      "tr": "Materi setiap studi dipublikasikan di halamannya, pada lapisan 3: kode di <code>code/</code>, data di <code>data/</code>, keluaran yang dipublikasikan di <code>outputs/</code>, serta protokol beserta bukti cap waktunya di <code>protocol/</code>."
+      "en": "Each study's materials are published with it, linked from the research materials part of its page: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Materi setiap studi dipublikasikan bersamanya, dengan tautan dari bagian materi riset di halamannya: kode di <code>code/</code>, data di <code>data/</code>, keluaran yang dipublikasikan di <code>outputs/</code>, dan protokol beserta bukti cap waktunya di <code>protocol/</code>."
     },
     {
       "kind": "text",
@@ -130,7 +130,7 @@
     {
       "kind": "text",
       "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
-      "tr": "Ini bukan hanya pilihan pembaca. Pemeriksaan otomatis membangun ulang setiap studi yang memiliki skrip pembangunan ulang, yang wajib dimiliki setiap studi sebelum dapat dipublikasikan. Pemeriksaan ini berjalan di folder baru tanpa jaringan, pada setiap perubahan yang diusulkan untuk sebuah studi atau untuk alat yang membangunnya, sebelum setiap pembaruan situs, dan setiap hari Senin meskipun tidak ada yang berubah. Pemeriksaan ini membandingkan seluruh folder keluaran dua arah: berkas yang hilang, berlebih, atau berubah akan menggagalkannya. Kegagalan menghentikan pembaruan situs, dan proses mingguan yang gagal ditandai oleh audit harian kami, sehingga grafik yang telah dipublikasikan tetapi tidak lagi dapat dibangun ulang akan ketahuan dalam seminggu. Pemeriksaan otomatis tidak menghitung ulang sidik jari data; untuk itulah langkah di atas."
+      "tr": "Ini bukan hanya pilihan pembaca. Pemeriksaan otomatis membangun ulang setiap studi yang memiliki skrip pembangunan ulang, yang wajib dimiliki setiap studi sebelum dapat dipublikasikan. Pemeriksaan ini berjalan di folder baru tanpa jaringan, pada setiap perubahan yang diusulkan untuk sebuah studi atau untuk alat yang membangunnya, sebelum setiap pembaruan situs, dan setiap hari Senin meskipun tidak ada yang berubah. Pemeriksaan ini membandingkan seluruh isi folder keluaran dalam kedua arah: berkas yang hilang, berlebih, atau berubah akan menggagalkannya. Kegagalan menghentikan pembaruan situs, dan proses mingguan yang gagal ditandai oleh audit harian kami, sehingga grafik yang telah dipublikasikan tetapi tidak lagi dapat dibangun ulang akan ketahuan dalam seminggu. Pemeriksaan otomatis tidak menghitung ulang sidik jari data; untuk itulah langkah di atas."
     },
     {
       "kind": "text",
@@ -140,7 +140,7 @@
     {
       "kind": "text",
       "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
-      "tr": "Periksa dulu versi Python Anda dan, jika studi mencantumkannya, versi paket di <code>requirements.txt</code>: versi pustaka yang berbeda dapat mengubah cara berkas grafik ditulis tanpa mengubah satu angka pun. Jika sebuah angka berbeda, <a href=\"/challenge/\">beri tahu kami</a> apa yang Anda jalankan dan apa yang Anda peroleh. Kesalahan yang terkonfirmasi dikoreksi dalam versi baru yang bertanggal, dan versi lama tetap tersedia."
+      "tr": "Periksa dulu versi Python Anda. Jika studi mencantumkan versi paket di <code>requirements.txt</code>, periksa juga versi paket itu: versi pustaka yang berbeda dapat mengubah cara berkas grafik ditulis tanpa mengubah satu angka pun. Jika sebuah angka berbeda, <a href=\"/challenge/\">beri tahu kami</a> apa yang Anda jalankan dan apa yang Anda peroleh. Kesalahan yang terkonfirmasi dikoreksi dalam versi baru yang bertanggal, dan versi lama tetap tersedia."
     },
     {
       "kind": "text",
