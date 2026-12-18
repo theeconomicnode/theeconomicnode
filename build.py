@@ -3584,7 +3584,7 @@ def check():
     bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
-    # Evidence-boundary wording (founder, December 18, 2026; distribution/VOICE.md section 5; tools/evidence_words.py).
+    # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import evidence_words
     for rel, hit, why in evidence_words.scan(DIST):

@@ -105,10 +105,10 @@ CAUTION = [
     (r'(?<![!=])!(?![=\[(])', 'no exclamation marks (VOICE.md)'),
     (r'\bdebunk(?:s|ed|ing)?\b', 'we describe what the evidence shows; we do not debunk (VOICE.md)'),
 ]
-try:   # the evidence-boundary list (VOICE.md section 5, founder, December 18, 2026), shared with build.py --check
+try:   # the evidence-boundary list (distribution/EVIDENCE-WORDS.md, founder, December 18, 2026), shared with build.py --check
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     from evidence_words import RULES as _EVIDENCE_RULES
-    CAUTION += [(p, f'evidence boundary (VOICE.md section 5): say {w}') for p, w in _EVIDENCE_RULES]
+    CAUTION += [(p, f'evidence boundary (EVIDENCE-WORDS.md): say {w}') for p, w in _EVIDENCE_RULES]
 except ImportError:
     pass
 ADDRESS_RE = re.compile(r'\b(?:bc1|tb1)[02-9ac-hj-np-z]{8,87}\b|\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b', re.I)

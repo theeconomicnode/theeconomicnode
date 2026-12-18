@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-evidence_words.py: wording that crosses the evidence boundary (founder, December 18, 2026; distribution/VOICE.md
-section 5, "Evidence words").
+evidence_words.py: wording that crosses the evidence boundary (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md,
+which extends distribution/VOICE.md section 5).
 
 The blockchain records outputs, coins, blocks and fees. It does not record people, payments, prices or reasons.
 A study page can be careful while a chart title, search title, summary, dataset description or reading path

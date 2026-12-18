@@ -91,14 +91,6 @@ The goal is that readers finish the study.
 | one possibility is, could come from | because people wanted, panicked, chose |
 | transactions from the old format grew rarer | users left, the format died |
 | the block space arriving each day | the room for transactions (as if the limit changed) |
-| amounts recorded on Bitcoin's network, on-chain amounts, outputs | bitcoin payments, amounts sent, when people send (outside the methods notes that explain the difference) |
-| rounding evidence; amounts are round in bitcoin | payment evidence; people price things in bitcoin (rounding is not pricing) |
-| the coin stock got older; coins of a given age were spent more or less often | people hold it longer (coin age is not how long a person held) |
-| in the periods studied, X tended to coincide with Y | expect to pay more, you will (an association is not a forecast for the reader's next transaction) |
-| what the record shows about coins, amounts, fees and timing | how people hold, spend, save or price bitcoin can be measured directly |
-| the question the study measures (are small on-chain amounts round in dollars or in bitcoin?) | a bigger question the study only touches (is bitcoin actually used as money?) |
-
-**Every derived text keeps the study's boundary** (founder, December 18, 2026). The careful wording of a study page is not enough if a shorter text written from it says more. The same rules apply, in full, to chart titles, captions and alt text, search titles and descriptions, register summaries, reader questions, reading paths, dataset descriptions, the chartbook, the media kit, the data page, release-program questions, "What this means for you" lines, posts and scripts. "What this means for you" is where overstatement is most likely: it may say what the finding suggests for the reader, never turn an association into a prediction or a measurement into a claim about what people do. This applies to studies already in the pipeline as well as new ones. `tools/evidence_words.py` lists the phrasings that crossed the line on the site; `build.py --check` reports them.
 
 ## 6. Words and sentences
 
@@ -147,12 +139,10 @@ The goal is that readers finish the study.
 9. Would a researcher still find the evidence and the full method?
 10. Does the page say why the finding changes how a reader should understand Bitcoin as an economic system?
 11. Does the structure fit this study, rather than repeating the same section run as every other article?
-12. Do the derived texts (chart titles, captions, alt text, search title and description, register summary, reader question, dataset description, "What this means for you") stay inside the same evidence boundary as the finding?
 
 ## How it is checked
 
 - `tools/distribute/check.py` (through `postqueue.CAUTION`) warns on the mechanical patterns above; the digest uses the same rules.
-- `tools/evidence_words.py` (section 5's boundary list) runs in `build.py --check` over every built English page and chart: warnings, or failures with `TEN_STRICT_EVIDENCE=1`. Posts get the same list through `postqueue.CAUTION`.
 - The outside post reviewer (`tools/distribute/review_posts.py`) receives this guide with its brief. A voice problem is minor unless it is already critical or major under PLAYBOOK section 7b (for example an overclaiming verb that misstates a finding).
 - The editorial reviewer of study pages (`tools/review/brief-editorial.md`) receives it with the Audience and Language Standard, checks the copy against the underlying finding (not only whether it reads well) and flags every comparison and headline that says more than the study.
 - Reading level: grade 8 as a guide for pages, grade 6 for posts; release check 24b enforces plain terms in layer 1.
