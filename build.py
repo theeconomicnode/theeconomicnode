@@ -245,10 +245,10 @@ def footer():
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
         if head == 'Research':
-            # Glossary and open questions were reachable from one or two pages only (UX audit, founder decision Dec 19,
+            # Glossary was reachable from one or two pages only (UX audit, founder decision Dec 19,
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
-                                  '<li><a href="/research/open-questions/">Open questions</a></li><!--/en-only--><li><a href="/releases/">', 1)
+                                  '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -1620,7 +1620,7 @@ def corrections_body():
     if general:
         parts.append(f'<details class="cstudy" id="other"><summary><span class="ctitle">Other corrections</span><span class="csum">{len(general)}</span></summary>'
                      '<ul class="corrections">' + ''.join(
-            f'<li><div class="cmeta"><b>{e(c.get("date", ""))}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
+            f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
             'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
@@ -2329,6 +2329,19 @@ def chartbook_redirect():
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chartbook</title>'
         f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
         f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
+# /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
+# research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
+REMOVED_PAGES = {'search': '/research/'}
+
+def removed_page_redirects():
+    for old, new in REMOVED_PAGES.items():
+        to = S['base_url'] + new; e = html.escape(to)
+        d = os.path.join(DIST, *old.split('/')); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+            f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
 def chartbook_check():
     """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
@@ -3281,6 +3294,7 @@ def build():
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
     write_release_feeds()
     chartbook_redirect()
+    removed_page_redirects()
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -3603,7 +3617,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel == 'chartbook/index.html': continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head

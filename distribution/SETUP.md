@@ -477,7 +477,9 @@ The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub
 
 That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
 
-## 22. Substack: a copy of the weekly digest (10 minutes, once; approved December 16, 2026)
+## 22. Substack: each study posted and emailed on its own (10 minutes, once; approved December 16, 2026)
+
+**Current rule (founder, Dec 19, 2026: "per release on substack"):** every new study is posted to Substack on its own and emailed to Substack subscribers, up to 4 a week at release pace. Older studies (published before Dec 16) are backfilled silently, one a day, with no email. The Monday digest is Buttondown's one weekly email only and is not copied to Substack. The "One email a week" signup promise applies to the site and Buttondown signup, not Substack. Check opens and unsubscribes after about a month (about Jan 19, 2027). The paragraphs below describe the setup; where they say the digest is copied, this rule wins.
 
 Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
 
