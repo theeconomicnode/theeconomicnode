@@ -97,6 +97,15 @@ class BankTests(unittest.TestCase):
         b['standard'] = '000000000000'
         self.assertTrue(any('writing rules changed' in e for e in B.check_rules(b, today=before)[0]))
 
+    def test_no_date_counts_as_ahead_and_force(self):
+        import datetime as dt
+        self.assertTrue(B.check_rules({**copy.deepcopy(self.b), 'standard': 'x'}, today=dt.date(2099, 1, 1), force_ahead=True)[0])
+        b = copy.deepcopy(self.b)
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        p['alt'] = 'A chart that proves it, and a guarantee'
+        b['standard'] = B.standard_hash()
+        self.assertTrue(any('"guarantee"' in e for e in B.check_rules(b, force_ahead=True)[0]))
+
     def test_stamp_writes_current_hash(self):
         import tempfile
         with tempfile.NamedTemporaryFile('w', suffix='.toml', delete=False) as f:

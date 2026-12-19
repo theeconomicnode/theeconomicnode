@@ -154,8 +154,10 @@ def upcoming(slug, today=None):
     try:
         with open(os.path.join(study_dir(slug), 'study.json'), encoding='utf-8') as f:
             d = dt.date.fromisoformat(json.load(f).get('date'))
-    except (OSError, ValueError, TypeError):
+    except OSError:
         return False
+    except (ValueError, TypeError):
+        return True   # no valid date yet (not booked): the launch is ahead
     if d != today:
         return d > today
     return not os.path.isdir(os.path.join(q.QUEUE, f'{d}-{slug}-thread'))
@@ -173,16 +175,22 @@ class _Draft:
         return self._p.get(platform, [])
 
 
-def text_rules(pid, bluesky_parts, x_parts):
-    """(errors, warnings) of check.py's post text rules for one bank post or the announcement."""
+def text_rules(pid, bluesky_parts, x_parts, alts=()):
+    """(errors, warnings) of check.py's post text rules for one bank post or the announcement, plus postqueue's content
+    rules (banned, caution and evidence-boundary wording; addresses, keys, IPs) on the texts and the graphics' alt text."""
     import check as C
     d = _Draft(pid, [t for t in bluesky_parts if t.strip()], [t for t in x_parts if t.strip()])
     E2, W2 = C.check_parts_standalone(d)
     E = C.check_plain(d) + C.check_standalone(d) + C.check_context_free(d) + E2
     W = C.warn_grade(d) + W2
     seen = set()
-    for t in bluesky_parts + x_parts:
+    for t in list(bluesky_parts) + list(x_parts) + [a for a in alts if a]:
         t = re.sub(r'https?://\S+', ' ', t)
+        for rx, why in ((q.ADDRESS_RE, 'looks like a Bitcoin address; aggregates only, never addresses'),
+                        (q.XPUB_RE, 'looks like an extended public key'), (q.IPV4_RE, 'looks like an IP address'),
+                        (q.HEX64_RE, 'looks like a transaction id or hash')):
+            for m in rx.finditer(t):
+                E.append(f'"{m.group(0)[:20]}": {why}')
         for pat, why in q.FORBIDDEN:
             for m in re.finditer(pat, t, re.I):
                 if ('E', m.group(0).lower()) not in seen:
@@ -194,21 +202,27 @@ def text_rules(pid, bluesky_parts, x_parts):
     return [f'{pid}: {e}' for e in E], [f'{pid}: {w}' for w in W]
 
 
-def check_rules(b, today=None):
+def _alts(x):
+    return [x.get('alt', ''), (x.get('card') or {}).get('alt', '')]
+
+
+def check_rules(b, today=None, force_ahead=False):
     """(errors, warnings): the post text rules on everything the bank can queue, and the standards stamp. They block only
     while the study's launch is still to be packaged (upcoming); for a launched study the announcement is history and its
-    remaining posts are checked again, as errors, by check.py when bank.py queues them, so here they only warn."""
+    remaining posts are checked again, as errors, by check.py when bank.py queues them, so here they only warn.
+    package.py passes force_ahead=True: it is packaging the launch, so the rules block whatever the queue holds."""
     E, W, slug = [], [], b.get('slug', '')
-    ahead = upcoming(slug, today)
+    ahead = force_ahead or upcoming(slug, today)
     for p in b.get('post', []):
         if p.get('use') in CARRIED or (p.get('type') in NOT_STANDALONE and not p.get('reshare_of')):
             continue
-        e, w = text_rules(f'{slug}/{p.get("id")}', [p.get('text', '')], [p.get('x_text', '')])
+        e, w = text_rules(f'{slug}/{p.get("id")}', [p.get('text', '')], [p.get('x_text', '')], _alts(p))
         E += e; W += w
     an = b.get('announcement') or {}
     if an.get('part') and ahead:
         e, w = text_rules(f'{slug}/announcement', [x.get('text', '') for x in an['part']],
-                          [x.get('x_text') or x.get('text', '') for x in an['part']])
+                          [x.get('x_text') or x.get('text', '') for x in an['part']],
+                          [a for x in an['part'] for a in _alts(x)])
         E += e; W += w
     if not ahead:
         return [], W + [e + ' (not blocking: the study has launched; check.py blocks it if it is queued)' for e in E]
@@ -226,11 +240,14 @@ def stamp(path):
     """Writes standard = "<current hash>" at the top of a bank file (after its slug line)."""
     s = open(path, encoding='utf-8').read()
     line = f'standard = "{standard_hash()}"   # writing rules this bank was last read against (bank.py stamp)'
-    if re.search(r'^standard\s*=.*$', s, re.M):
-        s = re.sub(r'^standard\s*=.*$', line, s, count=1, flags=re.M)
-    else:
-        s = re.sub(r'^(slug\s*=.*)$', lambda m: m.group(1) + '\n' + line, s, count=1, flags=re.M)
+    s, n = re.subn(r'^standard\s*=.*$', line, s, count=1, flags=re.M)
+    if not n:
+        s, n = re.subn(r'^(\s*"?slug"?\s*=.*)$', lambda m: m.group(1) + '\n' + line, s, count=1, flags=re.M)
+    if not n:
+        s = line + '\n' + s   # top-level keys come before the first table, so the top of the file is always valid
     open(path, 'w', encoding='utf-8').write(s)
+    if load(path).get('standard') != standard_hash():
+        raise SystemExit(f'{path}: the stamp was not written; add standard = "{standard_hash()}" by hand at the top')
     return line
 
 
