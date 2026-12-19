@@ -1,66 +1,73 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "hi",
- "translation_sha256": "108c0a7d506388bad080c2c01ed65d0d0c35777da5f66a602742ef9806ba1eb7",
+ "translation_sha256": "110bf1adc3c989d5e98f0fc6f8b21672f3c7ad0ed3c3aa361b6613d6407c6074",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43295,
- "tokens_in": 8575,
- "tokens_out": 5126,
- "cost_usd": 0.0342,
+ "bytes_sent": 43316,
+ "tokens_in": 8584,
+ "tokens_out": 4878,
+ "cost_usd": 0.033,
  "usage": {
-  "prompt_tokens": 8575,
-  "completion_tokens": 5126,
-  "total_tokens": 13701,
+  "prompt_tokens": 8584,
+  "completion_tokens": 4878,
+  "total_tokens": 13462,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4550,
+   "reasoning_tokens": 4181,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the node from the transaction that spends and creates outputs, preserve the cited study title’s comparison, and clarify the references to common control and dollar-denominated size classes.",
+ "verdict": "Only after the fixes below. The translation needs to clarify how the fee is calculated, what can go wrong at a day boundary, what ownership heuristics infer, which limitations the study discloses, and which amounts are excluded from published data.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 10,
-   "problem": "In “वह कौन-से पिछले आउटपुट खर्च करता है (उसके इनपुट)”, “वह” picks up the full node from the preceding sentence. The transaction, not the node, spends and creates the outputs.",
-   "fix": "लेनदेन किन पुराने आउटपुटों को खर्च करता है (ये उसके इनपुट हैं), कौन-से नए आउटपुट बनाता है, और इन सभी आउटपुटों की satoshi में सटीक राशियाँ क्या हैं;"
+   "segment": 13,
+   "problem": "“इनपुट घटा आउटपुट” leaves it unclear whether the subtraction uses the amounts or the counts of inputs and outputs. The fee is the difference between their total amounts.",
+   "fix": "उसका शुल्क, जो बस इनपुट की कुल राशि में से आउटपुट की कुल राशि घटाने पर मिलता है, और उसका आकार।"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "The translated study title says “जल्दी स्थानांतरित होते हैं” (move quickly or soon), losing the explicit comparison in “move faster.”",
-   "fix": "[ज़्यादा राशि वाले बिटकॉइन कॉइन अपेक्षाकृत जल्दी स्थानांतरित होते हैं, लेकिन अंतर कम हुआ है]"
+   "severity": "major",
+   "segment": 16,
+   "problem": "“पड़ोसी दिन में भी गिनी जा सकती है” can imply that activity is counted on both days. The English says it may be assigned to the adjacent day instead of the day it occurred.",
+   "fix": "इसके अलावा, दिन बदलने के आसपास की गतिविधि उस दिन के बजाय उससे पहले या बाद वाले दिन में गिनी जा सकती है।"
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 21,
-   "problem": "“एक साथ नियंत्रित होने” can mean being controlled at the same time. The ownership heuristic groups coins that are probably under the same control, not coins whose control is simultaneous.",
-   "fix": "अनुभव पर आधारित मोटे नियम उन कॉइनों को एक समूह में रख सकते हैं जिन पर संभवतः एक ही इकाई का नियंत्रण है"
+   "problem": "“संभवतः एक ही इकाई का नियंत्रण है” adds a single-entity assumption. The English says only that the coins are probably controlled together.",
+   "fix": "अनुभव पर आधारित मोटे नियम उन कॉइनों को एक समूह में रख सकते हैं जिन्हें संभवतः एक साथ नियंत्रित किया जाता है"
   },
   {
    "id": "F4",
    "severity": "major",
+   "segment": 25,
+   "problem": "“अध्ययन यह कहता है, उन सीमाओं के साथ जो वह लाता है” does not clearly say that the study reports the limitations of using the external price. It can read as though the study itself introduces the limitations.",
+   "fix": "वह कीमत एक <b>बाहरी डेटासेट</b> है। अध्ययन यह स्पष्ट करता है और इसके इस्तेमाल की सीमाएँ भी बताता है: जिन दिनों कीमत में बड़ा बदलाव होता है, उन दिनों दैनिक समापन भाव के इस्तेमाल से डॉलर में गोल संख्या वाली कुछ राशियाँ पहचान में नहीं आतीं।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
    "segment": 33,
-   "problem": "“डॉलर आकार वर्ग” does not clearly say that the category is based on the amount expressed in dollars. That category is one of the three dimensions that define each row.",
-   "fix": "UTC दिन, लेनदेन के रूप और डॉलर में व्यक्त राशि के वर्ग के हर संयोजन के लिए एक पंक्ति है"
+   "problem": "“किसी अलग रिकॉर्ड की कोई राशि” can be read as excluding amounts from separate records. The disclosure is that the releases contain no individual amounts at all.",
+   "fix": "उनमें न कोई पता होता है, न कोई लेनदेन पहचानकर्ता, और न ही अलग-अलग रिकॉर्ड की राशियाँ दी जाती हैं।"
   }
  ],
  "could_not_verify": [
-  "Whether “how our methods work” in segment 26 is the linked page’s title or descriptive link text. The page title is not supplied, so applicability of the glossary’s bilingual-title rule could not be checked."
+  "Segment 35: The English does not specify whether “it” in “the machine it runs on” refers to the full node or the data extraction process. The Hindi leaves that reference open as well."
  ],
  "responses": {}
 }

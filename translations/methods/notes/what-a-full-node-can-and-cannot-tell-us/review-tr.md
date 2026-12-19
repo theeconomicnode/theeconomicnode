@@ -1,22 +1,19 @@
 # Translation review: /tr/methods/notes/what-a-full-node-can-and-cannot-tell-us/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `655d789af0508dae0a82dd36f03562bd2a55c6b91776f01c641806e1f043c9b7`; 8413 tokens in, 3342 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `e1b0c1a486ce6cf2d927189052884a97e0f2e441160b8621e2bac7f4f3951f78`; 8431 tokens in, 3263 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation presents inference as knowledge in the description and obscures which fee bids are absent from the blockchain, how off-chain payments are visible, and how the example table groups amounts in dollars.
+Only after the fixes below. The description should identify the node as a Bitcoin full node and distinguish exact recording from complete recording. The limitation disclosure should say that each study identifies the limits that matter for its result, not that it gives them names.
 
 ## Findings
 
-- **F1** (critical, segment 2): “neyin ancak çıkarımla bilindiği” says what is known through inference. The English says what can only be inferred, without presenting the inference as established knowledge.  
-  Proposed fix: neler hakkında ancak çıkarım yapılabileceği
-- **F2** (critical, segment 17): “değiştirilen” can mean bids that were modified. The stated limitation concerns bids that were replaced by other bids or were never confirmed.  
-  Proposed fix: Geçmiş kuyruklar ile yerini başka tekliflere bırakan ya da hiç onaylanmayan ücret teklifleri blokzincirde yer almaz.
-- **F3** (major, segment 28): “emanet hesaplarda” can be read as referring to escrow accounts rather than accounts held by a custodian. “sonuçlandıran” also obscures that the visible transactions settle the off-chain payments, rather than merely completing them.  
-  Proposed fix: <b>Zincir dışı ödemeler.</b> Lightning üzerinden veya borsa gibi saklama hizmeti sunan platformlardaki hesaplar üzerinden yapılan ödemeler, yalnızca bu ödemeleri fonlayan ya da bunların zincir üzerinde mutabakatını sağlayan işlemler aracılığıyla görünür.
-- **F4** (major, segment 33): “dolar boyut sınıfı” does not clearly identify the table’s third grouping variable: the size class of the amount expressed in dollars.  
-  Proposed fix: UTC günü, işlem biçimi ve dolar cinsinden tutar sınıfının her birleşimi için bir satır vardır
+- **F1** (major, segment 2): “Tam düğümün” omits “Bitcoin,” and “neyi tam kaydettiği” can mean what the node records in full rather than what it records exactly.  
+  Proposed fix: Bir Bitcoin tam düğümünün neyi tam olarak kaydettiği, neler hakkında ancak çıkarım yapılabileceği, neyi hiçbir zaman gözlemleyemeyeceği ve çalışmalarımızın her kanıt türünü nasıl etiketlediği.
+- **F2** (major, segment 31): “Önemli olanları adlandırır” says the section gives those limits names. The English says it identifies which limits matter for the study’s result.  
+  Proposed fix: Her çalışmanın “Neyi göstermiyor” bölümü, çalışmanın sonucu açısından hangi sınırlılıkların önemli olduğunu belirtir.
 
 ## Could not verify
 
-Nothing listed.
+- Segment 26: The linked page’s title is not supplied, so it is unclear whether “how our methods work” is a descriptive link label or a title that must be retained in English with a bracketed translation.
+- Segment 35: The English does not specify whether the machine runs the full node or the data extraction process. The Turkish leaves the same referent implicit.

@@ -1,109 +1,59 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "id",
- "translation_sha256": "849c04dd53fc5258aa2cd9732f4a40ff65e7ecebf0eab61a0140e8fe4af01280",
+ "translation_sha256": "ed576af103ca63a0209f650bd2d5aedb9a36291c0c9bea661d43a851f5a1946d",
  "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33550,
- "tokens_in": 8141,
- "tokens_out": 4741,
- "cost_usd": 0.0318,
+ "bytes_sent": 33671,
+ "tokens_in": 8163,
+ "tokens_out": 2087,
+ "cost_usd": 0.0186,
  "usage": {
-  "prompt_tokens": 8141,
-  "completion_tokens": 4741,
-  "total_tokens": 12882,
+  "prompt_tokens": 8163,
+  "completion_tokens": 2087,
+  "total_tokens": 10250,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3569,
+   "reasoning_tokens": 1729,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description obscures a key limit on what the node can observe, and several passages need clearer wording about what the data measures or how it is grouped.",
+ "verdict": "Only after the fixes below. The translation needs to restore the distinction between types of evidence and individual pieces of evidence, distinguish inferences about who holds or moves bitcoin from conclusions generally, and avoid narrowing the hardware disclosure beyond what the English says.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” can be read as asking what can be called Bitcoin's own records, rather than what we can learn from those records.",
-   "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
+   "segment": 2,
+   "problem": "“cara kami melabeli tiap bukti” says that the authors label each piece of evidence. The English says that the studies label each kind of evidence.",
+   "fix": "serta cara studi kami memberi label pada setiap jenis bukti."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“apa yang tak pernah bisa diamati” leaves out who cannot observe it. The English limits what the full node can observe, not what can be observed by any means.",
-   "fix": "Apa yang dicatat secara persis oleh full node Bitcoin, apa yang hanya dapat disimpulkan dari datanya, apa yang tidak pernah dapat diamati oleh node itu, dan bagaimana kami memberi label pada setiap jenis bukti."
+   "severity": "major",
+   "segment": 19,
+   "problem": "“setiap kesimpulan adalah asumsi” says that every conclusion is an assumption. The English applies this caveat specifically to inferences about who holds or moves bitcoin.",
+   "fix": "dan setiap inferensi semacam itu merupakan asumsi yang bisa keliru:"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” can be read as asking what can be called Bitcoin's own records, rather than what we can learn from those records.",
-   "fix": "Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“luar biasa lengkap” and “luar biasa sempit” turn the comparison with what is usual into emphatic claims. In particular, “luar biasa lengkap” sounds promotional.",
-   "fix": "Data itu memberi kita catatan tentang suatu ekonomi yang lebih lengkap daripada lazimnya. Namun, cakupan catatan itu juga lebih sempit daripada lazimnya."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“beserta jumlah persisnya” can refer to a combined amount. The English refers to the exact amount of each earlier and new output.",
-   "fix": "output terdahulu mana yang dibelanjakan oleh transaksi itu (input-nya) dan output baru mana yang dihasilkannya, beserta jumlah pasti setiap output dalam satuan satoshi;"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“pembawa data, bukan sejumlah bitcoin” contrasts the outputs themselves with an unspecified quantity of bitcoin, rather than distinguishing what the outputs carry.",
-   "fix": "jenis syarat pembelanjaan pada setiap output (jenis script-nya), sehingga dapat diketahui output mana yang membawa data alih-alih memuat suatu jumlah bitcoin;"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“Penyimpanan” and “berapa lama seseorang menyimpan bitcoin” suggest storage or custody. The point is that moving a coin can reset its recorded age without ending the owner's holding period.",
-   "fix": "<b>Lama memegang bitcoin.</b> Usia koin saat dibelanjakan dapat diketahui secara persis. Itu berbeda dari lamanya seseorang memegang bitcoin: koin dapat dipindahkan dari satu dompet ke dompet lain milik orang yang sama, sehingga usianya dihitung ulang dari awal, tanpa ada yang menjual."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“sebuah jumlah bulat” and “jumlah yang bernilai bulat” can be read as any whole-dollar amount. The English refers to round dollar amounts without defining roundness as an integer test.",
-   "fix": "Use “untuk mengetahui apakah suatu jumlah merupakan nominal bulat jika dinyatakan dalam dolar” and “harga penutupan harian tidak menangkap sebagian nominal bulat dalam dolar pada hari-hari ketika harga banyak berubah.”"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“kelas ukuran dolar” does not clearly identify the grouping variable as the size of the amount expressed in dollars.",
-   "fix": "memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas berdasarkan besarnya jumlah dalam dolar"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 48,
-   "problem": "The bracketed title “Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin sendiri” repeats the ambiguity in segments 1 and 4.",
-   "fix": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Apa yang dapat dan tidak dapat kita ketahui dari catatan Bitcoin sendiri]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "segment": 35,
+   "problem": "“mesin tempat ekstraksi itu berjalan” explicitly identifies the machine as the one running data extraction. The English does not resolve whether the machine runs the extraction or the full node.",
+   "fix": "dan sama sekali tidak menjelaskan mesin yang digunakan."
   }
  ],
  "could_not_verify": [
-  "Segment 25 does not specify the exact criterion for classifying a dollar amount as round.",
-  "In segment 35, “the machine it runs on” could refer to the machine running the data extraction or the full node. The translation chooses data extraction."
+  "In segment 35, the supplied English does not establish whether the final “it” refers to the full node or to the data extraction."
  ],
  "responses": {}
 }
