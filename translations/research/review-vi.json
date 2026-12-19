@@ -1,0 +1,43 @@
+{
+ "page": "/research/",
+ "lang": "vi",
+ "translation_sha256": "a667b85fcb90cf2dd26f5fd98ab1ba5e4b04974db14241bd0e6b2e2782424464",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 24780,
+ "tokens_in": 5829,
+ "tokens_out": 2000,
+ "cost_usd": 0.0158,
+ "usage": {
+  "prompt_tokens": 5829,
+  "completion_tokens": 2000,
+  "total_tokens": 7829,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1804,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation adds a claim about how the held-out data were handled that the English does not make.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "The added phrase “tức dữ liệu để riêng, chưa dùng trong lúc khám phá” says that the held-out data were not used at all during the exploration phase. The English distinguishes previously explored data from held-out data without making that broader claim about use.",
+   "fix": "<b>Câu hỏi và một câu trả lời ngắn,</b> kèm loại kết quả, cho biết kiểm định dùng dữ liệu đã khám phá hay dữ liệu giữ lại."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

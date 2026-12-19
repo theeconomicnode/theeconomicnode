@@ -1,0 +1,50 @@
+{
+ "page": "/research/",
+ "lang": "hi",
+ "translation_sha256": "a59a0530678e678b0445c35dbd2e972f89420d82be4ea92f762c8be03b02cfd4",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 27521,
+ "tokens_in": 5809,
+ "tokens_out": 1404,
+ "cost_usd": 0.0128,
+ "usage": {
+  "prompt_tokens": 5809,
+  "completion_tokens": 1404,
+  "total_tokens": 7213,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1128,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The guide should distinguish citing from quoting, and the corrections notice should make clear that no published findings have been corrected.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“उद्धरण” can be read as quoting the text. The English “cite” means giving a reference to the publication, whether or not any text is quoted.",
+   "fix": "Replace “उद्धरण, पुन:उपयोग, एम्बेड, पुनरुत्पादन” with “संदर्भ देना, फिर से उपयोग करना, एम्बेड करना और पुनरुत्पादन करना”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“प्रकाशित निष्कर्षों में अभी तक कोई सुधार नहीं है” can read as saying the findings have not improved. The English says that no corrections have been made to published findings yet.",
+   "fix": "प्रकाशित निष्कर्षों में अभी तक कोई त्रुटि-सुधार नहीं किया गया है।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
