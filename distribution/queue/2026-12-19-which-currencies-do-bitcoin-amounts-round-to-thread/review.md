@@ -2,17 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.02 (one call shared by 2 posts on the same source).
 
-Blocks publication: the opening implies most Bitcoin amounts are dollar-round, and the image descriptions incorrectly call outputs payment amounts.
+Publication is blocked by the comparison period and the description of what was measured. The X image attachments also conflict with the text-only house rule.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr and X, part 1): “Bitcoin amounts are mostly round in US dollars, not other currencies” implies that most amounts are dollar-round and excludes currencies beyond the four tested. The study instead finds an excess of dollar-round amounts and compares five currencies.  
-  Fix: Use: “Under $10,000, the dollar was far ahead of the euro, yuan, yen and pound.”
-- **F2** (critical, rule 0, Bluesky, Nostr and X, part 1): “Beyond chance” uses a statistical shorthand without explaining it.  
-  Fix: Use: “About 2.7 in every 100 Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance alone would give.”
-- **F3** (critical, rule 1, Bluesky, Nostr and X, both image alts): “Outputs (payment amounts)” incorrectly calls all outputs payments. They include change and transfers between someone’s own wallets.  
-  Fix: Use: “outputs (amounts created by transactions, including change).”
-- **F4** (major, rule 10, Bluesky, Nostr and X, part 1 and first chart): The 2.7-in-100 finding covers 2020 to November 2026, while the chart described beside it shows 2.57% for 2023 to November 2026. The post text does not distinguish the periods.  
-  Fix: Give the finding’s period as “2020 to November 2026” and retain the chart’s “2023 to November 2026.”
-- **F5** (minor, rule 5, X, both images): The supplied X parts include chart image alts, but the house rule makes X posts text only.  
-  Fix: Remove the X chart images and their alt text; retain the findings in the text.
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “From 2020 to November 2026, the dollar was far ahead of the euro” presents the euro comparison as readable for the whole period. The study says its euro results for 2020–22 cannot be interpreted.  
+  Fix: Give the currency comparison for 2023 to November 2026, when all five currencies can be measured; give the dollar's 2.7-in-100 figure separately for 2020 to November 2026.
+- **F2** (critical, rule 2, Bluesky, Nostr and X, part 1): “Bitcoin amounts under $10,000” presents the figure without identifying the measured population: on-chain amounts created by transactions, at least 1,000 sats, including change.  
+  Fix: Describe the measured amounts as amounts of at least 1,000 sats created by Bitcoin transactions on the blockchain, including change.
+- **F3** (critical, rule 2, Bluesky, Nostr and X, part 1): “Landed on round dollar figures” implies exact round amounts. The study counts amounts within approximately 1% of a round figure.  
+  Fix: Say “landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”
+- **F4** (minor, rule 9, X, parts 1 and 2): Both parts have image alt text, indicating image attachments, but X posts are text only under the house rule.  
+  Fix: Remove the X images and their alt text; retain the findings in the post text.

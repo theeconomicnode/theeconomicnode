@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
- "post_sha256": "b4067ebe9dce514499a5cd03f8ef9f0225e379a572f6a959fe10432071d45dce",
+ "post_sha256": "63f161683d2d2cd009b22314ee135d87c976593aae03f66637674ef9fb82ef3a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,68 +8,60 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0227,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 21802,
-  "completion_tokens": 4717,
-  "total_tokens": 26519,
+  "prompt_tokens": 21895,
+  "completion_tokens": 4853,
+  "total_tokens": 26748,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3369,
+   "reasoning_tokens": 3698,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the opening implies most Bitcoin amounts are dollar-round, and the image descriptions incorrectly call outputs payment amounts.",
+ "verdict": "Publication is blocked by the comparison period and the description of what was measured. The X image attachments also conflict with the text-only house rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin amounts are mostly round in US dollars, not other currencies” implies that most amounts are dollar-round and excludes currencies beyond the four tested. The study instead finds an excess of dollar-round amounts and compares five currencies.",
-   "fix": "Use: “Under $10,000, the dollar was far ahead of the euro, yuan, yen and pound.”"
+   "problem": "“From 2020 to November 2026, the dollar was far ahead of the euro” presents the euro comparison as readable for the whole period. The study says its euro results for 2020–22 cannot be interpreted.",
+   "fix": "Give the currency comparison for 2023 to November 2026, when all five currencies can be measured; give the dollar's 2.7-in-100 figure separately for 2020 to November 2026."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 0,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Beyond chance” uses a statistical shorthand without explaining it.",
-   "fix": "Use: “About 2.7 in every 100 Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance alone would give.”"
+   "problem": "“Bitcoin amounts under $10,000” presents the figure without identifying the measured population: on-chain amounts created by transactions, at least 1,000 sats, including change.",
+   "fix": "Describe the measured amounts as amounts of at least 1,000 sats created by Bitcoin transactions on the blockchain, including change."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, both image alts",
-   "problem": "“Outputs (payment amounts)” incorrectly calls all outputs payments. They include change and transfers between someone’s own wallets.",
-   "fix": "Use: “outputs (amounts created by transactions, including change).”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Landed on round dollar figures” implies exact round amounts. The study counts amounts within approximately 1% of a round figure.",
+   "fix": "Say “landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1 and first chart",
-   "problem": "The 2.7-in-100 finding covers 2020 to November 2026, while the chart described beside it shows 2.57% for 2023 to November 2026. The post text does not distinguish the periods.",
-   "fix": "Give the finding’s period as “2020 to November 2026” and retain the chart’s “2023 to November 2026.”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
-   "rule": 5,
-   "where": "X, both images",
-   "problem": "The supplied X parts include chart image alts, but the house rule makes X posts text only.",
-   "fix": "Remove the X chart images and their alt text; retain the findings in the text."
+   "rule": 9,
+   "where": "X, parts 1 and 2",
+   "problem": "Both parts have image alt text, indicating image attachments, but X posts are text only under the house rule.",
+   "fix": "Remove the X images and their alt text; retain the findings in the post text."
   }
  ],
  "could_not_verify": [
-  "The chart images themselves were not supplied, so their displayed sources, units, date ranges and captions cannot be checked against their alt text."
+  "Whether the chart images themselves retain their visible sources, units, date ranges and meaningful captions; only their alt text was provided."
  ],
  "responses": {}
 }

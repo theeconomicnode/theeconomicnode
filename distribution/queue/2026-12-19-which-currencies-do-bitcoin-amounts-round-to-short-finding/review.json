@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "5f84668bad8eb21a084aa603de7946d5340a002b23484d85107b7354f2e40233",
+ "post_sha256": "21b0203d7602e517b52f5b7a1daadd8784618d4564698fa9daaa166d906daf80",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,77 +8,61 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0227,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 21802,
-  "completion_tokens": 4717,
-  "total_tokens": 26519,
+  "prompt_tokens": 21895,
+  "completion_tokens": 4853,
+  "total_tokens": 26748,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3369,
+   "reasoning_tokens": 3698,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the opening extends the comparison beyond the currencies studied, and the description uses unexplained research jargon.",
+ "verdict": "Publication is blocked by the comparison period and the description of what was measured.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "YouTube part 1, opening",
-   "problem": "“Far more than in any other currency” extends the comparison beyond the five currencies studied and omits the size and period of the comparison.",
-   "fix": "Use: “Under $10,000, from 2023 to November 2026, the dollar was far ahead of the euro, yuan, yen and pound.”"
+   "rule": 2,
+   "where": "YouTube description, opening",
+   "problem": "“From 2020 to November 2026, the dollar was far ahead of the euro” presents the euro comparison as readable for the whole period. The study says its euro results for 2020–22 cannot be interpreted.",
+   "fix": "Give the currency comparison for 2023 to November 2026, when all five currencies can be measured; give the dollar's 2.7-in-100 figure separately for 2020 to November 2026."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 0,
-   "where": "YouTube part 1, finding",
-   "problem": "“Beyond chance” uses a statistical shorthand without explaining it.",
-   "fix": "Use: “About 2.7 in every 100 Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance alone would give.”"
+   "rule": 2,
+   "where": "YouTube description, opening and finding",
+   "problem": "“Bitcoin amounts under $10,000” presents the figure without identifying the measured population: on-chain amounts created by transactions, at least 1,000 sats, including change.",
+   "fix": "Describe the measured amounts as amounts of at least 1,000 sats created by Bitcoin transactions on the blockchain, including change."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "rule": 0,
-   "where": "YouTube part 1, study link",
-   "problem": "“Frozen protocol” is research jargon without a plain explanation.",
-   "fix": "Use: “The full study, with its data, code and reviews.”"
+   "rule": 2,
+   "where": "YouTube description, finding",
+   "problem": "“Landed on round dollar figures” implies exact round amounts. The study counts amounts within approximately 1% of a round figure.",
+   "fix": "Say “landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube description and video chart",
-   "problem": "The 2.7-in-100 finding covers 2020 to November 2026, while the key chart described in the video alt covers 2023 to November 2026 and shows 2.57%. The description does not explain the different periods.",
-   "fix": "Give the finding’s period as “2020 to November 2026” and the chart’s as “2023 to November 2026.”"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "The description omits the useful qualification that round amounts do not establish whether a person or software chose the dollar.",
-   "fix": "Add: “The chain can’t tell whether a person, their wallet or a payment service chose the dollar.”"
-  },
-  {
-   "id": "F6",
    "severity": "minor",
-   "rule": 0,
-   "where": "YouTube part 1, sign-off",
-   "problem": "The promise line appears as “understanding Bitcoin’s economy, one finding at a time” rather than in its prescribed form.",
-   "fix": "Use: “Understanding Bitcoin’s economy, one finding at a time.”"
+   "rule": 5,
+   "where": "Video alt text",
+   "problem": "“The study's key chart” does not describe what the chart shows.",
+   "fix": "Add that the chart shows the extra share of amounts under $10,000 on round figures, beyond chance, for each currency in 2023 to November 2026: dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01% and pound −0.09%."
   }
  ],
  "could_not_verify": [
-  "The chart’s displayed source, units, date range and caption cannot be checked from the video alt text alone.",
-  "The video’s runtime, Phonon narration, human approval, subtitles and end-card link cannot be verified from the supplied source."
+  "The chart's visible source, units, date range and caption, because the video itself was not provided.",
+  "The narration, its duration and voice model, and human approval of the video."
  ],
  "responses": {}
 }
