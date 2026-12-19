@@ -36,7 +36,7 @@ BTC_T = ('Repeated bitcoin amounts stay fixed in bitcoin less often than before'
 VAR_T = ('Every way of checking shows the same rise in dollar-keeping bitcoin amounts',
          'Amounts that kept their dollar value, per 100 price swings of 20% or more, five versions of the chance comparison')
 MOVE_T = ('Bigger bitcoin price swings brought more new amounts, not more dollar-keeping',
-          'Repeated amounts, 2024–26: doubling-or-halving moves compared with swings of 20–30%, per 100 swings')
+          'Repeated amounts, 2024–26: gap per 100 swings between doubling-or-halving moves and swings of 20–30%')
 
 
 def load():
@@ -121,7 +121,7 @@ def columns_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=
 
 def dollar_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
     return columns_svg(title, sub, rows, W, desc, theme, scale, bare, note, col='c1', idx=3, top=7, ticks=(0, 2, 4, 6),
-                       line=1.0, lab='1 in 100: smallest size set in advance as meaningful')
+                       line=1.0, lab='1 in 100: smallest share that would matter')
 
 
 def btc_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
