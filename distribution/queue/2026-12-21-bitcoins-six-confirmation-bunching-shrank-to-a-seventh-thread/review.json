@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
+ "post_sha256": "6ceef17205f40c482b60c61ba42f7e84e47950f12ddfa7b29c9d3144c45fc5f4",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "caa99759e3f77e41ec6646942e2924ad5ae2a88f648eb4c0786cd9b654d6a76a",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.038,
+ "usage": {
+  "prompt_tokens": 18567,
+  "completion_tokens": 3893,
+  "total_tokens": 22460,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3456,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The main finding is supported. Clarify the second comparison, and remove the chart from X under the text-only rule.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The 2022 to 2025 extra was close to nothing” compresses a comparison of the years taken together. It could obscure that the second measure was +4.2 points in 2022.",
+   "fix": "Say: “On the second way of predicting, the 2022 to 2025 bunching was about 0.01 of its 2015 to 2018 size.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image",
+   "problem": "The X version includes an image and alt text, but X posts are text only by house rule.",
+   "fix": "Remove the image and its alt text from X."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post explains what confirmations count but not why waiting for them matters.",
+   "fix": "Add: “Each block added after it makes it harder to reverse.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart itself retains its source, units, date range and meaningful caption: the supplied post includes alt text, not the chart image."
+ ],
+ "responses": {}
+}
