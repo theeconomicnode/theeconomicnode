@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "af2960c9076df8e81bd9ad51e3d9afb84f7499a0206b88cbdf823907b72a0bb2",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0443,
+ "usage": {
+  "prompt_tokens": 22438,
+  "completion_tokens": 4377,
+  "total_tokens": 26815,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3583,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the opening does not explain the study’s special meaning of quiet days, and the first chart’s alt text omits the population for the address comparison. Other qualifications and presentation need attention.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening uses “quiet days” and “fee-spike days” without explaining that these are classifications relative to the previous month. The explanation comes only in part 2.",
+   "fix": "In part 1, explain that quiet days had a typical fee rate below 1.5 times its average over the previous 30 days, while fee-spike days had a rate at least 3 times that average."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 image alt text",
+   "problem": "“Older vs newer address type on quiet days: 1.99 times” omits that the address comparisons cover transactions spending one coin and creating one or two. Presented in the standalone opening, it can be read as applying to transactions generally; the gap reverses for one other transaction shape.",
+   "fix": "Add that both address-type comparisons are for transactions spending one coin and creating one or two."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“The oldest common kind of address” uses an unexplained Bitcoin term needed to understand the comparison.",
+   "fix": "Explain at first use that each separately spendable piece of bitcoin sits at an address, and that address types were introduced over the years."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Leaving out ... ones recording data such as images” presents the inscription exclusion as exact. The study uses an approximate technical rule that can misclassify transactions in either direction.",
+   "fix": "Say that an approximate technical rule was used to leave out transactions recording data such as images."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread gives findings and measurement details but does not explain why the comparison is interesting.",
+   "fix": "Add that a fee setting chosen once can be ordinary on a busy day but far above typical on a quiet day, while the chain cannot show why a particular fee was chosen."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 3",
+   "problem": "The supplied X version includes image alt text for two charts, but the house rule says X posts are text only.",
+   "fix": "Remove the chart attachments and alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart images themselves retain their source, units, date range and meaningful captions; only their alt text was supplied."
+ ],
+ "responses": {}
+}
