@@ -1,27 +1,41 @@
 # Translation review: /pt/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `aa8142bdb715d645d218ade44a5e488797f1a230a6047213503d82e873704f29`; 35647 tokens in, 6931 out; about $0.07.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `283b2c340c484085d2c73e2f9987302548a30ffb098cfca6b502f082d404dc6b`; 36731 tokens in, 6601 out; about $0.07.
 
 ## Verdict
 
-A tradução pode ser publicada como tradução identificada somente após as correções abaixo e a confirmação do sentido de «outside review» no segmento 242.
+Only after the fixes below. The main results and limitations are preserved overall, but several passages blur the distinction between spending frequency and movement speed, between coin size and turnover, or between spending a newly created output and spending the same output twice.
 
 ## Findings
 
-- **F1** (major, segment 1): «Moedas grandes» omite «bitcoin» do título. Lido fora da página, o título parece tratar de moedas em geral.  
-  Proposed fix: Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu
-- **F2** (critical, segment 2): «Quanto ela se move» sugere volume ou intensidade, não frequência. «As grandes giraram bem mais» também não deixa claro que o achado é uma taxa de rotatividade muito maior.  
-  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? De 2014 a 2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
-- **F3** (major, segment 125): Em «até 8 de dezembro, que ficou reservado até o teste», a oração relativa pode parecer referir-se à data. O que ficou reservado foram os dados de 2026 até essa data.  
-  Proposed fix: Gráfico de pirulito da rotatividade anual de moedas de 100 BTC ou mais: 43,7 em 2014-19, 74,4 em 2020-22, 16,8 em 2023-25 e 18,0 em 2026 até 8 de dezembro. Os dados desse último período ficaram reservados até o teste.
-- **F4** (major, segment 128): Em «até 8 de dezembro, que ficou reservado até o teste», a oração relativa pode parecer referir-se à data. O que ficou reservado foram os dados de 2026 até essa data.  
-  Proposed fix: Gráfico de pirulito da rotatividade anual de moedas de 100 BTC ou mais: 43,7 em 2014-19, 74,4 em 2020-22, 16,8 em 2023-25 e 18,0 em 2026 até 8 de dezembro. Os dados desse último período ficaram reservados até o teste.
-- **F5** (critical, segment 242): «Revisão externa» adota uma das duas leituras de «outside review». A outra é que a verificação ficou fora do escopo da revisão. A escolha muda a informação sobre o que foi revisado, e o trecho não resolve a ambiguidade.  
-  Proposed fix: Se a verificação ficou fora do escopo da revisão, usar «<b>Verificação pós-execução dos limites (fora do escopo da revisão):</b>». Se o parêntese identifica uma revisão externa, manter «<b>Verificação pós-execução dos limites (revisão externa):</b>».
-- **F6** (major, segment 283): «Rodada uma vez [...] em cada transação» pode ser lido como uma execução por transação. O inglês descreve uma única execução sobre todo o conjunto de transações elegíveis.  
-  Proposed fix: executada uma única vez em 12 de dezembro de 2026 (19:08 UTC), usando todas as transações não coinbase que não faziam parte da amostra de exploração de 1 em 100, nos blocos 276.000–931.000, de 2014-01 a 2025-12 (1.251.096.310 transações).
+- **F1** (major, segment 1): “Giram mais” does not make clear that large coins move more frequently, rather than accounting for a greater volume of movement.  
+  Proposed fix: Moedas grandes de bitcoin se movem com mais frequência, mas a diferença diminuiu
+- **F2** (major, segment 2): “O tamanho de uma moeda” drops “bitcoin” from the standalone description, and “as grandes giraram bem mais” leaves unclear whether the comparison is about frequency or volume.  
+  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? De 2014 a 2025, as moedas grandes foram gastas com muito mais frequência, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
+- **F3** (major, segment 74): “Os tamanhos ficam muito mais próximos” can be read as a change in the coin sizes themselves. The chart shows that the turnover values for the size bands are closer together.  
+  Proposed fix: Em 2023–25 (pontos escuros), as taxas de rotatividade das diferentes faixas de tamanho ficam muito mais próximas entre si do que antes.
+- **F4** (major, segment 79): “Moedas de tamanho extremo” does not specify the upper end of the size range; the heading refers only to the largest coins.  
+  Proposed fix: As maiores moedas: um breve aumento nos gastos logo após a criação
+- **F5** (major, segment 93): “Moedas regastas em poucas horas” can suggest that the same output was spent twice. The limitation concerns coins spent within hours of their creation.  
+  Proposed fix: Moedas gastas poucas horas após a criação dificultam determinar o saldo desse grupo com base em registros datados por semana e por mês.
+- **F6** (major, segment 95): “Os tamanhos de moeda se aproximaram uns dos outros” reads as though the sizes themselves changed. It was the turnover rates across size bands that converged.  
+  Proposed fix: Depois de 2022, as taxas de rotatividade das diferentes faixas de tamanho se aproximaram, e não apenas entre as faixas de maior tamanho.
+- **F7** (major, segment 138): “Moedas que são regastas rapidamente” suggests a second spend of the same coin, even though the sentence is describing outputs created and spent on the same day.  
+  Proposed fix: o que eleva a taxa de rotatividade das moedas gastas logo após a criação.
+- **F8** (major, segment 147): “Moedas de tamanho extremo” can include either end of the size distribution. The bound is specifically about the very largest coins.  
+  Proposed fix: e delimita quanto do pico de 2020–22 depende das moedas de maior tamanho.
+- **F9** (critical, segment 160): “Moedas de 10.000 BTC” reads as coins worth exactly 10,000 BTC. The English FAQ uses shorthand for the previously defined cohort of coins worth 10,000 BTC or more, which is the cohort addressed in the answer.  
+  Proposed fix: Então as moedas de 10.000 BTC ou mais não eram importantes?
+- **F10** (major, segment 196): “4,78 vezes mais velhas” can be read as an increase over the larger coins’ age rather than a ratio of 4.78 between the ages. The same issue carries over to “4,40 vezes”.  
+  Proposed fix: Com a mesma composição de tipos de transação, a idade média no momento do gasto das moedas de 1.000–9.999 sats era 4,78 vezes a das moedas de 100 BTC ou mais (intervalo de 95%: 3,91–5,99; razão sem ajuste: 13,9). Nos envios simples com uma única entrada, a razão era de 4,40 (2,89–7,16). O período analisado foi 2014–2025.
+- **F11** (major, segment 241): “Moedas gastas novamente em até um dia após a criação” suggests that an output was spent twice after it was created. The stock-bound problem concerns an output’s single spend within a day of creation.  
+  Proposed fix: no caso das moedas gastas em até um dia após a criação
+- **F12** (major, segment 244): “Moedas criadas e regastas dentro de uma faixa” suggests repeated spending of a single output. It also leaves “faixa” easy to mistake for a coin-size band rather than the 1,000-block bin used for dating.  
+  Proposed fix: moedas criadas e gastas dentro do mesmo intervalo de 1.000 blocos
+- **F13** (major, segment 298): “Moedas de tamanho extremo” does not identify which end of the size distribution was tested. The study bounds the contribution of the very largest coins, not both extremes.  
+  Proposed fix: e delimita quanto do pico de 2020–22 depende das moedas de maior tamanho.
 
 ## Could not verify
 
-- Se «outside review», no segmento 242, indica uma revisão externa ou uma verificação fora do escopo da revisão.
-- A renderização dos gráficos e o conteúdo das páginas, dos arquivos e das cópias arquivadas vinculados, que não foram fornecidos.
+- The rendered charts and any text embedded in the images beyond the supplied segments.
+- The contents or availability of linked pages, files, and archives.
