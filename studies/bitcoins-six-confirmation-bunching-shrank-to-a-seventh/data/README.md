@@ -1,0 +1,7 @@
+# Data (CC0 1.0)
+
+- `resultsf17.json`: the confirmation run output, exactly as the frozen analysis (`code/studyf17.py`) wrote it on December 15, 2026: for each year the excess of spends at ages six to seven blocks under three baselines, with placebo depths and 95% month-block bootstrap intervals; the tests H1, H2, H2b and H3; the monthly series and the descriptive timing split; counts of transactions seen and of discovery-sample transactions excluded. Months January 2015 to November 2026; blocks 336,000 to 980,170.
+- `RUN.json`: the run record (start and finish times, heights, manifest and output hashes, validation result).
+- `postrun/`: files written after the run, each listed with its authorisation, inputs and outputs in `postrun/ADDENDUM.md`, none replacing the run output: `monthly_age_band.csv` (month, value band, inputs spent at each age 0 to 24 blocks; the table the analysis reads, written through its frozen loading step; no cell withheld), `replayf17_output.txt` (the frozen analysis rerun on that table by `code/postrun/replayf17.py`; every field matches), and `validation_f17.json` (the independent recount of ages and value bands by `code/postrun/validate_f17.py` for four 2,000-block stretches: 749 of 749 cells equal).
+
+Aggregates only: counts of spent inputs by month, value band and age; no transaction ids, addresses or transaction-level records. The scan's part files stay on our machine. `code/rebuild.py` rebuilds every published chart and results table from `resultsf17.json` into the folder given as its argument.
