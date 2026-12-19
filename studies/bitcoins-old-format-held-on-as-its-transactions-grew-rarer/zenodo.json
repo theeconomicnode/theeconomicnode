@@ -1,0 +1,70 @@
+{
+  "title": "Bitcoin's old format held on as its transactions grew rarer (v1.0)",
+  "creators": [
+    {
+      "name": "The Economic Node"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-22",
+  "version": "1.0",
+  "description": "<p><b>Study F23, version 1.0.</b> In Bitcoin's legacy single-key two-output transaction population, does the old change format persist (2019-20 and 2023-26), does the change format move distinguishably at the Bitcoin Core 0.20.0 default change, and does the identifiable population contract?</p><p>Pooled over 2019-20 and 2023-26, 94.7% of identified change in these transactions was old-format (94.5% to 94.9%); no distinct step at Core 0.20.0 (-0.15 points); identifiable transactions per week in 2023-25 were 0.13 of the 2019-20 rate.</p><p>What this evidence cannot tell us:</p><ul><li>Formats, not people: no claim about habit, inertia, custody or inattention.</li><li>Entity-blind: cannot say whether the shrinking population switched wallets, left the chain or moved to custodians.</li><li>Change identified only when exactly one output is a round amount (about a quarter of such transactions in 2016-17, a tenth to a twentieth from 2019).</li><li>H2 tests one release week; a release is not adoption, and a gradual uptake would not show as a step.</li><li>Repeated cross-sections: no wallet is followed, so the study cannot split the decline between switching and fewer transactions.</li><li>The 0.19.0 secondary comparison and its placebo exclusion use 2019-W48; the release fell in 2019-W47 (disclosed, not rerun).</li><li>The run output's composition and concentration descriptives were aggregated by calendar year and month and include scan margins outside the windows; they are not used on the page.</li><li>The fee comparison is a counterfactual under an assumed construction (a fixed 79 vB per input), a share of aggregate fees, never money lost; 2016 and most of 2017 compare with a format not yet available.</li><li>Held-out confirmation on the same chain and periods as the exploration, not an independent replication.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Bitcoin",
+    "empirical economics",
+    "Human economic behavior",
+    "descriptive claim",
+    "SegWit",
+    "address formats",
+    "change outputs",
+    "software defaults",
+    "technology adoption",
+    "conventions"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/",
+      "relation": "isVariantFormOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://bitcoincore.org/en/releases/0.20.0/",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://bitcoincore.org/en/releases/0.16.0/",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/code",
+      "relation": "isCompiledBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://theeconomicnode.com/data/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/v1/datapackage.json",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoins-old-format-held-on-as-its-t",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoins-old-format-held-on-as-its-t",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "references": [
+    "Bitcoin Core 0.20.0 release notes (June 3, 2020). https://bitcoincore.org/en/releases/0.20.0/",
+    "Bitcoin Core 0.16.0 release notes (February 26, 2018). https://bitcoincore.org/en/releases/0.16.0/"
+  ]
+}

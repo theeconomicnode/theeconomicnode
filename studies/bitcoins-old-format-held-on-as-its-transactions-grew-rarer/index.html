@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Old-style Bitcoin transactions kept making old-style change about 19 times in 20, while such transactions became an eighth as common per week.">
+<title>Bitcoin's old format held on as its transactions grew rarer</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 22, 2026</span></p>
+<h1>Bitcoin's old format held on as its transactions grew rarer</h1>
+
+<div id="article">
+<p class="lede">In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later. Nobody was forced to switch. When something cheaper arrives, an old practice can end in two ways: the transactions that keep it switch over, or fewer and fewer transactions use it. Which happened here?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Transactions paying from Bitcoin's original kind of address almost always sent their leftover change back to that same kind, 19 times in 20, but such transactions became eight times rarer.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>The old format held on:</b> Bitcoin's original addresses start with a 1. When a transaction paid only from such addresses, its <dfn>change</dfn>, the leftover returned to the payer, went back to the same original kind of address 94.7% of the time in 2019–20 and 2023–26. That share comes from the 6 to 10% of these transactions where we could tell which amount was the change.</li>
+<li><b>No step at the 2020 default change:</b> in June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a widely used wallet, began sending its own change to a newer, cheaper kind of address by default. In these transactions, the share of change going to newer kinds moved by −0.15 percentage points: no detectable step. 34 of 46 ordinary four-week stretches moved as much or more.</li>
+<li><b>Far fewer such transactions:</b> per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.</li>
+<li><b>Fees, under an assumption:</b> had they spent coins held at the newer kind of address instead, their fees in total would have been 40.4 to 43.1 percent lower. A comparison, not money lost.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Why the change format is worth watching</h2>
+<p>A Bitcoin transaction spends one or more coins (separately spendable pieces of bitcoin) and creates new ones, its <dfn>outputs</dfn>: the separate amounts it sends. Often one output goes to the recipient and another returns whatever is left over to the payer, as <dfn>change</dfn>; two outputs can also be two payments, or a transfer to oneself. The payer's <dfn>wallet</dfn>, the software that holds their keys and builds their transactions, usually picks the change address automatically.</p>
+<p>Bitcoin addresses come in formats. The original, which we call the old format (addresses starting with 1), was the norm until 2017. That August an upgrade called <a href="https://bitcoincore.org/en/2016/01/26/segwit-benefits/">Segregated Witness (SegWit)</a> introduced formats whose coins take less room to spend: native SegWit (addresses starting with bc1q) and, from 2021, Taproot (bc1p). Fees depend on how much room a transaction takes in a block, the limited shared space in which transactions are recorded. They do not depend on how much bitcoin it sends. So spending those coins later costs less. A third family, addresses starting with 3, is older than SegWit and can hold many kinds of script, including wrapped SegWit. It is not always cheaper to spend. Old-format coins remain valid and spendable, and nobody is forced to switch.</p>
+<p>So the format a wallet gives the change decides how costly that leftover will be to spend later. We looked only at transactions whose inputs all spend old-format coins and that have exactly two outputs. Each time one of them makes change, the old format is either kept or left for some other format. We call all those others <dfn>non-legacy</dfn>. They include the cheaper SegWit formats but also addresses starting with 3, so a non-legacy change output is not always a cheaper one. The format we see on the chain is a trace of what the paying software did. It is not a record of a setting or of anyone's deliberate choice.</p>
+
+<h2>What we measured</h2>
+<p>The chain, the public record of every transaction, does not say which output is the change. We worked it out in the simplest case. When exactly one of the two amounts is a round number of bitcoin (an exact multiple of 0.001 bitcoin), we take that one as the payment and the other as the change. That is an informed guess, not a certainty. It also means we only see some transactions. That is about one in four in 2016 to 2017, and between one in ten and one in eighteen in the later years (9.0% in 2019, 5.6% in 2026). For those, we counted how often the change went back to an original-format address. Each year is a snapshot of whatever transactions happened that year. We do not follow any wallet from year to year.</p>
+<p>We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to September 2017 as a comparison from before and just after SegWit arrived. What would count as "held on" or "faded" was decided before we looked at the data; the details are in <a href="#evidence">Methods and full results</a>.</p>
+
+<figure class="fig" id="chart-annual">
+<p class="ctitle">About 9 in 10 or more went to the old change format</p>
+<p class="csub">Share of identified change outputs going to an old-format address, in transactions paying only from old-format addresses, by year</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 288" width="600" height="288" role="img">
+<line x1="44" x2="584" y1="248.0" y2="248.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="38" y="252.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="584" y1="204.0" y2="204.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="208.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="584" y1="160.0" y2="160.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="164.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="44" x2="584" y1="116.0" y2="116.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="120.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<line x1="44" x2="584" y1="28.0" y2="28.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="32.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100%</text>
+<line x1="44" x2="584" y1="72.0" y2="72.0" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="582" y="86.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor" paint-order="stroke" stroke="Canvas" stroke-width="4">80%: still the old format for four in five</text>
+<line x1="44" x2="584" y1="94.0" y2="94.0" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="582" y="108.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor" paint-order="stroke" stroke="Canvas" stroke-width="4">70%: clear erosion</text>
+<rect x="182.4" y="39.1" width="398.2" height="2.0" fill="var(--c0, #c2571a)" fill-opacity="0.18"/>
+<line x1="77.8" x2="77.8" y1="248.0" y2="28.5" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="77.8" cy="28.5" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="77.8" y="18.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100</text>
+<text x="77.8" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016</text>
+<line x1="145.2" x2="145.2" y1="248.0" y2="28.4" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="145.2" cy="28.4" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="145.2" y="18.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100</text>
+<text x="145.2" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2017</text>
+<line x1="212.8" x2="212.8" y1="248.0" y2="37.7" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="212.8" cy="37.7" r="6" fill="var(--c0, #c2571a)"/>
+<text x="212.8" y="27.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">96</text>
+<text x="212.8" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2019</text>
+<line x1="280.2" x2="280.2" y1="248.0" y2="38.5" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="280.2" cy="38.5" r="6" fill="var(--c0, #c2571a)"/>
+<text x="280.2" y="28.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">95</text>
+<text x="280.2" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020</text>
+<line x1="347.8" x2="347.8" y1="248.0" y2="43.9" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="347.8" cy="43.9" r="6" fill="var(--c0, #c2571a)"/>
+<text x="347.8" y="33.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">93</text>
+<text x="347.8" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2023</text>
+<line x1="415.2" x2="415.2" y1="248.0" y2="48.8" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="415.2" cy="48.8" r="6" fill="var(--c0, #c2571a)"/>
+<text x="415.2" y="38.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">91</text>
+<text x="415.2" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024</text>
+<line x1="482.8" x2="482.8" y1="248.0" y2="47.1" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="482.8" cy="47.1" r="6" fill="var(--c0, #c2571a)"/>
+<text x="482.8" y="37.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">91</text>
+<text x="482.8" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2025</text>
+<line x1="550.2" x2="550.2" y1="248.0" y2="52.0" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="550.2" cy="52.0" r="6" fill="var(--c0, #c2571a)"/>
+<text x="550.2" y="42.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">89</text>
+<text x="550.2" y="266" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2026*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" width="420" height="330" role="img">
+<line x1="50" x2="402" y1="284.0" y2="284.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="44" y="288.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="50" x2="402" y1="233.6" y2="233.6" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="237.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<line x1="50" x2="402" y1="183.2" y2="183.2" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="187.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">40%</text>
+<line x1="50" x2="402" y1="132.8" y2="132.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="136.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">60%</text>
+<line x1="50" x2="402" y1="32.0" y2="32.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="36.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100%</text>
+<line x1="50" x2="402" y1="82.4" y2="82.4" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400" y="98.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor" paint-order="stroke" stroke="Canvas" stroke-width="4">80%: still the old format for four in five</text>
+<line x1="50" x2="402" y1="107.6" y2="107.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400" y="123.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor" paint-order="stroke" stroke="Canvas" stroke-width="4">70%: clear erosion</text>
+<rect x="140.2" y="44.7" width="259.6" height="2.0" fill="var(--c0, #c2571a)" fill-opacity="0.18"/>
+<line x1="72.0" x2="72.0" y1="284.0" y2="32.6" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="72.0" cy="32.6" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="72.0" y="21.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100</text>
+<text x="72.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<line x1="116.0" x2="116.0" y1="284.0" y2="32.5" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="116.0" cy="32.5" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="116.0" y="21.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100</text>
+<text x="116.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<line x1="160.0" x2="160.0" y1="284.0" y2="43.1" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="160.0" cy="43.1" r="6" fill="var(--c0, #c2571a)"/>
+<text x="160.0" y="32.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">96</text>
+<text x="160.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<line x1="204.0" x2="204.0" y1="284.0" y2="44.0" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="204.0" cy="44.0" r="6" fill="var(--c0, #c2571a)"/>
+<text x="204.0" y="33.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">95</text>
+<text x="204.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<line x1="248.0" x2="248.0" y1="284.0" y2="50.2" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="248.0" cy="50.2" r="6" fill="var(--c0, #c2571a)"/>
+<text x="248.0" y="39.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">93</text>
+<text x="248.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<line x1="292.0" x2="292.0" y1="284.0" y2="55.9" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="292.0" cy="55.9" r="6" fill="var(--c0, #c2571a)"/>
+<text x="292.0" y="44.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">91</text>
+<text x="292.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<line x1="336.0" x2="336.0" y1="284.0" y2="53.9" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="336.0" cy="53.9" r="6" fill="var(--c0, #c2571a)"/>
+<text x="336.0" y="42.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">91</text>
+<text x="336.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<line x1="380.0" x2="380.0" y1="284.0" y2="59.5" stroke="var(--c0, #c2571a)" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="380.0" cy="59.5" r="6" fill="var(--c0, #c2571a)"/>
+<text x="380.0" y="48.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">89</text>
+<text x="380.0" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is one year's share of change that went back to an original-format address. Blue years (2016 and January to September 2017) are for comparison. Orange years were tested together; the shaded band shows their combined share and how uncertain it is, and it is so narrow it is almost a line. The dashed lines are the marks we set in advance: above 80% means "still the old format", below 70% "clearly fading". 2026 covers January to November.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Old-format share of identified change</th><th>Identified transactions</th><th>Weeks in period</th><th>Average per week</th><th>Role</th></tr></thead><tbody><tr><td>2016</td><td>99.8%</td><td>13,340,757</td><td>52</td><td>256,553</td><td>comparison (decides nothing)</td></tr><tr><td>2017</td><td>99.8%</td><td>12,236,671</td><td>39</td><td>313,761</td><td>comparison (decides nothing)</td></tr><tr><td>2019</td><td>95.6%</td><td>3,931,718</td><td>51</td><td>77,093</td><td>tested</td></tr><tr><td>2020</td><td>95.2%</td><td>3,212,601</td><td>52</td><td>61,781</td><td>tested</td></tr><tr><td>2023</td><td>92.8%</td><td>628,986</td><td>52</td><td>12,096</td><td>tested</td></tr><tr><td>2024</td><td>90.5%</td><td>397,557</td><td>52</td><td>7,645</td><td>tested</td></tr><tr><td>2025</td><td>91.3%</td><td>341,617</td><td>52</td><td>6,570</td><td>tested</td></tr><tr><td>2026</td><td>89.1%</td><td>189,096</td><td>48</td><td>3,940</td><td>tested</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>The old format held on</h2>
+<p>Years after the cheaper formats arrived, these transactions still overwhelmingly sent their change back to the old format. The share was 95.6% in 2019, 95.2% in 2020, 92.8% in 2023, 90.5% in 2024, 91.3% in 2025 and 89.1% in January to November 2026. Across both tested periods together it was 94.7%, out of 8.7 million change amounts, far above the 80% mark. Busier years count for more in that combined figure, which is why each year is shown too. The share slipped by about 6.5 percentage points between 2019 and 2026, though not every year (2025 was slightly above 2024). Remember that these are the transactions where a round amount gave the change away, not all old-format activity.</p>
+
+<h2>No detectable step when the default changed</h2>
+<p>The most direct way a format changes is that wallet software changes what it does automatically. <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, the reference software that many nodes and some wallets run, did that in version 0.20.0, published on June 3, 2020. Its <a href="https://bitcoincore.org/en/releases/0.20.0/">release notes</a> say its wallet "creates native segwit change outputs" by default. That means it sends its own change to the newer, cheaper kind of address. An early look at 2018 had suggested a jump in newer-format change after an earlier Bitcoin Core release, <a href="https://bitcoincore.org/en/releases/0.16.0/">0.16.0</a>. So we tested one thing. Did the share of change going to newer kinds of address rise clearly more in the four weeks after the 2020 release than in ordinary four-week stretches of 2019 and 2020?</p>
+<p>It did not rise. It moved by −0.15 percentage points. 34 of 46 ordinary four-week stretches moved as much or more. So the rise we tested for did not happen, and the 2018 jump was not repeated. That does not mean defaults never matter. Bitcoin Core is one wallet among many, and people upgrade when they choose. A smaller or slower effect among those who upgraded could have been lost in the total. Our test was also demanding. The release had to beat every ordinary stretch, so a real but modest rise of 2 to 4 points might have failed it. In fact the share fell slightly.</p>
+
+<figure class="fig" id="chart-weekly">
+<p class="ctitle">No detectable step when Bitcoin Core's change default switched</p>
+<p class="csub">Weekly share of identified change outputs in a non-legacy format, in transactions paying only from old-format addresses, January 2019 to December 2020</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280" role="img">
+<rect x="386.5" y="40" width="43.0" height="200" fill="currentColor" fill-opacity="0.10"/>
+<rect x="429.5" y="40" width="21.5" height="200" fill="currentColor" fill-opacity="0.24"/>
+<line x1="40" x2="588" y1="240.0" y2="240.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="34" y="244.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="40" x2="588" y1="140.0" y2="140.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="144.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">5%</text>
+<line x1="40" x2="588" y1="40.0" y2="40.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="44.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
+<polyline points="40.0,163.8 45.4,169.8 50.7,170.0 56.1,174.6 61.5,165.0 66.9,169.7 72.2,155.6 77.6,152.4 83.0,158.2 88.4,157.8 93.7,154.7 99.1,146.2 104.5,131.2 109.8,144.0 115.2,150.7 120.6,145.0 126.0,175.2 131.3,167.8 136.7,147.4 142.1,158.4 147.5,141.4 152.8,161.8 158.2,147.9 163.6,137.5 168.9,103.8 174.3,120.5 179.7,122.0 185.1,131.9 190.4,144.1 195.8,141.5 201.2,136.4 206.5,131.1 211.9,144.1 217.3,149.5 222.7,149.6 228.0,148.4 233.4,142.0 238.8,139.2 244.2,144.9 249.5,152.1 254.9,161.7 260.3,156.4 265.6,155.5 271.0,152.5 276.4,164.2 281.8,159.2 287.1,149.5 292.5,156.6 297.9,153.4 303.3,164.7 308.6,166.9 314.0,156.8 319.4,159.6 324.7,159.3 330.1,156.9 335.5,155.3 340.9,142.0 346.2,138.1 351.6,146.5 357.0,148.9 362.4,151.3 367.7,140.5 373.1,147.2 378.5,157.7 383.8,148.0 389.2,144.9 394.6,146.6 400.0,152.7 405.3,151.5 410.7,142.5 416.1,149.9 421.5,151.9 426.8,150.7 432.2,146.8 437.6,149.4 442.9,155.5 448.3,155.2 453.7,158.2 459.1,160.5 464.4,158.8 469.8,155.4 475.2,150.6 480.5,146.7 485.9,149.1 491.3,145.6 496.7,142.7 502.0,136.9 507.4,143.0 512.8,145.7 518.2,140.3 523.5,146.5 528.9,151.5 534.3,149.3 539.6,142.1 545.0,133.3 550.4,128.2 555.8,126.4 561.1,124.5 566.5,101.9 571.9,119.4 577.3,110.2 582.6,117.8 588.0,108.5" fill="none" stroke="var(--c0, #c2571a)" stroke-width="1.5"/>
+<line x1="287.1" x2="287.1" y1="40" y2="240" stroke="currentColor" stroke-opacity="0.65" stroke-dasharray="4 3"/>
+<text x="292.1" y="16" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Core 0.19.0 (frozen week W48; released in W47)</text>
+<line x1="432.2" x2="432.2" y1="40" y2="240" stroke="currentColor" stroke-opacity="0.65" stroke-dasharray="4 3"/>
+<text x="427.2" y="32" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Core 0.20.0 (native SegWit change by default)</text>
+<text x="40.0" y="258" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Jan 2019</text>
+<text x="174.3" y="258" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Jul 2019</text>
+<text x="319.4" y="258" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Jan 2020</text>
+<text x="453.7" y="258" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Jul 2020</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 321" width="420" height="321" role="img">
+<rect x="274.3" y="46" width="28.3" height="229" fill="currentColor" fill-opacity="0.10"/>
+<rect x="302.6" y="46" width="14.2" height="229" fill="currentColor" fill-opacity="0.24"/>
+<line x1="46" x2="407" y1="275.0" y2="275.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="40" y="279.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="46" x2="407" y1="160.5" y2="160.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="164.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">5%</text>
+<line x1="46" x2="407" y1="46.0" y2="46.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="50.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10%</text>
+<polyline points="46.0,187.7 49.5,194.7 53.1,194.9 56.6,200.1 60.2,189.1 63.7,194.5 67.2,178.3 70.8,174.7 74.3,181.3 77.9,180.9 81.4,177.4 84.9,167.7 88.5,150.4 92.0,165.1 95.5,172.7 99.1,166.3 102.6,200.8 106.2,192.3 109.7,169.0 113.2,181.6 116.8,162.1 120.3,185.4 123.9,169.6 127.4,157.7 130.9,119.1 134.5,138.1 138.0,139.9 141.6,151.3 145.1,165.2 148.6,162.2 152.2,156.4 155.7,150.3 159.3,165.2 162.8,171.4 166.3,171.5 169.9,170.1 173.4,162.8 177.0,159.6 180.5,166.1 184.0,174.4 187.6,185.4 191.1,179.3 194.6,178.2 198.2,174.8 201.7,188.2 205.3,182.4 208.8,171.4 212.3,179.5 215.9,175.9 219.4,188.8 223.0,191.3 226.5,179.8 230.0,183.0 233.6,182.6 237.1,179.8 240.7,178.0 244.2,162.8 247.7,158.3 251.3,167.9 254.8,170.7 258.4,173.4 261.9,161.1 265.4,168.7 269.0,180.7 272.5,169.7 276.0,166.2 279.6,168.0 283.1,175.1 286.7,173.6 290.2,163.3 293.7,171.9 297.3,174.1 300.8,172.7 304.4,168.3 307.9,171.3 311.4,178.3 315.0,177.9 318.5,181.4 322.1,183.9 325.6,182.0 329.1,178.1 332.7,172.6 336.2,168.2 339.8,170.9 343.3,167.0 346.8,163.6 350.4,157.0 353.9,163.9 357.5,167.0 361.0,160.9 364.5,167.9 368.1,173.6 371.6,171.1 375.1,162.9 378.7,152.8 382.2,147.0 385.8,145.0 389.3,142.7 392.8,116.8 396.4,136.9 399.9,126.4 403.5,135.1 407.0,124.5" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="208.8" x2="208.8" y1="46" y2="275" stroke="currentColor" stroke-opacity="0.65" stroke-dasharray="4 3"/>
+<text x="213.8" y="19" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Core 0.19.0 (frozen week W48; released in W47)</text>
+<line x1="304.4" x2="304.4" y1="46" y2="275" stroke="currentColor" stroke-opacity="0.65" stroke-dasharray="4 3"/>
+<text x="299.4" y="37" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Core 0.20.0 (native SegWit change by default)</text>
+<text x="46.0" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jan 2019</text>
+<text x="134.5" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jul 2019</text>
+<text x="230.0" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jan 2020</text>
+<text x="318.5" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jul 2020</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the line is the share of change going to newer kinds of address, week by week. The shaded weeks are what the test compared: the eight weeks before the June 2020 release (lighter) against the four weeks from the release week (darker). The dashed lines mark the Bitcoin Core releases of November 2019 and June 2020; the November 2019 line sits one week after that release, where our analysis placed it. Single weeks jump around and are not read one by one.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Comparison</th><th>Rise in non-legacy share (percentage points)</th><th>Ordinary windows with a change at or above the test</th></tr></thead><tbody><tr><td>Bitcoin Core 0.20.0, release in early June 2020 (the test)</td><td>−0.15</td><td>74% of 46</td></tr><tr><td>Ordinary windows in 2019 to 2020: typical / largest</td><td>+0.27 / +1.90</td><td></td></tr><tr><td>Separate (non-overlapping) windows, 2019 to 2020, for reference</td><td>largest +1.27</td><td>83% of 6</td></tr><tr><td>Separate windows, 2023 to 2026, for reference</td><td>largest +4.72</td><td>53% of 17</td></tr><tr><td>Bitcoin Core 0.19.0, frozen comparison week 2019-W48 (the release fell in W47), for reference</td><td>−0.01</td><td>67% of 46</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<p>We also asked whether the small shift toward newer formats came in one big jump. It did not. No single four-week stretch accounted for even a third of it (the largest accounted for 21% in 2019 to 2020 and 13% in 2023 to 2026). That does not prove the shift was smooth, only that no one jump dominated.</p>
+
+<h2>Far fewer such transactions</h2>
+<p>If the transactions still paying from the old format kept making old-format change, how did the old format fade? There were far fewer of them. In 2019 to 2020 we identified about 69,400 such transactions a week. In 2023 to 2025 it was about 8,800, about an eighth as many. That is well past the quarter we had set in advance as a large fall.</p>
+
+<figure class="fig" id="chart-population">
+<p class="ctitle">Old-format transactions fell to an eighth of 2019–20</p>
+<p class="csub">Transactions paying only from old-format addresses, with identified change, average per week, by year (thousands)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" width="600" height="266" role="img">
+<line x1="44" x2="588" y1="226.0" y2="226.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="38" y="230.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0k</text>
+<line x1="44" x2="588" y1="173.5" y2="173.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="177.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100k</text>
+<line x1="44" x2="588" y1="121.0" y2="121.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="125.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">200k</text>
+<line x1="44" x2="588" y1="68.5" y2="68.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="72.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">300k</text>
+<line x1="44" x2="588" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">400k</text>
+<rect x="56.9" y="91.3" width="42.2" height="134.7" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="78.0" y="85.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">257k</text>
+<text x="78.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016</text>
+<rect x="124.9" y="61.3" width="42.2" height="164.7" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="146.0" y="55.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">314k</text>
+<text x="146.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2017</text>
+<rect x="192.9" y="185.5" width="42.2" height="40.5" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="214.0" y="179.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">77k</text>
+<text x="214.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2019</text>
+<rect x="260.9" y="193.6" width="42.2" height="32.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="282.0" y="187.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">62k</text>
+<text x="282.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020</text>
+<rect x="328.9" y="219.6" width="42.2" height="6.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="350.0" y="213.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">12k</text>
+<text x="350.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2023</text>
+<rect x="396.9" y="222.0" width="42.2" height="4.0" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="418.0" y="216.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">7.6k</text>
+<text x="418.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024</text>
+<rect x="464.9" y="222.6" width="42.2" height="3.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="486.0" y="216.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">6.6k</text>
+<text x="486.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2025</text>
+<rect x="532.9" y="223.9" width="42.2" height="2.1" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="554.0" y="217.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">3.9k</text>
+<text x="554.0" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2026*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 305" width="420" height="305" role="img">
+<line x1="50" x2="407" y1="259.0" y2="259.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="44" y="263.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0k</text>
+<line x1="50" x2="407" y1="198.8" y2="198.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="202.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100k</text>
+<line x1="50" x2="407" y1="138.5" y2="138.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="142.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">200k</text>
+<line x1="50" x2="407" y1="78.2" y2="78.2" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="82.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">300k</text>
+<line x1="50" x2="407" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">400k</text>
+<rect x="58.5" y="104.4" width="27.7" height="154.6" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="72.3" y="98.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">257k</text>
+<text x="72.3" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<rect x="103.1" y="70.0" width="27.7" height="189.0" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="116.9" y="64.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">314k</text>
+<text x="116.9" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<rect x="147.7" y="212.6" width="27.7" height="46.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="161.6" y="206.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">77k</text>
+<text x="161.6" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<rect x="192.4" y="221.8" width="27.7" height="37.2" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="206.2" y="215.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">62k</text>
+<text x="206.2" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<rect x="237.0" y="251.7" width="27.7" height="7.3" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="250.8" y="245.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">12k</text>
+<text x="250.8" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<rect x="281.6" y="254.4" width="27.7" height="4.6" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="295.4" y="248.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">7.6k</text>
+<text x="295.4" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<rect x="326.2" y="255.0" width="27.7" height="4.0" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="340.1" y="249.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">6.6k</text>
+<text x="340.1" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<rect x="370.9" y="256.6" width="27.7" height="2.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="384.7" y="250.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">3.9k</text>
+<text x="384.7" y="279" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column is the average number of such transactions per week in that year. Blue columns are the comparison years (2017 covers January to September); orange columns are the tested years. The test compared 2023 to 2025 with 2019 to 2020. 2026 covers January to November.</p>
+<p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<p>The fall is not an artefact of how we found the change. Count all two-output transactions paying from old-format addresses, whether or not we could spot the change. They fell to about the same fraction (0.13 of their earlier weekly number). Transactions using any old-format coin fell to 0.15. Over the same years, comparable transactions paying from native SegWit addresses (starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.</p>
+
+<figure class="fig" id="chart-ratios">
+<p class="ctitle">Old formats shrank, native SegWit grew</p>
+<p class="csub">Average weekly number of transactions in 2023 to 2025 as a multiple of 2019 to 2020, by kind of transaction (log scale)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" width="600" height="234" role="img">
+<line x1="92.5" x2="92.5" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="92.5" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×0.1</text>
+<line x1="193.6" x2="193.6" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="193.6" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×0.25</text>
+<line x1="270.1" x2="270.1" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="270.1" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×0.5</text>
+<line x1="346.6" x2="346.6" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="346.6" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×1</text>
+<line x1="423.0" x2="423.0" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="423.0" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×2</text>
+<line x1="499.5" x2="499.5" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="499.5" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×4</text>
+<text x="16" y="24" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Old format, change identified (tested):</tspan> ×0.13</text>
+<line x1="346.6" x2="118.4" y1="42" y2="42" stroke="var(--c0, #c2571a)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="118.4" cy="42" r="6" fill="var(--c0, #c2571a)"/>
+<text x="16" y="70" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Old format, all two-output:</tspan> ×0.13</text>
+<line x1="346.6" x2="121.3" y1="88" y2="88" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="121.3" cy="88" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="16" y="116" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Any old-format input:</tspan> ×0.15</text>
+<line x1="346.6" x2="140.7" y1="134" y2="134" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="140.7" cy="134" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="16" y="162" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Native SegWit, two-output:</tspan> ×3.96</text>
+<line x1="346.6" x2="498.5" y1="180" y2="180" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="498.5" cy="180" r="6" fill="var(--c1, #2f6fb3)"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 265" width="420" height="265" role="img">
+<line x1="67.5" x2="67.5" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="67.5" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×0.1</text>
+<line x1="135.6" x2="135.6" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="135.6" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×0.25</text>
+<line x1="187.0" x2="187.0" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="187.0" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×0.5</text>
+<line x1="238.5" x2="238.5" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="238.5" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×1</text>
+<line x1="290.0" x2="290.0" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="290.0" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×2</text>
+<line x1="341.5" x2="341.5" y1="11" y2="219" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="341.5" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×4</text>
+<text x="16" y="27" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Old format, change identified (tested):</tspan> ×0.13</text>
+<line x1="238.5" x2="84.9" y1="47" y2="47" stroke="var(--c0, #c2571a)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="84.9" cy="47" r="6" fill="var(--c0, #c2571a)"/>
+<text x="16" y="79" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Old format, all two-output:</tspan> ×0.13</text>
+<line x1="238.5" x2="86.9" y1="99" y2="99" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="86.9" cy="99" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="16" y="131" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Any old-format input:</tspan> ×0.15</text>
+<line x1="238.5" x2="100.0" y1="151" y2="151" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="100.0" cy="151" r="6" fill="var(--c1, #2f6fb3)"/>
+<text x="16" y="183" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Native SegWit, two-output:</tspan> ×3.96</text>
+<line x1="238.5" x2="340.9" y1="203" y2="203" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="340.9" cy="203" r="6" fill="var(--c1, #2f6fb3)"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot shows how many times more (right of ×1) or fewer (left of ×1) transactions of a kind there were per week in 2023 to 2025 than in 2019 to 2020. The orange dot is the tested count; the blue dots are for comparison. The dashed line at ×0.25 is the mark we set in advance for a large fall. The scale is stretched so that halving and doubling sit the same distance from ×1.</p>
+<p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<p>A smaller count of transactions does not tell us who left or why. It does not even show that fewer people or businesses used the old format, because the same users could simply have made fewer such transactions. The disappearing transactions may reflect people or businesses moving to newer wallets, coins sent to exchanges and held there, batching, or activity that stopped. The chain shows the shrinking, not its cause.</p>
+
+<h2>What the old format cost, under an assumption</h2>
+<p>Old-format coins take more room in a block to spend, so at the same price per unit of room they pay more in fees. We worked out, in advance, what all old-format two-output transactions in the study periods would have paid if each coin they spent had been held at a native SegWit address instead. Such an address takes 79 fewer units of room to spend, at the same price per unit. Their fees in total would have been 40.4 to 43.1 percent lower in every year we looked at. In dollars, at each day's bitcoin price, that is about $32.0 million in 2020 and $12.1 million in 2024, years when the newer format was available. The $32.8 million for January to September 2017, like 2016, mostly compares with a format that did not yet exist. This is a comparison, not money anyone lost. It leaves out the cost of moving coins to a new address. It is a total across all these transactions rather than what each one would have saved. Some users may have had reasons we cannot see. The exact method is in <a href="#evidence">Methods and full results</a>.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Transactions</th><th>Actual fees (BTC)</th><th>Assumed-construction fees (BTC)</th><th>Estimated difference</th><th>Difference (US$, Kraken daily price)</th></tr></thead><tbody><tr><td>2016</td><td>50,627,647</td><td>11,435</td><td>6,727</td><td>41.2%</td><td>$2.8 million</td></tr><tr><td>2017</td><td>48,344,295</td><td>34,355</td><td>20,126</td><td>41.4%</td><td>$32.8 million</td></tr><tr><td>2019</td><td>43,545,146</td><td>4,592</td><td>2,736</td><td>40.4%</td><td>$14.0 million</td></tr><tr><td>2020</td><td>37,645,198</td><td>6,397</td><td>3,755</td><td>41.3%</td><td>$32.0 million</td></tr><tr><td>2023</td><td>6,565,325</td><td>1,272</td><td>723</td><td>43.1%</td><td>$16.5 million</td></tr><tr><td>2024</td><td>3,969,005</td><td>474</td><td>279</td><td>41.3%</td><td>$12.1 million</td></tr><tr><td>2025</td><td>5,433,071</td><td>90</td><td>53</td><td>40.5%</td><td>$3.7 million</td></tr><tr><td>2026</td><td>3,400,899</td><td>41</td><td>24</td><td>40.9%</td><td>$1.2 million</td></tr></tbody></table></div><p class="read">Transactions counted here are all old-format two-output transactions in the study periods, identified change or not. 2017 covers January to September, 2026 January to November. Dollar figures use <a href="https://www.kraken.com/">Kraken</a>'s daily prices (a frozen copy; see the research materials).</p></details>
+
+<h2>The surprising part</h2>
+<p>When Bitcoin Core, the reference wallet, switched its default in 2020, these transactions showed no detectable jump, although an early look at 2018 had suggested a jump after a similar release. The 2020 test did not repeat it.</p>
+
+<h2>The strongest counterargument</h2>
+<p>The old format may have lasted in a few machines rather than among many people. The transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated. Then the persistence would describe a handful of back-office systems, not a broad population. The shrinking would reflect those systems retiring. Nothing in this study counts operators, so it cannot rule this out.</p>
+<p>Telling these apart would take a way to attribute old-format transactions to kinds of activity, such as mining payouts or exchange withdrawals, which this study does not attempt. So the open question is who still pays from old-format addresses, and why.</p>
+
+<h2>What it means</h2>
+<p>An old standard can show up far less often even while it remains the norm in the transactions that still use it. An ordinary adoption chart cannot show that difference. It cannot tell whether existing activity changed format or the mix of activity shifted. Here the two come apart. Among the transactions that still paid from old-style addresses, the old change format stayed the norm, and a major wallet default change brought no detectable short-run step. Meanwhile the number of such transactions per week fell by about seven-eighths. That pattern fits an old format fading through fewer transactions using it rather than through switching inside them. No wallet is followed over time. So the study cannot measure how much of the decline came from each route, or who sat behind it.</p>
+
+<h2>What we can't tell</h2>
+<ul>
+<li><b>People and reasons.</b> It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept. Habit, software costs, custody and inattention are all possible.</li>
+<li><b>Users.</b> It cannot tell whether fewer transactions means fewer users, or whether the transactions that disappeared came from wallets that switched, activity that stopped, or coins moved to exchanges.</li>
+<li><b>A slice of transactions.</b> The share rests on the 6 to 10% of such transactions in the tested years where a round amount identifies the change. It describes those transactions. Its change labels are inferred, and the direction of any bias from that selection is unknown.</li>
+<li><b>Snapshots, not wallets.</b> The transactions are snapshots of whatever activity took place, not the same wallets followed over time. So the study cannot measure how much of the decline came from switching and how much from fewer transactions.</li>
+</ul>
+
+<h2>Where this came from, and what comes next</h2>
+<p>This study asked how long an old practice lasts once a cheaper option exists. Its open questions are about who keeps the old way, and whether any software default ever moved it.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?</li><li>Did any software default change in Bitcoin ever move its users’ on-chain behaviour by a visible step, or do formats change only as the mix of activity shifts?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>If your wallet still gives you addresses starting with 1, it uses the old format. Coins in that format take more room in a block when spent, so at a given fee rate they cost more to move. This study does not estimate anyone's fees or say which wallet to use. It shows that, on the chain, the transactions still paying from the old format kept making old-format change, while there were far fewer of them.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Is the original kind of address unsafe?</h3><p>This study does not assess security, and nothing in it is a verdict on the old format. It measures which formats were used and what the fee difference would have been under an assumed comparison.</p></div>
+<div class="qa"><h3>Why only transactions with one round amount?</h3><p>The chain does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty. In other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through November 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every non-coinbase transaction in blocks 391,300 to 488,200, 557,000 to 663,600 and 769,600 to 978,450 whose block header time falls in ISO weeks 2016-W01 to 2017-W39 (W-A, baseline), 2019-W02 to 2020-W52 (W-B) or 2023-W01 to 2026-W48 (W-C), except transactions in the 1-in-100 discovery sample (int(txid[-8:], 16) mod 100 = 0), read by a frozen aggregate scan from our own node (412,353 blocks, 1,075,273,056 transactions seen, 10,862,352 sample transactions excluded). Unit leg2: all inputs spend legacy single-key outputs (spent prevout type pubkeyhash, P2PKH), exactly two outputs. Change R: the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000 (type-blind); change is inferred, not observed. R10 (10,000 sats) is a reported sensitivity; it changes the selected set (a transaction R-eligible at 100,000 sats drops out if both outputs are multiples of 10,000) and its bootstrap used seed 24 (PF23 sets no separate seed for R10). Script labels: wpkh counts native SegWit v0 outputs, key-hash and script-hash; seg2 counts two-output transactions whose inputs are all native SegWit v0 key-hash (P2WPKH). H1: pooled legacy share of R-identified change over W-B and W-C, 95% interval from a week-block bootstrap (4-week blocks resampled within window, 2,000 resamples, seed 23); the interval decides (supported if wholly at or above 80%, contradicted if wholly below 70%, mixed otherwise, including an interval straddling either line). H2: rise(t) = non-legacy share over weeks t to t+3 minus weeks t−8 to t−1; event t0 = 2020-W23 (<a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core 0.20.0</a>, published Wednesday June 3, 2020, so the event window includes two pre-release days); supported if rise(t0) ≥ +2 points and above every one of 46 overlapping W-B placebo weeks that avoid the 0.19.0 and 0.20.0 spans; contradicted if below +0.5 points or at or below the placebo median; mixed otherwise. Secondary comparison: Bitcoin Core 0.19.0 at 2019-W48, the week PF23 assigned to the November 24, 2019 release; that date was a Sunday in 2019-W47, so the frozen secondary comparison and the 0.19.0 exclusion span (2019-W40 to W51) start one week late. The frozen analysis is reported unchanged; W48 is the frozen comparison week, not the release week, and no corrected rerun was made. H3: mean weekly count of R-identified leg2 transactions in 2023-W01 to 2025-W52 (1,368,160 over 156 weeks) ÷ mean in W-B (7,144,319 over 103 weeks), a ratio of weekly rates; supported if below 0.25, not supported otherwise. H4 (reported, never decides): largest positive 4-week block change ÷ sum of positive changes, "episodic" if ≥ 1/3. Fee comparison: fee × (vsize − 79 × inputs) ÷ vsize as the hypothetical fee, a fixed per-input size difference, not a reconstruction of each spend, aggregated over all fees in each ISO year; USD at the geometric mean of <a href="https://www.kraken.com/">Kraken</a>'s daily high and low (frozen copy; checked after the run: every day of all three windows has a valid price, no duplicates, so no dollar contribution was dropped). Annual rows are ISO years (2026-W01 begins December 29, 2025). Windows: W-A 2016-01-04 to 2017-10-01, W-B 2019-01-07 to 2020-12-27, W-C 2023-01-02 to 2026-11-29; 2017-W40 to 2018 and 2021 to 2022 are outside confirmation. Unit: a transaction (not a payment, a person or an entity).</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>H1 supported; H2 contradicted; H3 supported; H4 not episodic (reported).</b> H1: pooled legacy share 94.72% (95% week-block bootstrap 94.47% to 94.94%; n = 8.7 million), wholly above 80%. H2: rise at 2020-W23 −0.15 points, below +0.5 and below the placebo median (+0.27; largest +1.90); 74% of placebo rises at or above it (a rank among correlated windows, not a p-value). Secondary, Bitcoin Core 0.19.0 (frozen comparison week 2019-W48; the release fell in W47): −0.01 points. H3: ratio 0.126. H4: largest-rise contribution 21% (W-B, 13 positive of 24 changes between consecutive four-week blocks) and 13% (W-C, 25 of 50 changes); net change +2.6 and +6.0 points, reported only, never total adaptation. Reading fixed in advance (<a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">protocol section 8</a>): H3 supported with H1 supported reads as "decline mainly through a smaller identifiable population"; H2 contradicted reads as "the 2018 step at <a href="https://bitcoincore.org/en/releases/0.16.0/">0.16.0</a> does not generalise to 2020". After the outside methods review we read these more narrowly: H1 and H3 are repeated cross-sections, so they are two separate observations (the share kept, and the count), not a measured split of the decline between switching and fewer transactions; the 2018 step remains exploratory. Inertia, custody and inattention are unobserved whatever the result.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Human economic behavior · Study · 2016 to November 2026 · Two-output transactions spending only legacy single-key inputs, outside the 1-in-100 discovery sample</p>
+<ul class="notes">
+<li><b>Reported separately:</b> success on one hypothesis never compensates for another; H2 is contradicted and reported as such.</li>
+<li><b>Interpretation boundary fixed in advance:</b> H3 is "the identifiable legacy-input transaction population contracted relative to its earlier level"; never proof of turnover or replacement, because counts also move with transaction demand, batching, fee conditions and the mix of activity.</li>
+<li><b>Detection capability:</b> in the already-seen 2018 series, the 95th percentile of weekly rises was +2.6 points; a real release step of +2 to +4 points could exist and still fail H2's "above every placebo" rule. That was accepted in advance: the question is whether the release is distinguishable from ordinary variation.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Old format (legacy):</b> pay-to-public-key-hash (P2PKH) outputs (addresses starting with 1); the measured shares are P2PKH versus non-P2PKH. <b>Non-legacy formats (everything not P2PKH):</b> pay-to-script-hash (3…; any script, including but not limited to wrapped SegWit, and predating SegWit), native SegWit v0 (bc1q…), Taproot (bc1p…) and other. Only native SegWit and Taproot, and P2SH outputs that wrap SegWit, receive the witness discount; the outcome measured here is legacy versus non-legacy, not SegWit adoption. <b>Change:</b> the output returning the leftover to the payer, inferred here by the round-amount rule; a two-output transaction can also be two payments or a self-transfer, which the rule cannot exclude. <b>Unit:</b> a transaction, not a payment, a wallet or a person. <b>Points:</b> differences between percentages.</p>
+<h3>What we tested, before looking</h3>
+<ul>
+<li><b>December 15, 2026:</b> exploration on the 1-in-100 discovery sample, plus full-chain looks at 2017-W40 to 2018 and 2021 to 2022, which enter no test.</li>
+<li><b>December 15, 16:58 UTC:</b> protocol approved; frozen with the scan, validation, analysis, tests and a fixed copy of the price file in a manifest timestamped on Bitcoin (<a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">attested in block 980,300</a>).</li>
+<li><b>December 16, 09:05 UTC:</b> all six validation checks passed (every part present, identities hold, excluded sample share 1.000%, node reconciliation, every window week populated) and the frozen analysis ran once.</li>
+</ul>
+<h3>How the tests were set</h3>
+<p>The tests and their pass lines were set in advance, recorded publicly on the Bitcoin blockchain before the data were seen, and run once on the three windows. They used 99 in 100 transactions; the remaining 1 in 100 had been used to explore and design them and was left out. H2 asked for a rise of at least 2 percentage points in the four weeks from the release week, compared with the eight weeks before, and a rise above every ordinary (placebo) window of 2019 and 2020; across the 46 placebo windows the median rise was +0.27 points and the largest +1.90. H4 split each window into four-week blocks and asked whether one block's rise accounted for at least a third of all rises: the largest accounted for 21% in 2019 to 2020 and 13% in 2023 to 2026, on this timescale only. 2019 to 2020 holds 103 ISO weeks, so 25 full blocks (the last three weeks fall outside any block) and 24 changes between them, of which 13 were rises; 2023 to 2026 holds 204 weeks, so 51 blocks and 50 changes, of which 25 were rises. The rule cannot show that change was gradual: several jumps, jumps within a block and offsetting moves all pass it. Fee comparison: hypothetical fee = fee × (vsize − 79 × inputs) ÷ vsize, that is 79 virtual bytes saved per input (old-format to native SegWit single-key input), the same outputs and the same fee rate per virtual byte. Before the data were seen, H2 could miss a real 2 to 4 point rise; ex post, the largest placebo rise was +1.90 points, so an observed rise of 2 points would have passed. The H2 decision categories, all three: supported, contradicted, mixed (above); H1: supported, contradicted, mixed; H3: supported, not supported.</p>
+<h3>Full results</h3>
+<p>Annual legacy shares and counts are in <a href="#chart-annual">the table under the first chart</a>, H2 comparisons <a href="#chart-weekly">under the second</a>, fees under <a href="#article">the fee section</a> of the article. R10 sensitivity (reported): H1 94.8% (94.5% to 95.0%), supported; H2 rise −0.27 points, contradicted. Context ratios for H3 (decide nothing): all leg2 0.13, any legacy input 0.15, native-SegWit-input two-output transactions 4.0. Share of in-window leg2 transactions with an identifiable change output (R-identified count ÷ all leg2 in the same ISO weeks): 26.4% (2016), 25.3% (2017), 9.0% (2019), 8.5% (2020), 9.6% (2023), 10.0% (2024), 6.3% (2025), 5.6% (2026). <b>Out of scope, flagged after the outside methods review:</b> the run output's population composition (by value, input count, input coin age and fee rate) and its first-input-script concentration were aggregated by calendar year and calendar month before window filtering, so they include scan margins (2015, 2022 and partial months; 95 months per group although the windows touch at most 93) and their totals do not match the window-filtered tables (2019 composition 43,860,269 against 43,545,146 in the fee table). They are kept unchanged in the run output, marked noncompliant, and not used on this page. A first-input-script grouping would in any case not count operators.</p>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Rebuild:</b> every chart and the four CSV tables (annual, weekly, fees, tests) are rebuilt from the published run output by a short script; the page's own tables, including the H2 comparison table and the R10 figures, are generated from the same run output by our page generator, which is not part of the materials. No number was recomputed from the scan. After the outside methods review we corrected the rebuild script's H4 export (it said blocks where it meant changes), the population chart's axis (it clipped the 2017 column) and the weekly chart's shading (now full weeks, with the comparison and tested weeks shown apart).</li>
+<li><b>Price coverage:</b> checked after the run, every day of all three windows has a valid <a href="https://www.kraken.com/">Kraken</a> price in the frozen file, with no duplicates.</li>
+<li><b>Literature:</b> the comparison with earlier work below was completed after the run. The search before the freeze listed candidate works only; the full reading that should have preceded the freeze was not recorded until after it, so it does not count as a completed pre-freeze comparison. It changes no test.</li>
+<li><b>Nothing else:</b> no further analysis was run on the confirmation data. The run sequence, freeze and validation are as reported by our own records; outside reviewers saw the run output and code, not the scan parts or node records.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p>Earlier work measured how fast the SegWit formats spread across all transactions and among exchanges. Among the work we read, we found none that sets side by side the two things an old format's fading can involve: how often the transactions that still use it keep it, and how many such transactions there are. This study measures both over ten years, with its tests fixed in advance and checked on 99 in 100 transactions not used to design them; it does not split the decline between them. <a href="https://deic.uab.cat/~gnavarro/files/papers/2018.recsi.segwit.pdf">Pérez-Solà and co-authors (2018)</a> measured the early uptake of SegWit across all transactions in its first months. <a href="https://arxiv.org/abs/2107.05749">Möser and Narayanan (2022)</a> found that change often shares the inputs' address type and that round amounts are the strongest simple signal of which output is not the change; they used these to link addresses, not to follow how long the old format lasted. <a href="https://research.glassnode.com/segwit-adoption/">Glassnode (2022)</a> showed that some large exchanges adopted SegWit years late; that is consistent with persistence concentrated in a few back-office systems, which this study cannot test. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample, and full-chain looks outside the test windows</td><td>Done (December 15, 2026)</td></tr>
+<tr><td>Protocol, scan, validation and analysis code frozen in a manifest timestamped on Bitcoin before any confirmation outcome was computed</td><td>Done (December 15, 2026; <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">attested in block 980,300</a>)</td></tr>
+<tr><td>Confirmation run, once, unchanged</td><td>Done (December 16, 2026): H1 supported, H2 contradicted, H3 supported</td></tr>
+<tr><td>Rebuild of every table and chart from the published run output</td><td>Done (December 16, 2026): from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Done after the run (December 16, 2026); the search before the freeze listed candidates only</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Methods and editorial reviews answered (December 16, 2026)</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">the run output</a> (resultsf23.json) exactly as the frozen analysis wrote it, <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">its run record</a> and <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">the validation output</a>. Links on this page resolve on the published site.</li>
+<li><b>Code (MIT):</b> the frozen analysis <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#code">studyf23.py</a> with <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#code">its tests</a>, the frozen scan <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#code">scan_f23.py</a> and validation <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#code">validate_f23.py</a> (published unchanged), and <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#code">the rebuild script</a> for every table and chart.</li>
+<li><b>Protocol:</b> <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">PF23</a>, frozen in <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">MANIFEST-PF23.txt</a> with <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#protocol">its OpenTimestamps proof</a>, and the frozen copy of the <a href="https://www.kraken.com/">Kraken</a> daily price file used for the dollar figures. That file is listed by its hash in the manifest but not redistributed, because Kraken's terms do not allow it. A reader can download Kraken's daily prices and check them against the hash, but a later download may differ, so the dollar figures cannot be fully reproduced from our materials alone; every bitcoin figure can.</li>
+<li><b>Reviews:</b> <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#reviews">every review, unedited, with our responses</a>; both outside reviews, methods and editorial, are answered there.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Bitcoin's old format held on as its transactions grew rarer: old-format change in Bitcoin transactions, 2016 to 2026. Study, version 1.0. https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+# Content bank for F23 (PLAYBOOK.md section 7d); rewritten Dec 19 2026 to the voice guide, the Dec 18 posting standard (7f) and the Dec 19 writing standard. Launch thread: the share kept (annual chart), then the count that fell
+# (population chart), then what the study cannot see. Wording rules: transactions, never wallets, users or people;
+# change is "identifiable" or "inferred"; never "switched" or "turnover" as a finding; the two observations stay
+# separate (no measured split of the decline); fees are a comparison, never money lost.
+slug = "bitcoins-old-format-held-on-as-its-transactions-grew-rarer"
+
+[announcement]
+[[announcement.part]]
+chart = "annual.svg"
+text = """Bitcoin transactions paying from the original kind of address almost always sent their change (the leftover, returned to the sender) back to that same kind: 94.7% of the time in 2019 to 2020 and in 2023 to 2026, where the change could be identified."""
+x_text = """Bitcoin transactions paying from the original kind of address almost always sent their change (the leftover, returned to the sender) back to that same kind: 94.7% of the time in 2019 to 2020 and in 2023 to 2026, where the change could be identified."""
+[[announcement.part]]
+chart = "population.svg"
+text = """Bitcoin transactions paying from the original kind of address became about eight times rarer: per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025. Fewer transactions does not mean fewer users."""
+x_text = """Bitcoin transactions paying from the original kind of address became about eight times rarer: per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025. Fewer transactions does not mean fewer users."""
+[[announcement.part]]
+text = """The study sees address kinds, not people, and can't say why the original kind was kept. The share rests on the 6 to 10% of such transactions where the change could be identified.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """The study sees address kinds, not people, and can't say why the original kind was kept. The share rests on the 6 to 10% of such transactions where the change could be identified."""
+[[announcement.claims]]
+claim = "Original-kind payers sent identifiable change back to the same kind 94.7% of the time in 2019-20 and 2023-26"
+support = "In 30 seconds: 'went back to the same original kind of address 94.7% of the time in 2019–20 and 2023–26.'"
+[[announcement.claims]]
+claim = "Per week about 69,400 in 2019-20 and about 8,800 in 2023-25, about an eighth; fewer transactions not fewer users"
+support = "Discovery: 'In 2019 to 2020 we identified about 69,400 such transactions a week. In 2023 to 2025 it was about 8,800, about an eighth as many.' In 30 seconds: 'Fewer transactions does not mean fewer users.'"
+[[announcement.claims]]
+claim = "Cannot say why kept or who was behind the shrinking; formats not people; 6 to 10% identifiable"
+support = "What we can't tell: 'It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept' and 'The share rests on the 6 to 10% of such transactions in the tested years where a round amount identifies the change'."
+
+[[post]]
+id = "no-step-2020"
+type = "unexpected"
+priority = "essential"
+status = "initial"
+chart = "weekly.svg"
+text = """In June 2020, Bitcoin Core made a newer, cheaper address kind its default for change. In transactions from the original kind, the share of change to newer kinds moved −0.15 points: no detectable step.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """In June 2020, Bitcoin Core made a newer, cheaper address kind its default for change. In transactions from the original kind, the share of change to newer kinds moved −0.15 points: no detectable step."""
+[[post.claims]]
+claim = "June 2020 Core native SegWit change default; non-legacy share -0.15 points in four weeks; no detectable step"
+support = "In 30 seconds: 'in June 2020 Bitcoin Core, a widely used wallet, began sending its own change to a newer, cheaper kind of address by default. In these transactions, the share of change going to newer kinds moved by −0.15 percentage points: no detectable step.' Heading: 'No detectable step when the default changed'."
+
+[[post]]
+id = "two-trends"
+type = "historical-change"
+priority = "essential"
+status = "initial"
+chart = "ratios.svg"
+text = """Per week, two-output Bitcoin transactions (payment plus change) from the original address kind fell to an eighth of their 2019 to 2020 level by 2023 to 2025. Those from a newer kind rose fourfold.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Per week, two-output Bitcoin transactions (payment plus change) from the original address kind fell to an eighth of their 2019 to 2020 level by 2023 to 2025. Those from a newer kind rose fourfold."""
+[[post.claims]]
+claim = "Old-format two-output per week 2023-25 about an eighth of 2019-20; native SegWit single-key two-output about four times"
+support = "Chart caption: 'Per week, old-format two-output transactions in 2023 to 2025 were about an eighth of their 2019 to 2020 number, while two-output transactions spending native SegWit single-key inputs were about four times as many.'"
+
+[[post]]
+id = "fee-comparison"
+type = "implication"
+priority = "high"
+status = "initial"
+text = """Had two-output Bitcoin transactions from the original address kind spent coins held at a newer kind, their fees would have been 40.4 to 43.1 percent lower each year. A comparison, not money lost.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Had two-output Bitcoin transactions from the original address kind spent coins held at a newer kind, their fees would have been 40.4 to 43.1 percent lower each year. A comparison, not money lost."""
+[[post.claims]]
+claim = "Total fees 40.4 to 43.1 percent lower each year under assumed native SegWit inputs at same fee rate; comparison not money lost"
+support = "Fee section: 'if each coin they spent had been held at a native SegWit address instead' and 'at the same price per unit. Their fees in total would have been 40.4 to 43.1 percent lower in every year we looked at.' and 'This is a comparison, not money anyone lost'."
+
+[[post]]
+id = "back-office"
+type = "open-question"
+priority = "high"
+status = "initial"
+text = """Bitcoin transactions still paying from the original address kind may come mostly from a few automated systems, such as exchanges, never updated. Our study counts no operators, so it can't say.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Bitcoin transactions still paying from the original address kind may come mostly from a few automated systems, such as exchanges, never updated. Our study counts no operators, so it can't say."""
+[[post.claims]]
+claim = "Remaining transactions may be a few automated systems never updated; no operator count, can't rule out"
+support = "Counterargument: 'the transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated.' and 'Nothing in this study counts operators, so it cannot rule this out.'"
+
+[[post]]
+id = "share-held"
+type = "secondary-finding"
+priority = "high"
+status = "reserve"
+chart = "annual.svg"
+text = """Bitcoin transactions paying from the original address kind became far rarer, yet their identifiable change went back to that kind 94.7% of the time, in 2019 to 2020 and again in 2023 to 2026.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Bitcoin transactions paying from the original address kind became far rarer, yet their identifiable change went back to that kind 94.7% of the time, in 2019 to 2020 and again in 2023 to 2026."""
+[[post.claims]]
+claim = "Share 94.7% in 2019-20 and 2023-26 while transactions became rarer"
+support = "In 30 seconds: 'went back to the same original kind of address 94.7% of the time in 2019–20 and 2023–26.' Discovery: 'about an eighth as many'."
+
+[[post]]
+id = "who-stays"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """A next question from our study of Bitcoin's original address kind: which activity, such as mining payouts, exchange withdrawals or long-held coins, makes up the transactions still paying from it?
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """A next question from our study of Bitcoin's original address kind: which activity, such as mining payouts, exchange withdrawals or long-held coins, makes up the transactions still paying from it?"""
+[[post.claims]]
+claim = "Open question: which kinds of activity make up the remaining old-style transactions"
+support = "Next questions: 'Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?'"
