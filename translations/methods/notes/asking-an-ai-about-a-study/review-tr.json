@@ -1,122 +1,73 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "tr",
- "translation_sha256": "a31201356e3d49eaed9b3c02e3b7de7e1bc769c8d51427768f531e0bfbe0aeaa",
- "source_sha256": "8777a0c0557176fcd268f1ce31aad79503ac2dcbf2a218ecd32d929fb3387cf2",
- "round": 2,
+ "translation_sha256": "3aaa6dfa37670e6590d13ca3ffb4a06b64c8f535f0f08705f39ce1c7f4ac38d0",
+ "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37950,
- "tokens_in": 9558,
- "tokens_out": 5357,
- "cost_usd": 0.0363,
+ "bytes_sent": 39457,
+ "tokens_in": 9969,
+ "tokens_out": 3319,
+ "cost_usd": 0.0266,
  "usage": {
-  "prompt_tokens": 9558,
-  "completion_tokens": 5357,
-  "total_tokens": 14915,
+  "prompt_tokens": 9969,
+  "completion_tokens": 3319,
+  "total_tokens": 13288,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3884,
+   "reasoning_tokens": 2734,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify that the title applies to any study, that the figure of about 1,800 words refers to the example study, and that the assistant must distinguish its own guesses from what the study says.",
+ "verdict": "Only after the fixes below. The translation should make clear that readers can make their own discoveries, that the examples concern everyday illustrations and output amounts, and that the assistant should flag questions the study does not answer.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Çalışmalarımızdan biri” says “one of our studies” without making clear that the reader can choose any study. The same title in segment 4 preserves that scope.",
-   "fix": "Çalışmalarımızdan herhangi biri hakkında bir yapay zekâyla sohbet edin"
+   "segment": 2,
+   "problem": "“keşif arayın” drops “your own” and can read as an instruction to look up existing discoveries rather than make discoveries through your own exploration.",
+   "fix": "Replace “keşif arayın” with “kendi keşiflerinizi yapmaya çalışın”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Size göre anlattırın” can suggest an explanation that conforms to the reader’s views rather than one presented in their preferred way. The placement of “yanıtları çalışmaya sadık tutarak” makes that condition read as applying only to the search for discoveries, rather than to the whole interaction.",
-   "fix": "Yapay zekâdan bir Bitcoin çalışmasını istediğiniz biçimde açıklamasını isteyin, ona sorular sorun, çalışmanın verilerini inceleyin ve kendi keşiflerinizi yapmaya çalışın. Tüm bunları yaparken yanıtların çalışmaya sadık kalmasını sağlayın."
+   "segment": 11,
+   "problem": "“Bulgudan gündelik bir örnek ver” asks for an example drawn from the finding rather than an example from everyday life that illustrates it.",
+   "fix": "\"Bulguyu gündelik hayattan bir örnekle açıkla.\""
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Kendi örüntülerinizi arayın” reads as looking for patterns that belong to the reader, rather than looking for patterns in the study data that the reader can discover.",
-   "fix": "Size uygun bir dille anlattırın, sayfanın sizin için yanıtlamadığı soruları sorun, verileri derinlemesine inceleyin ve verilerdeki örüntüleri kendiniz keşfetmeye çalışın."
+   "segment": 17,
+   "problem": "“çıktı (output) boyutu” can be read as the output’s data size. In this economic context, “output size” refers to the amount of bitcoin in the output.",
+   "fix": "Replace “başka bir çıktı (output) boyutu” with “farklı bir çıktı tutarı”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Kendi anlayışınıza göre anlattırın” suggests having the study explained in accordance with the reader’s existing understanding. The examples are about choosing how the explanation is presented.",
-   "fix": "<b>İstediğiniz biçimde anlattırın.</b>"
+   "segment": 32,
+   "problem": "“çalışmanın neyi söylemediğini bana söyle” asks broadly what the study does not say. “Tell me when the study doesn't say” asks the assistant to flag that the study does not answer the question at hand.",
+   "fix": "Replace “çalışmanın neyi söylemediğini bana söyle” with “çalışma soruma yanıt vermiyorsa bunu söyle”."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Sonucu ne değiştirirdi?” can ask what would change the empirical result. The English asks what would change the conclusion drawn from it.",
-   "fix": "\"Çalışmanın vardığı sonucu ne değiştirirdi?\""
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“Bir öngörü ve karar kurallarına dayanılarak sınanmış” makes the prediction sound like a premise of the test rather than something the finding was tested against. The definition should also make explicit that both the prediction and the decision rules were specified before the confirming test ran.",
-   "fix": "<b>Doğrulayıcı</b>, bir öngörüyle karşılaştırılarak ve karar kuralları uygulanarak sınanmış demektir; hem öngörü hem de karar kuralları doğrulama testi yapılmadan önce belirlenmiştir."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“Web'de gezinemeyen ve ücretsiz araçlarla yerelde çalıştırılan açık ağırlıklı modeller” makes the inability to browse a condition selecting a subset of models. The English states it as a limitation of the locally run models it describes.",
-   "fix": "En geniş uyumluluğa sahip yöntem her asistanla çalışır. Buna, ücretsiz araçlarla yerel olarak çalıştırılan açık ağırlıklı modeller de dahildir; bu modeller web’de gezinemez:"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“Çalışma bir şey söylemiyorsa bana söyle” can be read as requiring a warning only if the study says nothing at all. The instruction is to identify any point the study does not answer.",
-   "fix": "Sorunuzu sorun ve bir satır ekleyin: \"Yalnızca bu dosyaya dayanarak yanıtla; bulguların kimliklerini belirt; çalışmanın yanıtlamadığı noktaları bana söyle.\""
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“Bu çalışma için dosya yaklaşık 1.800 sözcüktür” does not clearly tie the word count to the example study. “Bu çalışma” can point to the page being read, which is a methods note, not a study.",
-   "fix": "Örnekteki çalışmanın bağlam dosyası yaklaşık 1.800 sözcüktür; günümüzdeki her model için yeterince küçüktür."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“Bu tür yanıtları kendisine ait olarak işaretlemesini” makes the instruction about labeling whole answers. The English requires the assistant to identify its own guesses as such, including when they appear alongside material from the study.",
-   "fix": "Dosya, asistana kendi tahminlerini açıkça kendisine ait olarak belirtmesini söyler; bunu yapıp yapmadığını kontrol edin."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Asistandan bunların içinde kalmasını isteyin” is a literal rendering that does not clearly tell readers what to ask of the assistant: limit its answers to information in the attached or linked files.",
-   "fix": "İkisi de bağlam dosyasıyla aynı şekilde çalışır: bunları sohbete ekleyin ya da bağlantılarını verin ve asistandan yanıtlarını bu dosyalardaki bilgilerle sınırlamasını isteyin."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 61,
-   "problem": "“Her yayınla birlikte” can read as a timing claim: that the note is listed each time something is published. The English says it is listed alongside the other publications.",
-   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+   "segment": 55,
+   "problem": "“çalışma sayfasındaki ifade geçerlidir” implies there is a statement on the study page to resolve the discrepancy. The English says to defer to the study even when the assistant attributes something to it that it never states.",
+   "fix": "Bir asistan çalışmanın söylemediği bir şeyi bize atfederse çalışmayı esas alın."
   }
  ],
  "could_not_verify": [
-  "The Python script and example answer referred to in segments 43–45 were not supplied, so the reported output and the attribution of the example sentences could not be checked."
+  "The starter prompt introduced in segment 35 and the Python script and sample answer referred to in segments 48–50 were not included in the supplied segments."
  ],
  "responses": {}
 }

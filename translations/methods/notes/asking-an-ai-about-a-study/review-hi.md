@@ -1,26 +1,22 @@
 # Translation review: /hi/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `e41287cf2d5c1059063f31a7b9da40e3bbad2f88ec3902c4ba412288fcec4d94`; 9636 tokens in, 4207 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2a3c8a447ac6a6724dd262e5d374e02a6e82b014fbb464b797306241cf30457c`; 10028 tokens in, 2927 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The Hindi needs to make the evidence categories, the rounding result, the limits of the number check, and the attribution disclaimer clear before publication as a labelled translation.
+Only after the fixes below. The Hindi should preserve the distinction between looking for discoveries and making them, describe the prompt as pointing to sources rather than sending the assistant to them, and make clear when the assistant should report that the study does not answer a question.
 
 ## Findings
 
-- **F1** (major, segment 22): “उस पूर्व पुष्टि-डिज़ाइन के बिना” can read as referring to an earlier confirmation. The distinction is whether there was a plan for confirmation specified in advance.  
-  Proposed fix: <b>अन्वेषणात्मक</b> का अर्थ है कि पुष्टि की ऐसी पहले से तय योजना के बिना किसी बात पर ध्यान गया या उसकी पड़ताल की गई।
-- **F2** (major, segment 36): “गोल अंकों वाली राशियों” makes rounding sound like a property of individual digits. The English refers to amounts that are round when expressed in dollars.  
-  Proposed fix: "डॉलर में राउंड फ़िगर वाली राशियों से जुड़ा परिणाम यह क्यों नहीं दिखाता कि कीमतें डॉलर में तय होती हैं?"
-- **F3** (major, segment 38): “अध्ययन क्या खुला छोड़ता है” does not clearly convey which questions the study leaves unanswered, and “उसका” has no clear referent.  
-  Proposed fix: "अध्ययन किन सवालों के जवाब नहीं देता, और किस डेटा से उन सवालों के जवाब मिलेंगे?"
-- **F4** (major, segment 46): “जान-बूझकर मोटी जाँच” is not an idiomatic way to say that the check was deliberately designed to be rudimentary.  
-  Proposed fix: यह जाँच जान-बूझकर बहुत बुनियादी रखी गई है।
-- **F5** (major, segment 48): “अध्ययनों के आर-पार सवालों” is a literal rendering that obscures the reference to questions spanning more than one study.  
-  Proposed fix: ये फ़ाइलें एक से अधिक अध्ययनों से जुड़े सवालों के लिए शुरुआती आधार देती हैं;
-- **F6** (major, segment 50): “हमारे नाम पर ऐसा कुछ कहता है” can mean that the assistant is speaking on the authors’ behalf. The disclaimer applies whenever the assistant attributes a statement to the authors that the study does not make.  
-  Proposed fix: अगर कोई असिस्टेंट किसी बात को हमारा कथन बताता है, लेकिन अध्ययन में वह बात नहीं कही गई है, तो अध्ययन में लिखी बात ही मान्य है।
+- **F1** (major, segment 17): “अपनी खुद की खोजें करें” tells readers to make discoveries. “Look for your own discoveries” invites them to look without implying that they will find anything.  
+  Proposed fix: <b>खुद कुछ नया ढूँढने की कोशिश करें।</b>
+- **F2** (major, segment 19): “अध्ययन और उसकी ब्रीफ़िंग की ओर भेजता है” suggests that the prompt sends the assistant to those resources. The English says only that the prompt points the assistant to them.  
+  Proposed fix: यह प्रॉम्प्ट आपके असिस्टेंट को बताता है कि अध्ययन और उसकी ब्रीफ़िंग कहाँ मिलेंगे, सरल भाषा में एक छोटा सारांश माँगता है, और फिर आपको बातचीत आगे बढ़ाने देता है।
+- **F3** (major, segment 32): “जब अध्ययन कुछ नहीं कहता” can mean that the study says nothing at all. The instruction is to tell the reader when the study does not address the specific point they asked about.  
+  Proposed fix: अपना सवाल पूछें और एक पंक्ति जोड़ें: "केवल इसी फ़ाइल से उत्तर दो; निष्कर्षों की आईडी उद्धृत करो; अगर अध्ययन में पूछी गई बात का जवाब नहीं मिलता, तो मुझे बताओ।"
+- **F4** (major, segment 35): “अध्ययन पेज और उसकी संदर्भ फ़ाइल की ओर भेजता है” again suggests that the prompt sends the assistant to the sources, rather than telling it where to find them.  
+  Proposed fix: तीनों एक ही प्रॉम्प्ट इस्तेमाल करते हैं, जो असिस्टेंट को बताता है कि अध्ययन का पेज और उसकी संदर्भ फ़ाइल कहाँ मिलेंगे, और बुनियादी नियम भी बताता है:
 
 ## Could not verify
 
-- The example answer referred to in segments 44–45 is not included, so its English and Hindi text could not be compared.
+- The example answer referred to in segments 49–50 is not included, so its translation and the references to its first and second sentences could not be checked.
