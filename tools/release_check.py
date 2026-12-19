@@ -867,7 +867,7 @@ def main(d):
     sg = sign.status(d)
     out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
         ': SHA256SUMS signed and matches every file' if sg == 'signed' else
-        ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
+        ': not signed yet (dispatch sign-release.yml on the branch; RUNBOOK "Signed releases")' if sg == 'unsigned' else f': {sg}'))
     import consistency_check
     slug = os.path.basename(os.path.abspath(d))
     cx = [p for p in consistency_check.check() if slug in p]
