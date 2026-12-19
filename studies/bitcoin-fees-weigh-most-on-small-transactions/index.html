@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bitcoin fees are priced by space, not value, so they weigh most on small transactions. After two fee surges, small-dollar use stayed below trend.">
+<title>Bitcoin fees weigh most on small transactions</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · January 4, 2027</span></p>
+<h1>Bitcoin fees weigh most on small transactions</h1>
+
+<div id="article">
+<p class="lede">A Bitcoin fee is a price for room in a block, not a charge on the amount moved. A $20 transfer and a $20,000 transfer that take up the same amount of block space and bid the same price for it pay the same fee. That design has a plain consequence for small amounts. Two questions follow, each tested with rules fixed before the final run. How much more of their value do small transactions lose to fees? And when fees surge and then fall, does small-value activity on the chain come back?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Bitcoin fees take a far larger share of small transactions, and a year after two fee surges, small-dollar activity was below trend in dollars, though not in fixed bitcoin amounts.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Priced by space, not value:</b> from 2017 to 2026, a transaction worth 100 times more paid only 1.5 to 4.3 times the fee, so small transactions gave up a far larger share of their value in every year measured.</li>
+<li><b>After two fee surges, small-dollar activity lagged:</b> a year later, transactions under $20 (in 2024 dollars) ran 29% and 41% below where their earlier trend pointed. With a shorter trend window, both become inconclusive.</li>
+<li><b>The yardstick matters:</b> counted in fixed bitcoin amounts, no comparable shortfall was detected. Bitcoin's price had roughly tripled, which moves an unchanged transaction into a higher dollar band.</li>
+<li><b>What is counted:</b> transactions on the public ledger, not people or payments.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Part 1 · How much more small transactions pay</h2>
+<p>The first test measures how far fees are from value-based pricing. It covers nearly every eligible transaction from 2017 to December 6, 2026. It also asks why the fee rises with value at all, since in principle it need not.</p>
+
+<p>A simple benchmark for pricing a payment is a charge in proportion to value. Bitcoin does not work that way. To be included in a block, a transaction offers a <b>fee rate</b>. That is a price per unit of block space (measured in sats per virtual byte; a sat is a hundred-millionth of a bitcoin). The transaction pays that rate for the space it takes. Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000.</p>
+<p>Throughout, a transaction’s <b>value</b> means the total of the amounts it sends (its outputs) of at least 1,000 sats (OP_RETURN outputs excluded), priced at that day’s bitcoin close. That total can include change returned to the sender, several payments, or none. It is what the blockchain records, not the amount one person paid another.</p>
+
+<h3>Small transactions bore more in every year measured</h3>
+<p><a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#outputs">Our first measurement</a> covered every eligible transaction from 2012 to 2025, grouped by its dollar value: under $100, $100 to under $10,000, and $10,000 or more. In each of the 14 years, transactions under $100 gave up the largest share of their value in fees and transactions of $10,000 or more the smallest. For each group we divided total fees by total value. The small group’s ratio was 454 to 8,259 times the large group’s, and more than 1,000 times in 11 of the 14 years. In 2021, three in four small transactions paid at least 1% of their value in fees. Fewer than one in a hundred large ones did. These are transactions, not payments or people. An exchange can pay one fee for a withdrawal that carries many customers’ payments. A small transaction may be part of a larger transfer.</p>
+<figure class="fig" id="chart-burden">
+<p class="ctitle">Small transactions bear the fee burden</p>
+<p class="csub">Share of transactions paying at least 1% of their value in fees, by transaction size, 2014–2025 (2025 values in the legend)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 468" width="600" height="468" role="img" aria-labelledby="bt bd"><title id="bt">Share of transactions paying at least 1% of their value in fees, by size, 2014 to 2025</title><desc id="bd">Under &#36;100: between 22% and 86% a year, 42% in 2025. &#36;100 to under &#36;10,000: under 28% every year, 3.3% in 2025. &#36;10,000 or more: under 0.6% every year, 0.03% in 2025.</desc>
+<line x1="20" x2="52" y1="21" y2="21" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="26" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">42.2% in 2025</tspan></text>
+<line x1="20" x2="52" y1="47" y2="47" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="52" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">3.3% in 2025</tspan></text>
+<line x1="20" x2="52" y1="73" y2="73" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="78" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.03% in 2025</tspan></text>
+<line x1="52" x2="578" y1="404.0" y2="404.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="409.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0%</text>
+<line x1="52" x2="578" y1="329.0" y2="329.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="334.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">25%</text>
+<line x1="52" x2="578" y1="254.0" y2="254.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="259.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">50%</text>
+<line x1="52" x2="578" y1="179.0" y2="179.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="184.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">75%</text>
+<line x1="52" x2="578" y1="104.0" y2="104.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="109.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">100%</text>
+<text x="52.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="147.6" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2016</text>
+<text x="243.3" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2018</text>
+<text x="338.9" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="434.5" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2022</text>
+<text x="578.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="52.0,404.0 99.8,404.0 147.6,404.0 195.5,403.4 243.3,403.5 291.1,403.9 338.9,403.5 386.7,402.3 434.5,403.9 482.4,402.9 530.2,402.7 578.0,403.9" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="403.9" r="5" fill="var(--ink2)"/>
+<polyline points="52.0,403.9 99.8,403.9 147.6,403.5 195.5,350.6 243.3,378.2 291.1,385.5 338.9,366.0 386.7,322.6 434.5,394.1 482.4,341.0 530.2,337.6 578.0,394.1" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="394.1" r="5" fill="var(--usd)"/>
+<polyline points="52.0,336.6 99.8,332.2 147.6,310.3 195.5,173.6 243.3,293.4 291.1,276.0 338.9,230.2 386.7,176.4 434.5,240.0 482.4,146.9 530.2,160.9 578.0,277.3" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="277.3" r="5" fill="var(--btc)"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 514" width="420" height="514" role="img" aria-labelledby="bt2 bd2"><title id="bt2">Share of transactions paying at least 1% of their value in fees, by size, 2014 to 2025</title><desc id="bd2">Under &#36;100: between 22% and 86% a year, 42% in 2025. &#36;100 to under &#36;10,000: under 28% every year, 3.3% in 2025. &#36;10,000 or more: under 0.6% every year, 0.03% in 2025.</desc>
+<line x1="20" x2="52" y1="23" y2="23" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="28" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">42.2%</tspan></text>
+<line x1="20" x2="52" y1="52" y2="52" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="57" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">3.3%</tspan></text>
+<line x1="20" x2="52" y1="81" y2="81" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="86" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.03%</tspan></text>
+<line x1="57" x2="398" y1="444.0" y2="444.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="449.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0%</text>
+<line x1="57" x2="398" y1="361.5" y2="361.5" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="366.5" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">25%</text>
+<line x1="57" x2="398" y1="279.0" y2="279.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">50%</text>
+<line x1="57" x2="398" y1="196.5" y2="196.5" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="201.5" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">75%</text>
+<line x1="57" x2="398" y1="114.0" y2="114.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="119.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">100%</text>
+<text x="57.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="150.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2017</text>
+<text x="243.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="336.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2023</text>
+<text x="398.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="57.0,444.0 88.0,444.0 119.0,444.0 150.0,443.3 181.0,443.4 212.0,443.8 243.0,443.5 274.0,442.2 305.0,443.9 336.0,442.7 367.0,442.6 398.0,443.9" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="443.9" r="5" fill="var(--ink2)"/>
+<polyline points="57.0,443.9 88.0,443.9 119.0,443.5 150.0,385.2 181.0,415.6 212.0,423.7 243.0,402.2 274.0,354.4 305.0,433.1 336.0,374.8 367.0,371.0 398.0,433.1" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="433.1" r="5" fill="var(--usd)"/>
+<polyline points="57.0,369.8 88.0,365.0 119.0,340.9 150.0,190.6 181.0,322.3 212.0,303.2 243.0,252.8 274.0,193.6 305.0,263.6 336.0,161.2 367.0,176.6 398.0,304.6" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="304.6" r="5" fill="var(--btc)"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line is a size class, by the dollar value of the transaction's outputs at that day's price. 1% is a yardstick we chose in advance. The 2023–24 small-transaction levels include <dfn>inscriptions</dfn> (transactions that write data such as images into Bitcoin); how much they add isn't measured here. The 2017 and 2021 levels were also high (77% and 76%, against 86% in 2023). The chart starts in 2014 as a display choice; 2012–13 are in <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/outputs/yearly.csv">version 1’s published tables</a>.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Under $100</th><th>$100 to under $10,000</th><th>$10,000 or more</th></tr></thead><tbody><tr><td>2014</td><td>22.5%</td><td>0.04%</td><td>0.00%</td></tr><tr><td>2015</td><td>23.9%</td><td>0.02%</td><td>0.00%</td></tr><tr><td>2016</td><td>31.2%</td><td>0.17%</td><td>0.00%</td></tr><tr><td>2017</td><td>76.8%</td><td>17.8%</td><td>0.21%</td></tr><tr><td>2018</td><td>36.9%</td><td>8.6%</td><td>0.17%</td></tr><tr><td>2019</td><td>42.7%</td><td>6.2%</td><td>0.05%</td></tr><tr><td>2020</td><td>57.9%</td><td>12.7%</td><td>0.16%</td></tr><tr><td>2021</td><td>75.9%</td><td>27.1%</td><td>0.55%</td></tr><tr><td>2022</td><td>54.7%</td><td>3.3%</td><td>0.04%</td></tr><tr><td>2023</td><td>85.7%</td><td>21.0%</td><td>0.38%</td></tr><tr><td>2024</td><td>81.0%</td><td>22.1%</td><td>0.42%</td></tr><tr><td>2025</td><td>42.2%</td><td>3.3%</td><td>0.03%</td></tr></tbody></table><p class="src">Values under 0.01% show as 0.00%; an exact zero shows as 0 (none).</p></div></details>
+<p class="src">Source: The Economic Node, main run of December 10, 2026.</p>
+</figure>
+<p>That is the burden. Version 2 asks what drives it, on a far larger and stricter footing. The test was fixed before it was run. It covers nearly every eligible transaction from 2017 to December 6, 2026, 1.19 billion in all. It leaves out the 1-in-100 sample we used while exploring the question.</p>
+
+<h3>How far from value-based pricing?</h3>
+<p>The question is a simple one to state. When one transaction moves twice the value of another, how much more fee does it pay? Economists measure this as an <b>elasticity</b>: the percentage rise in the fee for a 1% rise in value. If fees were a percentage of value, it would be 1. If every transaction paid the same flat fee, it would be 0.</p>
+<p>Before running the test we set a bar of 0.5, the halfway point. At 0.5, a transfer 100 times larger pays 10 times the fee rather than 100 times. Below it, “far weaker than value-based pricing” is a fair description. In every year from 2017 to 2026 the elasticity sat well below that bar. In the main series it ran between 0.08 (2017) and 0.32 (2026). All six ways we measured it were below the bar every year. On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee. That is what the trend line across all transactions implies, not a comparison of two particular transactions.</p>
+<p>2026 covers transactions through December 6, not the full calendar year.</p>
+<figure class="fig" id="chart-elasticity">
+<p class="ctitle">Fees rise far less than value</p>
+<p class="csub">How much the fee rises for 1% more value moved, by year, with 95% interval, 2017–2026</p>
+<div class="chart"><svg class="wide" aria-label="Elasticity of fee to value by year, 2017 to 2026 (2026 through December 6). All transactions: 2017 0.08, 2018 0.15, 2019 0.19, 2020 0.20, 2021 0.16, 2022 0.13, 2023 0.09, 2024 0.22, 2025 0.21, 2026 0.32. Excluding data-carrying transactions: 2017 0.08, 2018 0.15, 2019 0.11, 2020 0.15, 2021 0.15, 2022 0.13, 2023 0.13, 2024 0.12, 2025 0.10, 2026 0.09. Every year is below the 0.5 bar." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
+<line x1="46" y1="270.0" x2="588" y2="270.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="208.5" x2="588" y2="208.5" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="212.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.25</text>
+<line x1="46" y1="147.0" x2="588" y2="147.0" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="40" y="151.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
+<line x1="46" y1="85.5" x2="588" y2="85.5" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="89.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.75</text>
+<line x1="46" y1="24.0" x2="588" y2="24.0" stroke="var(--line)" stroke-width="2"/>
+<text x="40" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
+<text x="588" y="18.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">1 = fee grows in step with value</text>
+<text x="588" y="141.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">0.5 = the bar set in advance</text>
+<line x1="68.1" y1="252.3" x2="68.1" y2="247.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="68.1" cy="250.0" r="4.5" fill="var(--btc)"/>
+<line x1="78.1" y1="251.6" x2="78.1" y2="246.7" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="78.1" cy="249.2" r="4.5" fill="var(--usd)"/>
+<text x="73.1" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<line x1="122.3" y1="239.9" x2="122.3" y2="226.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="122.3" cy="233.3" r="4.5" fill="var(--btc)"/>
+<line x1="132.3" y1="239.8" x2="132.3" y2="228.1" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="132.3" cy="234.1" r="4.5" fill="var(--usd)"/>
+<text x="127.3" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
+<line x1="176.5" y1="226.4" x2="176.5" y2="221.1" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="176.5" cy="223.6" r="4.5" fill="var(--btc)"/>
+<line x1="186.5" y1="244.2" x2="186.5" y2="240.9" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="186.5" cy="242.5" r="4.5" fill="var(--usd)"/>
+<text x="181.5" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<line x1="230.7" y1="223.7" x2="230.7" y2="220.0" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="230.7" cy="221.8" r="4.5" fill="var(--btc)"/>
+<line x1="240.7" y1="236.1" x2="240.7" y2="231.6" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="240.7" cy="233.9" r="4.5" fill="var(--usd)"/>
+<text x="235.7" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
+<line x1="284.9" y1="231.4" x2="284.9" y2="228.9" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="284.9" cy="230.0" r="4.5" fill="var(--btc)"/>
+<line x1="294.9" y1="233.5" x2="294.9" y2="231.0" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="294.9" cy="232.1" r="4.5" fill="var(--usd)"/>
+<text x="289.9" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<line x1="339.1" y1="238.1" x2="339.1" y2="235.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="339.1" cy="236.9" r="4.5" fill="var(--btc)"/>
+<line x1="349.1" y1="239.3" x2="349.1" y2="237.0" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="349.1" cy="238.0" r="4.5" fill="var(--usd)"/>
+<text x="344.1" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
+<line x1="393.3" y1="249.7" x2="393.3" y2="243.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="393.3" cy="246.8" r="4.5" fill="var(--btc)"/>
+<line x1="403.3" y1="239.8" x2="403.3" y2="235.4" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="403.3" cy="237.5" r="4.5" fill="var(--usd)"/>
+<text x="398.3" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<line x1="447.5" y1="222.6" x2="447.5" y2="210.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="447.5" cy="216.2" r="4.5" fill="var(--btc)"/>
+<line x1="457.5" y1="241.4" x2="457.5" y2="237.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="457.5" cy="239.5" r="4.5" fill="var(--usd)"/>
+<text x="452.5" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
+<line x1="501.7" y1="223.9" x2="501.7" y2="212.2" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="501.7" cy="217.3" r="4.5" fill="var(--btc)"/>
+<line x1="511.7" y1="246.6" x2="511.7" y2="245.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="511.7" cy="246.0" r="4.5" fill="var(--usd)"/>
+<text x="506.7" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<line x1="555.9" y1="197.0" x2="555.9" y2="187.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="555.9" cy="192.4" r="4.5" fill="var(--btc)"/>
+<line x1="565.9" y1="247.6" x2="565.9" y2="246.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="565.9" cy="247.0" r="4.5" fill="var(--usd)"/>
+<text x="560.9" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
+<circle cx="22" cy="310" r="5" fill="var(--btc)"/><text x="32" y="315" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">All transactions (the test)</text>
+<circle cx="216" cy="310" r="5" fill="var(--usd)"/><text x="226" y="315" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Excluding data-carrying transactions</text>
+</svg>
+<svg class="narrow" aria-label="Elasticity of fee to value by year, 2017 to 2026 (2026 through December 6). All transactions: 2017 0.08, 2018 0.15, 2019 0.19, 2020 0.20, 2021 0.16, 2022 0.13, 2023 0.09, 2024 0.22, 2025 0.21, 2026 0.32. Excluding data-carrying transactions: 2017 0.08, 2018 0.15, 2019 0.11, 2020 0.15, 2021 0.15, 2022 0.13, 2023 0.13, 2024 0.12, 2025 0.10, 2026 0.09. Every year is below the 0.5 bar." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" width="420" height="330" role="img">
+<line x1="46" y1="270.0" x2="408" y2="270.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="274.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="208.5" x2="408" y2="208.5" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="212.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.25</text>
+<line x1="46" y1="147.0" x2="408" y2="147.0" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="40" y="151.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
+<line x1="46" y1="85.5" x2="408" y2="85.5" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="89.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.75</text>
+<line x1="46" y1="24.0" x2="408" y2="24.0" stroke="var(--line)" stroke-width="2"/>
+<text x="40" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
+<text x="408" y="18.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">1 = fee grows in step with value</text>
+<text x="408" y="141.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">0.5 = the bar set in advance</text>
+<line x1="61.1" y1="252.3" x2="61.1" y2="247.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="61.1" cy="250.0" r="3.5" fill="var(--btc)"/>
+<line x1="67.1" y1="251.6" x2="67.1" y2="246.7" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="67.1" cy="249.2" r="3.5" fill="var(--usd)"/>
+<text x="64.1" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<line x1="97.3" y1="239.9" x2="97.3" y2="226.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="97.3" cy="233.3" r="3.5" fill="var(--btc)"/>
+<line x1="103.3" y1="239.8" x2="103.3" y2="228.1" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="103.3" cy="234.1" r="3.5" fill="var(--usd)"/>
+<line x1="133.5" y1="226.4" x2="133.5" y2="221.1" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="133.5" cy="223.6" r="3.5" fill="var(--btc)"/>
+<line x1="139.5" y1="244.2" x2="139.5" y2="240.9" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="139.5" cy="242.5" r="3.5" fill="var(--usd)"/>
+<text x="136.5" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<line x1="169.7" y1="223.7" x2="169.7" y2="220.0" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="169.7" cy="221.8" r="3.5" fill="var(--btc)"/>
+<line x1="175.7" y1="236.1" x2="175.7" y2="231.6" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="175.7" cy="233.9" r="3.5" fill="var(--usd)"/>
+<line x1="205.9" y1="231.4" x2="205.9" y2="228.9" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="205.9" cy="230.0" r="3.5" fill="var(--btc)"/>
+<line x1="211.9" y1="233.5" x2="211.9" y2="231.0" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="211.9" cy="232.1" r="3.5" fill="var(--usd)"/>
+<text x="208.9" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<line x1="242.1" y1="238.1" x2="242.1" y2="235.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="242.1" cy="236.9" r="3.5" fill="var(--btc)"/>
+<line x1="248.1" y1="239.3" x2="248.1" y2="237.0" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="248.1" cy="238.0" r="3.5" fill="var(--usd)"/>
+<line x1="278.3" y1="249.7" x2="278.3" y2="243.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="278.3" cy="246.8" r="3.5" fill="var(--btc)"/>
+<line x1="284.3" y1="239.8" x2="284.3" y2="235.4" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="284.3" cy="237.5" r="3.5" fill="var(--usd)"/>
+<text x="281.3" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<line x1="314.5" y1="222.6" x2="314.5" y2="210.8" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="314.5" cy="216.2" r="3.5" fill="var(--btc)"/>
+<line x1="320.5" y1="241.4" x2="320.5" y2="237.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="320.5" cy="239.5" r="3.5" fill="var(--usd)"/>
+<line x1="350.7" y1="223.9" x2="350.7" y2="212.2" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="350.7" cy="217.3" r="3.5" fill="var(--btc)"/>
+<line x1="356.7" y1="246.6" x2="356.7" y2="245.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="356.7" cy="246.0" r="3.5" fill="var(--usd)"/>
+<text x="353.7" y="290" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<line x1="386.9" y1="197.0" x2="386.9" y2="187.6" stroke="var(--btc)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="386.9" cy="192.4" r="3.5" fill="var(--btc)"/>
+<line x1="392.9" y1="247.6" x2="392.9" y2="246.3" stroke="var(--usd)" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="392.9" cy="247.0" r="3.5" fill="var(--usd)"/>
+<circle cx="22" cy="310" r="5" fill="var(--btc)"/><text x="32" y="315" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">All transactions (the test)</text>
+<circle cx="22" cy="328" r="5" fill="var(--usd)"/><text x="32" y="333" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Excluding data-carrying transactions</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is one year. Orange counts all transactions, as the test did; blue leaves out transactions matching our data-carrying patterns. 1 would mean fees grow in step with value; 0 would mean a flat fee. Every year sits far below the dashed bar of 0.5 we set in advance. The vertical lines show each estimate’s range; most are too short to see.</p>
+<p class="src">Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026 (<a href="/research/bitcoin-fees-weigh-most-on-small-transactions/data/p008/results008b.json">run of December 14, 2026</a>). Transactions, not people.</p>
+</figure>
+
+
+<h3>Why the fee rises at all: two different answers</h3>
+<p>A fee is space times rate. So a higher-value transaction can pay more for two reasons. It takes more space (more inputs and outputs), or it bids more per byte. Which one matters depends on the question, and the two answers are not in conflict.</p>
+<p><b>In the trend line across transactions</b>, most of the small rise comes from the rate: higher-value transactions bid slightly more per virtual byte. This study does not test why. Averaged over the ten years, the fee rate accounts for about 72% of the elasticity (0.71 to 0.73 as a share). The rate part was the larger one in 8 of 10 years. A fee is exactly space times rate, so the slope of that trend line splits exactly into a size part and a rate part.</p>
+<figure class="fig" id="chart-mechanism">
+<p class="ctitle">Within each year, the rate does most of it</p>
+<p class="csub">Each year’s elasticity split into its size part and its fee-rate part, all transactions, 2017–2026</p>
+<div class="chart"><svg class="wide" aria-label="Each year’s elasticity split into size and fee rate, all transactions (2026 through December 6): 2017 size 0.028, rate 0.054, 2018 size 0.031, rate 0.118, 2019 size 0.020, rate 0.168, 2020 size 0.047, rate 0.150, 2021 size 0.063, rate 0.100, 2022 size 0.069, rate 0.066, 2023 size 0.051, rate 0.043, 2024 size 0.071, rate 0.147, 2025 size 0.049, rate 0.165, 2026 size 0.062, rate 0.254." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<line x1="46" y1="240.0" x2="588" y2="240.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="177.1" x2="588" y2="177.1" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="181.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.1</text>
+<line x1="46" y1="114.3" x2="588" y2="114.3" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="118.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.2</text>
+<line x1="46" y1="51.4" x2="588" y2="51.4" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="55.4" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.3</text>
+<rect x="56.8" y="222.7" width="32.5" height="17.3" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="56.8" y="189.0" width="32.5" height="33.7" fill="var(--btc)"/>
+<text x="73.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<rect x="111.0" y="220.7" width="32.5" height="19.3" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="111.0" y="146.3" width="32.5" height="74.4" fill="var(--btc)"/>
+<text x="127.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
+<rect x="165.2" y="227.3" width="32.5" height="12.7" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="165.2" y="121.5" width="32.5" height="105.8" fill="var(--btc)"/>
+<text x="181.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<rect x="219.4" y="210.8" width="32.5" height="29.2" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="219.4" y="116.8" width="32.5" height="94.0" fill="var(--btc)"/>
+<text x="235.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
+<rect x="273.6" y="200.4" width="32.5" height="39.6" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="273.6" y="137.9" width="32.5" height="62.6" fill="var(--btc)"/>
+<text x="289.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<rect x="327.8" y="196.6" width="32.5" height="43.4" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="327.8" y="155.3" width="32.5" height="41.3" fill="var(--btc)"/>
+<text x="344.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
+<rect x="382.0" y="208.0" width="32.5" height="32.0" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="382.0" y="180.7" width="32.5" height="27.3" fill="var(--btc)"/>
+<text x="398.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<rect x="436.2" y="195.2" width="32.5" height="44.8" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="436.2" y="102.6" width="32.5" height="92.6" fill="var(--btc)"/>
+<text x="452.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
+<rect x="490.4" y="209.0" width="32.5" height="31.0" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="490.4" y="105.4" width="32.5" height="103.6" fill="var(--btc)"/>
+<text x="506.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<rect x="544.6" y="201.2" width="32.5" height="38.8" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="544.6" y="41.6" width="32.5" height="159.6" fill="var(--btc)"/>
+<text x="560.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
+<rect x="16" y="272" width="12" height="12" fill="var(--btc)"/><text x="34" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Fee rate (pay more per byte)</text>
+<rect x="230" y="272" width="12" height="12" fill="var(--ink)" fill-opacity="0.55"/><text x="248" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Size (take more space)</text>
+</svg>
+<svg class="narrow" aria-label="Each year’s elasticity split into size and fee rate, all transactions (2026 through December 6): 2017 size 0.028, rate 0.054, 2018 size 0.031, rate 0.118, 2019 size 0.020, rate 0.168, 2020 size 0.047, rate 0.150, 2021 size 0.063, rate 0.100, 2022 size 0.069, rate 0.066, 2023 size 0.051, rate 0.043, 2024 size 0.071, rate 0.147, 2025 size 0.049, rate 0.165, 2026 size 0.062, rate 0.254." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img">
+<line x1="46" y1="240.0" x2="408" y2="240.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="177.1" x2="408" y2="177.1" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="181.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.1</text>
+<line x1="46" y1="114.3" x2="408" y2="114.3" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="118.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.2</text>
+<line x1="46" y1="51.4" x2="408" y2="51.4" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="55.4" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.3</text>
+<rect x="53.2" y="222.7" width="21.7" height="17.3" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="53.2" y="189.0" width="21.7" height="33.7" fill="var(--btc)"/>
+<text x="64.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<rect x="89.4" y="220.7" width="21.7" height="19.3" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="89.4" y="146.3" width="21.7" height="74.4" fill="var(--btc)"/>
+<rect x="125.6" y="227.3" width="21.7" height="12.7" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="125.6" y="121.5" width="21.7" height="105.8" fill="var(--btc)"/>
+<text x="136.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<rect x="161.8" y="210.8" width="21.7" height="29.2" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="161.8" y="116.8" width="21.7" height="94.0" fill="var(--btc)"/>
+<rect x="198.0" y="200.4" width="21.7" height="39.6" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="198.0" y="137.9" width="21.7" height="62.6" fill="var(--btc)"/>
+<text x="208.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<rect x="234.2" y="196.6" width="21.7" height="43.4" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="234.2" y="155.3" width="21.7" height="41.3" fill="var(--btc)"/>
+<rect x="270.4" y="208.0" width="21.7" height="32.0" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="270.4" y="180.7" width="21.7" height="27.3" fill="var(--btc)"/>
+<text x="281.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<rect x="306.6" y="195.2" width="21.7" height="44.8" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="306.6" y="102.6" width="21.7" height="92.6" fill="var(--btc)"/>
+<rect x="342.8" y="209.0" width="21.7" height="31.0" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="342.8" y="105.4" width="21.7" height="103.6" fill="var(--btc)"/>
+<text x="353.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<rect x="379.0" y="201.2" width="21.7" height="38.8" fill="var(--ink)" fill-opacity="0.55"/>
+<rect x="379.0" y="41.6" width="21.7" height="159.6" fill="var(--btc)"/>
+<rect x="16" y="272" width="12" height="12" fill="var(--btc)"/><text x="34" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Fee rate (pay more per byte)</text>
+<rect x="16" y="290" width="12" height="12" fill="var(--ink)" fill-opacity="0.55"/><text x="34" y="301" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Size (take more space)</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each bar is one year’s elasticity from the chart above (orange dots). The grey part is how much of it comes from higher-value transactions being bigger; the orange part from their bidding more per byte. The two parts add up exactly to the bar.</p>
+<p class="src">Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026 (<a href="/research/bitcoin-fees-weigh-most-on-small-transactions/data/p008/results008b.json">run of December 14, 2026</a>). Transactions, not people.</p>
+</figure>
+
+<p><b>Between large and small transactions on average</b>, the answer flips. Leave out data-carrying transactions and average the ten years equally (on a logarithmic scale). The average transaction of $10,000 or more took about 4.0 times as much space and paid about 5.7 times the fee of the average transaction under $100. Counting all transactions, the figures are 3.8 and 6.7 times. The size difference was about 80% of the fee difference (0.79 to 0.82 as a share). This is a comparison, not an exact breakdown. Size and rate vary together inside each group, so the rest of the gap cannot be read as the fee rate’s share.</p>
+<p>The two results answer different questions, so they do not conflict. One describes how the fee moves with value across transactions; the other compares the average large transaction with the average small one. We have not tested what makes them differ.</p>
+
+<h3>Who is in the “small” group</h3>
+<p>Since 2023, a large part of Bitcoin’s traffic has been transactions that match data-carrying patterns. One is an OP_RETURN output, used for tokens and other data. The other is an <dfn>inscription</dfn> pattern, a way of storing pictures or text. Most of them move tiny amounts, so they land in the under-$100 group. Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026. Leave data-carrying transactions out of both the small group and the total. Then the share from 2023 to 2026 stayed between 23.5% and 26.7%.</p>
+<figure class="fig" id="chart-composition">
+<p class="ctitle">Data-carrying traffic swells the small group</p>
+<p class="csub">Transactions under $100 as a share of all transactions, counting everything and excluding data-carrying transactions, 2017–2026</p>
+<div class="chart"><svg class="wide" aria-label="Transactions under $100 as a share of all transactions, 2017 to 2026 (2026 through December 6). Counting everything: 2017 31%, 2018 30%, 2019 38%, 2020 27%, 2021 17%, 2022 24%, 2023 30%, 2024 46%, 2025 38%, 2026 57%. Excluding data-carrying transactions: 2017 31%, 2018 27%, 2019 27%, 2020 23%, 2021 17%, 2022 23%, 2023 27%, 2024 24%, 2025 25%, 2026 26%." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<line x1="46" y1="240.0" x2="588" y2="240.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0%</text>
+<line x1="46" y1="166.7" x2="588" y2="166.7" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="170.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">20%</text>
+<line x1="46" y1="93.3" x2="588" y2="93.3" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="97.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">40%</text>
+<line x1="46" y1="20.0" x2="588" y2="20.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="24.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">60%</text>
+<polygon points="73.1,126.3 127.3,131.0 181.5,101.7 235.7,141.1 289.9,176.4 344.1,153.6 398.3,130.7 452.5,72.9 506.7,101.2 560.9,31.8 560.9,145.0 506.7,149.5 452.5,153.8 398.3,142.0 344.1,154.0 289.9,177.5 235.7,154.2 181.5,139.7 127.3,142.6 73.1,127.9" fill="var(--btc)" fill-opacity="0.12"/>
+<polyline points="73.1,126.3 127.3,131.0 181.5,101.7 235.7,141.1 289.9,176.4 344.1,153.6 398.3,130.7 452.5,72.9 506.7,101.2 560.9,31.8" fill="none" stroke="var(--btc)" stroke-width="3"/>
+<circle cx="73.1" cy="126.3" r="3.5" fill="var(--btc)"/>
+<circle cx="127.3" cy="131.0" r="3.5" fill="var(--btc)"/>
+<circle cx="181.5" cy="101.7" r="3.5" fill="var(--btc)"/>
+<circle cx="235.7" cy="141.1" r="3.5" fill="var(--btc)"/>
+<circle cx="289.9" cy="176.4" r="3.5" fill="var(--btc)"/>
+<circle cx="344.1" cy="153.6" r="3.5" fill="var(--btc)"/>
+<circle cx="398.3" cy="130.7" r="3.5" fill="var(--btc)"/>
+<circle cx="452.5" cy="72.9" r="3.5" fill="var(--btc)"/>
+<circle cx="506.7" cy="101.2" r="3.5" fill="var(--btc)"/>
+<circle cx="560.9" cy="31.8" r="3.5" fill="var(--btc)"/>
+<polyline points="73.1,127.9 127.3,142.6 181.5,139.7 235.7,154.2 289.9,177.5 344.1,154.0 398.3,142.0 452.5,153.8 506.7,149.5 560.9,145.0" fill="none" stroke="var(--usd)" stroke-width="3"/>
+<circle cx="73.1" cy="127.9" r="3.5" fill="var(--usd)"/>
+<circle cx="127.3" cy="142.6" r="3.5" fill="var(--usd)"/>
+<circle cx="181.5" cy="139.7" r="3.5" fill="var(--usd)"/>
+<circle cx="235.7" cy="154.2" r="3.5" fill="var(--usd)"/>
+<circle cx="289.9" cy="177.5" r="3.5" fill="var(--usd)"/>
+<circle cx="344.1" cy="154.0" r="3.5" fill="var(--usd)"/>
+<circle cx="398.3" cy="142.0" r="3.5" fill="var(--usd)"/>
+<circle cx="452.5" cy="153.8" r="3.5" fill="var(--usd)"/>
+<circle cx="506.7" cy="149.5" r="3.5" fill="var(--usd)"/>
+<circle cx="560.9" cy="145.0" r="3.5" fill="var(--usd)"/>
+<text x="73.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<text x="127.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
+<text x="181.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<text x="235.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
+<text x="289.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<text x="344.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
+<text x="398.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<text x="452.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
+<text x="506.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<text x="560.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
+<line x1="16" y1="278" x2="30" y2="278" stroke="var(--btc)" stroke-width="3"/><text x="36" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Counting everything</text>
+<line x1="200" y1="278" x2="214" y2="278" stroke="var(--usd)" stroke-width="3"/><text x="220" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Excluding data-carrying transactions</text>
+</svg>
+<svg class="narrow" aria-label="Transactions under $100 as a share of all transactions, 2017 to 2026 (2026 through December 6). Counting everything: 2017 31%, 2018 30%, 2019 38%, 2020 27%, 2021 17%, 2022 24%, 2023 30%, 2024 46%, 2025 38%, 2026 57%. Excluding data-carrying transactions: 2017 31%, 2018 27%, 2019 27%, 2020 23%, 2021 17%, 2022 23%, 2023 27%, 2024 24%, 2025 25%, 2026 26%." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img">
+<line x1="46" y1="240.0" x2="408" y2="240.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0%</text>
+<line x1="46" y1="166.7" x2="408" y2="166.7" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="170.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">20%</text>
+<line x1="46" y1="93.3" x2="408" y2="93.3" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="97.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">40%</text>
+<line x1="46" y1="20.0" x2="408" y2="20.0" stroke="var(--line)" stroke-width="1"/>
+<text x="40" y="24.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">60%</text>
+<polygon points="64.1,126.3 100.3,131.0 136.5,101.7 172.7,141.1 208.9,176.4 245.1,153.6 281.3,130.7 317.5,72.9 353.7,101.2 389.9,31.8 389.9,145.0 353.7,149.5 317.5,153.8 281.3,142.0 245.1,154.0 208.9,177.5 172.7,154.2 136.5,139.7 100.3,142.6 64.1,127.9" fill="var(--btc)" fill-opacity="0.12"/>
+<polyline points="64.1,126.3 100.3,131.0 136.5,101.7 172.7,141.1 208.9,176.4 245.1,153.6 281.3,130.7 317.5,72.9 353.7,101.2 389.9,31.8" fill="none" stroke="var(--btc)" stroke-width="3"/>
+<circle cx="64.1" cy="126.3" r="3.5" fill="var(--btc)"/>
+<circle cx="100.3" cy="131.0" r="3.5" fill="var(--btc)"/>
+<circle cx="136.5" cy="101.7" r="3.5" fill="var(--btc)"/>
+<circle cx="172.7" cy="141.1" r="3.5" fill="var(--btc)"/>
+<circle cx="208.9" cy="176.4" r="3.5" fill="var(--btc)"/>
+<circle cx="245.1" cy="153.6" r="3.5" fill="var(--btc)"/>
+<circle cx="281.3" cy="130.7" r="3.5" fill="var(--btc)"/>
+<circle cx="317.5" cy="72.9" r="3.5" fill="var(--btc)"/>
+<circle cx="353.7" cy="101.2" r="3.5" fill="var(--btc)"/>
+<circle cx="389.9" cy="31.8" r="3.5" fill="var(--btc)"/>
+<polyline points="64.1,127.9 100.3,142.6 136.5,139.7 172.7,154.2 208.9,177.5 245.1,154.0 281.3,142.0 317.5,153.8 353.7,149.5 389.9,145.0" fill="none" stroke="var(--usd)" stroke-width="3"/>
+<circle cx="64.1" cy="127.9" r="3.5" fill="var(--usd)"/>
+<circle cx="100.3" cy="142.6" r="3.5" fill="var(--usd)"/>
+<circle cx="136.5" cy="139.7" r="3.5" fill="var(--usd)"/>
+<circle cx="172.7" cy="154.2" r="3.5" fill="var(--usd)"/>
+<circle cx="208.9" cy="177.5" r="3.5" fill="var(--usd)"/>
+<circle cx="245.1" cy="154.0" r="3.5" fill="var(--usd)"/>
+<circle cx="281.3" cy="142.0" r="3.5" fill="var(--usd)"/>
+<circle cx="317.5" cy="153.8" r="3.5" fill="var(--usd)"/>
+<circle cx="353.7" cy="149.5" r="3.5" fill="var(--usd)"/>
+<circle cx="389.9" cy="145.0" r="3.5" fill="var(--usd)"/>
+<text x="64.1" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2017</text>
+<text x="136.5" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2019</text>
+<text x="208.9" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2021</text>
+<text x="281.3" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2023</text>
+<text x="353.7" y="260" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2025</text>
+<line x1="16" y1="278" x2="30" y2="278" stroke="var(--btc)" stroke-width="3"/><text x="36" y="283" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Counting everything</text>
+<line x1="16" y1="296" x2="30" y2="296" stroke="var(--usd)" stroke-width="3"/><text x="36" y="301" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Excluding data-carrying transactions</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> orange counts every transaction; blue leaves out transactions with data patterns from both the small group and the total. The shaded gap is how much the picture depends on that choice. It is not the share of all transactions that carry data, because the two lines have different totals.</p>
+<p class="src">Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026 (<a href="/research/bitcoin-fees-weigh-most-on-small-transactions/data/p008/results008b.json">run of December 14, 2026</a>). Transactions, not people.</p>
+</figure>
+
+<p>We tested whether that choice changes the picture by at least 10 percentage points in each year from 2024. It did: by 22.1 points in 2024, 13.2 in 2025 and 30.9 in 2026. So for 2023 to 2026 we treat the series without data-carrying transactions as the main measure of small transactions. We show the full count beside it. Leaving them out is a classification, not proof that the rest are payments. Some transactions that look plain are part of the same data-writing activity.</p>
+
+<h3>2026: the highest of the ten years, and why to read it carefully</h3>
+<p>The 2026 elasticity, 0.32, is the highest of the ten years tested, though still well below the 0.5 bar. Two facts frame it. First, fees were near their floor. In 70% of 2026’s blocks the typical fee rate was 1 sat per virtual byte or less, against 3% in 2024. Second, the high figure belongs to the full count. Leave data-carrying transactions out and it is 0.09, close to 2017’s. Both are context, not a tested cause. Details are in <a href="#p1-technical-summary">the methods</a>.</p>
+
+<h2>Part 2 · Does small-value activity come back after a fee surge?</h2>
+<p>The second test follows small transactions through the two largest recent fee surges, on every transaction from January 2015 to December 13, 2026 outside a 1-in-100 sample kept for exploring.</p>
+<h3>What happens after a surge</h3>
+<p>Part 1 explains why a jump in demand for block space weighs most on small amounts. That explains the cost pressure, not who stopped transacting or why. It is also well established that fees rise with congestion, and <a href="https://www.hec.ca/finance/Fichier/Ohara2017.pdf">Easley, O'Hara and Basu</a> modelled how users then choose between paying more, waiting and leaving. The open question is what happens afterwards. Economists call it hysteresis when a temporary shock leaves a lasting mark. This study asks a narrower question: was the activity it counts still below its earlier path in one window about a year later? That is consistent with hysteresis but cannot show it, because it measures one window, not an unbroken gap, and it cannot say which users stopped or why.</p>
+<p>Part 2 counts transactions shaped like simple payments and values each by its smallest output, converted to 2024 dollars (adjusted for US consumer prices). That output may be change rather than money paid to someone, so a large transfer with small change counts as small. This is a measure of activity, never proof that fewer people paid for things; the exact rules are in "Methods and full results".</p>
+
+<figure class="fig" id="chart-annual">
+<p class="ctitle">Small transactions per year</p>
+<p class="csub">Payment-shaped transactions with a smallest output under $20 in 2024 dollars (adjusted for US consumer prices), weeks starting January through November of each year, in millions</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" width="600" height="266" role="img">
+<line x1="36" x2="590" y1="226.0" y2="226.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="30" y="230.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0M</text>
+<line x1="36" x2="590" y1="176.0" y2="176.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="30" y="180.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10M</text>
+<line x1="36" x2="590" y1="126.0" y2="126.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="30" y="130.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20M</text>
+<line x1="36" x2="590" y1="76.0" y2="76.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="30" y="80.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30M</text>
+<line x1="36" x2="590" y1="26.0" y2="26.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="30" y="30.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40M</text>
+<rect x="43.8" y="135.2" width="30.5" height="90.8" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="59.1" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2015</text>
+<rect x="90.0" y="58.7" width="30.5" height="167.3" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="128.3" y="26" width="46.2" height="200" fill="currentColor" fill-opacity="0.12"/>
+<rect x="136.2" y="72.3" width="30.5" height="153.7" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="151.4" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2017</text>
+<rect x="182.3" y="132.5" width="30.5" height="93.5" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="228.5" y="107.0" width="30.5" height="119.0" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="243.8" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2019</text>
+<rect x="266.8" y="26" width="46.2" height="200" fill="currentColor" fill-opacity="0.12"/>
+<rect x="274.7" y="114.1" width="30.5" height="111.9" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="313.0" y="26" width="46.2" height="200" fill="currentColor" fill-opacity="0.12"/>
+<rect x="320.8" y="163.2" width="30.5" height="62.8" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="336.1" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021</text>
+<rect x="367.0" y="135.5" width="30.5" height="90.5" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="405.3" y="26" width="46.2" height="200" fill="currentColor" fill-opacity="0.12"/>
+<rect x="413.2" y="111.0" width="30.5" height="115.0" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="428.4" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2023</text>
+<rect x="451.5" y="26" width="46.2" height="200" fill="currentColor" fill-opacity="0.12"/>
+<rect x="459.3" y="142.4" width="30.5" height="83.6" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="505.5" y="133.1" width="30.5" height="92.9" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="520.8" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2025</text>
+<rect x="551.7" y="130.6" width="30.5" height="95.4" rx="2" fill="var(--c0, #c2571a)"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 304" width="420" height="304" role="img">
+<line x1="41" x2="409" y1="258.0" y2="258.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="35" y="262.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0M</text>
+<line x1="41" x2="409" y1="200.8" y2="200.8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="35" y="204.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10M</text>
+<line x1="41" x2="409" y1="143.5" y2="143.5" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="35" y="147.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20M</text>
+<line x1="41" x2="409" y1="86.2" y2="86.2" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="35" y="90.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30M</text>
+<line x1="41" x2="409" y1="29.0" y2="29.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="35" y="33.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">40M</text>
+<rect x="46.2" y="154.1" width="20.2" height="103.9" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="56.3" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2015</text>
+<rect x="76.9" y="66.5" width="20.2" height="191.5" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="102.3" y="29" width="30.7" height="229" fill="currentColor" fill-opacity="0.12"/>
+<rect x="107.5" y="82.0" width="20.2" height="176.0" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="117.7" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<rect x="138.2" y="150.9" width="20.2" height="107.1" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="168.9" y="121.7" width="20.2" height="136.3" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="179.0" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<rect x="194.3" y="29" width="30.7" height="229" fill="currentColor" fill-opacity="0.12"/>
+<rect x="199.5" y="129.8" width="20.2" height="128.2" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="225.0" y="29" width="30.7" height="229" fill="currentColor" fill-opacity="0.12"/>
+<rect x="230.2" y="186.1" width="20.2" height="71.9" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="240.3" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<rect x="260.9" y="154.3" width="20.2" height="103.7" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="286.3" y="29" width="30.7" height="229" fill="currentColor" fill-opacity="0.12"/>
+<rect x="291.5" y="126.3" width="20.2" height="131.7" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="301.7" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<rect x="317.0" y="29" width="30.7" height="229" fill="currentColor" fill-opacity="0.12"/>
+<rect x="322.2" y="162.3" width="20.2" height="95.7" rx="2" fill="var(--c0, #c2571a)"/>
+<rect x="352.9" y="151.6" width="20.2" height="106.4" rx="2" fill="var(--c0, #c2571a)"/>
+<text x="363.0" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<rect x="383.5" y="148.7" width="20.2" height="109.3" rx="2" fill="var(--c0, #c2571a)"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column counts one year's small transactions over the whole weeks (Monday to Sunday) that start from January through November, the same rule every year, so years compare like for like; these are not full-year totals, and the exact week ranges are in the table. Shaded years contain one of the four surges we named in advance (2017–18, 2020–21, July 2022, 2023–24). The count peaked in 2016, with 2017 second, and has been lower in every year since, but a yearly total cannot say whether that is a surge's lasting mark or a long trend, which is what the comparisons below are for.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Weeks counted (Monday to Sunday)</th><th>Under $20 (primary)</th><th>Broad</th><th>Strict</th><th>Taproot-key excluded</th></tr></thead><tbody><tr><td>2015</td><td>48 weeks, Jan 5 to Dec 6</td><td>18,154,989</td><td>18,338,346</td><td>17,921,262</td><td>18,154,989</td></tr><tr><td>2016</td><td>48 weeks, Jan 4 to Dec 4</td><td>33,457,576</td><td>34,173,065</td><td>33,361,290</td><td>33,457,576</td></tr><tr><td>2017</td><td>48 weeks, Jan 2 to Dec 3</td><td>30,748,684</td><td>31,613,092</td><td>30,043,543</td><td>30,748,684</td></tr><tr><td>2018</td><td>48 weeks, Jan 1 to Dec 2</td><td>18,703,947</td><td>21,944,803</td><td>17,827,870</td><td>18,703,947</td></tr><tr><td>2019</td><td>47 weeks, Jan 7 to Dec 1</td><td>23,801,137</td><td>38,490,203</td><td>23,489,341</td><td>23,801,137</td></tr><tr><td>2020</td><td>48 weeks, Jan 6 to Dec 6</td><td>22,389,774</td><td>27,289,953</td><td>21,937,912</td><td>22,389,774</td></tr><tr><td>2021</td><td>48 weeks, Jan 4 to Dec 5</td><td>12,564,359</td><td>13,442,792</td><td>11,899,727</td><td>12,563,877</td></tr><tr><td>2022</td><td>48 weeks, Jan 3 to Dec 4</td><td>18,109,217</td><td>18,360,105</td><td>17,230,407</td><td>17,849,598</td></tr><tr><td>2023</td><td>48 weeks, Jan 2 to Dec 3</td><td>22,998,654</td><td>23,184,391</td><td>22,037,052</td><td>18,558,468</td></tr><tr><td>2024</td><td>48 weeks, Jan 1 to Dec 1</td><td>16,713,207</td><td>47,516,149</td><td>14,673,837</td><td>10,731,127</td></tr><tr><td>2025</td><td>47 weeks, Jan 6 to Nov 30</td><td>18,586,551</td><td>27,396,322</td><td>15,649,666</td><td>14,310,368</td></tr><tr><td>2026</td><td>48 weeks, Jan 5 to Dec 6</td><td>19,088,033</td><td>78,345,029</td><td>16,514,547</td><td>16,484,881</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h3>Two ways of asking "did it come back?"</h3>
+<p>Before computing any final result we fixed, from a 1-in-100 sample of transactions, the surges and two ways of measuring the gap in weeks 49 to 56 after each one ended. The first asks where small transactions would have been if their two-year trend before the surge had simply continued. That is their <dfn>expected path</dfn>. That trend may not have continued anyway, which is its weakness. The second compares the change in small transactions with the change in transactions of $1,000 or more over the same weeks. That allows for shifts that moved both. Large transactions are a moving reference, not a group the surge left untouched (they moved against their own trend too; see Methods and full results). So this comparison measures a change in the ratio, not in small counts alone. We set a 10% shortfall in advance as the smallest that matters economically. Two surges were tested: 2020–21, the main test, and 2023–24.</p>
+
+<figure class="fig" id="chart-gaps">
+<p class="ctitle">Under-$20 transactions ran below both benchmarks</p>
+<p class="csub">Transactions under $20 a year after each surge ended, against their own trend and against transactions of $1,000 or more; dashed line at a 10% shortfall</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 334" width="600" height="334" role="img">
+<text x="16" y="26" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Mid-2020 surge (2020-07): shortfall</text>
+<line x1="16.0" x2="16.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="128.0" x2="128.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="240.0" x2="240.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="464.0" x2="464.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="576.0" x2="576.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="314.7" x2="314.7" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Own trend:</tspan> −28.7% (−43.9% to −9.6%)</text>
+<line x1="188.2" x2="316.1" y1="78" y2="78" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="244.8" cy="78" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="112" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Vs $1,000+:</tspan> −16.1% (−24.5% to −8.6%)</text>
+<line x1="260.6" x2="319.8" y1="134" y2="134" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="291.8" cy="134" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="172" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Late-2023 surge (2023-24): material shortfall</text>
+<line x1="16.0" x2="16.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="128.0" x2="128.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="240.0" x2="240.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="352.0" x2="352.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="464.0" x2="464.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="576.0" x2="576.0" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="314.7" x2="314.7" y1="186" y2="298" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="202" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Own trend:</tspan> −41.2% (−61.8% to −14.7%)</text>
+<line x1="121.4" x2="297.0" y1="224" y2="224" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="198.1" cy="224" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="258" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Vs $1,000+:</tspan> −15.8% (−20.6% to −10.6%)</text>
+<line x1="275.1" x2="312.5" y1="280" y2="280" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="292.9" cy="280" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16.0" y="318" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−90%</text>
+<text x="128.0" y="318" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−60%</text>
+<text x="240.0" y="318" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−30%</text>
+<text x="352.0" y="318" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<text x="464.0" y="318" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+30%</text>
+<text x="576.0" y="318" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+60%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 381" width="420" height="381" role="img">
+<text x="16" y="29" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Mid-2020 surge (2020-07): shortfall</text>
+<line x1="16.0" x2="16.0" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="91.4" x2="91.4" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="166.8" x2="166.8" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="242.2" x2="242.2" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="317.6" x2="317.6" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="393.0" x2="393.0" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="217.1" x2="217.1" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="63" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Own trend:</tspan> −28.7% (−43.9% to −9.6%)</text>
+<line x1="132.0" x2="218.0" y1="88" y2="88" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="170.0" cy="88" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="127" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Vs $1,000+:</tspan> −16.1% (−24.5% to −8.6%)</text>
+<line x1="180.7" x2="220.5" y1="152" y2="152" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="201.7" cy="152" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="196" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Late-2023 surge (2023-24): material shortfall</text>
+<line x1="16.0" x2="16.0" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="91.4" x2="91.4" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="166.8" x2="166.8" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="242.2" x2="242.2" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="317.6" x2="317.6" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="393.0" x2="393.0" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="217.1" x2="217.1" y1="212" y2="340" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="230" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Own trend:</tspan> −41.2% (−61.8% to −14.7%)</text>
+<line x1="87.0" x2="205.2" y1="255" y2="255" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="138.6" cy="255" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="294" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Vs $1,000+:</tspan> −15.8% (−20.6% to −10.6%)</text>
+<line x1="190.5" x2="215.6" y1="319" y2="319" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="202.4" cy="319" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16.0" y="363" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−90%</text>
+<text x="91.4" y="363" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−60%</text>
+<text x="166.8" y="363" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−30%</text>
+<text x="242.2" y="363" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<text x="317.6" y="363" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+30%</text>
+<text x="393.0" y="363" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+60%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> there are two kinds of rows. On the trend rows, below 0 means fewer small transactions than their expected path. On the ratio rows, below 0 means the count of small transactions fell relative to large ones since before the surge; small counts need not have fallen if large ones rose faster. The line through each dot is a 95% interval: a model-based range of values consistent with the data. Only the two tested surges are drawn.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Surge</th><th>Role</th><th>Against own trend</th><th>Against $1,000+</th><th>Result</th></tr></thead><tbody><tr><td>2020-07</td><td>Tested (main)</td><td>−29% (−43.9% to −9.6%)</td><td>−16% (−24.5% to −8.6%)</td><td>shortfall</td></tr><tr><td>2023-24</td><td>Tested (second)</td><td>−41% (−61.8% to −14.7%)</td><td>−16% (−20.6% to −10.6%)</td><td>material shortfall</td></tr><tr><td>2017-18</td><td>Reported only</td><td>−82% (−86.0% to −76.6%)</td><td>−51% (−55.6% to −45.9%)</td><td>reported only</td></tr><tr><td>2022-07</td><td>Reported only</td><td>+38% (−21.9% to +171.0%)</td><td>+16% (+9.8% to +22.9%)</td><td>reported only</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h3>What the comparisons found</h3>
+<p>After the 2020–21 surge, small transactions ran 29% below their expected path (range −43.9% to −9.6%) and the small-to-large ratio fell 16% (range −24.5% to −8.6%). Both ranges stay below zero, but neither lies wholly beyond the 10% line. So the evidence supports a shortfall, but not one we can call material under the rule set in advance. After the 2023–24 surge the gaps were 41% (range −61.8% to −14.7%) and 16% (range −20.6% to −10.6%), both wholly beyond it. The line between the two labels is fine in both cases. With a shorter trend window both trend comparisons become inconclusive. So the trend result leans on how far back the trend is drawn (details in Methods and full results). These are gaps in one window about a year later, not evidence of a permanent or continuous decline.</p>
+<p>Two other surges were reported but not tested; their estimates are in Methods and full results. After 2017–18 the dollar gaps were far larger. After the two-week spike of July 2022 the large-transaction count shows a possible break, so that episode says little either way.</p>
+
+<h3>The price check</h3>
+<p>Valuing transactions in dollars has a side effect. When bitcoin's price rises, the same amount of bitcoin is worth more dollars. An unchanged transaction can then move out of the under-$20 group, and another into the $1,000-or-more group, without anything about either changing. That pushes the dollar ratio down even if nobody changed what they send. A dollar count can change for reasons other than a change in use. And the price did rise. Bitcoin's average was about 2.7 times higher a year after the 2020–21 surge than in the 13 weeks before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370). So we set a check in advance. It counts transactions in fixed bitcoin amounts, measured in sats (one sat is one hundred-millionth of a bitcoin), with a small and a large band that no price move can reshuffle. The bands and what $20 and $1,000 were worth in sats are in Methods and full results.</p>
+<p>The check we set in advance is the ratio of small to large fixed-amount counts. It moved the other way. Small fixed amounts grew +144% relative to large ones after 2020–21 and +107% after 2023–24, both ranges wholly above zero. Our analysis code also compared the small fixed-amount count with its own trend. Our written plan did not describe that, so we report it as an additional comparison. For 2023–24 it was +56%, wholly above zero. For 2020–21 its range (−16% (−48.3% to +29.5%)) is too wide to tell whether that count was above or below its trend.</p>
+<p>This does not mean small payments recovered. The dollar and fixed-amount bands pick out different groups of transactions. A gain relative to large transactions is not a recovery in absolute terms. A fixed bitcoin amount does not keep a fixed purchasing power. No shortfall detected is not the same as no shortfall.</p>
+
+<figure class="fig" id="chart-price">
+<p class="ctitle">Dollar bands and fixed-sat bands give different answers</p>
+<p class="csub">The same two surges, measured in 2024 dollars and in fixed bitcoin amounts (each row is labelled; the preset ratio is the check set in advance, the added trend fit an additional comparison)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 558" width="600" height="558" role="img">
+<text x="16" y="26" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Mid-2020 surge (2020-07)</text>
+<line x1="35.3" x2="35.3" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="151.2" x2="151.2" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="267.0" x2="267.0" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="382.9" x2="382.9" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="498.8" x2="498.8" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="131.9" x2="131.9" y1="40" y2="264" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Dollars, own trend:</tspan> −28.7% (−43.9% to −9.6%)</text>
+<line x1="66.5" x2="132.6" y1="78" y2="78" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="95.7" cy="78" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="112" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, added trend:</tspan> −16.1% (−48.3% to +29.5%)</text>
+<line x1="57.9" x2="208.1" y1="134" y2="134" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="120.1" cy="134" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="168" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Dollars, vs large:</tspan> −16.1% (−24.5% to −8.6%)</text>
+<line x1="103.9" x2="134.5" y1="190" y2="190" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="120.1" cy="190" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="224" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, preset ratio:</tspan> +144.5% (+96.1% to +204.9%)</text>
+<line x1="336.8" x2="546.8" y1="246" y2="246" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="430.2" cy="246" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="284" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Late-2023 surge (2023-24)</text>
+<line x1="35.3" x2="35.3" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="151.2" x2="151.2" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="267.0" x2="267.0" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="382.9" x2="382.9" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="498.8" x2="498.8" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="131.9" x2="131.9" y1="298" y2="522" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="314" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Dollars, own trend:</tspan> −41.2% (−61.8% to −14.7%)</text>
+<line x1="31.9" x2="122.7" y1="336" y2="336" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="71.5" cy="336" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="370" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, added trend:</tspan> +56.2% (+0.9% to +146.1%)</text>
+<line x1="152.9" x2="433.4" y1="392" y2="392" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="259.7" cy="392" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="426" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Dollars, vs large:</tspan> −15.8% (−20.6% to −10.6%)</text>
+<line x1="111.4" x2="130.8" y1="448" y2="448" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="120.6" cy="448" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="482" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, preset ratio:</tspan> +106.6% (+92.4% to +121.4%)</text>
+<line x1="329.6" x2="385.7" y1="504" y2="504" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="357.0" cy="504" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="35.3" y="542" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−60%</text>
+<text x="151.2" y="542" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<text x="267.0" y="542" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+60%</text>
+<text x="382.9" y="542" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+120%</text>
+<text x="498.8" y="542" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+180%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 637" width="420" height="637" role="img">
+<text x="16" y="29" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Mid-2020 surge (2020-07)</text>
+<line x1="29.0" x2="29.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="107.0" x2="107.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="185.0" x2="185.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="263.0" x2="263.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="341.0" x2="341.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="94.0" x2="94.0" y1="45" y2="301" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="63" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Dollars, own trend:</tspan> −28.7% (−43.9% to −9.6%)</text>
+<line x1="50.0" x2="94.5" y1="88" y2="88" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="69.7" cy="88" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="127" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, added trend:</tspan> −16.1% (−48.3% to +29.5%)</text>
+<line x1="44.2" x2="145.3" y1="152" y2="152" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="86.1" cy="152" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="191" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Dollars, vs large:</tspan> −16.1% (−24.5% to −8.6%)</text>
+<line x1="75.2" x2="95.8" y1="216" y2="216" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="86.1" cy="216" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="255" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Fixed sats, preset ratio:</tspan> +144.5% (+96.1% to +204.9%)</text>
+<line x1="232.0" x2="373.4" y1="280" y2="280" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="294.8" cy="280" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="324" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Late-2023 surge (2023-24)</text>
+<line x1="29.0" x2="29.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="107.0" x2="107.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="185.0" x2="185.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="263.0" x2="263.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="341.0" x2="341.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="94.0" x2="94.0" y1="340" y2="596" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="358" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Dollars, own trend:</tspan> −41.2% (−61.8% to −14.7%)</text>
+<line x1="26.7" x2="87.8" y1="383" y2="383" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="53.4" cy="383" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="422" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Fixed sats, added trend:</tspan> +56.2% (+0.9% to +146.1%)</text>
+<line x1="108.1" x2="297.0" y1="447" y2="447" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="180.1" cy="447" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16" y="486" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Dollars, vs large:</tspan> −15.8% (−20.6% to −10.6%)</text>
+<line x1="80.2" x2="93.3" y1="511" y2="511" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="86.4" cy="511" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="550" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor"><tspan font-weight="650">Fixed sats, preset ratio:</tspan> +106.6% (+92.4% to +121.4%)</text>
+<line x1="227.1" x2="264.9" y1="575" y2="575" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="245.6" cy="575" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="29.0" y="619" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−60%</text>
+<text x="107.0" y="619" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<text x="185.0" y="619" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+60%</text>
+<text x="263.0" y="619" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+120%</text>
+<text x="341.0" y="619" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+180%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> rows labelled in dollars repeat the dollar comparisons; rows labelled in fixed sats count transactions by fixed bitcoin amounts instead. Lines are 95% intervals. The dashed 10% shortfall line decides only the dollar test; it does not apply to the fixed-amount rows.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Surge</th><th>Measure</th><th>Own trend</th><th>Small vs large</th><th>Label the decision rule would give (hypothetical for fixed sats)</th></tr></thead><tbody><tr><td>2020-07</td><td>2024 dollars (test)</td><td>−29% (−43.9% to −9.6%)</td><td>−16% (−24.5% to −8.6%)</td><td>shortfall</td></tr><tr><td>2020-07</td><td>Fixed sats (check)</td><td>−16% (−48.3% to +29.5%)</td><td>+144% (+96.1% to +204.9%)</td><td>no shortfall detected</td></tr><tr><td>2023-24</td><td>2024 dollars (test)</td><td>−41% (−61.8% to −14.7%)</td><td>−16% (−20.6% to −10.6%)</td><td>material shortfall</td></tr><tr><td>2023-24</td><td>Fixed sats (check)</td><td>+56% (+0.9% to +146.1%)</td><td>+107% (+92.4% to +121.4%)</td><td>no shortfall detected</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<p>Neither measure is the "right" one, and the study cannot tell which yardstick senders use. Allowing for the price directly does not isolate the effect of fees either. With the price as a control, the 2020–21 trend comparison stays broadly similar, and the 2023–24 one becomes inconclusive. That does not say how much of either gap the price explains.</p>
+
+<h2>The surprising part</h2>
+<p>The two ways of counting point in opposite directions. In dollars, the count of small transactions relative to large ones fell 16% after the 2020–21 surge. In fixed bitcoin amounts, small transactions grew +144% relative to large ones over the same weeks. The two counts pick out different groups of transactions. Bitcoin's average price was about 2.7 times higher a year after the 2020–21 surge than before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370).</p>
+
+<h2>The strongest counterargument</h2>
+<p><b>What it suggests:</b> that fees weigh most on small transactions, and that small-dollar activity on the chain was still behind its earlier path a year after both tested surges. <b>What else could explain it:</b> the heavier burden may matter less than it looks. People who send small amounts can batch, wait for cheap days or use other layers. Small transactions may also come from wallets with different fee settings. After the surges, bitcoin's price rose sharply, moving unchanged transactions out of the under-$20 band. The dollar trend may have been slowing anyway. Some small-value activity may have moved to Lightning or to transfers inside exchanges, which need not leave a record on the main chain. These are possible explanations, not observations. <b>What would tell them apart:</b> comparing small and large transactions in the same block, wallet type and script type, a measure of small-value activity that does not change its definition as the price moves, and evidence on activity beyond the main chain. <b>Unresolved:</b> how much of the gap is fees, how much price, and how much activity that never needed the main chain.</p>
+
+<h2>What it means</h2>
+<p>Bitcoin prices its scarce resource, block space, by the space used rather than by the value carried. So its fee is far from proportional to value and weighs most on small transactions. That is a statement about how the market prices settlement, not a judgement that it is unfair. Whether that weight pushes small activity away is harder to show. Counted in dollars, small-value activity was behind its earlier path a year after both tested surges. Counted in fixed bitcoin amounts, the check set in advance detected no comparable shortfall. A dollar count also responds to what bitcoin is worth, so that split is part of the finding. Together the two tests show where the burden falls. They also show that whether it leaves a lasting mark depends on how small activity is measured. They do not show that fees caused the gap, or that anyone was priced out. They do not show that activity moved to Lightning or custodial platforms, which this study cannot see.</p>
+
+<h2>What we can't tell</h2>
+<p>These are transactions, not people or purchases. One exchange withdrawal can carry dozens of customers' payments, and the chain does not show what the exchange charged them. Part 1 values a transaction by the total of its outputs, which can include change and several payments. Part 2 values it by its smallest output, which may be change. Neither is the amount of any one payment. Value classes are set at that day's bitcoin price, so a transaction near a boundary can fall on either side. Part 2 cannot separate fees from bitcoin's rising price. It cannot see activity that moved off the main chain. It tested only two surges, so it says nothing about fee surges in general. Neither part tells apart the possible reasons behind the patterns, such as wallet fee settings, batching, script types or relay policy.</p>
+
+<h2>Where this came from, and what comes next</h2>
+<p>Both parts grew from <a href="/research/">our work</a> on how fees ration block space by transaction size. They were tested separately, each with its own protocol fixed in advance, and are published together because they answer one reader question from two sides.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Why do higher-value transactions bid slightly more per byte, and does it change between busy and quiet fee markets?</li><li>How far can transaction patterns tell economic payments apart from other uses of block space?</li><li>Did small-value use of Lightning or custodial platforms change after each surge, and does any change line up with the main-chain gap?</li><li>Do people sending small amounts of bitcoin choose them in dollars or in bitcoin, and did that change as the price rose?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>If you move small amounts on the base chain, the fee depends mostly on the space your transaction takes and the rate you bid, not on the amount. So it is likely to be a larger share of what you send, especially when fees surge. After the two tested surges, small-dollar transactions on the main chain were below their earlier path about a year later. This study does not say whether that was because of fees, the price, or other ways of paying. It does not say whether sending less often, or using a payment layer built on Bitcoin, works out cheaper for you.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Is this the same as saying fees ignore value?</h3><p>No. Fees do rise with value, just far less than in step with it: in the main series, roughly 0.1% to 0.3% more fee for 1% more value, depending on the year.</p></div>
+<div class="qa"><h3>Does this test say the pattern will continue?</h3><p>No. It removes the chance that our exploration sample was unusual, because it covers nearly every eligible transaction outside that sample over the same years. Whether the relationship holds in new data is a separate question: the same code will be run on 2027’s transactions, which nobody has seen yet.</p></div>
+<div class="qa"><h3>Why count transactions that carry data?</h3><p>The test counts everything, because that is what the fee market prices. For the recent small-transaction picture we show both ways, because the choice changes it.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish yearly and daily totals only. No address, transaction or person is identified.</p></div>
+<div class="qa"><h3>Is this about Lightning?</h3><p>It could be part of it, as described above: activity that moved to Lightning or to custodial platforms would look like a shortfall on the main chain. This study sees only the main chain, so it cannot say whether that happened.</p></div>
+<div class="qa"><h3>Why is 2017 not a test?</h3><p>We assigned the roles before any final result was computed, from the 1-in-100 sample. The 2020–21 surge was the main test and 2023–24 a second. The 2017–18 surge and the two-week July 2022 spike were reported only. Its caveats, fixed at the same time, note that a trend comparison is fragile after booms such as 2017–18. In such cases the trend before the surge rises with the boom itself. Our written plan is in the research materials.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through December 13, 2026 are fixed. A later rerun that adds newer transactions would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">Each part's research outcome, definitions, the test set before its run, the full results and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>This study has two separately frozen tests. Part 1 is protocol P008b (fees and transaction value, 2017 to December 6, 2026); Part 2 is protocol P022 (small-dollar activity after two fee surges, January 2015 to December 13, 2026). Each was fixed and run once before the two were combined into one page; combining them changed no test, number or result.</p>
+<h3 id="part1-methods">Part 1 · Fees and transaction value (P008b)</h3>
+<h4 id="p1-technical-summary">Technical summary <span>methods and principal results</span></h4>
+<p>Version 2 adds the confirmation <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/protocol/p008/protocol/">P008b</a> to <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/outputs/tests.json">version 1’s main run</a> (scan 2, 2012–2025, size classes under $100 / $100 to under $10,000 / $10,000 or more; results unchanged and in the materials). P008b covers every non-coinbase transaction in blocks 445,500 to 980,015 (2017-01-01 to 2026-12-06) except those in the 1-in-100 discovery sample (txid rule, 13,130,670 set aside): 1,192,556,828 transactions counted across the scanned blocks, reconciled to the date window: 1,190,254,199 in it (the analysed total), 993,927 on days before 2017-01-01 and 1,308,702 on days after 2026-12-06, both outside the analysis; counted total = collection total. Set-asides by zone (counted per 2,000-block part, so the two parts that straddle a window edge are reported separately): 265 parts wholly in the window (530,000 blocks): 12,995,268 sample, 104,106,602 no qualifying output, none without a price; start-edge part (2,000 blocks): 37,520 sample, 682 no qualifying output; end-edge part (2,000 blocks): 75,111 sample, 733,679 no qualifying output, 44,598 without a price; final part, wholly after the window (516 blocks): 22,771 sample, 2,236,755 without a price, none counted. By definition, 104,840,963 with no output of 1,000 sats or more that is not OP_RETURN were left out, and 2,281,353 on days without a price were skipped. Value = sum of qualifying outputs, change included, classed at that day’s close. Elasticity = within-year OLS slope of ln fee on ln value (fee &gt; 0); because ln fee = ln vbytes + ln sat/vB, it splits exactly into a size and a rate slope. Intervals: 95% percentile, circular moving-block bootstrap of days within each year (7-day blocks, 1,000 resamples). H1: elasticity &lt; 0.5 every year (upper bound); supported in all ten years and robust in all six variants (max point 0.32, max upper bound 0.33). H2a: rate contribution share of the equal-weighted mean elasticity 0.72 (0.71 to 0.73), supported. H2b: size contribution share of the mean log large/small average-fee gap, data-excluded primary, 0.80 (0.79 to 0.82), all transactions 0.71 (0.70 to 0.73), supported; an operational comparison, not an exact decomposition. H3: raw minus data-excluded small share ≥ 10 points in 2024–26: 22.1, 13.2, 30.9 points, supported; two classification universes, not a prevalence estimate.</p>
+<h4 id="p1-outcome">What the research outcome means</h4>
+<p class="outcome"><span class="label">Research outcome</span> <b>Supported: all four hypotheses of P008b were supported, and H1 was robust across all six variants.</b> This was a confirmation on the same history, not a blind or held-out test: the hypotheses and bars were written after exploring a 1-in-100 sample of the same years, which the confirmation then excluded. It removes sampling luck and fixes every rule in advance; it is not evidence that the pattern will persist. The genuine held-out test is a 2027 check with the same frozen code.</p>
+<h4>The test (<a href="/research/bitcoin-fees-weigh-most-on-small-transactions/protocol/p008/protocol/">P008b</a>), fixed before it was run</h4>
+<div class="tbl on"><table><thead><tr><th>Hypothesis and rule (fixed in advance)</th><th>Estimate (95% interval)</th><th>Decision</th></tr></thead><tbody>
+<tr><td>H1: elasticity of fee to value &lt; 0.5 in every year 2017–2026 (year supported if upper bound &lt; 0.5)</td><td>0.08 to 0.32 by year; every upper bound &lt; 0.5</td><td><b>supported</b>, robust (6 of 6 variants)</td></tr>
+<tr><td>H2a: fee-rate contribution share of the mean elasticity ≥ 0.5 (lower bound), all transactions</td><td>0.72 (0.71 to 0.73)</td><td><b>supported</b></td></tr>
+<tr><td>H2b: size contribution share of the large/small average-fee gap ≥ 0.5 (lower bound), data-excluded primary</td><td>0.80 (0.79 to 0.82); all 0.71</td><td><b>supported</b></td></tr>
+<tr><td>H3: raw minus data-excluded small share ≥ 10 points in each of 2024–2026 (lower bound)</td><td>22.1 / 13.2 / 30.9 points</td><td><b>supported</b></td></tr>
+</tbody></table></div>
+<h4>Elasticity by year</h4>
+<div class="tbl"><table><thead><tr><th>Year</th><th>All transactions (tested)</th><th>Data-excluded</th><th>Size / rate slope (all)</th><th>Fee ratio for 100× value</th></tr></thead><tbody><tr><td>2017</td><td>0.08 (0.07 to 0.09)</td><td>0.08 (0.07 to 0.09)</td><td>0.028 / 0.054</td><td>1.5×</td></tr><tr><td>2018</td><td>0.15 (0.12 to 0.18)</td><td>0.15 (0.12 to 0.17)</td><td>0.031 / 0.118</td><td>2.0×</td></tr><tr><td>2019</td><td>0.19 (0.18 to 0.20)</td><td>0.11 (0.10 to 0.12)</td><td>0.020 / 0.168</td><td>2.4×</td></tr><tr><td>2020</td><td>0.20 (0.19 to 0.20)</td><td>0.15 (0.14 to 0.16)</td><td>0.047 / 0.150</td><td>2.5×</td></tr><tr><td>2021</td><td>0.16 (0.16 to 0.17)</td><td>0.15 (0.15 to 0.16)</td><td>0.063 / 0.100</td><td>2.1×</td></tr><tr><td>2022</td><td>0.13 (0.13 to 0.14)</td><td>0.13 (0.12 to 0.13)</td><td>0.069 / 0.066</td><td>1.9×</td></tr><tr><td>2023</td><td>0.09 (0.08 to 0.11)</td><td>0.13 (0.12 to 0.14)</td><td>0.051 / 0.043</td><td>1.5×</td></tr><tr><td>2024</td><td>0.22 (0.19 to 0.24)</td><td>0.12 (0.12 to 0.13)</td><td>0.071 / 0.147</td><td>2.7×</td></tr><tr><td>2025</td><td>0.21 (0.19 to 0.23)</td><td>0.10 (0.10 to 0.10)</td><td>0.049 / 0.165</td><td>2.7×</td></tr><tr><td>2026</td><td>0.32 (0.30 to 0.33)</td><td>0.09 (0.09 to 0.10)</td><td>0.062 / 0.254</td><td>4.3×</td></tr></tbody></table></div>
+<h4>H1 robustness: the six variants</h4>
+<p>For 2023–2026 the data-excluded series is the primary description of small and ordinary transactions (H3); the all-transactions series is the one the test was fixed on. Every cell of the annual grid is shown below.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>All transactions, value = all qualifying outputs (primary)</th><th>All, value = largest qualifying output</th><th>All, value in dollars</th><th>Data-excluded, value = all qualifying outputs</th><th>Data-excluded, largest output</th><th>Data-excluded, value in dollars</th></tr></thead><tbody><tr><td>2017</td><td>0.08 (0.07 to 0.09)</td><td>0.08 (0.07 to 0.09)</td><td>0.09 (0.08 to 0.11)</td><td>0.08 (0.07 to 0.09)</td><td>0.08 (0.07 to 0.09)</td><td>0.10 (0.08 to 0.11)</td></tr><tr><td>2018</td><td>0.15 (0.12 to 0.18)</td><td>0.14 (0.12 to 0.17)</td><td>0.17 (0.13 to 0.22)</td><td>0.15 (0.12 to 0.17)</td><td>0.14 (0.12 to 0.17)</td><td>0.17 (0.13 to 0.22)</td></tr><tr><td>2019</td><td>0.19 (0.18 to 0.20)</td><td>0.18 (0.17 to 0.19)</td><td>0.20 (0.19 to 0.21)</td><td>0.11 (0.10 to 0.12)</td><td>0.11 (0.10 to 0.11)</td><td>0.12 (0.11 to 0.13)</td></tr><tr><td>2020</td><td>0.20 (0.19 to 0.20)</td><td>0.19 (0.18 to 0.19)</td><td>0.21 (0.20 to 0.22)</td><td>0.15 (0.14 to 0.16)</td><td>0.14 (0.13 to 0.15)</td><td>0.16 (0.15 to 0.17)</td></tr><tr><td>2021</td><td>0.16 (0.16 to 0.17)</td><td>0.16 (0.15 to 0.16)</td><td>0.16 (0.15 to 0.16)</td><td>0.15 (0.15 to 0.16)</td><td>0.15 (0.14 to 0.15)</td><td>0.15 (0.14 to 0.16)</td></tr><tr><td>2022</td><td>0.13 (0.13 to 0.14)</td><td>0.13 (0.12 to 0.13)</td><td>0.12 (0.12 to 0.13)</td><td>0.13 (0.12 to 0.13)</td><td>0.13 (0.12 to 0.13)</td><td>0.12 (0.12 to 0.12)</td></tr><tr><td>2023</td><td>0.09 (0.08 to 0.11)</td><td>0.09 (0.07 to 0.10)</td><td>0.11 (0.10 to 0.12)</td><td>0.13 (0.12 to 0.14)</td><td>0.12 (0.12 to 0.13)</td><td>0.15 (0.13 to 0.16)</td></tr><tr><td>2024</td><td>0.22 (0.19 to 0.24)</td><td>0.21 (0.19 to 0.24)</td><td>0.21 (0.19 to 0.24)</td><td>0.12 (0.12 to 0.13)</td><td>0.12 (0.11 to 0.13)</td><td>0.11 (0.11 to 0.12)</td></tr><tr><td>2025</td><td>0.21 (0.19 to 0.23)</td><td>0.21 (0.18 to 0.23)</td><td>0.21 (0.19 to 0.23)</td><td>0.10 (0.10 to 0.10)</td><td>0.09 (0.09 to 0.10)</td><td>0.10 (0.10 to 0.10)</td></tr><tr><td>2026</td><td>0.32 (0.30 to 0.33)</td><td>0.31 (0.29 to 0.33)</td><td>0.31 (0.30 to 0.33)</td><td>0.09 (0.09 to 0.10)</td><td>0.09 (0.09 to 0.09)</td><td>0.09 (0.09 to 0.10)</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Variant</th><th>Highest yearly estimate</th><th>Highest upper bound</th><th>All years below 0.5</th></tr></thead><tbody><tr><td>All transactions, value = all qualifying outputs (primary)</td><td>0.32</td><td>0.33</td><td>yes</td></tr><tr><td>All, value = largest qualifying output</td><td>0.31</td><td>0.33</td><td>yes</td></tr><tr><td>All, value in dollars</td><td>0.31</td><td>0.33</td><td>yes</td></tr><tr><td>Data-excluded, value = all qualifying outputs</td><td>0.15</td><td>0.17</td><td>yes</td></tr><tr><td>Data-excluded, largest output</td><td>0.15</td><td>0.17</td><td>yes</td></tr><tr><td>Data-excluded, value in dollars</td><td>0.17</td><td>0.22</td><td>yes</td></tr></tbody></table></div>
+<h4>Small-transaction class: two ways of counting</h4>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Small share, everything</th><th>Small share, data-excluded</th><th>Data-carrying share of the small class</th><th>Data-carrying small tx, share of all tx</th><th>Difference tested (H3, points)</th></tr></thead><tbody><tr><td>2017</td><td>31.0%</td><td>30.6%</td><td>3.6%</td><td>1.1%</td><td>not tested</td></tr><tr><td>2018</td><td>29.7%</td><td>26.6%</td><td>17.9%</td><td>5.3%</td><td>not tested</td></tr><tr><td>2019</td><td>37.7%</td><td>27.4%</td><td>44.5%</td><td>16.8%</td><td>not tested</td></tr><tr><td>2020</td><td>27.0%</td><td>23.4%</td><td>19.1%</td><td>5.2%</td><td>not tested</td></tr><tr><td>2021</td><td>17.3%</td><td>17.0%</td><td>4.5%</td><td>0.8%</td><td>not tested</td></tr><tr><td>2022</td><td>23.6%</td><td>23.4%</td><td>2.4%</td><td>0.6%</td><td>not tested</td></tr><tr><td>2023</td><td>29.8%</td><td>26.7%</td><td>17.3%</td><td>5.1%</td><td>not tested</td></tr><tr><td>2024</td><td>45.6%</td><td>23.5%</td><td>75.2%</td><td>34.3%</td><td>22.1 (18.5 to 25.4)</td></tr><tr><td>2025</td><td>37.9%</td><td>24.7%</td><td>57.2%</td><td>21.7%</td><td>13.2 (10.9 to 15.2)</td></tr><tr><td>2026</td><td>56.8%</td><td>25.9%</td><td>79.7%</td><td>45.2%</td><td>30.9 (29.0 to 32.8)</td></tr></tbody></table></div>
+<h4>Disclosures</h4>
+<ul class="notes">
+<li>Not blind: the bars were written after exploration estimates were seen (yearly elasticities 0.08–0.32; rate share about 0.7; size share 0.42–1.0 by year; H3 differences 22, 13 and 31 points). No bar was moved to fit them; H1’s bar is well above every exploratory year and H2’s bars are the plain meaning of “most”.</li>
+<li>Confirmation data are the ~99% complement of the discovery sample over the same years: a near-census that removes sampling uncertainty, not a test on a new period.</li>
+<li>Intervals reflect day-to-day variation only (resampling days within each year) and are narrow; the real uncertainty is definitional (change counted as value, pattern rules), which is why every variant and both series are shown.</li>
+<li>H2b compares the log gap in mean size with the log gap in mean fee. It is not an exact accounting decomposition, and its complement is not reported as a fee-rate share.</li>
+<li>Descriptive, not tested: without data-carrying transactions the rate share is 0.55 and the rate part is larger in 5 of 10 years; the 2026 elasticity is 0.09.</li>
+<li id="fee-floor">Fee floor (descriptive, not part of P008b): for each block, the size-weighted median fee rate (the 50th percentile in Bitcoin Core’s <a href="https://developer.bitcoin.org/reference/rpc/getblockstats.html">getblockstats</a>; coinbase excluded), from the same per-block data as <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">our study of block supply and fees</a> (calculation: <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/code/p008/fee_floor.py">fee_floor.py</a>), which runs to block 979,892 (December 13). Blocks with at least one non-coinbase transaction, all of which paid fees, dated January 1 to December 6: 2024, 53,305 blocks, 2.5% at or below 1 sat/vB; 2025, 52,972 blocks, 46.9%; 2026, 48,655 blocks, 69.8%.</li>
+<li>H2b formula: for each year, ln(mean vsize large / mean vsize small) divided by ln(mean fee large / mean fee small), using the equal-year mean of each log ratio; data-excluded primary. Zero-fee transactions enter H2b’s means but not the elasticity (fee &gt; 0), so the two are not computed on identical sets.</li>
+<li>H3 compares two classification universes (different totals); it is not an estimate of how common data-carrying transactions are.</li>
+<li>Scanner rules: the inscription detector flags a taproot script-path input or a 330/546-sat taproot output (10,000-sat postage outputs are not caught); OP_RETURN = any nulldata output; transactions with no computable fee are skipped. Bootstrap edge cases were checked and do not change any decision.</li>
+<li>Version 1’s burden factor: total fees divided by total value, small class over large class, by year (2012–2025).</li>
+<li>Timestamping: the protocol was frozen by internal commit ecc1a5f on December 13, 2026, before the collection ran; its Bitcoin timestamp was added afterwards.</li>
+</ul>
+<h4>Definitions and rules</h4>
+<ul class="notes">
+<li><b>Value:</b> sum of outputs of 1,000 sats or more that are not OP_RETURN, change included; transactions without one are excluded. Sensitivity: largest qualifying output; value in dollars.</li>
+<li><b>Kinds (first match):</b> inscription pattern (taproot script-path input, or a 330/546-sat taproot output); OP_RETURN (any OP_RETURN output, which mixes tokens, timestamps and other uses); batch (≥ 10 outputs); consolidation (1 output from ≥ 3 inputs); plain (≤ 2 inputs and ≤ 2 outputs); unclassified. Data-carrying = inscription or OP_RETURN.</li>
+<li><b>Classes:</b> eight dollar classes at the day’s close; small = under $100, large = $10,000 or more.</li>
+</ul>
+<h3 id="part2-methods">Part 2 · Small-dollar activity after fee surges (P022)</h3>
+<h4 id="p2-technical-summary">Technical summary</h4>
+<p>Data: every non-coinbase transaction in blocks 336,000 to 980,170 (January 1, 2015 to December 13, 2026) except the 1-in-100 discovery sample used for exploration (int(txid[-8:], 16) mod 100 = 0), read by a frozen aggregate scan from our own node: 1,426,761,959 non-coinbase transactions read outside the sample (the scan counts the 14,415,178 sample transactions separately and skips them), including about 1 million in boundary days outside the window; the counted outcomes are the payment-shaped subset. Payment-shaped = 1 to 2 inputs and 1 to 2 non-OP_RETURN outputs, non-inscription (an operational rule, not a direct identification of inscriptions: no input spends a Taproot script path and no Taproot output is exactly 330 or 546 sats). Specifications: Broad (all payment shapes), OP_RETURN-excluded (primary: rejects any transaction with an OP_RETURN output), Strict (also rejects shapes whose smallest output is 1,000 sats or less), Taproot-key excluded (also rejects shapes whose inputs are all Taproot key-path spends); value = the smallest output, binned in log10 steps of 0.01 per UTC day and valued at the bin's midpoint (so transactions within about 1% of a dollar line can fall on the wrong side). The smallest output is the smallest non-OP_RETURN output in every specification. Smallest outputs of zero value are excluded by the frozen code from every specification; the protocol text does not mention this. A labelled count after the run found none in any tested window, except fewer than 10 in the 2023–24 trend window (see What we checked after the run). Real dollars: (sats ÷ 10<sup>8</sup>) × that day's <a href="https://www.kraken.com/">Kraken</a> XBT/USD geometric mid √(high × low) × CPI-U (2024 average) ÷ CPI-U (that month), <a href="https://data.bls.gov/timeseries/CUUR0000SA0">BLS series CUUR0000SA0</a>. BLS published no October 2025 index, so 2025-10 is 324.461, the mean of September and November 2025 (the log-linear interpolation the protocol names gives the same value to three decimals); the price file has no missing day from 2015 to December 13, 2026, so no price was carried forward; December 2026, after the latest published index, uses November 2026 (the frozen code takes the latest month at or before each day). Neither touches the tested windows (reference weeks April 20 to July 19, 2020 and August 7 to November 5, 2023; outcome weeks May 16 to July 10, 2022 and January 27 to March 23, 2025). In the yearly chart, which counts whole weeks starting January to November (each year's last week runs to as late as December 6), December 2026 prices apply only to December 1 to 6, 2026. The CPI file used is published with its hash. Primary specification: OP_RETURN-excluded counts under $20 (2024 dollars), weekly. Episodes fixed in advance from the fee rule on the discovery sample: 2020-07 (primary, 2020-07-20 to 2021-06-07), 2023-24 (secondary, 2023-11-06 to 2024-02-19). Fee rule as implemented: weekly median of daily median non-inscription fee rates; trailing median of up to 52 earlier weeks (at least 26); start when two weeks running exceed 3× that baseline, end at the first week at or below 1.5× the start week's baseline. The protocol text says "below", a deviation in wording: the discovery-sample rule that fixed the protocol's dates also ended at or below, and rerunning it with strictly below gives the same dates for every episode (checked on the discovery fee series, December 15; the check and its output are published with the post-run files), so the difference changes none of the protocol's dates and no result. The full-chain dates in the table below were not recomputed with the strict rule. The fee rates come from the frozen scan, which skips discovery-sample and inscription transactions before recording fees. The rule takes the first trigger week's baseline for both trigger weeks and treats adjacent available weeks as consecutive. Comparison (a): mean log deviation in weeks 49 to 56 after the episode's end from a log-linear 104-week pre-trend. Comparison (b): change in log(under-$20 ÷ $1,000+) from the 13 weeks before the episode to weeks 49 to 56. 95% intervals by circular moving-block bootstrap (1,000 resamples): for (a), 8-week blocks of trend residuals for the trend coefficients plus one block as long as the outcome window for the outcome weeks (8 weeks; 16 in the weeks 45 to 60 sensitivity); for (b), separate 4-week blocks for the reference and outcome weeks. All analyses share one random-number stream, so each analysis's draws depend on those run before it. Gaps on the percentage scale 100 × (exp(log gap) − 1). The frozen code skips weeks with no count and fits on the weeks available, and the run output does not record how many weeks each fit used. The weekly series recovered after the run shows a non-zero under-$20 and $1,000+ count in every week from January 5, 2015 to December 7, 2026, so every primary-specification fit used its full window (104 trend weeks, 13 reference weeks, 8 outcome weeks); the 2017–18 156-week sensitivity could use at most 113 weeks because the data start in January 2015. Each sensitivity draws its own bootstrap resamples, so a sensitivity that leaves an arm unchanged can still move its interval: the 2020–21 26-week-reference sensitivity leaves the trend arm unchanged, yet its upper end is −10.3% instead of −9.6% from resampling alone. The $1,000-or-more reference uses the strict filter, which cannot matter (an output of 1,000 sats or less would be worth $1,000 only at a price of $100 million or more in 2024 dollars; the highest daily price in the data is below $130,000). The broad, Taproot-key-excluded and under-$100 sensitivities change only the small count; the $1,000-or-more reference stays on the strict filter, so none of them puts both sides on the alternative filter. Adding log price to the trend is a sensitivity of the trend comparison, not an estimate of how much of either gap price explains. The daily data run from December 26, 2014 to December 13, 2026; days before January 5, 2015 enter only the daily fee figures, never a weekly series. In the descriptive table by output type, a transaction whose two outputs tie for smallest is assigned by the code's ordering of output types, not by identifying the recipient.</p>
+<h4 id="p2-outcome">What the research outcome means</h4>
+<p class="outcome"><span class="label">Research outcome</span> <b>2020-07: shortfall. 2023-24: material shortfall.</b> Material shortfall = both intervals wholly below −10%; shortfall = both wholly below 0 with at least one reaching −10% or above. The fixed-satoshi comparison is reported and never decides: the protocol names its small-to-large ratio (wholly above zero for both surges); the frozen code also fitted a trend arm and a hypothetical label, shown in the table as an additional analysis.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Human economic behaviour · Study · January 1, 2015 to December 13, 2026 · Non-coinbase transactions outside the 1-in-100 discovery sample</p>
+<ul class="notes">
+<li><b>Power (fixed before the run, dollar test only):</b> the design does not reliably detect a 10% shortfall (shortfall or stronger 17 to 18% of the time); it detects 30% with probability 0.89 (2020-07) and 0.57 (2023-24). These are simulations built from the discovery sample's own series; the fixed-amount check was not power-tested.</li>
+<li><b>False shortfall:</b> in the simulated zero-gap scenario (1,000 histories per surge, in the frozen power file), a shortfall-or-stronger label came up in 35 histories for 2020–21 (5 material shortfall, 30 shortfall: 3.5%) and 72 for 2023–24 (23 and 49: 7.2%); a check with an independent seed and 2,000 histories gave 3.6% and 6.9%. These are properties of the simulated design under its noise model, not the probability that this result is a false alarm.</li>
+<li><b>Two comparisons,</b> never averaged and never the stronger picked; in the discovery series used for the simulation their deviations were correlated (0.42 and 0.82), so their agreement is less independent evidence than two separate tests; those figures describe the simulation inputs, not the confirmation estimates.</li>
+<li><b>Model limits:</b> the intervals rest on extending each pre-surge trend 96 to 103 weeks past its last week for 2020–21 and 65 to 72 weeks for 2023–24 (the outcome weeks) and on resampling its residuals, not only on the number of transactions; the confirmation transactions come from the same weeks as the discovery sample, so they test new transactions, not a new history.</li>
+<li><b>Measured activity, not payments:</b> no causal claim about fees; only two episodes are tested, the second as secondary evidence rather than an independent replication, and the surges and the 10% line were set after exploring the same weeks in the discovery sample.</li>
+</ul>
+<h4>Definitions</h4>
+<p><b>Payment-shaped transaction:</b> one or two inputs and one or two non-OP_RETURN outputs, excluding inscriptions; the primary specification also rejects any transaction with an OP_RETURN output (other ways of carrying data are not filtered). <b>Small transaction:</b> one whose smallest output is under $20 in 2024 dollars. <b>Large transaction:</b> smallest output $1,000 or more (strict filter; used throughout). <b>Fixed-amount bands:</b> 10,000 to under 100,000 sats (small) and 10 million sats or more (large), judged on bin midpoints like the dollar bands. The dollar and fixed-amount bands are not matched: the dollar small band has no lower cutoff above zero, and its cutoffs move in sats with the price. $20 in 2024 dollars was 165,000 to 238,000 sats in the 2020–21 reference weeks and 59,000 to 99,000 in its outcome weeks (56,000 to 77,000 and 19,000 to 25,000 for 2023–24); $1,000 was 8.3 to 11.9 million sats and 2.9 to 4.9 million (2.8 to 3.9 million and 0.97 to 1.27 million). Each range is the lowest and highest daily value of 20 (or 1,000) ÷ (the day's price in 2024 dollars) × 100 million. Holding the sat amounts fixed, a higher real price can only shrink the dollar small group and enlarge the dollar large group, pushing the dollar ratio down; the study does not measure how large that effect is. Average prices are geometric means of the daily Kraken prices over the 13 reference weeks and weeks 49 to 56: $9,069 to $24,789 (2.73 times) and $28,143 to $91,369 (3.25 times). <b>Count ratio:</b> the comparison against large transactions is the change in the average log ratio of under-$20 to $1,000-or-more weekly counts, so −16% means that ratio fell 16%, not a 16-point gap between growth rates, and not necessarily fewer small transactions. <b>Surge (episode):</b> from the week the weekly fee rate (median of daily median fee rates) first exceeds three times its trailing 52-week median for two weeks running to the first week back at or below 1.5 times that baseline (see the technical summary for the exact conventions).</p>
+<h4>What we tested, before looking</h4>
+<ul>
+<li><b>December 13 to 14, 2026:</b> exploration on the 1-in-100 discovery sample only (the same weeks, different transactions); episode dates and the 10% line fixed after that exploration.</li>
+<li><b>December 14, 17:31 UTC:</b> protocol, scan, validation and analysis code frozen in a manifest timestamped on Bitcoin (attested in block 980,169). The scan started after the freeze, when the node's tip was 980,176, and read to tip minus six (block 980,170), whose last full day is December 13.</li>
+<li><b>December 15, 05:26 UTC:</b> attempt 1 failed at its first import (a missing numerical library) before reading any input; nothing was computed or seen.</li>
+<li><b>December 15, 11:33 UTC:</b> attempt 2, the same frozen code, data and command, ran once and wrote the results: the first time any confirmation outcome was computed. Before that, the frozen scan and validation code had read the blocks and checked the scan's totals, without computing any outcome.</li>
+<li><b>December 15, after the run:</b> the operations listed in the post-run addendum, each labelled and published beside the run output, none replacing it: charts and tables rebuilt from the run output; price averages and sat ranges from the hashed price file; the fee rule's end convention rechecked on the discovery series; and one labelled count approved before it ran (14:07 UTC), which read the same scan output through the frozen loading step at 14:26 UTC to count zero-value outputs and write the weekly series and variability benchmark the protocol asked for.</li>
+</ul>
+<h4>Full results</h4>
+<div class="tbl on"><table><thead><tr><th>Episode</th><th>Role</th><th>Own trend (95% interval)</th><th>Vs large (95% interval)</th><th>Class</th><th>Material shortfall excluded</th><th>Above expected path</th></tr></thead><tbody><tr><td>2020-07</td><td>primary</td><td>−29% (−43.9% to −9.6%)</td><td>−16% (−24.5% to −8.6%)</td><td>SHORTFALL</td><td>False</td><td>False</td></tr><tr><td>2023-24</td><td>secondary</td><td>−41% (−61.8% to −14.7%)</td><td>−16% (−20.6% to −10.6%)</td><td>MATERIAL SHORTFALL</td><td>False</td><td>False</td></tr><tr><td>2017-18</td><td>reported</td><td>−82% (−86.0% to −76.6%)</td><td>−51% (−55.6% to −45.9%)</td><td>reported only</td><td>False</td><td>False</td></tr><tr><td>2022-07</td><td>reported</td><td>+38% (−21.9% to +171.0%)</td><td>+16% (+9.8% to +22.9%)</td><td>reported only</td><td>False</td><td>False</td></tr><tr><td>2019 onset</td><td>sensitivity</td><td>+19% (−39.6% to +149.3%)</td><td>−61% (−64.2% to −56.4%)</td><td>reported only</td><td>False</td><td>False</td></tr><tr><td>2020-05</td><td>sensitivity</td><td>−67% (−75.2% to −56.5%)</td><td>−70% (−73.1% to −66.0%)</td><td>reported only</td><td>False</td><td>False</td></tr><tr><td>combined 2019-21</td><td>sensitivity</td><td>+20% (−56.8% to +212.4%)</td><td>−56% (−58.4% to −52.7%)</td><td>reported only</td><td>False</td><td>False</td></tr></tbody></table></div>
+<h4>Sensitivities fixed in advance (reported, never deciding)</h4>
+<div class="tbl on"><table><thead><tr><th>Episode</th><th>Sensitivity</th><th>Own trend</th><th>Vs large</th><th>Class it would give</th></tr></thead><tbody><tr><td>2020-07</td><td>Broad</td><td>−49% (−71.2% to −7.0%)</td><td>−30% (−35.5% to −23.5%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Strict</td><td>−30% (−44.1% to −12.2%)</td><td>−18% (−25.5% to −9.5%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Taproot-key excluded</td><td>−29% (−44.6% to −11.7%)</td><td>−17% (−24.5% to −9.2%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Under $100</td><td>−30% (−42.8% to −15.4%)</td><td>−10% (−17.1% to −3.0%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>78-week pre-trend</td><td>−13% (−30.5% to +9.7%)</td><td>−16% (−24.2% to −8.3%)</td><td>MIXED</td></tr><tr><td>2020-07</td><td>156-week pre-trend</td><td>−41% (−60.3% to −10.2%)</td><td>−16% (−24.4% to −7.8%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>26-week reference</td><td>−29% (−43.4% to −10.3%)</td><td>−27% (−35.4% to −17.2%)</td><td>MATERIAL SHORTFALL</td></tr><tr><td>2020-07</td><td>Weeks 45 to 60</td><td>−27% (−40.8% to −10.1%)</td><td>−15% (−22.3% to −7.2%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Log price in (a)</td><td>−28% (−42.6% to −9.8%)</td><td>−16% (−23.3% to −8.4%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Per block</td><td>−26% (−44.3% to −2.6%)</td><td>−16% (−24.0% to −8.3%)</td><td>SHORTFALL</td></tr><tr><td>2020-07</td><td>Fixed-satoshi comparison</td><td>−16% (−48.3% to +29.5%)</td><td>+144% (+96.1% to +204.9%)</td><td>NO SHORTFALL DETECTED</td></tr><tr><td>2023-24</td><td>Broad</td><td>−35% (−58.3% to −5.0%)</td><td>−9% (−16.9% to −1.2%)</td><td>SHORTFALL</td></tr><tr><td>2023-24</td><td>Strict</td><td>−51% (−69.6% to −25.0%)</td><td>−27% (−31.4% to −22.0%)</td><td>MATERIAL SHORTFALL</td></tr><tr><td>2023-24</td><td>Taproot-key excluded</td><td>−32% (−53.6% to −3.7%)</td><td>−26% (−30.7% to −21.3%)</td><td>SHORTFALL</td></tr><tr><td>2023-24</td><td>Under $100</td><td>−25% (−44.7% to −1.9%)</td><td>−14% (−18.0% to −9.8%)</td><td>SHORTFALL</td></tr><tr><td>2023-24</td><td>78-week pre-trend</td><td>−31% (−62.0% to +17.0%)</td><td>−16% (−20.7% to −10.4%)</td><td>MIXED</td></tr><tr><td>2023-24</td><td>156-week pre-trend</td><td>−45% (−64.8% to −17.5%)</td><td>−16% (−20.8% to −10.5%)</td><td>MATERIAL SHORTFALL</td></tr><tr><td>2023-24</td><td>26-week reference</td><td>−41% (−62.9% to −11.7%)</td><td>−20% (−27.3% to −13.0%)</td><td>MATERIAL SHORTFALL</td></tr><tr><td>2023-24</td><td>Weeks 45 to 60</td><td>−39% (−60.5% to −11.5%)</td><td>−13% (−20.5% to −6.4%)</td><td>SHORTFALL</td></tr><tr><td>2023-24</td><td>Log price in (a)</td><td>−23% (−55.4% to +39.4%)</td><td>−16% (−20.6% to −10.2%)</td><td>MIXED</td></tr><tr><td>2023-24</td><td>Per block</td><td>−40% (−60.4% to −12.9%)</td><td>−16% (−21.1% to −10.6%)</td><td>MATERIAL SHORTFALL</td></tr><tr><td>2023-24</td><td>Fixed-satoshi comparison</td><td>+56% (+0.9% to +146.1%)</td><td>+107% (+92.4% to +121.4%)</td><td>NO SHORTFALL DETECTED</td></tr></tbody></table></div>
+<h4>Large-transaction reference diagnostic</h4>
+<div class="tbl on"><table><thead><tr><th>Episode</th><th>Large series own-trend gap</th><th>Break week (95%)</th><th>Break flag</th><th>Reference CV (median / 90th pct of all windows)</th><th>Volatility flag</th></tr></thead><tbody><tr><td>2020-07</td><td>−48% (−64.4% to −25.8%)</td><td>2021-12-20 (2020-10-05 to 2022-02-21)</td><td>False (coverage-limited: no tested week could be flagged)</td><td>0.082 (0.106 / 0.248)</td><td>False</td></tr><tr><td>2023-24</td><td>+39% (+6.0% to +79.7%)</td><td>2024-10-28 (2023-11-13 to 2024-12-16)</td><td>False (coverage-limited: only the last reference week could be flagged)</td><td>0.093 (0.106 / 0.248)</td><td>False</td></tr><tr><td>2017-18</td><td>−81% (−93.6% to −55.7%)</td><td>2018-05-21 (2017-04-03 to 2018-10-08)</td><td>False</td><td>0.125 (0.106 / 0.248)</td><td>False</td></tr><tr><td>2022-07</td><td>+4% (−32.9% to +53.4%)</td><td>2022-06-20 (2022-06-20 to 2023-05-08)</td><td>True</td><td>0.105 (0.106 / 0.248)</td><td>False</td></tr><tr><td>2019 onset</td><td>+256% (+18.5% to +757.6%)</td><td>2020-04-27 (2020-03-02 to 2020-07-06)</td><td>False</td><td>0.082 (0.106 / 0.248)</td><td>False</td></tr><tr><td>2020-05</td><td>−2% (−29.7% to +27.8%)</td><td>2020-07-20 (2020-05-25 to 2020-11-09)</td><td>False</td><td>0.127 (0.106 / 0.248)</td><td>False</td></tr><tr><td>combined 2019-21</td><td>+373% (−12.4% to +1834.1%)</td><td>2020-04-27 (2020-01-20 to 2020-07-06)</td><td>False</td><td>0.082 (0.106 / 0.248)</td><td>False</td></tr></tbody></table></div>
+<p>A flag is a warning about the comparison group in that episode, not a finding. July 2022 is reported only, and its flagged break in the $1,000-or-more count (most likely the week of June 20, 2022, just before the spike) means its comparison against large transactions should not be read as evidence either way. How to read the break flag: the frozen code flags a break only when its test statistic exceeds 8.85 and the most likely break week falls in the middle 70% of the diagnostic window. For 2020–21 no reference or outcome week could be such a candidate, and for 2023–24 only the last reference week, so "no flag" there is not reassurance, and the table marks those flags as coverage-limited. July 2022 is flagged. A screen covering every tested week would need a separately fitted diagnostic, which we have not run. The protocol also promised a median benchmark for the reference's variability, and the weekly under-$20 counts and their ratios; the frozen code wrote neither. Both were recovered after the run by the labelled count (they are published beside the run output, not in place of it): across 611 rolling 13-week windows, the median variability of the $1,000-or-more count is 0.106 and the 90th percentile 0.248, which reproduces the run's figure; both tested references (0.082 and 0.093) sit below the median. The weekly series reproduces every episode's point estimates exactly, and the published input tables reproduce the intervals too.</p>
+<h4>Fee rule dates: protocol and full chain</h4>
+<div class="tbl on"><table><thead><tr><th>Surge</th><th>Protocol dates (used)</th><th>Role</th><th>Full-chain rule dates (reported, not used)</th></tr></thead><tbody><tr><td>2017-18</td><td>2017-03-06 to 2018-02-12</td><td>reported only</td><td>2017-03-06 to 2018-02-12</td></tr><tr><td>(none)</td><td>not in the protocol</td><td>-</td><td>2018-11-19 to 2018-12-10</td></tr><tr><td>2019 onset</td><td>2019-03-25 to 2019-10-07</td><td>sensitivity</td><td>2019-03-25 to 2019-10-07</td></tr><tr><td>2020-05</td><td>2020-05-04 to 2020-06-08</td><td>sensitivity</td><td>2020-05-04 to 2020-06-08</td></tr><tr><td>2020-07</td><td>2020-07-20 to 2021-06-07</td><td>tested (main)</td><td>2020-07-20 to 2021-06-07</td></tr><tr><td>2022-07</td><td>2022-07-11 to 2022-07-25</td><td>reported only</td><td>2022-07-11 to 2022-07-25</td></tr><tr><td>May 2023</td><td>2023-05-01 to 2023-06-26</td><td>inside the 2023-24 pre-trend</td><td>2023-05-01 to 2023-07-03</td></tr><tr><td>2023-24</td><td>2023-11-06 to 2024-02-19</td><td>tested (second)</td><td>2023-11-06 to 2024-02-05</td></tr></tbody></table></div>
+<h4>What we checked after the run</h4>
+<p>Grouped by when they were specified and computed: sensitivities fixed in advance are in the table above and were computed by the frozen code in the one run; the additional fixed-amount trend fit was also computed by the frozen code in that run but is not described in the protocol text; everything below was specified and computed after the run, is labelled in the post-run addendum and never changes a result.</p>
+<ul>
+<li><b>Zero-value outputs (labelled count, approved before it ran; see the addendum):</b> none in any tested window, except fewer than 10 in the 2023–24 trend window. Adding them back leaves both surges' point estimates unchanged (2023–24 own trend −41.2341% either way); this add-all comparison is not a result and has no intervals.</li>
+<li><b>Recovered weekly series:</b> weekly under-$20 and $1,000-or-more counts and their ratio, January 5, 2015 to December 7, 2026 (the last week, December 7 to 13, is complete: the scan read blocks to 980,170, mined on December 14). From it, a short published script recomputes every episode's two point estimates exactly. The weekly and daily input tables published later let the unchanged analysis rerun every interval too.</li>
+<li><b>Shorter trend window:</b> with a 78-week pre-trend the own-trend range includes zero for both tested surges (each would be "mixed"); with 156 weeks both hold or strengthen.</li>
+<li><b>Composition:</b> excluding shapes whose inputs are all Taproot key-path keeps both classes at shortfall or stronger, as do the broad and strict specifications and the under-$100 band. Composition matters, though, and these splits are descriptive: they do not identify which users or constructions account for either move. Adoption of newer script types, batching and consolidation, and change policy can move transactions into or out of the counted shapes without any change in demand: from 2023 to 2024 the primary yearly count fell 27.3% while the broad count, which keeps transactions with an OP_RETURN output, rose 104.9%.</li>
+<li><b>Inscription postage:</b> in exploration, 10,000-sat Taproot outputs were 0.6% of 2023 small shapes; removing them moved the 2023 to 2024-26 change from −21.5% to −21.4%.</li>
+<li><b>Fee rule on the full chain:</b> the dates are fixed by the protocol; the full-chain rule's dates are in the table above and were not used. They match except that 2023–24 ends on February 5 instead of February 19, May 2023 ends a week later, and the full chain adds a short surge in November to December 2018. A side comparison of fee days in the run output breaks ties in fee rate by the outcome count; it is descriptive and not used on this page.</li>
+<li><b>Episode details:</b> the 13 reference weeks before 2020–21 contain the shorter May to June 2020 surge, and its trend window contains that and the 2019 one; a smaller surge in May to June 2023 falls inside the 2023–24 trend window. Outcome weeks: May 16 to July 10, 2022 (2020–21) and January 27 to March 23, 2025 (2023–24). Against its own trend, the $1,000-or-more count was 47.8% lower after 2020–21 and 38.8% higher after 2023–24. Precision: the dollar test had about a one-in-six chance of detecting a 10% gap; the fixed-amount check was never power-tested, so its precision is known only from its ranges. Other things that can move transactions into or out of the counted shapes without any change in demand: wallet coin selection and change policy, exchange batching and consolidation, adoption of newer script types, and seasonal or market-cycle shifts that move small and large transactions differently.</li>
+<li><b>Uses of 2026:</b> no tested estimate uses a 2026 week. 2026 enters the yearly chart (weeks starting January 5 to November 30, so through December 6: the protocol's note said January 1 to November 30, and the Monday rule adds December 1 to 6), the full-chain fee-rule scan, the variability benchmark and the fee-day side comparison (through December 13), all descriptive or diagnostic. The loading step has no lower date bound, so boundary days before January 1, 2015 can enter the daily fee figures and the side comparison, but no weekly series, which start January 5, 2015.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p>Two tests fixed in advance, on nearly every eligible transaction: how far Bitcoin fees are from value-based pricing and why the fee rises with value, and whether small-value activity returned to its earlier path after two fee surges, beside a fixed-satoshi comparison.</p>
+<h4>Part 1</h4>
+<p>Earlier work found that fees were a tiny share of value overall in 2011 to 2014, in a study by <a href="https://doi.org/10.1007/978-3-662-48051-9_2">Möser and Böhme</a>, and that fees tracked a transaction’s size in bytes far more closely than its value in 2017 to 2019, in a report by <a href="https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/">Banca d’Italia’s applied research team</a>. Fee rates are tracked live by public block explorers such as <a href="https://mempool.space">mempool.space</a>. This study measures, over nearly every eligible transaction from 2017 to December 6, 2026, how far fees are from value-based pricing, splits that gap into its two sources (bigger transactions, and higher bids per byte) in a way that can be reproduced, and shows how much of the recent small-transaction picture depends on whether data-carrying traffic is counted.</p>
+
+<h4>Part 2</h4>
+<p>Among the work we reviewed, we found no test of whether small-value Bitcoin activity returns to its earlier path after individual fee surges, with the smallest meaningful shortfall, the surges and a fixed-satoshi comparison fixed in advance. <a href="https://www.hec.ca/finance/Fichier/Ohara2017.pdf">Easley, O'Hara and Basu</a> modelled users' choice to pay, wait or leave and measured fees and waiting times to 2017, without analysing transaction value or the period after spikes; <a href="https://doi.org/10.26509/frbc-wp-202219">Divakaruni and Zimmerman</a> associated Lightning's growth with less congestion and lower fees from 2017 to 2019, without counting small transactions; a <a href="https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/">Banca d'Italia report</a> found fees track transaction size, not value, so congestion makes them too high for many small payments. None measures whether small-value activity is back on its earlier path a year after a surge. Our search covered academic indexes, central-bank working papers, conference proceedings and arXiv; it was not exhaustive.</p>
+
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">Both parts' data, code, frozen protocols and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<h4>Part 1 (P008b)</h4>
+<table><tbody>
+<tr><td>Version 1: frozen protocol, one main run on scan 2 (2012–2025), red team and outside review</td><td>Done (December 10, 2026); results kept unchanged</td></tr>
+<tr><td>Exploration sessions with the founder on a 1-in-100 sample (mechanisms; data-carrying traffic)</td><td>Done (December 12–13, 2026)</td></tr>
+<tr><td>Protocol <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/protocol/p008/protocol/">P008b</a> approved with five amendments and one qualification; frozen by internal commit ecc1a5f</td><td>Done (December 13, 2026)</td></tr>
+<tr><td>Full-chain collection by frozen code; structural preflight (268 of 268 parts; fee identity error 1.7e-11); analysis run once</td><td>Done (December 14, 2026, 03:47 UTC): all four hypotheses supported</td></tr>
+<tr><td>Internal methods audit of the run against the protocol</td><td>Done (December 14, 2026): see the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/methods-audit-2026-12-14/">audit note</a> and the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/window-reconciliation-2026-12-14/">count reconciliation</a></td></tr>
+<tr><td>Outside AI review of this version</td><td>Done (December 14, 2026): a methods review and an editorial review, no critical findings; every point answered in our responses</td></tr>
+<tr><td>Founder approval to publish (the last gate; marked done only on the founder’s decision)</td><td>Done (December 14, 2026): research approved; published as Part 1 of this combined study</td></tr>
+</tbody></table>
+<h4>Part 2 (P022)</h4>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample only; episode dates fixed</td><td>Done (December 13 to 14, 2026)</td></tr>
+<tr><td>Protocol, scan, validation and analysis code frozen in a manifest timestamped on Bitcoin before any confirmation outcome was computed</td><td>Done (December 14, 2026; attested in block 980,169)</td></tr>
+<tr><td>Confirmation run, once, unchanged (attempt 1 stopped before reading data)</td><td>Done (December 15, 2026): 2020-07 shortfall, 2023-24 material shortfall</td></tr>
+<tr><td>Rebuild of the charts and results tables from the published run output</td><td>Done (December 15, 2026): from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Stage B done (December 15, 2026): closest work read in full; final check before release</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 15, 2026): three methods rounds and two editorial rounds, each answered in the published responses</td></tr>
+</tbody></table>
+<table><tbody><tr><td>Both parts combined into one page (founder decision, December 17, 2026); no test, number or result changed</td><td>Done (December 17, 2026)</td></tr>
+<tr><td>Founder approval to publish the combined study</td><td>Done (December 17, 2026)</td></tr></tbody></table>
+<h3>Materials</h3>
+<p>Everything behind this study is on our <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/">materials page</a>, without an account. <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/code/rebuild.py">code/rebuild.py</a> rebuilds every table and chart of both parts. Part 1's files are in the p008 folders.</p>
+<h4>Part 1 (P008b)</h4>
+<p>Everything behind this study is on our <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/">materials page</a>, without an account: the frozen <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/protocol/p008/protocol/">protocol P008b</a> and <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#protocol">version 1’s protocol</a>; the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#code">collection and analysis code</a>, with <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/code/rebuild.py">rebuild.py</a> to rerun it; the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#data">per-day result table and the run’s output</a> and version 1’s <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#outputs">yearly tables</a>; the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/code/p008/fee_floor.py">fee-floor calculation</a>; the <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/methods-audit-2026-12-14/">audit note</a> and <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/window-reconciliation-2026-12-14/">count reconciliation</a>; and both outside AI reviews of this version (<a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/openai-methods-v2-r1-2026-12-14/">methods</a>, <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/openai-editorial-v2-e1-2026-12-14/">editorial</a>) with <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/reviews/p008/responses/">our responses</a> (not peer review).</p>
+<h4>Part 2 (P022)</h4>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#data">the run output</a> (results022.json) exactly as the frozen analysis wrote it, its run record and the attempt note, and the monthly consumer price file used; and, labelled as post-run and kept apart from the run output, the dated addendum of every operation after the run, the weekly under-$20 and $1,000-or-more series, the variability benchmark, the zero-value counts, the add-all comparison and the frozen power simulation's class shares. The exchange price file (Kraken XBT/USD daily high and low) is identified by its full SHA-256 in the run record (c6ab3e83564ac9d44344ac0672cffc95a2d0e9007d396b5a57c82e67515b9b71) and not redistributed; Kraken publishes the same daily data through its public API.</li>
+<li><b>Code (MIT):</b> the frozen analysis <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#code">study022.py</a> (SHA-256 <code>5e49c404…ba31d</code>), the frozen scan scan_dec14.py (SHA-256 <code>dcfc675b…954b</code>), published as a copy in which only the node connection settings are separated out (the frozen tests pass on the copy; the changed lines are listed beside it), the rebuild script for the charts and the tables it writes (including the yearly week ranges and all seven reference diagnostics), and the post-run scripts: the labelled count (the published copy names the scan folder by a placeholder; the file that ran is identified by its hash, <code>bab474e3…3968</code>), the fee-rule end check, the point-estimate script, the input-table export (again with a placeholder for the scan folder) and the replay script that reruns the frozen analysis on the published input tables.</li>
+<li><b>Protocol:</b> <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#protocol">P022</a> (SHA-256 <code>830b857a…9082</code>), frozen in MANIFEST-PDEC14.txt (<code>6c35be6a…813c</code>) with its OpenTimestamps proof.</li>
+<li><b>What can be reproduced:</b> every table and chart on this page can be rebuilt from the published run output, except the price averages and sat ranges (from the hashed price file) and the median variability benchmark (from the recovered weekly series), and the analysis script can be read in full. The weekly and daily input tables published after the run let anyone rerun the frozen analysis itself: a short replay script feeds them to the unchanged analysis code, which then recomputes every estimate, interval, sensitivity and class, and they match the run output to within floating-point rounding. The replay checks the price and CPI files against the run's hashes, and takes two bookkeeping fields (the count of transactions read and the list of scan files) from the run output. Only a small descriptive table by output type cannot be rebuilt: its daily input is not published, because its columns add up to the published daily under-$20 counts, so withholding small cells alone would not have hidden them. The scan step, which reads the blockchain from a full node, is published as a copy with the node connection settings separated out; anyone with a full node can run it or write their own scan to the definitions above and compare totals.</li>
+<li><b>Reviews:</b> <a href="/research/bitcoin-fees-weigh-most-on-small-transactions/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2027). Bitcoin fees weigh most on small transactions. Study, version 1.0. https://theeconomicnode.com/research/bitcoin-fees-weigh-most-on-small-transactions/</pre></div>
+</section>
+</details>
+
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
