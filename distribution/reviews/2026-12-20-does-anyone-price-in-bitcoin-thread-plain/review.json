@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "bbfcce9de966adbaa4c792b1c601b15a783bd0085e685f6a397afbca0ef2d75e",
+ "post_sha256": "b5d8b81a67603c65feed6a970474dd5ecdf3e121d1c9f56f56fb2470c7964864",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,48 +8,56 @@
  "source_sha256": "591ff18b9cb563867da385e61c6867c3de994bc1359dae343764955d97972f44",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0432,
+ "cost_usd": 0.0479,
  "usage": {
-  "prompt_tokens": 25591,
-  "completion_tokens": 3515,
-  "total_tokens": 29106,
+  "prompt_tokens": 25672,
+  "completion_tokens": 4452,
+  "total_tokens": 30124,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 3922,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by two scope overclaims. The figures themselves match the study.",
+ "verdict": "No critical findings. The dollar estimate and the interpretation of the trend would benefit from clarification.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Few small amounts recorded on Bitcoin's blockchain are round” states a finding about small on-chain amounts generally. The study measured eligible amounts in simple transactions; the next sentence describes that sample but does not limit the opening claim to it.",
-   "fix": "Open: “In simple 2025 transactions, few amounts of 1,000 sats or more, worth under $100, were round in dollars or in sats.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“3.9% were round in dollars” is a chance-adjusted estimate, not a count of identified amounts. The study counts amounts within 1% of selected round dollar figures.",
+   "fix": "Say: “An estimated 3.9% were near a round dollar figure, after subtracting the share expected by chance.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Round amounts grew rarer on Bitcoin's blockchain” extends the decline to round amounts generally. The comparison that follows measures multiples of 1,000 sats; the study's average dollar-round share rose between the two periods.",
-   "fix": "Replace the sentence with: “Amounts round to 1,000 sats grew rarer in this group.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread does not say that the recorded amounts include change. That helps readers distinguish the amounts counted from payments.",
+   "fix": "Add: “These amounts include change, not just payments.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "The thread does not say that the recorded amounts include change. The study cannot separate change, which can affect either rounding share.",
-   "fix": "Add: “Change is included; this data can't separate it.”"
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Multiples of 1,000 sats grew rarer” accurately describes the measured decline, but the fixed sat step may contribute to it. How much it contributes remains untested.",
+   "fix": "Add: “Part of the decline may come from the fixed sat step rather than behavior; how much remains unknown.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“1 or 2 amounts out, not 3+ pieces merged into one” leaves “pieces” less clear than the explanation in part 2.",
+   "fix": "Say: “one or two amounts created, excluding transactions that combine three or more pieces of bitcoin into one amount.”"
   }
  ],
  "could_not_verify": [],
