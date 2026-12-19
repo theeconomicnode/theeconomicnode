@@ -1,25 +1,24 @@
 # Translation review: /tr/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `46b5b56e30dc924c29c8d22b0dc654a6c36f0a07124b82923745b6d3fdc6704b`; 8072 tokens in, 3119 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `e0a8f2972e56aeefdbe545ea2f722dfd78036195b0fbb18b50cd6997908f23f9`; 8274 tokens in, 3486 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should distinguish a decline in the occurrence of bitcoin-round amounts from a decline in their size, and clarify the instructions for preserving attribution, linking images and citing the research.
+Only after the fixes below. The Turkish text should distinguish clipping a chart from a web page from cropping the chart itself, make clear how a linked image is loaded, describe the observed decline without adding a claim about its progression, and retain the English title in the citation.
 
 ## Findings
 
-- **F1** (major, segment 17): “Bandı kırpmayın” tells readers not to crop the band itself. The English tells them not to crop the band out of the image, which is how they could lose the required attribution.  
-  Proposed fix: Lütfen görseli kırparken kaynak bandını kesip çıkarmayın.
-- **F2** (major, segment 19): “Çalışmaya bağlanmış görsel” can mean an image attached to or associated with the study. The English says the image itself links to the study.  
-  Proposed fix: HTML parçası standart bir <code>&lt;figure&gt;</code> öğesidir: tıklandığında çalışmaya yönlendiren bir görsel ve bulguyu, kaynak belirtimini ve lisansı içeren bir açıklama.
-- **F3** (major, segment 22): “Görseli çalışmaya bağlayın” does not clearly tell readers to make the image a clickable link to the study; it can be read as an instruction to attach the image to the study.  
-  Proposed fix: Markdown kullanan bir blog, wiki veya not aracı için görseli tıklandığında çalışmaya yönlendirecek şekilde ekleyin ve kaynak belirtimini görselin altına koyun.
-- **F4** (critical, segment 32): “Bitcoin cinsinden yuvarlak tutarların azaldığını” can be read as saying the amounts themselves became smaller. The finding concerns how often bitcoin-round amounts occur, not their size.  
-  Proposed fix: Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarlara daha az rastlandığını gösterir, ancak "buradaki hiçbir sonuç, mal veya hizmetlerin dolar ya da bitcoin cinsinden fiyatlandığını göstermez."
-- **F5** (major, segment 34): In “Bir çalışmayı, veri setini veya tek bir bulguya yazılı olarak atıf yapmak,” only the last item has the case required by “atıf yapmak.” This obscures that the guidance covers citing all three items. The translation also drops the explicit link between the study and its dataset.  
-  Proposed fix: Bir çalışmaya, o çalışmanın veri setine veya tek bir bulguya yazılı olarak atıf yapma ve verinin kendisiyle çalışma konuları ayrı notlarda ele alınır.
+- **F1** (major, segment 17): “Bir web sayfasından kırpılsa” can be read as saying that the credit survives cropping the image itself. The English refers to clipping the chart out of a web page, not trimming the chart or its credit band.  
+  Proposed fix: Kaynak belirtimi, görselin yanındaki ayrı bir açıklama değil, görselin parçasıdır. Bu nedenle görsel kopyalandığında, bir web sayfasından kırpılarak alındığında, bir belgeye yapıştırıldığında veya ekran görüntüsü alındığında kaynak belirtimi korunur.
+- **F2** (major, segment 30): “Bağlamak” does not clearly mean using a web link. The heading contrasts linking to the hosted image with copying the image.  
+  Proposed fix: Görselin bağlantısını kullanmak veya görseli kopyalamak
+- **F3** (major, segment 31): “Adresiyle bağlanan bir görsel” obscures the distinction between displaying an image from its URL and merely providing a clickable link to it. The point is that the displayed image is loaded from the publisher’s site.  
+  Proposed fix: Görseli kendi sayfanıza adresini kullanarak eklerseniz, görsel bizim sitemizden yüklenir ve yayımladığımız hâliyle görünür.
+- **F4** (critical, segment 33): “Giderek daha az rastlandığını” adds the idea of a progressive decline. “Falling” states the direction of change without specifying how the decline unfolded.  
+  Proposed fix: Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarların daha az görüldüğünü gösterir, ancak "buradaki hiçbir sonuç, mal veya hizmetlerin dolar ya da bitcoin cinsinden fiyatlandığını göstermez."
+- **F5** (major, segment 48): The citation replaces “Put our charts on your website or in your slides” with a Turkish title. For citations to the publisher’s own pages, the glossary requires the English title followed by the Turkish translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Put our charts on your website or in your slides [Grafiklerimizi web sitenizde veya sunumlarınızda kullanın]. Rehber. https://theeconomicnode.com/methods/notes/embedding-our-charts/
 
 ## Could not verify
 
-- The supplied text does not specify whether the decline in segment 32 is measured as a count, share or rate.
-- The credit-band sample, HTML and Markdown examples, and full conversion command referenced in the text were not supplied for review.
+- The chart and its data were not supplied, so the exact measure behind “bitcoin-round amounts falling” could not be verified.

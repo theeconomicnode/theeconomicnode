@@ -1,24 +1,19 @@
 # Translation review: /id/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d1c108aea2c3e44063de9723d50d4a04d78a192455b9d0d1cff0b88c3cdbf237`; 7832 tokens in, 2922 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `178120f4cc6817fb012329d89f3c26159b5c37ea17223ef828d98265e7ca4850`; 7995 tokens in, 2161 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to make clear that cropping must not remove the credit band, preserve the scope of the finding card’s caveat, and avoid implying that the chart shows a decline in nominal bitcoin amounts.
+Only after the fixes below. The translation makes the chart’s finding more specific than the English supports and drops the original title from the recommended citation.
 
 ## Findings
 
-- **F1** (major, segment 17): “Mohon jangan memotong pita itu” can read as an instruction not to cut through the band. The English specifically asks readers not to crop the band out of the image.  
-  Proposed fix: Mohon jangan menghilangkan pita kredit saat memotong gambar.
-- **F2** (major, segment 28): “Apa yang tidak ditunjukkan oleh temuan ini” makes the finding the explicit subject of the caveat. The English label, “what this does not show,” does not specify that referent.  
-  Proposed fix: Setiap studi juga memiliki kartu temuan: satu gambar dengan angka utama, baris "apa yang tidak ditunjukkan di sini", dan kredit.
-- **F3** (critical, segment 32): “Jumlah yang bulat jika dinyatakan dalam bitcoin menurun” can be read as saying that the nominal values of those amounts went down. The English describes a decline for bitcoin-round amounts without specifying in this sentence which statistic declined.  
-  Proposed fix: Grafik utama studi itu menunjukkan penurunan pada kategori jumlah yang bulat dalam satuan bitcoin
-- **F4** (major, segment 34): “Bekerja dengan datanya sendiri” can be read as working with one’s own data. “Working with the data itself” refers to working directly with the study’s data, as distinct from citing it.  
-  Proposed fix: Cara mengutip studi, kumpulan datanya, atau satu temuan secara tertulis dibahas dalam catatan tersendiri. Cara menggunakan data studi itu sendiri juga dibahas dalam catatan tersendiri.
+- **F1** (critical, segment 33): “Jumlah bulat dalam bitcoin semakin jarang ditemukan” says that round amounts are increasingly rare to find. “Bitcoin-round amounts falling” reports a decline but does not specify here whether the chart measures a count, a share, or something else.  
+  Proposed fix: Grafik utamanya menunjukkan penurunan pada metrik untuk jumlah yang tergolong bulat jika dinyatakan dalam bitcoin
+- **F2** (major, segment 48): The recommended citation replaces “Put our charts on your website or in your slides” with “Gunakan grafik kami di situs web atau slide Anda.” The glossary requires citations of the project’s own pages to retain the English title and put the translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Put our charts on your website or in your slides [Gunakan grafik kami di situs web atau slide Anda]. Panduan. https://theeconomicnode.com/methods/notes/embedding-our-charts/
 
 ## Could not verify
 
-- Whether the English control labels match those displayed on the study page.
-- The credit band, code examples, and alt text referred to but not reproduced in the supplied segments.
-- Which statistic declines in segment 32; the supplied English does not identify it.
+- The exact metric shown in the main chart in segment 33; the chart and its axis labels were not supplied.
+- Whether the live study pages use the English interface labels quoted in segments 8 and 10–14.

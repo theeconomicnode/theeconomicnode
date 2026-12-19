@@ -1,68 +1,53 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "id",
- "translation_sha256": "d1c108aea2c3e44063de9723d50d4a04d78a192455b9d0d1cff0b88c3cdbf237",
- "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
- "round": 2,
+ "translation_sha256": "178120f4cc6817fb012329d89f3c26159b5c37ea17223ef828d98265e7ca4850",
+ "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 31505,
- "tokens_in": 7832,
- "tokens_out": 2922,
- "cost_usd": 0.0224,
+ "bytes_sent": 32050,
+ "tokens_in": 7995,
+ "tokens_out": 2161,
+ "cost_usd": 0.0188,
  "usage": {
-  "prompt_tokens": 7832,
-  "completion_tokens": 2922,
-  "total_tokens": 10754,
+  "prompt_tokens": 7995,
+  "completion_tokens": 2161,
+  "total_tokens": 10156,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2374,
+   "reasoning_tokens": 1797,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear that cropping must not remove the credit band, preserve the scope of the finding card’s caveat, and avoid implying that the chart shows a decline in nominal bitcoin amounts.",
+ "verdict": "Only after the fixes below. The translation makes the chart’s finding more specific than the English supports and drops the original title from the recommended citation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Mohon jangan memotong pita itu” can read as an instruction not to cut through the band. The English specifically asks readers not to crop the band out of the image.",
-   "fix": "Mohon jangan menghilangkan pita kredit saat memotong gambar."
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Jumlah bulat dalam bitcoin semakin jarang ditemukan” says that round amounts are increasingly rare to find. “Bitcoin-round amounts falling” reports a decline but does not specify here whether the chart measures a count, a share, or something else.",
+   "fix": "Grafik utamanya menunjukkan penurunan pada metrik untuk jumlah yang tergolong bulat jika dinyatakan dalam bitcoin"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 28,
-   "problem": "“Apa yang tidak ditunjukkan oleh temuan ini” makes the finding the explicit subject of the caveat. The English label, “what this does not show,” does not specify that referent.",
-   "fix": "Setiap studi juga memiliki kartu temuan: satu gambar dengan angka utama, baris \"apa yang tidak ditunjukkan di sini\", dan kredit."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Jumlah yang bulat jika dinyatakan dalam bitcoin menurun” can be read as saying that the nominal values of those amounts went down. The English describes a decline for bitcoin-round amounts without specifying in this sentence which statistic declined.",
-   "fix": "Grafik utama studi itu menunjukkan penurunan pada kategori jumlah yang bulat dalam satuan bitcoin"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“Bekerja dengan datanya sendiri” can be read as working with one’s own data. “Working with the data itself” refers to working directly with the study’s data, as distinct from citing it.",
-   "fix": "Cara mengutip studi, kumpulan datanya, atau satu temuan secara tertulis dibahas dalam catatan tersendiri. Cara menggunakan data studi itu sendiri juga dibahas dalam catatan tersendiri."
+   "segment": 48,
+   "problem": "The recommended citation replaces “Put our charts on your website or in your slides” with “Gunakan grafik kami di situs web atau slide Anda.” The glossary requires citations of the project’s own pages to retain the English title and put the translation in square brackets.",
+   "fix": "The Economic Node (2026). Put our charts on your website or in your slides [Gunakan grafik kami di situs web atau slide Anda]. Panduan. https://theeconomicnode.com/methods/notes/embedding-our-charts/"
   }
  ],
  "could_not_verify": [
-  "Whether the English control labels match those displayed on the study page.",
-  "The credit band, code examples, and alt text referred to but not reproduced in the supplied segments.",
-  "Which statistic declines in segment 32; the supplied English does not identify it."
+  "The exact metric shown in the main chart in segment 33; the chart and its axis labels were not supplied.",
+  "Whether the live study pages use the English interface labels quoted in segments 8 and 10–14."
  ],
  "responses": {}
 }
