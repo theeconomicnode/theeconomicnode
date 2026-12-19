@@ -1,41 +1,55 @@
 {
  "page": "/subscribe/",
  "lang": "vi",
- "translation_sha256": "1f5a343ae8567823374f0f66e447cc3944649d1384389a1eb76c792e79aabdff",
- "source_sha256": "3998a0a7b9e3fb4e8748592e6c0d7339c930b961dd5d846eddc89956b0d30e66",
- "round": 2,
+ "translation_sha256": "aaea15b22f054b256239ea894d5e37318ff0c682ed05d14f0f1e5fa3482311d6",
+ "source_sha256": "3a2f1fe3555e471c5b4c92fe55d3f86bfc812c8b21f19972aa30ef439fa2bbc2",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 22479,
- "tokens_in": 5518,
- "tokens_out": 1120,
- "cost_usd": 0.0111,
+ "bytes_sent": 23078,
+ "tokens_in": 5644,
+ "tokens_out": 1661,
+ "cost_usd": 0.0139,
  "usage": {
-  "prompt_tokens": 5518,
-  "completion_tokens": 1120,
-  "total_tokens": 6638,
+  "prompt_tokens": 5644,
+  "completion_tokens": 1661,
+  "total_tokens": 7305,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 968,
+   "reasoning_tokens": 1277,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The release schedule should not read as though all studies are published on a single fixed day.",
+ "verdict": "Only after the fixes below. The translation should make clear that releases follow a schedule of set days, that Buttondown processes addresses solely on the project's behalf to send updates, and that the social-media thread itself is short.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Vào ngày cố định” can be read as a single fixed release day. The English says “on set days,” without specifying a single day.",
-   "fix": "Các nghiên cứu mới được phát hành vào những ngày đã ấn định, sau khi từng nghiên cứu đã vượt qua các bước kiểm tra."
+   "problem": "“Vào ngày cố định” suggests a single fixed release day rather than a schedule of set days. The sentence should also make clear that each study is released only after passing its own checks.",
+   "fix": "Mỗi nghiên cứu mới được phát hành vào một trong những ngày đã định, sau khi đã vượt qua các bước kiểm tra."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Xử lý chúng chỉ thay mặt chúng tôi để gửi bản cập nhật” makes the scope of “chỉ” unclear in the privacy disclosure. The English limits Buttondown's processing of email addresses to sending updates on the project's behalf.",
+   "fix": "Buttondown chỉ xử lý các địa chỉ email đó để thay mặt chúng tôi gửi thông tin cập nhật."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Một chuỗi bài ngắn” can be read as a thread made up of short posts. The English describes the thread as short, not the individual posts.",
+   "fix": "Mỗi nghiên cứu đã công bố được tóm tắt trong một chuỗi ngắn các bài đăng, kèm liên kết đến toàn văn nghiên cứu, phương pháp và dữ liệu của nghiên cứu đó."
   }
  ],
  "could_not_verify": [],
