@@ -1,52 +1,73 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "tr",
- "translation_sha256": "e09daa6a1f3d117f5c9e2b10ea7fcadfc981d3a53005f6bfd3b49dab148ad483",
+ "translation_sha256": "bcac39e651d081cf006a780a45263872ce89e31e5167a1ad6ba287c12b284d2e",
  "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37247,
- "tokens_in": 9338,
- "tokens_out": 3480,
- "cost_usd": 0.0267,
+ "bytes_sent": 37305,
+ "tokens_in": 9350,
+ "tokens_out": 4283,
+ "cost_usd": 0.0308,
  "usage": {
-  "prompt_tokens": 9338,
-  "completion_tokens": 3480,
-  "total_tokens": 12818,
+  "prompt_tokens": 9350,
+  "completion_tokens": 4283,
+  "total_tokens": 13633,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3159,
+   "reasoning_tokens": 3547,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish prior exploratory analysis from merely inspecting the data and make clear that the Bitcoin record is the reference against which the evidence is checked.",
+ "verdict": "Only after the fixes below. The translation preserves the note’s main disclosures about previously explored data and late timestamps, but it makes one statistical caution more categorical and introduces avoidable ambiguity in several passages.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Daha önce incelediğimiz verileri” says the data had already been examined, but the English specifically discloses that the authors had already used those data for exploration.",
-   "fix": "Şimdiye kadarki çalışmalarımızda, daha önce keşif amacıyla incelediğimiz verileri doğrulama çalıştırmasında kullandık."
+   "severity": "major",
+   "segment": 2,
+   "problem": "In “testlerini ... yazıp Bitcoin'de zaman damgası vurduğumuz,” the object of “yazıp” cannot also serve as the recipient of the timestamp: “zaman damgası vurmak” requires a dative complement. The sentence does not clearly say that the written tests are what gets timestamped.",
+   "fix": "Her çalışmanın testlerini doğrulama analizi yürütülmeden önce neden yazıya geçirdiğimiz ve bunlara neden Bitcoin üzerinde zaman damgası vurduğumuz, bunun neyi kanıtladığı ve nerede eksik kaldığımız."
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Bir şey mutlaka şaşırtıcı görünecektir” adds an explicit guarantee through “mutlaka.” The English says something “will look surprising,” without that added emphasis on certainty.",
+   "fix": "Bitcoin defterini yıla, çıktı büyüklüğüne, günün saatine ya da script türüne göre bölün; bir şey şaşırtıcı görünecektir."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Zaman aralığı” restricts “window” to a time interval, although the passage also describes splits by non-time variables such as output size.",
+   "fix": "Testler sonuçlar görülebilir hâle geldikten sonra seçilirse, istemeden bile olsa, bir örüntüyü en güçlü gösteren aralığı, eşiği ya da karşılaştırma grubunu seçmek kolaydır."
+  },
+  {
+   "id": "F4",
    "severity": "major",
    "segment": 36,
-   "problem": "“Bitcoin üzerinden kontrol edebilir” presents Bitcoin as the means of checking. “Check them against Bitcoin” says that the Bitcoin record is what readers check the published materials against.",
-   "fix": "böylece herkes bunları Bitcoin blokzincirindeki kayıtlarla karşılaştırarak kontrol edebilir."
+   "problem": "“<a href=\"/methods/\">how our methods work</a> [yöntemlerimiz nasıl işliyor] bölümüne” presents the English link text as a section title. The source uses it as part of the sentence directing readers to the methods page.",
+   "fix": "Her çalışmanın izlediği sürecin tamamı için <a href=\"/methods/\">yöntemlerimizin nasıl işlediğine</a> bakın."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Küçük bitcoin coin'leri” leaves “küçük” open to a reading about the size of the coins themselves rather than the BTC amount.",
+   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Düşük tutarlı bitcoin coin'leri daha sık harcanıyor]"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so I could not check whether they were preserved unchanged."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation and order could not be checked."
  ],
  "responses": {}
 }

@@ -1,52 +1,59 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "id",
- "translation_sha256": "a15bd8f36f0f257d3e892fce10816ffedf38ed8fad6fe0cbfde7494bee642964",
+ "translation_sha256": "f1ab73892d7aa7795dfed1b93f4e3b647ba9ba060120a65eaa64e9aba358c51d",
  "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37075,
- "tokens_in": 9075,
- "tokens_out": 2621,
- "cost_usd": 0.0222,
+ "bytes_sent": 37110,
+ "tokens_in": 9082,
+ "tokens_out": 1941,
+ "cost_usd": 0.0188,
  "usage": {
-  "prompt_tokens": 9075,
-  "completion_tokens": 2621,
-  "total_tokens": 11696,
+  "prompt_tokens": 9082,
+  "completion_tokens": 1941,
+  "total_tokens": 11023,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2299,
+   "reasoning_tokens": 1519,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should state where the authors fell short of their standard, and the verification paragraph should make clear that readers can check the evidence against records on Bitcoin.",
+ "verdict": "Only after the fixes below. The description and verification section need to state more precisely what the timestamp proves and what it does not.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“di mana kami kurang menerapkannya” recasts “where we have fallen short” as a matter of applying the procedure insufficiently, rather than acknowledging where the work did not meet the stated standard.",
-   "fix": "Mengapa kami mencatat uji setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, dan dalam hal apa kami tidak memenuhi standar tersebut."
+   "problem": "“Memberi cap waktu di Bitcoin” leaves unstated what is timestamped. “Apa buktinya” asks what the evidence is, rather than what the procedure proves, and “belum sesuai standar” introduces a standard not named in this sentence.",
+   "fix": "Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada catatan uji itu di Bitcoin, apa yang dibuktikan oleh proses tersebut, dan dalam hal apa pelaksanaannya masih kurang."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“memeriksanya terhadap Bitcoin” is a literal rendering that obscures what readers check against: the records on the Bitcoin blockchain, not Bitcoin in the abstract.",
-   "fix": "sehingga siapa pun dapat memeriksanya dengan mencocokkannya dengan catatan di blockchain Bitcoin."
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“Berkas itu sudah ada paling lambat pada blok tersebut” does not clearly express a time limit and can be read as saying the file itself is in the block. The English says the block establishes the latest point by which the file already existed.",
+   "fix": "bahwa berkas itu sudah ada paling lambat saat blok tersebut dibuat."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Mengaitkan versi dokumen dengan waktu tertentu” describes a time association but leaves out that the timestamp fixes the exact version of the document. The English contrasts that guarantee with what the timestamp cannot establish about the researchers’ conduct.",
+   "fix": "Cap waktu menetapkan versi persis dokumen yang menjadi acuan, tetapi tidak membuktikan bagaimana kami bertindak."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked."
  ],
  "responses": {}
 }

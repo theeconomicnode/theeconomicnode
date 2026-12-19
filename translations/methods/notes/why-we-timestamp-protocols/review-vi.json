@@ -1,66 +1,52 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "vi",
- "translation_sha256": "d734878affeb95d1300ec43955598cdbf85d2129479fa9d38c118cab466ac76a",
+ "translation_sha256": "9a827f22e9e153571ca03d740404017914bed0371bf0fcad10311cd06e83f7f4",
  "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39764,
- "tokens_in": 9377,
- "tokens_out": 2660,
- "cost_usd": 0.0227,
+ "bytes_sent": 39748,
+ "tokens_in": 9374,
+ "tokens_out": 3302,
+ "cost_usd": 0.0259,
  "usage": {
-  "prompt_tokens": 9377,
-  "completion_tokens": 2660,
-  "total_tokens": 12037,
+  "prompt_tokens": 9374,
+  "completion_tokens": 3302,
+  "total_tokens": 12676,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2150,
+   "reasoning_tokens": 2953,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description should state clearly that the authors timestamp the tests themselves, the verification instructions should specify the OpenTimestamps client, and the disclosure about selective publication should not add a formal pass condition.",
+ "verdict": "Only after the fixes below. The title and description need to distinguish when the tests were written down, when they were timestamped, and when the results were examined.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“đóng dấu thời gian kiểm định” can be read as stamping the time of the test rather than timestamping the tests themselves. It also leaves out who does this.",
+   "problem": "“Trước kết quả” drops “looking at.” It can be read as saying the timestamp predates the results themselves, rather than the authors’ examination of them.",
    "fix": "Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“ghi lại kiểm định từng nghiên cứu” can be read as recording the testing of each study rather than writing down each study’s tests. “đóng dấu thời gian trên Bitcoin” then leaves unclear what is timestamped.",
-   "fix": "Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc đó chứng minh được gì và chúng tôi đã có những thiếu sót nào."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“phần mềm OpenTimestamps” refers to OpenTimestamps software generally, rather than specifying the client used to run the two commands.",
-   "fix": "Để kiểm tra một bằng chứng, cần chạy hai lệnh bằng phần mềm máy khách OpenTimestamps:"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“giao thức cho kết quả đạt tiêu chí kiểm định” narrows “the one that worked” to a protocol whose results formally met the test criteria. The English does not specify that condition.",
-   "fix": "Ai đó có thể đóng dấu thời gian cho nhiều giao thức rồi chỉ công bố giao thức nào thành công."
+   "problem": "Placing “trước lần chạy xác nhận” after “đóng dấu thời gian chúng trên Bitcoin” makes it sound as though the Bitcoin timestamp is always made before the run. The English attaches that timing to writing down the tests; segment 37 discloses that some timestamps were made after the run.",
+   "fix": "Vì sao chúng tôi ghi lại các kiểm định của mỗi nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc đó chứng minh được gì, và chúng tôi đã có những thiếu sót nào."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps command lines described in segments 24–25 were not included, so their preservation in the translation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked."
  ],
  "responses": {}
 }
