@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "2887e69672289fe7c4c9e6a5629c8a98160e0ba72d4816a21fd7201cdde2ea5f",
+ "post_sha256": "df927c5286c370fabaed57e9c3b50c156bd2663f5c8c661d6bf3127f922980cb",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,52 +8,50 @@
  "source_sha256": "591ff18b9cb563867da385e61c6867c3de994bc1359dae343764955d97972f44",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0501,
+ "cost_usd": 0.0446,
  "usage": {
-  "prompt_tokens": 25591,
-  "completion_tokens": 4907,
-  "total_tokens": 30498,
+  "prompt_tokens": 25618,
+  "completion_tokens": 3804,
+  "total_tokens": 29422,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4383,
+   "reasoning_tokens": 3391,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by an overbroad opening. The figures support specific rounding measures in selected transactions, not all ways an amount can be round in sats.",
+ "verdict": "Publication is blocked because the first part uses a study-specific term without explaining it where it appears. Two qualifications would also help readers interpret the findings.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Few small amounts recorded on Bitcoin's blockchain are round, in dollars or in sats” extends the finding beyond the tested sat thresholds and transaction population. The later figures test multiples of 1,000 and 10,000 sats, not every way an amount might be round in sats.",
-   "fix": "Replace the opening with: “In simple 2025 transactions, few small amounts were multiples of 1,000 sats; 3.9% were round in dollars after subtracting those expected by chance.”"
+   "problem": "“Simple 2025 transactions” uses the study’s special classification without explaining it until part 2.",
+   "fix": "Explain it at first use: transactions that created one or two amounts of bitcoin, excluding those combining three or more pieces into one."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "The post describes recorded amounts and says they do not show prices, but omits that the amounts include change, which can shift either share.",
-   "fix": "Add: “Change is included and can shift either share. This data can't separate it.”"
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "The post counts “amounts out” without saying that these include change and can be moves between someone’s own wallets, rather than payments.",
+   "fix": "Add: “The amounts include change and moves between someone’s own wallets; they are not necessarily payments.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 10,
    "where": "Bluesky, Nostr and X, part 3",
-   "problem": "The decline is reported accurately, but the post omits that part of it may come from using a fixed sat step rather than a change in behavior.",
-   "fix": "Add: “As bitcoin's price rose, the same 1,000-sat step became a bigger share of a small dollar amount. How much this explains the decline is unknown.”"
+   "problem": "The decline is reported without noting that the fixed sat step may explain part of it.",
+   "fix": "Add: “The study checks for multiples of a fixed number of sats; how much that explains the decline is unknown.”"
   }
  ],
- "could_not_verify": [
-  "How often small amounts are round at sat levels below 1,000 sats."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
