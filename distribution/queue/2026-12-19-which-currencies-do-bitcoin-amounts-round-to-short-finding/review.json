@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "458cbfea608fc8e46a49aa9aa91e0417dd2309c84c7e05778dc014eba130f864",
+ "post_sha256": "73453dfb7c0f95fa15d817aa1a70e76f6e507cd02988c8d201495765b75c7cbd",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,44 +8,37 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0264,
+ "cost_usd": 0.0205,
  "usage": {
-  "prompt_tokens": 22299,
-  "completion_tokens": 6110,
-  "total_tokens": 28409,
+  "prompt_tokens": 22291,
+  "completion_tokens": 3755,
+  "total_tokens": 26046,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5119,
+   "reasoning_tokens": 3191,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description supports the main finding and its scope. A little more context would make the currency comparison easier to interpret.",
+ "verdict": "The research claims are supported. The description repeats its explanation of the chance estimate.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube description, first paragraph",
-   "problem": "The description says that amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that this can move their estimates in either direction.",
-   "fix": "Add: “which can move their figures up or down.”"
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description",
-   "problem": "The description gives the finding but does not explain why round amounts are informative.",
-   "fix": "Add: “That gives a clue to which currencies amounts are set in, without knowing who sent them. It is a clue, not a direct observation.”"
+   "where": "YouTube part 1",
+   "problem": "The explanation that amounts “3% to 5% from the round number” estimate chance appears twice.",
+   "fix": "Remove the second parenthetical explanation, keeping the first."
   }
  ],
  "could_not_verify": [
-  "The supplied alt text does not establish what the video actually narrates, its duration, or whether its chart retains the source, units, date range and caption."
+  "The video’s duration, narration, subtitles, voice model and human approval are not established by the supplied study.",
+  "The video itself is not supplied, so its chart’s displayed source, units, date range and caption cannot be checked."
  ],
  "responses": {}
 }

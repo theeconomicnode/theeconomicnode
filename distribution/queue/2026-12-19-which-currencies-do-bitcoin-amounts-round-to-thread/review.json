@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
- "post_sha256": "98d822c8b8be9ee4f19310adba8fcf8b8a77312c6b3ecf0ce9fdcc7ee41792ac",
+ "post_sha256": "909f30e95fa517597d83ad6c633996d7575dc4b6c14d13655f5505926b4e45f5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,68 +8,44 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0264,
+ "cost_usd": 0.0205,
  "usage": {
-  "prompt_tokens": 22299,
-  "completion_tokens": 6110,
-  "total_tokens": 28409,
+  "prompt_tokens": 22291,
+  "completion_tokens": 3755,
+  "total_tokens": 26046,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5119,
+   "reasoning_tokens": 3191,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The thread’s first part needs a clearer description of what was counted and a plain explanation of “beyond chance.” The findings otherwise follow the study.",
+ "verdict": "The cross-currency comparison omits a material qualification about how the other currencies were measured. The X version also appears to include images despite the text-only rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin transaction amounts under $10,000” can be read as a measure of transactions rather than the separate amounts they create. It also leaves the 1,000-sat minimum to the next part, where it describes the longer-period result.",
-   "fix": "Describe the first-part population as amounts created by Bitcoin transactions, at least 1,000 sats, including change back to the sender."
+   "where": "Bluesky, Nostr and X parts 1–3",
+   "problem": "“Round dollar figures … stood out far more than round euro, yuan, yen or pound figures” presents the comparison without saying that amounts round in dollars or bitcoin were set aside for the other currencies. That filtering can move their estimates up or down and materially affects the comparison.",
+   "fix": "Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin, which can move their figures up or down.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The extra share ... beyond chance” uses a statistical concept without explaining it in the first part. The later phrase “Chance is gauged from amounts 3% to 5% away” does not explain what the extra represents there.",
-   "fix": "Explain in part 1: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there; the extra is what we report.” Shorten the surrounding text as needed."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The thread says amounts round in dollars or bitcoin were set aside for the other currencies, but does not explain that doing so can move their estimates in either direction.",
-   "fix": "Add: “which can move their figures up or down.”"
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, thread",
-   "problem": "The thread reports the round-number pattern without explaining why it is informative.",
-   "fix": "Add: “That gives a clue to which currencies amounts are set in, without knowing who sent them. It is a clue, not a direct observation.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "rule": 9,
-   "where": "X, parts 1 and 3",
-   "problem": "Image alt text is supplied for both parts, but the house rule says X posts are text only.",
-   "fix": "Remove the charts and their alt text from the X version; retain the findings in text."
+   "where": "X parts 1 and 3",
+   "problem": "Both parts include image alt text, indicating images in a channel where posts are text only.",
+   "fix": "Remove the images from the X version and retain the finding in the text."
   }
  ],
  "could_not_verify": [
-  "The supplied alt text does not establish whether the chart images themselves retain their source, units, date range and meaningful captions."
+  "The chart images themselves are not supplied, so their displayed sources, units, date ranges and captions cannot be checked."
  ],
  "responses": {}
 }
