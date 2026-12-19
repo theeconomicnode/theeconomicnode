@@ -1,0 +1,74 @@
+{
+ "page": "/about/",
+ "lang": "de",
+ "translation_sha256": "470d0f5f03c77d9017d0caffb7f2820e2cc549715428dd75a12635f64c5ded47",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33624,
+ "tokens_in": 7681,
+ "tokens_out": 5636,
+ "cost_usd": 0.0359,
+ "usage": {
+  "prompt_tokens": 7681,
+  "completion_tokens": 5636,
+  "total_tokens": 13317,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4965,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should make the project's current operating status, the founder's decision-making role, and the scope of the verification instructions and data extracts clear. The investment disclosure also needs clarification before its wording can be finalized.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 18,
+   "problem": "«laufen heute» can read as a run scheduled for today. The English describes what is already operational, as distinct from what is only designed or built.",
+   "fix": "Der Full Node und die Daten-Scans laufen bereits; die eingefrorenen Protokolle sind im Einsatz."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 24,
+   "problem": "«entscheidet … über die ihm vorgelegten Entscheidungen» suggests that the founder reviews or approves decisions already made. The English says that the founder makes the design decisions on the matters put to them.",
+   "fix": "Der Gründer und Forschungsleiter entscheidet auch über die ihm vorgelegten Fragen zum Forschungsdesign."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "«wie sich das überprüfen lässt» can refer to checking the preceding statement about whether the timestamp came before or after the run. The English says the methods explain how to verify an individual item («one»), most likely a timestamp proof.",
+   "fix": "If «one» refers to a timestamp proof: «<a href=\"/methods/\">Unsere Methoden</a> erklären, wie sich ein solcher Zeitstempelnachweis überprüfen lässt.»"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«Frühphaseninvestor in Bitcoin- und Technologieunternehmen» unambiguously describes investments in companies. The English «early-stage investor in Bitcoin and technology companies» can instead describe early investments in Bitcoin itself as well as in technology companies.",
+   "fix": "If direct investment in Bitcoin is intended, use «und Erfahrung mit frühen Investitionen in Bitcoin sowie mit Frühphaseninvestitionen in Technologieunternehmen hat.» If the authors mean only investments in companies, retain the current wording."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 36,
+   "problem": "«Auszüge aus seinen veröffentlichten Messgrößen» suggests extracts from the measures themselves rather than extracts of the data values reported for those measures.",
+   "fix": "sowie einmalige Auszüge aus den veröffentlichten Werten seiner Messgrößen zur eigenen Verwendung durch die jeweilige Organisation."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 27: The English does not explicitly identify what «one» refers to.",
+  "Segment 33: The English does not resolve whether «Bitcoin» refers to a direct investment or modifies «companies»."
+ ],
+ "responses": {}
+}

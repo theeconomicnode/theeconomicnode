@@ -1,0 +1,67 @@
+{
+ "page": "/about/",
+ "lang": "tr",
+ "translation_sha256": "454fbe6630536d8e84bd60f6d2dd71f5f84b8aa781c2a26aaf202d5813ed1ccd",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33613,
+ "tokens_in": 7995,
+ "tokens_out": 3783,
+ "cost_usd": 0.0269,
+ "usage": {
+  "prompt_tokens": 7995,
+  "completion_tokens": 3783,
+  "total_tokens": 11778,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3215,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify the scope of the data-sales disclosure, what the methods page explains how to verify, the distinction between null and inconclusive results, and the founder’s credit underwriting experience.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Bireylere ait veri” can mean data belonging to individuals. The English says the project does not sell data about individuals, regardless of who owns it.",
+   "fix": "Gösterge paneli, alım satım sinyali veya bireyler hakkında veri satmıyoruz."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Bu doğrulamanın nasıl yapılacağını” leaves the object of verification unstated and can be read as referring back to the study’s confirming run. In context, “verify one” most naturally refers to verifying a timestamp.",
+   "fix": "<a href=\"/methods/\">Yöntemlerimiz</a>, bir protokole ait zaman damgasının nasıl doğrulanacağını açıklar."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Sonuçsuz kalanlar” can mean work that produced no result. The English refers to results classified as inconclusive, separately from null results.",
+   "fix": "<a href=\"/research/\">Araştırma kaydı</a>, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılanlar da dahil olmak üzere her sonucu listeler."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Kredi değerlendirme (underwriting)” names credit assessment, which is only part of credit underwriting. The English describes experience in the broader credit approval function.",
+   "fix": "büyük finans kuruluşlarında satış, operasyon ve kredi tahsisi alanlarında deneyim sahibi"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 27: The linked methods page was not supplied, so the intended referent of “verify one” could not be confirmed beyond the sentence context.",
+  "Segment 33: “Bitcoin and technology companies” can mean Bitcoin itself and technology companies, or Bitcoin companies and technology companies. The supplied text does not settle which reading is intended."
+ ],
+ "responses": {}
+}

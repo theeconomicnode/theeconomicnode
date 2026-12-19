@@ -1,0 +1,66 @@
+{
+ "page": "/about/",
+ "lang": "id",
+ "translation_sha256": "aa6414069ab19a207f023983f4457a50eb9f2d50d5dfeadf0c88e70c5bb2dde0",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33086,
+ "tokens_in": 7776,
+ "tokens_out": 4713,
+ "cost_usd": 0.0313,
+ "usage": {
+  "prompt_tokens": 7776,
+  "completion_tokens": 4713,
+  "total_tokens": 12489,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4149,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should preserve the active challenge to tests and results, resolve the scope of the founder’s investment experience, and make clear whose use the one-off extracts are for.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Ditelaah secara kritis” says the tests are reviewed critically, but does not convey that the separate AI reviewers actively challenge them.",
+   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu peninjau AI yang terpisah mengajukan sanggahan terhadap uji tersebut.</span>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Hasil ditelaah secara kritis untuk mencari kelemahannya” describes looking for weaknesses. “Results are challenged” says that the results are actively subjected to challenge, not merely examined for possible weaknesses.",
+   "fix": "hasil diuji melalui sanggahan"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Di perusahaan Bitcoin dan teknologi” commits to investments in companies only. “In Bitcoin and technology companies” can also mean investments in Bitcoin itself as well as in technology companies. The choice changes the founder’s stated experience.",
+   "fix": "If the English means Bitcoin itself and technology companies, use “serta pengalaman sebagai investor tahap awal pada Bitcoin dan pada perusahaan teknologi.” If it means both types of companies, use “serta pengalaman sebagai investor tahap awal di perusahaan yang bergerak di bidang Bitcoin maupun di perusahaan teknologi.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Untuk keperluan organisasi itu sendiri” can refer back to The Economic Node, the only organization identified in the sentence. The English means the organization receiving the extract uses it for its own purposes.",
+   "fix": "serta penyediaan cuplikan satu kali dari metrik yang telah dipublikasikannya untuk digunakan oleh organisasi penerima bagi keperluannya sendiri."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 33: The English does not establish whether “Bitcoin” refers to Bitcoin itself or modifies “companies.”"
+ ],
+ "responses": {}
+}
