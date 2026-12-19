@@ -415,6 +415,98 @@
    "limitations": "Header timestamps can differ from true time by up to about two hours; network-wide average.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "fee-going-rate-regime",
+   "name": "Fee regime of a day (calm, rising, spike)",
+   "unit": "day classification",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-21",
+     "definition": "A UTC day's median fee rate (sat/vB, all non-inscription transactions, zero-fee as 0) against the mean of the previous 30 days' medians: calm below 1.5 times, rising 1.5 to 3 times, spike 3 times or more.",
+     "sha256": "738acdf2963163c61f9b723e5e93c1cbe18d6243e7aa677427f436c245df9fad",
+     "formula": "median_d ÷ mean(median_{d−30..d−1}): calm < 1.5, rising 1.5–3, spike ≥ 3",
+     "spec_sha256": "e118a75e478b151a768694b64f0d9a53828eaeaef932e6613dfbea045ef49613"
+    }
+   ],
+   "introduced_by": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+   "coverage": "Blocks 711,000 to 979,861 (UTC days 2022-01-01 to 2026-12-06), every non-coinbase, non-inscription transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Relative to the previous month, not an absolute fee level; inscriptions excluded from the median but compete for space.",
+   "sensitivities": [],
+   "alternatives": [
+    "calm-day (price volatility, a different measure)"
+   ]
+  },
+  {
+   "id": "fee-far-above-normal",
+   "name": "Fee far above the typical rate (outsized)",
+   "unit": "share of transactions",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-21",
+     "definition": "A transaction whose fee rate is at least 10 times the UTC day's median fee rate and at least the median plus 10 sat/vB; applied to fee-rate histogram bins (log10 width 0.005) at their midpoints.",
+     "sha256": "256b62ad1a47d3b417cfe8647733f3e91b0bd99482a772794c1deaf2c05f6eb4",
+     "formula": "rate ≥ 10 × median_d and rate ≥ median_d + 10 sat/vB",
+     "denominator": "Eligible transactions in the group and day",
+     "spec_sha256": "ea33b9ccf40abe1fe2bf40d6f09a1eaf8cbb81d3627b99d3a38cfb3af7ab62c4"
+    }
+   ],
+   "introduced_by": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+   "coverage": "Blocks 711,000 to 979,861 (UTC days 2022-01-01 to 2026-12-06), every non-coinbase, non-inscription transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Relative to the day; per-bin approximation near the cut-offs.",
+   "sensitivities": [
+    "Spread-scaled version (fee-spread-scaled-outlier) gives the same ordering of calm and spike days."
+   ],
+   "alternatives": [
+    "fee-spread-scaled-outlier"
+   ]
+  },
+  {
+   "id": "fee-spread-scaled-outlier",
+   "name": "Fee outlier scaled to the day's spread",
+   "unit": "share of transactions",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-21",
+     "definition": "A transaction whose fee rate is at least the day's 90th percentile plus three times the gap between its 90th and 10th percentiles; applied per histogram bin at its midpoint.",
+     "sha256": "d6119b48a7eaa8784caa0a696172e1254111d72a694d700cc0cf4c586c8e66ee",
+     "formula": "rate ≥ p90_d + 3 × (p90_d − p10_d)",
+     "denominator": "Eligible transactions in the regime",
+     "spec_sha256": "6ebd76184e37800faf67389e5a7c3248fe564e4300fe1afa0a598243df591eb5"
+    }
+   ],
+   "introduced_by": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+   "coverage": "Blocks 711,000 to 979,861 (UTC days 2022-01-01 to 2026-12-06), every non-coinbase, non-inscription transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Depends on the day's spread; per-bin approximation.",
+   "sensitivities": [],
+   "alternatives": [
+    "fee-far-above-normal"
+   ]
+  },
+  {
+   "id": "fee-excess-above-going-rate-usd",
+   "name": "Fee paid above the typical rate (dollars)",
+   "unit": "US dollars",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-21",
+     "definition": "For each outsized transaction (fee-far-above-normal), the fee minus the day's median fee rate times its virtual size, floored at zero, in dollars at the day's closing price; summed per histogram bin.",
+     "sha256": "c839f92e004cb04807960bc9f1f4c17237fbc9a7d5ac18ab9b4977cf5d8b6622",
+     "formula": "Σ max(0, fee − median_d × vsize) × close_usd ÷ 10⁸",
+     "spec_sha256": "44e9fe8cd6c39301656bbada6067a36fff9b608a714c26af77e455b1ed4134e4"
+    }
+   ],
+   "introduced_by": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+   "coverage": "Blocks 711,000 to 979,861 (UTC days 2022-01-01 to 2026-12-06), every non-coinbase, non-inscription transaction outside the 1-in-100 discovery sample.",
+   "limitations": "A benchmark, not proof a lower fee would have confirmed as fast; a transfer to miners, not a loss.",
+   "sensitivities": [],
+   "alternatives": [
+    "fee-burden (fees as a share of value)"
+   ]
   }
  ]
 }

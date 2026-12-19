@@ -1,0 +1,522 @@
+{
+ "id": "68",
+ "slug": "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+ "kind": "study",
+ "title": "Unusually high Bitcoin fees are most common on quiet days",
+ "version": "1.0",
+ "date": "2026-12-24",
+ "reader_question": "Why do some Bitcoin transactions pay high fees even when the network is quiet?",
+ "question": "When blockspace is plentiful, how often do Bitcoin transactions pay fees far above the day's typical rate, compared with fee-spike days; does that differ by the first input's address type; and how much of the money paid above the typical rate on calm days sits in recognisable fixed fee patterns or in a few repeated fees, 2022 to December 6, 2026?",
+ "short_answer": "Fees far above the day's typical rate were 2.32 times as common on calm days as on fee-spike days. On calm days, legacy P2PKH sends paid them 1.99 times as often as native SegWit sends. Calm-day fees came to about $107 million above the typical rate, 5% of all fees.",
+ "finding_sentence": "Fees far above the going rate were about twice as common on quiet days as on fee-spike days; on quiet days, older kinds of address paid them twice as often.",
+ "does_not_show": "The chain records fees, not reasons. It can't show whether a high fee was a mistake, a deliberate choice for speed or a wallet setting, or who paid it.",
+ "why_it_matters": "Fees are how Bitcoin rations its limited space. When some transactions pay far above the typical rate on days when space is cheap, part of the network's fee-setting is evidently not tracking the price of space.",
+ "for_you": "When blocks have room to spare, the gap between the typical rate and a fee set once and left alone is at its widest. This study does not say any particular fee was wrong. It shows that fees far above the market were most common on quiet days, when fees were low compared with the month before. It also shows that the difference went to miners.",
+ "discovery": {
+  "number": "16.8%",
+  "sentence": "In 2026 (to December 6), the year with the lowest total fees in our dataset, about one dollar in every six paid in Bitcoin fees was money paid above the day's typical rate on quiet days."
+ },
+ "surprise": {
+  "text": "In 2026 (to December 6), the year with the lowest total fees in our dataset, about one dollar in every six paid in Bitcoin fees was money paid above the day's typical rate on quiet days.",
+  "chart": "cost-by-year.svg"
+ },
+ "counterargument": "Paying far above the typical rate is not necessarily a mistake. Someone who wants a transaction included promptly, every time, may pay a fixed premium whatever the market. A service may set one fee for all its customers.",
+ "finding_type": "confirmed",
+ "outcome": "H1 supported; H2 supported; H3 threshold met; H4 threshold met",
+ "unit": "non-inscription, non-coinbase transactions; fee rate in sat/vB relative to the UTC day's median; excess in dollars at the day's close",
+ "population": "every non-coinbase transaction in blocks 711,000 to 979,861 outside the 1-in-100 discovery sample (8,059,686 sample transactions excluded); inscription transactions (144,051,913) excluded from all tests and counted only in all fees; 653,805,964 other transactions read",
+ "period": "2022-01-01 to 2026-12-06 (1,801 days, 60 calendar months; 2026 partial)",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   711000,
+   979861
+  ],
+  "transactions_read": 653805964,
+  "sample_transactions_excluded": 8059686,
+  "inscription_transactions_excluded": 144051913,
+  "scan_script": "p068_scan.py",
+  "scan_script_sha256": "58f72df2bff8597488baa4a5f7a35aa25e68645b0391f4dac08494a9cd5a8da0",
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "test_code_sha256": "627699ae2817801fb70901a57319740eeb7ab463dd5e994cd07bec2ef6dea83b",
+  "results_sha256": "e5f2baaa338765688e70f50f479fd0e9900a870960c231f9b756f8009c11e3fd",
+  "run_utc": "2026-12-13T01:34Z",
+  "extraction_date": "2026-12-13"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "796725f6d3cc26c1a55c2e771d67f8d327b207fea29b17b66a71c2573dfaf2e7",
+  "timestamped_utc": "2026-12-12T14:27Z",
+  "manifest": "protocol/MANIFEST-P068.txt",
+  "manifest_sha256": "160b5ef1df7864020f806f3d86326a543e0486f5e96752a4655031eaf6c155ea",
+  "manifest_files": {
+   "P068-protocol.md": "796725f6d3cc26c1a55c2e771d67f8d327b207fea29b17b66a71c2573dfaf2e7",
+   "p068_scan.py": "58f72df2bff8597488baa4a5f7a35aa25e68645b0391f4dac08494a9cd5a8da0",
+   "study068.py": "627699ae2817801fb70901a57319740eeb7ab463dd5e994cd07bec2ef6dea83b"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-14",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-14.md"
+  },
+  {
+   "reviewer": "AI red team (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-14",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-14.md"
+  }
+ ],
+ "limitations": [
+  "Transactions, not people: one service can send many transactions, and one sender can use several address types.",
+  "The chain records fees, not reasons: a fee far above the typical rate may be a mistake, a deliberate premium for speed or certainty, or a setting.",
+  "The typical (median) rate is a benchmark, not proof that a lower fee would have confirmed as fast; excess is a transfer to miners, not a loss.",
+  "Outlier rules are relative to each day's market and applied per histogram bin (about 1.16% wide) at its midpoint, a documented approximation of a per-transaction rule.",
+  "Regimes compare each day with the previous 30 days, not with an absolute fee level; H1 compares calm with spike days only.",
+  "Inscriptions are excluded from the tests but compete for space and can raise the typical rate.",
+  "Address type is the first input's script type, a clue to the age of a set-up, not to who sends; the gap reverses for consolidations, and yearly ratios swing (1.15 to 5.14).",
+  "Whole-number rates are common among ordinary fees too and can occur by chance; H3 is a share of excess, not evidence that fixed settings cause it.",
+  "The descriptive share divides calm-day excess by all fees on all days; the median excess per outlier is not computable from the histograms.",
+  "The finer day-by-fee-rate file withholds groups under 10 transactions (about 5% of transactions, 15-22% of fees), so it reproduces each outcome but not the figures; exact reproduction uses the month table."
+ ],
+ "related": [],
+ "references": [
+  {
+   "citation": "Möser and Böhme (2015), Trends, tips, tolls",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843"
+  },
+  {
+   "citation": "Basu, Easley, O'Hara and Sirer (2019), Towards a functional fee market for cryptocurrencies",
+   "url": "https://arxiv.org/abs/1901.06830"
+  },
+  {
+   "citation": "Gündlach, Stoepker, Kapodistria and Resing (2024)",
+   "url": "https://arxiv.org/abs/2402.17474"
+  },
+  {
+   "citation": "Zhang, Zhou, Liu, Liu and Babar (2024)",
+   "url": "https://arxiv.org/abs/2405.15293"
+  },
+  {
+   "citation": "Galaxy Research (2025), Where did all the fees go?",
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitview daily bitcoin price in US dollars (close)",
+   "url": "https://bitview.space"
+  }
+ ],
+ "keywords": [
+  "transaction fees",
+  "fee market",
+  "blockspace",
+  "wallet fee settings",
+  "address types",
+  "Bitcoin transactions"
+ ],
+ "prior_work": [
+  {
+   "citation": "Möser and Böhme (2015), Trends, tips, tolls: a longitudinal study of Bitcoin transaction fees, Financial Cryptography workshops (LNCS 8977)",
+   "status": "read",
+   "how": "full text (SSRN author copy), December 14, 2026",
+   "note": "First longitudinal study of Bitcoin fees: nominal fee conventions over time and what drove their shifts.",
+   "data": "All 55.5 million transactions to December 2014; latency subsample of 9,000 transactions",
+   "period": "January 2011 to December 2014",
+   "finding": "Fees clustered on a few fixed amounts (0.0005, 0.001, then 0.0001 BTC) that shifted with default client settings and large services; most agents \"follow rules instead of economic ratio\", while fees were negligible.",
+   "comparison": "Closest earlier work: fixed settings dominating fees. We test, in today's fee-rate market (2022 to 2026), when fees sit far above the day's typical rate, by market condition and address type, and how much of the excess sits on round-sat totals and whole-number rates.",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843"
+  },
+  {
+   "citation": "Basu, Easley, O'Hara and Sirer (2019), Towards a functional fee market for cryptocurrencies, arXiv 1901.06830",
+   "status": "read",
+   "how": "full text (arXiv PDF), December 14, 2026",
+   "note": "Mechanism-design paper on Bitcoin's first-price fee auction, with a simulated counterfactual.",
+   "data": "Bitcoin blocks of December 2017 and June to July 2018 (simulation calibrated to July 2018 fees)",
+   "period": "2017 to 2018",
+   "finding": "Pay-your-bid pricing leaves no dominant bidding strategy, so users overbid; a different rule would have saved users a large simulated sum in congested months.",
+   "comparison": "Models why bids exceed what is needed in congestion; we measure fees actually paid on almost every transaction in 2022 to 2026 and find fees far above the typical rate most common when blocks are not congested.",
+   "url": "https://arxiv.org/abs/1901.06830"
+  },
+  {
+   "citation": "Gündlach, Stoepker, Kapodistria and Resing (2024), A holistic approach for Bitcoin confirmation times and optimal fee selection, arXiv 2402.17474",
+   "status": "read",
+   "how": "full text (arXiv HTML), December 14, 2026",
+   "note": "Queueing model of confirmation times, compared with a data-driven estimator resembling Bitcoin Core's.",
+   "data": "Mempool data from one node",
+   "period": "December 2018 to December 2020",
+   "finding": "Across 70 test moments the data-driven estimator overpaid in 84% and the model-based fee in 33%.",
+   "comparison": "Evaluates fee estimators against an optimal fee; we observe the fees paid and how far above the day's typical rate they sit, by market condition and address type.",
+   "url": "https://arxiv.org/abs/2402.17474"
+  },
+  {
+   "citation": "Zhang, Zhou, Liu, Liu and Babar (2024), Transaction fee estimation in the Bitcoin system, arXiv 2405.15293",
+   "status": "read",
+   "how": "full text (arXiv HTML), December 14, 2026",
+   "note": "Compares fee estimators (including Bitcoin Core's) and proposes a neural network.",
+   "data": "Six sets of 225 blocks",
+   "period": "blocks 621,293 to 622,345 (early 2020)",
+   "finding": "Estimators' suggested fee rates for a two-block target were well above the median confirmed rate in the blocks tested.",
+   "comparison": "Estimator accuracy over a few hundred blocks; we measure the fees actually paid over five years and when they sit far above the typical rate.",
+   "url": "https://arxiv.org/abs/2405.15293"
+  },
+  {
+   "citation": "Galaxy Research (Owens, 2025), Where did all the fees go? Analyzing Bitcoin's onchain activity and UTXO set",
+   "status": "read",
+   "how": "full text (Galaxy website), December 14, 2026",
+   "note": "Industry analysis of falling fees, 2023 to 2025.",
+   "data": "Galaxy's own full node",
+   "period": "2023 to August 2025",
+   "finding": "Median daily fees fell more than 80% from April 2024; about 15% of blocks were \"free blocks\" by August 2025; fee-rate spread compressed.",
+   "comparison": "Describes the low-fee years in which we find the share of fees paid above the typical rate on calm days highest; it does not measure fees far above the typical rate.",
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-14",
+  "where": [
+   "web search across academic indexes, arXiv, SSRN and industry research (December 14, 2026)",
+   "prior-work list in the proposal card (December 11, 2026)"
+  ],
+  "terms": [
+   "bitcoin transaction fee overpayment",
+   "bitcoin fee estimation wallets overpay",
+   "longitudinal study bitcoin transaction fees default client",
+   "bitcoin fee market low congestion fee rates"
+  ],
+  "not_included": [
+   {
+    "citation": "Easley, O'Hara and Basu (2019), From mining to markets: the evolution of bitcoin transaction fees, Journal of Financial Economics",
+    "reason": "full text unavailable"
+   }
+  ]
+ },
+ "mentions": [
+  {
+   "name": "Möser and Böhme (2015), Trends, tips, tolls",
+   "text": [
+    "Möser and Böhme"
+   ],
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843"
+  },
+  {
+   "name": "Basu, Easley, O'Hara and Sirer (2019), Towards a functional fee market for cryptocurrencies",
+   "text": [
+    "Basu, Easley, O'Hara and Sirer"
+   ],
+   "url": "https://arxiv.org/abs/1901.06830"
+  },
+  {
+   "name": "Gündlach, Stoepker, Kapodistria and Resing (2024)",
+   "text": [
+    "Gündlach and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2402.17474"
+  },
+  {
+   "name": "Zhang, Zhou, Liu, Liu and Babar (2024)",
+   "text": [
+    "Zhang and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2405.15293"
+  },
+  {
+   "name": "Galaxy Research (2025), Where did all the fees go?",
+   "text": [
+    "Galaxy Research"
+   ],
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
+  },
+  {
+   "name": "Bitview daily USD close",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  }
+ ],
+ "charts": [
+  {
+   "file": "ratios.svg",
+   "figure": "chart-ratios",
+   "caption": "Fees far above the typical rate were 2.32 times as common on quiet days as on fee-spike days.",
+   "alt": "Bitcoin fees on quiet days: dot chart with 95% interval lines. Quiet vs fee-spike days: 2.32 times (1.68 to 3.26). Older vs newer address type on quiet days: 1.99 times (1.55 to 2.59). Older vs newer address type on rising-fee days: 0.87 times (0.68 to 1.16). A dashed line marks 1, no difference."
+  },
+  {
+   "file": "cost-by-year.svg",
+   "figure": "chart-cost",
+   "caption": "As a share of all fees it was largest when fees overall were lowest: 13.2% in 2022, 13.4% in 2025 and 16.8% in 2026, against 1.8% in 2023 and 4.3% in 2024, years of heavy fee income.",
+   "alt": "Bitcoin fees on quiet days: column chart of dollars paid above the typical rate by far-above-typical fees on quiet days: 2022 $18.5 million (13.2% of all fees), 2023 $14.0 million (1.8%), 2024 $39.3 million (4.3%), 2025 $22.9 million (13.4%), 2026 to December 6 $11.8 million (16.8%)."
+  },
+  {
+   "file": "patterns.svg",
+   "figure": "chart-patterns",
+   "caption": "About 32.5% of the quiet-day money paid above the typical rate came from fees with one of those marks.",
+   "alt": "Bitcoin fees on quiet days: two 100% bars. Round sat amounts or whole sat-per-byte rates: 32.5% of quiet-day money paid above the typical rate, 67.5% other fees. The 20 most repeated fee and size pairs: 4.1%, 95.9% everything else."
+  },
+  {
+   "file": "address-by-year.svg",
+   "figure": "chart-address",
+   "caption": "The ratio was above 1 in all five years, but it moved a lot: from 1.15 in 2025 to 5.14 in 2024.",
+   "alt": "Bitcoin fees on quiet days: line chart of the older-to-newer address-type ratio of far-above-typical fees on quiet days, one-coin sends: 2022 1.42, 2023 1.33, 2024 5.14, 2025 1.15, 2026 to December 6 2.72. A dashed line marks 1, no difference."
+  },
+  {
+   "file": "construction.svg",
+   "figure": "chart-construction",
+   "caption": "The older type is ahead in five of six shapes; consolidations (three or more coins in, one out) are the exception.",
+   "alt": "Bitcoin fees on quiet days: dumbbell chart of the share of transactions with a far-above-typical fee on quiet days, older vs newer address type: one coin in 2.32% vs 1.17%; two coins in 2.19% vs 1.32%; three or more in, two out 1.46% vs 0.73%; three or more in, one out 0.63% vs 0.95%; ten or more out 4.72% vs 0.60%; other shapes 4.11% vs 2.69%."
+  }
+ ],
+ "key_chart": {
+  "file": "ratios.svg",
+  "figure": "chart-ratios",
+  "caption": "Fees far above the typical rate were 2.32 times as common on quiet days as on fee-spike days.",
+  "alt": "Bitcoin fees on quiet days: dot chart with 95% interval lines. Quiet vs fee-spike days: 2.32 times (1.68 to 3.26). Older vs newer address type on quiet days: 1.99 times (1.55 to 2.59). Older vs newer address type on rising-fee days: 0.87 times (0.68 to 1.16). A dashed line marks 1, no difference."
+ },
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee setting",
+   "price signals",
+   "wallet defaults"
+  ],
+  "measurement": [
+   "fees relative to the day's typical rate",
+   "fee regimes",
+   "address types"
+  ]
+ },
+ "measures": [
+  "fee-going-rate-regime",
+  "fee-far-above-normal",
+  "fee-spread-scaled-outlier",
+  "fee-excess-above-going-rate-usd"
+ ],
+ "open_questions": [
+  {
+   "id": "quiet-day-fees-unmarked-share",
+   "text": "What sets the two thirds of quiet-day money paid above the typical rate that carries no fixed-looking mark?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "H3: 32.5% of calm-day excess is in round-sat or whole-rate fees; the rest has no identified pattern."
+   }
+  },
+  {
+   "id": "older-address-retirement-fees",
+   "text": "As older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H2: the address-type gap appears on calm days only."
+   }
+  }
+ ],
+ "connections": [
+  {
+   "id": "fixed-fees-and-round-amounts",
+   "study": "1",
+   "question": "Did fixed fee settings move from round sat totals to whole sat-per-byte rates at the same time as payment amounts moved from bitcoin-round to dollar-round?",
+   "origin": {
+    "type": "several_studies",
+    "note": "Exploration found round-sat fee totals fading after 2021 while whole-rate fees grew."
+   }
+  }
+ ],
+ "depends_on": [],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Spread-scaled outliers (rate ≥ p90 + 3(p90 − p10)) were 2.32 times as common on calm days as on spike days, 2022 to December 6, 2026 (95% interval 1.68 to 3.26).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 H1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "On calm days, one-input transactions with one or two outputs from P2PKH had a 1.99 times higher outlier rate than P2WPKH sends (1.55 to 2.59); above 1 in all five years; on rising days 0.87 (0.68 to 1.16); calm minus rising 1.12 (0.62 to 1.72).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 H2"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Round-sat and whole-rate fees carried 32.5% of calm-day excess (29.2% to 35.9%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 H3"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The 20 (fee, vsize) pairs frozen from the discovery sample carried 4.1% of calm-day excess (3.0% to 5.3%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 H4"
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Descriptive: calm-day excess was $106.6 million in 2022 to December 6, 2026 (5.1% of all fees), from 1.8% of fees in 2023 to 16.8% in 2026; mean per calm-day outlier $14.62.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 descriptive table (not tested)"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Research outcome: H1 supported; H2 supported; H3 threshold met; H4 threshold met (reported separately, no single verdict).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P068 decision rules"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "The pattern is consistent with fee settings that do not follow the market, more common in older set-ups; whether the excess buys something senders want (certainty, simplicity) or is a setting nobody revisited is not resolved.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "reading of F1 to F5"
+   }
+  }
+ ],
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Without the 20 frozen repeated fee pairs (set in advance)",
+   "result": "holds",
+   "note": "2.11 (1.57 to 2.89); still meets the rule."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Ten-times-the-median outlier rule instead of the spread-scaled rule (exploration sample, 2022–26)",
+   "result": "holds",
+   "note": "Calm 1.29% vs spike 0.42% of transactions, about 3.1 times (exploratory)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Earlier years, 2017–21 (exploration sample)",
+   "result": "weakens",
+   "note": "Spread-scaled ratio about 2.1 (1.11% vs 0.54%); much of the larger raw gap there was dispersion (exploratory)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Each year separately",
+   "result": "not tested",
+   "note": "Not in the frozen output; exploration found calm above spike in every 2022–26 year with spike days, 2025 close (1.35% vs 1.07%)."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Without the 20 frozen repeated fee pairs",
+   "result": "holds",
+   "note": "2.47 (1.93 to 3.26); calm minus rising 1.53 (0.93 to 2.28)."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Each year separately",
+   "result": "weakens",
+   "note": "Above 1 every year, but 2025 is 1.15 and 2024 is 5.14: unstable in size."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Other transaction shapes (all eligible transactions, secondary)",
+   "result": "weakens",
+   "note": "Older type ahead in five of six shapes (batches 7.9 times); consolidations reverse (0.63% vs 0.95%)."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Rising-fee days instead of calm days",
+   "result": "fails",
+   "note": "0.87 (0.68 to 1.16): no gap; the pattern is specific to calm days, as predicted."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Without the 20 frozen repeated fee pairs",
+   "result": "holds",
+   "note": "30.8% (27.5% to 34.2%); still above 25%."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Against the base rate of the same patterns among ordinary fees",
+   "result": "not tested",
+   "note": "Exploration compared exact-rate transaction counts in one shape (26% of sends vs 33% of their outliers), not the share of excess dollars that H3 measures; no size- and regime-matched baseline was run, so no over-representation is claimed."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Removing chance matches of the whole-rate rule",
+   "result": "not tested",
+   "note": "About 5 in 141 fees on a 141-vbyte send meet it by chance; not separable in the histograms."
+  },
+  {
+   "finding": "F4",
+   "alternative": "A top-20 list taken from the confirmation data instead of the discovery sample",
+   "result": "not tested",
+   "note": "Not computable from the frozen output; the frozen list was chosen before the run."
+  },
+  {
+   "finding": "F5",
+   "alternative": "A higher benchmark than the day's median (for example the 90th percentile)",
+   "result": "not tested",
+   "note": "Excess would be smaller; the frozen code computes only the median benchmark."
+  },
+  {
+   "finding": "F5",
+   "alternative": "Exploration sample scaled up",
+   "result": "holds",
+   "note": "Yearly excess within 7% of the confirmation figures in every year."
+  },
+  {
+   "finding": "N1",
+   "alternative": "Without the 20 frozen repeated fee pairs",
+   "result": "holds",
+   "note": "H1 and H3 rules and H2's pooled and interval conditions still met; yearly H2 not recomputed; H4 does not apply without the pairs."
+  },
+  {
+   "finding": "I1",
+   "alternative": "Senders who pay a fixed premium for certainty, or services with one fee for all customers",
+   "result": "not tested",
+   "note": "The chain does not show reasons or senders; the reading stays unresolved."
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no multi-year measurement of how often Bitcoin fees actually paid sit far above the day's typical rate, by market condition and address type; this study adds one for 2022 to 2026.",
+ "changelog": [
+  {
+   "date": "2026-12-24",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Draft for the founder's preview; release after the outside AI reviews and the founder's approval.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "Why some Bitcoin fees stay high when the network is quiet",
+ "search_description": "Fees far above the typical rate were about twice as common on quiet Bitcoin days as on fee-spike days, 2022–2026; the chain shows fees, not reasons.",
+ "next_questions": [
+  "What sets the two thirds of quiet-day money paid above the typical rate that carries no fixed-looking mark?",
+  "As older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?"
+ ]
+}
