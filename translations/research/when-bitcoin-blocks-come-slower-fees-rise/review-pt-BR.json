@@ -1,101 +1,171 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "pt-BR",
- "translation_sha256": "f2c142c7bb9972cd8b08d13313a557ba7fa12d539258a6d26543701924eb9c53",
- "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 2,
+ "translation_sha256": "5f9663bfff06595c9d13cea089aec40ba8fd13f4fe0cb9e61a67de730798db4f",
+ "source_sha256": "3820f6e5b5f6092b36da1866eca858cfb1187cb64fe32a3143e9d90687567479",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 103694,
- "tokens_in": 26587,
- "tokens_out": 6552,
- "cost_usd": 0.0593,
+ "bytes_sent": 107717,
+ "tokens_in": 27581,
+ "tokens_out": 7335,
+ "cost_usd": 0.0643,
  "usage": {
-  "prompt_tokens": 26587,
-  "completion_tokens": 6552,
-  "total_tokens": 33139,
+  "prompt_tokens": 27581,
+  "completion_tokens": 7335,
+  "total_tokens": 34916,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4245,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5450,
+   "reasoning_tokens": 5632,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits which property of mining pools was tested, the chart labels can be read as transaction ranks rather than market tenths, and two passages need to clarify which result or decision rule they refer to.",
+ "verdict": "Publish as a labelled translation only after the fixes below. The description and several chart labels blur the distinction between fees and fee rates, and some technical passages obscure what was measured, compared, or reproduced.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Ocupação e pools: em aberto” omits concentration, so it no longer identifies what remains unresolved about mining pools. “Caíram com mais frequentes” also leaves the faster-block comparison grammatically incomplete.",
-   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência, com as maiores variações na ponta barata do mercado. Ocupação dos blocos e concentração dos pools de mineração: questões em aberto."
+   "segment": 1,
+   "problem": "“Com blocos mais lentos” omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived more slowly.",
+   "fix": "Quando os blocos do Bitcoin chegaram mais devagar, as taxas foram mais altas"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 54,
-   "problem": "“Décimo mais barato” and “décimo mais caro” can be read as the tenth-cheapest and tenth-most-expensive items. The chart refers to the cheapest and most expensive tenths of block space.",
-   "fix": "Gráfico de pontos da resposta da taxa por byte a 1% a mais de blocos por dia, com intervalos de 95%: décima parte mais barata -5,5%, mediana -2,9%, décima parte mais cara -1,4%."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“As taxas do Bitcoin” does not distinguish fee rates from total fees, and “mais as baixas” does not clearly say that the largest changes were at the cheap end of the market.",
+   "fix": "De 2016 a 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência. As maiores variações ocorreram na ponta mais barata do mercado. Ocupação dos blocos e concentração da mineração em pools: questões em aberto."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 55,
-   "problem": "“Décimo mais barato” can be read as the tenth-cheapest item rather than the cheapest tenth of block space.",
-   "fix": "Décima parte mais barata"
+   "segment": 4,
+   "problem": "“Com blocos mais lentos” omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived more slowly.",
+   "fix": "Quando os blocos do Bitcoin chegaram mais devagar, as taxas foram mais altas"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 57,
-   "problem": "“Décimo mais caro” can be read as the tenth-most-expensive item rather than the most expensive tenth of block space.",
-   "fix": "Décima parte mais cara"
+   "segment": 23,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 58,
-   "problem": "“Décimo mais barato” and “décimo mais caro” can be read as the tenth-cheapest and tenth-most-expensive items. The chart refers to the cheapest and most expensive tenths of block space.",
-   "fix": "Gráfico de pontos da resposta da taxa por byte a 1% a mais de blocos por dia, com intervalos de 95%: décima parte mais barata -5,5%, mediana -2,9%, décima parte mais cara -1,4%."
+   "segment": 25,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 59,
-   "problem": "“Décimo mais barato” can be read as the tenth-cheapest item rather than the cheapest tenth of block space.",
-   "fix": "Décima parte mais barata"
+   "segment": 34,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees, even though the chart plots changes in the median fee rate.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 61,
-   "problem": "“Décimo mais caro” can be read as the tenth-most-expensive item rather than the most expensive tenth of block space.",
-   "fix": "Décima parte mais cara"
+   "segment": 40,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees, even though the chart plots changes in the median fee rate.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“Só se ambos forem opostos” can mean the two bounds must point in opposite directions to each other. The rule instead uses the direction opposite to the restriction prediction as a classification for each bound.",
-   "fix": "“não sustentada” só se, para ambos os limites, a classificação for de direção oposta à prevista pela hipótese de restrição ou de ausência de interação de magnitude relevante; caso contrário, em aberto"
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Com blocos 10% mais lentos” makes the 10% sound like a change in the speed of individual blocks rather than in the rate at which blocks arrived.",
+   "fix": "Quando os blocos chegaram a um ritmo 10% menor,"
   },
   {
    "id": "F9",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 71,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 77,
+   "problem": "“Oferta de blocos do Bitcoin e taxas” labels fee rates as fees in the chart's alternative text.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 89,
+   "problem": "In “por unidade de espaço, medida dentro de cada bloco”, “medida” can attach to “unidade de espaço”. The English says it is the fee rate that is measured within each block.",
+   "fix": "<b>Taxas por byte, não pessoas.</b> Medida dentro de cada bloco, a taxa por byte é o que uma transação ofereceu por unidade de espaço, e não o que alguma pessoa pagou no total nem por que pagou."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 104,
+   "problem": "“Quando o piso de taxas se impõe” can suggest that a floor is imposed. “When the fee floor binds” asks about periods when the floor prevents fees from falling further.",
+   "fix": "Quando o piso impede que as taxas caiam mais, quanto espaço de bloco fica sem uso e quem paga acima do piso?"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Intervalos de barato menos caro e de ocupação relativa” obscures the cheap-minus-dear slope contrast and makes the second interval sound like an interval for occupancy itself rather than for the relative difference in the fee response.",
+   "fix": "os intervalos para a diferença entre as inclinações da ponta barata e da ponta cara e para a diferença de inclinação por ocupação como fração do valor absoluto da inclinação da mediana da taxa por byte"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 175,
+   "problem": "“Barato menos caro” does not identify the two slopes being subtracted, and “fração por ocupação” can be read as the fraction of full blocks rather than the fullness-related slope difference expressed as a share of the median fee-rate slope.",
+   "fix": "diferença entre as inclinações da ponta barata e da ponta cara de -3,55 a -4,41; diferença de inclinação por ocupação, como fração do valor absoluto da inclinação da mediana da taxa por byte, de -29% a -68%"
+  },
+  {
+   "id": "F17",
    "severity": "critical",
-   "segment": 185,
-   "problem": "In “é mais acentuada que essa faixa, estimada com dados de todos os períodos de dificuldade ao longo de nove anos”, “estimada” can attach to “essa faixa”, attributing nine years of data to Buterin's range. The nine years belong to this study's estimate; Buterin's range came from two episodes.",
-   "fix": "Nossa inclinação para a taxa por byte mediana, de 2,9 (equivalente a uma elasticidade de cerca de 0,35), foi estimada com dados de todos os períodos de dificuldade ao longo de nove anos, em vez de dois episódios, e com as pontas barata e cara medidas separadamente. Essa inclinação é mais acentuada do que a faixa estimada por Buterin."
+   "segment": 180,
+   "problem": "“Um percentil de taxa igual a zero” can mean a percentile of total fees. The exclusion rule refers to a zero value for one of the fee-rate percentiles defined in the preceding segment.",
+   "fix": "Pares sem retorno de preço ou com um percentil da taxa por byte igual a zero são descartados."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 205,
+   "problem": "“Percentis de taxa” can be read as percentiles of total fees, but the period table contains fee-rate percentiles.",
+   "fix": "percentis da taxa por byte"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 244,
+   "problem": "“Cada saída é reconstruída byte a byte” can describe how reconstruction is performed. The English claims that rebuilding reproduces every output exactly, down to the byte.",
+   "fix": "e a reconstrução reproduz todos os resultados de forma idêntica, byte por byte."
   }
  ],
  "could_not_verify": [
-  "The official titles of linked project pages were not supplied, so I could not verify whether any descriptive link text is also a page title subject to the bilingual citation rule."
+  "Text embedded in the chart images and content in the linked materials were not supplied."
  ],
  "responses": {}
 }
