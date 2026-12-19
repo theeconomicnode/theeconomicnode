@@ -1,0 +1,59 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "zh-Hans",
+ "translation_sha256": "6d8b1872b01a4256035890a85376084847b58afdbe8d9c47d0d663c2bd02b657",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33515,
+ "tokens_in": 8196,
+ "tokens_out": 2389,
+ "cost_usd": 0.0201,
+ "usage": {
+  "prompt_tokens": 8196,
+  "completion_tokens": 2389,
+  "total_tokens": 10585,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1991,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should retain the English title of the linked note and clarify which price data and package versions readers need to check.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“与 AI 聊聊某项研究” replaces the English title of the linked note. The glossary requires the English title to remain identifiable, followed by the Chinese translation in square brackets.",
+   "fix": "（见 <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [与 AI 聊聊某项研究]）。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“一组每日最高价和最低价序列” can be read as requiring several series. The English specifies one price series containing both daily highs and daily lows.",
+   "fix": "平静日检查需要一条同时包含每日最高价和最低价的价格序列，而我们无权再分发该序列。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“如果研究列出了软件包” makes the instruction depend on whether packages are listed. The English makes it depend on whether package versions are listed.",
+   "fix": "首先检查你的 Python 版本；如果该研究在 <code>requirements.txt</code> 中列出了软件包版本，也检查这些版本："
+  }
+ ],
+ "could_not_verify": [
+  "The script and sample output introduced in segments 18 and 19 were not included in the supplied material."
+ ],
+ "responses": {}
+}

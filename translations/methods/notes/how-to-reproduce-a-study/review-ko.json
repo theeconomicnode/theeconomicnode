@@ -1,0 +1,46 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "ko",
+ "translation_sha256": "375eb1f948db82e639fbd576769edf98dd85692becb83cbaeecb3ae7caa64a3f",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35479,
+ "tokens_in": 8455,
+ "tokens_out": 1998,
+ "cost_usd": 0.0184,
+ "usage": {
+  "prompt_tokens": 8455,
+  "completion_tokens": 1998,
+  "total_tokens": 10453,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1745,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. Segment 8 replaces the English reference to another The Economic Node page with Korean instead of retaining the English wording and adding the Korean translation in square brackets.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "The link text «연구에 대해 AI와 대화하기» omits the English reference «chatting with an AI about a study». The glossary requires references to the project's own pages to retain the English and add the translation in square brackets.",
+   "fix": "(<a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [연구에 대해 AI와 대화하기] 참고)"
+  }
+ ],
+ "could_not_verify": [
+  "The linked page's formal title is not shown separately from the English link text in segment 8.",
+  "The script and sample console output introduced in segments 18–19 were not supplied for review."
+ ],
+ "responses": {}
+}
