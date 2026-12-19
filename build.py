@@ -60,6 +60,7 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
+import site_search as SSEARCH  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -248,7 +249,7 @@ def footer():
             # Glossary and open questions were reachable from one or two pages only (UX audit, founder decision Dec 19,
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
-                                  '<li><a href="/research/open-questions/">Open questions</a></li><!--/en-only--><li><a href="/releases/">', 1)
+                                  '<li><a href="/research/open-questions/">Open questions</a></li><li><a href="/search/">Search</a></li><!--/en-only--><li><a href="/releases/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -3347,6 +3348,8 @@ def build():
     add_image_sizes()
     focusable_tables()
     preload_fonts()
+    # Site search (founder, Dec 19, 2026; tools/site_search.py): the index is written from the finished English pages.
+    SSEARCH.build(DIST)
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(robots_txt())
@@ -3819,7 +3822,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'search-index.json', 'search.js', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
@@ -3853,6 +3856,7 @@ def check():
     bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
     bad += ['reading paths: ' + x for x in RPATHS.check_short(S.get('research_themes', {}))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
+    bad += ['search: ' + x for x in SSEARCH.check(DIST)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
     if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
     bad += conversion_check()
