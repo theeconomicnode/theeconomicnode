@@ -1,152 +1,248 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "tr",
- "translation_sha256": "cbbb805dce2b148f9bb34eb02337cc6e03affd0a7424ac99d914d6680c8e6f71",
- "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 3,
+ "translation_sha256": "a7b3eeea4e92cad6d5c304fec86e5bc3e30a1b497535953c00855823a39a3f56",
+ "source_sha256": "a3190e561e7ab3fc73ea404a1a72862cc7735307708066f8f30e198f3b9cbb6e",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 102223,
- "tokens_in": 28516,
- "tokens_out": 9852,
- "cost_usd": 0.0778,
+ "bytes_sent": 104823,
+ "tokens_in": 29202,
+ "tokens_out": 11059,
+ "cost_usd": 0.0845,
  "usage": {
-  "prompt_tokens": 28516,
-  "completion_tokens": 9852,
-  "total_tokens": 38368,
+  "prompt_tokens": 29202,
+  "completion_tokens": 11059,
+  "total_tokens": 40261,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7851,
+   "reasoning_tokens": 7765,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The headline changes the scope of the finding, and several passages obscure what was measured, how the tests were classified, or what the audit trail establishes.",
+ "verdict": "Only after the fixes below. The Turkish version blurs the distinction between a practically meaningful effect and a statistically significant one, obscures the comparison behind the main slowdown estimate, and makes the confirmation sample and some date boundaries less clear. These issues affect the headline, summary, charts and methods disclosures.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 1,
-   "problem": "“Zorluk ayarı cezbediyor” leaves out who is tempted. “Madenci tepkisi görülmedi” says no miner response was observed, rather than that there is no sign miners acted on this particular incentive.",
-   "fix": "Bitcoin&#x27;in zorluk ayarı madencileri cezbediyor. Bu teşvike karşılık harekete geçtiklerine dair işaret yok"
+   "problem": "“Madenci tepkisi görülmedi” says no miner response was observed at all. The English says there is no sign miners acted on this particular incentive. “Cezbediyor” also leaves out who is tempted.",
+   "fix": "Bitcoin&#x27;in madencilik zorluğunu yeniden ayarlaması madenciler için bir teşvik. Bu teşvike göre hareket ettiklerine dair işaret yok"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "“Sonraki ayarı kolaylaştırmak” can mean making the adjustment procedure easier. The point is to make mining easier at the next difficulty reset.",
-   "fix": "2009 ile 2026 arasında Bitcoin madencilerinin bir sonraki zorluk ayarında madenciliği kolaylaştırmak için yavaşladığına ya da saati ileri aldığına dair kanıt yok; küçük veya münferit etkiler dışlanamaz."
+   "problem": "“Sonraki ayarı kolaylaştırmak” makes the adjustment itself sound easier to perform. The point is that mining would be easier after the next difficulty adjustment.",
+   "fix": "2009–2026 döneminde Bitcoin madencilerinin, bir sonraki zorluk ayarının ardından madenciliği kolaylaştırmak için yavaşladığına ya da saati kaydırdığına dair kanıt yok; küçük veya münferit etkiler dışlanamaz."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Önceki iki haftada blokların ne kadar sürede geldiğine” can be read as measuring block arrival times within a fixed two-week span. The rule uses the actual duration of the preceding difficulty period.",
-   "fix": "Yaklaşık iki haftada bir Bitcoin, bir önceki iki haftalık dönemin gerçekte ne kadar sürdüğüne göre bu işi kolaylaştırır ya da zorlaştırır."
+   "segment": 3,
+   "problem": "“Son gözden geçirme” identifies the last review, not the last revision to the published study.",
+   "fix": "Son değişiklik: 19 Aralık 2026"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 42,
-   "problem": "“Test ‘dışlanmış’ olur” sounds as though the test itself is excluded. The phrase describes the result assigned when the entire interval lies below the threshold.",
-   "fix": "Aralığın tamamı bu eşiğin solunda kalıyorsa testin sonucu “dışlandı” olarak sınıflandırılır."
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Anlamlı ölçüde yavaşlamadı” can be read as a claim of no statistically significant slowdown. The English says the slowdown did not reach a practically meaningful size.",
+   "fix": "blokların gelişinde önemli sayılacak büyüklükte bir yavaşlama olmadı"
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 63,
-   "problem": "The semicolon before “dönemin ortasında alınan aynı ölçümle karşılaştırıldığında” detaches the mid-period comparison from the 1.6% figure. This makes 1.6% read as the raw last-day slowdown against trend rather than the estimate after subtracting the same mid-period measure.",
-   "fix": "Son günün önceki günlerin eğilimine göre yavaşlaması ölçülüp dönemin ortasındaki aynı ölçüm çıkarıldığında, ortalama yavaşlama %1,6 oldu (aralık: −%0,7 ile +%3,9)."
+   "segment": 30,
+   "problem": "“Anlamlı en küçük etki” can make the chart denominator sound like the smallest statistically significant effect rather than the smallest effect that would matter.",
+   "fix": "her tahmin, önemli sayılacak en küçük etkiye oranı olarak gösterilir"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 123,
-   "problem": "“Sınırdaki madencilik yazılımı” attaches the boundary to the software rather than to when its effects arise. “Bunlardan birini” also leaves unclear that either gap pattern could result.",
-   "fix": "Önceki bloktan son bloğa daha uzun bir aralık ya da son bloktan sonraki bloğa daha kısa bir aralık ölçümü yükseltir. Dönem sınırında madencilik yazılımı ya da havuz uygulamaları bu iki durumdan herhangi birine yol açabilir."
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Anlamlı en küçük etki” can make the chart denominator sound like the smallest statistically significant effect rather than the smallest effect that would matter.",
+   "fix": "her tahmin, önemli sayılacak en küçük etkiye oranı olarak gösterilir"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "“Yapılacak sonraki bir yeniden çalıştırma” reads as though a rerun is planned. The English only says what would happen if the analysis were rerun.",
-   "fix": "12 Aralık 2026'ya kadar olan sonuçlar sabittir. Analiz daha yeni bloklarla yeniden çalıştırılırsa bu çalışma, tarihi belirtilen ayrı bir güncelleme olarak raporlanır. Sonuç değişirse bu sürüm korunur ve yeni bir sürüm yayımlanır."
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Test ‘dışlanmış’ olur” can mean that the test itself is excluded. The English uses shorthand for the decision label that applies to the tested effect.",
+   "fix": "Çizginin tamamı bu eşiğin solunda kalıyorsa testin sonucu “dışlandı” olarak sınıflandırılır."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 168,
-   "problem": "“Pencere 7 için 2 ile 6 arası pencerelerden aynı değer” can read as reusing the same numerical value. The placebo applies the same calculation to window 7 using the trend fitted to windows 2 through 6.",
-   "fix": "plasebo = 2 ile 6 arasındaki pencerelere uydurulan doğru kullanılarak 7. pencere için aynı şekilde hesaplanan değer"
+   "segment": 63,
+   "problem": "“Ortalama %1,6 daha yavaş geldi; dönemin ortasında alınan aynı ölçümle karşılaştırıldığında” states 1.6% first as the raw slowdown relative to the preceding days and leaves the mid-period comparison dangling. The estimate is for the slowdown after that comparison.",
+   "fix": "Son gün blokların önceki günlerin eğilimine göre ne kadar yavaş geldiğini ölçtük ve bundan dönemin ortasında elde edilen aynı ölçümü çıkardık. Buna göre son gün bloklar ortalama %1,6 daha yavaş geldi (aralık: −%0,7 ile +%3,9)."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 173,
-   "problem": "“Fark iki yarıdaki değerlerin yayılımıdır” equates the difference between the reported detection figures with the spread itself. The figures differ because the two halves have different spreads.",
-   "fix": "Her iki değer çifti de eşiklerin çok altındadır. Aradaki fark bir yöntem değişikliğinden değil, iki yarıdaki değerlerin yayılımının farklı olmasından kaynaklanır."
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“Hesaplama gücünün artması hesaba katılmış olur” presents growth in computing power as a given. The English says the fitted line allows for possible growth; it does not say that growth was observed.",
+   "fix": "(böylece hesaplama gücünün dönem içinde artmış olabileceği hesaba katılır)"
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 176,
-   "problem": "“Kendi eşiğinin oranı olarak” describes a ratio belonging to the threshold rather than specifying that each estimate is divided by its own threshold.",
-   "fix": "Eşik grafiği her tahmini kendi eşiğine oranlayarak gösterir (H1 için logaritmik ölçekte); bu nedenle eşit oranlar eşit ekonomik etkiler anlamına gelmez."
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“2012’ye kadar” can be read as ending before 2012. The era includes 2012, as confirmed by the next era starting in 2013.",
+   "fix": "2012 ve öncesi: 35 saniye (48 dönem)"
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“Kapsamını veya geçerlilik koşullarını ayrıntılandırdığında” says that adding detail is enough to change a finding's status. “Qualifies” means that later evidence limits the finding or adds a condition to its validity.",
-   "fix": "Durum yalnızca sonraki kanıtlar bir bulguyu yeniden ürettiğinde, bulgunun kapsamını sınırladığında veya geçerliliğine bir koşul getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“2012’ye kadar” can be read as ending before 2012. The era includes 2012, as confirmed by the next era starting in 2013.",
+   "fix": "2012 ve öncesi: 35 saniye (48 dönem)"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 237,
-   "problem": "“Her iki yarı da iki testte ‘dışlandı’ okunur” can be read as saying the two data halves were excluded. It is the specified effects that receive the “ruled out” classification when the decision rule is applied.",
-   "fix": "Her iki yarıda da karar kuralı uygulandığında her iki test için sonuç “dışlandı” olur; keşif yarısı ikinci bir test değildir."
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“Her iki yarısında da … her iki yönde” can imply that each half showed deviations in both directions. The 2% bound applies to one average per half: negative in one half, positive in the other.",
+   "fix": "Yine de Aralık 2009'dan bu yana incelenen 470 dönemde, ayardan önceki son günün kendi eğiliminden ortalama sapması verilerin iki yarısında da mutlak değer olarak %2'yi aşmadı (birinde −%0,8, diğerinde +%1,6)."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“22:13 UTC'deki zaman damgası belgelendikten sonra” attaches 22:13 to the timestamp rather than to its attestation. The English dates the attestation at 22:13 UTC.",
-   "fix": "15 Aralık 2026, 00:24:28 UTC; zaman damgasının 14 Aralık'ta 22:13 UTC'de belgelenmesinden sonra"
+   "severity": "major",
+   "segment": 123,
+   "problem": "“Bunlardan birini üretebilir” leaves it unclear that either gap pattern could result from the software or pool conventions. “İlla birinin saati değiştirmesi olmak zorunda değildir” also obscures the distinction between the measured shift and an actual clock change.",
+   "fix": "Zaman damgasındaki bu küçük kayma, birinin saati değiştirdiği anlamına da gelmez. Önceki blok ile son blok arasındaki sürenin uzaması ya da son blok ile sonraki blok arasındaki sürenin kısalması ölçülen değeri yükseltir. Dönem sınırında kullanılan madencilik yazılımı veya havuz uygulamaları bu iki durumdan herhangi birine yol açabilir."
   },
   {
    "id": "F14",
+   "severity": "major",
+   "segment": 137,
+   "problem": "In “ortalama onu gizlediğinde,” the pronoun “onu” has no clear referent in Turkish. It is the miners’ conduct that the average can hide.",
+   "fix": "Geriye daha ilginç bir soru kalıyor: Davranışları ortalamada görünmüyorsa kimler harekete geçiyor olabilir?"
+  },
+  {
+   "id": "F15",
    "severity": "critical",
-   "segment": 271,
-   "problem": "“Bu dosyanın OpenTimestamps kanıtı ... ile birlikte donduruldu” explicitly makes the proof part of what was frozen. The English attachment is ambiguous, but the stated audit sequence establishes that the proof attests the manifest after the freeze.",
-   "fix": "<b>Protokol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> manifest dosyasında (SHA-256 <code>4826cc57…d59d</code>) donduruldu. Manifestin <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps kanıtı</a> da sunulmaktadır. Manifest, sentetik testleri ve bölme dosyasını da kapsar."
+   "segment": 149,
+   "problem": "“12 Aralık 2026’ya kadar” leaves the cutoff date’s inclusion unclear. “Through” explicitly includes December 12.",
+   "fix": "12 Aralık 2026 dâhil olmak üzere o tarihe kadarki verileri kapsayan sonuçlar sabittir."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“Yavaş geldiğinde” in both the question and the translated citation drops the comparative in “come slower” and “came slower.” The comparison is with the usual pace, not with an unspecified definition of slow.",
+   "fix": "Bloklar, madencilerin kontrol etmediği nedenlerle dönem sonuna doğru daha yavaş geldiğinde, ücretler diğer yavaşlamalardan sonra olduğu gibi yükseliyor mu? <span class=\"muted\">İlgili: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a> [Bitcoin blokları daha yavaş geldiğinde ücretler daha yüksekti].</span>"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 157,
+   "problem": "“Nasıl çalıştığımıza yeni misiniz?” is a literal rendering that does not idiomatically ask whether the reader is unfamiliar with the project’s research methods.",
+   "fix": "<b>Çalışma yöntemlerimizi ilk kez mi inceliyorsunuz?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Testlerimizi sonuçlara bakmadan önce neden sabitlediğimiz.</a>"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 163,
+   "problem": "“Artı herhangi bir düzeltme bildirimi” does not clearly promise a notice for every correction in addition to the weekly publication email.",
+   "fix": "Yalnızca yeni bir yayın olan haftalarda bir e-posta göndeririz. Ayrıca yapılan her düzeltmeyi bildiririz."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“Çift dönem verileri fiziksel olarak ayrı tutulmadı” can refer to paired periods rather than even-numbered periods. This obscures which data were not physically withheld.",
+   "fix": "ancak çift numaralı dönemlere ait veriler fiziksel olarak ayrı tutulmadı."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 176,
+   "problem": "“Kendi eşiğinin oranı” does not specify that the estimate is divided by its own threshold. That denominator explains why equal chart shares do not imply equal economic effects.",
+   "fix": "Eşik grafiği, her tahminin kendi eşiğine oranını gösterir (H1 için logaritmik ölçekte); bu yüzden eşit oranlar eşit ekonomik etkiler anlamına gelmez."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 179,
+   "problem": "“235 çift dönem” can mean 235 pairs of periods, changing what the count refers to. The sample is 235 even-numbered periods.",
+   "fix": "235 çift numaralı dönem üzerinden"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 182,
+   "problem": "“Havuzların dengeleyici davranışı” can imply that pools acted to balance one another. The English refers to behavior whose effects may cancel, without attributing that intention to pools.",
+   "fix": "tek tek havuzların etkileri birbirini götüren davranışlarının daha küçük ya da münferit etkileri gizleyip gizlemediği belirsizliğini koruyor."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 184,
+   "problem": "“2.016’ya bölünebilen bir yükseklikte” leaves the kind of height implicit in a formal definition. The divisibility condition applies to block height, for which the glossary specifies “blok yüksekliği.”",
+   "fix": "<b>Zorluk dönemi:</b> 2.016'ya tam bölünen bir blok yüksekliğinde başlayan art arda 2.016 blok"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 186,
+   "problem": "“Soru … hızlandırıldı” says the question itself was accelerated, obscuring that it was given expedited handling.",
+   "fix": "Soru 14 Aralık 2026'da kayda alındı ve hızlandırılmış incelemeye alındı. İşlem sırası aşağıdadır (tüm saatler UTC):"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 191,
+   "problem": "“Çift yarıda” does not clearly identify the even-numbered confirmation periods. “Zaman damgası belgesini kontrol eden bir geçit” also obscures that checking the attestation was a prerequisite for the run.",
+   "fix": "<b>15 Aralık, 00:24:28:</b> çift numaralı dönemlerden oluşan yarıda ilk çalıştırma denemesi. Çalıştırma öncesinde zaman damgasının Bitcoin bloğunda belgelendiği kontrol edildi. Deneme, çıktı klasörü bulunmadığı için çıktı yazmadan durdu."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“Bitcoinleri” specifies Bitcoin as the asset exposed to attacks. The English attributes to the cited authors a claim about “coins” without naming a specific currency in that claim.",
+   "fix": "stratejinin kripto paraları saldırılara açık hâle getirdiğini savundu"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“Hesaplama gücünün çoğunluğunun time-warp saldırısı” makes computing power itself the attacker. The phrase refers to miners who control most of that power.",
+   "fix": "hesaplama gücünün çoğuna sahip madencilerin gerçekleştirebileceği time-warp saldırısını önler"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 279,
+   "problem": "“Nedeniyle ve sonucu etkileyip etkilemediğiyle” reads as a broken causal phrase and obscures what information the log provides for each change.",
+   "fix": "Bu günlük, yayımdan sonra çalışmada yapılan her değişikliği, değişikliğin nedenini ve sonucu etkileyip etkilemediğini kaydeder."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“Madencilerin neye karşı test edildiğini” suggests that miners were tested against something. The change was to name the behavior the study tested for, not to suggest that individual miners were tested.",
+   "fix": "Tek cümlelik bulgu artık madencilerin hangi davranışının test edildiğini (bir sonraki dönemde madenciliği kolaylaştırma) açıkça belirtiyor; böylece ana sayfada ve arama sonuçlarında doğru anlaşılıyor."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Hangi dönem ve örneklem için geçerli olduğunu” turns the chart’s time and sample coverage into a claim about where its result is valid.",
+   "fix": "hangi dönemi ve örneklemi kapsadığını"
   }
  ],
  "could_not_verify": [
-  "The official titles of the linked pages in segments 157 and 158 are not supplied, so I could not determine whether those links use descriptive text or page titles subject to the bilingual-title rule.",
-  "Chart rendering and table cells not included in the supplied segments could not be checked."
+  "The rendered charts and the contents of the linked pages and files were not supplied. The review covers the supplied labels, alternative text and link markup, not their rendering or destinations."
  ],
- "responses": {
-  "F1": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F2": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F3": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F4": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F5": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F6": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F7": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F8": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F9": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F10": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F11": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F12": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F13": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation",
-  "F14": "rejected: round 3, text frozen; the English wording is faithful and the reviewer's rewording is a stylistic or ambiguity preference, not a clear factual, number or meaning error in the translation"
- }
+ "responses": {}
 }

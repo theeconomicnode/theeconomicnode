@@ -1,160 +1,193 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "57f731b14eead527812a711b3a221deccca6e789a89f27091181a4e2629e93c8",
- "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 3,
+ "translation_sha256": "f01d21d15c7baa702c67cc36d0d390af53aae0af9abfdcd87daf63dc627f851d",
+ "source_sha256": "a3190e561e7ab3fc73ea404a1a72862cc7735307708066f8f30e198f3b9cbb6e",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 103923,
- "tokens_in": 28354,
- "tokens_out": 9282,
- "cost_usd": 0.0748,
+ "bytes_sent": 106849,
+ "tokens_in": 29117,
+ "tokens_out": 10602,
+ "cost_usd": 0.0821,
  "usage": {
-  "prompt_tokens": 28354,
-  "completion_tokens": 9282,
-  "total_tokens": 37636,
+  "prompt_tokens": 29117,
+  "completion_tokens": 10602,
+  "total_tokens": 39719,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7074,
+   "reasoning_tokens": 7691,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean version needs to clarify what the slowdown figures are compared with, preserve the limitation on how the confirmation data were set aside, and avoid overstating the historical coverage or implying that individual miners were observed acting on the incentive.",
+ "verdict": "Only after the fixes below. The Korean needs to distinguish when mining becomes easier, what the last-day comparison measures, and what was and was not held back before confirmation. Several summaries and chart labels also need clearer wording so that readers do not mistake a difference in recorded timestamps for a change to a clock.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 1,
-   "problem": "“비트코인 채굴 난이도 조정의 유혹, 이용한 흔적은 없다” omits who is tempted. In a standalone headline, “이용한” can also be read as ordinary use of the adjustment rather than acting on the incentive to influence it.",
-   "fix": "비트코인의 채굴 난이도 조정은 채굴자를 유혹합니다. 그 유혹에 따라 행동했다는 징후는 없습니다."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“다음 난이도 조정 때 채굴을 쉽게 하려고” places the benefit at the moment of the reset, rather than making mining easier through the next reset. “고립된 효과” also obscures that effects confined to individual cases cannot be ruled out.",
+   "fix": "2009년부터 2026년까지의 데이터에서는 비트코인 채굴자들이 다음 난이도 조정에서 난이도를 낮추려고 채굴 속도를 늦추거나 블록에 기록되는 시각을 바꿨다는 증거가 없습니다. 규모가 작거나 일부 사례에 국한된 효과는 배제할 수 없습니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“다음 난이도 조정 때 채굴을 쉽게 하려고” can mean making mining easier at the moment of adjustment, rather than influencing the difficulty set by the next adjustment. “기록 시각을 옮겼다” can also mean changing when a record was made rather than changing the time written into a block.",
-   "fix": "2009년부터 2026년까지 비트코인 채굴자들이 다음 조정에서 난이도가 낮아지도록 채굴 속도를 늦추거나 블록에 적는 시각을 바꿨다는 증거는 없습니다. 규모가 작거나 일부에 국한된 효과는 배제할 수 없습니다."
+   "segment": 5,
+   "problem": "“직전 두 주가 얼마나 걸렸는지” makes it sound as if two calendar weeks themselves can take more or less time. The English uses “the last two weeks” as shorthand for the preceding difficulty period.",
+   "fix": "약 두 주마다 비트코인은 직전 난이도 기간에 해당하는 블록이 모두 생성되는 데 걸린 시간에 따라 채굴을 더 쉽게 또는 더 어렵게 만듭니다."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“직전 두 주가 얼마나 걸렸는지” reads as asking how long two weeks lasted. The rule uses the elapsed time taken to produce the previous period’s blocks.",
-   "fix": "약 두 주마다 비트코인은 직전 기간의 블록이 생성되는 데 걸린 시간에 따라 채굴을 더 쉽게 또는 더 어렵게 만듭니다."
+   "segment": 12,
+   "problem": "“시계를 의미 있게 밀어 놓은” can be read as changing an actual clock. This heading summarizes a test of how much later the recorded timestamp was, not a measurement of a clock adjustment.",
+   "fix": "<b>기록 시각이 의미 있는 수준으로 늦어지지는 않았습니다.</b>"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“이곳은 살펴보기에 유난히 분명한 자리입니다” does not clearly convey the point of the preceding facts: public block data make Bitcoin an unusually clear setting in which to look for coordination.",
-   "fix": "이런 조건 덕분에 비트코인에서는 채굴자들의 공조 여부를 다른 경우보다 명확하게 살펴볼 수 있습니다."
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“검정에 쓰지 않은” adds that none of the other half was used in the test. Segment 168 discloses that the halves share boundary timestamps.",
+   "fix": "<b>규칙을 먼저 고정했습니다.</b> 나머지 절반의 기간을 먼저 탐색한 뒤 규칙을 고정해 비트코인에 기록하고, 그 뒤에 검정을 한 번만 실행했습니다."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 63,
-   "problem": "“그 앞날들의 추세보다 평균 얼마나 느리게 나왔는지를 … 비교하면 1.6%였습니다” obscures what the 1.6% measures. “앞날들” can mean days still to come, whereas the first baseline is the trend in the preceding days. The second step subtracts the corresponding mid-period measure.",
-   "fix": "기간 마지막 날의 블록 생성이 그보다 앞선 날들의 추세보다 얼마나 느렸는지 구한 뒤, 기간 중반에 같은 방식으로 구한 값을 빼면 평균 1.6%의 둔화가 나왔습니다(범위: −0.7%~+3.9%)."
+   "severity": "major",
+   "segment": 14,
+   "problem": "“고립된 조작” does not clearly convey manipulation confined to individual cases, an explicit limit on what the study can see.",
+   "fix": "<b>볼 수 없는 것:</b> 개별 채굴자나 풀이 한 일, 일부 사례에 국한된 조작, 우리가 정한 기준보다 작은 효과."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 79,
-   "problem": "“열네 날 전체를 지나는 직선” appears twice and can be read as a line passing through each day’s observed value. The descriptive baseline is a straight line fitted using all fourteen days, including the last day.",
-   "fix": "두 곳 모두 “열네 날 전체의 데이터에 맞춘 직선”으로 바꾸세요."
+   "segment": 22,
+   "problem": "“살펴보기에 유난히 분명한 자리” is a literal rendering that obscures the point: the public record makes Bitcoin an unusually clear setting in which to look for coordination.",
+   "fix": "그래서 비트코인에서는 채굴자들이 공조하는지를 다른 곳보다 뚜렷하게 살펴볼 수 있습니다. 그래도 채굴자들은 공조할까요?"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 137,
-   "problem": "“행동에 나서는 쪽은 누구일까요?” presupposes that someone acts if the average hides the behavior. The English asks who might act, without establishing that anyone does.",
-   "fix": "그러면 더 흥미로운 질문이 남습니다. 전체 평균에 가려질 수 있는 그런 행동을 할 가능성이 있는 쪽은 누구일까요?"
+   "segment": 63,
+   "problem": "“그 앞날들의 추세” can mean the trend of the days ahead, reversing the reference period. The sentence also makes it hard to tell that 1.6% is the last-day slowdown after adjustment for the same measure taken mid-period.",
+   "fix": "기간 마지막 날에 블록이 그 이전 며칠의 추세보다 얼마나 느리게 나왔는지 구한 뒤 기간 중반의 같은 측정값을 빼면, 평균 둔화는 1.6%였습니다(범위: −0.7%~+3.9%)."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 147,
-   "problem": "“비트코인 역사 전체에 걸친” says the study covered the entirety of Bitcoin’s history. The English describes observations spanning its history without claiming that every period was included.",
-   "fix": "비트코인의 여러 시기에 걸쳐 통상적인 채굴 양상을 살펴본 결과, 평균적으로 기록 시각이 의미 있게 늦어진 흔적은 찾지 못했습니다."
+   "severity": "major",
+   "segment": 89,
+   "problem": "“평균 전방 이동” uses a spatial expression and does not tell readers of the alt text that a forward shift means a later recorded time.",
+   "fix": "비트코인 난이도 재설정: 마지막 타임스탬프에 기록된 시각이 평균적으로 얼마나 더 늦었는지를 시대별로 보여 주는 세로 막대 차트: 2012년까지 35초(48개 기간), 2013–17년 73초(69개 기간), 2018–21년 32초(49개 기간), 2022–26년 131초(69개 기간). 점선은 600초를 표시합니다."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“짝수 기간 데이터에 대한 접근을 물리적으로 차단하지는 않았습니다” describes an access-control measure that was not taken. The disclosure is that the data themselves were not physically held out, even though no even-period result was computed before the freeze.",
-   "fix": "동결 전에 짝수 기간의 결과를 계산하지는 않았지만, 짝수 기간 데이터 자체를 물리적으로 따로 떼어 두지는 않았습니다."
+   "severity": "major",
+   "segment": 100,
+   "problem": "“평균 전방 이동” again fails to express the direction in time: the chart shows how much later the last timestamp was.",
+   "fix": "비트코인 난이도 재설정: 마지막 타임스탬프에 기록된 시각이 평균적으로 얼마나 더 늦었는지를 시대별로 보여 주는 세로 막대 차트: 2012년까지 35초(48개 기간), 2013–17년 73초(69개 기간), 2018–21년 32초(49개 기간), 2022–26년 131초(69개 기간). 점선은 600초를 표시합니다."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 168,
-   "problem": "“추정치는 기간에 대한 평균” can be read as averaging the periods themselves, and “95% 구간은 … 부트스트랩 … 입니다” identifies the interval with the procedure. The source averages period-level measurements and constructs intervals by resampling periods.",
-   "fix": "추정치는 기간별 측정값의 평균이며, 95% 구간은 기간을 단위로 재표집하는 백분위 부트스트랩으로 산출했습니다(10,000회 재표집, 시드 19)."
+   "segment": 127,
+   "problem": "“공유되는 보상을 주지만” can suggest that the protocol pays a shared reward, and “개인적인 비용” suggests a personal expense. The contrast is between the benefit of easier mining for all miners and the cost borne by whichever miner slows down.",
+   "fix": "비트코인의 난이도 규칙상 채굴자들이 함께 채굴 속도를 늦추면 그 이익은 모든 채굴자에게 돌아가지만, 비용은 실제로 속도를 늦춘 채굴자가 부담합니다."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 173,
-   "problem": "“두 쌍 모두 기준보다 한참 아래” does not distinguish the tests’ effect thresholds from the approximate 80% power benchmark also called “기준” in this segment. The comparison is with the pre-set effect threshold for each test.",
-   "fix": "두 쌍의 수치 모두 각 검정에서 미리 정한 최소 효과 기준을 크게 밑돕니다. 차이는 분석 방법이 바뀌어서가 아니라 두 절반의 산포가 다르기 때문입니다."
+   "segment": 128,
+   "problem": "“고립된 조작” obscures the distinction between the systematic coordination tested and manipulation confined to individual cases, which the study cannot exclude.",
+   "fix": "일부 사례에 국한된 조작이나 우리가 미리 정한 기준보다 작은 효과는 배제하지 못합니다."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 243,
-   "problem": "“더 넓은 블록 표” can suggest a table covering a wider range of blocks. The contrast here is between the original table with additional columns and the two columns published for reproduction.",
-   "fix": "<b>공개한 블록 표:</b> 동결된 분석은 우리의 블록 공급 연구에서 가져온, 열이 더 많은 블록 표를 읽었습니다. 분석이 실제로 읽는 열은 블록 높이와 시각뿐이므로 이 두 열을 공개합니다. 이 두 열로 다시 실행하면 두 절반의 결과가 모두 정확히 재현됩니다."
+   "segment": 130,
+   "problem": "“한 채굴자나 풀의 고립된 조작” can suggest that the miner or pool is isolated, rather than that the manipulation is confined to one miner or pool.",
+   "fix": "채굴자 한 명이나 채굴 풀 한 곳에 국한된 조작, 또는 우리가 미리 정한 기준보다 작은 효과는 배제할 수 없습니다."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 246,
-   "problem": "In “난이도 조정 시점에 체인 데이터로 … 검정한,” the time phrase can modify when the researchers ran the test. It describes when the slowdown or timestamp shift would occur, not when the test was run.",
-   "fix": "검토한 연구 중에서는 비트코인의 난이도 조정 무렵에 블록 생성 속도가 느려지거나 타임스탬프가 더 늦은 쪽으로 이동하는지를 체인 데이터로 검정한 사례를 찾지 못했습니다."
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“행동에 나서는 쪽은 누구일까요?” asks who takes action under the condition stated, rather than retaining the uncertainty about who might act.",
+   "fix": "그러면 더 흥미로운 질문이 남습니다. 평균에 가려 드러나지 않는다면, 어느 채굴자나 풀이 그런 행동에 나설 가능성이 있을까요?"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 271,
-   "problem": "After “매니페스트 … 에 동결,” the dangling “OpenTimestamps 증명, 합성 테스트, 분할 파일 포함” can be read as saying that the manifest contains its own timestamp proof. The proof accompanies and attests the manifest.",
-   "fix": "<b>프로토콜:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a>(SHA-256 <code>6e1fee56…1956</code>)는 매니페스트 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a>(SHA-256 <code>4826cc57…d59d</code>)로 동결했습니다. 이 매니페스트의 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps 증명</a>과 합성 테스트, 분할 파일도 함께 제공합니다."
+   "segment": 145,
+   "problem": "In “채굴자는 꺼져 있는 동안,” the miner reads as the thing that is switched off. It is the machines' downtime that costs the miner a chance to find blocks.",
+   "fix": "기계를 끄는 채굴자는 기계가 꺼져 있는 동안 자신이 채굴할 수 있었을 블록을 포기하고, 이득의 대부분은 다른 모든 채굴자에게 돌아갑니다."
   },
   {
    "id": "F15",
+   "severity": "critical",
+   "segment": 163,
+   "problem": "“주소를 판매하지 않습니다” states the practice but drops the explicit “never” in the privacy assurance.",
+   "fix": "이메일 주소는 절대 판매하지 않습니다."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“접근을 물리적으로 차단하지는 않았습니다” recasts a disclosure about the data not being physically withheld as a statement about not physically blocking access. The point is that the even-period data were not physically set apart, despite no even-period result being computed before the freeze.",
+   "fix": "동결 전에 짝수 기간의 결과를 계산한 적은 없지만, 짝수 기간 데이터 자체를 물리적으로 따로 떼어 두지는 않았습니다."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 173,
+   "problem": "“같은 기준도 보고합니다” blurs the distinction between the same detection statistic computed on a different half and the decision thresholds. As a result, “두 쌍 모두 기준보다” can be read as comparing the pairs with the power benchmark rather than with the two tests' thresholds.",
+   "fix": "동결된 분석은 확인 절반 자체의 산포에 같은 계산을 적용해 얻은 감지 가능 효과 크기도 보고합니다. H1은 3.4%(로그로 0.033), H2는 80초입니다. 두 쌍의 값은 모두 각 검정의 판정 기준보다 한참 낮습니다. 이 차이는 방법이 달라서가 아니라 두 절반의 산포가 달라서 생깁니다."
+  },
+  {
+   "id": "F18",
    "severity": "major",
-   "segment": 277,
-   "problem": "“타임스탬프의 지연” can label a delay in recording or receiving a timestamp. The measure concerns how much later the time written in the timestamp is, not a delay in recording or arrival.",
-   "fix": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">난이도 조정 전 마지막 타임스탬프에 적힌 시각이 더 늦은 쪽으로 이동한 정도</a> <span class=\"muted\">(버전 1)</span>"
+   "segment": 182,
+   "problem": "“개별 풀의 상쇄 행동” can suggest that pools deliberately took counteracting action. The unresolved question is whether the effects of different pools' behaviour cancel out and thereby hide smaller or isolated effects.",
+   "fix": "개별 풀의 행동이 서로 상쇄되어 더 작거나 일부 사례에 국한된 효과가 가려지는지는 아직 밝혀지지 않았습니다."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 237,
+   "problem": "“영을 제외하는 것은” can mean that the analysts actively excluded zero. The English says that whether the interval excluded zero was not a decision criterion frozen in advance.",
+   "fix": "구간에 0이 포함되지 않는다는 점은 동결된 판정 규칙에 들어 있지 않았으므로, 이 결과는 기준에 못 미치고 재현되지 않은 작은 이동으로 보고합니다."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 243,
+   "problem": "“더 넓은 블록 표” does not make clear that the frozen analysis read a table with additional columns, not a table covering more blocks.",
+   "fix": "동결된 분석은 우리의 블록 공급 연구에서 가져온, 열이 더 많은 블록 표를 읽었습니다."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 246,
+   "problem": "In “난이도 조정 시점에 체인 데이터로 … 검정한,” the time phrase can modify when the earlier studies performed their tests. It should locate the slowdown or timestamp shift being tested.",
+   "fix": "검토한 선행 연구 가운데, 비트코인의 난이도 조정 시점에 블록 생성이 둔화하거나 타임스탬프가 더 늦은 쪽으로 이동하는지를 블록체인 데이터로 검정한 연구는 찾지 못했습니다."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“채굴자를 무엇에 대해 검정했는지” reads as if the miners themselves were tested, rather than their effect on next-period mining. In a revision log, “다시 쓰이는” can also mean rewritten, whereas the standard applies to text reused outside its original context.",
+   "fix": "이제 한 문장으로 요약한 발견에 검정 대상, 즉 채굴자들이 다음 기간의 채굴을 쉽게 만들었는지가 명시되어 홈페이지와 검색 결과에서도 뜻이 정확히 전달됩니다. <span class=\"muted\">이유: 작성 기준(2026년 12월 19일): 다른 곳에서 재사용하는 모든 문구는 제목 없이도 그 자체로 이해할 수 있어야 합니다.</span>"
   }
  ],
  "could_not_verify": [
-  "The rendered charts and any table cells or labels not included in the supplied segments.",
-  "The contents of linked pages, files, and archives."
+  "The linked methods note's published title is not supplied, so I could not determine whether segment 157 uses a title citation that requires the English title and a bracketed Korean translation.",
+  "Chart labels, table cells and citation text not included in the supplied segments could not be checked."
  ],
- "responses": {
-  "F1": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F2": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F3": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F4": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F5": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F6": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F7": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F8": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F9": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F10": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F11": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F12": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F13": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F14": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds",
-  "F15": "rejected: round 3, no text edits; reviewer reading is a stylistic or over-literal alternative, the translation follows the English and glossary and keeps the number/meaning; reviewer cannot see earlier rounds"
- }
+ "responses": {}
 }
