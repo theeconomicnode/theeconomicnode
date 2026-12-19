@@ -1,62 +1,76 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "hi",
- "translation_sha256": "c41176dc79793a22ec804e5693c08f3a1635ebb87af5842b7450f7d8f88f0c8b",
+ "translation_sha256": "aa8a690856d9ef435e8b4c2c06ab78733bdafa77cff3a0748cf41ae78da5800f",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43797,
- "tokens_in": 8580,
- "tokens_out": 4731,
- "cost_usd": 0.0322,
+ "bytes_sent": 44024,
+ "tokens_in": 8601,
+ "tokens_out": 4623,
+ "cost_usd": 0.0317,
  "usage": {
-  "prompt_tokens": 8580,
-  "completion_tokens": 4731,
-  "total_tokens": 13311,
+  "prompt_tokens": 8601,
+  "completion_tokens": 4623,
+  "total_tokens": 13224,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4104,
+   "reasoning_tokens": 3893,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify what is fixed before the data are examined, what the reported ratios measure, and what the protocol specifies about detection.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish how a test detects an effect from how its detection capability is assessed, and state unambiguously what the resampling intervals do not measure.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“अध्ययन डेटा देखने से पहले तय करते हैं कि कौन-सा सबसे छोटा प्रभाव मायने रखेगा” drops “our” and makes the choice sound like a choice of which effect matters, rather than how small an effect can be and still matter. It also loses the description’s emphasis on how the studies make that choice.",
-   "fix": "सांख्यिकीय रूप से वास्तविक परिणाम क्यों काफ़ी नहीं है: हमारे अध्ययन डेटा देखने से पहले कैसे तय करते हैं कि मायने रखने वाला सबसे छोटा प्रभाव कितना है और परीक्षण क्या पहचान सकता है।"
+   "problem": "“हम डेटा देखने से पहले तय करते हैं” omits “our studies,” leaving unclear that the description is about how the project sets these quantities in its studies.",
+   "fix": "सांख्यिकीय रूप से वास्तविक परिणाम काफ़ी क्यों नहीं है: हम अपने अध्ययनों में डेटा देखने से पहले कैसे तय करते हैं कि मायने रखने वाला सबसे छोटा प्रभाव कितना है और परीक्षण क्या पहचान सकता है।"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 17,
-   "problem": "“कॉइन-आकार के व्यवहार” makes coin size itself sound like what behaves. The passage is about how the spending behavior of coins varies by size.",
-   "fix": "प्रोटोकॉल इसका कारण एक पंक्ति में देता है: इससे छोटे अंतर इस बात को नहीं बदलते कि पाठक को अलग-अलग आकार के कॉइन के खर्च होने के ढंग का वर्णन कैसे करना चाहिए।"
+   "segment": 10,
+   "problem": "“हम क्या नहीं जानते” means “what we don’t know.” In the English, “what we don’t” refers back to “understand”: the result can establish a gap in understanding even when the facts themselves are known.",
+   "fix": "या यह ठोस रूप से स्थापित करना चाहिए कि हम क्या नहीं समझते"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“सबसे बड़े और सबसे छोटे कॉइन आकारों के बीच का फ़िट किया गया अनुपात” makes 54, 38 and 6.5 sound like ratios of the coin sizes themselves. In context, the fitted ratios compare turnover between the largest and smallest size groups.",
-   "fix": "सबसे बड़े और सबसे छोटे आकार वाले कॉइन के टर्नओवर का फ़िट किया गया अनुपात 2014–19 में लगभग 54, 2020–22 में 38 और 2023–25 में 6.5 था।"
+   "severity": "major",
+   "segment": 23,
+   "problem": "“पहचानने की क्षमता का आकलन अलग-अलग आधारों पर किया जाता है” says the capability is assessed on different grounds. The English says detection itself works differently depending on the design.",
+   "fix": "अलग-अलग डिज़ाइनों में प्रभाव का पता लगाने का तरीका अलग होता है, और प्रोटोकॉल बताता है कि कौन-सा तरीका लागू होता है:"
   },
   {
    "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "In “कोई आँकड़ा खास महीनों पर कितना निर्भर है, नमूना लेने से पैदा हुई अनिश्चितता नहीं,” the final phrase dangles. It is unclear that the intervals themselves do not describe sampling uncertainty, rather than that the figure does not depend on that uncertainty.",
+   "fix": "इसके अंतराल महीनों के पुनर्प्रतिचयन (resampling) से निकाले जाते हैं। वे बताते हैं कि कोई आँकड़ा खास महीनों पर कितना निर्भर है; वे नमूना लेने से पैदा होने वाली अनिश्चितता नहीं दर्शाते।"
+  },
+  {
+   "id": "F5",
    "severity": "major",
-   "segment": 23,
-   "problem": "“कौन-सा लागू होता है” reads as “which design applies,” since “डिज़ाइन” is the only plausible stated antecedent. The protocol specifies which basis for assessing detection applies to the test.",
-   "fix": "अलग-अलग डिज़ाइनों में प्रभाव का पता लगाने की क्षमता का आकलन अलग-अलग आधारों पर किया जाता है, और प्रोटोकॉल बताता है कि उस परीक्षण में कौन-सा आधार लागू होता है:"
+   "segment": 27,
+   "problem": "“ये संख्याएँ पढ़ने का मार्गदर्शन करती हैं” reads as guidance on reading the study, rather than on interpreting its results.",
+   "fix": "ये संख्याएँ परिणामों की व्याख्या करने में मदद करती हैं;"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“भी एक वैध परिणाम है” makes the judgment that a result is not informative enough to publish sound like another research result. The English identifies it as an acceptable outcome of the editorial decision.",
+   "fix": "\"परिणाम प्रकाशन के लिए पर्याप्त जानकारी नहीं देता\" भी एक स्वीकार्य संपादकीय निर्णय है।"
   }
  ],
  "could_not_verify": [],

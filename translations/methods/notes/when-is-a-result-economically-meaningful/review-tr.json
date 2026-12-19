@@ -1,120 +1,73 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "tr",
- "translation_sha256": "8c9bdd43998a72cee0157b14d23e7ffe944ac334c2b917cf545a2d0b26358109",
+ "translation_sha256": "1823ea3120f7530ac363d512bce60e91ab77b39a06e84c1bf066418106a05318",
  "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33920,
- "tokens_in": 8383,
- "tokens_out": 5692,
- "cost_usd": 0.0368,
+ "bytes_sent": 34132,
+ "tokens_in": 8440,
+ "tokens_out": 3450,
+ "cost_usd": 0.0257,
  "usage": {
-  "prompt_tokens": 8383,
-  "completion_tokens": 5692,
-  "total_tokens": 14075,
+  "prompt_tokens": 8440,
+  "completion_tokens": 3450,
+  "total_tokens": 11890,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4161,
+   "reasoning_tokens": 2636,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between statistical detectability and economic importance and make clear what the ratios in the worked example measure.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish the economic threshold from statistical significance, state the numerical range unambiguously, and make clear that the threshold itself is chosen in advance.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Gerçek bir istatistiksel sonuç” describes a genuine statistical result. The English says the result is real in the statistical sense, which is not enough by itself.",
-   "fix": "Bir sonucun istatistiksel olarak gerçek olması neden tek başına yeterli değildir: çalışmalarımız, verileri görmeden önce önemli sayılacak en küçük etkiyi ve testin neyi saptayabileceğini nasıl belirler?"
+   "segment": 13,
+   "problem": "After a sentence whose subject is an effect below the threshold, “Veriden değil, sorudan seçilir” leaves it unclear what is chosen. The English says the threshold itself is chosen from the research question, not from the data.",
+   "fix": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Etki bu büyüklüğün altında kaldığında, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Bu eşik, verilerden değil, araştırma sorusundan hareketle belirlenir."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 9,
-   "problem": "“Çoğu zaman” suggests that this is true most of the time. “Often” does not make a majority claim.",
-   "fix": "Sıklıkla, elimizdeki veriler bir örneklem değildir."
+   "segment": 14,
+   "problem": "“Anlamlı etkiyi” can be read as a statistically significant effect. The rule limits what can be inferred from a failure to detect an effect when the test cannot detect an effect of economically meaningful size.",
+   "fix": "Bir test ekonomik olarak anlamlı büyüklükteki bir etkiyi saptayamıyorsa, bir etki bulunamaması, böyle bir etkinin olmadığına kanıt olarak yorumlanamaz."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 13,
-   "problem": "The construction “Bunun altında, ... değiştirmeyeceği büyüklük” makes the defining relationship hard to parse: it is the result whose effect size falls below the threshold that would not change the description.",
-   "fix": "Etki büyüklüğü bu eşiğin altında kalıyorsa, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun okurun söz konusu davranışı nasıl betimlemesi gerektiğini değiştirmez."
+   "segment": 17,
+   "problem": "“Anlamlı etkiyi” can make the factor of 2 sound like a statistical significance criterion rather than the study’s threshold for economic importance.",
+   "fix": "Dönem testi, ekonomik olarak anlamlı en küçük etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“Test test, uygun olan terimlerle” is a calque that obscures the instruction: detection capability is reported separately for each test, in the form appropriate to that test.",
-   "fix": "Saptama kapasitesi tasarıma ve sonuca bağlıdır; bu nedenle çalışmalar arasında karşılaştırılabilir tek bir eşik olarak değil, her test için ayrı ayrı ve o teste uygun biçimde (bir aralık, bir sınır ya da daha önce gözlemlenmiş etkilerin büyüklüğü olarak) belirtilir."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Yaklaşık 8 ile 100'ün üzerinde değişmesi” does not clearly express a range from about 8 to above 100. “Beklenen etkiyi göstermemesi” also introduces a specific expected effect where the English refers to the test failing to find an effect that clears the threshold.",
+   "fix": "Protokol, keşifte görülen etkilerin (coin büyüklüğü grupları arasındaki devir hızı oranlarının yaklaşık 8'den 100'ün üzerine kadar uzandığı göz önüne alındığında) 2 katlık eşiği çok aştığını, dolayısıyla test bu eşiği karşılayan bir etki saptamasaydı bunun bilgi verici olacağını belirtir."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Çalışılmış bir örnek” reads as an example that has been studied rather than an example showing how the rule is applied.",
-   "fix": "Uygulamalı bir örnek: coin büyüklüğü ve devir hızı"
-  },
-  {
-   "id": "F6",
    "severity": "critical",
-   "segment": 17,
-   "problem": "“Hem büyüklük farkı hem de dönemler arasındaki değişim için 2 katı” can make the factor of 2 refer to the sizes of the coins themselves. The example applies it to the turnover gap between size groups and to the change in that gap across periods.",
-   "fix": "Dönem testi, hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için ekonomik olarak anlamlı en küçük etkiyi <b>2 kat</b> olarak belirledi."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Coin büyüklüğü davranışı” reads as the behavior of coin size itself, rather than how spending behavior varies with coin size.",
-   "fix": "Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, okurun coin büyüklüğü ile harcanma hızı arasındaki ilişkiyi nasıl betimlemesi gerektiğini değiştirmezdi."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“En büyük ve en küçük coin büyüklükleri arasında ... oran” reads as a ratio of coin sizes. The English is elliptical, but the preceding context identifies a ratio of turnover rates. Likewise, “en az 2 katı kadar farklı” does not clearly say that the highest period's ratio must be at least twice the lowest period's ratio.",
-   "fix": "Modele göre en büyük coin'lerin devir hızının en küçük coin'lerin devir hızına oranı 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, en yüksek dönem oranının en düşük dönem oranının en az 2 katı olup olmadığını aralığın alt ucuna göre değerlendirdi. En yüksek dönem oranı en düşük dönem oranının 8,3 katıydı; bu karşılaştırma için aralık 5,9 ile 11,3 arasındaydı."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“Anlamlı bir sonuç” can be read as statistically significant. The conclusion is that the narrowing is economically meaningful, not merely detectable.",
-   "fix": "Aralığın alt ucu bile 2'nin çok üzerindedir; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, ekonomik açıdan da anlamlı bir sonuçtur."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“Sıfır sonuç” omits the glossary's “(null)” and can be read as a measured effect of zero—the very interpretation the rule rules out.",
-   "fix": "Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“Yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları” obscures both the range and what the ratios measure. “2 katını” leaves the reference unstated: the observed ratios far exceeded the factor-of-2 threshold.",
-   "fix": "Protokol, keşif aşamasında gözlenen etkilerin (yaklaşık 8'den 100'ün üzerine kadar uzanan, farklı coin büyüklükleri arasındaki devir hızı oranlarının) 2 katlık eşiği çok aştığını belirtir."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Bir başarısızlığın bilgi verici olacağı” can suggest a technical failure of the test. In context, the informative outcome is a test that runs but does not show the expected effect.",
-   "fix": "Bu nedenle, testin beklenen etkiyi göstermemesi de bilgi verici olurdu."
+   "segment": 29,
+   "problem": "“Önceden yapılan değerlendirmelerle belirlenir” explicitly places the evaluations in advance, but not the threshold decision itself. The English says the thresholds are judgment calls made in advance.",
+   "fix": "Eşikler evrensel sabitler değildir; değerlendirmeye dayalı olarak önceden belirlenir ve bir okurun farklı bir eşiği tercih etmesi de makul olabilir."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "In segment 24, the English shorthand “size ratios” does not name the quantity being compared. Segments 17–19 support the reading that these are turnover ratios across coin-size groups, but the underlying protocol was not provided."
+ ],
  "responses": {}
 }
