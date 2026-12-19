@@ -51,7 +51,7 @@ jobs:
       - name: Reviews of posts already on main
         # distribution-review.yml cannot push to the protected main, so it saves them on the post-reviews branch
         run: |
-          if git fetch --quiet origin post-reviews; then git checkout --quiet FETCH_HEAD -- distribution/reviews; fi
+          if git fetch --quiet origin post-reviews; then git checkout --quiet FETCH_HEAD -- distribution/reviews 2>/dev/null || true; fi
       - name: Publish
         env:
           DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
