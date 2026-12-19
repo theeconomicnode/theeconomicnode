@@ -215,12 +215,20 @@ def narrate(spec, wav):
     return durs
 
 
-def make(spec, out):
+REFUSED = 3   # exit code when check() refuses the content (package.py stops on it; other failures are recorded)
+
+
+def make(spec, out, spec_path=None):
     if errs := check(spec):
-        sys.exit('Refused:\n  ' + '\n  '.join(errs))
+        print('Refused:\n  ' + '\n  '.join(errs), file=sys.stderr)
+        sys.exit(REFUSED)
     while True:
         try:
-            return _make(spec, out)
+            r = _make(spec, out)
+            if spec_path:   # write back the slides actually used, so the post describes the video it carries
+                with open(spec_path, 'w', encoding='utf-8') as f:
+                    json.dump(spec, f, indent=2)
+            return r
         except OverCap as e:
             shorter = without_optional(spec)
             if shorter is None:
@@ -265,4 +273,5 @@ def _make(spec, out):
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    make(json.load(open(sys.argv[1], encoding='utf-8')), sys.argv[2])
+    with open(sys.argv[1], encoding='utf-8') as f:
+        make(json.load(f), sys.argv[2], sys.argv[1])

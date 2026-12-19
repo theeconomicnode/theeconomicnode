@@ -483,11 +483,20 @@ def preflight(study_dir):
     if kc and not os.path.isfile(os.path.join(study_dir, 'outputs', kc['file'])):
         errs.append(f'key chart {kc["file"]} is not in outputs/')
     run('finding sentence', standalone, st, ed)
+    for c in shared(st):
+        if c.get('file') and not os.path.isfile(os.path.join(study_dir, 'outputs', c['file'])):
+            errs.append(f'chart {c["file"]} is listed in study.json but not in outputs/')
     bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
     if os.path.isfile(bank_file):
         import bank as B
         b = B.load(bank_file)
         errs += [f'bank: {e}' for e in B.check(b) + B.check_rules(b, force_ahead=True)[0]]
+        parts = (b.get('announcement') or {}).get('part', [])
+        if not 1 <= len(parts) <= q.MAX_ANNOUNCEMENT_PARTS and b.get('announcement'):
+            errs.append(f'announcement: {len(parts)} posts; at most {q.MAX_ANNOUNCEMENT_PARTS}')
+        for n, ap_ in enumerate(parts, 1):
+            run(f'announcement part {n} (bluesky)', fit, ap_.get('text', '').strip(), 'bluesky')
+            run(f'announcement part {n} (x)', fit, (ap_.get('x_text') or ap_.get('text', '')).strip(), 'x')
     else:
         errs.append(f'no content bank at distribution/bank/{slug}.toml (PLAYBOOK 7d)')
     disc = run('discovery', discovery, st, text)
@@ -503,6 +512,10 @@ def preflight(study_dir):
     if slides:
         import video as V
         spec = {'title': entry['title'], 'summary': st.get('finding_sentence') or st['short_answer'], 'slides': slides}
+        if not 1 <= len(slides) <= 4:
+            errs.append(f'video: {len(slides)} slides; 1 to 4')
+        vtext = ' '.join([spec['title'], spec['summary']] + [x['caption'] for x in slides])
+        errs += [f'video: "{m.group(0)}": {why}' for pat, why in V.FORBIDDEN for m in re.finditer(pat, vtext, re.I)]
         est = V.estimate_narrated(spec)
         while est > V.EST_MAX_NARRATED and (shorter := V.without_optional(spec)):
             spec, est = shorter, V.estimate_narrated(shorter)
@@ -535,6 +548,9 @@ def upcoming_studies():
 # the owner updates the manifest when a follow-up pull request completes or deliberately skips it.
 MANIFEST = 'package.toml'
 MANIFEST_STATUSES = ('completed', 'skipped', 'missing')
+
+
+V_REFUSED = 3   # video.py's exit code when check() refuses the content (as opposed to a cap or a missing tool)
 
 
 def write_manifest(qdir, thread_pid, slug, assets):
@@ -599,6 +615,11 @@ def main(argv):
     now = dt.datetime.now(dt.timezone.utc)
     existing, _ = q.load_all(a.queue)
     mine = {p.id for p in existing if p.id.startswith(f'{day}-{slug}-')}
+    if not FORCE:   # refuse before anything is written or moved, never halfway through
+        edited = [p.id for p in existing if (p.id in mine or f'-{slug}-bank-' in p.id) and hand_edited(p.path)]
+        if edited:
+            sys.exit('Generated posts edited by hand: ' + ', '.join(edited) + '. Put each fix in its source '
+                     '(distribution/bank/<slug>.toml, or study.json) and run again with --force.')
     for pid_, old, new in reschedule_for_launch(existing, day, mine, now):
         print(f'moved {pid_} from {old} to {new}: the launch of {slug} takes precedence')
 
@@ -767,13 +788,24 @@ def main(argv):
                        'cover': os.path.relpath(cover, q.ROOT), 'slides': [
                 {'image': os.path.relpath(s['image'], q.ROOT), 'caption': s['caption'], **({'optional': True} if s.get('optional') else {})}
                 for s in slides], 'url': url}, f, indent=2)
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.mp4')], cwd=q.ROOT,
+        had = os.path.isfile(os.path.join(d, 'post.toml'))
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.new.mp4')], cwd=q.ROOT,
                            capture_output=True, text=True)
         print(r.stdout + r.stderr, end='')
-        if r.returncode:
-            shutil.rmtree(d)
-            assets['video'] = ('missing', f'video.py failed: {(r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else r.returncode}')
+        last = ((r.stderr or r.stdout).strip().splitlines() or [str(r.returncode)])[-1]
+        if r.returncode == V_REFUSED:   # the content itself was refused (wording, captions): fix it, never skip it
+            sys.exit(f'video refused: {last}')
+        if r.returncode:   # over the length cap after the voice was made, or a tool missing here: recorded, not lost
+            if not had:
+                shutil.rmtree(d)
+            assets['video'] = ('missing', f'video.py failed: {last}' + ('; the earlier video post is kept' if had else ''))
             slides = []   # nothing more to write for the video
+        else:
+            os.replace(os.path.join(d, 'video.new.mp4'), os.path.join(d, 'video.mp4'))
+            with open(spec, encoding='utf-8') as f:   # video.py writes back the slides it kept (optional ones may go)
+                kept = [x['caption'] for x in json.load(f)['slides']]
+            charts = [c for c in charts if c['caption'] in kept]
+            slides = [x for x in slides if x['caption'] in kept]
     if slides and not a.no_video:
         title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
@@ -842,18 +874,21 @@ def main(argv):
         for angle, d_off in (('finding', 4), ('limits', 9)):
             pid = f'{day}-{slug}-short-{angle}'
             d = os.path.join(a.queue, pid); os.makedirs(d, exist_ok=True)
+            sj, page = SH.load(a.study_dir)
+            sc = SH.scripts(sj, page)[angle]   # a script that is not published text, or too long, stops the run
+            had = os.path.isfile(os.path.join(d, 'post.toml'))
             try:
-                sj, page = SH.load(a.study_dir)
-                sc = SH.scripts(sj, page)[angle]
-                meta = SH.render_short(sj, a.study_dir, angle, sc, os.path.join(d, 'short.mp4'))
-            except (ImportError, SystemExit) as e:
-                shutil.rmtree(d, ignore_errors=True)
+                meta = SH.render_short(sj, a.study_dir, angle, sc, os.path.join(d, 'short.new.mp4'))
+            except (ImportError, SystemExit) as e:   # over the cap after synthesis, or no voice here: recorded, not lost
+                if not had:
+                    shutil.rmtree(d, ignore_errors=True)
                 why = ('the text-to-speech packages are not installed here (pip install -r tools/media/requirements.txt)'
-                       if isinstance(e, ImportError) else str(e))
+                       if isinstance(e, ImportError) else str(e)) + ('; the earlier Short is kept' if had else '')
                 assets[f'short-{angle}'] = ('missing', why)
                 print(f'{angle} Short not made: {why}')
                 continue
-            os.remove(os.path.join(d, 'short.json'))   # its content is in post.toml
+            os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
+            os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
             title = f'{head}: {entry["title"]}'
             title = title if len(title) <= 100 else entry['title'][:100]
