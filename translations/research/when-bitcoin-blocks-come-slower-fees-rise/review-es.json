@@ -1,0 +1,99 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "es",
+ "translation_sha256": "0d5c7753a84b8685d14b6b663f85efeb1d8d739665f34cb2c0eb4400397a77be",
+ "source_sha256": "3820f6e5b5f6092b36da1866eca858cfb1187cb64fe32a3143e9d90687567479",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 110369,
+ "tokens_in": 27903,
+ "tokens_out": 5119,
+ "cost_usd": 0.0535,
+ "usage": {
+  "prompt_tokens": 27903,
+  "completion_tokens": 5119,
+  "total_tokens": 33022,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4245,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4074,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The most serious errors label two unresolved results as supported observations. The headlines, summary, and chart descriptions also need corrections so readers can tell what was measured and what the study found.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "«Con bloques más lentos» omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived less frequently.",
+   "fix": "Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Bajaron con más, más las baratas» leaves the faster arrival rate implicit and obscures the finding that fee rates changed most at the cheap end of the market. The description also omits Bitcoin.",
+   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios más pronunciados se dieron en el extremo barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "«Con bloques más lentos» omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived less frequently.",
+   "fix": "Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 34,
+   "problem": "«Dispersión de 241 pares» can be read as a description of the spread of the data rather than identifying the figure as a scatter plot.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. Cuando los bloques llegaron con mayor frecuencia, la tasa de comisión mediana bajó; cuando llegaron con menor frecuencia, subió."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 40,
+   "problem": "«Dispersión de 241 pares» can be read as a description of the spread of the data rather than identifying the figure as a scatter plot.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. Cuando los bloques llegaron con mayor frecuencia, la tasa de comisión mediana bajó; cuando llegaron con menor frecuencia, subió."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 137,
+   "problem": "«Si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta sigue sin resolver» reads like an incomplete conditional. The English states that it remains unresolved whether either factor changes the response.",
+   "fix": "Sigue sin resolverse si la ocupación de los bloques o la concentración de los pools de minería modifican esa respuesta."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "«Observación · Respaldado» changes both the claim type and its status. The English labels the fullness result as a classification and says it is unresolved.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">Hallazgo 3</a> · Clasificación · <b>Sin resolver</b></span>"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 153,
+   "problem": "«Observación · Respaldado» changes both the claim type and its status. The English labels the concentration result as a classification and says it is unresolved, as the translated body of the entry also states.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N2\">Hallazgo 4</a> · Clasificación · <b>Sin resolver</b></span>"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 239,
+   "problem": "«Los bloques llegaron más despacio, las comisiones fueron más altas» is presented as a quotation from the revised headline but does not appear in the translated headline. The revision log should quote the wording readers actually see.",
+   "fix": "El titular ahora dice lo que ocurrió en los años estudiados («llegaban con menor frecuencia, las comisiones eran más altas») en lugar de enunciar una regla general."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
