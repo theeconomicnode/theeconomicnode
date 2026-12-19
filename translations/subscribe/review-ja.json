@@ -1,59 +1,35 @@
 {
  "page": "/subscribe/",
  "lang": "ja",
- "translation_sha256": "ba0b0c307e0f9936e6ba9c0f6a391c996c5bb64cedb80d12a121c9a940cd0242",
+ "translation_sha256": "3e6f069d5f8cac7071018c2b906246807dabe29deeff5a035abb2d09ccbb5fd4",
  "source_sha256": "ec0cdea0a1d0f7de6746315e6b9a61f9f4e022f39b8c8692211cd0539658df0b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 40143,
- "tokens_in": 9428,
- "tokens_out": 1257,
- "cost_usd": 0.0157,
+ "bytes_sent": 40191,
+ "tokens_in": 9436,
+ "tokens_out": 829,
+ "cost_usd": 0.0136,
  "usage": {
-  "prompt_tokens": 9428,
-  "completion_tokens": 1257,
-  "total_tokens": 10685,
+  "prompt_tokens": 9436,
+  "completion_tokens": 829,
+  "total_tokens": 10265,
   "prompt_tokens_details": {
    "cached_tokens": 7920,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 821,
+   "reasoning_tokens": 767,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Japanese adds timing commitments that the English does not make and presents the ongoing publication of translations as a future plan.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "「決まった曜日」 says releases occur on fixed days of the week. “Set days” says the release days are scheduled without specifying that they recur weekly.",
-   "fix": "新しい研究は、それぞれ所定のチェックを通過した後、あらかじめ決められた日に公開します。"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 4,
-   "problem": "「チェックを通過した時点で公開します」 says a study is released at the point when it passes its checks. The English makes passing the checks a prerequisite, not a promise of immediate release; segment 2 specifies scheduled release days.",
-   "fix": "研究は、所定のチェックを通過してから公開します。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 5,
-   "problem": "「順次公開します」 reads as a future rollout plan, whereas “is also being published” describes a rollout already underway. 「チェックを通過した時点で公開されます」 also makes the timing more exact than the English does.",
-   "fix": "研究そのものについても、スペイン語、ポルトガル語、中国語、日本語、韓国語、トルコ語、ベトナム語、ヒンディー語、インドネシア語、ドイツ語への翻訳を、所定のチェックを通過したものから公開しています。英語版が正式版です。"
-  }
- ],
- "could_not_verify": [
-  "Whether “set days” in segment 2 refers to recurring weekdays or to other scheduled dates."
- ],
+ "verdict": "Yes. The Japanese translation is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
+ "could_not_verify": [],
  "responses": {}
 }
