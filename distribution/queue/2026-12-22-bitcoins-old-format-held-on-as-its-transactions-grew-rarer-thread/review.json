@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
+ "post_sha256": "ffd59b0b4ad4eef5fde798216bdf78995ad80b5ca37bc35fedfc5adad886b2e6",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "48443f60949efb032ee7dc760c62574a503a5a1e97849ca890022b15a24cffc9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0389,
+ "usage": {
+  "prompt_tokens": 19075,
+  "completion_tokens": 3967,
+  "total_tokens": 23042,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3041,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Do not publish yet. Both findings need their measured transaction population restored, and the pooled share and inferred change need clearer qualification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Transactions paying from the original kind of address” presents the 94.7% share as applying more broadly than the study measured. It covers transactions paying only from old-format addresses and creating exactly two outputs.",
+   "fix": "Specify transactions paying only from old-format addresses that create exactly two separate amounts."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“94.7% of the time in 2019 to 2020 and in 2023 to 2026” can read as the share in each period. It is the combined share across both periods, with busier years counting for more.",
+   "fix": "Say “94.7% across both tested periods together,” and specify that 2026 covers January to November."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1 and 3",
+   "problem": "“Where the change could be identified” and “where the change could be identified” present the labels as known. The study inferred change using a round-amount rule; the labels are not certain, and the direction of any bias is unknown.",
+   "fix": "Say the change was inferred from a round amount, an informed guess rather than a certainty."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Transactions paying from the original kind of address” and the weekly counts omit that these are two-output transactions paying only from old-format addresses where change was identified. The figures are not counts of all transactions paying from old-format addresses.",
+   "fix": "Say: “We identified about 69,400 such two-output transactions a week in 2019 to 2020 and about 8,800 in 2023 to 2025.” Retain the paying-only-from-old-format and inferred-change qualifications."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, parts 1 and 2 image alt text",
+   "problem": "The descriptions list “2017” and “2026” without explaining that those years are partial. Part 2 uses “2026*” without explaining the asterisk.",
+   "fix": "Identify 2017 as January to September and 2026 as January to November in the chart descriptions or accompanying captions."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread contrasts persistence with falling counts but omits why the format question matters: a cheaper format had arrived.",
+   "fix": "Add: “In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later. Nobody was forced to switch.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2",
+   "problem": "The X versions include image alt text, indicating images, but the house rule makes X posts text only.",
+   "fix": "Remove the images and their alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the actual chart images retain their source credits, units, complete date ranges and meaningful captions; only the image alt text was supplied."
+ ],
+ "responses": {}
+}
