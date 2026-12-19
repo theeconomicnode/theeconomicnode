@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
- "post_sha256": "b55047263dfe538e4f05e8118f2f14334a96f3c25cc7b9ad06b16d91526976b5",
+ "post_sha256": "6eb792fd5a2d46d5b1fd022d69a05009d8eed9774f4c8bac76d5dac81265e1d5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,32 +8,32 @@
  "source_sha256": "1200a296d26c75e6f4aeff533888bf15632e488e6554f8b5bb205f4784e4c5e5",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0233,
+ "cost_usd": 0.03,
  "usage": {
-  "prompt_tokens": 17208,
-  "completion_tokens": 1221,
-  "total_tokens": 18429,
+  "prompt_tokens": 17166,
+  "completion_tokens": 2566,
+  "total_tokens": 19732,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1024,
+   "reasoning_tokens": 2339,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its uncertainty match the source, but the sample description is not clear enough to stand alone.",
+ "verdict": "Critical: all three versions imply broader coverage of 2026 than the study’s comparisons provide.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“24 of 26 two-week pairs” does not explain what is paired or compared.",
-   "fix": "Replace it with: “We compared each two-week period with the one before it; 24 of the 26 comparisons were from 2025.”"
+   "problem": "“In 2025–26” presents the finding as covering both years without saying that 24 of the 26 comparisons were from 2025. Only two were from 2026.",
+   "fix": "Add: “The study compared 26 pairs of roughly two-week periods; 24 were from 2025.”"
   }
  ],
  "could_not_verify": [],
