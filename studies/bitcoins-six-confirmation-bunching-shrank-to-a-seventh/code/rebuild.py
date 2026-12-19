@@ -191,6 +191,9 @@ def main(out):
     bp = band_panels(r)
     open(os.path.join(out, 'bands.svg'), 'w', encoding='utf-8').write(interval_svg(*BANDS_T, bp, vmin=-20, vmax=5, unit='', note='2015 to 2018 pooled. Line: 95% interval. ' + SRC,
         desc='; '.join(f'{lab} {txt}' for lab, _, _, _, txt, _ in bp[0][3]) + '.'))
+    sys.path.insert(0, HERE)
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('outcomes:', r['H1']['outcome'], r['H2']['outcome'], r['H2b']['outcome'], r['H3']['outcome'])
 
 
