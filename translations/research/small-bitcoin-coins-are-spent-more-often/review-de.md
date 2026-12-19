@@ -1,81 +1,67 @@
 # Translation review: /de/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `33cf5dc2cffb542c909a7ab2abb523ff4af2423093bd1fcd43e1e4179bb2c7cf`; 37225 tokens in, 11585 out; about $0.10.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a3d32b5bf63fa1780aec153aabd48679cbab496677f2299d5dbf0697c7909e4e`; 38095 tokens in, 10282 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation sometimes substitutes spending frequency for the share of bitcoin spent, misstates what remains unresolved, and obscures several limitations of the analysis. Those differences matter to how readers interpret the study.
+Only after the fixes below. The title blurs the distinction between how often small coins move and how much Bitcoin moves overall, and the description drops the same-age comparison. Several chart labels also obscure what was compared. The German should make those distinctions clear without strengthening the findings.
 
 ## Findings
 
-- **F1** (major, segment 1): „bewegen sich mehr“ does not distinguish greater frequency from greater volume or extent of movement. The finding about small coins concerns frequency.  
-  Proposed fix: Kleine Bitcoin-Coins bewegen sich häufiger, Bitcoin insgesamt weniger
-- **F2** (critical, segment 2): „Anteil alter Coins ungeklärt“ makes the share of old coins in the stock sound unresolved. What is unresolved is how much of the slowdown older coins explain.  
-  Proposed fix: Insgesamt wird weniger Bitcoin ausgegeben; wie viel dieses Rückgangs allein auf ältere Coins zurückgeht, ist ungeklärt.
-- **F3** (major, segment 20): „wie viel von seinem Bitcoin“ reads as measuring how much of each individual coin is spent. The example and the once-only spending rule show that the calculation measures how much bitcoin is spent from the starting stock as a whole.  
-  Proposed fix: Dann ermitteln wir, wie viel Bitcoin aus diesem Anfangsbestand in den drei Monaten ausgegeben wird, und rechnen den Betrag in eine Jahresrate um.
-- **F4** (critical, segment 38): „hat die Schwelle erreicht“ allows the difference to be exactly at the threshold, whereas it cleared it. „keine Vorhersage im Blindflug“ suggests the prediction was not made without guidance; the limitation is specifically that the authors had already seen rough estimates.  
-  Proposed fix: Der Unterschied zwischen kleinen Coins und den übrigen Größen hat die Schwelle überschritten, die wir vor dem endgültigen Lauf festgelegt haben (kleine Coins +0,22 pro Jahr über dem höheren Residuum der beiden anderen Gruppen, Spanne +0,14 bis +0,33). Wir legten die Schwelle in Kenntnis grober Schätzungen fest; die Vorhersage wurde also nicht ohne Kenntnis dieser Schätzungen getroffen.
-- **F5** (critical, segment 63): „als Anteil dieser Coins“ can read as a share of the number of coins. The chart divides one bitcoin amount by another: bitcoin spent by bitcoin held in the starting coins.  
-  Proposed fix: Pro Jahr aus bestehenden Coins ausgegebener Bitcoin, als Anteil des in diesen Coins enthaltenen Bitcoin-Betrags, 2012 bis 2026
-- **F6** (critical, segment 82): „als Anteil dieser Coins“ leaves the denominator sounding like a count of coins. „bei getrennten ersten drei Monaten“ and „bei getrennten ersten sechs Monaten“ can also suggest splitting up the individual months rather than putting coins below each age cutoff into one group.  
-  Proposed fix: Punktdiagramm: Anteil des Rückgangs von 2016–17 auf 2023–25, den ältere Coins allein erklären, in 27 Varianten des Tests. Gemessen wird der pro Jahr aus bestehenden Coins ausgegebene Bitcoin als Anteil des in diesen Coins enthaltenen Bitcoin-Betrags. Drei Zeilen nach Altersgruppierung: 53–60 %, wenn Coins unter drei Monaten eine eigene Gruppe bilden; 47–51 %, wenn Coins unter sechs Monaten eine eigene Gruppe bilden; 37–43 %, wenn alle Coins unter einem Jahr zusammengefasst werden. Die Schwelle bei der Hälfte ist gestrichelt.
-- **F7** (critical, segment 88): „als Anteil dieser Coins“ leaves the denominator sounding like a count of coins. The descriptions of the first three and six months do not clearly identify each as a single coin-age group.  
-  Proposed fix: Punktdiagramm: Anteil des Rückgangs von 2016–17 auf 2023–25, den ältere Coins allein erklären, in 27 Varianten des Tests. Gemessen wird der pro Jahr aus bestehenden Coins ausgegebene Bitcoin als Anteil des in diesen Coins enthaltenen Bitcoin-Betrags. Drei Zeilen nach Altersgruppierung: 53–60 %, wenn Coins unter drei Monaten eine eigene Gruppe bilden; 47–51 %, wenn Coins unter sechs Monaten eine eigene Gruppe bilden; 37–43 %, wenn alle Coins unter einem Jahr zusammengefasst werden. Die Schwelle bei der Hälfte ist gestrichelt.
-- **F8** (critical, segment 100): „352.633 Bitcoin, die nicht mehr existierten, mehr als jemals Bitcoin erzeugt wurde“ invites readers to take 352.633 Bitcoin as exceeding all issuance. The English attachment is ambiguous, but the technical account in segments 178 and 228 makes clear that the inflated stock total exceeded issuance.  
-  Proposed fix: Dadurch enthielt jede Bestandssumme ab 2010 zusätzlich 352.633 BTC aus bereits ausgegebenen Coins und lag damit über der insgesamt erzeugten Bitcoin-Menge.
-- **F9** (critical, segment 101): „häufiger ausgegeben“ asserts a rise in how often old coins are spent. This descriptive result measures the share of their bitcoin spent, not the number of spends.  
-  Proposed fix: Von alten Coins wird ein größerer Anteil des Bitcoin-Betrags ausgegeben als früher
-- **F10** (critical, segment 102): „Ältere Coins werden häufiger ausgegeben als früher“ states a frequency finding, but the 2 % and 22 % that follow are annual shares of bitcoin value spent.  
-  Proposed fix: Bei älteren Coins wird pro Jahr ein größerer Anteil des Bitcoin-Betrags ausgegeben als früher.
-- **F11** (critical, segment 103): The repeated chart heading „häufiger ausgegeben“ again labels a value-share result as a frequency result.  
-  Proposed fix: Von alten Coins wird ein größerer Anteil des Bitcoin-Betrags ausgegeben als früher
-- **F12** (major, segment 121): „seltene und häufige Ausgaben“ reinforces the impression that the logarithmic axis measures event frequency. It shows lower and higher shares of bitcoin value spent.  
-  Proposed fix: Von links nach rechts nimmt das Alter der Coins zu; je tiefer die Linie liegt, desto kleiner ist der ausgegebene Anteil ihres Bitcoin-Betrags. Von einer Gitterlinie zur nächsten steigt der Skalenwert um den Faktor zehn, damit sich kleine und große Anteile im selben Diagramm darstellen lassen.
-- **F13** (critical, segment 125): In „wie lange jemand ihn gehalten hat“, „ihn“ refers to the individual coin. The limitation is that the blockchain does not reveal how long the person has held bitcoin, regardless of what happens to a particular output.  
-  Proposed fix: Ein Coin, der zwischen den eigenen Wallets eines Besitzers bewegt wird, beginnt wieder beim Alter null, und die Blockchain zeigt nicht, wie lange jemand Bitcoin gehalten hat.
-- **F14** (critical, segment 126): „wir können sie nicht herausfiltern“ describes an inability to exclude lost coins. The stated limitation is that the data do not let the authors identify which coins are lost in the first place.  
-  Proposed fix: Verlorene Coins bleiben in der Zählung und sehen aus wie sehr alte Coins, die nie ausgegeben werden; wir können sie nicht als verloren erkennen.
-- **F15** (major, segment 130): „weniger Ausgaben in jedem Alter“ can be read as fewer spending events per age group. This sentence is about the amount of bitcoin moving and the spending rate measured by value.  
-  Proposed fix: Was die Menge des bewegten Bitcoin angeht, sind die Ergebnisse mit beiden Erklärungen vereinbar: einem älteren Coin-Bestand und einem geringeren Anteil des ausgegebenen Bitcoin-Betrags in den einzelnen Altersgruppen. Wie viel jede Erklärung beiträgt, lässt sich aus den Daten nicht bestimmen.
-- **F16** (major, segment 136): „ob sich weniger bewegender Bitcoin zeigt“ obscures the question of whether reduced movement is evidence about holders' behavior. „eine ungeklärte Hälfte“ also obscures the distinction between the revised estimate and the unresolved result.  
-  Proposed fix: Wir wollten zunächst wissen, ob sich daraus, dass weniger Bitcoin bewegt wird, schließen lässt, dass Halter ihre Coins behalten. Der erste Lauf deutete darauf hin, dass ältere Coins den Rückgang größtenteils erklärten. Als wir für jeden Quartalsbeginn genau ermittelten, welche Coins bereits vorhanden waren, sank der geschätzte Anteil auf etwa die Hälfte; wie groß er tatsächlich ist, blieb ungeklärt. Der Befund zu den kleinen Coins hatte auch nach der Korrektur Bestand.
-- **F17** (major, segment 141): „wenn man sie an den Daten … testet“ makes the older coins themselves the object of the test. The proposed test is whether older coins explain at least half of the slowdown, using data no one has yet seen.  
-  Proposed fix: Wenn man die noch von niemandem gesichteten Daten aus der ersten Hälfte von 2027 für den Test verwendet: Erklären ältere Coins mindestens die Hälfte des Rückgangs?
-- **F18** (critical, segment 150): „dass Coins jedes Alters seltener ausgegeben werden“ turns the second explanation for the slowdown in bitcoin volume into a claim about event frequency. The unresolved comparison concerns value-based spending at each age.  
-  Proposed fix: Bei den bereits existierenden Coins ließ sich nicht klären, wie viel des Rückgangs auf ältere Coins zurückgeht und wie viel darauf, dass in den einzelnen Altersgruppen ein geringerer Anteil des Bitcoin-Betrags ausgegeben wird.
-- **F19** (major, segment 159): „kleine Coins im selben Alter häufiger ausgegeben werden“ leaves readers liable to compare small coins with larger coins of the same age. The finding is a comparison with earlier spending of small coins at the same age.  
-  Proposed fix: Diese Studie trennt den Einfluss der Altersverteilung des bestehenden Bestands von der Ausgaberate in den einzelnen Altersgruppen und stellt fest, dass kleine Coins häufiger ausgegeben werden als früher bei gleichem Alter.
-- **F20** (major, segment 168): „jeder Befund … erneut ausgeführt“ says that the finding itself is executed again. What is rerun is the test or analysis behind the finding.  
-  Proposed fix: <b>So arbeiten wir.</b> <a href="/methods/">Unsere Methoden: wie wir jeden Befund testen, den Test wiederholen und den Befund prüfen.</a>
-- **F21** (major, segment 180): „Die Schwellen wurden festgelegt … gegenüber Schwellen von“ obscures which figures were exploratory estimates and which were the thresholds selected in light of them. „internes Verzeichnis“ also describes a directory rather than the internal record that documents the freeze.  
-  Proposed fix: Wie im Protokoll offengelegt, wurden die Schwellen von 0,5, 0,75 und +0,05 festgelegt, nachdem die explorativen Schätzungen von etwa 0,7, 0,85 und +0,18 bereits bekannt waren. […] Das Protokoll wurde vor dem Lauf durch einen intern dokumentierten Commit eingefroren; sein Bitcoin-Zeitstempel wurde nach dem Lauf, am 13. Dezember 2026, erstellt.
-- **F22** (major, segment 182): „zieht den Zeitraum … mit“ and „die nur die drei festgelegten Zeiträume zog“ suggest that whole time windows are drawn. The quarters within those windows are resampled.  
-  Proposed fix: Der Hauptcode zieht in derselben Schleife mit festem Seed zusätzlich Bootstrap-Stichproben für den Zeitraum 2020–22 (Anmerkung 3 der externen Prüfung). Bei einer Prüfung, in der nur für die drei festgelegten Zeiträume Stichproben gezogen wurden, änderten sich die Intervalle von v1 um weniger als 0,01.
-- **F23** (critical, segment 183): „es ist kein Bestanden“ does not clearly state that the named field is not an indicator of successful validation. „Loader-Fehler von 2009“ also dates the bug itself to 2009 rather than identifying 2009 as the year of the omitted spends.  
-  Proposed fix: „das Feld <code>validation_ok</code> des Scans zählt Abweichungen; es zeigt nicht an, dass die Prüfung bestanden wurde“; „Bei dieser Prüfung nach der Veröffentlichung fiel auf, dass der Loader die Ausgaben aus dem Jahr 2009 nicht abgezogen hatte.“
-- **F24** (critical, segment 186): „keine wirtschaftlichen Übertragungen“ can be read as classifying all counted movements as non-economic. The limitation is that the measure records output movement, not whether an economic transfer occurred.  
-  Proposed fix: <b>Gemessen werden Bewegungen von Outputs, nicht wirtschaftliche Übertragungen;</b> das UTXO-Alter, nicht die Haltedauer; berücksichtigt wird nur der bestehende Bestand.
-- **F25** (critical, segment 188): „widerlegen“ requires later evidence to disprove the finding. The English says that evidence contradicting the finding can change its status; it need not conclusively refute it.  
-  Proposed fix: Der Status ändert sich nur, wenn spätere Belege einen Befund replizieren, einschränken oder ihm widersprechen; dieser Bericht wird nie umgeschrieben.
-- **F26** (critical, segment 189): „+0,18 Mal häufiger“ reads as a relative multiplier. The estimate is an additive difference of 0.18 spends per output per year.  
-  Proposed fix: Bei Outputs unter 0,01 BTC lag die Zahl der Ausgaben pro Output und Jahr in den Jahren 2023–25 um 0,18 höher als bei gleich alten Outputs in den Jahren 2013–16 (+0,10 bis +0,28); der Abstand zum höheren Residuum der beiden anderen Größenklassen betrug +0,22 (+0,14 bis +0,33).
-- **F27** (major, segment 191): „die Schwelle ist weder erreicht noch widerlegt“ makes the numerical threshold itself the thing that could be refuted. The support criterion was not met, but the data do not contradict the possibility that older coins explain at least half.  
-  Proposed fix: Das Kriterium für eine Stützung (untere Grenze mindestens 0,5) ist nicht erfüllt; ein Anteil von mindestens der Hälfte steht aber auch nicht im Widerspruch zu den Daten. In 12 von 27 Spezifikationen lag der Schätzwert bei mindestens der Hälfte.
-- **F28** (major, segment 193): „statt genau auf den Quartalsbeginn“ suggests assigning outputs a creation date equal to the quarter start. The comparison is between using the start of a 1.000-block bin as a proxy and determining which outputs existed at the quarter boundary.  
-  Proposed fix: Beim Wechsel von der Datierung der Outputs auf den Beginn ihres 1.000-Block-Bins zur exakten Abgrenzung des Bestands zu Quartalsbeginn sank der durch Alterung erklärte Anteil von 0,74 (gestützt) auf 0,54 (ungeklärt): Die wirtschaftliche Deutung des wertbezogenen Ergebnisses hängt von dieser Messentscheidung ab.
-- **F29** (major, segment 222): „skaliert es mit der Zeit des letzten 1.000-Block-Bins“ reads as if the timestamp itself were the scaling factor. It is the endpoint of the observation duration used to annualize the rate.  
-  Proposed fix: <b>Letztes Quartal:</b> Für die Hochrechnung verwendet der eingefrorene Test eine Beobachtungsdauer, die zum Zeitpunkt des letzten 1.000-Block-Bins (6. Dezember 2026) endet, obwohl Ausgaben bis zum 11. Dezember erfasst wurden; die Diagramme und die Zeile zu 2026 oben verwenden den 11. Dezember (Version 2.1). Die Angaben für 2026 sind rein beschreibend.
-- **F30** (critical, segment 242): „interner Datensatz; Außenstehende können sein Datum nicht prüfen“ makes the unverifiable date sound like the date of a dataset. Outsiders cannot verify the date of the internal commit that froze the protocol before the run.  
-  Proposed fix: vor dem Lauf per Commit eingefroren (intern dokumentiert; Außenstehende können das Datum des Commits nicht überprüfen)
-- **F31** (critical, segment 249): „Loader-Fehler von 2009“ can date the software error to 2009. It was the spending in 2009 that the loader failed to deduct.  
-  Proposed fix: Erledigt (13. Dezember 2026): Beide Prüfungen stellten fest, dass der Loader die Ausgaben aus dem Jahr 2009 nicht abgezogen hatte; 9 und 6 Anmerkungen; Antworten veröffentlicht; in Version 2.1 korrigiert
-- **F32** (major, segment 254): „die unverändert erhaltenen Summen und die Ausgabe des ersten Laufs“ explicitly applies „unverändert“ only to the totals. The English says that both the totals and the output of the first run were kept unchanged.  
-  Proposed fix: die Summen und die Ausgabe des ersten Laufs, die beide unverändert erhalten sind
-- **F33** (major, segment 293): „jede Quelle hat nun einen Vergleich“ suggests that the cited sources themselves contain a new comparison. The revision adds a comparison for each source to this study.  
-  Proposed fix: Für jede Quelle enthält die Studie nun einen Vergleich der Daten, Zeiträume und Befunde.
+- **F1** (critical, segment 1): “Kleine Coins häufiger ausgegeben, Bitcoin insgesamt weniger” omits “bitcoin” from the first clause and lets “häufiger ausgegeben” carry over to the second. The first clause is about frequency; the second is about the amount of Bitcoin moved.  
+  Proposed fix: Kleine Bitcoin-Coins werden häufiger bewegt; insgesamt wird weniger Bitcoin bewegt.
+- **F2** (critical, segment 2): “häufiger ausgegeben als 2013-16” drops the same-age comparison. “Insgesamt wird weniger ausgegeben” does not name Bitcoin, and “wie viel davon ältere Coins erklären” omits “just” in the question about aging alone.  
+  Proposed fix: Kleine Bitcoin-Coins (unter 0,01 BTC) werden häufiger ausgegeben als gleich alte Coins in den Jahren 2013–16. Insgesamt wird weniger Bitcoin ausgegeben; wie viel dieses Rückgangs allein auf ältere Coins zurückgeht, ist ungeklärt.
+- **F3** (critical, segment 4): “bewegen sich häufiger, Bitcoin insgesamt weniger” invites the reader to carry “häufiger” into the second clause. That clause concerns a smaller amount moved, not simply less frequent movement.  
+  Proposed fix: Kleine Bitcoin-Coins werden häufiger bewegt; insgesamt wird weniger Bitcoin bewegt.
+- **F4** (major, segment 30): “Hohl: 2026” does not identify what is hollow. The English is a chart key for unfilled markers.  
+  Proposed fix: Nicht ausgefüllte Punkte: 2026.
+- **F5** (major, segment 64): “die reine Alterungsprognose fällt” reads as a forecast of aging. The line shows the hypothetical spending rate implied by aging alone.  
+  Proposed fix: Die allein aus der Alterung abgeleitete Umschlagsrate fällt von 0,79 auf 0,60.
+- **F6** (major, segment 69): “die reine Alterungsprognose fällt” reads as a forecast of aging rather than a spending rate calculated under the aging-only assumption.  
+  Proposed fix: Die allein aus der Alterung abgeleitete Umschlagsrate fällt von 0,79 auf 0,60.
+- **F7** (major, segment 73): “Hohl: 2026 (beschreibend)” fails to identify the unfilled chart markers.  
+  Proposed fix: Nicht ausgefüllte Punkte: 2026 (nur zur Beschreibung).
+- **F8** (major, segment 74): “gleiche Alter” is not an intelligible label for the second comparison, and “die Ausgaben je Alter” can be read as absolute spending amounts rather than rates within age groups.  
+  Proposed fix: Die schwarze Linie zeigt den zweiten Vergleich: Die Altersverteilung der Coins bleibt auf dem Stand von 2013–16, während sich die Ausgaberaten in den einzelnen Altersgruppen ändern können.
+- **F9** (major, segment 82): “Halbwegs-Schwelle” does not clearly identify the dashed line as the threshold at half of the slowdown.  
+  Proposed fix: Die Schwelle bei der Hälfte des Rückgangs ist als gestrichelte Linie eingezeichnet.
+- **F10** (major, segment 84): “Erste 3 Monate getrennt” can refer to calendar months or suggest that each month is treated separately. The label refers to a single age group for coins younger than 3 months.  
+  Proposed fix: Coins unter 3 Monaten als eigene Altersgruppe
+- **F11** (major, segment 85): “Erste 6 Monate getrennt” does not say that the months refer to coin age or that coins younger than 6 months form one group.  
+  Proposed fix: Coins unter 6 Monaten als eigene Altersgruppe
+- **F12** (major, segment 88): “Halbwegs-Schwelle” does not clearly identify the dashed line as the threshold at half of the slowdown.  
+  Proposed fix: Die Schwelle bei der Hälfte des Rückgangs ist als gestrichelte Linie eingezeichnet.
+- **F13** (major, segment 90): “Erste 3 Monate getrennt” can be read as a split by calendar month rather than as one group of coins younger than 3 months.  
+  Proposed fix: Coins unter 3 Monaten als eigene Altersgruppe
+- **F14** (major, segment 91): “Erste 6 Monate getrennt” can be read as a split by calendar month rather than as one group of coins younger than 6 months.  
+  Proposed fix: Coins unter 6 Monaten als eigene Altersgruppe
+- **F15** (major, segment 96): “Bei zusammengefassten ersten sechs Monaten” can sound as though the first six months of the observation period were pooled. This comparison pools coins by age, not observation months.  
+  Proposed fix: Wenn Coins unter sechs Monaten eine eigene Altersgruppe bilden, sind es 47 % bis 51 %.
+- **F16** (major, segment 143): “nicht als deren überwiegender Teil geklärt” obscures the distinction between the stated contribution of older coins and the unresolved question of whether they explain most of the decline.  
+  Proposed fix: Beim bereits vorhandenen Bitcoin erklärt die Alterung der Coins einen Teil des Rückgangs. Ob sie den überwiegenden Teil erklärt, ist ungeklärt.
+- **F17** (major, segment 163): The construction “wie die häufigeren Ausgaben kleiner Coins, als ihr Alter erwarten lässt” breaks the comparison. The question is whether the turnover rise and the higher-than-age-predicted spending frequency reflect the same change.  
+  Proposed fix: Beruht der Anstieg des Umschlags in den kleinsten Coin-Größenklassen nach 2022 auf derselben Veränderung wie der Befund, dass kleine Coins häufiger ausgegeben werden, als aufgrund ihres Alters zu erwarten wäre? <span class="muted">Mit <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a> [Große Bitcoin-Coins bewegen sich schneller, aber der Abstand ist kleiner geworden].</span>
+- **F18** (major, segment 178): “reine Alterungsprognose M” can be read as a prediction of how the stock will age. M is a prediction of spending velocity given the quarter’s observed age mix and the reference hazards.  
+  Proposed fix: einer allein aus der Alterung abgeleiteten Umschlagsrate M (Altersverteilung dieses Quartals × H)
+- **F19** (major, segment 221): Placing “(8+ Jahre in der primären Basis)” immediately after “des nächstjüngeren Bands” can make the oldest band sound like the younger donor band. It is the band that borrows the hazard. The English parenthesis is also ambiguous in isolation.  
+  Proposed fix: Ein Altersband mit weniger als 0,5 % des Basisbestands übernimmt den Hazard des nächstjüngeren Bands. In der primären Basisperiode betrifft das die Altersgruppe ab 8 Jahren.
+- **F20** (major, segment 228): “externe KI-Methodenprüfung” can be read as a review of AI methods. The disclosure says that AI carried out an external review of the study’s methods.  
+  Proposed fix: Eine externe KI-Prüfung der Studienmethoden
+- **F21** (major, segment 281): “gegnerische Glaubwürdigkeitsprüfung” suggests a review by an opponent rather than an adversarial approach used by the authors’ own AI agents. The later label “Gutachteraudit R1, R2” also drops the qualification that the review was only referee-style.  
+  Proposed fix: Use “eine Glaubwürdigkeitsprüfung aus kritischer Gegenperspektive” for the first phrase and “Prüfung im Stil eines Gutachtens R1, R2” for the later label.
+- **F22** (major, segment 285): “Begriffe und Daten für Leser werden aus dem Änderungsprotokoll erzeugt” says that both terminology and dates are generated from the log. The entry describes clearer terms for readers and a revision date taken from the log; “Daten” also leaves dates open to being read as data.  
+  Proposed fix: <span class="muted">Grund: Website-Audit, Entscheidung des Gründers vom 13. Dezember 2026: verständliche Begriffe für Leser und Datumsangaben aus dem Änderungsprotokoll.</span>
+- **F23** (major, segment 289): “die Aussage der exakten Zugehörigkeit zum Quartalsbeginn” does not clearly say what claim was withdrawn: that the study had determined exactly which outputs were already present at quarter start.  
+  Proposed fix: ersetzt die Aussage, es sei exakt bestimmt worden, welche Outputs zu Quartalsbeginn bereits vorhanden waren, durch eine Erläuterung der Validierungsgrenzen
+- **F24** (major, segment 301): The two historical headlines are quoted only in English. This leaves German readers unable to follow the wording change and omits the required bracketed translations for titles of the project’s own pages.  
+  Proposed fix: Überschrift von „Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed“ [Kleine Bitcoin-Coins werden häufiger ausgegeben, während die Ausgaberate des bereits vorhandenen Bitcoin gesunken ist] auf „Small coins move more, while bitcoin as a whole moves less“ [Kleine Coins werden häufiger bewegt, insgesamt wird weniger Bitcoin bewegt] gekürzt.
+- **F25** (critical, segment 317): “die Zeit, die jemand ihn gehalten hat” makes the limitation about holding that particular coin. The English is about how long a person held Bitcoin, which may include holding it across changes of outputs.  
+  Proposed fix: Das Alter eines Coins zeigt nicht, wie lange jemand Bitcoin gehalten hat.
+- **F26** (major, segment 322): “jeder Output” uses the study’s term for a transaction output. Here “output” means a generated file whose byte-for-byte reproducibility is being reported.  
+  Proposed fix: und alle erzeugten Dateien lassen sich Byte für Byte identisch reproduzieren.
 
 ## Could not verify
 
-- Segment 139: „do fee conditions change when they move?“ can ask whether fee conditions affect the timing of movements or whether fee conditions change at the time of those movements. The German selects the first reading; the supplied wording does not settle which was intended.
-- The linked materials, original charts and rendered page were not supplied, so their contents and display could not be checked against the translated text and labels.
+- In segment 100, the English phrase “more than all the bitcoin ever created” could attach to the 352,633 BTC or to each total. The German takes it to refer to each total, as supported by segments 178, 228 and 289.
+- In segment 193, the English wording appears to attribute the move from 0.74 to 0.54 to using bin-start dating instead of exact quarter-start data, while segments 199–200 and 273–274 assign those values to the methods in the opposite order. The German follows the local English wording; the authors should confirm the intended direction before it is changed.
