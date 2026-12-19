@@ -1,26 +1,27 @@
 # Translation review: /ko/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `38d938b5a1ce5126bcfd1cb5b25b07350ef1eefdb1f8653daf07d9b799013942`; 7969 tokens in, 4806 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `297be7954aa9e1a1e8215a9129d1abd11d9c41827638c4eb23c29f99f8f0bb4d`; 7988 tokens in, 4768 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The most consequential issue is that the Korean attributes the distinction between observation and self-reporting to Bitcoin itself rather than to its transaction record.
+Only after the fixes below. The Korean broadens the stated scope of the economic implications and changes how the page describes the evidence, the role of the second AI developer, and the timing of client disclosures.
 
 ## Findings
 
-- **F1** (critical, segment 10): In '비트코인은 … 가운데 하나이며, 자기 보고가 아닌 관찰에 근거합니다,' Bitcoin remains the subject of '관찰에 근거합니다.' The English says that the transaction record is observed rather than self-reported, not that Bitcoin itself is based on observation.  
-  Proposed fix: 그래서 비트코인은 확인된 모든 트랜잭션이 표본이 아닌 완전한 공개 기록에 남아 있는 몇 안 되는 화폐 시스템 가운데 하나입니다. 이 기록은 자기 보고가 아닌 관찰에 근거합니다.
-- **F2** (major, segment 10): '사람이나 그 이유' leaves '그 이유' without a clear referent. The English specifically says the record does not show the people behind the transactions or their reasons for acting.  
-  Proposed fix: 이 기록에는 코인, 금액, 수수료, 시점이 나타나지만, 누가 트랜잭션을 했는지나 왜 했는지는 나타나지 않습니다.
-- **F3** (major, segment 16): In '검토, 저희의 답변과 함께 공개됩니다,' '검토' can mean the act of reviewing. The English says that the reviews themselves are made public alongside the study and the authors’ responses.  
-  Proposed fix: <b>열린 결과물</b><span>각 연구는 분석 코드, 집계 데이터, 검토 내용, 그리고 검토에 대한 저희의 답변과 함께 공개됩니다.</span>
-- **F4** (major, segment 24): '사용한 모델이 정확히 기재되어 있습니다' puts the emphasis on accurate reporting. The English specifically promises that the research materials identify the exact models used.  
-  Proposed fix: 각 연구의 연구 자료에는 사용한 모델의 정확한 명칭이 명시되어 있습니다.
-- **F5** (major, segment 33): '비트코인 및 기술 기업에 대한' can be read as referring to Bitcoin companies and technology companies. The English lists Bitcoin itself and technology companies as investment targets, a distinction also made in segment 34.  
-  Proposed fix: 그리고 비트코인에 초기부터 투자하고 기술 기업에도 초기 단계에 투자한 경험
-- **F6** (major, segment 36): '발표된 측정 지표' drops 'its.' The English limits the one-off extracts to measures published by The Economic Node, not published measures in general.  
-  Proposed fix: 조직이 자체적으로 사용할 수 있도록 The Economic Node가 공개한 측정 지표에서 일회성으로 데이터를 추출해 제공하는 일
+- **F1** (critical, segment 7): “경제학 전반에” means economics as a whole. “For economics more widely” points to a broader context without claiming relevance across the entire field.  
+  Proposed fix: 그것이 더 넓은 경제학적 맥락에서 시사할 수 있는 것
+- **F2** (major, segment 9): “은행이 계좌를 관리하며” describes general account administration. “Banks keep the accounts” identifies banks as the recordkeepers.  
+  Proposed fix: 은행이 계좌 기록을 관리하며
+- **F3** (major, segment 10): “이 기록은 자기 보고가 아닌 관찰에 근거합니다” says the record is based on observation. The English describes the confirmed transactions themselves as observed rather than self-reported.  
+  Proposed fix: 그래서 비트코인은 확인된 트랜잭션이 빠짐없이 완전한 공개 기록에 남아 표본에 의존하지 않고, 그 트랜잭션을 자기 보고가 아니라 관찰을 통해 파악할 수 있는 몇 안 되는 화폐 시스템 가운데 하나입니다.
+- **F4** (major, segment 24): “별개의 두 번째 개발 주체가 만든 AI 시스템의 검토도 받습니다” presents those reviews as an additional step. The English identifies the second, separate developer as the source of the AI systems that perform the reviews.  
+  Proposed fix: 연구 작업의 대부분(분석, 코드 작성, 초안 작성, 재현, 검토)은 AI 시스템이 수행하며, 검토를 수행하는 AI 시스템은 별개의 두 번째 개발 주체가 만든 것입니다.
+- **F5** (critical, segment 34): “업무를 시작하기 전에” allows disclosure after taking on the engagement but before starting the work. The English requires disclosure before the engagement.  
+  Proposed fix: 연구와 관련된 이해관계는 해당 연구 페이지에서 독자에게 공개하고, 고객에게는 의뢰를 수락하기 전에 공개합니다.
+- **F6** (major, segment 36): “위탁 연구” labels the commissioned work as research. The English lists commissioned investigations as a client service and distinguishes those engagements from the public research program.  
+  Proposed fix: 의뢰를 받아 수행하는 조사
 
 ## Could not verify
 
-- Segment 27: The referent of 'one' in 'explain how to verify one' is not explicit in the English. It could refer to a timestamp or to the proof for an individual protocol.
+- Segment 27: The supplied text does not establish whether “verify one” refers to a timestamp, its proof, or a protocol.
+- Segment 33: The English can refer to early investments in Bitcoin itself and in technology companies, or to early investments in Bitcoin companies and technology companies. The Korean allows both readings as well.

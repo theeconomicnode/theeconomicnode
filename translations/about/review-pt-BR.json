@@ -1,61 +1,67 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "3cbdc0d20702c81a221db00c0aa858cca65bbad1e81efe3165530c50b00fe00f",
+ "translation_sha256": "db068bec260555fda12869bb6aa514a49098d238646eaf60d5f427fcac4731a2",
  "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33467,
- "tokens_in": 7634,
- "tokens_out": 2629,
- "cost_usd": 0.0208,
+ "bytes_sent": 33491,
+ "tokens_in": 7637,
+ "tokens_out": 2795,
+ "cost_usd": 0.0216,
  "usage": {
-  "prompt_tokens": 7634,
-  "completion_tokens": 2629,
-  "total_tokens": 10263,
+  "prompt_tokens": 7637,
+  "completion_tokens": 2795,
+  "total_tokens": 10432,
   "prompt_tokens_details": {
-   "cached_tokens": 4162,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4162,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2158,
+   "reasoning_tokens": 2286,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Make clear that the confirmed transactions, not the sample, are observed rather than self-reported, and resolve the scope of the founder’s investment experience before publication.",
+ "verdict": "Only after the fixes below. The market-signals heading loses its reference to the project, the founder’s professional background is rendered less precisely, and the description of one-off data extracts obscures who may use them.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "In “e não de uma amostra, observada e não autodeclarada,” the qualifiers can attach to “amostra.” The English says the confirmed transactions are observed rather than self-reported.",
-   "fix": "Isso faz do Bitcoin um dos poucos sistemas monetários em que todas as transações confirmadas constam de um registro público completo, e não de uma amostra. Essas transações são observadas, não autodeclaradas."
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Não são sinais de mercado” has an unstated third-person plural subject. Under “O que não somos,” the English describes the project, not an unidentified set of outputs.",
+   "fix": "<b>Não oferecemos sinais de mercado.</b> Não prevemos preços nem publicamos indicadores de trading."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 33,
-   "problem": "“Análise e concessão de crédito” presents granting credit as a separate area of experience. “Credit underwriting” refers to evaluating credit risk and deciding whether and on what terms to approve credit, not to extending the credit itself.",
-   "fix": "experiência profissional em vendas, operações e avaliação de risco para decisões de crédito em grandes instituições financeiras"
+   "problem": "“Avaliação de risco de crédito” describes risk assessment, but “credit underwriting” refers to evaluating and deciding whether and on what terms to extend credit.",
+   "fix": "experiência profissional em vendas, operações e análise e decisão sobre a concessão de crédito em grandes instituições financeiras"
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 33,
-   "problem": "“Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” commits to company investments only. The English “early-stage investor in Bitcoin and technology companies” can also refer to investment in Bitcoin itself alongside investment in technology companies.",
-   "fix": "Confirm the intended reading. If the English includes direct investment in Bitcoin, use “e experiência como investidor em estágios iniciais, tanto em Bitcoin quanto em empresas de tecnologia”. If it refers only to companies, keep the current wording."
+   "problem": "“Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” commits to the reading that both investments were in companies. The English also allows “Bitcoin” to be a separate investment category.",
+   "fix": "experiência como investidor em estágio inicial na área de Bitcoin e em empresas de tecnologia"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Para uso da própria organização” can refer to The Economic Node, the only organization named in the sentence. The English says the extracts are for the receiving organization’s own use.",
+   "fix": "além de extrações pontuais de suas medidas publicadas para uso próprio da organização que as recebe."
   }
  ],
  "could_not_verify": [
-  "Segment 33: The supplied text does not establish whether “Bitcoin” in “early-stage investor in Bitcoin and technology companies” refers to Bitcoin itself or to Bitcoin-related companies."
+  "Segment 27: “verify one” most naturally refers to a timestamp, as translated, but the supplied text does not rule out a reference to a timestamped protocol.",
+  "Segment 33: The supplied wording does not establish whether “Bitcoin” means direct investment in bitcoin or investment in Bitcoin-related companies."
  ],
- "responses": {
-  "F3": "rejected: 'early-stage investor in Bitcoin and technology companies' most naturally has 'companies' covering both; current wording keeps that reading, as the reviewer itself allows."
- }
+ "responses": {}
 }

@@ -1,20 +1,23 @@
 # Translation review: /pt/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3cbdc0d20702c81a221db00c0aa858cca65bbad1e81efe3165530c50b00fe00f`; 7634 tokens in, 2629 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `db068bec260555fda12869bb6aa514a49098d238646eaf60d5f427fcac4731a2`; 7637 tokens in, 2795 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. Make clear that the confirmed transactions, not the sample, are observed rather than self-reported, and resolve the scope of the founder’s investment experience before publication.
+Only after the fixes below. The market-signals heading loses its reference to the project, the founder’s professional background is rendered less precisely, and the description of one-off data extracts obscures who may use them.
 
 ## Findings
 
-- **F1** (critical, segment 10): In “e não de uma amostra, observada e não autodeclarada,” the qualifiers can attach to “amostra.” The English says the confirmed transactions are observed rather than self-reported.  
-  Proposed fix: Isso faz do Bitcoin um dos poucos sistemas monetários em que todas as transações confirmadas constam de um registro público completo, e não de uma amostra. Essas transações são observadas, não autodeclaradas.
-- **F2** (major, segment 33): “Análise e concessão de crédito” presents granting credit as a separate area of experience. “Credit underwriting” refers to evaluating credit risk and deciding whether and on what terms to approve credit, not to extending the credit itself.  
-  Proposed fix: experiência profissional em vendas, operações e avaliação de risco para decisões de crédito em grandes instituições financeiras
-- **F3** (major, segment 33): “Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” commits to company investments only. The English “early-stage investor in Bitcoin and technology companies” can also refer to investment in Bitcoin itself alongside investment in technology companies.  
-  Proposed fix: Confirm the intended reading. If the English includes direct investment in Bitcoin, use “e experiência como investidor em estágios iniciais, tanto em Bitcoin quanto em empresas de tecnologia”. If it refers only to companies, keep the current wording.
+- **F1** (major, segment 20): “Não são sinais de mercado” has an unstated third-person plural subject. Under “O que não somos,” the English describes the project, not an unidentified set of outputs.  
+  Proposed fix: <b>Não oferecemos sinais de mercado.</b> Não prevemos preços nem publicamos indicadores de trading.
+- **F2** (major, segment 33): “Avaliação de risco de crédito” describes risk assessment, but “credit underwriting” refers to evaluating and deciding whether and on what terms to extend credit.  
+  Proposed fix: experiência profissional em vendas, operações e análise e decisão sobre a concessão de crédito em grandes instituições financeiras
+- **F3** (major, segment 33): “Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” commits to the reading that both investments were in companies. The English also allows “Bitcoin” to be a separate investment category.  
+  Proposed fix: experiência como investidor em estágio inicial na área de Bitcoin e em empresas de tecnologia
+- **F4** (major, segment 36): “Para uso da própria organização” can refer to The Economic Node, the only organization named in the sentence. The English says the extracts are for the receiving organization’s own use.  
+  Proposed fix: além de extrações pontuais de suas medidas publicadas para uso próprio da organização que as recebe.
 
 ## Could not verify
 
-- Segment 33: The supplied text does not establish whether “Bitcoin” in “early-stage investor in Bitcoin and technology companies” refers to Bitcoin itself or to Bitcoin-related companies.
+- Segment 27: “verify one” most naturally refers to a timestamp, as translated, but the supplied text does not rule out a reference to a timestamped protocol.
+- Segment 33: The supplied wording does not establish whether “Bitcoin” means direct investment in bitcoin or investment in Bitcoin-related companies.
