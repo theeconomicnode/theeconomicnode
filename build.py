@@ -3303,7 +3303,7 @@ def add_language_menu():
         if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
         alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
         canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
-        if not canon: continue
+        if not canon or f.endswith(os.sep + '404.html'): continue   # the 404 page has no page of its own to translate
         live = {h: u for h, u in alts if h in by_html}
         en_url = dict(alts).get('en', canon)
         en_path = en_url.replace(S['base_url'], '')
@@ -3315,7 +3315,7 @@ def add_language_menu():
                 # Not reviewed in this language yet: Google machine translation of the English page, marked as such
                 # (the same offer lang.js makes in the reader notice; the English page stays the official one).
                 mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
-                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
                 machine = True
             elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
             else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
