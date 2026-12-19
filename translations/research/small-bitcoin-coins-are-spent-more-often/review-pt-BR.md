@@ -1,24 +1,30 @@
 # Translation review: /pt/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `85aa3c6d4da74a2971e30619ef00a9e6769ec0e68d61684e376f688d942fa333`; 37168 tokens in, 7097 out; about $0.07.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `246355eaffa02433f9bc2377ee334f974cd2b70f593d352cd112aff69e72acc1`; 37835 tokens in, 7951 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The title and description need to state the aggregate finding explicitly, and the correction record needs to identify what the reported totals and estimates are being compared with.
+Only after the fixes below. The translation needs to clarify what the spending percentages measure, which version of the analysis produced each result, and what the study says about holding time and reproducibility.
 
 ## Findings
 
-- **F1** (major, segment 1): “o total, menos” leaves the subject of the second finding unclear. It could mean the total movement of small coins rather than the movement of bitcoin as a whole.  
-  Proposed fix: Moedas pequenas de bitcoin se movem mais; o bitcoin como um todo se move menos
-- **F2** (critical, segment 2): “No total, menos” does not state that bitcoin as a whole is spent less and can be read as another claim about small coins. “Quanto disso é só idade” also leaves out that the unresolved question is how much of the decline is explained by the coins being older.  
-  Proposed fix: Moedas pequenas de bitcoin (abaixo de 0,01 BTC) são gastas com mais frequência do que moedas da mesma idade eram gastas em 2013-16. O bitcoin como um todo é gasto menos; ainda não se sabe quanto dessa redução se deve apenas ao envelhecimento das moedas.
-- **F3** (critical, segment 100): “Excediam o total de bitcoin criado até então” supplies a historical cutoff that “more than all the bitcoin ever created” does not specify. The technical sections indicate that the comparison concerns the published totals, not the 352.633 BTC included in them.  
-  Proposed fix: Assim, todos os totais a partir de 2010 incluíam 352.633 bitcoins que já não existiam. Esses totais superavam a quantidade total de bitcoin já criada.
-- **F4** (major, segment 141): “Essa hipótese” introduces a backward reference absent from the English. The preceding question is about spending within a coin’s first year, whereas the proposed test here is about whether older coins explain at least half of the slowdown.  
-  Proposed fix: Em um teste com os dados do primeiro semestre de 2027, que ninguém viu ainda, o envelhecimento das moedas explica pelo menos metade da desaceleração?
-- **F5** (critical, segment 193): “Passar de datar ... para contar exatamente” states a direction opposite to a literal reading of “dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts.” The English revision log nevertheless assigns 0.74 to the first run and 0.54 to the exact quarter-start run, as the translation does. Pair each estimate with its method explicitly rather than relying on the conflicting directional phrasing.  
-  Proposed fix: <span class="fmeta"><a href="#finding-I1">I1</a> · Interpretação · <b>Sustentado</b></span><br>A parcela da queda atribuível ao envelhecimento foi de 0,74 (sustentada) com a datação das saídas pelo início de suas faixas de 1.000 blocos e de 0,54 (em aberto) com a contagem exata das saídas existentes em cada início de trimestre: a leitura econômica do resultado em valor depende dessa escolha de medição.
+- **F1** (critical, segment 2): “Quanto é efeito da idade” drops “just older coins.” The unresolved question is how much of the overall slowdown is explained by the coins getting older alone, not how much age matters in general.  
+  Proposed fix: O bitcoin como um todo é gasto menos; ainda não se sabe quanto dessa queda se deve apenas ao envelhecimento das moedas.
+- **F2** (critical, segment 12): “Dois terços desse valor” can point back to the total value of the 2016–17 stock. The two-thirds figure is relative to the stock in 2023–25, not the earlier stock.  
+  Proposed fix: <b>O bitcoin como um todo é gasto menos:</b> a parcela do valor das moedas existentes gasta a cada ano caiu de cerca da totalidade em 2016–17 para cerca de dois terços em 2023–25.
+- **F3** (critical, segment 20): “No valor de um décimo dessas moedas” and “no valor de 40% delas” can be read as the value of a subset selected by coin count. The example takes both fractions of the coins’ total bitcoin value.  
+  Proposed fix: Por exemplo, se durante o trimestre for gasto bitcoin equivalente a um décimo do valor total dessas moedas, a taxa anual é 0,4. Nesse ritmo, seria gasto em um ano o equivalente a 40% do valor total dessas moedas.
+- **F4** (critical, segment 100): “352.633 bitcoins que já não existiam, mais do que todo o bitcoin já criado” makes it sound as if the 352.633 BTC alone exceeded total issuance. The English has the same attachment ambiguity, but the technical summary establishes that it was the inflated stock totals that exceeded issuance.  
+  Proposed fix: Moedas já gastas em 2009 nunca tinham sido retiradas dos totais iniciais. Por isso, todos os totais a partir de 2010 incluíam 352.633 bitcoins que já não existiam e superavam a quantidade total de bitcoin criada até então.
+- **F5** (critical, segment 190): “21% do seu valor” can refer to the older outputs’ own value. Both 21% and 39% refer to the value of the entire existing stock.  
+  Proposed fix: Saídas com quatro anos ou mais detinham 21% do valor do estoque existente em 2016 e 39% em 2025.
+- **F6** (critical, segment 193): “Datar as saídas pelo início da sua faixa [...] em vez de exatamente nos inícios de trimestre, mudou [...] de 0,74 [...] para 0,54” reads as if adopting the approximation produced 0.54. The English syntax also points in that direction, but the results table establishes the opposite: 0.74 came from the approximation, and 0.54 from the corrected data.  
+  Proposed fix: A parcela atribuível ao envelhecimento passou de 0,74 (sustentada) com a datação pelo início da faixa de 1.000 blocos para 0,54 (em aberto) com os dados obtidos por cortes exatos nos inícios de trimestre: a leitura econômica do resultado em valor depende dessa escolha de medição.
+- **F7** (critical, segment 317): “O tempo que uma pessoa a guardou” makes the limitation about how long someone held that particular coin. The English distinguishes the age of an output from how long a person held bitcoin.  
+  Proposed fix: A idade de uma moeda não é uma medida de quanto tempo uma pessoa manteve bitcoin.
+- **F8** (major, segment 322): “Cada resultado é reconstruído byte a byte” can describe how the reconstruction proceeds. The English says the reconstructed output is identical to the original, byte for byte.  
+  Proposed fix: E a reconstrução reproduz cada resultado de forma idêntica, byte por byte.
 
 ## Could not verify
 
-- The rendered charts, the referenced “What survives the alternatives” table, and the contents of linked materials and archives were not supplied. Only the provided text, markup and link destinations could be checked.
+- The supplied segments allow comparison of the chart text and alt text, but not verification of how the labels appear in the rendered images or of the contents of linked files and archives.

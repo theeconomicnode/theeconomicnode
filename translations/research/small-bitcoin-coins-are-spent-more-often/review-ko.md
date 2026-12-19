@@ -1,47 +1,38 @@
 # Translation review: /ko/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6e6af69064b75377c01a1b53622303a98abf57ae71b219c1f3f184c4870e45c9`; 39726 tokens in, 10987 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1cb8fc7553f0c9d84de611cd76c82b1e543587f120de4354b07bc905f53b9b03`; 40543 tokens in, 7848 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The Korean needs to clarify the denominator of the headline spending measure, the date boundary in the related-study question, and several disclosures about the data and its validation.
+Only after the fixes below. The Korean needs to distinguish spending frequency from the amount of bitcoin moved, preserve the scope of the non-blind-test disclosure, and clarify several references in the methods and revision log.
 
 ## Findings
 
-- **F1** (critical, segment 12): “해당 기간의 기존 코인에 담긴 총량” can be read as a total pooled across 2023–25. The denominator is the BTC held in the same existing coins from which spending is measured, not a multi-year total.  
-  Proposed fix: <b>비트코인 전체는 덜 지출됩니다:</b> 기존 코인에서 해마다 지출된 비트코인 양은 그 코인들에 담긴 전체 비트코인 양을 기준으로 2016–17년에는 거의 전량에 해당했지만, 2023–25년에는 약 삼분의 이로 줄었습니다.
-- **F2** (critical, segment 40): The denominator changes in wording from “그 코인 전체의 가치,” which can mean market value, to “해당 기간의 기존 코인에 담긴 비트코인 총량,” which can suggest a pooled period total. Both ratios compare BTC spent with BTC held in the same existing coins.  
-  Proposed fix: 비트코인 양으로 재면, 기존 코인에서 해마다 지출된 양은 그 코인들에 담긴 전체 비트코인 양을 기준으로 2016–17년에는 거의 전량(0.99배), 2023–25년에는 약 삼분의 이(0.63배)였습니다.
-- **F3** (major, segment 64): “실제 가치 유통 속도” can be read as the velocity of the coins’ real value. “Actual” distinguishes the observed spending rate from the two modeled lines.  
-  Proposed fix: 기존 코인의 가치 기준 지출 속도 실측치는 약 0.99(2016–17년)에서 0.63(2023–25년)으로 떨어짐.
-- **F4** (major, segment 69): “실제 가치 유통 속도” can be read as the velocity of the coins’ real value rather than the observed value-based spending rate.  
-  Proposed fix: 기존 코인의 가치 기준 지출 속도 실측치는 약 0.99(2016–17년)에서 0.63(2023–25년)으로 떨어짐.
-- **F5** (major, segment 105): “로그 눈금 선” reads like a reference to gridlines. The English describes data lines plotted on a logarithmic scale.  
-  Proposed fix: 로그 눈금을 사용한 선 그래프입니다. 2013–16년, 2017–21년, 2022–25년 각각에 대해 코인 나이대별로 보유한 비트코인 양 대비 연간 지출량의 비율을 보여 줍니다. 사 년에서 팔 년 된 코인의 연간 지출 비율은 2013–16년에 약 2%, 2022–25년에 22%였습니다.
-- **F6** (major, segment 113): “로그 눈금 선” reads like a reference to gridlines. The English describes data lines plotted on a logarithmic scale.  
-  Proposed fix: 로그 눈금을 사용한 선 그래프입니다. 2013–16년, 2017–21년, 2022–25년 각각에 대해 코인 나이대별로 보유한 비트코인 양 대비 연간 지출량의 비율을 보여 줍니다. 사 년에서 팔 년 된 코인의 연간 지출 비율은 2013–16년에 약 2%, 2022–25년에 22%였습니다.
-- **F7** (major, segment 128): “눈가림 검정” suggests experimental blinding. The limitation here is specifically that the researchers had seen the main figures before setting the tests.  
+- **F1** (major, segment 1): “더 움직이고 … 덜 움직인다” can make both halves of the headline sound like comparisons of the amount moved. In context, the first half is about how often small coins move; the second is about the amount of bitcoin moved overall.  
+  Proposed fix: 작은 비트코인 코인은 더 자주 움직이고, 전체적으로 움직이는 비트코인 양은 줄었습니다
+- **F2** (major, segment 2): “코인이 오래된 탓인 몫은 미해결입니다” makes the share itself sound unresolved. The unresolved question is how much of the decline is explained simply by the coins being older.  
+  Proposed fix: 비트코인 전체의 지출은 줄었지만, 그 감소분 중 얼마가 단지 코인이 오래되었기 때문인지는 아직 밝혀지지 않았습니다.
+- **F3** (major, segment 4): “더 움직이고 … 덜 움직인다” leaves the headline's two measures indistinguishable: frequency for small coins and amount for bitcoin overall.  
+  Proposed fix: 작은 비트코인 코인은 더 자주 움직이고, 전체적으로 움직이는 비트코인 양은 줄었습니다
+- **F4** (critical, segment 12): “거의 전량에 해당했지만” implies the annual amount was below the total. “About their whole value” gives an approximate comparison, not a one-sided bound.  
+  Proposed fix: <b>비트코인 전체는 덜 지출됩니다:</b> 기존 코인에서 해마다 지출된 비트코인 양은 2016–17년에는 그 코인들에 담긴 비트코인 총량과 거의 같았지만, 2023–25년에는 그 총량의 약 삼분의 이로 줄었습니다.
+- **F5** (major, segment 38): “두 분기 대신 네 분기를 한 블록으로 묶었다면” can read as making one four-quarter block. The sensitivity check compares ranges calculated using runs of four consecutive quarters with ranges using runs of two.  
+  Proposed fix: 범위를 계산할 때 연속된 두 분기씩 묶는 대신 연속된 네 분기씩 묶었다면 하한은 0.042였을 것이고, 결과는 미해결이었을 것입니다.
+- **F6** (major, segment 61): “나이만 바뀌었다고 가정합니다” can suggest that the comparison tracks individual coins as they age. The counterfactual changes the stock's age mix while holding the spending frequency at each age fixed.  
+  Proposed fix: <b>첫째, 나이 구성의 변화만 반영</b>(둘째 질문, 오래된 코인에 관한 것): 각 나이대의 코인이 2013–16년과 똑같은 빈도로 계속 지출되고, 전체 코인의 나이 구성만 바뀌었다고 가정합니다.
+- **F7** (major, segment 73): “음영: 검정 기간” can be read as the time when testing was conducted. The shading marks the periods whose data the test compared.  
+  Proposed fix: 음영: 검정에서 비교한 기간.
+- **F8** (critical, segment 128): “결과를 미리 모른 채 한 검정이 아닙니다” suggests that the authors already knew the final test result. “Not a blind test” here means that they had seen the main yearly figures before setting the tests, not that they knew the final result.  
   Proposed fix: <b>주요 수치를 미리 본 검정입니다.</b>
-- **F8** (major, segment 159): “코인 보유량 대비 회전율” can be read as dividing an already calculated turnover rate by the stock. The stock of each size class is the denominator used to calculate its turnover rate.  
-  Proposed fix: 그 연구는 코인 크기 구간마다 해당 구간의 코인 보유량을 분모로 삼아 회전율을 측정합니다.
-- **F9** (critical, segment 163): “2022년 이후” can include 2022, whereas “after 2022” excludes it.  
-  Proposed fix: 2022년이 끝난 뒤 가장 작은 크기 구간의 코인 회전율이 높아진 것은, 작은 코인이 나이로 예측되는 것보다 더 자주 지출되는 것과 같은 변화일까요?
-- **F10** (major, segment 183): “2009년 로더 오류” can date the loader error to 2009. The year identifies the spends that the loader failed to deduct.  
-  Proposed fix: 발행 후에 한 그 대조에서 2009년 지출분을 차감하지 않은 로더 오류가 발견되었습니다.
-- **F11** (major, segment 215): “확인할 수 있었던 그 이전 마지막 블록” can be read as saying the immediately preceding block was verified. The cutoff is the latest block among the earlier blocks the authors could verify.  
-  Proposed fix: 마지막 분기의 지출은 블록 979,718(12월 11일)까지 집계했습니다. 연율 환산에 쓰는 관측 기간은 이제 블록 979,718보다 앞선 블록 중 확인할 수 있었던 가장 늦은 블록의 시각인 12월 11일 01:44 UTC에 끝납니다.
-- **F12** (critical, segment 228): “분기 소속을 확정할 수 없다” leaves unclear whether the limitation concerns a coin’s creation quarter or its inclusion in the stock at a quarter start. The English is referring to the latter.  
-  Proposed fix: 스냅숏 점검만으로는 각 분기 시작 시점에 어떤 출력이 실제로 존재했는지 확인할 수 없다는 점
-- **F13** (major, segment 230): “별도의 개수 결과” can read as a separate tally of outputs. It refers to a result about spending measured by output count, rather than by BTC value.  
-  Proposed fix: 그리고 별도로 분석한 출력 개수 기준의 지출 결과입니다.
-- **F14** (major, segment 249): “2009년 로더 오류” can suggest that the error occurred in 2009 rather than that it concerned spends made in 2009.  
-  Proposed fix: 두 검토 모두 2009년 지출분을 차감하지 않은 로더 오류를 발견.
-- **F15** (major, segment 293): “모든 출처에 데이터, 기간, 발견의 비교가 있습니다” reads as if the comparison appears in each cited source. The revision added the comparisons to this study page.  
-  Proposed fix: 이제 이 페이지에서는 각 출처의 데이터, 연구 기간, 발견을 이 연구의 것과 비교합니다.
-- **F16** (major, segment 305): “첫 번째 실행의 날짜 부여 방식” can mean how the date of the run itself was assigned. The alternative concerns how the first run dated output creation.  
-  Proposed fix: 첫 번째 실행에서 출력의 생성 시점을 추정한 방식
+- **F9** (critical, segment 131): “비슷한 코인이 더 빨리 지출된 것이 아니라” can read as ruling out faster spending. The English presents the kinds of small coins being created as a possible alternative explanation; it does not rule out faster spending of comparable coins.  
+  Proposed fix: 작은 코인에 관한 결과는 비슷한 코인이 더 빨리 지출된 결과라기보다, 어떤 종류의 작은 코인이 새로 만들어지는지에 따른 결과일 수도 있습니다(예를 들어 지갑이 거스름돈을 돌려주는 방식의 변화나 데이터를 담은 코인 때문일 수 있습니다).
+- **F10** (major, segment 301): In the quoted shorter headline, “작은 코인은 더 움직이고, 비트코인 전체는 덜 움직인다” can make both comparisons refer to the amount moved rather than distinguishing frequency from amount.  
+  Proposed fix: &quot;작은 코인은 더 자주 움직이고, 전체적으로 움직이는 비트코인 양은 줄었다&quot;
+- **F11** (major, segment 322): “모든 출력” reads as every transaction output because “출력” is the fixed term for that unit throughout the study. Here “every output” refers to generated results that can be reproduced byte for byte.  
+  Proposed fix: 모든 산출물이 바이트 단위까지 동일하게 재생성됩니다.
 
 ## Could not verify
 
-- In segment 100, the attachment of “more than all the bitcoin ever created” is ambiguous in English. The Korean applies it to each stock total against issuance to that date, the reading supported by the technical descriptions in segments 178, 228 and 289.
-- The rendered charts and linked materials were not supplied, so the chart descriptions and links could be checked against the supplied text but not against their external contents.
+- Segment 100: The English leaves it unclear what “more than all the bitcoin ever created” modifies. The Korean attaches it to each starting total, consistent with the technical account in segments 178, 228 and 289.
+- Segment 193: The English sentence's attribution of the change from 0.74 to 0.54 cannot be reconciled with the direction described in segments 99, 152 and 274. The Korean follows the sentence as supplied.
+- The rendered page, chart images and linked materials were not supplied. The review covers the supplied text, including chart labels and alt text, but not how those elements appear on the live page.
