@@ -1,0 +1,101 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "vi",
+ "translation_sha256": "99b20ca96581eaa44f4ef5bf980cb874760a7dce781d0ca695691c0efa7fd89b",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 40213,
+ "tokens_in": 9604,
+ "tokens_out": 4632,
+ "cost_usd": 0.0328,
+ "usage": {
+  "prompt_tokens": 9604,
+  "completion_tokens": 4632,
+  "total_tokens": 14236,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3550,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs the reported decline in bitcoin rounding, weakens the distinction between a guide and a result-bearing publication, and changes several citation instructions.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "\"phát hiện đánh số\" does not make clear that the guide shows how to cite one numbered finding on its own, as distinct from citing the study or its data.",
+   "fix": "Cách trích dẫn nghiên cứu đó, dữ liệu của nghiên cứu hoặc một phát hiện được đánh số"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "\"không gắn nhãn loại kết quả nào\" says that no result-type label is displayed. The English says the guide has no result type, not merely that it is unlabeled.",
+   "fix": "Ghi chú này không báo cáo kết quả nào, không có loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "\"Hãy tải tệp <b>RIS</b> từ cùng chỗ đó\" omits \"instead,\" so the download reads as an additional step rather than an alternative to copying and pasting the citation.",
+   "fix": "Bạn dùng Zotero, Mendeley hoặc EndNote? Thay vì sao chép và dán trích dẫn, hãy tải tệp <b>RIS</b> ngay tại mục đó."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 23,
+   "problem": "\"khẳng định có mức độ chắc chắn khác nhau\" recasts differences in what the claims assert and how strongly they assert it as differences in certainty alone.",
+   "fix": "Một nghiên cứu thường đưa ra nhiều nhận định với mức độ khẳng định khác nhau."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "\"các số tiền tròn tính bằng bitcoin ít xuất hiện hơn\" says round amounts are less frequent without making clear that their frequency declined. It can be read as a comparison with another category rather than a decline over time.",
+   "fix": "Trong nghiên cứu đó, sự suy giảm tần suất xuất hiện của các giá trị tròn tính bằng bitcoin là một trong các phát hiện được đánh số, có <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">liên kết riêng</a>."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "\"được kiểm tra dựa trên một dự đoán và các quy tắc quyết định\" describes the prediction and rules as the basis for the test, but does not say that the finding was checked against the prediction and assessed using those rules.",
+   "fix": "Một phát hiện <b>mang tính xác nhận</b> được kiểm tra bằng cách đối chiếu với một dự đoán và áp dụng các quy tắc ra quyết định. Cả dự đoán lẫn các quy tắc này đều được xác định trước khi tiến hành phép kiểm tra xác nhận."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 25,
+   "problem": "\"nếu bạn nêu một trạng thái\" broadens the date instruction to any mention of a status. The English asks for the date when quoting the status from the source.",
+   "fix": "nếu bạn trích dẫn trạng thái của phát hiện, hãy ghi ngày bạn đọc thông tin đó, vì trạng thái có thể đã thay đổi kể từ đó."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 30,
+   "problem": "\"mã định danh cố định\" says the identifier is fixed but does not convey that it is permanent.",
+   "fix": "DOI là một mã định danh vĩnh viễn, vẫn hoạt động ngay cả khi địa chỉ web thay đổi."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 37,
+   "problem": "\"lỗi về cách chúng tôi được trích dẫn được sửa như mọi lỗi khác\" can refer to fixing errors in other people's citations. The English says that corrections to the project's own citation information are handled like other corrections.",
+   "fix": "Nếu một tệp trích dẫn bị sai hoặc thiếu thông tin, <a href=\"/contact/\">hãy cho chúng tôi biết</a>: chúng tôi xử lý các đính chính về thông tin trích dẫn theo cùng cách như các đính chính khác."
+  }
+ ],
+ "could_not_verify": [
+  "The citation examples introduced in segments 16 and 20 and the Python snippet and its output introduced in segments 26–27 were not supplied, so their contents could not be compared."
+ ],
+ "responses": {}
+}
