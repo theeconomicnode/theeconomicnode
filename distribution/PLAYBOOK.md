@@ -209,7 +209,7 @@ Every article follows `distribution/VOICE.md` (examples: `distribution/VOICE-EXA
 
 Keep the current tone and reading level for every published, approved and future article. Reading level is part of what makes The Economic Node hard to copy: accessible writing on top of research that is not simplified. The articles read like specialist newspaper or magazine journalism supported by a technical research record, not like academic papers, and not like a basic Bitcoin explainer.
 
-**The target.** A person who knows nothing about Bitcoin should be able to understand the question and the main finding. A Bitcoin professional should find the economic interpretation useful. A researcher should be able to inspect and challenge the evidence. This replaces any school-grade target: never aim for, or report, a Flesch-Kincaid or similar grade.
+**The target.** A person who knows nothing about Bitcoin should be able to understand the question and the main finding. A Bitcoin professional should find the economic interpretation useful. A researcher should be able to inspect and challenge the evidence. School grades are a rough guide only (8 for pages, 6 for posts, VOICE.md section 4, from December 16 to 17, 2026), never a target or a block; the test is this three-reader target (WRITING-STANDARD.md section 3c).
 
 **The benchmark.** Study #8's clarity in explaining a mechanism (the postage analogy gives the reader a mental model before the results arrive: the fee is priced by the envelope's size, not by what is inside, so a $20 and a $20,000 transfer pay the same), combined with Study #1's care about what the blockchain cannot establish (it describes how amounts are written, not what anyone thinks or prices in).
 

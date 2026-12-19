@@ -48,5 +48,19 @@ class StandardTests(unittest.TestCase):
         self.assertEqual(W, [])
 
 
+class Dec19Audit(unittest.TestCase):
+    def test_openers_that_name_their_subject_pass(self):
+        for t in ('So far in 2026, big bitcoin coins moved 18 times their holdings.',
+                  'Which currencies do Bitcoin amounts round to? Mostly the dollar, in 2020-2026.',
+                  'Then-record fees in 2017 weighed most on small Bitcoin transactions.'):
+            self.assertFalse(check.BACK_OPENER.match(t), t)
+        for t in ('So fees rose.', 'Which is why fees rose.', 'Then fees rose.'):
+            self.assertTrue(check.BACK_OPENER.match(t), t)
+
+    def test_list_lines_count_as_sentences(self):
+        listed = 'Big bitcoin coins slowed after 2022:\n• 44 times in 2014–19\n• 74 in 2020–22\n• 17 in 2023–25'
+        self.assertLess(check.reading_grade(listed), check.GRADE_GUIDE + check.GRADE_WARN_MARGIN)
+
+
 if __name__ == '__main__':
     unittest.main()
