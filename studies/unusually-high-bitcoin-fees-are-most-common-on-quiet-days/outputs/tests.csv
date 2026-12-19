@@ -1,0 +1,7 @@
+test,quantity,outcome,point,ci95_low,ci95_high,point_without_top20,ci95_low_without_top20,ci95_high_without_top20,rule
+H1,"Quiet days vs fee-spike days, all transactions (spread-scaled test)",supported,2.3157,1.6789,3.2614,2.1139,1.5731,2.8860,point >= 2 AND lower 95% bound > 1
+H2,"Older vs newer address type, quiet days, one-coin sends",supported,1.9909,1.5503,2.5898,2.4706,1.9281,3.2559,"pooled calm P2PKH/P2WPKH >= 1.5, lower bound > 1, yearly > 1 in >= 4 of 5 years, (calm - rising) interval excludes 0"
+H2,"Older vs newer address type, rising-fee days, one-coin sends",component of H2 (not decided separately),0.8688,0.6812,1.1617,0.9388,0.7086,1.3069,"pooled calm P2PKH/P2WPKH >= 1.5, lower bound > 1, yearly > 1 in >= 4 of 5 years, (calm - rising) interval excludes 0"
+H2,Quiet-day minus rising-day address-type ratio,component of H2 (not decided separately),1.1221,0.6193,1.7190,1.5319,0.9308,2.2765,"pooled calm P2PKH/P2WPKH >= 1.5, lower bound > 1, yearly > 1 in >= 4 of 5 years, (calm - rising) interval excludes 0"
+H3,Share of quiet-day excess in round-sat or whole-rate fees,threshold met,0.3254,0.2915,0.3592,0.3076,0.2752,0.3417,round_sat + int_rate share of calm-day excess >= 0.25
+H4,Share of quiet-day excess in the 20 frozen repeated fee pairs,threshold met,0.0406,0.0300,0.0526,0.0000,0.0000,0.0000,frozen top-20 pairs share of calm-day excess < 0.10
