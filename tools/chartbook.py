@@ -6,9 +6,9 @@ Both are built by build.py from the published record only; nothing is written by
 
 Monthly chartbook (/chartbook/ and /chartbook/<YYYY-MM>/, with a PDF of each edition made by tools/study_pdf.py):
   the key chart of every published study (study.json key_chart, the chart that best shows what the study found), one
-  page, grouped by research territory. An edition is issued on the 1st of each month and covers the studies published
-  up to the day before; the first edition (December 2026) was issued on December 16, 2026 and refreshed on December 19, 2026,
-  so it covers studies published through December 19. Each chart is shown as its study published it, in the version that was current on the edition's
+  page, grouped by research territory. The first edition (December 2026) was issued on December 16, 2026 and stays
+  live to December 31: each study's key chart is added as it publishes (founder, December 19). Every later edition is issued on
+  the 1st of the month after the one it covers (January's on February 1) and covers the studies published in or before that month. Each chart is shown as its study published it, in the version that was current on the edition's
   cut-off day (a later version never changes an earlier edition), stamped with its publication date, version and data
   period. Charts never update themselves (freshness rule, December 10, 2026): an edition shows no number that is
   newer than its studies.
@@ -27,8 +27,8 @@ Standard library only. TEN_TODAY=YYYY-MM-DD overrides today's date (tests).
 import datetime as dt, json, os, re, sys, tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIRST = ('2026-12', dt.date(2026, 12, 16), dt.date(2026, 12, 19))   # the first edition: month, issue day, cut-off day
-# (issued Dec 16 with 4 studies; refreshed Dec 19 at the founder's request so the launch edition holds every study published to date)
+FIRST = ('2026-12', dt.date(2026, 12, 16), dt.date(2026, 12, 31))   # the first edition: month, issue day, last cut-off day
+# (a live edition: issued Dec 16, then each new study's chart is added as it publishes, to Dec 31; founder, Dec 19)
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 TZ_NOTE = '9 to 10 AM Eastern Time (ET)'
 
@@ -82,15 +82,17 @@ def version_at(root, slug, cutoff, current):
 
 
 def edition_ids(now=None):
-    """[(id, issue day, cut-off day)] for every edition issued on or before today, newest first."""
+    """[(id, issue day, cut-off day)] for every edition issued on or before today, newest first.
+    December 2026 is a live edition: it takes in each study's key chart as it publishes, to the end of the month.
+    Every later month's edition is issued on the 1st of the month after it and covers that whole month."""
     now = now or today()
     out = []
     if now >= FIRST[1]:
         out.append((FIRST[0], FIRST[1], min(FIRST[2], now)))
     y, m = FIRST[1].year, FIRST[1].month
     while True:
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-        issue = dt.date(y, m, 1)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)          # the month this edition covers
+        issue = dt.date(y + 1, 1, 1) if m == 12 else dt.date(y, m + 1, 1)
         if issue > now: break
         out.append((f'{y:04d}-{m:02d}', issue, issue - dt.timedelta(days=1)))
     return out[::-1]
