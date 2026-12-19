@@ -1,0 +1,66 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "de",
+ "translation_sha256": "18f4adac7102eaf371f074cd656737b305a4c0eada9b60563e7469e15038d1ef",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37567,
+ "tokens_in": 9048,
+ "tokens_out": 2871,
+ "cost_usd": 0.0234,
+ "usage": {
+  "prompt_tokens": 9048,
+  "completion_tokens": 2871,
+  "total_tokens": 11919,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2342,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title must distinguish timestamping before the authors look at the results from timestamping before the results exist.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“vor den Ergebnissen” omits “before looking at.” It implies that the tests are timestamped before the results exist, whereas the English title says they are timestamped before the authors look at the results.",
+   "fix": "Warum wir unsere Tests mit einem Zeitstempel versehen, bevor wir die Ergebnisse ansehen"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“spätestens zu diesem Block” does not clearly express a time cutoff in German. The English uses the block as the latest point by which the file is shown to have existed.",
+   "fix": "Wer das Protokoll und seinen Nachweis hat, kann anhand der Block-Header von Bitcoin prüfen, dass die Datei spätestens zum Zeitpunkt dieses Blocks bereits existierte."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“eine Definition, die sich … nicht berechnen lässt” makes the definition itself sound like the object of a calculation. The example is about not being able to implement the definition as written.",
+   "fix": "Manchmal hat ein Protokoll einen Fehler, der erst später erkennbar wird, zum Beispiel eine Definition, die sich in der vorliegenden Form rechnerisch nicht umsetzen lässt."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“beschreibt <a href=\"/methods/\">how our methods work</a> [wie unsere Methoden funktionieren]” treats a descriptive link as a cited page title. The result reads as if “wie unsere Methoden funktionieren” were the subject of “beschreibt,” rather than directing readers to the methods page.",
+   "fix": "Den vollständigen Ablauf, den jede Studie durchläuft, finden Sie unter <a href=\"/methods/\">So funktionieren unsere Methoden</a>."
+  }
+ ],
+ "could_not_verify": [
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their preservation and order could not be checked."
+ ],
+ "responses": {}
+}

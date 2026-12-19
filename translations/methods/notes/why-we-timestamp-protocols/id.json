@@ -1,0 +1,281 @@
+{
+ "lang": "id",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Mengapa kami memberi cap waktu pada uji sebelum melihat hasil"
+  },
+  {
+   "kind": "description",
+   "en": "Why we write down each study&#x27;s tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.",
+   "tr": "Mengapa kami mencatat uji tiap studi sebelum putaran konfirmasi dan memberi cap waktu di Bitcoin, apa buktinya, dan di mana kami belum sesuai standar."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> <span class=\"muted\">9 Desember 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Mengapa kami memberi cap waktu pada uji kami sebelum melihat hasilnya"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "Pola yang ditemukan dalam data hampir selalu bisa dijelaskan setelahnya. Karena itu, sebelum menjalankan uji yang mengonfirmasi atau menolak suatu hasil, kami menuliskan secara persis bagaimana hasil itu akan dinilai, lalu mencatat sidik jari dokumen tersebut di blockchain Bitcoin."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Jenis publikasi"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Catatan metode: penjelasan metodologis, bukan temuan empiris.</b> Catatan ini menjelaskan cara kami bekerja. Catatan ini tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "Masalahnya: memutuskan setelah melihat jawabannya"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "Buku besar Bitcoin sangat besar. Jika buku besar itu dibagi menurut tahun, ukuran output, jam dalam sehari, atau jenis script, akan ada sesuatu yang tampak mengejutkan. Jika uji dipilih setelah hasilnya terlihat, orang dapat dengan mudah, bahkan tanpa sengaja, memilih rentang waktu, ambang, atau kelompok pembanding yang membuat suatu pola tampak paling kuat. Setiap pilihan dapat dipertahankan secara terpisah; bersama-sama, pilihan-pilihan itu bisa mengubah derau menjadi sebuah \"temuan\"."
+  },
+  {
+   "kind": "text",
+   "en": "The standard defense in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enroll patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "Pertahanan standar dalam riset empiris adalah pra-registrasi: hipotesis, definisi, uji, dan aturan lulus/gagal ditetapkan sebelum data konfirmasi diperiksa. Uji klinis sudah didaftarkan sebelumnya selama puluhan tahun: registri publik Amerika Serikat ClinicalTrials.gov dibuka pada 2000 [1], dan sejak 2005 jurnal kedokteran terkemuka mewajibkan uji klinis didaftarkan sebelum pasien didaftarkan sebagai peserta [2]. Psikologi mengadopsi pra-registrasi secara luas setelah banyak hasil yang telah terbit gagal direplikasi: ketika 100 studi dari jurnal terkemuka diulang, 97% studi aslinya melaporkan hasil yang signifikan, tetapi hanya 36% replikasinya yang demikian [3, 4]. Kami menerapkan gagasan yang sama pada data Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "Apa yang kami tuliskan sebelumnya"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "Setiap studi memiliki protokol konfirmasi. Protokol itu menetapkan:"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "pertanyaan dan hipotesis, termasuk penjelasan yang saling bersaing;"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "data yang persis: rentang blok, apa yang dihitung sebagai satu observasi, dan apa yang dikecualikan;"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "uji, ambang, dan koreksi karena menjalankan beberapa uji sekaligus;"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "hasil seperti apa yang akan dihitung sebagai terkonfirmasi, lebih sempit, nihil (null), atau tidak konklusif."
+  },
+  {
+   "kind": "text",
+   "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.",
+   "tr": "Apa pun yang terlihat selama eksplorasi diperlakukan sebagai observasi kandidat, bukan temuan. Putaran konfirmasi dijalankan sekali, berdasarkan protokol tertulis. Idealnya, putaran itu memakai data yang belum diperiksa siapa pun. Dalam studi-studi kami sejauh ini, putaran itu memakai data yang sudah kami eksplorasi, sehingga ia menjadi pemeriksaan yang ditetapkan sebelumnya, bukan konfirmasi dengan data yang disisihkan, dan setiap studi menyatakan hal itu."
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "Cara kerja cap waktu"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "Kami memakai <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, protokol terbuka untuk membuktikan bahwa sebuah berkas sudah ada pada waktu tertentu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>Sidik jari.</b> Berkas protokol di-hash dengan SHA-256. Mengubah satu karakter saja mengubah hash sepenuhnya, dan hash tidak mengungkapkan apa pun tentang isinya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>Penggabungan.</b> Server kalender publik mengumpulkan banyak hash, menggabungkannya menjadi satu pohon Merkle, dan mencatat akarnya dalam sebuah transaksi Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>Bukti.</b> Sebuah berkas bukti kecil (<code>.ots</code>) mencatat jalur dari hash kami ke transaksi tersebut. Setelah transaksi masuk ke dalam blok, buktinya lengkap."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>Verifikasi.</b> Siapa pun yang memegang protokol dan buktinya dapat memeriksa, dengan header blok Bitcoin, bahwa berkas itu sudah ada paling lambat pada blok tersebut. Tidak perlu memercayai kami atau server kalender."
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "Memeriksa sebuah bukti cukup dengan dua perintah pada klien OpenTimestamps:"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "Perintah pertama mencetak sidik jarinya; perintah kedua memastikan blok Bitcoin mana yang menjadi bukti bahwa sidik jari itu sudah ada."
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "Apa yang dibuktikan cap waktu, dan apa yang tidak"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "Cap waktu membuktikan bahwa dokumen ini, dalam bentuk yang persis sama, sudah ada paling lambat pada waktu tertentu. Jika hasil studi tidak mungkin sudah ada sebelum waktu itu, uji-ujinya ditetapkan sebelum hasilnya ada. Cap waktu juga membuat perubahan diam-diam terlihat: protokol yang diubah belakangan tidak lagi cocok dengan buktinya."
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "Cap waktu tidak membuktikan tiga hal berikut, dan kami tidak mengklaim sebaliknya:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behavior. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>Bahwa tidak ada yang melihat lebih awal.</b> Cap waktu mengaitkan versi dokumen dengan waktu tertentu, tetapi tidak membuktikan bagaimana kami bertindak. Kami memisahkan data eksplorasi dan data konfirmasi serta mencatat apa yang diperiksa kapan, tetapi catatan itu adalah catatan kami sendiri."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>Bahwa kami menerbitkan setiap protokol.</b> Seseorang bisa memberi cap waktu pada beberapa protokol dan hanya merilis yang berhasil. Pertahanan kami adalah komitmen untuk menerbitkan hasil nihil (null), hasil yang lebih sempit, dan hasil yang tidak konklusif di <a href=\"/research/\">daftar riset</a>, serta merilis protokol setiap studi bersama studinya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>Bahwa uji-ujinya bagus.</b> Uji yang dirancang buruk tetap dirancang buruk, meskipun ditetapkan sebelumnya. Untuk itulah ada tinjauan teknis dan sanggahan independen."
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "Perubahan setelah dibekukan"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "Kadang sebuah protokol memiliki cacat yang baru terlihat belakangan: misalnya definisi yang tidak bisa dihitung seperti yang tertulis. Kami tidak pernah menyunting berkas yang sudah dibekukan. Koreksi berupa amandemen baru yang bertanggal dengan cap waktunya sendiri, dibuat sebelum hasil konfirmasi diperiksa. Setiap perubahan yang dibuat setelah hasil terlihat dicatat, dan analisis yang terdampak diberi label ulang sebagai eksploratif."
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "Apa yang sudah kami lakukan sejauh ini, dan apa yang belum"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>Sudah:</b> protokol konfirmasi untuk studi-studi pertama kami ditulis dan diberi cap waktu pada Desember 2026, sebelum data konfirmasinya diperiksa. Satu protokol sudah memerlukan amandemen, yang ditulis sebagai berkas terpisah dan diberi cap waktu sendiri, juga sebelum hasil konfirmasi apa pun diperiksa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "<b>Kini terbuka untuk diperiksa:</b> setiap studi yang diterbitkan menyertakan protokolnya, berkas buktinya, dan pernyataan apakah protokol itu diikuti persis, beserta daftar penyimpangan jika ada, sehingga siapa pun dapat memeriksanya dengan mencocokkannya dengan catatan di blockchain Bitcoin. Studi pertama, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang menetapkan harga dalam bitcoin?], diterbitkan pada 10 Desember 2026 bersama protokol konfirmasinya, amandemennya, dan kedua berkas buktinya. Lihat <a href=\"/methods/\">how our methods work</a> [cara kerja metode kami] untuk alur lengkap yang dilalui setiap studi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>Pembaruan, 13 Desember 2026:</b> studi kedua kami, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Koin dengan jumlah bitcoin kecil lebih sering dibelanjakan], tidak memenuhi standar ini. Protokolnya dibekukan melalui commit bertanggal dalam catatan internal kami sepuluh detik sebelum putaran dijalankan, tetapi cap waktunya tidak bisa dibuat saat itu, sehingga cap waktu Bitcoin-nya dibuat setelah putaran. Bukti itu hanya menunjukkan bahwa protokol sudah ada paling lambat pada tanggal yang lebih belakangan tersebut. Beberapa protokol lain yang dibekukan sejak 10 Desember juga baru diberi cap waktu setelah putarannya. Pada 13 Desember, kami menambahkan setiap protokol yang telah kami bekukan ke buku besar publik kami yang mencatat protokol, dengan tanggal sebenarnya dan keterangan apakah cap waktunya dibuat sebelum atau sesudah putaran; tidak ada tanggal yang diubah. Sejak hari itu, protokol baru diberi cap waktu secara otomatis, dan sebuah putaran tidak dapat dimulai sampai cap waktu protokolnya terkonfirmasi dalam sebuah blok Bitcoin. Setiap studi menyatakan jenis bukti yang dimilikinya."
+  },
+  {
+   "kind": "text",
+   "en": "References",
+   "tr": "Referensi"
+  },
+  {
+   "kind": "text",
+   "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, Januari–Februari 2000. Registri ini dibuat berdasarkan undang-undang Amerika Serikat Food and Drug Administration Modernization Act of 1997."
+  },
+  {
+   "kind": "text",
+   "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. Ketentuan ini berlaku untuk uji klinis yang mulai mendaftarkan peserta pada atau setelah 1 Juli 2005."
+  },
+  {
+   "kind": "text",
+   "en": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015.",
+   "tr": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015."
+  },
+  {
+   "kind": "text",
+   "en": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018.",
+   "tr": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Tentang catatan ini"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Jenis"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> Penjelasan metodologis, bukan temuan empiris"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Terbit"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "9 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Penerbit"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisensi"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini MIT. <a href=\"/licence/\">Rincian</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Indeks"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Tercantum di <a href=\"/research/#methods-notes\">daftar riset</a> bersama semua publikasi"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Kutip sebagai"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [Mengapa kami memberi cap waktu pada uji kami sebelum melihat hasilnya]. Catatan metode. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}

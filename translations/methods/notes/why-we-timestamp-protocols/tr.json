@@ -1,0 +1,281 @@
+{
+ "lang": "tr",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Sonuçlara bakmadan testlerimize neden zaman damgası vuruyoruz"
+  },
+  {
+   "kind": "description",
+   "en": "Why we write down each study&#x27;s tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.",
+   "tr": "Her çalışmanın testlerini doğrulama çalıştırmasından önce neden yazıp Bitcoin'de zaman damgası vurduğumuz, bunun neyi kanıtladığı ve nerede eksik kaldığımız."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> <span class=\"muted\">9 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Testlerimize sonuçlara bakmadan önce neden zaman damgası vuruyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "Verilerde bulunan bir örüntü, sonradan neredeyse her zaman açıklanabilir. Bu yüzden bir sonucu doğrulayan ya da reddeden testi çalıştırmadan önce, sonucun nasıl değerlendirileceğini tam olarak yazıya geçiriyor ve bu belgenin parmak izini Bitcoin blokzincirine kaydediyoruz."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Yayın türü"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Yöntem notu: yöntemsel bir açıklamadır, ampirik bir bulgu değildir.</b> Nasıl çalıştığımızı açıklar. Hiçbir sonuç bildirmez, sonuç türü taşımaz ve çalışma olarak sayılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "Sorun: cevabı gördükten sonra karar vermek"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "Bitcoin defteri devasa büyüklüktedir. Onu yıla, çıktı büyüklüğüne, günün saatine ya da script türüne göre bölün; bir şey mutlaka şaşırtıcı görünecektir. Testler sonuçlar görülebilir hâle geldikten sonra seçilirse, istemeden bile olsa, bir örüntüyü en güçlü gösteren zaman aralığını, eşiği ya da karşılaştırma grubunu seçmek kolaydır. Her seçim tek başına savunulabilir; bir araya geldiklerinde gürültüyü bir \"bulguya\" dönüştürebilirler."
+  },
+  {
+   "kind": "text",
+   "en": "The standard defense in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enroll patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "Ampirik araştırmada standart savunma ön kayıttır: hipotezler, tanımlar, testler ve geçme/kalma kuralları, doğrulama verisi incelenmeden önce sabitlenir. Klinik deneyler onlarca yıldır önceden kaydediliyor: ABD'nin kamuya açık kayıt sistemi ClinicalTrials.gov 2000 yılında açıldı [1] ve önde gelen tıp dergileri 2005'ten beri deneylerin hasta almadan önce kaydedilmesini şart koşuyor [2]. Psikoloji, yayımlanmış pek çok sonuç tekrarlanamayınca ön kaydı yaygın biçimde benimsedi: önde gelen dergilerde yayımlanan 100 çalışma tekrarlandığında, özgün çalışmaların %97'si istatistiksel olarak anlamlı sonuçlar bildirmişti; tekrarlama çalışmalarının ise yalnızca %36'sı bu tür sonuçlar bildirdi [3, 4]. Aynı fikri Bitcoin verilerine uyguluyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "Önceden neyi yazıya geçiriyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "Her çalışmanın bir doğrulama protokolü vardır. Bu protokol şunları sabitler:"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "soru ve hipotezler, rakip açıklamalar dahil;"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "verinin tam tanımı: blok aralığı, neyin gözlem sayıldığı ve neyin dışarıda bırakıldığı;"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "testler, eşikler ve birden fazla test birlikte yürütüldüğünde uygulanan düzeltme;"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "hangi sonucun doğrulandı, daha dar, sıfır sonuç (null) ya da sonuçsuz sayılacağı."
+  },
+  {
+   "kind": "text",
+   "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.",
+   "tr": "Keşif sırasında görülen her şey bir bulgu olarak değil, aday gözlem olarak ele alınır. Doğrulama çalıştırması, yazılı protokole göre bir kez yapılır. İdeal olarak kimsenin incelemediği verileri kullanır. Şimdiye kadarki çalışmalarımızda doğrulama için daha önce keşif amacıyla kullandığımız verileri kullandık. Bu nedenle yapılan, ayrılmış verilerle doğrulama değil, önceden belirlenmiş bir kontroldür; her çalışma bunu belirtir."
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "Zaman damgası nasıl çalışır"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "Bir dosyanın belirli bir zamanda var olduğunu kanıtlamaya yarayan açık bir protokol olan <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>'i kullanıyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>Parmak izi.</b> Protokol dosyasının SHA-256 ile hash'i alınır. Tek bir karakteri değiştirmek hash'i tamamen değiştirir ve hash, içerik hakkında hiçbir şey açığa çıkarmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>Birleştirme.</b> Herkese açık takvim sunucuları birçok hash'i toplar, bunları tek bir Merkle ağacında birleştirir ve ağacın kökünü bir Bitcoin işlemine kaydeder."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>Kanıt.</b> Küçük bir kanıt dosyası (<code>.ots</code>), bizim hash'imizden o işleme giden yolu kaydeder. İşlem bir bloğa girdiğinde kanıt tamamlanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>Doğrulama.</b> Protokole ve kanıtına sahip olan herkes, Bitcoin'in blok başlıklarını kullanarak dosyanın en geç o blok oluşturulduğunda var olduğunu kontrol edebilir. Ne bize ne de takvim sunucularına güvenmek gerekir."
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "Bir kanıtı kontrol etmek, OpenTimestamps istemcisiyle iki komut gerektirir:"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "Birincisi parmak izini yazdırır; ikincisi onu hangi Bitcoin bloğunun tasdik ettiğini doğrular."
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "Bir zaman damgası neyi kanıtlar, neyi kanıtlamaz"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "Belgenin tam olarak bu hâliyle en geç belirli bir zamanda var olduğunu kanıtlar. Çalışmanın sonuçlarının o zamandan önce var olması mümkün değilse, testler sonuçlardan önce sabitlenmiş demektir. Ayrıca sessiz değişiklikleri görünür kılar: sonradan düzenlenen bir protokol artık kanıtıyla eşleşmez."
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "Üç şeyi kanıtlamaz ve kanıtladığını iddia etmiyoruz:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behavior. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>Kimsenin erken bakmadığını.</b> Zaman damgası belgeyi sabitler, davranışımızı değil. Keşif ve doğrulama verilerini ayrı tutuyor ve neyin ne zaman incelendiğini kayda geçiriyoruz, ama bu kayıt bizim kendi kaydımızdır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>Her protokolü yayımladığımızı.</b> Biri birkaç protokole zaman damgası vurup yalnızca işe yarayanı yayımlayabilir. Buna karşı savunmamız, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılan sonuçları <a href=\"/research/\">araştırma kaydında</a> yayımlama ve her çalışmanın protokolünü çalışmayla birlikte yayımlama taahhüdümüzdür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>Testlerin iyi olduğunu.</b> Kötü tasarlanmış bir test, önceden sabitlenmiş olsa bile kötü tasarlanmıştır. Teknik inceleme ve bağımsız itiraz bunun içindir."
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "Dondurulduktan sonraki değişiklikler"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "Bazen bir protokolde ancak sonradan fark edilen bir kusur olur: örneğin yazıldığı hâliyle hesaplanamayan bir tanım. Dondurulmuş bir dosyayı asla düzenlemeyiz. Düzeltme, kendi zaman damgası olan, tarihli yeni bir değişikliktir ve doğrulama sonuçları incelenmeden önce yapılır. Sonuçlar görüldükten sonra yapılan her değişiklik kayda geçirilir ve etkilenen analiz keşif amaçlı olarak yeniden etiketlenir."
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "Şimdiye kadar ne yaptık, neyi henüz yapmadık"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>Yapıldı:</b> İlk çalışmalarımızın doğrulama protokolleri Aralık 2026'da, doğrulama verileri incelenmeden önce yazıldı ve zaman damgası vuruldu. Bir protokol şimdiden bir değişiklik gerektirdi; bu değişiklik ayrı bir dosya olarak yazıldı ve yine hiçbir doğrulama sonucu incelenmeden önce bu dosyaya ayrı bir zaman damgası vuruldu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "<b>Artık kontrole açık:</b> yayımlanan her çalışma protokolünü, kanıt dosyasını ve protokolün tam olarak izlenip izlenmediğini, varsa sapmaları listeleyerek belirten bir açıklamayı içerir; böylece herkes bunları Bitcoin blokzincirindeki kayıtlarla karşılaştırarak kontrol edebilir. İlki olan <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?], 10 Aralık 2026'da doğrulama protokolü, değişikliği ve her iki kanıt dosyasıyla birlikte yayımlandı. Her çalışmanın izlediği yolun tamamı için <a href=\"/methods/\">how our methods work</a> [yöntemlerimiz nasıl işliyor] bölümüne bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>Güncelleme, 13 Aralık 2026:</b> İkinci çalışmamız <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Küçük bitcoin coin'leri daha sık harcanıyor] bu standardı karşılamadı. Protokolü, çalıştırmadan on saniye önce iç kayıtlarımızdaki tarihli bir commit ile donduruldu, ancak zaman damgası o anda oluşturulamadı; bu yüzden Bitcoin zaman damgası çalıştırmadan sonra vuruldu. Bu kanıtın gösterdiği tek şey, protokolün en geç zaman damgasının sonradan vurulduğu tarihte var olduğudur. 10 Aralık'tan bu yana dondurulan diğer birkaç protokole de ancak çalıştırmalarından sonra zaman damgası vuruldu. Dondurduğumuz tüm protokolleri 13 Aralık'ta, gerçek tarihleriyle ve zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi. O günden itibaren yeni protokollere otomatik olarak zaman damgası vuruluyor ve protokolün zaman damgası bir Bitcoin bloğunda doğrulanmadan çalıştırma başlayamıyor. Her çalışma, ne tür bir kanıta sahip olduğunu belirtir."
+  },
+  {
+   "kind": "text",
+   "en": "References",
+   "tr": "Kaynaklar"
+  },
+  {
+   "kind": "text",
+   "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, Ocak–Şubat 2000. Kayıt sistemi, ABD'nin Food and Drug Administration Modernization Act of 1997 yasası kapsamında oluşturuldu."
+  },
+  {
+   "kind": "text",
+   "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. Şart, 1 Temmuz 2005 veya sonrasında katılımcı almaya başlayan deneyler için geçerlidir."
+  },
+  {
+   "kind": "text",
+   "en": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015.",
+   "tr": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015."
+  },
+  {
+   "kind": "text",
+   "en": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018.",
+   "tr": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Bu not hakkında"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tür"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> Yöntemsel açıklama, ampirik bir bulgu değil"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Yayım tarihi"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "9 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Yayımcı"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisans"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Metin <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; nottaki kod MIT. <a href=\"/licence/\">Ayrıntılar</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Dizin"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Atıf"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [Testlerimize sonuçlara bakmadan önce neden zaman damgası vuruyoruz]. Yöntem notu. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}
