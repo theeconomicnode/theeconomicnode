@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "pt-BR",
+ "translation_sha256": "cf6a6fef0e223429aa5f80a7e549ee5175bdcc8c5a654fdffa1d4647a00c658d",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41385,
+ "tokens_in": 9771,
+ "tokens_out": 1494,
+ "cost_usd": 0.0172,
+ "usage": {
+  "prompt_tokens": 9771,
+  "completion_tokens": 1494,
+  "total_tokens": 11265,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1290,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The description needs to make clear that the note explains how readers can apply the framework to any on-chain claim.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In “como o usamos antes de planejar um estudo e aplicá-lo a alegações on-chain,” “aplicá-lo” reads as another action governed by “antes de,” rather than a separate explanation of how to apply the map. The translation also omits the scope of “any.”",
+   "fix": "Um mapa em quatro partes do que o registro público do Bitcoin pode ou não responder, de como o usamos antes de planejar um estudo e de como aplicá-lo a qualquer alegação on-chain."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: round 3, 'aplicá-lo a alegações on-chain' is a separate item after 'como o usamos', matching 'how we use it ... and how to apply it'; adding 'qualquer' would risk the 160 description limit."
+ }
+}
