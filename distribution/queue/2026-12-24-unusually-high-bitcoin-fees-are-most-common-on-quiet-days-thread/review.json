@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "55f9d4e3a901abca228bcd1c251066b641e2007ede88fa5b29acbc1604fc06c5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0382,
+ "usage": {
+  "prompt_tokens": 22160,
+  "completion_tokens": 3205,
+  "total_tokens": 25365,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2560,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked because the opening misdefines quiet days. The comparison also needs a clearer explanation of how its changing threshold affects the result.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Quiet days (typical rate near its recent average)” misstates the study’s classification. Quiet days also include days when the typical rate is far below its recent average.",
+   "fix": "Define quiet days as days when the typical rate was below 1.5 times its average over the previous 30 days."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A bar allowing for how spread out fees were” does not explain that a wider fee spread raises the bar and can lower the share counted. The study did not test a common bar across days.",
+   "fix": "Add: “On days when fees vary more, the bar is higher, which can lower the share counted. The study did not compare the days using a common bar.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“At least ten times the typical rate, by a minimum gap” leaves the minimum gap unclear.",
+   "fix": "Say the rate was at least ten times the typical rate and at least 10 sats per unit of space above it."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the comparisons but does not explain why they matter or what the chain cannot reveal about the fees.",
+   "fix": "Add: “Fees are often set by software. The chain records fees, not reasons.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image",
+   "problem": "The X version includes an image with alt text, but X posts are text only under the house rule.",
+   "fix": "Remove the image from the X version and retain the finding in the text."
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its visible source, units, date range and caption cannot be checked. The supplied alt text does not establish whether all are present on the image."
+ ],
+ "responses": {}
+}
