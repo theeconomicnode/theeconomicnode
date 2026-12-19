@@ -1,41 +1,41 @@
 {
  "page": "/research/",
  "lang": "ko",
- "translation_sha256": "dbe648607ed3a95ca26559a4611e8ec09f990c31cd7f74d196fa214057d925e3",
+ "translation_sha256": "385181e4737aa3793ddbb6993d18198fc4930a26fc2bc9226b4eb33593de576b",
  "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 24023,
- "tokens_in": 5764,
- "tokens_out": 1666,
- "cost_usd": 0.0141,
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 41581,
+ "tokens_in": 9587,
+ "tokens_out": 2009,
+ "cost_usd": 0.0196,
  "usage": {
-  "prompt_tokens": 5764,
-  "completion_tokens": 1666,
-  "total_tokens": 7430,
+  "prompt_tokens": 9587,
+  "completion_tokens": 2009,
+  "total_tokens": 11596,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7920,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1468,
+   "reasoning_tokens": 1835,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The Korean should state unambiguously that each version is logged, not merely that its date is recorded.",
+ "verdict": "Only after the fix below. The description of a study should say that its empirical findings are original, not that the research was conducted in-house.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 19,
-   "problem": "In “각 버전에는 날짜가 붙고 기록되며,” the grammatical subject “날짜가” makes it sound as though the date is recorded. The English says that each version is both dated and logged.",
-   "fix": "<b>버전과 고정 주소.</b> 각 버전에 날짜를 표시하고 해당 버전을 기록합니다. 이전 버전은 변경 없이 각자의 주소에서 계속 온라인으로 열람할 수 있습니다. 각 연구에는 영구 DOI도 있습니다."
+   "segment": 6,
+   "problem": "“자체 연구의 실증적 발견” describes who conducted the research. “Original empirical findings” instead describes what the study contributes: empirical findings newly obtained in that study.",
+   "fix": "해당 연구에서 새로 얻은 실증적 발견으로, 실행 전에 고정한 프로토콜을 기준으로 시험했습니다."
   }
  ],
  "could_not_verify": [],
