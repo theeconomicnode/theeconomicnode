@@ -41,7 +41,7 @@ def run_batch(key, lines, name):
         st = R.api(key, 'GET', f'/batches/{batch["id"]}')
         print(name, st['status'], st.get('request_counts'), flush=True)
         if st['status'] not in ('validating', 'in_progress', 'finalizing'): break
-    if st['status'] != 'completed': sys.exit(f'{name} batch ended as {st["status"]}')
+    if st['status'] != 'completed': sys.exit(f'{name} batch ended as {st["status"]}: {json.dumps(st.get("errors"))[:600]}')
     res = {}
     for line in R.api(key, 'GET', f'/files/{st["output_file_id"]}/content', raw=True).decode().splitlines():
         if line.strip():
@@ -76,12 +76,13 @@ def main():
         truth[l] = sorted({x['segment'] for x in f if x['severity'] == 'critical' and isinstance(x['segment'], int)})
         flagged[l] = sorted({x['segment'] for x in f if x['severity'] in ('critical', 'major') and isinstance(x['segment'], int)})
     print('truth', truth, 'flagged', flagged, flush=True)
-    lines = []
+    by_model = {}   # a Batch API job takes one model only
     for l in LANGS:
         if not flagged[l]: continue
         u = subset_user(users[l], set(flagged[l]))
-        for arm, (model, eff) in ARMS.items(): lines.append(R.request_line(f'{arm}:{l}', system, u, effort=eff, model=model))
-    s2 = run_batch(key, lines, 'stage2')
+        for arm, (model, eff) in ARMS.items(): by_model.setdefault(model, []).append(R.request_line(f'{arm}:{l}', system, u, effort=eff, model=model))
+    s2 = {}
+    for model, lines in by_model.items(): s2.update(run_batch(key, lines, 'stage2-' + model))
     arms = {}
     for arm, (model, eff) in ARMS.items():
         rows = {l: s2[f'{arm}:{l}'] for l in LANGS if f'{arm}:{l}' in s2}
