@@ -1,0 +1,192 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "vi",
+ "translation_sha256": "b3f716fec72a878343d7cd514169c2eb7be91b60fff10a75ec524e25cba73d9f",
+ "source_sha256": "3820f6e5b5f6092b36da1866eca858cfb1187cb64fe32a3143e9d90687567479",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 119524,
+ "tokens_in": 29617,
+ "tokens_out": 8511,
+ "cost_usd": 0.0722,
+ "usage": {
+  "prompt_tokens": 29617,
+  "completion_tokens": 8511,
+  "total_tokens": 38128,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5983,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the historical scope of the headline, distinguish fee rates from total fees, and describe the uncertainty intervals and their reference quantities without adding statistical claims.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“Khi khối bitcoin đến chậm hơn, phí cao hơn” reads as a general rule. The English headline reports what happened in the period studied.",
+   "fix": "Trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Khi khối bitcoin đến chậm hơn, phí cao hơn” again loses the historical scope of “came” and “were.”",
+   "fix": "Trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 54,
+   "problem": "“Khoảng tin cậy 95%” labels the ranges as confidence intervals. The English says only “95% intervals” and explains these ranges in terms of resampling the observed history.",
+   "fix": "Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“Khoảng tin cậy 95%” adds the confidence-interval label that the English leaves unstated.",
+   "fix": "Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 71,
+   "problem": "“Khoảng tin cậy 95%” labels the plotted ranges as confidence intervals, whereas the English calls them “95% intervals.”",
+   "fix": "Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 77,
+   "problem": "“Khoảng tin cậy 95%” again adds a statistical label absent from the English.",
+   "fix": "Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“Phản ứng của phí thông thường” can mean the response of ordinary fees. “Usual” modifies the response, which is the benchmark for the plotted changes.",
+   "fix": "<b>Cách đọc:</b> mỗi chấm cho biết mức thay đổi so với phản ứng thường thấy của phí, kèm khoảng ước lượng tương ứng."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“Nó không cho thấy” says the analysis did not show that pools never hold back space. “It cannot show” states a limit on what the analysis can establish.",
+   "fix": "Phân tích này không thể cho thấy rằng các pool không bao giờ giữ lại không gian khối; nếu chỉ một pool làm vậy, điều đó cũng không nhất thiết thể hiện trong các số liệu tổng hợp này."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 91,
+   "problem": "“Để mô tả phần bất định đó” says the scenarios describe the uncertainty. “We bound that uncertainty” says what the two scenarios are used to delimit, without claiming they bound true concentration.",
+   "fix": "Thay vì đoán, chúng tôi dùng hai kịch bản gán khối, cận dưới và cận trên, để xác định phạm vi bất định do thiếu nhãn."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Thợ đào hoặc pool ... đánh vào các giao dịch rẻ nhất trước” can read as miners or pools targeting those transactions. The English describes which transactions would be affected first as a consequence of withholding space.",
+   "fix": "Việc thợ đào hoặc pool giữ lại không gian khối cũng có thể làm phí tăng và ảnh hưởng trước tiên đến các giao dịch có tỷ lệ phí thấp nhất."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Mức độ chặt của thị trường” can suggest strict rules rather than scarce block space relative to demand. The English refers to the latter.",
+   "fix": "Với những ai đang xem xét khả năng xử lý giao dịch của Bitcoin, đây là một thước đo mức độ eo hẹp của nguồn cung không gian khối so với nhu cầu trong những năm này: ngay cả những thay đổi nhỏ về nguồn cung cũng có tác động lớn."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "“Không thể giảm thêm” makes further fee reductions sound impossible. The English asks about periods when the fee floor is binding; the study describes that floor as the lowest level wallets commonly pay, not an absolute minimum.",
+   "fix": "Khi phí chạm mức sàn và mức sàn hạn chế khả năng giảm thêm, bao nhiêu không gian khối không được sử dụng, và ai trả cao hơn mức sàn?"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "“Mức phí” can mean the total fee rather than the fee rate. “Gần đây” can also refer to the present, whereas “had been coming slowly” refers to the preceding pace at the time of the historical observations.",
+   "fix": "Trong những năm được nghiên cứu, tỷ lệ phí cao hơn khi nhịp tạo khối trước đó chậm, với mức tăng lớn nhất ở nhóm giao dịch có tỷ lệ phí thấp nhất."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“Không phải khoảng lấy mẫu tổng thể” can read as a statement about sampling intervals or sampling the entire population. The limitation is that the reported ranges do not represent uncertainty from sampling a population.",
+   "fix": "Mọi chu kỳ đủ điều kiện đều được đưa vào, nên các khoảng này không phản ánh độ bất định do lấy mẫu từ một tổng thể."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Độ dốc trung vị” can mean the median of several slope estimates. Here the denominator is the slope for the median fee rate, as specified in the methods.",
+   "fix": "Độ dốc của nhóm chu kỳ đầy hơn trừ độ dốc của nhóm chu kỳ ít đầy hơn, tính theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị: -49% (-144% đến +14%)."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 153,
+   "problem": "“Cận dưới +44%” and “cận trên +28%” can be read as the endpoints of one interval. The numbers are estimates from two different concentration assignment scenarios, each with its own interval.",
+   "fix": "Thay đổi của độ dốc khi độ tập trung tăng một khoảng tứ phân vị, tính theo tỷ lệ so với độ dốc: theo kịch bản cận dưới, +44% (-13% đến +148%); theo kịch bản cận trên, +28% (+12% đến +199%, ngược chiều với dự đoán của giả thuyết hạn chế không gian khối). Kết quả chung vẫn chưa phân định theo quy tắc đã định trước."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 161,
+   "problem": "“Bị mâu thuẫn” leaves it unclear what is contradicted. The threshold specifies when the result contradicts the hypothesis, not when the result is internally inconsistent.",
+   "fix": "Giả thuyết được ủng hộ nếu cận trên &lt; 0; kết quả mâu thuẫn với giả thuyết nếu cận dưới &gt; 0."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 172,
+   "problem": "“Các khoảng độ tập trung” can be read as intervals for concentration itself. The fixed-denominator caveat applies to the intervals for the estimated interaction with concentration.",
+   "fix": "Các khoảng ước lượng cho tương tác với độ tập trung được tính với giả định độ dốc ở mẫu số là cố định."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Các thẻ bị gắn nhầm” suggests accidental mislabelling only. “Mislabelled tags” includes incorrect labels whether accidental or deliberate. “Dưới cùng một quyền kiểm soát” also obscures that the same party may control multiple pools.",
+   "fix": "Không kịch bản nào xử lý được trường hợp nhãn bị gán sai hoặc nhiều pool do cùng một bên kiểm soát."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 235,
+   "problem": "“Mức phí dự kiến sẽ cao hơn” turns the quoted advice to the reader into an impersonal forecast. “Đánh giá bên ngoài” also drops the distinction between an audit and a general assessment.",
+   "fix": "&quot;Điều này có ý nghĩa gì với bạn&quot; nay mô tả mối liên hệ quan sát được trong những năm nghiên cứu, chứ không đưa ra dự báo: &quot;hãy dự tính mình sẽ trả nhiều hơn&quot; là cách nói quá mạnh về một mối liên hệ trong quá khứ. <span class=\"muted\">Lý do: Cách diễn đạt dựa trên bằng chứng: mọi đoạn văn ngắn trích từ một nghiên cứu đều giữ nguyên các giới hạn của nghiên cứu đó (một cuộc kiểm toán bên ngoài đối với trang web, ngày 18 tháng 12 năm 2026).</span>"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 239,
+   "problem": "The quoted wording “khối đến chậm hơn, phí cao hơn” still reads as a general rule, obscuring the very change this revision-log entry documents.",
+   "fix": "Tiêu đề nay nói điều đã xảy ra trong những năm được nghiên cứu (&quot;trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn&quot;) thay vì nêu một quy tắc chung."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 244,
+   "problem": "“Không ... dấu hiệu ... nào thay đổi” can refer to signals or indicators in the findings. “Mark” here means a plotted mark in the chart; the log is saying the graphics representing the data did not change.",
+   "fix": "Không có con số, dấu biểu diễn dữ liệu hay phát hiện nào thay đổi, và mọi đầu ra đều được dựng lại giống hệt từng byte."
+  }
+ ],
+ "could_not_verify": [
+  "The chart images were not supplied, so I could not check text embedded in the images or verify the rendered axes and plotted marks against the supplied captions and alt text."
+ ],
+ "responses": {}
+}

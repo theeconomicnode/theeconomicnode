@@ -1,0 +1,88 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "de",
+ "translation_sha256": "4d81ccc17b47fc0375501a0be28c6354007fd809564aa979b0f1c935f060f0e2",
+ "source_sha256": "3820f6e5b5f6092b36da1866eca858cfb1187cb64fe32a3143e9d90687567479",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 108986,
+ "tokens_in": 28089,
+ "tokens_out": 5544,
+ "cost_usd": 0.0558,
+ "usage": {
+  "prompt_tokens": 28089,
+  "completion_tokens": 5544,
+  "total_tokens": 33633,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4608,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to distinguish the mechanism being tested from direct fee-setting by miners, clarify what the Füllgrad interval measures, and preserve the distinction between rerunning a test and replicating a finding.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Miner oder Pools, die Platz zurückhalten, könnten ebenfalls die Gebühren erhöhen” can read as saying that miners or pools raise fees directly. The English describes higher fees as a possible consequence of withholding space.",
+   "fix": "Auch das Zurückhalten von Blockplatz durch Miner oder Pools könnte die Gebühren in die Höhe treiben und zuerst die günstigsten Transaktionen treffen."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“lieferte kein eindeutiges Ergebnis” replaces the protocol’s overall classification, “unresolved” (“ungeklärt” elsewhere), with a general statement about how clear the result was.",
+   "fix": "Das Gesamtergebnis unseres Tests zur Konzentration blieb ungeklärt"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 100,
+   "problem": "“keines von beidem belegt” can refer to Füllgrad and concentration themselves. The English says the final test did not establish either of the answers suggested by the early exploration.",
+   "fix": "Unsere frühe Exploration deutete auf Antworten zum Füllgrad und zur Konzentration hin; der endgültige Test hat jedoch keine dieser Antworten belegt."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“jeder Befund … wiederholt” makes the finding itself the thing that is repeated and can imply that it is replicated. The English refers to rerunning the test.",
+   "fix": "<b>Sehen Sie, wie die Forschung entsteht.</b> <a href=\"/methods/\">Unsere Methoden: wie jeder Befund getestet, der jeweilige Test erneut ausgeführt und der Befund überprüft wird.</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 140,
+   "problem": "“Steigungsdifferenz nach relativem Füllgrad (als Anteil der Median-Steigung)” attaches “relative” to the grouping variable and describes the denominator as the signed median slope. H2 expresses the slope difference between the fullness groups relative to the absolute magnitude of the median slope, as specified in segment 164.",
+   "fix": "Neu im Lauf waren die Bootstrap-Intervalle, die festgelegte Füllgrad-Aufteilung, die Intervalle für die Steigungsdifferenz zwischen dem günstigen und dem teuren Marktsegment und für die auf den Betrag der Median-Steigung bezogene Steigungsdifferenz zwischen den beiden Füllgradgruppen sowie die Sensitivitätsprüfungen."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 215,
+   "problem": "“ob sie die Schlussfolgerung betrifft” asks whether a revision concerns the conclusion. The English promises to disclose whether the revision affects it.",
+   "fix": "Jede Änderung an dieser Studie nach der Veröffentlichung, mit Begründung und der Angabe, ob sie sich auf die Schlussfolgerung auswirkt."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 220,
+   "problem": "“Betrifft die Schlussfolgerung?” asks whether the revision concerns the conclusion, rather than whether it affects it.",
+   "fix": "Wirkt sich die Änderung auf die Schlussfolgerung aus?"
+  }
+ ],
+ "could_not_verify": [
+  "The actual scatterplot axes cannot be checked without the chart. The English in segment 38 labels the axes as changes; segment 44 labels them as levels, while segment 46 describes changes. The German follows the corresponding English in each segment.",
+  "Without P020, it cannot be verified whether the rule in segment 167 allows one concentration scenario to have an opposite effect and the other to have no material interaction. The German explicitly allows that combination; the English wording leaves the scope of “both” ambiguous."
+ ],
+ "responses": {}
+}
