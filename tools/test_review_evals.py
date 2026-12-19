@@ -81,3 +81,20 @@ class Routing(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CandidatePrompt(unittest.TestCase):
+    """A branch that adds a file to a reviewer's prompt is evaluated and hashed with it (Dec 19, 2026)."""
+    def test_reads_the_candidates_prompt_list(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as d:
+            for rel in ['tools/review_models.py', 'tools/distribute/brief-posts.md', 'distribution/VOICE.md',
+                        'distribution/WRITING-STANDARD.md']:
+                os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+                shutil.copy(os.path.join(root, rel), os.path.join(d, rel))
+            self.assertEqual(E.prompt_sha('posts', d), RM.prompt_sha('posts', root))
+            f = os.path.join(d, 'tools/review_models.py')
+            src = open(f).read().replace("'distribution/VOICE.md']", "'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md']", 1)
+            open(f, 'w').write(src)
+            self.assertIn('HOUSE WRITING STANDARD', E.system_prompt('posts', d))
+            self.assertNotEqual(E.prompt_sha('posts', d), RM.prompt_sha('posts', root))

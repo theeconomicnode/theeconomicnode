@@ -46,18 +46,47 @@ def read_jsonl(p):
         return [json.loads(l) for l in f if l.strip()]
 
 
+def prompt_files(job, root):
+    """The prompt files of a job as the checkout at root lists them (its tools/review_models.py PROMPTS), so a branch
+    that adds a file to a reviewer's prompt is evaluated, and hashed, with that file (Dec 19, 2026). Falls back to
+    this checkout's list."""
+    import ast
+    try:
+        tree = ast.parse(open(os.path.join(root, 'tools', 'review_models.py'), encoding='utf-8').read())
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == 'PROMPTS' for t in node.targets):
+                return list(ast.literal_eval(node.value)[job])
+    except (OSError, SyntaxError, ValueError, KeyError):
+        pass
+    return list(RM.PROMPTS[job])
+
+
+def prompt_sha(job, root):
+    import hashlib
+    h = hashlib.sha256()
+    for rel in prompt_files(job, root):
+        p = os.path.join(root, rel)
+        h.update(rel.encode() + b'\0' + (open(p, 'rb').read() if os.path.isfile(p) else b'') + b'\0')
+    return h.hexdigest()
+
+
+# section headers as review_posts.py and tools/translate/review.py send them
+HEADERS = {'distribution/VOICE.md': 'HOUSE VOICE GUIDE (distribution/VOICE.md)',
+           'distribution/WRITING-STANDARD.md': 'HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md)'}
+
+
 def system_prompt(job, root):
-    if job == 'posts':
-        s = open(os.path.join(root, 'tools/distribute/brief-posts.md'), encoding='utf-8').read()
-        v = os.path.join(root, 'distribution/VOICE.md')
-        if os.path.isfile(v):
-            s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(v, encoding='utf-8').read()
-        w = os.path.join(root, 'distribution/WRITING-STANDARD.md')
-        if os.path.isfile(w):   # as review_posts.system_prompt sends it (founder, Dec 19, 2026)
-            s += '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(w, encoding='utf-8').read()
-        return s
-    return (open(os.path.join(root, 'tools/translate/brief-translation.md'), encoding='utf-8').read()
-            + '\n\n===== GLOSSARY =====\n' + open(os.path.join(root, 'translations/GLOSSARY.md'), encoding='utf-8').read())
+    """The job's system prompt from the checkout at root: its brief, then each further prompt file it lists, then (for
+    translations) the glossary, which is left out of the hash on purpose (tools/review_models.py)."""
+    files = prompt_files(job, root)
+    s = open(os.path.join(root, files[0]), encoding='utf-8').read()
+    for rel in files[1:]:
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            s += f'\n\n===== {HEADERS.get(rel, rel)} =====\n' + open(p, encoding='utf-8').read()
+    if job == 'translations':
+        s += '\n\n===== GLOSSARY =====\n' + open(os.path.join(root, 'translations/GLOSSARY.md'), encoding='utf-8').read()
+    return s
 
 
 def requests_for(job, setdir):
@@ -90,7 +119,7 @@ def plan(args):
     for job in jobs:
         base = RM.route(job)
         arms.append({'job': job, 'arm': 'baseline', 'model': base['model'], 'effort': base.get('effort') or 'high', 'root': ROOT,
-                     'prompt_sha256': RM.prompt_sha(job, ROOT)})
+                     'prompt_sha256': prompt_sha(job, ROOT)})
         cand_root = os.path.abspath(args.candidate_root or ROOT)
         roots['candidate'] = cand_root
         cr = json.load(open(os.path.join(cand_root, 'tools', 'review_models.json'), encoding='utf-8'))['jobs'][job]
@@ -98,7 +127,7 @@ def plan(args):
         for m in models:
             effort = args.effort or cr.get('effort') or 'high'
             arms.append({'job': job, 'arm': f'candidate:{m}:{effort}', 'model': m, 'effort': effort, 'root': cand_root,
-                         'prompt_sha256': RM.prompt_sha(job, cand_root)})
+                         'prompt_sha256': prompt_sha(job, cand_root)})
     return arms
 
 
@@ -276,7 +305,7 @@ def stamp(per, cand_root, result_rel, date):
                     key=lambda r: (sum(RM.price(r['model'])), r['model']))
         if ok:
             r = ok[0]
-        elif (j['model'], j.get('effort'), RM.prompt_sha(job, cand_root)) == (base['model'], base['effort'], base['prompt_sha256']):
+        elif (j['model'], j.get('effort'), prompt_sha(job, cand_root)) == (base['model'], base['effort'], base['prompt_sha256']):
             r = base
         else:
             continue
