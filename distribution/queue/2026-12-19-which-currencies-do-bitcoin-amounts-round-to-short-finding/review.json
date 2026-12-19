@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "3cffd61bf9886ea87c9bd98d69bb594a80713e9f6d4232b90b0f46832f776371",
+ "post_sha256": "458cbfea608fc8e46a49aa9aa91e0417dd2309c84c7e05778dc014eba130f864",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,54 +8,44 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0222,
+ "cost_usd": 0.0264,
  "usage": {
-  "prompt_tokens": 22242,
-  "completion_tokens": 4451,
-  "total_tokens": 26693,
+  "prompt_tokens": 22299,
+  "completion_tokens": 6110,
+  "total_tokens": 28409,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 5119,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The findings match the study, but unexplained statistical jargon blocks publication.",
+ "verdict": "The description supports the main finding and its scope. A little more context would make the currency comparison easier to interpret.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description, result",
-   "problem": "“The order of the five currencies is descriptive” uses statistical jargon without explaining it.",
-   "fix": "Replace it with: “The order of the five currencies shows what we observed; it is not based on four separate tests.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, first paragraph",
+   "problem": "The description says that amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that this can move their estimates in either direction.",
+   "fix": "Add: “which can move their figures up or down.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube description",
-   "problem": "The post reports the rounding pattern but does not explain what it can tell a reader about the currency an amount was set in.",
-   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube description, paragraphs 1–2",
-   "problem": "The explanation that amounts 3% to 5% away estimate chance is repeated.",
-   "fix": "Remove the parenthetical repetition in the second paragraph."
+   "problem": "The description gives the finding but does not explain why round amounts are informative.",
+   "fix": "Add: “That gives a clue to which currencies amounts are set in, without knowing who sent them. It is a clue, not a direct observation.”"
   }
  ],
  "could_not_verify": [
-  "The video’s duration, narration, subtitles, chart, end card and human approval; the video itself is not supplied.",
-  "Whether the video chart retains its source, units, date range and meaningful caption.",
-  "Whether Phonon is the voice model used and is open source, and whether CC BY 4.0 applies to the video."
+  "The supplied alt text does not establish what the video actually narrates, its duration, or whether its chart retains the source, units, date range and caption."
  ],
  "responses": {}
 }
