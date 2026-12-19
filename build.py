@@ -2133,7 +2133,7 @@ def chartbook_body(ed, eds, home):
            'bought, or how people think about prices. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
            'published study, the chart that best shows its answer, with what the chart doesn\'t show.</p>',
            f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
-           f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
+           f'through {CHARTBOOK.long_date(ed["cutoff"])}. The December edition grows as each new study publishes; from January, each month\'s edition is issued on the 1st of the next month.</p>',
            '<p>Each chart is shown as its study published it, in the version current on that day: charts here never update '
            'themselves with newer data. Under each one: when its study was published, the version, and the period its data covers.</p>',
            f'<p><!-- chartbook-pdf:{ed["id"]} --> '
@@ -2178,7 +2178,7 @@ def chartbook_box():
     e = html.escape; ed = eds[0]
     earlier = (' Earlier editions: ' + ', '.join(f'<a href="/chartbook/{x["id"]}/">{e(x["label"])}</a>' for x in eds[1:]) + '.') if len(eds) > 1 else ''
     return (f'<section class="note cb-box" id="chartbook"><h2>Monthly chartbook</h2>'
-            f'<p>The key chart from every study on one page, to read or print, with a new dated edition on the 1st of each month. '
+            f'<p>The key chart from every study on one page, to read or print, with a new edition each month (December 2026 adds each new study as it publishes). '
             f'Latest: the {e(ed["label"])} edition ({len(ed["items"])} chart{"s" if len(ed["items"]) != 1 else ""}).{earlier}</p>'
             f'<p><!-- chartbook-pdf:{ed["id"]} --> <a href="/chartbook/{ed["id"]}/">Read it online</a></p></section>')
 
