@@ -1,0 +1,80 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "id",
+ "translation_sha256": "95f3876782e6df40eab33881b7ea1fc031d6fbbc5253af1266136ea0053ae74f",
+ "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 38696,
+ "tokens_in": 9611,
+ "tokens_out": 4712,
+ "cost_usd": 0.0332,
+ "usage": {
+  "prompt_tokens": 9611,
+  "completion_tokens": 4712,
+  "total_tokens": 14323,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3996,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian translation should preserve how the guide classifies evidence and state the review and licensing disclosures without ambiguity.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Terlihat dalam data” describes what is visible in the data, rather than what researchers noticed. The definition classifies an observation by how it was noticed or investigated: neither was done under the prior confirmation design.",
+   "fix": "<b>Eksploratori</b> berarti bahwa peneliti mengamati atau menyelidiki hal tersebut tanpa rancangan konfirmasi semacam itu yang telah ditetapkan sebelumnya."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Perkiraan” can mean an estimate of a current or past quantity. The English gives forecasts specifically as an example of a question that goes beyond the study.",
+   "fix": "seperti prediksi tentang masa depan, nasihat, atau apa yang “sebenarnya” diniatkan orang"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Studi pembulatan bitcoin” reads as a study of the act of rounding bitcoin amounts. The link refers to the study of round-number patterns, not to a finding that anyone rounded those amounts.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Temuan 1 dari studi tentang pola angka bulat dalam data Bitcoin</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 55,
+   "problem": "“Kami belum meninjaunya” can imply the answer has not been reviewed yet and that review may follow. The English discloses that the authors have not reviewed the answer, without suggesting a pending review.",
+   "fix": "kami tidak meninjau jawaban itu"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Menyatakan bahwa kami mengatakan sesuatu” limits the warning to claims about what the authors said. The English covers anything the assistant attributes to the authors that the study does not state.",
+   "fix": "Jika asisten mengatribusikan kepada kami sesuatu yang tidak dinyatakan dalam studi, studilah yang benar."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Kode dalam catatan MIT” can be read as code in an MIT note, rather than code in this note licensed under MIT.",
+   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+  }
+ ],
+ "could_not_verify": [
+  "The example answer referred to in segments 49–50 was not supplied, so the references to its first and second sentences could not be checked against the example."
+ ],
+ "responses": {}
+}

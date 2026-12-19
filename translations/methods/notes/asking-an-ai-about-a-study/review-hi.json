@@ -1,0 +1,66 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "hi",
+ "translation_sha256": "2a3c8a447ac6a6724dd262e5d374e02a6e82b014fbb464b797306241cf30457c",
+ "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 51118,
+ "tokens_in": 10028,
+ "tokens_out": 2927,
+ "cost_usd": 0.0247,
+ "usage": {
+  "prompt_tokens": 10028,
+  "completion_tokens": 2927,
+  "total_tokens": 12955,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2352,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi should preserve the distinction between looking for discoveries and making them, describe the prompt as pointing to sources rather than sending the assistant to them, and make clear when the assistant should report that the study does not answer a question.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“अपनी खुद की खोजें करें” tells readers to make discoveries. “Look for your own discoveries” invites them to look without implying that they will find anything.",
+   "fix": "<b>खुद कुछ नया ढूँढने की कोशिश करें।</b>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“अध्ययन और उसकी ब्रीफ़िंग की ओर भेजता है” suggests that the prompt sends the assistant to those resources. The English says only that the prompt points the assistant to them.",
+   "fix": "यह प्रॉम्प्ट आपके असिस्टेंट को बताता है कि अध्ययन और उसकी ब्रीफ़िंग कहाँ मिलेंगे, सरल भाषा में एक छोटा सारांश माँगता है, और फिर आपको बातचीत आगे बढ़ाने देता है।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“जब अध्ययन कुछ नहीं कहता” can mean that the study says nothing at all. The instruction is to tell the reader when the study does not address the specific point they asked about.",
+   "fix": "अपना सवाल पूछें और एक पंक्ति जोड़ें: \"केवल इसी फ़ाइल से उत्तर दो; निष्कर्षों की आईडी उद्धृत करो; अगर अध्ययन में पूछी गई बात का जवाब नहीं मिलता, तो मुझे बताओ।\""
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“अध्ययन पेज और उसकी संदर्भ फ़ाइल की ओर भेजता है” again suggests that the prompt sends the assistant to the sources, rather than telling it where to find them.",
+   "fix": "तीनों एक ही प्रॉम्प्ट इस्तेमाल करते हैं, जो असिस्टेंट को बताता है कि अध्ययन का पेज और उसकी संदर्भ फ़ाइल कहाँ मिलेंगे, और बुनियादी नियम भी बताता है:"
+  }
+ ],
+ "could_not_verify": [
+  "The example answer referred to in segments 49–50 is not included, so its translation and the references to its first and second sentences could not be checked."
+ ],
+ "responses": {}
+}
