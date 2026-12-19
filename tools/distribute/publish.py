@@ -161,6 +161,19 @@ def publish_profile(state, dry, enabled):
     return ok
 
 
+def overdue_alert(post, now, why):
+    """Dec 19, 2026 (founder: "important we learn the cause"): a post whose slot passed over an hour ago and has not been
+    sent on any platform is a missed post. The #6 launch thread sat "held: not yet re-voiced" for 9 hours with only a log
+    line. Print a GitHub error annotation (shows on the run and in the workflow summary) so a due post that is blocked is
+    never silent; the daily audit also lists these."""
+    try:
+        late = (now - post.scheduled).total_seconds() / 3600
+    except Exception:
+        return
+    if late > 1:
+        print(f'::error title=Missed post::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--state', required=True, help='folder holding the sent records (the distribution-log branch)')
@@ -198,10 +211,12 @@ def main(argv):
             # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
             # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
             log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
+            overdue_alert(post, now, 'held: not in voice-released.txt')
             continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
+            overdue_alert(post, now, f'fails check.py ({E[0]})')
             ok = False
             continue
         if post.data.get('video') and os.environ.get('VIDEO_ENABLED', '').strip().lower() != 'true':
