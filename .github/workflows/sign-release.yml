@@ -26,6 +26,7 @@ permissions:
   contents: write
   actions: write          # start the checks on the signed commit
   pull-requests: write    # rotate opens its pull request
+  issues: write           # or an escalation issue when Actions may not open pull requests
 concurrency:
   group: sign-release
   cancel-in-progress: false
@@ -120,8 +121,11 @@ jobs:
           for i in 1 2 3 4; do git push -q origin "HEAD:$TARGET" && break; sleep $((i * 5)); [ $i -lt 4 ] || exit 1; done
           if [ "$ROTATE" = "true" ]; then
             body="The key in the release-signing environment is now the published key (static/allowed_signers, static/signing-key.pub and the fingerprint on /verify/); the old key moved to static/retired_signers so copies signed before today (for example on Zenodo) still verify; every live study is signed again. An agent adds the rotation note to /verify/ and the corrections page (RUNBOOK.md, \"Signed releases\"), then merges once checks pass. Run ${{ github.run_id }}."
+            # The repository may not let Actions open pull requests (first rotation, Dec 19, 2026): then an issue names the
+            # branch, an agent opens the pull request, and the checks below still start.
             gh api "repos/${{ github.repository }}/pulls" -f title="$msg" -f head="$TARGET" -f base=main -f body="$body" --jq .html_url \
-              || gh api "repos/${{ github.repository }}/issues" -f title="Open a pull request from $TARGET (key rotation)" -f body="$body" -f "labels[]=escalation" --jq .html_url
+              || gh api "repos/${{ github.repository }}/issues" -f title="Open a pull request from $TARGET (key rotation)" -f body="$body" -f "labels[]=escalation" --jq .html_url \
+              || echo "::warning::could not open a pull request or an issue: open one from $TARGET by hand"
           fi
           for wf in privacy-check.yml trust-checks.yml; do
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref="$TARGET" || echo "::warning::could not start $wf on $TARGET"
