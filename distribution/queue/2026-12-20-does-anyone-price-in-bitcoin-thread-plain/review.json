@@ -1,95 +1,55 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "c04317a1a947753b67892a51f7bdf1d64c9cf646f4270f72cf6f38ce9745f617",
+ "post_sha256": "ac2bceb76d43764bf4969fae4918906c5f011a67a3af47dcb08bc9c053e73d37",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8e56c6d000acf2a01aa9ff8684f7fb99e5de320b28935c0da5b63a41b40ed465",
+ "source_sha256": "591ff18b9cb563867da385e61c6867c3de994bc1359dae343764955d97972f44",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0481,
+ "cost_usd": 0.0442,
  "usage": {
-  "prompt_tokens": 25575,
-  "completion_tokens": 4503,
-  "total_tokens": 30078,
+  "prompt_tokens": 25591,
+  "completion_tokens": 3722,
+  "total_tokens": 29313,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 3329,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the transaction definition changes the measured population, and the period averages are presented as yearly figures. The scope and two research terms also need clarification.",
+ "verdict": "The thread needs revision before publication. Its trend sentence generalizes beyond the measured population and rounding test.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“None merging 3+ coins” excludes more transactions than the study did. The study excluded transactions with one output from three or more inputs, not all transactions merging three or more coins.",
-   "fix": "Say: “one or two amounts out, excluding transactions that combine three or more separate pieces of bitcoin into one amount.”"
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Round amounts grew rarer on Bitcoin's blockchain” extends the finding beyond small amounts in simple transactions and implies a decline in round amounts generally. The figures that follow measure multiples of 1,000 sats; the study does not establish a general decline in dollar rounding.",
+   "fix": "Replace with: “Among small amounts in simple transactions, multiples of 1,000 sats grew rarer.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "“Few small bitcoin amounts are round” and the subsequent figures never say the amounts were recorded on the blockchain. The finding does not cover Lightning or payments inside custodial accounts.",
-   "fix": "Say “small amounts recorded on Bitcoin’s blockchain in simple transactions” and specify amounts of at least 1,000 sats worth under $100."
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Near a round dollar: 3.9%” leaves the dollar test imprecise. The estimate uses amounts within 1% of selected round figures at the day's closing price; some familiar round figures, such as $30, do not count.",
+   "fix": "Say: “An estimated 3.9% were within 1% of selected round dollar figures at the day's closing price, after subtracting the share expected by chance.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins” has a special meaning here but is not explained.",
-   "fix": "Use “separate pieces of bitcoin” when explaining the transaction definition."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“Estimate, beyond chance” does not explain the chance adjustment to a general reader.",
-   "fix": "Say the 3.9% is an estimate after subtracting how many amounts might be near a round dollar figure just by chance."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“21.5% a year in 2015–19 and 6.7% in 2022–26” presents the period averages as yearly figures. The shares varied within each period.",
-   "fix": "Say the share “averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
-  },
-  {
-   "id": "F6",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "The post does not say that the amounts include change and moves between wallets, which affects what readers can infer from them.",
-   "fix": "Add: “The amounts include change and moves between someone’s own wallets.”"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "The comparison does not mention that amounts below 10,000 sats cannot be multiples of 10,000 sats. The study cannot tell how much this affects the comparison.",
-   "fix": "Add: “Amounts below 10,000 sats cannot pass that test; how much this affects the result is unknown.”"
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“None of this shows a price” is less clear than the study’s qualification.",
-   "fix": "Say: “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+   "problem": "The thread does not say that the recorded amounts include change, which the study cannot separate and which could shift either share.",
+   "fix": "Add: “Change is included, and this data can't separate it.”"
   }
  ],
  "could_not_verify": [],
