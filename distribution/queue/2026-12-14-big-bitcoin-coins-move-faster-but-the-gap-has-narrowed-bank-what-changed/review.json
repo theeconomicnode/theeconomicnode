@@ -1,51 +1,41 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
- "post_sha256": "c1fc8fb5fd475c0cc25a7bd2d3c7790a6bc08135b683fcde6b78f6b31d20c31e",
+ "post_sha256": "89efdcfa649bf771ac232c0fe61c9f1ec61fb068e1d060fda2e8c0f1f5570034",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d6f521a0801149eee668fa3386c815547d001f09127971a690ed09d36c01db83",
+ "source_sha256": "08a8a53ace1efb7ba3a0c5ec330244cdd5e11a9df57237bfbbe5ca49cfb3d8d1",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0254,
+ "reviewed_with": 1,
+ "cost_usd": 0.0315,
  "usage": {
-  "prompt_tokens": 23870,
-  "completion_tokens": 5379,
-  "total_tokens": 29249,
+  "prompt_tokens": 22530,
+  "completion_tokens": 1787,
+  "total_tokens": 24317,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4608,
+   "reasoning_tokens": 1536,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported. A clearer explanation of the rate would help readers distinguish it from the movement of individual coins.",
+ "verdict": "The figures are supported, but the spending rate needs a clearer denominator and group-level explanation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Per amount held, their bitcoin was spent” leaves the rate’s denominator unclear. The figures compare annual bitcoin spent from the size band with its average daily holdings; they do not mean each coin moved that many times.",
-   "fix": "Say: “The bitcoin spent from this size band in a year was 44, 74 and 17 times the bitcoin the band held on an average day, in 2014–19, 2020–22 and 2023–25, respectively.”"
-  },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post gives the change and its caveat but does not say why the change matters.",
-   "fix": "Add: “A pattern from one period may not hold in the next.”"
+   "problem": "“Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the size group on an average day. It also leaves room to mistake the figures for how often individual coins moved.",
+   "fix": "Say the figures compare bitcoin spent from the size group in a year with the bitcoin it held on an average day. Add: “This describes the group as a whole; it does not mean each coin moved that many times.”"
   }
  ],
- "could_not_verify": [
-  "The chart image itself was not supplied, so its source, units, date range and caption cannot be checked; only its alt text was supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

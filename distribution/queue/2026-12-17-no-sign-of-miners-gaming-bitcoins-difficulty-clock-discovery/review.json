@@ -1,47 +1,55 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "b9e7e877c7ed60d78fb51e70c873c768b4d6b4de414baa314d3b92ea5db148cf",
+ "post_sha256": "409971dd03b30c05b083c51b3b534b3d173365a8011b62bb464f1ebc325b0dee",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8cdbc7c663af80734555373ecc41979125c6021f5e0b56a06b27016a9c644946",
+ "source_sha256": "85056e2e785c5164d74ee3f710bc109c8cac376c1e31e4f68568740b406cc1fe",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0383,
+ "cost_usd": 0.0359,
  "usage": {
-  "prompt_tokens": 17407,
-  "completion_tokens": 4170,
-  "total_tokens": 21577,
+  "prompt_tokens": 17250,
+  "completion_tokens": 3738,
+  "total_tokens": 20988,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3836,
+   "reasoning_tokens": 3294,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by an overbroad opening claim. The later caveats help, but the opening should state the finding’s scope.",
+ "verdict": "No publication-blocking overclaim found. Add context for the 74-second result and clarify the opening.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin miners show no sign of slowing blocks to game the mining reset” omits that the finding concerns a meaningful slowdown on average. The study cannot rule out smaller effects or behavior hidden in the network-wide average.",
-   "fix": "Change the opening to: “On average, we found no meaningful sign that miners slowed blocks to game the mining reset.”"
+   "problem": "“The last recorded time was on average only 74 seconds later than estimated” does not identify the last block or give the benchmark that makes 74 seconds a small result.",
+   "fix": "On average the period’s last block was dated 74 seconds later than expected. That is about an eighth of the 600 seconds set in advance as the smallest shift that would matter."
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and Nostr, part 2 image and alt text",
-   "problem": "“offsetting behaviour” uses British rather than house US spelling.",
-   "fix": "Change “behaviour” to “behavior” on the card and in its alt text."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening does not name Bitcoin or explain what the two-week periods are; the reset appears only in part 3.",
+   "fix": "Open: “About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Slowing down just before would make mining easier afterward” leaves out the study’s shared-benefit, private-cost tension.",
+   "fix": "Add: “A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner.”"
   }
  ],
  "could_not_verify": [],
