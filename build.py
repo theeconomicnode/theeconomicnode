@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
+import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -28,12 +28,18 @@ FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
-# The two publication types (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
+# The publication labels (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
 # explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
     'study': ('Study', 'Original empirical findings, tested against a protocol fixed before the run.'),
     'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
+    # Guides to reusing our research (founder, Dec 18, 2026): a third label. In page headers they stay "kind": "methods-note"
+    # with "series": "use" (addresses, markup and checks unchanged); note_kind() turns that into 'guide' for every label.
+    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. Not findings.'),
 }
+
+def note_kind(meta):
+    return 'guide' if meta.get('series') == 'use' else 'methods-note'
 
 def badge(kind):
     return f'<span class="badge b-{kind}">{CATS[kind][0]}</span>'
@@ -577,7 +583,7 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
-NOTE_SERIES = [('process', 'How we work'), ('use', 'Using our research')]
+NOTE_SERIES = [('use', 'Guides'), ('process', 'Methods notes')]
 
 def notes_list():
     """Methods notes explain how we work. A separate category: not research, not counted with studies.
@@ -590,7 +596,7 @@ def notes_list():
         group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
         if group:
             out.append(f'<h3 id="notes-{key}">{label}</h3><!--tr-keep:list--><ul class="pubs">' + ''.join(
-                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
+                pub_item(note_kind(m), m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
     return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
@@ -599,8 +605,8 @@ def pub_item(kind, href, title, date, summary):
 
 NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
               'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
-# Guides in the "Using our research" series carry a plainer label (founder, Dec 12, 2026); same publication type.
-NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a guide to reusing our research, not an empirical finding.</b> '
+# Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
                   'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
 
 def note_type(meta):
@@ -611,7 +617,7 @@ def note_type(meta):
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
     'About this note' block at the end. Every methods note gets the same frame."""
-    kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+    kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
@@ -620,12 +626,12 @@ def note_page(meta, body):
     year = meta['date'][:4]
     upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
     about = (f'<section class="pubmeta" aria-labelledby="about-note"><h2 id="about-note">About this note</h2><dl>'
-             f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
+             f'<dt>Type</dt><dd>{badge(note_kind(meta))} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
              f'<dt>License</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
              f'<dt>Index</dt><dd>Listed in the <a href="/research/#methods-notes">research register</a> with every publication</dd>'
-             f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
+             f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. {CATS[note_kind(meta)][0]}. {url}</dd>'
              f'</dl></section>\n')
     return kicker + body + about
 
@@ -803,7 +809,7 @@ def feed():
     e = html.escape
     items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '', kind_of(s))
              for s in REG['studies'] if s.get('published') and s.get('date')]
-    items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], 'methods-note') for m in NOTES]
+    items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
                f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
@@ -1382,8 +1388,8 @@ def robustness_block(entry):
     if not rb: return ''
     text = {f.get('id'): f.get('text', '') for f in sj.get('findings') or [] if isinstance(f, dict)}
     mark = {'holds': 'Holds', 'weakens': 'Weakens', 'fails': 'Does not hold', 'not tested': 'Not tested'}
-    rows = ''.join(f'<tr><td><b>{e(r.get("finding", ""))}</b> <span class="muted">{e(text.get(r.get("finding"), ""))}</span></td>'
-                   f'<td>{e(r.get("alternative", ""))}</td><td>{e(mark.get(r.get("result"), r.get("result", "")))}</td><td>{e(r.get("note", ""))}</td></tr>' for r in rb)
+    rows = ''.join(f'<tr><td>{e(text.get(r.get("finding"), "") or r.get("finding", ""))}</td>'
+                   f'<td>{e(r.get("alternative", ""))}</td><td>{e(mark.get(r.get("result"), r.get("result", "")))}</td><td>{e(plain_codes(r.get("note", "")))}</td></tr>' for r in rb)
     return ('<!--en-only--><h3 id="what-survives">What survives the alternatives</h3><p>Each finding against the other reasonable '
             'choices we could have made, and whether it still holds under them. A finding that weakens or does not hold under '
             'a reasonable alternative is reported here even when that weakens the headline.</p><div class="tblwrap" tabindex="0"><table>'
@@ -1440,15 +1446,20 @@ def layer3_extra(entry):
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
 
+def plain_codes(t):
+    """Internal finding codes (F3, N1) are never shown to readers (founder, Dec 18, 2026)."""
+    t = re.sub(r' \((?:[FNI]\d+(?:[,;] ?)?)+\)', '', t)
+    return re.sub(r'\b(under|in) [FNI]\d+\b', r'\1 the matching finding', t)
+
 def findings_block(entry):
     """Layer 2: each main conclusion with its stable id (#finding-<id>), its evidence type and its current status."""
     e = html.escape; kinds = S.get('finding_kinds') or {}; sts = S.get('finding_statuses') or {}
     fs = REUSE.finding_statuses(ROOT, REG, entry['slug'])
     if not fs: return ''
     rows = []
-    for f in fs:
+    for n, f in enumerate(fs, 1):
         by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
-        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">{e(f["id"])}</a> · {e(kinds.get(f.get("kind"), ""))} · '
+        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">Finding {n}</a> · {e(kinds.get(f.get("kind"), ""))} · '
                     f'<b>{e(sts.get(f["status"], f["status"]))}</b>{by}</span><br>{e(f["text"])}</li>')
     return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
             'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
@@ -1904,8 +1915,8 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
-    out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
+    out.append('<h2 id="methods-notes">Guides and methods notes</h2>'
+               '<p>Guides show how to use what we publish; methods notes explain how we work. Neither reports findings, and both are listed apart from studies.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
                '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; each study also has a permanent DOI.</li>'
@@ -2531,7 +2542,9 @@ def study_head(entry, sj, files, head_doc=''):
            'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
-           'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'image': b + S['og_image'],
+           'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
+           # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
+           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': 1200, 'height': 675} if 'cards/discovery.png' in files else b + S['og_image'],
            'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
     ids = []
     if doi:
@@ -2542,7 +2555,10 @@ def study_head(entry, sj, files, head_doc=''):
     art['citation'] = [f'{b}/research/{t["slug"]}/' for t, *_ in relations(sj)] or None
     if (sj.get('themes') or {}).get('question'): art['keywords'] = ', '.join([sj['themes']['question']] + list(sj['themes'].get('mechanism') or []))
     art = {k: v for k, v in art.items() if v not in (None, '', [])}
-    ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset]}
+    crumbs = {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u}
+        for i, (n, u) in enumerate([('Home', b + '/'), ('Research', b + '/research/'), (sj['title'], url)])]}
+    ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset, crumbs]}
     return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)
             + f'\n<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"), ensure_ascii=False)}</script>\n')
 
@@ -3144,6 +3160,7 @@ def build():
     compact_top_translated()
     localize_release_notes()
     serve_versions()
+    standardize_footers()
     add_language_menu()
     add_lang_support()
     add_image_sizes()
@@ -3151,8 +3168,7 @@ def build():
     preload_fonts()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
-    open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
-                                                     f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(robots_txt())
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
@@ -3168,7 +3184,7 @@ def build():
     llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
             f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
+            'Three publication labels: studies (original empirical findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
@@ -3201,8 +3217,8 @@ def build():
              'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
              f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
              f'Facts files: {S["base_url"]}/data/<study>/facts.json states each finding with its population, period, measure, outcome and "does not show" line, word for word from the study. Use it to cite a finding correctly.']
-    llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
-    llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
+    llms += ['', '## Guides and methods notes', 'Guides show how to use what we publish; methods notes explain how we work (tools and procedures). Not research findings, and listed apart from them in the research register.']
+    llms += [f'- {CATS[note_kind(m)][0]}: [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
              '## License', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
@@ -3262,7 +3278,17 @@ def focusable_tables():
             open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
 
 FLANG_CSS = ('.flang{flex-basis:100%;margin:0;color:var(--ink3);line-height:1.9}.flang a{margin:0 2px;white-space:nowrap}'
-             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}')
+             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}.flang-note{display:block;font-size:.85em}')
+
+def standardize_footers():
+    """One footer on every page (founder, Dec 19, 2026: "footer should be standardized all pages"). Kept study versions and
+    other pages built earlier carry an older footer; each is replaced by the current site footer, so the language menu
+    and the legal line are the same everywhere."""
+    cur = footer()
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<footer>' not in doc or 'class="flinks"' in doc.split('<footer>', 1)[1].split('</footer>')[0]: continue
+        open(f, 'w', encoding='utf-8').write(re.sub(r'<footer>.*?</footer>', lambda m: cur, doc, count=1, flags=re.S))
 
 def add_language_menu():
     """Footer language menu (founder, Dec 18, 2026: "do it footer", reversing his Dec 12 no-visible-switch rule). Every page that
@@ -3270,23 +3296,34 @@ def add_language_menu():
     languages the page is live in, each in its own name. The list is read from the page's own hreflang block, so it can
     never offer a page that is not built, and it appears on the translated pages too (language names are never translated).
     Choosing English records that choice (tools/translate/lang.js) so a reader is not sent back."""
-    from translation import LANGS as TL
-    by_html = {v['html_lang']: v for v in TL.values()}
+    from translation import LANGS as TL, NOTICE
+    by_html = {v['html_lang']: {**v, 'gt': NOTICE[k]['gt']} for k, v in TL.items()}
     for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
         doc = open(f, encoding='utf-8').read()
         if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
         alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
-        if not any(h in by_html for h, _ in alts): continue
         canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
-        items = []
-        for h, u in alts:
-            if h == 'en': items.append(('English', 'en', u))
-            elif h in by_html: items.append((by_html[h]['name'], h, u))
-        links = []
-        for name, h, u in items:
-            if u == canon: links.append(f'<span aria-current="true" lang="{h}">{name}</span>')
-            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{name}</a>')
-        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}</p>'
+        if not canon or f.endswith(os.sep + '404.html'): continue   # the 404 page has no page of its own to translate
+        live = {h: u for h, u in alts if h in by_html}
+        en_url = dict(alts).get('en', canon)
+        en_path = en_url.replace(S['base_url'], '')
+        host = re.sub(r'^https?://', '', S['base_url']).split('/')[0].replace('-', '--').replace('.', '-')
+        links, machine = [], False
+        for h, v in by_html.items():
+            u = live.get(h)
+            if u is None:
+                # Not reviewed in this language yet: Google machine translation of the English page, marked as such
+                # (the same offer lang.js makes in the reader notice; the English page stays the official one).
+                mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                machine = True
+            elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
+            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
+        en = (f'<span aria-current="true" lang="en">English</span>' if en_url == canon
+              else f'<a href="{en_path}" hreflang="en" lang="en">English</a>')
+        links.insert(0, en)
+        note = ' <span class="flang-note">* Machine translation by Google, not reviewed by The Economic Node. The English page is the official one.</span>' if machine else ''
+        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}{note}</p>'
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
         open(f, 'w', encoding='utf-8').write(doc)
@@ -3344,6 +3381,29 @@ def lang_check():
         want = dirs.get(rel.split(os.sep)[0], 'en-GB')
         if not re.search(f'<html lang="{re.escape(want)}"', doc): bad.append(f'{rel}: html lang is not {want}')
     return bad
+
+# Search-engine crawlers get one more rule (SEO audit, Dec 18, 2026): they skip the machine copies of a study (press.md,
+# ai-context.md, study.json, feeds, citation files, embed snippets), which otherwise compete with the study page itself in
+# search results. Every HTML page, data CSV, chart image and llms.txt stays crawlable, and AI crawlers keep everything.
+SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
+SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
+SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
+
+def robots_txt():
+    ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
+    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+            + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
+            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+
+def robots_blocks(path):
+    """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
+    longest pattern wins, Allow wins a tie)."""
+    def hit(pat):
+        rx = re.escape(pat).replace(r'\*', '.*'); rx = rx[:-2] + '$' if rx.endswith(r'\$') else rx
+        return len(pat) if re.match(rx, path) else -1
+    d = max((hit(p) for p in SEARCH_SKIP), default=-1); a = max([hit(p) for p in SEARCH_KEEP] + [hit('/')])
+    return d > a
 
 AI_CRAWLERS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
                'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
@@ -3545,6 +3605,19 @@ def conversion_check():
             bad.append(f'{where}: declares related studies but shows no Related research block')
     return bad
 
+def robots_check():
+    """robots.txt never keeps search engines off a page we ask them to index, and does keep them off the machine copies."""
+    bad = []
+    sm = open(os.path.join(DIST, 'sitemap.xml'), encoding='utf-8').read()
+    for u in re.findall(r'<loc>([^<]+)</loc>', sm):
+        if robots_blocks(urllib.parse.urlparse(u).path or '/'):
+            bad.append(f'robots.txt blocks search engines from a sitemap page: {u}')
+    for p in ('/research/x/press.md', '/research/x/ai-context.md', '/research/x/study.json', '/feed.json', '/feed.xml'):
+        if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
+    for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
+        if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    return bad
+
 def search_title_check():
     """Every indexable top-level page in content/ states a "seo_title" written for what searchers look for
     (SEARCH-METADATA.md), so a new page can't ship with a brand-only or generic title."""
@@ -3581,6 +3654,7 @@ def check():
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += search_title_check()
+    bad += robots_check()
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
@@ -3609,10 +3683,18 @@ def check():
     # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import evidence_words
-    for rel, hit, why in evidence_words.scan(DIST):
+    # Hard failures since December 19, 2026 (founder: standard enforced, not advisory); TEN_STRICT_EVIDENCE=0 downgrades.
+    for rel, hit, why in evidence_words.scan(DIST) + evidence_words.scan_studies(os.path.join(ROOT, 'studies')):
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
-        if os.environ.get('TEN_STRICT_EVIDENCE') == '1': bad.append(msg)
+        if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
+    import standalone_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in standalone_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
+            else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
