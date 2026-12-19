@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "9224bf53c0018b57511f2a3b7002637221075912780766eb17fb8b0c0d1045ad",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.044,
+ "usage": {
+  "prompt_tokens": 22154,
+  "completion_tokens": 4378,
+  "total_tokens": 26532,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3578,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the thread leaves a fee-rate term unexplained and misstates the address comparison’s fee threshold. The chart’s rising-day comparison also needs its population identified.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Fee rate” is used without explaining that it measures the fee relative to the space a transaction takes up.",
+   "fix": "At first use, explain it as “the fee per unit of space a transaction takes up.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Paid ten times the typical rate or more about twice as often” omits the second requirement: the rate also had to be at least 10 sats per unit of space above the typical rate. The stated ratio does not apply to every transaction meeting the ten-times rule alone.",
+   "fix": "Say the rate was “at least ten times the day’s typical rate and at least 10 sats per unit of space above it.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The oldest common kind of address” introduces a Bitcoin term without explaining what an address is.",
+   "fix": "Explain at first use that each separate piece of bitcoin “sits at an address of a particular type.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 image alt text",
+   "problem": "“Older vs newer address type on rising-fee days: 0.87 times” does not identify the restricted transaction population. Part 2 supplies that scope for the quiet-day comparison, but not for the rising-day figure.",
+   "fix": "Identify both address comparisons as transactions spending one coin and creating one or two. Add that the rising-day range includes 1, so the data cannot tell the types apart."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Allowing for how spread out its fees were” does not say that a wider spread raises the bar for counting a fee and can lower the measured share. The study did not run a comparison using a common cutoff.",
+   "fix": "For human approval, add: “The bar was higher when fees were more spread out, which can lower the measured share. A comparison using the same bar was not run.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image",
+   "problem": "The X version includes an image, but the house rule says X posts are text only.",
+   "fix": "Remove the image and its alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart as displayed retains its source, date range and meaningful caption; only its alt text and study metadata were supplied."
+ ],
+ "responses": {}
+}
