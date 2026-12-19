@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)
@@ -77,3 +77,22 @@ def restate(svg, title, subtitle, note):
     out = re.sub(r'(<rect width="\d+" height=")\d+(")', lambda m: f'{m.group(1)}{newH}{m.group(2)}', out, 1)
     out = re.sub(r'(<title id="[^"]*">)[^<]*(</title>)', lambda m: m.group(1) + esc(title) + m.group(2), out, 1)
     return out
+
+
+# What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
+# short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
+# file: (title, subtitle, note, [(label as drawn, plain label)])
+SPEC = {'thresholds.svg': ('No sign Bitcoin miners gamed the difficulty reset', 'Each result as a share of the smallest effect that would matter (100%)', 'Bitcoin, 2009–2026. Lines show the 95% range. Source: theeconomicnode.com', [('Slower last day, confirmation:', 'Blocks slower on the last day (main test):'), ('Last timestamp pushed, confirmation:', 'Last block dated later (main test):'), ('Slower last day, exploration half:', 'Blocks slower on the last day (other half of data):'), ('Last timestamp pushed, exploration half:', 'Last block dated later (other half of data):'), ('100% = smallest meaningful effect', '100% = an effect that would matter')]),
+ 'phase.svg': ('Bitcoin blocks did not slow before a difficulty reset', 'Block speed on each day of the two-week period (above 0 = slower than usual)', 'Bitcoin, average of 235 two-week periods, 2009–2026. Source: theeconomicnode.com', [('5% = the test&#8217;s bar, shown for scale', '5% = a slowdown that would matter')]),
+ 'eras.svg': ("Bitcoin's last block time was barely pushed in any era", "Average push of each period's last block time, in seconds", 'Bitcoin, 235 two-week periods, 2009–2026. Source: theeconomicnode.com', [('600 seconds = smallest meaningful push', '600 seconds = a push that would matter')])}
+
+
+def apply(out):
+    import os
+    for name, (t, sub, note, labels) in SPEC.items():
+        p = os.path.join(out, name)
+        svg = open(p, encoding='utf-8').read()
+        for old, new in labels:
+            if old not in svg: raise SystemExit(f'{name}: label not found: {old}')
+            svg = svg.replace(old, new)
+        open(p, 'w', encoding='utf-8').write(restate(svg, t, sub, note))

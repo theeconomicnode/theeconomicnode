@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)
@@ -79,17 +79,22 @@ def restate(svg, title, subtitle, note):
     return out
 
 
-# What each chart says inside the image (founder, December 19, 2026). Text only; no number, mark or colour changes.
-SPEC = {'count.svg': ('Small bitcoin coins were spent more often than coins of their age used to be', "Bitcoin coins spent per year, actual minus what the coins' age alone predicts, by coin size, 2014 to 2026", 'Above zero: coins of that size and age were spent more often than in 2013–16. Hollow dots: 2026. Existing coins only: coins already on the blockchain at the start of each year. A coin is one separate piece of bitcoin; these are coins, not people. Source: The Economic Node.'),
- 'mix.svg': ('The bitcoin coin stock got older: coins over 4 years old went from 21% to 39% of its value', 'Share of the value of existing bitcoin coins held in each age group, 2012 to 2026', 'Coins 4+ years old: 21% of value in 2016, 39% in 2025. Labels: 2026. Existing coins only: coins already on the blockchain at the start of each year. A coin is one separate piece of bitcoin; these are coins, not people. Source: The Economic Node.'),
- 'lines.svg': ('Bitcoin coin spending fell, and the ageing of the coins explains part of the fall', 'Value spent per year from existing bitcoin coins ÷ their value: actual, what ageing alone predicts, and with the age mix held fixed', 'Hollow dots: 2026 to December 11, descriptive only. Shaded: the two windows the test compared (2016–17 and 2023–25). Existing coins only: coins already on the blockchain at the start of each year. A coin is one separate piece of bitcoin; these are coins, not people. Source: The Economic Node.'),
- 'spec.svg': ('How much of the fall ageing explains depends on how finely young bitcoin coins are split by age', 'Share of the fall in bitcoin coin spending from 2016–17 to 2023–25 that ageing alone explains, under three ways of grouping young coins', 'Dots: three base periods. Shaded: 95% interval, main definition. Dashed line: the bar set before the run, half. Existing coins only: coins already on the blockchain at the start of each year. A coin is one separate piece of bitcoin; these are coins, not people. Source: The Economic Node.'),
- 'hazard.svg': ('Old bitcoin coins are spent more often than they were, though far less than young coins', "Value spent per year ÷ value held, by the coin's age (log scale), in three periods", 'Coins 4–8 years old: 2% of their value spent a year in 2013–16, 22% in 2022–25. Existing coins only: coins already on the blockchain at the start of each year. A coin is one separate piece of bitcoin; these are coins, not people. Source: The Economic Node.')}
+# What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
+# short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
+# file: (title, subtitle, note, [(label as drawn, plain label)])
+SPEC = {'count.svg': ('Small bitcoin coins are spent more often than they used to be', 'Coins spent per year, compared with what their age alone would predict', 'Above 0: spent more often than in 2013–16. Hollow dots: 2026. Source: theeconomicnode.com', []),
+ 'mix.svg': ("Bitcoin's coins got older", 'Share of all coin value, by how long the coins have sat unspent, 2012–2026', 'Source: theeconomicnode.com', []),
+ 'lines.svg': ('Bitcoin coins are spent less, partly because they got older', 'Share of coin value spent per year: actual, and what ageing alone predicts', 'Hollow dots: 2026 to December 11. Shaded: the two periods compared. Source: theeconomicnode.com', []),
+ 'spec.svg': ('Ageing explains roughly 40% to 60% of the fall in bitcoin coin spending', 'Share of the fall from 2016–17 to 2023–25 that ageing alone explains, three ways of grouping young coins', 'Shaded: 95% range. Source: theeconomicnode.com', [('bar set before the run: half', 'half')]),
+ 'hazard.svg': ('Old bitcoin coins are spent more than before, but far less than young ones', 'Share of coin value spent per year, by coin age (log scale)', 'Source: theeconomicnode.com', [])}
 
 
 def apply(out):
     import os
-    for name, (t, sub, note) in SPEC.items():
+    for name, (t, sub, note, labels) in SPEC.items():
         p = os.path.join(out, name)
         svg = open(p, encoding='utf-8').read()
+        for old, new in labels:
+            if old not in svg: raise SystemExit(f'{name}: label not found: {old}')
+            svg = svg.replace(old, new)
         open(p, 'w', encoding='utf-8').write(restate(svg, t, sub, note))

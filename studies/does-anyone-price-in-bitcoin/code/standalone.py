@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)
@@ -79,16 +79,21 @@ def restate(svg, title, subtitle, note):
     return out
 
 
-# What each chart says inside the image (founder, December 19, 2026). Text only; no number, mark or colour changes.
-SPEC = {'trend.svg': ('Round-bitcoin amounts among small bitcoin outputs fell from about 30% to about 1% since 2014', 'Share of bitcoin outputs under $100 in simple transactions that are round in dollars, multiples of 1,000 sats, or multiples of 10,000 sats, by year', "Bitcoin outputs, 2014 to 2026. *2026 to December 9. Bitcoin amounts recorded on the blockchain, not payments or prices. A sat is one hundred-millionth of a bitcoin. 'Simple transactions' have one or two outputs and are not consolidations. Round in dollars (net of chance): the share of amounts within 1% of a round dollar figure, after subtracting the share chance alone would give. Source: The Economic Node, own full node."),
- 'size.svg': ('In 2025, bitcoin amounts over $10,000 were far more often round in bitcoin than in dollars', 'Share of bitcoin outputs in simple transactions that are round in dollars, multiples of 10,000 sats or multiples of 1,000 sats, by output size (value at the daily close), 2025', "Bitcoin outputs, 2025. Bitcoin amounts recorded on the blockchain, not payments or prices. A sat is one hundred-millionth of a bitcoin. 'Simple transactions' have one or two outputs and are not consolidations. Round in dollars (net of chance): the share of amounts within 1% of a round dollar figure, after subtracting the share chance alone would give. Source: The Economic Node, own full node."),
- 'calm.svg': ('Round-dollar bitcoin amounts were most common on calm price days in 2025', "Share of small bitcoin outputs (under $100) in simple transactions that are round in dollars (net of chance) or multiples of 10,000 sats, by the day's price range (high to low)", "Bitcoin outputs, 2025. Bitcoin amounts recorded on the blockchain, not payments or prices. A sat is one hundred-millionth of a bitcoin. 'Simple transactions' have one or two outputs and are not consolidations. Round in dollars (net of chance): the share of amounts within 1% of a round dollar figure, after subtracting the share chance alone would give. Source: The Economic Node, own full node; daily high and low from Kraken."),
- 'gap.svg': ('Since 2025, round-dollar amounts have led round-bitcoin amounts among small bitcoin outputs', 'Round in dollars minus multiples of 10,000 sats among bitcoin outputs under $100 in simple transactions, in percentage points, by year; all days and calm days', "Positive: dollars ahead. Negative: bitcoin ahead. Bitcoin outputs, 2018 to 2026; *2026 to December 9. Bitcoin amounts recorded on the blockchain, not payments or prices. A sat is one hundred-millionth of a bitcoin. 'Simple transactions' have one or two outputs and are not consolidations. Round in dollars (net of chance): the share of amounts within 1% of a round dollar figure, after subtracting the share chance alone would give. Source: The Economic Node, own full node; Kraken.")}
+# What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
+# short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
+# file: (title, subtitle, note, [(label as drawn, plain label)])
+SPEC = {'trend.svg': ('Round bitcoin amounts became much rarer among small amounts', "Share of amounts under $100 on Bitcoin's network that are round, by year", '*2026 to December 9. Source: theeconomicnode.com', []),
+ 'size.svg': ('Large bitcoin amounts are more often round in bitcoin than in dollars', "Share of amounts on Bitcoin's network that are round, by size, 2025", 'Source: theeconomicnode.com', []),
+ 'calm.svg': ('Round-dollar bitcoin amounts show up most on calm price days', "Share of amounts under $100 that are round, by the day's price move, 2025", 'Source: theeconomicnode.com; prices from Kraken', []),
+ 'gap.svg': ('Since 2025, round dollars lead round bitcoin among small amounts', 'Round in dollars minus multiples of 10,000 sats, amounts under $100, percentage points', '*2026 to December 9. Source: theeconomicnode.com; prices from Kraken', [])}
 
 
 def apply(out):
     import os
-    for name, (t, sub, note) in SPEC.items():
+    for name, (t, sub, note, labels) in SPEC.items():
         p = os.path.join(out, name)
         svg = open(p, encoding='utf-8').read()
+        for old, new in labels:
+            if old not in svg: raise SystemExit(f'{name}: label not found: {old}')
+            svg = svg.replace(old, new)
         open(p, 'w', encoding='utf-8').write(restate(svg, t, sub, note))

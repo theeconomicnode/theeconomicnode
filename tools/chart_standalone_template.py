@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)

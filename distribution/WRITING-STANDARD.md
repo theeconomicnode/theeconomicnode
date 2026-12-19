@@ -46,17 +46,25 @@ Social posts already carry standalone and grade-6 rules (Dec 16-17). They are no
 - Passes: "In 235 two-week periods since 2009, we found no sign miners eased the next difficulty reset: blocks did not meaningfully slow and block times were barely pushed."
 - Fails: "When bitcoin blocks come slower, fees rise." Passes: "When bitcoin blocks came slower, fees were higher."
 
-## 3b. Charts stand alone too (founder, December 19, 2026)
+## 3b. Chart presentation (founder, December 19, 2026)
 
-People embed, copy and share a chart with no article around it, and the chart gallery and chartbook show it that way. A chart is a reused text and must pass the same cold-reader test. Every chart must carry, inside the image:
+Charts should be visually clear, attractive and easy to understand, including when shared outside the article.
 
-- a **title that states the finding** in plain words, naming its subject ("Small bitcoin coins are spent more often than large ones"), never pointing at the article ("Both tests land well short of the bar", "the gap closed");
-- a **subtitle that says what is measured**, in what unit, for which period or sample, and that it is about Bitcoin;
-- every label, legend entry and reference line explained where it appears (what "confirmation", "exploration half" or "the bar" mean, in a few words, or replaced by plain words);
-- a **scope and source line** (period, sample, "Source: The Economic Node") that is fully visible, never cut off;
-- an alt text and a caption that restate the finding on their own.
+Every chart needs:
 
-`tools/standalone_check.py` checks the mechanical parts (finding title and subtitle present, source line present, Bitcoin named, no title that points at the article, no cut-off text, caption and alt text name the subject). Studies dated from Dec 19, 2026 fail on it; published studies warn until their next version. Undefined labels are left to the editorial reviewer, who looks at each chart image on its own, with no page around it, and answers the four questions in section 3 for the chart.
+- A clear title describing what is shown, in plain words, naming its subject.
+- Clear labels and units for axes, series and comparisons. No study shorthand ("confirmation", "the bar", "held out"): say it plainly.
+- A time period and population or sample where these aren't already obvious.
+- A short caption explaining what the reader is looking at (the subtitle inside the image; the caption and alt text beside it).
+- A link or reference to the underlying study (the source line; the site adds the study's short link where it shows a chart).
+
+Keep text minimal. Avoid repeating the article's explanation, methodology or limitations: the article carries them. Prioritise visual clarity, accuracy and aesthetics. Nothing is cut off or overlaps. A title is never stronger than the finding.
+
+**Test:** can someone understand what the chart displays without reading the article?
+
+The chart's job is to make the evidence visible, not to reproduce the article.
+
+`tools/standalone_check.py` checks the mechanical parts: a title and subtitle, a source line, the subject named, no title that points at the article, no cut-off text, and short text (title up to 80 characters, subtitle up to 120, note up to 170). Studies dated from Dec 19, 2026 fail on it; published studies warn until their next version. Each study's `code/standalone.py` holds its charts' title, subtitle, note and plain labels, applied by `code/rebuild.py`, so the published images rebuild byte for byte.
 
 ## 4. Evidence and meaning survive simplification
 

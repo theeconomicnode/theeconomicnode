@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)
@@ -79,17 +79,22 @@ def restate(svg, title, subtitle, note):
     return out
 
 
-# What each chart says inside the image (founder, December 19, 2026). Text only; no number, mark or colour changes.
-SPEC = {'eras.svg': ('Large bitcoin coins are spent far more often than small ones, but the difference narrowed after 2022', 'Turnover per year by coin size in three periods (log scale: each step right is a multiple, not an equal amount)', "Bitcoin coins on the blockchain, 2014–19, 2020–22 and 2023–25; coin size is the amount in the coin. A coin is one separate piece of bitcoin on the blockchain, so these are coins, not people, and moves between a person's own wallets count. Turnover = value spent per year divided by the value of coins of that size held (10× means the coins' total value was spent ten times in a year). Source: The Economic Node."),
- 'heatmap.svg': ('Year by year, the largest bitcoin coins were busiest until 2022, then large and small coins converged', 'Turnover per year by coin size and year; darker = coins of that size spent more often', "Bitcoin coins, 2014 to December 8, 2026. *2026 to December 8, annualized, held out until the test. A coin is one separate piece of bitcoin on the blockchain, so these are coins, not people, and moves between a person's own wallets count. Turnover = value spent per year divided by the value of coins of that size held (10× means the coins' total value was spent ten times in a year). Source: The Economic Node."),
- 'slope.svg': ('Big and small bitcoin coins converged: large ones slowed and the smallest sped up', 'Turnover per year in each period, by coin size (log scale)', "Bitcoin coins, 2014–19, 2020–22 and 2023–25. Fitted top-to-bottom gap: 54× in 2014–19, 38× in 2020–22, 6.5× in 2023–25. A coin is one separate piece of bitcoin on the blockchain, so these are coins, not people, and moves between a person's own wallets count. Turnover = value spent per year divided by the value of coins of that size held (10× means the coins' total value was spent ten times in a year). Source: The Economic Node."),
- 'largest.svg': ('In 2020–22, coins of 10,000+ BTC made up over half of the spending from large bitcoin coins', 'Share of bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more, by period; second row: how old those coins were when spent', "Bitcoin coins, 2014–19, 2020–22 and 2023–25. Second row: mean age of those coins when spent (simple average over coins). A coin is one separate piece of bitcoin on the blockchain; these are coins, not people, and moves between a person's own wallets count. Source: The Economic Node."),
- 'heldout.svg': ('In 2026, large bitcoin coins turned over like 2023–25, not like 2020–22', 'Turnover per year of bitcoin coins of 100 BTC or more, by period; 2026 was set aside and not looked at before the test', "Bitcoin coins of 100 BTC or more. 2026 to December 8, annualized; not looked at before the test. A coin is one separate piece of bitcoin on the blockchain, so these are coins, not people, and moves between a person's own wallets count. Turnover = value spent per year divided by the value of coins of that size held (10× means the coins' total value was spent ten times in a year). Source: The Economic Node.")}
+# What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
+# short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
+# file: (title, subtitle, note, [(label as drawn, plain label)])
+SPEC = {'eras.svg': ('Big bitcoin coins move far more often than small ones, but less so since 2022', 'Times a year the bitcoin in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
+ 'heatmap.svg': ('Big bitcoin coins were the busiest until 2022', 'Times a year the bitcoin in coins of each size is spent; darker = more often', 'Bitcoin. *2026 to December 8. Source: theeconomicnode.com', []),
+ 'slope.svg': ('Big and small bitcoin coins now move at closer speeds', 'Times a year the bitcoin in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
+ 'largest.svg': ('In 2020–22, the very largest bitcoin coins did over half of big-coin spending', 'Share of spending from coins of 100+ BTC that came from coins of 10,000+ BTC', 'Second row: average age of those coins when spent. Source: theeconomicnode.com', []),
+ 'heldout.svg': ('In 2026, big bitcoin coins moved like 2023–25, not 2020–22', 'Times a year the bitcoin in coins of 100 BTC or more is spent', '2026 to December 8, scaled to a full year. Source: theeconomicnode.com', [('2026 (held out)', '2026 (to Dec 8)')])}
 
 
 def apply(out):
     import os
-    for name, (t, sub, note) in SPEC.items():
+    for name, (t, sub, note, labels) in SPEC.items():
         p = os.path.join(out, name)
         svg = open(p, encoding='utf-8').read()
+        for old, new in labels:
+            if old not in svg: raise SystemExit(f'{name}: label not found: {old}')
+            svg = svg.replace(old, new)
         open(p, 'w', encoding='utf-8').write(restate(svg, t, sub, note))
