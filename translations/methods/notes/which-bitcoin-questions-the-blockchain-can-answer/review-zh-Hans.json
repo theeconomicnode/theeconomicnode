@@ -1,83 +1,48 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "zh-Hans",
- "translation_sha256": "d6aa426eac4e984beda109583dae8ca15a93b180fb4a4e49dae999beb457c87c",
+ "translation_sha256": "12736ab4d2044789bcd14d2ad0626a41cc59b5f5640fdb8791c28951873ea16f",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39996,
- "tokens_in": 9887,
- "tokens_out": 4359,
- "cost_usd": 0.0317,
+ "bytes_sent": 40074,
+ "tokens_in": 9911,
+ "tokens_out": 2615,
+ "cost_usd": 0.023,
  "usage": {
-  "prompt_tokens": 9887,
-  "completion_tokens": 4359,
-  "total_tokens": 14246,
+  "prompt_tokens": 9911,
+  "completion_tokens": 2615,
+  "total_tokens": 12526,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3581,
+   "reasoning_tokens": 2356,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes the scope of two research limitations and introduces ambiguity about what the framework names and what the blockchain can show.",
+ "verdict": "Only after the fixes below. Segment 29 narrows the public-company example and changes the scope of the disclosure about whose activity the authors never link to on-chain records.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“任何声称以链上数据为依据的说法” restricts the framework to claims explicitly presented as based on on-chain data. The English says “any on-chain claim” and does not require that explicit assertion.",
-   "fix": "以及如何用这套分类检视任何涉及链上数据的说法。"
+   "segment": 29,
+   "problem": "“上市公司” specifies an exchange-listed company, whereas “a public company” does not require an exchange listing.",
+   "fix": "例如，公众公司自行披露的信息可以告诉我们该公司持有什么。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "In “归入四类局限之一，我们称之为可观测边界”, “之” can refer to the single category assigned to the question. In context, “observability boundary” names the four kinds of limit collectively.",
-   "fix": "在设计一项研究之前，我们会判断其研究问题属于四类局限中的哪一类。我们把这四类局限统称为“可观测边界”。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“无法从链上改变” can be read as saying that something cannot be changed on the blockchain. “Not from the chain” says that blockchain data cannot overcome this information limit.",
-   "fix": "仅凭链上数据无法克服这一局限。"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“这项测量并不能说明任何关于人的情况” narrows the disclosure to the measurement. The English says that the study says nothing about people.",
-   "fix": "并明确说明，这项研究并不能说明任何关于人的情况。"
-  },
-  {
-   "id": "F5",
    "severity": "critical",
    "segment": 29,
-   "problem": "“上市公司” and “非上市公司” make exchange listing the dividing line. A public company need not be listed, so “非上市公司” broadens the category to which the no-linking policy applies. “个人” also drops the private-capacity qualifier in “private individuals”.",
-   "fix": "外部证据有时可以提供补充。例如，一家公众公司自行披露的信息可以告诉我们它持有什么。但要将这类证据与特定的链上活动联系起来，需要独立的证据支持，而且这种关联未必能建立。对于以私人身份行事的个人或非公众公司，我们从不做这种关联。"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“本研究无法说明什么” changes the section label from what the study does not show to what it cannot show.",
-   "fix": "在研究的“本研究未表明的事项”一节说明这一局限"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“老币正在被花费” adds a live or ongoing implication. The English identifies recorded spends of old coins as observable without saying that they are happening now.",
-   "fix": "链上可以看到币龄较高的币被花费（可观测）。"
+   "problem": "“以私人身份行事的个人” adds an acting-capacity condition to the rule for private individuals. “私营公司” distinguishes private-sector companies from state-owned companies, whereas “private companies” here contrasts with public companies; a private-sector company can itself be public.",
+   "fix": "对于个人或非公众公司，我们从不建立这种关联。"
   }
  ],
  "could_not_verify": [],
