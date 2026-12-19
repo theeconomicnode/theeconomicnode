@@ -14,7 +14,7 @@ through the language links; this first version searches the English site only.
   python3 tools/site_search.py dist          write dist/search-index.json (build.py does this)
   python3 tools/site_search.py check dist    verify the written index
 """
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 
 LANGS = ('es', 'pt', 'zh', 'ja', 'ko', 'tr', 'vi', 'hi', 'id', 'de')
 KIND_ORDER = ('Study', 'Guide', 'Methods note', 'Definition', 'Chart', 'Page')
@@ -26,7 +26,7 @@ def strip(x):
 
 
 def include(rel):
-    """True for the page paths worth finding: top-level pages, a study's own page, methods notes and measures, chart pages."""
+    """True for the page paths worth finding: top-level pages, a study's own page, the methods overview and measures page, methods notes, chart pages."""
     parts = rel.strip('/').split('/') if rel.strip('/') else []
     if not parts: return True
     if parts[0] in LANGS or parts[0] in ('s', 'RePEc', 'research-index.json'): return False
@@ -84,9 +84,15 @@ def build(dist):
             if not r or r['u'] == '/search/': continue
             recs.append(r)
             if r['u'] == '/glossary/': recs += glossary_records(doc)
-    recs.sort(key=lambda r: (KIND_ORDER.index(r['k']), r['t'].lower()))
+    recs.sort(key=lambda r: (KIND_ORDER.index(r['k']), r['t'].lower(), r['u']))
     with open(os.path.join(dist, 'search-index.json'), 'w', encoding='utf-8') as fh:
         json.dump({'v': 1, 'items': recs}, fh, ensure_ascii=False, separators=(',', ':'))
+    # The script is cached by browsers for minutes (GitHub Pages), so its address changes whenever the script does.
+    page, js = os.path.join(dist, 'search', 'index.html'), os.path.join(dist, 'search.js')
+    if os.path.isfile(page) and os.path.isfile(js):
+        v = hashlib.sha256(open(js, 'rb').read()).hexdigest()[:10]
+        doc = open(page, encoding='utf-8').read()
+        open(page, 'w', encoding='utf-8').write(doc.replace('src="/search.js"', f'src="/search.js?v={v}"'))
     return len(recs)
 
 
@@ -98,7 +104,8 @@ def check(dist):
     if not items: errs.append('search-index.json is empty')
     seen = set()
     for r in items:
-        if not all(r.get(k) for k in ('u', 't', 'd', 'k')): errs.append(f'search record incomplete: {r.get("u")}')
+        if not all(r.get(k) for k in ('u', 't', 'd', 'k')):
+            errs.append(f'search record incomplete: {r.get("u")}'); continue
         if r['u'] in seen: errs.append(f'search record twice: {r["u"]}')
         seen.add(r['u'])
         base = r['u'].split('#')[0]

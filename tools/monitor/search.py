@@ -271,6 +271,14 @@ TYPICAL_CTR = ((1.5, .28), (2.5, .15), (3.5, .10), (4.5, .07), (5.5, .05), (7.5,
 SNIPPET_SHARE = .5
 
 
+BRAND = {'economic', 'node'}
+
+
+def stem(w):
+    """A light stem so 'fee' and 'fees' or 'round' and 'rounded' count as the same word."""
+    return re.sub(r'(ing|ed|es|s)$', '', w) if len(w) > 4 else w
+
+
 def typical_ctr(pos):
     return next((c for p, c in TYPICAL_CTR if pos < p), None)
 
@@ -292,9 +300,9 @@ def snippet_candidates(rows, pages):
         ctr = d['clicks'] / d['impr']
         if typ is None or ctr >= typ * SNIPPET_SHARE:
             continue
-        have = words(pages[page]['title'] + ' ' + pages[page]['description'])
+        have = {stem(w) for w in words(pages[page]['title'] + ' ' + pages[page]['description'])} | BRAND
         top = [qy for qy, _ in d['q'].most_common(5)]
-        missing = sorted({w for qy in top for w in words(qy)} - have)
+        missing = sorted({w for qy in top for w in words(qy) if stem(w) not in have})
         out.append((page, d['impr'], d['clicks'], ctr, typ, round(pos, 1), missing[:6], top[:3]))
     out.sort(key=lambda x: -x[1])
     return out[:15]

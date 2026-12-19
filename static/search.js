@@ -11,9 +11,10 @@
     fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) { items = d.items || []; cb(); })
       .catch(function () { count.textContent = 'Search could not load. Try the research register instead.'; loading = false; });
   }
-  function words(s) { return s.toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(Boolean); }
+  function stem(w) { return w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w; }
+  function words(s) { return s.toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(Boolean).map(stem); }
   function score(it, toks) {
-    var t = it.t.toLowerCase(), d = it.d.toLowerCase(), w = (it.w || '').toLowerCase(), tw = words(it.t), s = 0;
+    var t = words(it.t).join(' '), d = words(it.d).join(' '), w = words(it.w || '').join(' '), tw = words(it.t), s = 0;
     for (var i = 0; i < toks.length; i++) {
       var k = toks[i], got = 0;
       if (tw.some(function (x) { return x === k; })) got = 12;
