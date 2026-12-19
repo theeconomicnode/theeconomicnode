@@ -1,41 +1,59 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
- "post_sha256": "89efdcfa649bf771ac232c0fe61c9f1ec61fb068e1d060fda2e8c0f1f5570034",
+ "post_sha256": "8cdfae582044a5a8f0d32644bceecdc83670c9d1a5ac6614190e129fb579c691",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "08a8a53ace1efb7ba3a0c5ec330244cdd5e11a9df57237bfbbe5ca49cfb3d8d1",
+ "source_sha256": "5328af6bf84252c2ab5a63ad35693e3bb088c96d821db70c14c79d3edec0f59f",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0315,
+ "cost_usd": 0.0427,
  "usage": {
-  "prompt_tokens": 22530,
-  "completion_tokens": 1787,
-  "total_tokens": 24317,
+  "prompt_tokens": 23016,
+  "completion_tokens": 3942,
+  "total_tokens": 26958,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1536,
+   "reasoning_tokens": 3411,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the spending rate needs a clearer denominator and group-level explanation.",
+ "verdict": "The figures and own-wallet caveat match the study. The denominator needs more precision, and the chart description needs enough information to stand alone.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the size group on an average day. It also leaves room to mistake the figures for how often individual coins moved.",
-   "fix": "Say the figures compare bitcoin spent from the size group in a year with the bitcoin it held on an average day. Add: “This describes the group as a whole; it does not mean each coin moved that many times.”"
+   "problem": "“Bitcoin spent in a year, as a multiple of what they held” leaves the reference holdings unspecified. The study uses the amount held by the size group on an average day.",
+   "fix": "Say: “Bitcoin spent from coins of this size in a year, divided by the bitcoin they held on an average day.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, image alt text",
+   "problem": "The description gives figures for “three eras” without naming all three periods or explaining the annual measure. It also leaves the smallest size and source unstated, and does not say that the fitted gap uses all eight sizes.",
+   "fix": "Add the periods 2014–19, 2020–22 and 2023–25; identify the smallest coins as 1,000–10,000 sats; describe the figures as bitcoin spent per year relative to average daily holdings; and name The Economic Node as the source. Explain that the gap is measured across all eight sizes."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post gives the large-coin figures but does not explain the wider pattern that makes the change interesting.",
+   "fix": "Add: “The smallest coins sped up from less than once a year to about twice, and the size gap narrowed.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its drawn source, units, date range and caption cannot be checked."
+ ],
  "responses": {}
 }

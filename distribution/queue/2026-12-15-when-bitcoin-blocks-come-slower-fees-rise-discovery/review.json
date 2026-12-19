@@ -1,47 +1,55 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "50c378f0d6a70e8292e1a94a19fb2f24908fc30811e10bcb8c4b83b37dddfa34",
+ "post_sha256": "c3ad8ddc290302a1e77594843fce91131bffb89d23016cedaa6956c2e369f598",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "93bfae88efea74e96f11f730a5a54a1128d425c25fd3f74c6c6516051268ad03",
+ "source_sha256": "1200a296d26c75e6f4aeff533888bf15632e488e6554f8b5bb205f4784e4c5e5",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0174,
+ "cost_usd": 0.0218,
  "usage": {
-  "prompt_tokens": 17643,
-  "completion_tokens": 3449,
-  "total_tokens": 21092,
+  "prompt_tokens": 18242,
+  "completion_tokens": 5066,
+  "total_tokens": 23308,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3044,
+   "reasoning_tokens": 4444,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported, but the comparison and its limits need clearer framing.",
+ "verdict": "The headline figure is supported, but the comparison and its limits could be clearer. The card also uses the study’s old title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In periods with 10% fewer blocks a day” does not say what the periods are compared with. The 36% is an estimated relationship between consecutive two-week periods, allowing for bitcoin price moves.",
-   "fix": "Say: “Comparing each two-week period with the one before it, 10% fewer blocks a day went with an estimated 36% higher typical fee per unit of block space, allowing for bitcoin price moves.”"
+   "problem": "“In periods with 10% fewer blocks a day” does not say what those periods are compared with or that the estimate allowed for bitcoin price moves.",
+   "fix": "Add: “We compared each two-week period with the one before it, allowing for moves in the bitcoin price.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 10,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The caveat addresses only a pool leaving space unused. Other things affecting both mining and demand could also influence the observed relationship.",
-   "fix": "Add: “Other things could move mining and demand together; the study cannot rule out every other influence.”"
+   "problem": "The caveat addresses individual pools but not the possibility that another influence links mining and demand, which matters when interpreting the association.",
+   "fix": "Add: “Something that moves mining and demand together could also link the two.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The source credit uses the old title, “When bitcoin blocks come slower, fees rise,” rather than the published title.",
+   "fix": "Use “When bitcoin blocks came slower, fees were higher” in the card’s source credit and alt text."
   }
  ],
  "could_not_verify": [],
