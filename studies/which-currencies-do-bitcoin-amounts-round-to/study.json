@@ -1,0 +1,579 @@
+{
+ "id": "6",
+ "slug": "which-currencies-do-bitcoin-amounts-round-to",
+ "kind": "study",
+ "title": "Which currencies do Bitcoin amounts round to?",
+ "version": "1.0",
+ "date": "2026-12-19",
+ "reader_question": "Which currency are amounts recorded on Bitcoin's network round in?",
+ "question": "Which national currencies leave round-number signatures in Bitcoin output amounts, 2020 to November 2026, measured against chance and against placebo currencies, and how does the dollar's signature vary with the size of the amount?",
+ "short_answer": "Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts were round in dollars beyond chance, far more than in the euro, yuan, yen or pound, and almost all were under $3,000. The euro shows a faint pattern in 2023 to 2026; no yen, pound or yuan pattern was found.",
+ "finding_sentence": "About 2.7 in every 100 Bitcoin amounts under $10,000 are round in US dollars beyond chance, mostly under $3,000; the euro, yuan, yen and pound leave little or no trace.",
+ "does_not_show": "Round dollar amounts are a clue to the unit an amount was set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.",
+ "why_it_matters": "Which money people count in is the unit-of-account question at the heart of monetary economics; Bitcoin's chain lets us see, without knowing anyone's identity, which national units its amounts appear to be set in.",
+ "for_you": "When you see claims about which money Bitcoin users count in, the chain offers one check: from 2020 to 2026, among the five currencies we tested, the round amounts it records were mostly dollar amounts. That says something about the unit amounts were set in, possibly by software, not about who holds bitcoin or where they live.",
+ "discovery": {
+  "number": "2.7%",
+  "sentence": "About 2.7 in every 100 Bitcoin amounts under $10,000 are round in US dollars beyond chance, mostly under $3,000; the euro, yuan, yen and pound leave little or no trace."
+ },
+ "surprise": {
+  "text": "The yen and the pound are the third and fourth most traded currencies in the world after the dollar and the euro (Bank for International Settlements, 2025), yet neither left a detectable round-number pattern in Bitcoin amounts in any period or size we tested. The euro, second in that ranking, left only a faint one, in 2023 to 2026.",
+  "chart": "currencies-2023-26.svg"
+ },
+ "counterargument": "The dollar's lead may say as much about software as about people. Many wallets and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show.",
+ "finding_type": "confirmed",
+ "outcome": "Confirmed: dollar-led, concentrated in small amounts",
+ "unit": "transaction outputs of 1,000 sats or more (not OP_RETURN); net excess, in percentage points of eligible outputs, within ±1% (log-symmetric) of round amounts (1, 2, 2.5 or 5 times a power of ten) in a currency at the day's close and ECB rate, against a mask-aware baseline from the 3–5% bands",
+ "population": "every transaction in blocks 610,000 to 979,414 outside the 1-in-100 discovery sample (1,005,929,363 in range, 995,869,608 read); numerators binned by the round amount's dollar value, denominators by each output's own dollar value",
+ "period": "2020-01-01 to 2026-11-30 (2,526 days, 83 months)",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   610000,
+   979414
+  ],
+  "transactions_read": 995869608,
+  "sample_transactions_excluded": 10059755,
+  "scan_script": "p006_scan.py",
+  "scan_script_sha256": "ddef0e13eed1f6c99280ee9e06c1b2461bb3ddb74775d3c32d6e1c426ba5f68e",
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "fx_file": "ECB euro reference rates (daily), via our fx_daily.json",
+  "fx_file_sha256": "b01ab0b5ccab187c339339aee9484f41b704fc1466472f368284494c7216e46a",
+  "data_sha256": {
+   "daily006_x.csv": "246a000a2d3e7b3213f75f52dacec2d781eed444fd4252d2398fc1cae41b9ad2",
+   "daily006_n.csv": "1e61954106767eb90952804bfa6e6a5381580fdb8f1c0360eb58d02a4a8b029d"
+  },
+  "test_code_sha256": "2fec6e7376c59626e300323af363e6c556806db7307d794e15f4f6f3cf4b6aa7",
+  "results_sha256": "ae292091ce8af822e36780229a38e79ed691322bba0b768f72b331a9ccbbe0ed",
+  "run_utc": "2026-12-11T04:41Z",
+  "extraction_date": "2026-12-11"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "f6404f07b80e89f23ec0f5786dce5ef22167c16fd1beb332b7a4f015470e0d32",
+  "timestamped_utc": "2026-12-11T01:27Z",
+  "manifest": "protocol/MANIFEST-2026-12-10d.txt",
+  "manifest_sha256": "5b4e2a734b178c3e1051e4527aba7c8adf3fbc5fbda79d962457c20f4c10ccb3",
+  "manifest_files": {
+   "P006-protocol.md": "f6404f07b80e89f23ec0f5786dce5ef22167c16fd1beb332b7a4f015470e0d32",
+   "p006_scan.py": "ddef0e13eed1f6c99280ee9e06c1b2461bb3ddb74775d3c32d6e1c426ba5f68e",
+   "study006.py": "2fec6e7376c59626e300323af363e6c556806db7307d794e15f4f6f3cf4b6aa7"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-11",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-11.md"
+  },
+  {
+   "reviewer": "AI red team (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-11",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-11.md"
+  },
+  {
+   "reviewer": "outside AI review, methods (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-11",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.11,
+   "file": "reviews/openai-methods-round1-2026-12-11.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-11",
+   "brief_sha256": "03ddb479da9716ed276ac23f047bcdb0271b0948309d818cbaacf9640ce368a7",
+   "cost_usd": 0.05,
+   "file": "reviews/openai-editorial-round1-2026-12-11.md"
+  }
+ ],
+ "limitations": [
+  "These are outputs, not payments or people: change and transfers between one owner's wallets count, and small outputs are not necessarily spending.",
+  "Round in a currency is a clue to the unit an amount was set in, not where the sender lives or what they think in; wallet and service defaults may set the unit.",
+  "Chance is estimated from amounts 3–5% from each round number, which assumes amounts are spread smoothly at that scale.",
+  "Conversion at the daily close and stale rates can move amounts into or out of the bands; the error need not be equal across currencies.",
+  "For currencies other than the dollar, outputs near round dollar amounts and multiples of 0.001 BTC are set aside, which can move their estimates either way, most of all when a rate sits near a round ratio to the dollar.",
+  "Detection power differs by currency and period (about 0.2 to 0.3 percentage points in exploration); non-detection is not proof of absence. Only five currencies and on-chain amounts are covered.",
+  "H2 compares the dollar with the signed sum of four currencies, not each pairwise; H3 compares the extreme size bins only. The euro result for 2023–26 is a descriptive secondary; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.",
+  "Exchange rates are ECB reference rates, carried over weekends and holidays; the protocol's limits line said \"no weekend days\". A weekdays-only check gives H1 2.54 points and all three tests still pass."
+ ],
+ "related": [
+  {
+   "study": "1",
+   "relation": "builds_on",
+   "note": "Extends the dollar-versus-bitcoin rounding comparison of the first study to five national currencies; the dollar level repeats its measure with a refined estimator, as a consistency check."
+  }
+ ],
+ "references": [
+  {
+   "citation": "BitMEX Research (2020). Growth in the level of precision of Bitcoin spending. 27 January 2020.",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "citation": "Möser, M. and Narayanan, A. (2022). Resurrecting address clustering in Bitcoin. Financial Cryptography 2022.",
+   "arxiv": "2107.05749"
+  },
+  {
+   "citation": "Kappos, G. et al. (2024). Assessing the efficacy of heuristic-based address clustering for Bitcoin.",
+   "arxiv": "2403.00523"
+  },
+  {
+   "citation": "The round-dollar signature: round-number clustering in stablecoin transfer amounts. Applied Economics Letters (2026).",
+   "doi": "10.1080/13504851.2026.2770819"
+  },
+  {
+   "citation": "Nershi, K. (2025). How strong are international standards in practice? Evidence from cryptocurrency transactions. Political Science Research and Methods.",
+   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE"
+  },
+  {
+   "citation": "Bank for International Settlements (2025). OTC foreign exchange turnover in April 2025, Triennial Central Bank Survey.",
+   "url": "https://www.bis.org/statistics/rpfx25_fx.htm"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitview daily bitcoin price in US dollars (close)",
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "European Central Bank euro foreign exchange reference rates",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  }
+ ],
+ "keywords": [
+  "unit of account",
+  "round numbers",
+  "US dollar",
+  "euro",
+  "exchange rates",
+  "Bitcoin transactions",
+  "price clustering"
+ ],
+ "prior_work": [
+  {
+   "citation": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
+   "status": "read",
+   "how": "full text (the post as republished at farside.co.uk)",
+   "note": "Precision of output values in bitcoin units only; no national currencies.",
+   "data": "Bitcoin output values",
+   "period": "2009 to January 2020",
+   "finding": "Output values became less precise (fewer significant digits) over time, in bitcoin units.",
+   "comparison": "Measures precision in bitcoin units only; we convert every amount into five national currencies at daily rates and net out chance.",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "citation": "Möser and Narayanan (2022), arXiv 2107.05749",
+   "status": "read",
+   "how": "full text (arXiv)",
+   "note": "Round bitcoin amounts (trailing zeros) used as a change heuristic; no conversion to national currencies.",
+   "data": "Bitcoin transactions",
+   "period": "Bitcoin history before publication (2022)",
+   "finding": "Round bitcoin values (trailing zeros) identify the payment output, which helps clustering.",
+   "comparison": "Uses roundness in bitcoin units as a change heuristic; we measure how common roundness is in national currencies, not which output is change.",
+   "url": "https://arxiv.org/abs/2107.05749"
+  },
+  {
+   "citation": "Kappos et al. (2024), arXiv 2403.00523",
+   "status": "read",
+   "how": "full text",
+   "note": "Dollar-scaled round-sat rule used as a clustering heuristic; does not measure how common dollar rounding is, nor other currencies.",
+   "data": "Bitcoin transactions",
+   "period": "Bitcoin history before publication (2024)",
+   "finding": "Evaluates address-clustering heuristics, including one that treats an output round on a dollar-scaled sat grid as the payment.",
+   "comparison": "Assumes amounts are dollar-round as a heuristic; we measure how often they are, for the dollar and four other currencies.",
+   "url": "https://arxiv.org/abs/2403.00523"
+  },
+  {
+   "citation": "The round-dollar signature, Applied Economics Letters (2026)",
+   "status": "read",
+   "how": "abstract plus its full public replication package (code, data outputs, revision results); the article text is paywalled",
+   "note": "Whole-dollar clustering in stablecoin transfers on Ethereum, with placebo residues; a dollar token, no other currencies, no bitcoin.",
+   "data": "Stablecoin transfers on Ethereum",
+   "period": "2025",
+   "finding": "Whole-dollar clustering in dollar-token transfers, tested against placebo residues.",
+   "comparison": "A single dollar token where the unit is known; we infer the unit on Bitcoin across five currencies, using made-up exchange rates as placebos.",
+   "url": "https://doi.org/10.1080/13504851.2026.2770819"
+  },
+  {
+   "citation": "Nershi (2025), Political Science Research and Methods",
+   "status": "read",
+   "how": "full text (open access, Cambridge Core)",
+   "note": "Exchange trades (off-chain, 2020) bunch below 1,000 USD/EUR and 100,000 JPY screening thresholds in each venue's regulatory currency, with placebo round thresholds; currency known from the venue, not inferred on chain.",
+   "data": "About 150 million exchange trades, 66 exchanges, 12 countries (off-chain)",
+   "period": "July to September 2020",
+   "finding": "Trades bunch just below 1,000 USD or EUR and 100,000 JPY screening thresholds in each venue's regulatory currency.",
+   "comparison": "Closest multi-currency work, but off-chain with the currency known from the venue; we look on chain, where the currency must be inferred, over 2020 to 2026.",
+   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE"
+  },
+  {
+   "citation": "Our study #1, Does anyone price in bitcoin? (2026)",
+   "status": "read",
+   "how": "our own published study",
+   "note": "Dollar versus bitcoin rounding on the same chain; #6 extends it to five national currencies.",
+   "data": "Bitcoin outputs, 1-in-100 sample and full chain",
+   "period": "2010 to 2026",
+   "finding": "Dollar-round amounts overtook bitcoin-round amounts among small outputs; large outputs lean to bitcoin units.",
+   "comparison": "Same chain and the dollar measure, refined here; #6 adds the four other currencies and the size gradient."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
+   "text": [
+    "BitMEX Research"
+   ],
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "name": "Möser and Narayanan (2022), arXiv 2107.05749",
+   "text": [
+    "Möser and Narayanan"
+   ],
+   "url": "https://arxiv.org/abs/2107.05749"
+  },
+  {
+   "name": "Kappos et al. (2024), arXiv 2403.00523",
+   "text": [
+    "Kappos and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2403.00523"
+  },
+  {
+   "name": "The round-dollar signature, Applied Economics Letters (2026)",
+   "text": [
+    "round-dollar amounts in stablecoin transfers"
+   ],
+   "url": "https://doi.org/10.1080/13504851.2026.2770819"
+  },
+  {
+   "name": "Nershi (2025), Political Science Research and Methods",
+   "text": [
+    "Nershi"
+   ],
+   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE"
+  },
+  {
+   "name": "Bank for International Settlements (2025), Triennial Survey",
+   "text": [
+    "Bank for International Settlements"
+   ],
+   "url": "https://www.bis.org/statistics/rpfx25_fx.htm"
+  },
+  {
+   "name": "Bitview daily USD close",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "Does anyone price in bitcoin?",
+   "text": [
+    "Does anyone price in bitcoin?"
+   ],
+   "url": "/research/does-anyone-price-in-bitcoin/"
+  },
+  {
+   "name": "ECB reference rates",
+   "text": [
+    "ECB reference rates"
+   ],
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  }
+ ],
+ "charts": [
+  {
+   "file": "currencies-2023-26.svg",
+   "figure": "chart-currencies",
+   "caption": "Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro's; the yuan's is not distinguishable from placebos and the yen and pound show none. Ordering descriptive.",
+   "alt": "Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09% (no excess)."
+  },
+  {
+   "file": "sizes.svg",
+   "figure": "chart-sizes",
+   "caption": "The round-dollar excess is highest for amounts under $3,000; from $3,000 to $30,000 it runs at about 38–42% of that rate, and above $30,000 it is close to zero. 97% of the extra round-dollar outputs are in the smallest range.",
+   "alt": "Bitcoin amounts round in dollars: horizontal bar chart of the extra share of outputs on round dollar amounts by size, 2020 to November 2026: under $3,000 2.81%, $3,000 to $10,000 1.06%, $10,000 to $30,000 1.18%, $30,000 or more 0.04%."
+  },
+  {
+   "file": "by-year.svg",
+   "figure": "chart-years",
+   "caption": "The round-dollar excess under $10,000 was positive in every year from 2020 to November 2026, between 1.9% (2024) and 3.2% (2022); the euro stayed below half a percent, and its 2020 to 2022 values are not interpretable.",
+   "alt": "Bitcoin amounts round in each currency: line chart by year, 2020 to 2026, of the extra share of outputs on round amounts under $10,000. US dollar: 2.8, 2.9, 3.2, 2.8, 1.9, 3.0, 2.6 percent. Euro: 0.37, 0.37, 0.05, 0.32, 0.21, 0.17, 0.04 percent. Euro 2020 to 2022 drawn hollow: not interpretable."
+  },
+  {
+   "file": "placebos-2023-26.svg",
+   "figure": "chart-placebos",
+   "caption": "Under $10,000, 2023 to November 2026, the euro (0.19%) is above all 16 of its made-up exchange rates; the yuan (0.15%) is inside its made-up range, and the yen and pound sit among theirs. The dollar, at 2.57%, is far off the scale.",
+   "alt": "Bitcoin amounts round in each currency: dot chart of four currencies' round-amount excess, each with 16 placebo dots. Euro 0.19% against placebos -0.11 to 0.06; yuan 0.15% against -0.26 to 0.39; yen -0.01% against -0.12 to 0.14; pound -0.09% against -0.08 to 0.18."
+  }
+ ],
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "unit of account",
+   "denomination"
+  ],
+  "measurement": [
+   "round amounts in on-chain outputs",
+   "placebo currencies"
+  ]
+ },
+ "measures": [
+  "round-currency-net-masked",
+  "round-amount-size-bin-usd"
+ ],
+ "open_questions": [
+  {
+   "id": "round-dollar-fx-swings",
+   "text": "Do round dollar amounts follow the dollar's exchange-rate swings, for example growing when the dollar strengthens?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "The dollar is far ahead of every other currency."
+   }
+  },
+  {
+   "id": "dollar-invoice-services-share",
+   "text": "How much of the dollar signature comes from payment services that convert dollar invoices into bitcoin?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "A person, a wallet default or a payment service can set the unit; the chain cannot tell which."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Under $10,000, 2020 to November 2026, the round-dollar excess was 2.72 percentage points of outputs (95% interval 2.57 to 2.88).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P006 H1 (frozen Dec 10, 2026)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The dollar excess exceeded the signed sum of the euro, yen, pound and yuan excesses by 2.48 points (2.27 to 2.68); the euro was 0.22 (pooled, including the uninterpretable 2020–22), the yuan 0.06, the yen 0.00 and the pound −0.04.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P006 H2"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The dollar excess was 2.81% for round amounts under $3,000 and 0.04% from $30,000 up (difference 2.77 points, 2.59 to 2.94); 97% of the extra round-dollar outputs were in the smallest bin.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P006 H3"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Research outcome: confirmed (H1, H2 and H3 pass, Holm 5%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P006 decision rule (Holm 5%)"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Descriptive secondary: the euro under $10,000 in 2023–26 was 0.19 points (0.12 to 0.27), above all 16 placebo currencies and the 0.1-point floor; no yen, pound or yuan cell met the rule.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P006 pre-specified secondary (signature rule, 16 placebo rates)"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "Round dollar amounts are consistent with amounts set in dollars; whether that reflects people's unit of account or the dollar defaults of wallets and payment services is not resolved.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "reading of F1 to F4"
+   }
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with made-up comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.",
+ "changelog": [
+  {
+   "date": "2026-12-19",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after the frozen tests, artefact review, red team, outside AI reviews and a freshness rerun with data through December 13, 2026 (within tolerance); approved by the founder on December 14, 2026.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "key_chart": {
+  "file": "currencies-2023-26.svg",
+  "figure": "chart-currencies",
+  "caption": "Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro's; the yuan's is not distinguishable from placebos and the yen and pound show none. Ordering descriptive.",
+  "alt": "Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09% (no excess)."
+ },
+ "connections": [
+  {
+   "id": "round-dollar-coin-lifetime",
+   "study": "9",
+   "question": "Are coins created at round dollar amounts spent sooner than coins at ragged amounts?",
+   "origin": {
+    "type": "several_studies"
+   }
+  }
+ ],
+ "depends_on": [
+  {
+   "kind": "finding",
+   "id": "F4",
+   "study": "1",
+   "note": "Cites the earlier finding that large outputs lean to bitcoin's own round units instead of re-measuring it"
+  },
+  {
+   "kind": "measure",
+   "id": "round-usd-net",
+   "note": "The dollar level repeats this measure with a refined, mask-aware estimator (a consistency check, not new evidence)"
+  }
+ ],
+ "search_description": "Bitcoin amounts are round in dollars far more than in euros, yen, pounds or yuan, mostly under $3,000, 2020–2026; who picked the dollar is unclear.",
+ "search_title": "Do Bitcoin amounts round to dollars, euros or yen?",
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Weekdays only (1,804 days), since the protocol text said no weekends",
+   "result": "holds",
+   "note": "2.54 points (2.39 to 2.69); passes."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Only days with a newly published exchange rate (1,772)",
+   "result": "holds",
+   "note": "2.53 points (2.39 to 2.68); passes."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Resample blocks of 3 or 6 consecutive months instead of single months",
+   "result": "holds",
+   "note": "Interval widens (6-month blocks 2.47 to 3.01); no draw reaches zero."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Leave out the 95 days when common bitcoin amounts happened to be round in dollars",
+   "result": "holds",
+   "note": "2.68 points instead of 2.72."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Data through December 13, 2026 (freshness rerun, frozen code, end date only)",
+   "result": "holds",
+   "note": "2.72 points; moved -0.3%."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Each year separately",
+   "result": "holds",
+   "note": "1.9% (2024) to 3.2% (2022); positive every year."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Weekdays only; published-rate days only",
+   "result": "holds",
+   "note": "2.31 and 2.30 points; passes both."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Data through December 13, 2026",
+   "result": "holds",
+   "note": "2.47 points; moved -0.4%."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Each currency compared separately in 2023-26 instead of the signed sum",
+   "result": "holds",
+   "note": "Dollar 2.57 against euro 0.19, yuan 0.15, yen -0.01, pound -0.09."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Weekdays only; published-rate days only",
+   "result": "holds",
+   "note": "2.58 and 2.58 points; passes both."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Leave out the 95 days when common bitcoin amounts happened to be round in dollars",
+   "result": "holds",
+   "note": "Above $30,000 the dollar excess falls to -0.07 (-0.17 to 0.03), so the large-amount figure was slightly inflated by those days; the gradient is steeper."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Data through December 13, 2026",
+   "result": "holds",
+   "note": "2.76 points; moved -0.1%."
+  },
+  {
+   "finding": "N1",
+   "alternative": "Weekdays only; published-rate days only; data through December 13, 2026",
+   "result": "holds",
+   "note": "All three tests pass in every version; outcome unchanged."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Stricter measure counting only round points with a clear background",
+   "result": "not tested",
+   "note": "On the 1-in-100 exploration sample it put the recent euro inside its placebo range; it was not rerun on the confirmation data."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Euro from $10,000 up, same years",
+   "result": "weakens",
+   "note": "Above all 16 placebos but 0.099 points, just under the 0.1-point floor: not a signature."
+  },
+  {
+   "finding": "I1",
+   "alternative": "Wallets and services with different default currencies",
+   "result": "not tested",
+   "note": "The chain does not show the software; the reading stays unresolved."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-11",
+  "where": [
+   "web search across academic indexes and on-chain research firms (December 10, 2026, prior-work design)",
+   "arXiv, SSRN, NBER and journal publishers (December 11, 2026, literature review)"
+  ],
+  "terms": [
+   "round numbers multiple currencies bitcoin outputs exchange rate",
+   "fiat denomination on-chain round amounts",
+   "unit of account blockchain round number clustering currencies",
+   "bitcoin price clustering round amounts dollar euro yen"
+  ],
+  "not_included": [
+   {
+    "citation": "von Luckner, Reinhart and Rogoff (2021), NBER w29337, LocalBitcoins trades in 135 currencies",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Urquhart (2017) and related exchange price-clustering work",
+    "reason": "off-chain exchange prices, a different object; methodological background only"
+   }
+  ]
+ }
+}

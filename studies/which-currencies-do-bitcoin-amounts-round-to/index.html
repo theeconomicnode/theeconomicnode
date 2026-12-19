@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Round amounts in about a billion Bitcoin transactions, 2020 to 2026, point mostly to the US dollar; no yen, pound or yuan pattern was detected.">
+<title>Which currencies do Bitcoin amounts round to?</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 19, 2026</span></p>
+<h1>Which currencies do Bitcoin amounts round to?</h1>
+<p class="lede">Send someone "$100 of bitcoin" and the chain records a ragged number of sats (hundred-millionths of a bitcoin): only the dollar side is round. Repeat that millions of times and the round numbers start to show which currency amounts were set in. Bitcoin is used around the world, so we checked five of the most traded currencies: the dollar, the euro, the yen, the pound and the yuan.</p>
+
+<div id="article">
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>About 2.7 in every 100 Bitcoin amounts under $10,000 are round in US dollars beyond chance, mostly under $3,000; the euro, yuan, yen and pound leave little or no trace.</b></p>
+
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>The dollar, by far:</b> from 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance would give. In 2023 to 2026 that was about 13 times the euro's figure.</li>
+<li><b>Mostly small amounts:</b> 97% of the extra round-dollar amounts were under $3,000. Above $30,000 there were almost none.</li>
+<li><b>Little else:</b> the euro shows a faint pattern in 2023 to 2026. No yen, pound or yuan pattern was detected, though small ones can be missed.</li>
+<li><b>Amounts, not people:</b> the chain can't tell whether a person, their wallet or a payment service chose the dollar, or where anyone lives.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<figure class="fig" id="chart-currencies">
+<p class="ctitle">The dollar is far ahead of the other four</p>
+<p class="csub">Extra share of amounts on round figures, beyond chance, under $10,000, 2023 to November 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 298" width="600" height="298" role="img">
+<text x="16" y="18" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">US dollar</text>
+<rect x="16" y="24" width="469.2" height="18" fill="var(--c0, #c2571a)"/>
+<text x="491.2" y="38.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">2.57%</text>
+<text x="16" y="74" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">Euro</text>
+<rect x="16" y="80" width="34.9" height="18" fill="var(--c1, #2f6fb3)"/>
+<text x="56.9" y="94.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">0.19%</text>
+<text x="16" y="130" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">Chinese yuan</text>
+<rect x="16" y="136" width="28.1" height="18" fill="var(--c1, #2f6fb3)"/>
+<text x="50.1" y="150.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">0.15%</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">Japanese yen</text>
+<text x="22.0" y="206.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">-0.01%</text>
+<text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">British pound</text>
+<text x="22.0" y="262.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">-0.09%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 335" width="420" height="335" role="img">
+<text x="16" y="20" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">US dollar</text>
+<rect x="16" y="26" width="282.7" height="21" fill="var(--c0, #c2571a)"/>
+<text x="304.7" y="41.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">2.57%</text>
+<text x="16" y="82" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">Euro</text>
+<rect x="16" y="88" width="21.0" height="21" fill="var(--c1, #2f6fb3)"/>
+<text x="43.0" y="103.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">0.19%</text>
+<text x="16" y="144" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">Chinese yuan</text>
+<rect x="16" y="150" width="17.0" height="21" fill="var(--c1, #2f6fb3)"/>
+<text x="39.0" y="165.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">0.15%</text>
+<text x="16" y="206" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">Japanese yen</text>
+<text x="22.0" y="227.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">-0.01%</text>
+<text x="16" y="268" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">British pound</text>
+<text x="22.0" y="289.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">-0.09%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> 2.57% means that, for amounts under $10,000, about 2.6 in every 100 landed on a round dollar figure beyond what chance would put there. All five currencies are shown for 2023 to November 2026, the years in which each can be measured; in them the dollar's figure is about 13 times the euro's. The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down. The yuan's 0.15% can't be told apart from chance; the euro's 0.19% is the only one that stands out, and only a little, in a side check. A value at or below zero means no pattern. The table also gives the whole period, 2020 to 2026.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Currency</th><th>2023 to Nov 2026</th><th>2020 to Nov 2026 (pooled)</th></tr></thead><tbody><tr><td>US dollar</td><td>2.57%</td><td>2.72%</td></tr><tr><td>Euro</td><td>0.19%</td><td>0.22% (includes 2020–22, not readable for the euro)</td></tr><tr><td>Chinese yuan</td><td>0.15%</td><td>0.06%</td></tr><tr><td>Japanese yen</td><td>-0.01%</td><td>0.00%</td></tr><tr><td>British pound</td><td>-0.09%</td><td>-0.04%</td></tr></tbody></table></div></details>
+<p class="src">Prices: daily USD close (<a href="https://bitview.space">Bitview</a>). Exchange rates: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a>. Source: The Economic Node.</p>
+</figure>
+
+<h2>Why round amounts reveal a unit</h2>
+<p>Money that people use as a unit of account leaves fingerprints. Shop prices, invoices, gifts and transfers cluster on round numbers in the unit the price was set in. Bitcoin has its own units, but many amounts are chosen in a national currency and then converted at the moment of sending. Say a wallet lets someone send "$100 of bitcoin". The bitcoin amount is whatever $100 buys that day, a ragged number of sats, and only the dollar side is round. So we count round amounts in each currency, beyond chance. That gives a clue to which currencies amounts are set in, without knowing who sent them. It is a clue, not a direct observation: a person, a wallet default or a payment service can each set the unit.</p>
+<p><b>How we counted.</b> Every Bitcoin transaction creates one or more amounts (technically "<dfn>outputs</dfn>"), including any change back to the sender. We converted every amount into five currencies at that day's closing price and exchange rate. Then we asked how many landed within 1% of a round number such as 20, 50, 100 or 250. Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report. For the dollar the extra is large in every year, from 1.9% to 3.2% of amounts under $10,000. For the other currencies we first set aside amounts that are round in dollars or in bitcoin, so a currency can't borrow the dollar's roundness. We then compared each with sixteen made-up exchange rates. These move exactly like the real one but put its round numbers in different places. Only the euro, in 2023 to 2026, beats all sixteen by a meaningful margin, and only a little.</p>
+<p>Our earlier study, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, compared the dollar with bitcoin's own round units. This study asks the next question: among national currencies, which ones show up, and by how much?</p>
+
+
+<figure class="fig" id="chart-sizes">
+<p class="ctitle">The dollar habit sits in small amounts</p>
+<p class="csub">Extra share of amounts on round dollar figures, beyond chance, by size, 2020 to November 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 242" width="600" height="242" role="img">
+<text x="16" y="18" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">under $3,000</text>
+<rect x="16" y="24" width="469.2" height="18" fill="var(--c0, #c2571a)"/>
+<text x="491.2" y="38.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">2.81%</text>
+<text x="16" y="74" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">$3,000 to $10,000</text>
+<rect x="16" y="80" width="176.9" height="18" fill="var(--c0, #c2571a)"/>
+<text x="198.9" y="94.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">1.06%</text>
+<text x="16" y="130" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">$10,000 to $30,000</text>
+<rect x="16" y="136" width="197.0" height="18" fill="var(--c0, #c2571a)"/>
+<text x="219.0" y="150.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">1.18%</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">$30,000 or more</text>
+<rect x="16" y="192" width="6.8" height="18" fill="var(--c0, #c2571a)"/>
+<text x="28.8" y="206.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor">0.04%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 272" width="420" height="272" role="img">
+<text x="16" y="20" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">under $3,000</text>
+<rect x="16" y="26" width="282.7" height="21" fill="var(--c0, #c2571a)"/>
+<text x="304.7" y="41.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">2.81%</text>
+<text x="16" y="82" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">$3,000 to $10,000</text>
+<rect x="16" y="88" width="106.6" height="21" fill="var(--c0, #c2571a)"/>
+<text x="128.6" y="103.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">1.06%</text>
+<text x="16" y="144" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">$10,000 to $30,000</text>
+<rect x="16" y="150" width="118.7" height="21" fill="var(--c0, #c2571a)"/>
+<text x="140.7" y="165.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">1.18%</text>
+<text x="16" y="206" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="currentColor">$30,000 or more</text>
+<rect x="16" y="212" width="4.1" height="21" fill="var(--c0, #c2571a)"/>
+<text x="26.1" y="227.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">0.04%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each bar is the extra share of amounts at round dollar figures in that size range, out of all the amounts we counted in it. The rate is highest under $3,000; between $3,000 and $10,000 it is 38% of that rate and between $10,000 and $30,000 42%; above $30,000 it is close to zero. Counted one by one, 97% of the extra round-dollar amounts are in the smallest range.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Size of the round amount</th><th>Extra share on round dollar amounts</th></tr></thead><tbody><tr><td>under $3,000</td><td>2.81%</td></tr><tr><td>$3,000 to $10,000</td><td>1.06%</td></tr><tr><td>$10,000 to $30,000</td><td>1.18%</td></tr><tr><td>$30,000 or more</td><td>0.04%</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>The yen and the pound are the third and fourth most traded currencies in the world after the dollar and the euro (<a href="https://www.bis.org/statistics/rpfx25_fx.htm">Bank for International Settlements, 2025</a>). Yet neither left a detectable round-number pattern in Bitcoin amounts in any period or size we tested. The euro, second in that ranking, left only a faint one, in 2023 to 2026.</p>
+<figure class="fig" id="chart-placebos">
+<p class="ctitle">Only the euro beats its made-up rates, and faintly</p>
+<p class="csub">Each currency (large dot) against its 16 made-up exchange rates (small dots), under $10,000, 2023 to November 2026; the US dollar, at 2.57%, is far off this scale</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 268" width="600" height="268" role="img">
+<line x1="189.5" x2="189.5" y1="10" y2="234" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="189.5" y="254" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="14" fill="currentColor">−0.2%</text>
+<line x1="308.4" x2="308.4" y1="10" y2="234" stroke="currentColor" stroke-opacity="0.8" stroke-width="1"/>
+<text x="308.4" y="254" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="14" fill="currentColor">0%</text>
+<line x1="427.3" x2="427.3" y1="10" y2="234" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="427.3" y="254" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="14" fill="currentColor">0.2%</text>
+<line x1="546.3" x2="546.3" y1="10" y2="234" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="546.3" y="254" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="14" fill="currentColor">0.4%</text>
+<text x="118" y="50.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Euro</text>
+<circle cx="324.7" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="320.7" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="244.3" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="313.5" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="313.8" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="292.5" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="331.7" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="339.5" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="240.1" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="298.4" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="344.1" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="304.9" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="311.0" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="271.9" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="323.4" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="299.6" cy="45.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="421.8" cy="45.0" r="7" fill="var(--c0, #c2571a)"/>
+<text x="421.8" y="33.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">0.19%</text>
+<text x="118" y="104.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Chinese yuan</text>
+<circle cx="277.8" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="347.3" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="280.4" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="152.4" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="292.6" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="409.2" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="319.4" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="249.7" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="279.5" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="542.7" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="315.8" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="311.7" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="432.2" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="225.3" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="311.0" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="212.2" cy="99.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="400.0" cy="99.0" r="7" fill="var(--c1, #2f6fb3)"/>
+<text x="400.0" y="87.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">0.15%</text>
+<text x="118" y="158.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Japanese yen</text>
+<circle cx="283.7" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="290.6" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="274.3" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="281.1" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="385.1" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="335.1" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="325.5" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="392.4" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="290.7" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="363.0" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="329.6" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="337.8" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="305.1" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="239.6" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="368.6" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="256.3" cy="153.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="301.7" cy="153.0" r="7" fill="var(--c1, #2f6fb3)"/>
+<text x="301.7" y="141.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">−0.01%</text>
+<text x="118" y="212.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">British pound</text>
+<circle cx="262.1" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="310.5" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="349.7" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="347.0" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="326.3" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="334.3" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="355.8" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="413.7" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="320.4" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="283.0" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="301.0" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="341.5" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="307.5" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="319.2" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="294.1" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="321.2" cy="207.0" r="3" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="251.9" cy="207.0" r="7" fill="var(--c1, #2f6fb3)"/>
+<text x="251.9" y="195.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">−0.09%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 307" width="420" height="307" role="img">
+<line x1="181.5" x2="181.5" y1="11" y2="268" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="181.5" y="291" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="16" fill="currentColor">−0.2%</text>
+<line x1="246.6" x2="246.6" y1="11" y2="268" stroke="currentColor" stroke-opacity="0.8" stroke-width="1"/>
+<text x="246.6" y="291" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="16" fill="currentColor">0%</text>
+<line x1="311.7" x2="311.7" y1="11" y2="268" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="311.7" y="291" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="16" fill="currentColor">0.2%</text>
+<line x1="376.7" x2="376.7" y1="11" y2="268" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="376.7" y="291" text−anchor="middle" font−family="Inter, system−ui, sans−serif" font−size="16" fill="currentColor">0.4%</text>
+<text x="137" y="56.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Euro</text>
+<circle cx="255.5" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="253.4" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="211.5" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="249.4" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="249.6" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="237.9" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="259.3" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="263.6" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="209.2" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="241.1" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="266.1" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="244.7" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="248.0" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="226.6" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="254.8" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="241.8" cy="51.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="308.7" cy="51.0" r="8" fill="var(--c0, #c2571a)"/>
+<text x="308.7" y="38.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="currentColor">0.19%</text>
+<text x="137" y="118.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Chinese yuan</text>
+<circle cx="229.8" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="267.9" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="231.3" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="161.3" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="238.0" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="301.7" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="252.6" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="214.5" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="230.8" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="374.8" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="250.6" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="248.4" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="314.3" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="201.1" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="248.0" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="194.0" cy="113.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="296.7" cy="113.0" r="8" fill="var(--c1, #2f6fb3)"/>
+<text x="296.7" y="100.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="currentColor">0.15%</text>
+<text x="137" y="180.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Japanese yen</text>
+<circle cx="233.1" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="236.8" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="227.9" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="231.7" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="288.6" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="261.2" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="255.9" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="292.6" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="236.9" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="276.5" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="258.2" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="262.7" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="244.8" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="209.0" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="279.6" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="218.1" cy="175.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="242.9" cy="175.0" r="8" fill="var(--c1, #2f6fb3)"/>
+<text x="242.9" y="162.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="currentColor">−0.01%</text>
+<text x="137" y="242.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">British pound</text>
+<circle cx="221.3" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="247.7" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="269.2" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="267.7" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="256.4" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="260.8" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="272.5" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="304.2" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="253.2" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="232.7" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="242.5" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="264.7" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="246.1" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="252.5" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="238.8" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="253.6" cy="237.0" r="4" fill="currentColor" fill-opacity="0.45"/>
+<circle cx="215.7" cy="237.0" r="8" fill="var(--c1, #2f6fb3)"/>
+<text x="215.7" y="224.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="currentColor">−0.09%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> a made-up exchange rate moves exactly like the real one, but its round numbers mean nothing, so its dots show what chance looks like for that currency. The euro's real figure, 0.19%, sits to the right of all 16 of its made-up rates, by a small margin. The yuan's 0.15% is inside the spread of its made-up rates (three of them are as large), and the yen and pound sit among theirs.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Currency</th><th>Real</th><th>Made-up rates, lowest to highest</th><th>Made-up rates as large as the real one</th></tr></thead><tbody><tr><td>Euro</td><td>0.19%</td><td>-0.11% to 0.06%</td><td>0 of 16</td></tr><tr><td>Chinese yuan</td><td>0.15%</td><td>-0.26% to 0.39%</td><td>3 of 16</td></tr><tr><td>Japanese yen</td><td>-0.01%</td><td>-0.12% to 0.14%</td><td>9 of 16</td></tr><tr><td>British pound</td><td>-0.09%</td><td>-0.08% to 0.18%</td><td>16 of 16</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node.</p>
+</figure>
+<p>Trading volume and rounding in Bitcoin amounts measure different things, so the comparison is context, not a test. It says only that ranking high in currency markets did not, in our checks, leave a matching trace in Bitcoin amounts.</p>
+
+<h2>The strongest counterargument</h2>
+<p>The dollar's lead may say as much about software as about people. Many wallets and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show.</p>
+<p>Telling these apart would take a comparison of amounts from wallets with different default currencies, and the chain alone doesn't show which wallet made an amount. So one question stays open: how much of the dollar's lead comes from the dollar's role in the world, and how much from the dollar-first design of Bitcoin software.</p>
+
+<h2>What it means</h2>
+<p>Which money people count in is the unit-of-account question at the heart of monetary economics. Bitcoin's chain lets us see which national units its amounts appear to be set in, without knowing anyone's identity. Bitcoin is used around the world. Yet when its amounts are round in a national currency, it is mostly the dollar, and mostly in small amounts. That fits amounts often being set in dollars, whether by the sender or by the software. The chain can't tell which.</p>
+<p>Small amounts are not necessarily spending: they include change, withdrawals and transfers between someone's own wallets. The near absence of a dollar pattern above <span data-ten-own>$30,000</span> does not show what unit those amounts were set in. <a href="/research/does-anyone-price-in-bitcoin/">Our earlier study</a> overlaps with this one on the dollar measure. It found large amounts leaning to bitcoin's own round units. The euro is the only other currency with a pattern of its own, and a faint one.</p>
+
+<figure class="fig" id="chart-years">
+<p class="ctitle">The dollar pattern held in every year</p>
+<p class="csub">Extra share of amounts on round figures, beyond chance, under $10,000, by year</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
+<line x1="46" x2="540" y1="244.0" y2="244.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="38" y="249.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<line x1="46" x2="540" y1="178.3" y2="178.3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="38" y="183.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">1%</text>
+<line x1="46" x2="540" y1="112.6" y2="112.6" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="38" y="117.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2%</text>
+<line x1="46" x2="540" y1="46.9" y2="46.9" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="38" y="51.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">3%</text>
+<line x1="80.6" y1="58.7" x2="149.7" y2="55.9" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="149.7" y1="55.9" x2="218.9" y2="34.4" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="218.9" y1="34.4" x2="288.0" y2="56.9" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="288.0" y1="56.9" x2="357.1" y2="118.3" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="357.1" y1="118.3" x2="426.3" y2="44.1" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="426.3" y1="44.1" x2="495.4" y2="76.1" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="80.6" cy="58.7" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="149.7" cy="55.9" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="218.9" cy="34.4" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="288.0" cy="56.9" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="357.1" cy="118.3" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="426.3" cy="44.1" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="495.4" cy="76.1" r="4" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<text x="505.4" y="81.1" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--c0, #c2571a)">US dollar</text>
+<line x1="80.6" y1="219.5" x2="149.7" y2="219.4" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="149.7" y1="219.4" x2="218.9" y2="240.5" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="218.9" y1="240.5" x2="288.0" y2="222.6" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="288.0" y1="222.6" x2="357.1" y2="230.4" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="357.1" y1="230.4" x2="426.3" y2="233.0" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="426.3" y1="233.0" x2="495.4" y2="241.2" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="80.6" cy="219.5" r="4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="149.7" cy="219.4" r="4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="218.9" cy="240.5" r="4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="288.0" cy="222.6" r="4" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="357.1" cy="230.4" r="4" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="426.3" cy="233.0" r="4" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="495.4" cy="241.2" r="4" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<text x="505.4" y="246.2" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--c1, #2f6fb3)">Euro</text>
+<text x="80.6" y="48.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2.8</text>
+<text x="80.6" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2020</text>
+<text x="149.7" y="45.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2.9</text>
+<text x="149.7" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2021</text>
+<text x="218.9" y="24.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">3.2</text>
+<text x="218.9" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2022</text>
+<text x="288.0" y="46.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2.8</text>
+<text x="288.0" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2023</text>
+<text x="357.1" y="108.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1.9</text>
+<text x="357.1" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2024</text>
+<text x="426.3" y="34.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">3.0</text>
+<text x="426.3" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2025</text>
+<text x="495.4" y="66.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2.6</text>
+<text x="495.4" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2026*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 326" width="420" height="326" role="img">
+<line x1="52" x2="351" y1="280.0" y2="280.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="44" y="285.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">0%</text>
+<line x1="52" x2="351" y1="204.6" y2="204.6" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="44" y="209.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">1%</text>
+<line x1="52" x2="351" y1="129.1" y2="129.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="44" y="134.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2%</text>
+<line x1="52" x2="351" y1="53.7" y2="53.7" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="44" y="58.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">3%</text>
+<line x1="72.6" y1="67.3" x2="113.7" y2="64.1" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="113.7" y1="64.1" x2="154.9" y2="39.4" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="154.9" y1="39.4" x2="196.0" y2="65.3" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="196.0" y1="65.3" x2="237.1" y2="135.7" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="237.1" y1="135.7" x2="278.3" y2="50.6" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<line x1="278.3" y1="50.6" x2="319.4" y2="87.2" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="72.6" cy="67.3" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="113.7" cy="64.1" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="154.9" cy="39.4" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="196.0" cy="65.3" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="237.1" cy="135.7" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="278.3" cy="50.6" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="319.4" cy="87.2" r="5" fill="var(--c0, #c2571a)" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<text x="330.4" y="92.2" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--c0, #c2571a)">US dollar</text>
+<line x1="72.6" y1="251.9" x2="113.7" y2="251.7" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="113.7" y1="251.7" x2="154.9" y2="276.0" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="154.9" y1="276.0" x2="196.0" y2="255.5" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="196.0" y1="255.5" x2="237.1" y2="264.3" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="237.1" y1="264.3" x2="278.3" y2="267.4" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<line x1="278.3" y1="267.4" x2="319.4" y2="276.8" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="72.6" cy="251.9" r="5" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="113.7" cy="251.7" r="5" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="154.9" cy="276.0" r="5" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="196.0" cy="255.5" r="5" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="237.1" cy="264.3" r="5" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="278.3" cy="267.4" r="5" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="319.4" cy="276.8" r="5" fill="var(--c1, #2f6fb3)" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<text x="330.4" y="281.8" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--c1, #2f6fb3)">Euro</text>
+<text x="72.6" y="56.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2.8</text>
+<text x="72.6" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2020</text>
+<text x="113.7" y="53.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2.9</text>
+<text x="113.7" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2021</text>
+<text x="154.9" y="28.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">3.2</text>
+<text x="154.9" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2022</text>
+<text x="196.0" y="54.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2.8</text>
+<text x="196.0" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2023</text>
+<text x="237.1" y="124.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">1.9</text>
+<text x="237.1" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2024</text>
+<text x="278.3" y="39.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">3.0</text>
+<text x="278.3" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2025</text>
+<text x="319.4" y="76.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2.6</text>
+<text x="319.4" y="307" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2026*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is one year's extra share of amounts on round figures. The dollar's ran between 1.9% and 3.2% in every year from 2020 to 2026, with a dip in 2024. The euro's stayed below half a percent; its 2020 to 2022 values, drawn hollow, can't be read, because our method leaves a known artefact for the euro in those years. 2026 runs to November 30.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>US dollar</th><th>Euro</th><th>Chinese yuan</th><th>Japanese yen</th><th>British pound</th></tr></thead><tbody><tr><td>2020</td><td>2.82%</td><td>0.37%</td><td>-0.01%</td><td>0.07%</td><td>0.00%</td></tr><tr><td>2021</td><td>2.86%</td><td>0.37%</td><td>-0.26%</td><td>-0.00%</td><td>0.08%</td></tr><tr><td>2022</td><td>3.19%</td><td>0.05%</td><td>0.04%</td><td>0.01%</td><td>0.07%</td></tr><tr><td>2023</td><td>2.85%</td><td>0.32%</td><td>0.07%</td><td>0.11%</td><td>-0.01%</td></tr><tr><td>2024</td><td>1.91%</td><td>0.21%</td><td>0.10%</td><td>0.06%</td><td>0.01%</td></tr><tr><td>2025</td><td>3.04%</td><td>0.17%</td><td>0.25%</td><td>-0.07%</td><td>-0.22%</td></tr><tr><td>2026 (to Nov 30)</td><td>2.56%</td><td>0.04%</td><td>0.22%</td><td>-0.18%</td><td>-0.19%</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node.</p>
+</figure>
+
+<h2>What we can't tell</h2>
+<p>Six limits matter most:</p>
+<ul>
+<li><b>Amounts, not payments or people.</b> Change returned to the sender counts, and so do transfers between someone's own wallets. Round dollar amounts are a clue to the unit an amount was set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.</li>
+<li><b>How chance is estimated.</b> The method estimates chance from amounts just beside each round number. That assumes amounts are spread smoothly at that scale. If they are not, our count of the extra round amounts would be off.</li>
+<li><b>Daily prices.</b> Converting at the day's closing price misses round amounts set at other times of day. Stale rates can move amounts into or out of the bands, so the error need not be equal across currencies.</li>
+<li><b>Setting the dollar aside.</b> For the other currencies, setting aside dollar-round amounts can move their estimates either way. This matters most when a rate sits near a round ratio to the dollar, such as the euro near parity in 2022.</li>
+<li><b>Small patterns can hide.</b> How small a pattern the method can catch differs by currency and period. While exploring, patterns smaller than about 0.2 to 0.3 in every 100 amounts could be missed. So "no pattern detected" for the yen, pound or yuan does not mean there is none.</li>
+<li><b>Scope.</b> The test covers five currencies and on-chain amounts only. Trading inside an exchange happens off the chain and leaves no trace here.</li>
+</ul>
+
+<h2>What changed in our understanding, and what comes next</h2>
+<p>We expected the dollar to lead. The size of its lead went further than we thought: the dollar's excess was about 13 times the euro's in 2023 to 2026, and no yen, pound or yuan pattern was detected. While exploring a 1-in-100 sample, the euro first looked large. Much of that turned out to be a quirk of our method, which we corrected. A stricter version of the measure then put the recent euro within what chance would produce. On the untouched 99% of the data, with the rule fixed before we looked, the euro in 2023 to 2026 does stand out from its made-up rates, but faintly. The stricter version was not rerun there.</p>
+<p><b>What this study adds:</b> Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with made-up comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>Do round dollar amounts follow the dollar's exchange-rate swings, for example growing when the dollar strengthens?</li><li>How much of the dollar signature comes from payment services that convert dollar invoices into bitcoin?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>When you see claims about which money Bitcoin users count in, the chain offers one check. From 2020 to 2026, among the five currencies we tested, the round amounts it records were mostly dollar amounts. That says something about the unit amounts were set in, possibly by software, not about who holds bitcoin or where they live.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Does this mean most Bitcoin users are American?</h3><p>No. Round in dollars shows the unit an amount was set in. People everywhere use dollar-denominated apps and exchanges, and the chain doesn't show where anyone lives.</p></div>
+<div class="qa"><h3>Why only five currencies?</h3><p>While exploring a 1-in-100 sample we looked at 37 currencies. Many apparent signals came from exchange rates sitting near a round multiple of the dollar, such as the Mexican peso near 20 or the Swiss franc near 1. So dollar-round amounts also looked round in them. After correcting for that, the euro still looked strongest. A stricter check while exploring later put its recent pattern within what chance would produce. For the main test we fixed in advance the four most traded currencies after the dollar, as ranked by the <a href="https://www.bis.org/statistics/rpfx25_fx.htm">Bank for International Settlements</a>.</p></div>
+<div class="qa"><h3>Why is the yen missing?</h3><p>We looked specifically. No yen pattern was detected in any period or size under our checks. Our uncertainty range for the yen reaches 0.09 in every 100 amounts. That is not an upper limit on yen use, because small or differently shaped patterns can be missed. Trading inside an exchange happens off the chain and leaves no trace here. So this says nothing about how much bitcoin is bought with yen.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The test through November 30, 2026 is fixed. Any later rerun with newer data is reported separately as a dated update, and a changed verdict would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every transaction from block 610,000 to 979,414 outside our 1-in-100 discovery sample (1,005,929,363 transactions in the range; 10,059,755 sample transactions excluded; 995,869,608 read), outputs of at least 1,000 sats that are not OP_RETURN; UTC days 2020-01-01 to 2026-11-30 (2,526 days, 83 months). Conversion at the daily USD close (<a href="https://bitview.space">Bitview</a>) and <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a> (last rate carried over weekends and holidays). Round amounts R = 1, 2, 2.5 or 5 times a power of ten (…, 10, 20, 25, 50, 100, …); near band ±1% of R and background bands 3–5% either side, both symmetric in log terms as implemented (for example R/1.05 to R/1.03 below); expected near count = background × usable width ratio, excluding the 1,000-sat floor and, for non-dollar currencies, zones within 5% of a round dollar amount (and multiples of 0.001 BTC are removed from their pool). Excess = Σ(near − expected) / eligible outputs; numerators are binned by the round amount's dollar value and denominators by each output's own dollar value (under $3k, $3k–10k, $10k–30k, $30k+), and every currency's denominator counts all eligible outputs. Three tests set in advance, one-sided, Holm at 5%, bootstrap resampling individual calendar months with replacement (10,000 draws; p adds one to numerator and denominator): H1 dollar excess under $10k = 2.72 percentage points (95% interval 2.57 to 2.88), H2 dollar minus the signed sum of euro, yen, pound and yuan = 2.48 percentage points (95% interval 2.27 to 2.68), H3 dollar under $3k minus $30k+ = 2.77 percentage points (95% interval 2.59 to 2.94); no draw at or below zero, so each p = 1/10,001. Outcome: confirmed. Secondary, descriptive (2,000 draws each): each currency by period (2020–22, 2023–26) and size against 16 matched-rate nulls, with a 0.1 percentage-point floor; the euro under $10k in 2023–26 meets it (0.19 points, 95% interval 0.12 to 0.27); no other cell does; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed: dollar-led, concentrated in small amounts.</b> All three tests set in advance passed, tested against a rule fixed before the confirmation data were examined. H2 compares the dollar with the signed sum of the other four (the pound's estimate is negative, which makes H2 easier to pass), so it is not four separate pairwise tests; the ordering of the five currencies is descriptive. H3 compares the smallest and largest size bins only, not a steady gradient.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Human economic behaviour · Study · 2020-01-01 to 2026-11-30 (2,526 days) · Blocks 610,000 to 979,414, discovery sample excluded</p>
+<ul class="notes">
+<li><b>Rule:</b> confirmed if H1, H2 and H3 all pass (Holm, 5%); confirmed, narrower if H1 and H2 pass; partial if only H1 passes; not confirmed if H1 fails.</li>
+<li><b>Overlap with an earlier study:</b> the dollar level (H1) repeats, with a refined estimator and all outputs rather than simple transactions, a measure published in <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> on the same chain, so it is a consistency check, not new evidence. New here: the comparison across currencies (H2), the size gradient (H3) and every non-dollar result.</li>
+<li><b>Freshness:</b> the tests cover data through November 30, 2026, and that result is fixed. Dated update, December 14, 2026: the protocol's freshness rerun, same frozen code and rules with only the end date moved to December 13, 2026 (2,539 days), gives H1 2.72, H2 2.47 and H3 2.76 points; each moved by less than 0.4% of its value, well inside the protocol's quarter, and all three tests still pass.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Output:</b> an amount created by a transaction, at least 1,000 sats, not a data (OP_RETURN) output. <b>Round amount:</b> 1, 2, 2.5 or 5 times a power of ten (…, 1, 2, 2.5, 5, 10, 20, …) in a currency, at the day's close and exchange rate. <b>Bands:</b> symmetric in log terms, as the frozen code implements the protocol's "within 1%" and "3–5%": near R/1.01 to 1.01R, background R/1.05 to R/1.03 and 1.03R to 1.05R, widths measured in log units. Literal percentage bands would move the outer edges by at most a quarter of a percent of R; a side-by-side recomputation needs per-output histograms that stay on our machine and was not run. <b>Excess:</b> outputs within 1% of a round amount minus the number expected from the bands 3–5% away (scaled by the usable widths), over all eligible outputs. <b>Size bins:</b> the numerator places each round amount by its dollar value; the denominator places each output by its own dollar value (a band can straddle a bin edge, so the two are close but not identical). Every currency's denominator counts all eligible outputs, including those set aside from its numerator. <b>Clean pool:</b> for non-dollar currencies, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside, and the bands are masked accordingly. <b>Matched-rate nulls:</b> each currency's own daily rate times 16 constants chosen so that no round number maps near another; they move exactly like the currency but carry no round-number meaning.</p>
+<h3>What we tested, before looking</h3>
+<p>The three tests, the estimator, the nulls, the 0.1 percentage-point floor for a secondary "signature", the bootstrap and the decision rule were fixed and timestamped before the confirmation data were read. The analysis ran once on December 11, 2026. The euro in 2020–22 was declared in advance as not interpretable, because on synthetic data with no euro pricing the method leaves up to 0.18 percentage points there.</p>
+<p><b>Protocol clarifications, recorded after the run</b> (the timestamped protocol is not edited; these notes sit beside it in the materials):</p>
+<ul>
+<li><b>Weekends (a deviation from the protocol's wording):</b> the protocol's limits line says "no weekend days", but its rule for analysis days (all four exchange rates present in the frozen rate file) admitted every day, because that file carries the last published rate over weekends and holidays. The run as executed includes all 2,526 days. A weekdays-only check is below: all three tests still pass, with H1 at 2.54 points.</li>
+<li><b>Bootstrap (a wording correction):</b> the protocol calls it "moving-block"; what the frozen code does, and what the protocol's parenthesis describes, is resampling individual calendar months with replacement, 10,000 draws for H1 to H3 (seed 20261211), with one added to the numerator and denominator of the p-value. Secondary cells use 2,000 draws, a number the protocol does not specify. A check with blocks of consecutive months is below.</li>
+</ul>
+<h3>Full results</h3>
+<div class="tbl on"><table><thead><tr><th>Test (set in advance)</th><th>Estimate, points</th><th>95% interval</th><th>One-sided p</th><th>Holm 5%</th></tr></thead><tbody><tr><td>H1: dollar excess under $10,000, above zero</td><td>2.72</td><td>2.57 to 2.88</td><td>0.0001</td><td>pass</td></tr><tr><td>H2: dollar excess minus the sum of euro, yen, pound and yuan, under $10,000</td><td>2.48</td><td>2.27 to 2.68</td><td>0.0001</td><td>pass</td></tr><tr><td>H3: dollar excess under $3,000 minus dollar excess from $30,000 up</td><td>2.77</td><td>2.59 to 2.94</td><td>0.0001</td><td>pass</td></tr></tbody></table></div>
+<h3>Each currency by period and size</h3>
+<div class="tbl on"><table><thead><tr><th>Currency</th><th>Period</th><th>Size</th><th>Excess, points</th><th>95% interval</th><th>Range of 16 placebos</th><th>Placebos as large</th><th>Reading</th></tr></thead><tbody><tr><td>Euro</td><td>2020–22</td><td>under $10,000</td><td>0.265</td><td>0.168 to 0.371</td><td>-0.070 to 0.058</td><td>0 of 16</td><td>not read (known estimator artefact, protocol)</td></tr><tr><td>Euro</td><td>2020–22</td><td>$10,000 and up</td><td>0.076</td><td>0.022 to 0.151</td><td>-0.031 to 0.014</td><td>0 of 16</td><td>not read (known estimator artefact, protocol)</td></tr><tr><td>Euro</td><td>2023–26</td><td>under $10,000</td><td>0.191</td><td>0.115 to 0.272</td><td>-0.115 to 0.060</td><td>0 of 16</td><td>signature</td></tr><tr><td>Euro</td><td>2023–26</td><td>$10,000 and up</td><td>0.099</td><td>0.026 to 0.177</td><td>-0.056 to 0.059</td><td>0 of 16</td><td>none detected (upper bound above floor)</td></tr><tr><td>Chinese yuan</td><td>2020–22</td><td>under $10,000</td><td>-0.078</td><td>-0.184 to 0.034</td><td>-0.176 to 0.151</td><td>12 of 16</td><td>none detected</td></tr><tr><td>Chinese yuan</td><td>2020–22</td><td>$10,000 and up</td><td>-0.009</td><td>-0.040 to 0.023</td><td>-0.062 to 0.041</td><td>7 of 16</td><td>none detected</td></tr><tr><td>Chinese yuan</td><td>2023–26</td><td>under $10,000</td><td>0.154</td><td>0.053 to 0.264</td><td>-0.262 to 0.394</td><td>3 of 16</td><td>none detected (upper bound above floor)</td></tr><tr><td>Chinese yuan</td><td>2023–26</td><td>$10,000 and up</td><td>-0.005</td><td>-0.048 to 0.037</td><td>-0.064 to 0.137</td><td>10 of 16</td><td>none detected</td></tr><tr><td>Japanese yen</td><td>2020–22</td><td>under $10,000</td><td>0.025</td><td>-0.029 to 0.078</td><td>-0.066 to 0.088</td><td>5 of 16</td><td>none detected</td></tr><tr><td>Japanese yen</td><td>2020–22</td><td>$10,000 and up</td><td>-0.017</td><td>-0.046 to 0.012</td><td>-0.055 to 0.028</td><td>11 of 16</td><td>none detected</td></tr><tr><td>Japanese yen</td><td>2023–26</td><td>under $10,000</td><td>-0.011</td><td>-0.101 to 0.094</td><td>-0.116 to 0.141</td><td>9 of 16</td><td>none detected</td></tr><tr><td>Japanese yen</td><td>2023–26</td><td>$10,000 and up</td><td>0.019</td><td>-0.036 to 0.083</td><td>-0.049 to 0.047</td><td>7 of 16</td><td>none detected</td></tr><tr><td>British pound</td><td>2020–22</td><td>under $10,000</td><td>0.051</td><td>-0.016 to 0.115</td><td>-0.062 to 0.135</td><td>4 of 16</td><td>none detected (upper bound above floor)</td></tr><tr><td>British pound</td><td>2020–22</td><td>$10,000 and up</td><td>0.015</td><td>-0.011 to 0.043</td><td>-0.048 to 0.028</td><td>6 of 16</td><td>none detected</td></tr><tr><td>British pound</td><td>2023–26</td><td>under $10,000</td><td>-0.095</td><td>-0.169 to -0.019</td><td>-0.078 to 0.177</td><td>16 of 16</td><td>none detected</td></tr><tr><td>British pound</td><td>2023–26</td><td>$10,000 and up</td><td>-0.026</td><td>-0.073 to 0.017</td><td>-0.033 to 0.047</td><td>14 of 16</td><td>none detected</td></tr><tr><td>US dollar</td><td>2020–22</td><td>under $10,000</td><td>2.960</td><td>–</td><td>–</td><td>–</td><td>reference</td></tr><tr><td>US dollar</td><td>2020–22</td><td>$10,000 and up</td><td>0.359</td><td>–</td><td>–</td><td>–</td><td>reference</td></tr><tr><td>US dollar</td><td>2023–26</td><td>under $10,000</td><td>2.568</td><td>–</td><td>–</td><td>–</td><td>reference</td></tr><tr><td>US dollar</td><td>2023–26</td><td>$10,000 and up</td><td>0.565</td><td>–</td><td>–</td><td>–</td><td>reference</td></tr></tbody></table></div>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>The euro in 2023–26:</b> it meets the signature rule under $10,000 (above zero, above all 16 nulls, above the floor). While exploring on the 1% sample, a stricter version of the measure (counting only round points with a clear background) had put it inside the placebo range, so we had expected it might not hold. On the full data it does, at about a thirteenth of the dollar's level. It is a descriptive secondary, not a confirmatory test, and the stricter version was not rerun on the confirmation data.</li>
+<li><b>The euro from $10,000 up, 2023–26:</b> 0.099 points, above all nulls but just under the 0.1-point floor, so not called a signature.</li>
+<li><b>The yuan, 2023–26, under $10,000:</b> 0.15 points; three of its 16 nulls are as large, so it is not distinguishable from placebos.</li>
+<li><b>Dollar by period:</b> under $10,000, 2.96% in 2020–22 and 2.57% in 2023–26; from $10,000 up, 0.36% and 0.57%.</li>
+<li><b>Bitcoin-round amounts that happen to be round in dollars</b> (exploratory): we scored each day by how many of 20 common bitcoin amounts (such as 0.01 or 0.05 BTC) fell on round dollar amounts at that day's close (rule and day list in the materials). On the 95 days with a positive score the dollar excess under $10,000 was 3.94%. Leaving those days out, it is 2.68% instead of 2.7%, and from $30,000 up it is −0.07% (95% interval −0.17 to 0.03) instead of 0.04%. This is consistent with the small dollar excess in large amounts coming from bitcoin-round amounts, but removing whole days does not prove it: those days may differ in other ways, and an output-level test needs the unpublished histograms.</li>
+<li><b>Several secondary cells:</b> fourteen currency, period and size cells were read. Beating all 16 placebos is not by itself a significance test, because the placebos are not guaranteed to behave like the real currency. The euro under $10,000 in 2023–26 meets all three parts of the rule; the euro from $10,000 up in the same years beat its placebos but missed the floor, so it is not a signature and we do not count it as support.</li>
+<li><b>Weekends</b> (exploratory, see the deviation above): on weekdays only (1,804 days) H1 is 2.54 points, H2 2.31 points and H3 2.58 points; on days with a newly published rate (1,772) H1 is 2.53 points. All three tests pass either way; the dollar excess is somewhat higher at weekends.</li>
+<li><b>Consecutive months</b> (exploratory): resampling blocks of 3 or 6 consecutive months widens the H1 interval to 2.47 to 3.01 points (6-month blocks); no draw reaches zero for any test.</li>
+<li><b>Bin counts:</b> the dollar's near-minus-expected count is 55.4 million in the smallest bin against about 1.7 million in the other three together; full counts and denominators are in the materials.</li>
+<li><b>Reproduction:</b> the published daily aggregates rebuild every table, chart and test result exactly. That checks the analysis, not the extraction from the blockchain, which ran on our node with the unpublished collector.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p><a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research (2020)</a> measured the decimal precision of bitcoin amounts in bitcoin units only. <a href="https://arxiv.org/abs/2107.05749">Möser and Narayanan</a> used round bitcoin amounts as a clue to which output is change, again in bitcoin units. <a href="https://arxiv.org/abs/2403.00523">Kappos and co-authors</a> used amounts round on a grid scaled to about a dollar as a clustering heuristic, without measuring how common dollar rounding is. A 2026 study of <a href="https://doi.org/10.1080/13504851.2026.2770819">round-dollar amounts in stablecoin transfers</a> measured dollar rounding on a dollar token, with no other currencies. Off the chain, <a href="https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE">Nershi (2025)</a> found trades on exchanges bunching just below 1,000-dollar, 1,000-euro and 100,000-yen screening thresholds, each in the exchange's own regulatory currency, so the currency was known from the venue. Our earlier study compared dollar and bitcoin rounding. We found no study that tests round amounts in several national currencies, at daily exchange rates, on Bitcoin outputs, with placebo currencies; our search was not exhaustive, so we do not claim to be first.</p>
+<p>Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with made-up comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on a 1-in-100 sample, with two outside AI review rounds and synthetic tests</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>Protocol P006 frozen and timestamped on Bitcoin before the confirmation data were read</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>Confirmation run on the untouched 99%, once, unchanged</td><td>Done (December 11, 2026): confirmed</td></tr>
+<tr><td>Rebuild of tables, charts and tests from the published daily aggregates (not of the extraction from the blockchain)</td><td>Done (December 11, 2026): exact</td></tr>
+<tr><td>Technical-artefact review</td><td>Done (December 11, 2026)</td></tr>
+<tr><td>AI red team</td><td>Done (December 11, 2026)</td></tr>
+<tr><td>Prior work read and compared</td><td>Done (December 11, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 11, 2026): methods and editorial, round 1, every finding answered</td></tr>
+<tr><td>Founder approval to publish</td><td>Done (December 14, 2026)</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data">daily aggregates</a>: for each day, currency or placebo, and size bin, the near and expected counts at round amounts and the number of eligible outputs. No transactions, amounts or addresses.</li>
+<li><b>Code (MIT):</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code">the frozen analysis script</a> (study006.py SHA-256 <code>2fec6e73…6aa7</code>) the rebuild script for every table and chart, and the exporter that wrote the daily aggregates and checked they reproduce the run (example paths replaced). The collector that reads our node is not published because it holds details of our machine; its SHA-256 is in the protocol manifest.</li>
+<li><b>Protocol:</b> P006 (SHA-256 <code>f6404f07…0d32</code>), frozen in the manifest of December 10, 2026 (SHA-256 <code>5b4e2a73…0cb3</code>), with its OpenTimestamps proof, in <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol">the protocol folder</a>.</li>
+<li><b>Exploratory checks:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#exploratory">the post-run checks above, with their script, the day list and results</a>; none can change the research outcome.</li>
+<li><b>Reviews:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Which currencies do Bitcoin amounts round to?: round-number signatures of five currencies in Bitcoin outputs, 2020 to 2026. Study, version 1.0. https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
