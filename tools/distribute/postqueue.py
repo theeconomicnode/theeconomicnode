@@ -19,6 +19,68 @@ VIDEO_TIME = dt.time(10, 0)         # videos and Shorts on later days
 DAILY_POST_TIME = dt.time(16, 0)    # the one supporting post a day (discovery, bank, fills), 4 PM New York
 
 
+# ---------- distribution-only media data (founder, Dec 19, 2026, release-process audit item 6) ----------
+# A study's social video slides ("video") and Shorts scripts ("shorts") live in distribution/media/<slug>.toml, outside
+# the signed study package, so a media fix is a post-only change that needs no re-signing. Editorial research fields stay
+# in the signed study.json. Older packages may still carry the two blocks in study.json: read as a fallback.
+MEDIA_DIR = os.path.join(ROOT, 'distribution', 'media')
+MEDIA_KEYS = ('video', 'shorts')
+
+def media_file(slug): return os.path.join(MEDIA_DIR, f'{slug}.toml')
+
+def with_media(st):
+    """study.json data with its video and shorts blocks from distribution/media/<slug>.toml when that file exists."""
+    f = media_file(st.get('slug', ''))
+    if not os.path.isfile(f): return st
+    try:
+        with open(f, 'rb') as fh: m = tomllib.load(fh)
+    except tomllib.TOMLDecodeError as e:
+        raise SystemExit(f'distribution/media/{st["slug"]}.toml: not valid TOML: {e}')
+    both = [k for k in MEDIA_KEYS if k in m and k in st]
+    if both:
+        raise SystemExit(f'{" and ".join(both)} defined both in distribution/media/{st["slug"]}.toml and in study.json: keep one')
+    out = dict(st)
+    out.update({k: m[k] for k in MEDIA_KEYS if k in m})
+    return out
+
+def _toml_val(v):
+    if isinstance(v, bool): return 'true' if v else 'false'
+    if isinstance(v, (int, float)): return str(v)
+    if isinstance(v, list): return '[' + ', '.join(_toml_val(x) for x in v) + ']'
+    return json.dumps(str(v), ensure_ascii=False)   # a JSON string is a valid TOML basic string
+
+def media_toml(slug, blocks):
+    """TOML text for distribution/media/<slug>.toml from {'video': {'slides': [...]}, 'shorts': [...]}."""
+    L = [f'# Distribution-only media data for studies/{slug}/ (outside the signed package; founder, Dec 19, 2026).',
+         '# Every caption and line must be word for word on the published page (package.py and shorts.py check it).', '']
+    v = blocks.get('video')
+    if v:
+        L += ['[video]'] + [f'{k} = {_toml_val(x)}' for k, x in v.items() if k != 'slides'] + ['']
+        for sl in v.get('slides') or []:
+            L += ['[[video.slides]]'] + [f'{k} = {_toml_val(x)}' for k, x in sl.items()] + ['']
+    for sh in blocks.get('shorts') or []:
+        L += ['[[shorts]]'] + [f'{k} = {_toml_val(x)}' for k, x in sh.items()] + ['']
+    return '\n'.join(L).rstrip('\n') + '\n'
+
+def move_media(study_dir):
+    """Moves study.json's video and shorts blocks into distribution/media/<slug>.toml (keeping study.json's own
+    formatting: one-space indent, a final newline). Returns the files written; the study must be re-signed after."""
+    p = os.path.join(study_dir, 'study.json')
+    with open(p, encoding='utf-8') as fh: raw = fh.read()
+    st = json.loads(raw)
+    blocks = {k: st[k] for k in MEDIA_KEYS if k in st}
+    if not blocks: return []
+    f = media_file(st['slug'])
+    if os.path.isfile(f): raise SystemExit(f'{f} already exists: merge the study.json blocks into it by hand')
+    os.makedirs(MEDIA_DIR, exist_ok=True)
+    with open(f, 'w', encoding='utf-8') as fh: fh.write(media_toml(st['slug'], blocks))
+    with open(f, 'rb') as fh:
+        if {k: v for k, v in tomllib.load(fh).items()} != blocks: raise SystemExit(f'{f}: round trip differs; not moved')
+    indent = 1 if raw.startswith('{\n "') else 2
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps({k: v for k, v in st.items() if k not in MEDIA_KEYS}, indent=indent, ensure_ascii=False) + '\n')
+    return [f, p]
+
 def ny(day, t):
     """A New York wall-clock time on `day`, as an aware UTC datetime."""
     return dt.datetime.combine(day, t, NY).astimezone(dt.timezone.utc)

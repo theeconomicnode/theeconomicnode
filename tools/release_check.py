@@ -111,6 +111,8 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      the pull request that publishes the study (never earlier: the slug would show an unpublished finding).
  31. Release preflight (founder, Dec 19, 2026): until a study's launch is packaged, `package.py --preflight` passes
      (editorial fields on the page, content bank rules and standards stamp, estimated narrated-video length, Shorts).
+ 32. Media data (founder, Dec 19, 2026): an upcoming study keeps its video slides and Shorts scripts in
+     distribution/media/<slug>.toml, outside the signed package (WARN while study.json still has them).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -824,6 +826,11 @@ def main(d):
     if _bank.upcoming(os.path.basename(os.path.normpath(d))):
         pf = _package.preflight(d)
         out('FAIL' if pf else 'PASS', 'release preflight' + (': ' + '; '.join(pf[:6]) + (f' (+{len(pf) - 6} more)' if len(pf) > 6 else '') if pf else ': posts, video and Shorts can be packaged as they stand'))
+        # 32. Media data outside the signed package (founder, Dec 19, 2026, audit item 6)
+        mk = [k for k in ('video', 'shorts') if k in meta]
+        out('WARN' if mk else 'PASS', 'media data outside the signed package' + (
+            f': study.json still has {" and ".join(mk)}; run python3 tools/distribute/package.py studies/<slug> --move-media, then re-sign'
+            if mk else ': video slides and Shorts live in distribution/media/'))
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
