@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
+ "post_sha256": "2a83b1a3b93dd5b175f7d5c1dd5f7392f3ff1b84f5660a8c400fe585928b73bd",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "48443f60949efb032ee7dc760c62574a503a5a1e97849ca890022b15a24cffc9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0433,
+ "usage": {
+  "prompt_tokens": 19114,
+  "completion_tokens": 4847,
+  "total_tokens": 23961,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4041,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the opening presents the 94.7% figure without clearly limiting it to transactions where change could be guessed. There are also clarity and presentation issues.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Transactions ... sent the guessed change ... 94.7% of the time” reads as a share of all the described transactions. The figure applies only where a round amount allowed the change to be guessed. Part 3 gives that qualification, but the opening figure needs its population.",
+   "fix": "Write: “Among transactions paying only from the original kind of address, with exactly two separate amounts and where we could guess the change, 94.7% of the guessed change went to the same kind of address.” Retain the dates."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Back to it” could mean back to the very same address. The study measures whether change went to the same kind of address, not the same address.",
+   "fix": "Replace “back to it” with “to an address of the same original kind.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, parts 1 and 2 image alt text",
+   "problem": "The alt text gives results for “2017” and “2026” without explaining that those years are partial. The second chart also has an unexplained “2026*”.",
+   "fix": "State in both descriptions that 2017 covers January to September and 2026 covers January to November."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The long opening sentence introduces both addresses and change in parentheses, making the finding hard to follow.",
+   "fix": "Split the opening into short paragraphs: “Bitcoin's original addresses start with a 1.” Then introduce the finding and explain change as “the leftover returned to the payer.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread gives the two findings but does not explain the economic tension: the old format persisted in these transactions after a cheaper format became available.",
+   "fix": "Add: “In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2",
+   "problem": "Both parts include image alt text, indicating chart attachments, but X posts are text only under the house rule.",
+   "fix": "Remove the chart attachments and their alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered charts retain their source, full date ranges and meaningful captions: only their alt text was supplied."
+ ],
+ "responses": {}
+}
