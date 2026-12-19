@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "c70cc40586d2bfa4f0573634030dbbb1eefa43405930af1f7783eb4a454b2ad6",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0467,
+ "usage": {
+  "prompt_tokens": 22166,
+  "completion_tokens": 4906,
+  "total_tokens": 27072,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3920,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Not ready for publication. The opening and chart need clearer population limits, and the address comparison needs a plain-language definition.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The standalone opening presents the 2.3-times comparison as applying to Bitcoin \"transactions\" generally. The material exclusions appear only in part 3.",
+   "fix": "In part 1, restrict the finding to confirmed transactions outside the 1-in-100 sample and transactions flagged by the approximate rule for data such as images."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "\"Older vs newer address type on quiet days: 1.99 times\" does not identify the transaction shape measured. The ratio is not for transactions of every shape; the comparison reverses for transactions combining many coins into one.",
+   "fix": "Identify both address comparisons as transactions spending one coin and creating one or two, in the alt text and chart caption."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "\"The oldest common type of address\" uses a Bitcoin term without explaining what an address is.",
+   "fix": "Explain at first use that each coin sits at an address of a particular type."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "\"Typical rate not far above its recent average\" leaves the comparison period and the distinction from a fee-spike day imprecise.",
+   "fix": "Say that quiet days had a typical rate less than 1.5 times its average over the previous 30 days; fee-spike days had a rate at least 3 times that average."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "\"At least ten times the typical rate, by a minimum gap\" does not say what the minimum gap is or what it is measured against.",
+   "fix": "Say the rate was at least 10 times the day's typical rate and at least 10 sats per unit of space above it."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "The post says \"the bar rises when fees are more spread out\" but does not say that a wider spread can lower the measured share. This matters to the quiet-versus-spike comparison.",
+   "fix": "Add that a wider range raises the cutoff and can lower the measured share; a common-cutoff sensitivity was not run."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The rising-fee-day ratio is shown as \"0.87 times (0.68 to 1.16)\" without explaining that its range includes no difference.",
+   "fix": "Add that the data are compatible with equal rates on rising-fee days, not evidence that the rates were equal."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the comparisons but does not explain why the pattern is interesting.",
+   "fix": "Add: \"A fee that does not follow the market looks ordinary when space is dear. It looks far above typical when space is cheap.\""
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached chart itself retains its source, date range and full caption; only its alt text is supplied."
+ ],
+ "responses": {}
+}
