@@ -70,7 +70,6 @@ Founder message `cmsg_011BnJ5tAnfuVfuTHmDrERt72BMFKvbyBNa3Lr1cCRqNyx` (project t
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
 - Weekly freshness check of published studies against newer data (never edits the site): `python3 tools/freshness/check.py --research <research checkout>`; tests: `python3 -m unittest tools/freshness/test_freshness.py`
-- Site-wide search (founder, Dec 19, 2026; page `/search/`, script `static/search.js`, index `search-index.json` written by `build.py` from the finished English pages; translated pages are not searched yet): `python3 tools/site_search.py dist` writes it, `python3 tools/site_search.py check dist` verifies it (also run by `build.py --check`); test: `python3 -m unittest tools/test_site_search.py`. A new kind of page that should be found is added to `include()` in `tools/site_search.py`.
 - Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
 - Release preflight of a study before its launch (no compute; founder, Dec 19, 2026): `python3 tools/distribute/package.py --preflight studies/<slug>`; restamp a content bank after re-reading it against changed writing rules: `python3 tools/distribute/bank.py stamp distribution/bank/<slug>.toml`
