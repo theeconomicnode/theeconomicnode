@@ -33,7 +33,7 @@ def one_line(text):
 def paper(code, base, s, sj):
     num = str(s['id'])
     kind = 'Study'
-    abstract = one_line(sj.get('short_answer') or s.get('summary'))
+    abstract = one_line(sj.get('finding_sentence') or sj.get('short_answer') or s.get('summary'))   # stands alone (WRITING-STANDARD.md)
     if sj.get('does_not_show'):
         abstract += ' What this does not show: ' + one_line(sj['does_not_show'])
     note = f'{kind}, version {s.get("version") or "1.0"}.' + (f' DOI: {s["doi"]}.' if s.get('doi') else '') \

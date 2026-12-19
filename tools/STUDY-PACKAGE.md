@@ -104,8 +104,8 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 |---|---|
 | id, slug, title | study number, URL name, title |
 | version, date | e.g. "1.0", ISO date of this version |
-| question, short_answer | the research question and the one-sentence answer |
-| search_title | Google's title, at most 60 characters, no brand: the reader's search question in plain words plus the one technical term people type, no filler word at the end, no promotional or overclaiming words, never broader than the finding (SEARCH-METADATA.md operating rules; release check 22) |
+| question, short_answer | the research question, and the short answer: the study's abstract, reused by Zenodo, dataset cards and the corpus, so two or three plain sentences that stand alone, never a bare "Yes," or "Mostly ..." (WRITING-STANDARD.md section 3; `tools/standalone_check.py`) |
+| search_title | Google's title, at most 60 characters, no brand: the reader's search question in plain words plus the one technical term people type (explained in plain words in search_description, WRITING-STANDARD.md section 3), no filler word at the end, no promotional or overclaiming words, never broader than the finding (SEARCH-METADATA.md operating rules; release check 22) |
 | search_description | 70-160 characters for search results and share cards: question or finding, key qualification, scope; no method wording (SEARCH-METADATA.md; release check 22) |
 | finding_type | confirmed · confirmed-narrower · null · inconclusive |
 | outcome | the protocol's outcome class, verbatim |
@@ -150,7 +150,7 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 | counterargument | optional but expected: the strongest alternative explanation, as the article's main text states it, word for word on the page |
 | next_questions | optional: one or two genuine open questions the study raises, word for word on the page ("What comes next"). Become the "question that remains" post, and the research catalogue's openQuestions, which article idea generation reads |
 | shorts | optional: [{angle: finding or limits, lines: [sentences word for word on the page]}] to replace the default lines of a narrated Short (tools/media/shorts.py) |
-| charts | list of {file (in outputs/), figure (the id of the `<figure>` the chart is drawn in on the page), caption (a sentence from the page), alt (alt text, 40 to 1,000 characters)}. Every image chart here (and key_chart, which also takes `figure`) is reusable: build.py puts an "Embed this chart" control directly under its figure (copy embed code, copy image URL, download SVG, data and attribution) and a box in the central "Embed this chart" section. The release check fails a reusable chart without `figure` or whose figure is not on the page. `tools/distribute/package.py` turns the first three into chart cards and the video |
+| charts | list of {file (in outputs/), figure (the id of the `<figure>` the chart is drawn in on the page), caption (a sentence from the page, written to stand alone beside the chart in the gallery, chartbook and embeds: subject named, about 25 words, no method; WRITING-STANDARD.md section 3b), alt (alt text, 40 to 1,000 characters)}. Every image chart here (and key_chart, which also takes `figure`) is reusable: build.py puts an "Embed this chart" control directly under its figure (copy embed code, copy image URL, download SVG, data and attribution) and a box in the central "Embed this chart" section. The release check fails a reusable chart without `figure` or whose figure is not on the page. `tools/distribute/package.py` turns the first three into chart cards and the video |
 
 ## Originality standard (founder decision, December 12, 2026)
 

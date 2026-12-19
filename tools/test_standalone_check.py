@@ -33,6 +33,39 @@ class Standalone(unittest.TestCase):
         self.assertTrue(w)
 
 
+class Dec19Audit(unittest.TestCase):
+    """False positives and misses found by the December 19, 2026 audit of the checks."""
+    def warns(self, field, text, **kw):
+        return [m for l, m in sc.check_text(field, text, **kw) if l == 'WARN']
+
+    def test_named_noun_phrase_and_same_sentence_action_pass(self):
+        self.assertFalse(fails('title', "The gap between big and small bitcoin coins narrowed"))
+        self.assertFalse(fails('title', "The same bitcoin amounts kept coming back"))
+        self.assertTrue(self.warns('title', "The same bitcoin amounts kept coming back"))
+        self.assertFalse(fails('finding_sentence', "Miners could slow blocks to ease the reset, but in 2009-2026 we found no sign they did so."))
+
+    def test_review_findings(self):
+        self.assertFalse(fails('finding_sentence', "No pool, in 2009-2026, held back blocks."))
+        self.assertTrue(fails('finding_sentence', "Up to the 2024 halving, one large pool did it every week."))
+
+    def test_short_answer_bare_answer(self):
+        self.assertTrue(fails('short_answer', "Yes, strongly: when blocks came 10% slower, fee rates were 36% higher."))
+        self.assertTrue(fails('short_answer', "Small coins, yes: they were spent more often."))
+        self.assertTrue(fails('short_answer', "Mostly the US dollar. Under $10,000, about 2.7 in 100 amounts were round."))
+        self.assertFalse(fails('short_answer', "Yes, strongly: fee rates were higher.", strict_short=False))
+        self.assertFalse(fails('short_answer', "From 2016 to 2024, when Bitcoin blocks came 10% slower, the typical fee rate was about 36% higher."))
+
+    def test_present_tense_rule_warns(self):
+        self.assertTrue(self.warns('title', "When fees rise, Bitcoin clean-ups get smaller"))
+        self.assertFalse(self.warns('title', "When fees rose, Bitcoin clean-ups got smaller"))
+        self.assertFalse(self.warns('title', "Do Bitcoin users consolidate less when fees are high?".replace('users', 'coins')))
+
+    def test_private_names_and_people_warn(self):
+        self.assertTrue(self.warns('finding_sentence', "In 2015-2018, extra spending at six blocks had shrunk to a seventh on our main measure."))
+        self.assertTrue(self.warns('reader_question', "When Bitcoin fees rise, do people tidy up their coins less often?"))
+        self.assertFalse(self.warns('finding_sentence', "In 2016-2024, fee rates were 36% higher when Bitcoin blocks came 10% slower."))
+
+
 class Charts(unittest.TestCase):
     SVG = ('<svg viewBox="0 0 600 428"><text font-size="22">%s</text><text font-size="14">%s</text><text font-size="13">Periods 16-485. Source: The Economic Node.</text></svg>')
 
