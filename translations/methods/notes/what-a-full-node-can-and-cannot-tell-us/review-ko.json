@@ -1,0 +1,47 @@
+{
+ "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "lang": "ko",
+ "translation_sha256": "a3b630d450b814ec8d15f55c8951845cb224bd32aeb5fcd09cefa1b2d2121b07",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34705,
+ "tokens_in": 8535,
+ "tokens_out": 3864,
+ "cost_usd": 0.0279,
+ "usage": {
+  "prompt_tokens": 8535,
+  "completion_tokens": 3864,
+  "total_tokens": 12399,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3569,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation adds a single-source restriction to how the studies label claims, which the English does not state.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“중 하나입니다” tells readers that each claim rests on exactly one of the listed evidence types. The English lists the types used to label claims without saying they are mutually exclusive.",
+   "fix": "우리 연구는 중요한 주장마다 그 근거를 표시합니다. 근거 유형은 <b>노드 데이터</b>, <b>대리 지표</b>, <b>외부 데이터셋</b>입니다(<a href=\"/methods/\">우리 방법이 작동하는 방식</a>). 글은 대리 지표나 외부 결과를 직접 관찰한 것처럼 제시하지 않습니다."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 35: In “the machine it runs on,” the English does not make clear whether “it” refers to the full node or the data extraction process. The Korean chooses the full node."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, nuance wording; '중 하나입니다' follows the English list of evidence types; the single-source reading is the reviewer's interpretation and not a factual error."
+ }
+}

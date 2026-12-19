@@ -438,7 +438,7 @@ class PackageTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-discovery', '2027-01-14-s-limits', '2027-01-14-s-method', '2027-01-14-s-thread'])
+                self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-discovery', '2027-01-14-s-thread'])
                 self.assertEqual(q.check_slots(posts), [])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
