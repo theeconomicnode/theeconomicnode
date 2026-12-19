@@ -93,8 +93,8 @@ ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;ma
 .kind-note p{margin:0}
 .pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
 .pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
-.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
-.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+.pubmeta dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0;min-width:0;overflow-wrap:anywhere}
 @media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
 /* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
    last centred (tablet); one per row (phone). */
@@ -121,6 +121,10 @@ ul.register .muted{font-size:14px;margin-left:6px}ul.register .rsum{margin:6px 0
    only by the accent colour. Five links fit one row at 390px. */
 .site nav a.nav-sub{color:var(--acc)}
 @media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}
+/* Mobile audit (Dec 19, 2026): header links never break inside ("Start / here" at 360px). */
+.site nav{flex-wrap:wrap;row-gap:2px}.site nav a{white-space:nowrap}
+@media (max-width:374px){.site nav{gap:6px;font-size:14px}}
+@media (max-width:350px){.site nav{gap:4px;font-size:13px}}@media (max-width:330px){.site nav{gap:3px;font-size:12px}}
 /* Homepage: the featured study shows its key chart; a compact list of the next most recent studies follows. */
 .status.latest h2.head{font:600 19px/1.35 var(--serif);margin:4px 0 10px}.status.latest h2.head a{text-decoration:none}
 .status.latest h2.head a:hover{text-decoration:underline}
@@ -137,7 +141,7 @@ a.card.linked .go{margin-top:8px;color:var(--acc);font-weight:550}
 .topic-note{font-size:var(--t-small);background:var(--soft);padding:8px 12px;border-radius:8px}
 /* Phones: long identifiers wrap instead of widening the page; small controls get a usable tap height. */
 code,kbd,samp{overflow-wrap:anywhere}
-main a{overflow-wrap:break-word}
+main a,main h2,main h3{overflow-wrap:break-word}
 .fcols li a{display:inline-block;padding:3px 0}
 nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:var(--t-small);line-height:1.9;color:var(--ink3)}nav.sections b{font-weight:550;color:var(--ink2);margin-right:4px}nav.sections a{text-decoration:none}
 
@@ -390,3 +394,6 @@ main.wide{max-width:1100px}
 
 .xcard{margin:28px 0;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-family:var(--sans)}
 .xcard h2{font:600 1.05rem/1.3 var(--sans);margin:0 0 4px}.xcard p{margin:0 0 8px;font-size:var(--t-small);color:var(--ink2)}.xcard a.xgo{font-weight:600}
+
+/* Mobile audit (Dec 19, 2026): a soft shadow at the edge of a table that still has columns to scroll to. */
+.tblwrap,.data-set .tblwrap{background:linear-gradient(to right,var(--bg) 30%,transparent),linear-gradient(to left,var(--bg) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent),radial-gradient(farthest-side at 100% 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
