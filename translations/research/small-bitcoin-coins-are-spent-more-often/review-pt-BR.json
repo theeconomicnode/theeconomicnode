@@ -1,0 +1,94 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "pt-BR",
+ "translation_sha256": "246355eaffa02433f9bc2377ee334f974cd2b70f593d352cd112aff69e72acc1",
+ "source_sha256": "2fa30d1ee1ac82cdb2ba9d192e6cc086fbb13e75d99c88ef3ca85aa4538ec0d2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 144215,
+ "tokens_in": 37835,
+ "tokens_out": 7951,
+ "cost_usd": 0.0776,
+ "usage": {
+  "prompt_tokens": 37835,
+  "completion_tokens": 7951,
+  "total_tokens": 45786,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6833,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify what the spending percentages measure, which version of the analysis produced each result, and what the study says about holding time and reproducibility.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Quanto é efeito da idade” drops “just older coins.” The unresolved question is how much of the overall slowdown is explained by the coins getting older alone, not how much age matters in general.",
+   "fix": "O bitcoin como um todo é gasto menos; ainda não se sabe quanto dessa queda se deve apenas ao envelhecimento das moedas."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Dois terços desse valor” can point back to the total value of the 2016–17 stock. The two-thirds figure is relative to the stock in 2023–25, not the earlier stock.",
+   "fix": "<b>O bitcoin como um todo é gasto menos:</b> a parcela do valor das moedas existentes gasta a cada ano caiu de cerca da totalidade em 2016–17 para cerca de dois terços em 2023–25."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“No valor de um décimo dessas moedas” and “no valor de 40% delas” can be read as the value of a subset selected by coin count. The example takes both fractions of the coins’ total bitcoin value.",
+   "fix": "Por exemplo, se durante o trimestre for gasto bitcoin equivalente a um décimo do valor total dessas moedas, a taxa anual é 0,4. Nesse ritmo, seria gasto em um ano o equivalente a 40% do valor total dessas moedas."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“352.633 bitcoins que já não existiam, mais do que todo o bitcoin já criado” makes it sound as if the 352.633 BTC alone exceeded total issuance. The English has the same attachment ambiguity, but the technical summary establishes that it was the inflated stock totals that exceeded issuance.",
+   "fix": "Moedas já gastas em 2009 nunca tinham sido retiradas dos totais iniciais. Por isso, todos os totais a partir de 2010 incluíam 352.633 bitcoins que já não existiam e superavam a quantidade total de bitcoin criada até então."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 190,
+   "problem": "“21% do seu valor” can refer to the older outputs’ own value. Both 21% and 39% refer to the value of the entire existing stock.",
+   "fix": "Saídas com quatro anos ou mais detinham 21% do valor do estoque existente em 2016 e 39% em 2025."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 193,
+   "problem": "“Datar as saídas pelo início da sua faixa [...] em vez de exatamente nos inícios de trimestre, mudou [...] de 0,74 [...] para 0,54” reads as if adopting the approximation produced 0.54. The English syntax also points in that direction, but the results table establishes the opposite: 0.74 came from the approximation, and 0.54 from the corrected data.",
+   "fix": "A parcela atribuível ao envelhecimento passou de 0,74 (sustentada) com a datação pelo início da faixa de 1.000 blocos para 0,54 (em aberto) com os dados obtidos por cortes exatos nos inícios de trimestre: a leitura econômica do resultado em valor depende dessa escolha de medição."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 317,
+   "problem": "“O tempo que uma pessoa a guardou” makes the limitation about how long someone held that particular coin. The English distinguishes the age of an output from how long a person held bitcoin.",
+   "fix": "A idade de uma moeda não é uma medida de quanto tempo uma pessoa manteve bitcoin."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 322,
+   "problem": "“Cada resultado é reconstruído byte a byte” can describe how the reconstruction proceeds. The English says the reconstructed output is identical to the original, byte for byte.",
+   "fix": "E a reconstrução reproduz cada resultado de forma idêntica, byte por byte."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied segments allow comparison of the chart text and alt text, but not verification of how the labels appear in the rendered images or of the contents of linked files and archives."
+ ],
+ "responses": {}
+}
