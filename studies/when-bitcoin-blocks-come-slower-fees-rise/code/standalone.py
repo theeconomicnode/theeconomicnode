@@ -62,7 +62,7 @@ def restate(svg, title, subtitle, note):
     fsz = _attr(f_els[0].group(0), 'font-size'); f0 = _attr(f_els[0].group(0), 'y'); f_last = _attr(f_els[-1].group(0), 'y')
     fill_f = re.search(r'fill="([^"]*)"', f_els[0].group(0)).group(1)
     avail = W - 2 * x
-    tl, sl, nl = wrap(title, int(avail / 12.6)), wrap(subtitle, int(avail / (ssz * 0.52))), wrap(note, int(avail / (fsz * 0.52)))
+    tl, sl, nl = wrap(title, int(avail / 13.2)), wrap(subtitle, int(avail / (ssz * 0.57))), wrap(note, int(avail / (fsz * 0.58)))
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;')
     head = ''.join(f'<text x="{x:g}" y="{ty + 27 * i:g}" font-family="{font}" font-size="22" font-weight="650" fill="{fill_t}">{esc(l)}</text>\n' for i, l in enumerate(tl))
     ny0 = ty + 27 * (len(tl) - 1) + (sy0 - ty)
@@ -79,16 +79,21 @@ def restate(svg, title, subtitle, note):
     return out
 
 
-# What each chart says inside the image (founder, December 19, 2026). Text only; no number, mark or colour changes.
-SPEC = {'supply.svg': ('The number of bitcoin blocks per day drifts from one two-week period to the next', 'Blocks per day in each two-week Bitcoin difficulty period, 2016–2024', "Dashed line: the 144 blocks a day the rules aim for. Blocks and fee rates, not people. A difficulty period is the roughly two-week stretch between Bitcoin's mining-difficulty resets; a fee rate is what a transaction pays per unit of block space. Source: The Economic Node."),
- 'scatter.svg': ('When bitcoin blocks came faster, the median fee rate was lower, 2016–2024', 'Change from one two-week difficulty period to the next, 241 pairs of periods: change in blocks per day (across) against change in the median fee rate (up)', "Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge. Blocks and fee rates, not people. A difficulty period is the roughly two-week stretch between Bitcoin's mining-difficulty resets; a fee rate is what a transaction pays per unit of block space. Source: The Economic Node."),
- 'ends.svg': ('In 2016–2024, the cheapest bitcoin fee rates moved most when block supply changed', '% change in fee rate for 1% more blocks per day, with 95% interval, for the cheapest tenth, the middle and the dearest tenth of fee rates', "Blocks and fee rates, not people. A difficulty period is the roughly two-week stretch between Bitcoin's mining-difficulty resets; a fee rate is what a transaction pays per unit of block space. Source: The Economic Node."),
- 'open.svg': ('Whether fuller blocks or concentrated mining change the fee response was not settled', 'Change in the fee response to block supply, as a share of the usual response, 95% interval, for fuller blocks and for low and high mining concentration', "Left of zero: a stronger fee response. Right: a weaker one. The shaded band is too small to matter (±25%). Blocks and fee rates, not people. A difficulty period is the roughly two-week stretch between Bitcoin's mining-difficulty resets; a fee rate is what a transaction pays per unit of block space. Source: The Economic Node.")}
+# What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
+# short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
+# file: (title, subtitle, note, [(label as drawn, plain label)])
+SPEC = {'supply.svg': ("Bitcoin's blocks per day drift from one fortnight to the next", 'Blocks per day in each two-week period, 2016–2024', "Dashed line: the 144 blocks a day Bitcoin's rules aim for. Source: theeconomicnode.com", []),
+ 'scatter.svg': ('When bitcoin blocks came faster, fees were lower', 'Change in blocks per day (across) and in the typical fee rate (up), between two-week periods, 2016–2024', 'Each dot is one pair of periods; 3 beyond the edges are drawn at the edge. Source: theeconomicnode.com', []),
+ 'ends.svg': ('The cheapest bitcoin fees moved most when blocks sped up', '% change in fee rate for 1% more blocks per day, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', []),
+ 'open.svg': ('Fuller blocks, mining concentration: effect on bitcoin fees not settled', 'Change in how strongly fees respond, as a share of the usual response, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', [])}
 
 
 def apply(out):
     import os
-    for name, (t, sub, note) in SPEC.items():
+    for name, (t, sub, note, labels) in SPEC.items():
         p = os.path.join(out, name)
         svg = open(p, encoding='utf-8').read()
+        for old, new in labels:
+            if old not in svg: raise SystemExit(f'{name}: label not found: {old}')
+            svg = svg.replace(old, new)
         open(p, 'w', encoding='utf-8').write(restate(svg, t, sub, note))

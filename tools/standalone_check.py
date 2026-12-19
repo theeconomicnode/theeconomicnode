@@ -93,6 +93,19 @@ def chart_texts(svg):
     return title, sub, ts
 
 
+def chart_footer(svg):
+    """The note under the chart: the run of consecutive <text> lines at the same x that contains the Source line."""
+    key = lambda a: tuple(m.group(1) if m else None for m in (re.search(r'\b%s="([^"]+)"' % k, a) for k in ('x', 'font-size')))
+    items = [(key(a), t) for a, t in re.findall(r'<text([^>]*)>([^<]+)</text>', svg)]
+    src = [i for i, (_, t) in enumerate(items) if re.search(r'\bsource\b', t, re.I)]
+    if not src:
+        return ''
+    i = j = src[-1]
+    while i > 0 and items[i - 1][0] == items[j][0]: i -= 1
+    while j + 1 < len(items) and items[j + 1][0] == items[src[-1]][0]: j += 1
+    return ' '.join(t for _, t in items[i:j + 1])
+
+
 def check_chart(svg, name='chart'):
     """A chart must stand alone: people embed it, copy it and see it in the chart gallery with no article around it
     (founder, December 19, 2026). Returns [(level, message)]; the caller raises WARN to FAIL for new studies."""
@@ -108,6 +121,11 @@ def check_chart(svg, name='chart'):
         out.append(('FAIL', f'{name}: nothing in the chart says it is about Bitcoin; put the subject in the subtitle or scope line'))
     if UNDEFINED_TITLE.search(title):
         out.append(('FAIL', f'{name}: the title "{title}" refers to something only the article explains ("{UNDEFINED_TITLE.search(title).group(0)}"); name the thing'))
+    note = ' '.join(t for t in ts if re.search(r'\bsource\b', t, re.I))
+    foot = chart_footer(svg)
+    for what, text, cap in (('title', title, 80), ('subtitle', sub, 120), ('note', foot or note, 170)):
+        if len(text) > cap:
+            out.append(('FAIL', f'{name}: the {what} is {len(text)} characters (limit {cap}); keep chart text minimal, the article carries the detail'))
     clipped = [t for t in ts if len(t) * 6.0 > width - 48]
     if clipped:
         out.append(('FAIL', f'{name}: this line may be cut off at the chart edge: "{clipped[0][:60]}..."; wrap it'))

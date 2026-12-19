@@ -163,28 +163,11 @@ def era_rows(r):
     return [(ERA_SHORT[k], v['H2_mean_s'], v['periods']) for k, v in r['by_era'].items()]
 
 
-# Each chart says, inside the image, what it finds, what it measures, for which sample, and what its terms mean
-# (founder, December 19, 2026: a chart is embedded and shared with no article around it). Text only; no number changes.
-STANDALONE = {
-    'thresholds.svg': ('No sign that Bitcoin miners made the next difficulty reset easier',
-                       'Each estimate as a share of the smallest effect we set in advance as worth reporting (100% = an effect that matters). Lines are 95% intervals.',
-                       'Bitcoin difficulty periods 16 to 485 (Dec 30, 2009 to Dec 12, 2026). Slower last day: blocks on a period\'s final day came slower than the period\'s trend. Last timestamp pushed: the final block\'s recorded time was later than expected. Confirmation: the half of the periods used for the test set in advance; exploration half: the other half, examined afterwards. Source: The Economic Node.'),
-    'phase.svg': ('Bitcoin blocks did not slow meaningfully before a difficulty reset',
-                  'How much slower (above 0) or faster each day of a two-week Bitcoin difficulty period came than the period\'s own trend',
-                  'Average of 235 periods (the confirmation half, every other period from period 16 to 485, Dec 30, 2009 to Dec 12, 2026). The dashed 5% line is the smallest slowdown we set in advance as worth reporting. Source: The Economic Node.'),
-    'eras.svg': ('In every era, Bitcoin\'s last block time was pushed far less than 600 seconds',
-                 'Average forward shift of the last block\'s recorded time in each two-week Bitcoin difficulty period, in seconds, by era',
-                 'Confirmation half of the periods. Era averages are descriptive, not tested. 600 seconds, the normal time between two blocks, is the smallest push we set in advance as worth reporting. Source: The Economic Node.'),
-}
-
-
 def restate_charts(out):
+    # Each chart says, inside the image, what it finds and measures (December 19, 2026); text only, no number changes.
     sys.path.insert(0, HERE)
     import standalone
-    for name, (t, sub, note) in STANDALONE.items():
-        p = os.path.join(out, name)
-        svg = open(p, encoding='utf-8').read()
-        open(p, 'w', encoding='utf-8').write(standalone.restate(svg, t, sub, note))
+    standalone.apply(out)
 
 
 def main(out):
