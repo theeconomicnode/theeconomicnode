@@ -183,6 +183,14 @@ class Zenodo(unittest.TestCase):
         self.assertIn('arXiv:2605.21316. https://doi.org/10.48550/arXiv.2605.21316', m['references'][1])
         self.assertIn('not peer review', m['notes'])
 
+    def test_description_and_abstract_lead_with_the_finding(self):
+        # Founder, Dec 19, 2026: from FINDING_LED_FROM the deposit and citation lead with the standalone finding sentence
+        sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.')
+        self.assertIn('<p>Small on-chain amounts were round in dollars', json.loads(zenodo_meta.zenodo(sj))['description'])
+        self.assertIn('abstract: "Small on-chain amounts were round in dollars', zenodo_meta.cff(sj))
+        old = dict(sj, date='2026-12-11')   # earlier studies keep their signed metadata until their next version
+        self.assertIn('<p>Mostly dollars for small amounts.</p>', json.loads(zenodo_meta.zenodo(old))['description'])
+
     def test_related_entries_name_studies(self):
         # study.json related holds {"study": id, "relation": ...} entries; an earlier study of ours with a DOI is referenced
         reg = {'studies': [{'id': 8, 'slug': 'fees', 'date': '2026-12-11', 'doi': '10.5281/zenodo.8'},

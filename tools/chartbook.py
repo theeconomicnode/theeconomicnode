@@ -83,8 +83,11 @@ def version_at(root, slug, cutoff, current):
 
 def edition_ids(now=None):
     """[(id, issue day, cut-off day)] for every edition issued on or before today, newest first.
-    December 2026 is a live edition: it takes in each study's key chart as it publishes, to the end of the month.
-    Every later month's edition is issued on the 1st of the month after it and covers that whole month."""
+    The rule (founder, Dec 19, 2026): an edition is final only once its month has ended, and every edition holds the key
+    chart of every study published on or before its cut-off, so no published study is ever left out of the newest
+    edition except one published in the current month (from January 2027), which joins its month's edition on the 1st
+    of the next month. December 2026, the first edition, was issued mid-month (Dec 16) and is live: it takes in each
+    study's key chart as it publishes, to the end of the month. test_chartbook checks the rule day by day."""
     now = now or today()
     out = []
     if now >= FIRST[1]:

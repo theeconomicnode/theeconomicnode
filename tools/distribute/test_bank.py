@@ -60,7 +60,13 @@ class BankTests(unittest.TestCase):
         import datetime as dt
         utc = dt.timezone.utc
         self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 9, 50, tzinfo=utc)), dt.date(2026, 12, 12))
-        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 13, 0, tzinfo=utc)), dt.date(2026, 12, 13))
+        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 19, 0, tzinfo=utc)), dt.date(2026, 12, 13))   # 2 PM New York
+
+    def test_post_times_follow_new_york_across_daylight_saving(self):
+        import datetime as dt, postqueue as q
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 13), q.LAUNCH_TIME), '2027-03-13T14:45:00Z')   # EST
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 15), q.LAUNCH_TIME), '2027-03-15T13:45:00Z')   # EDT from Mar 14
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 15), q.DAILY_POST_TIME), '2027-03-15T20:00:00Z')
 
     def test_numbers_ignores_small_counting_digits(self):
         self.assertEqual(B.numbers('3 checks found 10.9% in 2025'), ['10.9%', '2025'])
