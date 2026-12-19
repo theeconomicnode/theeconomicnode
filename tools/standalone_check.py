@@ -15,7 +15,12 @@ FAIL (blocks): a reused text that opens with a pronoun or demonstrative that poi
 title that states a rise, fall or cause as a present-tense general rule ("When blocks come slower, fees rise"), unless
 study.json says "causal_design": true.
 WARN: a finding sentence with no number or period in it (missing scope).
-CHARTS (same file): each chart must carry a finding title, a subtitle, a source line, the subject (Bitcoin) and no cut-off text, and its title must not point at the article ("the bar", "both tests"). Studies dated from Dec 19, 2026 fail; older ones warn until their next version.
+CHARTS (same file): each shared chart must carry a title, a subtitle, a source line, the subject (Bitcoin) and no cut-off text, and its title must not point at the article ("the bar", "both tests"). Studies dated from Dec 19, 2026 fail; older ones warn until their next version.
+Every chart, shared or page-only (study.json chart "page_only": true, WRITING-STANDARD.md section 3b): one typeface (Inter) and no
+text past the chart's edges, judged from each text's position and anchor. Shared charts also warn on study shorthand anywhere in
+the chart ("set in advance", "main test", "Population B"; "the bar" fails), on more than two ranges written into labels as
+"(a to b)" (draw them instead), and on "points" or "pts" with no "percentage" to say what kind of points. A page-only chart can't
+be the key chart.
 """
 import json, os, re, sys
 
@@ -121,6 +126,80 @@ def chart_footer(svg):
     return ' '.join(t for _, t in items[i:j + 1])
 
 
+# Study shorthand: words that only make sense inside the study (WRITING-STANDARD.md section 3b). "the bar" fails because the
+# rule names it; the rest warn, because a few have plain uses.
+BAR = re.compile(r"\bthe bar\b", re.I)
+SHORTHAND = re.compile(r"\b(?:set in advance|preset|the test|tested measure|main test|main measure|main comparison|second comparison|"
+                       r"other half of (?:the )?data|population [a-z]\b|baseline years?|pooled|held[- ]out|break point|own trend|added trend)", re.I)
+WRITTEN_RANGE = re.compile(r"\(\s*[−+-]?[\d.,]+\s*(?:%|s|pts?|×)?\s*(?:to|–)\s*[−+-]?[\d.,]+")
+BARE_POINTS = re.compile(r"\b(?:points|pts)\b", re.I)
+
+
+def _width(text, size, bold=False):
+    """Rough rendered width of a line of Inter: within about 10% of what a browser draws for the charts in studies/."""
+    w = 0.0
+    for ch in text:
+        w += (0.3 if ch in "il.,:;'|!’ ()[]ftjrI" else 0.45 if ch == '1' else 0.85 if ch in 'mwMW%' else
+              0.64 if ch.isupper() or ch.isdigit() or ch in '+−-–×$#?' else 0.27 if ch == ' ' else 0.55)
+    return w * size * (1.06 if bold else 1)
+
+
+def _geometry(svg):
+    """(x_min, x_max, font-family, text) of every line of text (a <text>, or each of its <tspan> lines), its x shifted by any
+    translate() of the groups around it. None when the file is not well-formed XML (a browser then shows nothing or
+    falls back to defaults)."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(svg)
+    except ET.ParseError:
+        return None
+    out = []
+
+    def num(v, d):
+        try:
+            return float(str(v).split()[0])
+        except (TypeError, ValueError, IndexError):
+            return d
+
+    def walk(el, dx, fam, anchor, size, weight):
+        m = re.match(r'\s*translate\(\s*([-\d.]+)', el.get('transform') or '')
+        dx += float(m.group(1)) if m else 0
+        fam, anchor = el.get('font-family') or fam, el.get('text-anchor') or anchor
+        size, weight = num(el.get('font-size'), size), el.get('font-weight') or weight
+        if el.tag.split('}')[-1] == 'text':
+            spans = [c for c in el if c.tag.split('}')[-1] == 'tspan']
+            lines = [(num(c.get('x'), num(el.get('x'), 0)), num(c.get('font-size'), size), ''.join(c.itertext()).strip()) for c in spans] \
+                or [(num(el.get('x'), 0), size, ''.join(el.itertext()).strip())]
+            for x, fs, t in lines:
+                if not t:
+                    continue
+                w = _width(t, fs, str(weight).isdigit() and int(weight) >= 600)
+                x0 = x + dx - (w if anchor == 'end' else w / 2 if anchor == 'middle' else 0)
+                out.append((x0, x0 + w, fam, t))
+            return
+        for ch in el:
+            walk(ch, dx, fam, anchor, size, weight)
+    walk(root, 0.0, root.get('font-family'), 'start', 16.0, '400')
+    return out
+
+
+def check_mechanics(svg, name='chart'):
+    """Checks that apply to every chart, shared or page-only: one typeface, nothing drawn past the edges."""
+    out = []
+    m = re.search(r'viewBox="0 0 ([\d.]+)', svg)
+    width = float(m.group(1)) if m else 600
+    geo = _geometry(svg)
+    if geo is None:
+        return [('FAIL', f'{name}: the SVG is not well-formed XML, so browsers may drop or misdraw parts of it')]
+    odd = sorted({t for _, _, f, t in geo if not (f or '').startswith('Inter')})
+    if odd:
+        out.append(('FAIL', f'{name}: text not set in Inter (the house typeface): "{odd[0][:40]}"'))
+    edge = [t for x0, x1, _, t in geo if x0 < 0 or x1 > width]
+    if edge:
+        out.append(('FAIL', f'{name}: "{edge[0][:40]}" runs past the chart edge; move or shorten it'))
+    return out
+
+
 def check_chart(svg, name='chart'):
     """A chart must stand alone: people embed it, copy it and see it in the chart gallery with no article around it
     (founder, December 19, 2026). Returns [(level, message)]; the caller raises WARN to FAIL for new studies."""
@@ -144,6 +223,17 @@ def check_chart(svg, name='chart'):
     clipped = [t for t in ts if len(t) * 6.0 > width - 48]
     if clipped:
         out.append(('FAIL', f'{name}: this line may be cut off at the chart edge: "{clipped[0][:60]}..."; wrap it'))
+    allt = ' '.join(ts)
+    if BAR.search(allt):
+        out.append(('FAIL', f'{name}: "the bar" is study shorthand; say what the line means ("the smallest change that would matter")'))
+    sh = sorted({m.group(0).lower() for m in SHORTHAND.finditer(allt)})
+    if sh:
+        out.append(('WARN', f'{name}: study shorthand in the chart ({", ".join(sh)}); say it plainly, or mark the chart page_only'))
+    rng = [t for t in ts if WRITTEN_RANGE.search(t)]
+    if len(rng) > 2:
+        out.append(('WARN', f'{name}: {len(rng)} labels write out a range ("{rng[0][:40]}"); draw ranges, do not write them'))
+    if BARE_POINTS.search(allt) and not re.search(r'percentage', allt, re.I):
+        out.append(('WARN', f'{name}: "points" with no unit; say "percentage points" once'))
     return out
 
 
@@ -155,11 +245,19 @@ def check_charts(d):
         return []
     new = str(sj.get('date') or '') >= CHART_FROM
     out = []
+    kc = (sj.get('key_chart') or {}).get('file')
     for c in sj.get('charts', []) or []:
         p = os.path.join(d, 'outputs', c.get('file', ''))
         if not os.path.exists(p) or not p.endswith('.svg'):
             continue
-        for lvl, msg in check_chart(open(p, encoding='utf-8').read(), c['file']):
+        svg = open(p, encoding='utf-8').read()
+        for lvl, msg in check_mechanics(svg, c['file']):
+            out.append((lvl if new else 'WARN', msg))
+        if c.get('page_only'):
+            if c['file'] == kc:
+                out.append(('FAIL', f'{c["file"]}: a page-only chart cannot be the key chart; pick the clearest shared chart'))
+            continue
+        for lvl, msg in check_chart(svg, c['file']):
             out.append((lvl if new else 'WARN', msg))
         cap = c.get('caption') or ''
         if cap and OPENER.match(cap):

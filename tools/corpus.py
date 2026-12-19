@@ -66,7 +66,7 @@ def study_record(root, site, reg, s):
         'code': url + 'code/rebuild.py' if os.path.isfile(os.path.join(root, 'studies', s['slug'], 'code', 'rebuild.py')) else None,
         'reviews': [url + 'reviews/' + f for f in _files(root, s['slug'], 'reviews', '.md')],
         'charts': [{'url': f'{url}outputs/{c["file"]}', 'caption': c.get('caption'), 'alt': c.get('alt')}
-                   for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
+                   for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in shared_charts(sj)
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
         'reusePackage': url + 'press.md',
         'facts': f'{b}/data/{s["slug"]}/facts.json',
@@ -265,13 +265,20 @@ COPY_SCRIPT = ('<script>document.querySelectorAll("[data-copytext]").forEach(b=>
                'if(t&&t.tagName==="DETAILS"){t.open=true;}};addEventListener("hashchange",op);op();</script>')
 
 
+def shared_charts(sj):
+    """The study's charts that leave the page (embeds, chart pages and gallery, cards, posts, video, corpus): every chart
+    in study.json "charts" except those marked "page_only": true, which show how a finding was checked and stay beside
+    the paragraph that explains them (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b)."""
+    return [c for c in sj.get('charts') or [] if not c.get('page_only')]
+
+
 def embed_charts(sj):
-    """The study's reusable charts: every chart in study.json "charts" (and key_chart) whose file is an image in
-    outputs/. Each one gets its own embed files, an "Embed this chart" link under its figure (study.json chart
-    "figure": the id of its <figure> on the page) and a box in the "Embed this chart" section at the end."""
+    """The study's reusable charts: every shared chart in study.json "charts" (and key_chart) whose file is an image in
+    outputs/. Each one gets its own embed files and an "Embed this chart" link under its figure (study.json chart
+    "figure": the id of its <figure> on the page). Page-only charts get neither."""
     out, seen = [], set()
     key = sj.get('key_chart') or {}
-    charts = list(sj.get('charts') or [])
+    charts = shared_charts(sj)
     if key.get('file') and key['file'] not in {c.get('file') for c in charts}:
         charts.insert(0, key)
     for c in charts:

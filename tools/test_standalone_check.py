@@ -49,5 +49,48 @@ class Charts(unittest.TestCase):
         self.assertTrue(any('cut off' in m for l, m in sc.check_chart(svg)))
 
 
+    def test_text_past_edge_and_other_typeface_fail(self):
+        F = 'font-family="Inter, system-ui, sans-serif"'
+        ok = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><text x="560" y="10" text-anchor="middle" {F} font-size="13">+50%</text></svg>'
+        past = ok.replace('+50%', '+200%').replace('x="560"', 'x="580"')
+        serif = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><text x="100" y="10" font-size="13">0.2%</text></svg>'
+        broken = ok.replace('text-anchor', 'text\u2212anchor')
+        self.assertEqual(sc.check_mechanics(ok), [])
+        self.assertTrue(any('edge' in m for l, m in sc.check_mechanics(past)))
+        self.assertTrue(any('Inter' in m for l, m in sc.check_mechanics(serif)))
+        self.assertTrue(any('XML' in m for l, m in sc.check_mechanics(broken)))
+
+    def test_tspan_lines_are_measured_one_by_one(self):
+        F = 'font-family="Inter, system-ui, sans-serif"'
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><text x="16" y="30" {F} font-size="22">'
+               '<tspan x="16">Repeated bitcoin amounts stay fixed</tspan><tspan x="16" dy="27">in bitcoin less often than before</tspan></text></svg>')
+        self.assertEqual(sc.check_mechanics(svg), [])
+
+    def test_shorthand_ranges_and_points_in_labels(self):
+        svg = ('<svg viewBox="0 0 600 428"><text font-size="22">Bitcoin clean-ups got smaller</text><text font-size="14">Change per doubling of fees</text>'
+               '<text font-size="13">2015-19: -2.8% (-6.3% to +1.6%)</text><text font-size="13">2020-22: -0.4% (-2.5% to +1.7%)</text>'
+               '<text font-size="13">2023-26: -1.3% (-4.6% to +2.2%)</text><text font-size="13">dashed: the bar set in advance, in points</text>'
+               '<text font-size="13">Bitcoin. Source: The Economic Node.</text></svg>')
+        r = sc.check_chart(svg)
+        self.assertTrue(any(l == 'FAIL' and 'the bar' in m for l, m in r))
+        self.assertTrue(any('set in advance' in m for l, m in r))
+        self.assertTrue(any('write out a range' in m for l, m in r))
+        self.assertTrue(any('percentage points' in m for l, m in r))
+
+
+class PageOnly(unittest.TestCase):
+    def test_page_only_chart_skips_standalone_text_but_cannot_be_key(self):
+        import json, tempfile
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'outputs'))
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="Inter, system-ui, sans-serif"><text x="16" y="30" font-size="22">Main test vs the bar</text></svg>'
+        open(os.path.join(d, 'outputs', 'm.svg'), 'w').write(svg)
+        sj = {'date': '2026-12-20', 'charts': [{'file': 'm.svg', 'page_only': True, 'caption': 'Bitcoin fee check', 'alt': 'Bitcoin fee check chart'}]}
+        json.dump(sj, open(os.path.join(d, 'study.json'), 'w'))
+        self.assertEqual(sc.check_charts(d), [])
+        sj['key_chart'] = {'file': 'm.svg'}
+        json.dump(sj, open(os.path.join(d, 'study.json'), 'w'))
+        self.assertTrue(any('key chart' in m for l, m in sc.check_charts(d)))
+
+
 if __name__ == '__main__':
     unittest.main()
