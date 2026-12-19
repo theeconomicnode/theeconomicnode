@@ -1,67 +1,73 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "445485e6206415771078252ae295993b9a2cb6f725ff42c19a467a198f9c092d",
+ "post_sha256": "15ad337bea93ebec48c88bd45a28943f04732f16acf6a279d47a3842b7d3603e",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
+ "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0307,
+ "reviewed_with": 1,
+ "cost_usd": 0.0467,
  "usage": {
-  "prompt_tokens": 24424,
-  "completion_tokens": 7391,
-  "total_tokens": 31815,
+  "prompt_tokens": 24287,
+  "completion_tokens": 4475,
+  "total_tokens": 28762,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cache_write_tokens": 4497,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4069,
+   "reasoning_tokens": 3690,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker: the text gives the measured population, periods and approved estimate. The second part could usefully explain what counts as a spend and how narrowly the result passed, rather than repeating the starting-population caveat.",
+ "verdict": "Do not publish yet. The opening expands the measured population and presents a narrowly supported result without its material qualification; the second thread part also needs to stand alone.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“Were spent more often” accurately describes the measured contrast, but the only caveat repeats which coins were counted. The study says the small-coin result passed its test narrowly and was not firmly established.",
-   "fix": "Keep the population in part 1 and use part 2 to say, “The small-coin result passed the test we set, but narrowly.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins under 0.01 BTC” includes coins below 1,000 sats, which the study excluded. The opening also does not say that the comparison covers only coins existing at the start of each three-month period.",
+   "fix": "Say the comparison covers coins “from 1,000 sats to under 0.01 BTC” that “exist at the start of each three-month period.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“One extra spend” counts coin movement, not necessarily an extra payment. The current caveat does not make that distinction.",
-   "fix": "Add “Moves between one owner's own wallets count as spending.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, part 1 image alt",
+   "problem": "“Small pieces of bitcoin are moving more” and “Small coins are spent more often” present the finding without the source’s material qualification: it passed the test only narrowly and is not firmly established. A different way of calculating the range would leave the test unresolved.",
+   "fix": "Add: “This passed the test we set, but only narrowly; it is not firmly established.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” uses the former headline and an imprecise version label. The supplied study citation and study.json identify the current version as 2.3.",
-   "fix": "Use “Small coins move more, while bitcoin as a whole moves less, version 2.3” in the card's source line and alt text."
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Moves between one owner's own bitcoin wallets count as spending here” and “coins created within each three-month window are left out” give caveats without identifying the finding or what the coins are left out of. A newcomer cannot follow this part on its own.",
+   "fix": "Rewrite: “Small bitcoin pieces of 1,000 sats to under 0.01 BTC moved more in 2023–25 than same-age pieces in 2013–16; the result passed its test only narrowly. Moves include transfers between one owner's wallets. The study counted only pieces existing at the start of each three-month period.”"
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X",
+   "problem": "The post does not disclose that the test thresholds were set after rough estimates had been seen. This was not a blind test, which matters when interpreting the narrowly supported result.",
+   "fix": "For human approval, consider adding: “We chose that bar after we had seen rough estimates, so this was not a blind prediction.”"
+  },
+  {
+   "id": "F5",
    "severity": "minor",
    "rule": 5,
-   "where": "Bluesky and Nostr, part 1 discovery card as described in the alt text",
-   "problem": "The large-type “1 in 5 or 6” can look like the share of coins spent, rather than a comparison with the earlier spending rate. The smaller text explains it correctly.",
-   "fix": "Label the large figure “About one extra spend a year for every five or six coins”."
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The source line gives the older title and “v2”; the supplied page’s citation and study.json identify the current study as version 2.3 under “Small bitcoin coins move more; bitcoin overall moves less.”",
+   "fix": "Update the card’s source line and its alt text to the current title and version 2.3."
   }
  ],
- "could_not_verify": [
-  "Whether the discovery card itself displays all the qualifications and source details described in its alt text."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

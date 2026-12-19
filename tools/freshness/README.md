@@ -54,6 +54,8 @@ It writes nothing into the site. The refreshed numbers stay in the report.
 | `outcomes` | Outcome classes that must not change |
 | `export`, `export_args` | Optional, for `--apply` only: writes the aggregate CSVs the study's latest-data figures use. Default arguments `--dir {DIR} --results {RESULTS} --end-day {END_DAY} --out {LATEST}` |
 
+A new study must have this block before release (release check 12, Dec 18, 2026). When its frozen code cannot rerun on the weekly refresh yet, add `"freshness_pending": {"reason": "...", "needs": "..."}` instead: the release check then warns, and the daily audit shows the reason until the block arrives. Studies published or booked by Dec 18, 2026 get their block at their next version.
+
 Check it on the study before publication: `python3 tools/freshness/check.py --research ../research studies/<slug>`.
 
 ## Limits

@@ -1,0 +1,216 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "一项发现要多大才算重要？"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "为什么仅有统计证据支持效应存在还不够：我们的研究如何在查看数据之前，确定有意义的最小效应，并明确检验能够检出什么。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月14日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "一项发现要多大才算重要？"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "面对数亿笔交易，两组之间几乎任何差异都是“统计显著”的。这说明数据很难与完全没有差异的情况相容。它并不说明这个差异是否大到足以改变人们应当如何理解比特币。因此，在运行检验之前，我们的每个方案现在都会再固定两个数字：有意义的最小效应，以及检验能够发现的最小效应。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "真实不等于重要"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "统计检验问的是：在检验的各项假设下，数据中观察到的模式是否难以与某个指定的零假设相容。面对数亿笔交易，即使非常小的差异也可能在统计上被检测出来。很多时候，我们的数据根本不是样本。当一项研究统计链上的每一枚币时，并不存在一个更大的、从中抽样的总体：2015 年与 2025 年之间的差异，就是差异本身。"
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "这就把问题的重点从“效应存在吗？”转为“效应是否大到有实际意义？”。仅有统计证据支持效应存在还不够。它必须实质性地增进我们的理解，或实质性地明确我们的理解还有哪些空白（<a href=\"/methods/\">我们的方法如何运作</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "事先固定的两个数字"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "自2026年12月11日起，每个冻结的方案都会在查看确认数据之前说明："
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>有经济意义的最小效应。</b>低于这个大小，无论统计强度如何，结果都不会改变读者应当如何描述这一行为。它根据问题来选择，而不是根据数据。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>检验的检测能力。</b>这一设计对每项受检指标能够揭示什么。检测能力取决于设计和受检指标，所以要逐项检验分别说明，用合适的方式表达（一个区间、一个界限，或已经看到的效应大小），而不是作为一个可在各研究之间比较的统一门槛。如果检验无法检出预先设定的最小有经济意义的效应，那么没有检出效应就不能被解读为效应不存在的证据。"
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "事先确定这两个数字和事先确定检验，理由是一样的（<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么为所用的检验加盖时间戳</a>）：一旦答案可见，就太容易认定我们碰巧找到的效应恰好就是重要的那个大小。在那个日期之前冻结的方案，包括 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 的方案，都没有说明这两个数字。"
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "一个实例：币的大小与周转"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "我们的研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [金额较大的币周转更快，但差距已经缩小] 问的是：存放在不同大小的币中的比特币被花费得有多快，以及这一花费速度在三个时期（2014–19、2020–22 和 2023–25 年）之间是否发生了变化。它的分时期检验将有经济意义的效应门槛设为<b>2 倍</b>，这一门槛既适用于不同金额档的币之间的周转比值，也适用于这一比值在不同时期之间的变化。方案用一行字说明了理由：更小的差异不会改变读者应当如何描述按币大小划分的行为。"
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "它的两个结果展示了这个门槛如何起作用："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>明显高于门槛。</b>最大与最小币档之间的拟合周转比值，在 2014–19 年、2020–22 年和 2023–25 年分别约为 54、38 和 6.5。检验以区间下端为准，判断拟合周转比值最高的时期，其比值是否至少为最低时期的 2 倍。最高时期的比值是最低时期的 8.3 倍，区间为 5.9 至 11.3 倍。即使是它的下端也远高于 2，所以“差距已经缩小”是一个有意义的结果，而不只是一个可检测的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>略低于门槛。</b>第二个检验问的是：去掉最大的那些币（创建时为 10,000 BTC 或以上的币），是否会使 2020–22 年 100+ BTC 币的周转至少减半。它最多只降低了 47.2%。这是一个很大的效应，也很接近门槛，但门槛是 50%，因此报告为：周转至少减半的说法未得到该检验的支持。差一点达标的结果，事后也绝不会按达标处理。"
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "检测能力：当“什么也没发现”意味着“无法判断”"
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "第二个数字防范的是另一种错误：因为检验太弱看不到某种东西，就说它不存在。我们的规则是：如果检验无法发现一个重要的效应，无效结果就报告为“无法判断”，绝不报告为“没有效应”。"
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "不同的设计，检测能力的运作方式也不同，方案会说明适用哪一种："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>总体计数。</b>该研究统计每一枚币。它的区间来自对月份的重抽样，描述的是一个数字在多大程度上取决于特定的月份，而不是抽样带来的不确定性。方案指出，探索中观察到的效应（不同金额档之间的周转比值，范围从约 8 到超过 100）远高于 2 倍的门槛。因此，假如检验未得到肯定结果，这样的结果本来也会提供有用信息。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>界限。</b>有些数量只能在一定范围内知道。在该研究中，金额最大的那些币的存量只能确定上下界，无法确定确切数值，所以它的检验依据这些界限来判定，而“受界限所限无法判定”事先就作为可能的结果写进了方案。落在界限之间的结果报告为未决，而不是被强行给出结论。"
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "没有自动的取舍线"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "这些数字用于引导解读；它们本身并不决定一项研究发布或被否决。在最终决定时，一位人类编辑分别判断三个问题：结果在统计上是否可靠？它是否大到在经济上有意义？它是否改变了已有的认识？通过其中一项，绝不意味着通过了其他各项。一个严谨、测量良好但小到无关紧要的结果，只要被描述为小，仍然可能值得发布。“信息量不足以发布”同样是一个正当的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "本说明不涉及的内容"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "本说明解释如何评判效应的大小。它不解释每项研究如何选择自己的具体门槛；每个方案都会以自己的方式给出自己的理由，并可与该研究的材料一起阅读。门槛是事先作出的判断，而不是普遍常数，读者完全可以合理地偏好另一个门槛。由于数据和代码都已公开，任何人都可以采用自己的门槛。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 方法层面的解释，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [一项发现要多大才算重要？]. 方法说明. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}
