@@ -1,63 +1,102 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "pt-BR",
- "translation_sha256": "352d377bf528ba37ef6a58d08e4effe7af61d12d13651d18365e985593ee11e3",
- "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
+ "translation_sha256": "5ad6ba5d5ba39edff98f664061458386bf84aa249a4413758af27ec7476f6b14",
+ "source_sha256": "63c7c5064a2f656def96db5688eb75285047fedcc5d2f90f7365682b4a84faef",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 133093,
- "tokens_in": 35786,
- "tokens_out": 6925,
- "cost_usd": 0.0704,
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 145735,
+ "tokens_in": 38791,
+ "tokens_out": 7808,
+ "cost_usd": 0.0778,
  "usage": {
-  "prompt_tokens": 35786,
-  "completion_tokens": 6925,
-  "total_tokens": 42711,
+  "prompt_tokens": 38791,
+  "completion_tokens": 7808,
+  "total_tokens": 46599,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2546,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6410,
+   "reasoning_tokens": 6594,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the start of the sustained dollar lead from earlier leads and clarify two limits on what the output data can establish.",
+ "verdict": "Publicável como tradução identificada somente após as correções abaixo. Elas esclarecem o que foi contado, a que se referem algumas porcentagens e o que o estudo afirma sobre seus resultados e suas revisões.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 72,
-   "problem": "“Não permitem identificar esses protocolos” resolves the ambiguous English “can't identify them” as a limitation on identifying protocols. That can leave readers thinking the data identify token outputs but cannot tell which protocol produced them. The heading and the sensitivity check point to the limitation on identifying which outputs are token outputs.",
-   "fix": "O momento desses aumentos é compatível com a atividade de protocolos de tokens, mas estes dados não permitem identificar quais saídas são de tokens."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Cada valor que suas transações já pagaram” sugere que o registro contém apenas valores pagos. O inglês se refere a todos os valores que saem das transações e distingue pagamentos, troco e transferências entre carteiras da mesma pessoa.",
+   "fix": "O registro público do Bitcoin guarda cada valor que saiu de uma transação, seja um pagamento, um troco ou uma transferência entre carteiras da mesma pessoa."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“Os dólares lideram pela primeira vez em 2025” reads as an absolute first, but the same sentence reports a dollar lead on calm days in 2020–22. Segment 241 resolves the ambiguity in “first lead”: 2025 is the start of the sustained lead under the pre-set rule.",
-   "fix": "Pela regra fixada de antemão, a liderança duradoura dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos;"
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Variou entre 1,7% e 5,1% ao ano” pode ser lido como uma taxa anual. Os extremos são as porcentagens observadas nos diferentes anos, não uma taxa anual de variação.",
+   "fix": "A parcela anual de valores redondos em dólares ficou entre 1,7% e 5,1% e foi, em média, um pouco maior do que em 2015–19."
   },
   {
    "id": "F3",
    "severity": "major",
+   "segment": 12,
+   "problem": "“Onde estão os valores pequenos” soa como uma pergunta sobre a localização dos valores. O título inglês anuncia um panorama dos resultados de 2025.",
+   "fix": "<b>Panorama dos valores pequenos em 2025:</b>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Máxima e mínima diárias da Kraken XBTUSD” não deixa clara a relação entre a fonte e o par negociado: XBTUSD é o par cujas máximas e mínimas foram obtidas na Kraken.",
+   "fix": "Máxima e mínima diárias do par XBTUSD na <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 131,
+   "problem": "“Sem resposta” pode indicar que ninguém respondeu ao achado. “Unresolved” é o status da interpretação: a questão permanece em aberto.",
+   "fix": "<b>Em aberto</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
    "segment": 155,
-   "problem": "“Observações independentes de pessoas ou pagamentos” can be read as observations that do not depend on people or payments. The limitation is statistical: outputs do not provide independent observations about people or payments.",
-   "fix": "Milhões de saídas tornam as contagens precisas, mas essas saídas não fornecem observações estatisticamente independentes sobre pessoas ou pagamentos."
+   "problem": "“Não muda [...] a ordem das medidas” pode se referir à ordem em que as medidas são apresentadas. O inglês diz que a correção não muda a posição relativa das parcelas comparadas.",
+   "fix": "Usar a razão exata reduz a parcela em dólares de cada ano em cerca de 0,1 ponto percentual (2025: de 3,94% para 3,82%) e não altera o resultado de nenhum teste nem muda qual parcela fica à frente nas comparações."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 264,
+   "problem": "“A parcela escrita até o último satoshi” não identifica com clareza o que as porcentagens de 40%, 70% e 60,1% medem: a parcela de saídas cujos valores foram expressos com precisão de um satoshi.",
+   "fix": "A parcela de saídas com valores expressos com precisão de um satoshi subiu de cerca de 40% em 2012 para mais de 70% nos anos recentes (60,1% no conjunto de todos os anos)"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 273,
+   "problem": "“Uma equipe vermelha [...] e duas rodadas [...] foram respondidas” faz da equipe e das rodadas o objeto da resposta. A informação da trilha de auditoria é que os autores responderam a todos os achados dessas revisões.",
+   "fix": "Respondemos aos achados de uma equipe vermelha (red team) de IA e de duas rodadas de revisão externa por IA (revisão por IA, não revisão por pares); cada achado e nossa respectiva resposta estão na pasta de revisões."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 354,
+   "problem": "“Cada fonte lida agora também diz” atribui às próprias fontes anteriores uma comparação com este estudo. No contexto do registro de revisões, a comparação foi acrescentada à apresentação de cada fonte neste estudo.",
+   "fix": "Para cada fonte lida, o estudo agora também explica como seu resultado se relaciona com o trabalho citado (verificação de publicação 29, mostrada no índice de pesquisa)."
   }
  ],
  "could_not_verify": [
-  "In segment 289, the supplied text does not establish whether “challenger and edit” names review roles, stages, or internal labels."
+  "Segmento 100: o material não permite determinar se o texto do link é o título oficial da página citada, caso em que o glossário exige manter o título em inglês e acrescentar a tradução entre colchetes.",
+  "Segmento 290: o material não esclarece se “challenger” designa um agente, uma função ou uma etapa da revisão."
  ],
- "responses": {
-  "F1": "rejected: raised and declined in earlier rounds; the English \"can't identify them\" follows \"token protocols\", and the heading already says these are outputs we cannot tell apart.",
-  "F2": "rejected: the review has asked both to add and to remove \"duradoura\" across rounds; we follow the English \"Dollars first lead in 2025\" literally, and the crossover rule is defined in the methods section.",
-  "F3": "rejected: unchanged segment accepted in earlier rounds; in context (\"milhões de saídas tornam as contagens precisas\") the statistical meaning is clear."
- }
+ "responses": {}
 }

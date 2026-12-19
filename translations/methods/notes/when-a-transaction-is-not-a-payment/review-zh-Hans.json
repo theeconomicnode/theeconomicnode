@@ -1,87 +1,55 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "zh-Hans",
- "translation_sha256": "6b591ebd2e2ba4ce812ee2010c46bc53672c71a9974aebdb47b674e922961acc",
- "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
+ "translation_sha256": "dbac23203ba163f2ebadd1fce04329232c3c1952d3e1c7ef9f60bc100334906e",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
  "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25958,
- "tokens_in": 6579,
- "tokens_out": 4195,
- "cost_usd": 0.0276,
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33919,
+ "tokens_in": 8383,
+ "tokens_out": 4709,
+ "cost_usd": 0.0319,
  "usage": {
-  "prompt_tokens": 6579,
-  "completion_tokens": 4195,
-  "total_tokens": 10774,
+  "prompt_tokens": 8383,
+  "completion_tokens": 4709,
+  "total_tokens": 13092,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3363,
+   "reasoning_tokens": 4358,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between recorded amounts and spendable outputs, make clear what grouping by transaction shape does, and state the methodological limitations without implying more than the English does.",
+ "verdict": "Only after the fixes below. The translation should make clear that the study uses a single table tabulated by day and that grouping transactions by shape does not establish which real-world activities each group contains.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 9,
-   "problem": "“一笔被锁定在某个花费条件……之下的比特币” drops the explicit term “金额” from the definition of an output and makes it sound as though the output is the bitcoin itself rather than an amount subject to a spending condition.",
-   "fix": "每个输出都是一笔受特定花费条件约束的比特币金额，通常需要相应的密钥才能花费。"
+   "segment": 17,
+   "problem": "“该研究的每日表格” can read as a table issued each day. The English refers to one published table with data tabulated by day, which the note then aggregates by year.",
+   "fix": "该研究的逐日统计表根据交易形态对每个合格输出（1,000 sats 或以上，不是数据承载输出，也不在 coinbase 交易中）进行分类："
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "“一枚100,000 sats的币” makes “coin” sound like a denominated coin or one whole bitcoin. Here it means a spendable output worth 100,000 sats.",
-   "fix": "要用一笔金额为100,000 sats的可花费输出支付30,000 sats，钱包会创建两个输出：30,000给收款人，剩余部分扣除手续费后转回自己的钱包。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 13,
-   "problem": "“许多小额币” can be read as small-denomination coins or low-value cryptocurrencies. The objects being consolidated are small bitcoin outputs held by the wallet.",
-   "fix": "<b>合并。</b>持有许多小额可花费输出的钱包可以把它们合并成一个较大金额的输出，通常在手续费较低时进行。许多输入，一个输出，没有支付。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
    "segment": 26,
-   "problem": "“缩小所考察的交易类型范围” says that grouping by shape restricts which types of transactions are examined. The English says that it narrows the mix within a group, without identifying the purpose of any transaction.",
-   "fix": "按形态分组可以缩小每组所含交易的范围，但不能据此确定某笔交易的用途。"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“这本身就会引入一种趋势” does not make clear that this trend would be introduced into the measures only if the heuristics were used. It can be read as saying that changing error rates introduce a trend even in the measures that do not use those rules.",
-   "fix": "第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，这些规则的错误率也会随时间改变。如果在指标中采用这些规则，就会额外引入一种趋势。"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“本研究未说明的内容” reads as material the authors did not explain, rather than what the study's evidence does not show. This obscures the function of the section as a statement of limitations.",
-   "fix": "每项研究的“本研究不能说明什么”一节都会说明链上无法观察到哪些内容，并在相关情况下指出找零和链下支付也无法从链上识别。"
+   "problem": "“缩小各组所含实际活动的范围” makes the narrowing explicitly about the real-world activities contained in each group. The English says grouping by shape narrows the mix without identifying what the transactions were for.",
+   "fix": "按交易形态分组可以缩小所考察的交易范围，但不能据此确定交易的目的。"
   }
  ],
  "could_not_verify": [
-  "The table's data rows and the Python script body were not supplied, so those portions of the page could not be compared."
+  "The table’s data rows and the Python script body were not included in the supplied segments."
  ],
  "responses": {
-  "F1": "rejected: round 3 (last); nuance; the definition still says the output is bitcoin locked under a spending condition, matching the English",
-  "F2": "rejected: round 3 (last); '币' is the note's term for an output (defined earlier); the sentence makes clear it is spent to pay 30,000 sats",
-  "F3": "rejected: round 3 (last); same as F2: '小额币' follows the English 'small coins', defined as outputs",
-  "F4": "rejected: round 3 (last); nuance; the next sentence states that shape does not identify the purpose",
-  "F5": "rejected: round 3 (last); the English is the same sentence structure ('which would introduce a trend of its own'); 这本身就会引入 matches it and the paragraph opens by saying we do not use these guesses",
-  "F6": "rejected: round 3 (last); the section is titled the same way on every translated study page; the reader sees it as the limitations section"
+  "F1": "rejected: round 3, not a critical factual error; '每日表格' is the study's published table by day; the wording matches the English and is not misleading.",
+  "F2": "rejected: round 3, not a critical factual error; '缩小各组所含实际活动的范围' renders 'narrows the mix'; the following sentence says the purpose is not identified."
  }
 }

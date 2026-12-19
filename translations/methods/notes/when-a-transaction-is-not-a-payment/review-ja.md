@@ -1,25 +1,20 @@
 # Translation review: /ja/methods/notes/when-a-transaction-is-not-a-payment/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `7b41549ced2a2c46e72c31964fd273a84f54fc5830b07e719c9f3ee619500a59`; 7536 tokens in, 4438 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `96430358d3bf4808adaddc940a601faeeb2fa8f067b121408b8988c53c584c71`; 9352 tokens in, 3832 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish a result-type label from a result, preserve the explanation of how transactions spend outputs, and state more precisely what the data and the structural classification cannot identify.
+Only after the fixes below. The translation should make clear what is absent in a consolidation, what transaction shape can narrow down, and what the data cannot separate.
 
 ## Findings
 
-- **F1** (major, segment 7): 「結果の種類も持たず」 reads as another way of saying the note has no results. The English makes a separate point: the note is not assigned a result-type label.  
-  Proposed fix: <b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えません。
-- **F2** (major, segment 9): 「以前の出力（その入力）を使い」 says the transaction uses earlier outputs, without making clear that it spends them. This distinction matters in an explanation of transaction mechanics.  
-  Proposed fix: ビットコインのトランザクションは、過去の出力を入力として消費し、新しい出力を作ります。
-- **F3** (major, segment 17): 「パターンの組み合わせは一定ではありません」 suggests that which patterns occur together changes. Here, “the mix” refers to how common the different patterns are relative to one another.  
-  Proposed fix: これらのパターンの構成比は一定ではありません。
-- **F4** (critical, segment 26): 「どのような用途のトランザクションが混在し得るかは絞れます」 says that shape can rule out some possible uses, and 「個々のトランザクションの目的までは」 limits the caveat to individual transactions. The English says only that shape narrows the mix and does not identify purpose.  
-  Proposed fix: 形による分類で混在の幅は狭まりますが、形から目的を特定することはできません。
-- **F5** (critical, segment 29): 「データではそれを切り分けられない」 leaves it unclear whether 「それ」 refers to change outputs or to the shifts in the two shares. The English states that the data cannot separate change from the other outputs.  
-  Proposed fix: そしてデータからはお釣りの出力を他の出力と区別できないことを明記しています。
+- **F1** (major, segment 13): In 「多くの入力、一つの出力、支払いはありません」, the final negation can be read as applying to the whole list. The English says there are many inputs and one output; only the payment is absent.  
+  Proposed fix: 入力は多数、出力は一つで、支払いはありません。
+- **F2** (major, segment 26): 「どのような活動が混ざり得るかは絞り込めます」 suggests that shape rules out some possible activities. The English says classifying by shape narrows the mix, not that it determines which uses are possible.  
+  Proposed fix: 形で分類すれば、集計対象となるトランザクションの構成を絞り込めます。ただし、個々のトランザクションの目的は特定できません。
+- **F3** (major, segment 29): 「データではそれを切り分けられない」 leaves unclear what cannot be separated. It can be read as saying the data cannot tell which share is affected, rather than saying the data cannot isolate change.  
+  Proposed fix: そしてデータからはお釣りを他の出力と切り分けられないことを明記しています。
 
 ## Could not verify
 
-- Whether the description in segment 2 is displayed on the page before segment 5, which determines where the glossary’s first-use form 出力（アウトプット） belongs.
-- The table’s data rows and the script body, neither of which was supplied.
+- The body of the annual table and the Python script are not included in the supplied segments, so their translation and preservation could not be checked.

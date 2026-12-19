@@ -1,119 +1,101 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "2774f952c927ba189a40546ef7f6bf2d2b5b176ef605cdff7233af4788588922",
- "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
- "round": 1,
+ "translation_sha256": "f479372e05a47c4305bcd43420ec1db1f99494c89071b893deb6d1f71fb87454",
+ "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 126354,
- "tokens_in": 35933,
- "tokens_out": 9177,
- "cost_usd": 0.0818,
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 140179,
+ "tokens_in": 39350,
+ "tokens_out": 8768,
+ "cost_usd": 0.0832,
  "usage": {
-  "prompt_tokens": 35933,
-  "completion_tokens": 9177,
-  "total_tokens": 45110,
+  "prompt_tokens": 39350,
+  "completion_tokens": 8768,
+  "total_tokens": 48118,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7868,
+   "reasoning_tokens": 7738,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "仅在完成下列修正后，才适合标注为译文发布。需要纠正对波动分组结果、代币协议解释和复跑记录的表述，并明确几处数字的单位或统计口径。",
+ "verdict": "Only after the fixes below. The translation should clarify what is counted, what the token analysis cannot identify, and what was recorded before the run. Three large counts also need standard Chinese number formatting.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 28,
-   "problem": "“154.5 百万个”把小数和中文数量单位生硬地拼接在一起，容易误读简单交易中的输出总数。",
-   "fix": "来源：The Economic Node，主分析运行。2025 年全年；简单交易中的输出共 154,500,000 个。"
+   "segment": 5,
+   "problem": "“其交易支出的每一笔金额” reads as expenditure. The English refers to every amount a transaction pays out, including change and transfers between the same person's wallets.",
+   "fix": "比特币的公开记录保存了每笔交易转出的所有金额，无论是支付、找零，还是同一个人在自己的钱包之间转移的资金。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "“也随波动幅度略有上升”把原文对最平静组和波动最大组的比较写成了随波动幅度递增的趋势。原句只给出两端的比较。",
-   "fix": "按比特币计为整额的占比在波动最大的日子也略高：最平静的一组为 1.9%，波动最大的一组为 2.8%。"
+   "severity": "major",
+   "segment": 29,
+   "problem": "“154.5 百万个” mechanically combines a decimal with a Chinese multiplier. Write the output count directly in the glossary’s comma-grouped format.",
+   "fix": "2025 年全年；简单交易中的输出共 154,500,000 个。"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 72,
-   "problem": "“数量跃升的时间与代币协议相关活动的时间相吻合”读起来像是研究核实了两套活动时间并确认它们吻合。原文只说跃升的时点与代币协议这一解释相符，且这些数据无法识别相关输出。",
-   "fix": "这些跃升的时点与代币协议这一解释相符，但这些数据无法识别哪些输出与代币协议有关。"
+   "severity": "major",
+   "segment": 73,
+   "problem": "“无法识别哪些输出是代币输出” resolves “can't identify them” specifically as an inability to label individual outputs. The English leaves the limitation phrased in terms of the token-protocol activity that might explain the timing.",
+   "fix": "小额输出数量跃升的时间与代币协议活动的时间相符，但这些数据无法识别这类活动。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 114,
-   "problem": "“没有重跑”额外作出了未曾复跑的断言。原文只说在所述步骤中运行了一次检验；第 281–282 段另有复跑记录。",
-   "fix": "随后，我们运行了一次检验。"
+   "severity": "major",
+   "segment": 243,
+   "problem": "“已提交并记录” does not say that the choice was committed in the code. That distinction matters because the choice was traceable before the run but was not part of the frozen text.",
+   "fix": "这一选择在运行前已提交到代码版本库并记入日志，但未写入冻结文本。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 155,
-   "problem": "“平静日的区间”没有明确指向平静日检验得出的统计区间，在本文中容易被读成界定平静日的价格波幅区间。原文随后排除的几类误差，指的是统计区间未涵盖的误差。",
-   "fix": "平静日检验的统计区间是通过按日重抽样得出的。这些区间不涵盖价格来源、时点或设定方面的误差。"
+   "segment": 256,
+   "problem": "“60.0 百万个” uses a nonstandard hybrid number format for the annual cap.",
+   "fix": "（每年 60,000,000 个，2026 年按 343 天折算）"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 255,
-   "problem": "“60.0 百万个”生硬且易误读。这个数字是每年的输出数量上限，并非整个期间的上限。",
-   "fix": "（每年 60,000,000 个，2026 年按 343 天折算）"
+   "segment": 263,
+   "problem": "“统计按美元计为整额的输出数量” suggests a direct tally of identified dollar-round outputs. The English describes a comparison of amount rounding on the same outputs; the dollar measure is a net estimate, not a tally of individually identified outputs.",
+   "fix": "在我们读过的研究中，没有一项覆盖比特币的整个历史，在同一批链上输出中按金额档并列统计按美元和按比特币计为整额的情况。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 263,
-   "problem": "“约 1.28 十亿个”把小数和中文数量单位生硬地拼接在一起，容易误读前人研究所覆盖的非零输出数量。",
+   "segment": 264,
+   "problem": "“约 1.28 十亿个” is a mechanically rendered number phrase. Preserve the approximate count and use the glossary’s comma grouping.",
    "fix": "它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 265,
-   "problem": "“约 90% 的链上转账金额”和“在具有经济意义的转账金额中，约 75%”都可能被理解为按单笔金额的条目计数。原文的两个百分比均以转账金额的总量为分母：前者是全部链上转账总额，后者是有经济意义的转账总额。",
-   "fix": "链上转账总额中，约 90% 与具有经济意义的交易无关；具有经济意义的转账总额中，约 75% 与交易所或类似中介有关。"
+   "severity": "major",
+   "segment": 273,
+   "problem": "“审查文件夹” translates the folder locator “reviews” into what looks like a different folder name.",
+   "fix": "每条审查意见及我们的回应都在 reviews 文件夹中。"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 266,
-   "problem": "“大额输出按比特币计为整额的情况多得多”容易被读成输出的绝对数量更多，而“far more often”说的是比例更高。",
-   "fix": "不同金额档之间的对比也是一项新的测量：大额输出按比特币计为整额的比例要高得多，尽管其中一部分可能来自固定的 sats 步长。"
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 338,
-   "problem": "“观察不到价格”把“no prices observed”所说的未观察到价格，改成了无法观察到价格。这是比原文更强的表述。",
-   "fix": "新来源与已有的提醒一致（输出不等于支付；本研究未观察到价格）。"
+   "segment": 366,
+   "problem": "“付款、人们的发送或定价” leaves the object of “发送” unstated in unnatural Chinese, obscuring the distinction between recorded amounts and the act of sending funds.",
+   "fix": "现在描述的是比特币网络上记录的金额及其整额特征，而不是支付、人们发送资金的行为或定价。"
   }
  ],
  "could_not_verify": [
-  "第 99 段未提供链接目标页面的正式标题，无法核实该链接文字是否属于须保留英文标题并在方括号内附译名的站内引用。"
+  "Segment 128: “first lead” cannot mean the first observed lead literally, because the same sentence reports earlier calm-day leads. The translation reads it as the start of a sustained lead, consistent with the rule described in segments 65 and 242."
  ],
- "responses": {
-  "F1": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F2": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F3": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F4": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F5": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F6": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F7": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F8": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F9": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F10": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. "
- }
+ "responses": {}
 }

@@ -1,34 +1,32 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2774f952c927ba189a40546ef7f6bf2d2b5b176ef605cdff7233af4788588922`; 35933 tokens in, 9177 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f479372e05a47c4305bcd43420ec1db1f99494c89071b893deb6d1f71fb87454`; 39350 tokens in, 8768 out; about $0.08.
 
 ## Verdict
 
-仅在完成下列修正后，才适合标注为译文发布。需要纠正对波动分组结果、代币协议解释和复跑记录的表述，并明确几处数字的单位或统计口径。
+Only after the fixes below. The translation should clarify what is counted, what the token analysis cannot identify, and what was recorded before the run. Three large counts also need standard Chinese number formatting.
 
 ## Findings
 
-- **F1** (major, segment 28): “154.5 百万个”把小数和中文数量单位生硬地拼接在一起，容易误读简单交易中的输出总数。  
-  Proposed fix: 来源：The Economic Node，主分析运行。2025 年全年；简单交易中的输出共 154,500,000 个。
-- **F2** (critical, segment 37): “也随波动幅度略有上升”把原文对最平静组和波动最大组的比较写成了随波动幅度递增的趋势。原句只给出两端的比较。  
-  Proposed fix: 按比特币计为整额的占比在波动最大的日子也略高：最平静的一组为 1.9%，波动最大的一组为 2.8%。
-- **F3** (critical, segment 72): “数量跃升的时间与代币协议相关活动的时间相吻合”读起来像是研究核实了两套活动时间并确认它们吻合。原文只说跃升的时点与代币协议这一解释相符，且这些数据无法识别相关输出。  
-  Proposed fix: 这些跃升的时点与代币协议这一解释相符，但这些数据无法识别哪些输出与代币协议有关。
-- **F4** (critical, segment 114): “没有重跑”额外作出了未曾复跑的断言。原文只说在所述步骤中运行了一次检验；第 281–282 段另有复跑记录。  
-  Proposed fix: 随后，我们运行了一次检验。
-- **F5** (major, segment 155): “平静日的区间”没有明确指向平静日检验得出的统计区间，在本文中容易被读成界定平静日的价格波幅区间。原文随后排除的几类误差，指的是统计区间未涵盖的误差。  
-  Proposed fix: 平静日检验的统计区间是通过按日重抽样得出的。这些区间不涵盖价格来源、时点或设定方面的误差。
-- **F6** (major, segment 255): “60.0 百万个”生硬且易误读。这个数字是每年的输出数量上限，并非整个期间的上限。  
+- **F1** (major, segment 5): “其交易支出的每一笔金额” reads as expenditure. The English refers to every amount a transaction pays out, including change and transfers between the same person's wallets.  
+  Proposed fix: 比特币的公开记录保存了每笔交易转出的所有金额，无论是支付、找零，还是同一个人在自己的钱包之间转移的资金。
+- **F2** (major, segment 29): “154.5 百万个” mechanically combines a decimal with a Chinese multiplier. Write the output count directly in the glossary’s comma-grouped format.  
+  Proposed fix: 2025 年全年；简单交易中的输出共 154,500,000 个。
+- **F3** (major, segment 73): “无法识别哪些输出是代币输出” resolves “can't identify them” specifically as an inability to label individual outputs. The English leaves the limitation phrased in terms of the token-protocol activity that might explain the timing.  
+  Proposed fix: 小额输出数量跃升的时间与代币协议活动的时间相符，但这些数据无法识别这类活动。
+- **F4** (major, segment 243): “已提交并记录” does not say that the choice was committed in the code. That distinction matters because the choice was traceable before the run but was not part of the frozen text.  
+  Proposed fix: 这一选择在运行前已提交到代码版本库并记入日志，但未写入冻结文本。
+- **F5** (major, segment 256): “60.0 百万个” uses a nonstandard hybrid number format for the annual cap.  
   Proposed fix: （每年 60,000,000 个，2026 年按 343 天折算）
-- **F7** (major, segment 263): “约 1.28 十亿个”把小数和中文数量单位生硬地拼接在一起，容易误读前人研究所覆盖的非零输出数量。  
+- **F6** (major, segment 263): “统计按美元计为整额的输出数量” suggests a direct tally of identified dollar-round outputs. The English describes a comparison of amount rounding on the same outputs; the dollar measure is a net estimate, not a tally of individually identified outputs.  
+  Proposed fix: 在我们读过的研究中，没有一项覆盖比特币的整个历史，在同一批链上输出中按金额档并列统计按美元和按比特币计为整额的情况。
+- **F7** (major, segment 264): “约 1.28 十亿个” is a mechanically rendered number phrase. Preserve the approximate count and use the glossary’s comma grouping.  
   Proposed fix: 它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。
-- **F8** (critical, segment 265): “约 90% 的链上转账金额”和“在具有经济意义的转账金额中，约 75%”都可能被理解为按单笔金额的条目计数。原文的两个百分比均以转账金额的总量为分母：前者是全部链上转账总额，后者是有经济意义的转账总额。  
-  Proposed fix: 链上转账总额中，约 90% 与具有经济意义的交易无关；具有经济意义的转账总额中，约 75% 与交易所或类似中介有关。
-- **F9** (major, segment 266): “大额输出按比特币计为整额的情况多得多”容易被读成输出的绝对数量更多，而“far more often”说的是比例更高。  
-  Proposed fix: 不同金额档之间的对比也是一项新的测量：大额输出按比特币计为整额的比例要高得多，尽管其中一部分可能来自固定的 sats 步长。
-- **F10** (critical, segment 338): “观察不到价格”把“no prices observed”所说的未观察到价格，改成了无法观察到价格。这是比原文更强的表述。  
-  Proposed fix: 新来源与已有的提醒一致（输出不等于支付；本研究未观察到价格）。
+- **F8** (major, segment 273): “审查文件夹” translates the folder locator “reviews” into what looks like a different folder name.  
+  Proposed fix: 每条审查意见及我们的回应都在 reviews 文件夹中。
+- **F9** (major, segment 366): “付款、人们的发送或定价” leaves the object of “发送” unstated in unnatural Chinese, obscuring the distinction between recorded amounts and the act of sending funds.  
+  Proposed fix: 现在描述的是比特币网络上记录的金额及其整额特征，而不是支付、人们发送资金的行为或定价。
 
 ## Could not verify
 
-- 第 99 段未提供链接目标页面的正式标题，无法核实该链接文字是否属于须保留英文标题并在方括号内附译名的站内引用。
+- Segment 128: “first lead” cannot mean the first observed lead literally, because the same sentence reports earlier calm-day leads. The translation reads it as the start of a sustained lead, consistent with the rule described in segments 65 and 242.

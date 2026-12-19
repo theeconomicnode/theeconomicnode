@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo sesgan las medidas de Bitcoin y cómo los tratamos."
+   "tr": "Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo distorsionan las medidas de Bitcoin y cómo se tratan."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros podrían decir \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados de nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">¿Alguien fija precios en bitcoin?</a>."
+   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros podrían decir \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados de nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?]."
   },
   {
    "kind": "attr",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>Cambio.</b> Las entradas se gastan enteras. Para pagar 30 000 sats con una moneda de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma. Puede que se quiera hacer un solo pago, pero la cadena registra dos salidas y no puede identificar cuál de ellas, si es que alguna, representa un pago."
+   "tr": "<b>Cambio.</b> Las entradas se gastan enteras. Para pagar 30 000 sats desde una salida de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma. Puede que se quiera hacer un solo pago, pero la cadena registra dos salidas y no puede identificar cuál de ellas, si es que alguna, representa un pago."
   },
   {
    "kind": "text",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
-   "tr": "<b>Consolidación.</b> Una billetera que guarda muchas monedas pequeñas puede fusionarlas en una sola salida mayor, normalmente cuando las comisiones son bajas. Muchas entradas, una salida, ningún pago."
+   "tr": "<b>Consolidación.</b> Una billetera que guarda muchas salidas de poco valor puede fusionarlas en una sola salida mayor, normalmente cuando las comisiones son bajas. Muchas entradas, una salida, ningún pago."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "La forma de una transacción es una clase estructural, no una etiqueta de lo que fue. Una transacción simple puede llevar un pago, un retiro o una autotransferencia. Un lote puede venir de cualquier plataforma de intercambio, procesador de pagos o servicio custodio. La forma acota la mezcla. No identifica el propósito."
+   "tr": "La forma de una transacción es una clase estructural, no una etiqueta de lo que fue. Una transacción simple puede llevar un pago, un retiro o una autotransferencia. Un lote puede venir de cualquier plataforma de intercambio, procesador de pagos o servicio custodio. La forma acota la mezcla de actividades, pero no identifica el propósito."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción de salidas con importes redondos en dólares o la de salidas con importes redondos en bitcoin, y que los datos no pueden separarlo."
+   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción de salidas con importes redondos en dólares o la de salidas con importes redondos en bitcoin, y que los datos no permiten separar el cambio de las demás salidas."
   },
   {
    "kind": "text",

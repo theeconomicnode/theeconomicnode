@@ -1,18 +1,24 @@
 # Translation review: /es/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `1a271955ea2f287958621c25826a02707e8ad286568cb49f002efffd0ea63fb0`; 36135 tokens in, 6270 out; about $0.07.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `84deba08994b5a8602b7f504c96f225449151a113cdb0b6164a51685e84f78be`; 39515 tokens in, 6193 out; about $0.07.
 
 ## Verdict
 
-Solo después de aplicar las correcciones indicadas. La descripción debe precisar qué importes se estudian y que las predicciones se pusieron a prueba. La frase inicial debe ajustarse al límite de 30 palabras que declara el propio registro de revisiones.
+Only after the fixes below. The description loses the present-day scope and can be read as saying that predictions were tested separately on each block. The other fixes clarify the headline comparison, the purpose of the checks, the scope of the Lightning limitation, and what it means for an alternative to overturn a result.
 
 ## Findings
 
-- **F1** (major, segment 2): «Los importes pequeños» omite que se trata de importes en bitcoin, no de importes monetarios en general. «Usamos todos los bloques desde 2010 y predicciones congeladas» tampoco dice expresamente que las predicciones se pusieron a prueba.  
-  Proposed fix: Los importes pequeños en bitcoin, ¿son hoy redondos en dólares o en bitcoin? Usamos todos los bloques desde 2010 para poner a prueba predicciones congeladas antes de abrir los datos.
-- **F2** (major, segment 7): La frase que empieza con «Los pagos pequeños en bitcoin» tiene 35 palabras, aunque el segmento 345 afirma que se acortó a 30 palabras o menos.  
-  Proposed fix: <b>Hoy, los pagos pequeños en bitcoin son redondos más veces en dólares que en las principales unidades redondas de bitcoin, principalmente porque estos últimos importes son ahora mucho menos frecuentes.</b>
+- **F1** (critical, segment 2): «¿Son redondos…?» omits “now,” which distinguishes the present-day question from the historical coverage. «Probadas en cada bloque» can also be read as saying the predictions were tested separately on each block, rather than tested using data from every block.  
+  Proposed fix: ¿Son hoy redondos en dólares o en bitcoin los importes pequeños de bitcoin? Se examinaron todos los bloques desde 2010 para poner a prueba predicciones congeladas antes de abrir los datos.
+- **F2** (major, segment 8): «Que según los principales criterios de redondeo en bitcoin» obscures the comparison. The English compares the frequency of round-dollar amounts with the frequency of amounts that are already round at the main bitcoin units; it does not compare procedures for rounding amounts.  
+  Proposed fix: <b>Los importes pequeños registrados en la red de Bitcoin son hoy redondos en dólares con más frecuencia de la que son múltiplos exactos de las principales unidades de referencia en bitcoin, sobre todo porque los importes redondos en bitcoin se han vuelto mucho menos frecuentes.</b>
+- **F3** (major, segment 37): In «Dos comprobaciones permitirían distinguirlas», the feminine pronoun can point back to «las dos medidas» rather than to the two mechanisms just described: dollar detection and the fixed sat step.  
+  Proposed fix: Dos comprobaciones permitirían distinguir entre estos dos mecanismos.
+- **F4** (major, segment 62): «Aquí solo hay salidas pequeñas» can be read as limiting the entire study to small outputs. “These” limits the point being made here, not the study as a whole, which also reports on large outputs.  
+  Proposed fix: Estas cifras se refieren únicamente a salidas pequeñas <i>en la cadena</i>.
+- **F5** (major, segment 354): «Contradicen un resultado» suggests an opposing result. “Overturn” also covers an alternative under which the original result simply no longer holds.  
+  Proposed fix: incluidas las que debilitan un resultado o hacen que deje de sostenerse, y las que nunca se probaron.
 
 ## Could not verify
 
-- Segmento 127: «first lead in 2025» no puede leerse literalmente como la primera ventaja, porque la misma frase registra una ventaja en 2020–22 en los días tranquilos. «La ventaja sostenida» sigue la regla descrita en el segmento 241; no se pudo verificar si el original pretendía usar «first lead» como abreviatura de esa regla.
+- Segment 128 says “first lead in 2025” while also reporting earlier calm-day leads. The translation reads “first” as the start of the sustained lead, which is consistent with segments 65 and 242; the English in segment 128 does not make that qualification explicit.

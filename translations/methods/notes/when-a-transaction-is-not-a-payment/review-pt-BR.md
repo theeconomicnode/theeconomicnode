@@ -1,20 +1,20 @@
 # Translation review: /pt/methods/notes/when-a-transaction-is-not-a-payment/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `cd262f94cbce4907f96b9c3fff57d952604162a36906db346a19ceb1f02d9662`; 6602 tokens in, 3251 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d5b79b03cfef51bddd6287b121c3b69c0bb051b4ed14b38f035d4c4f209ab4ee`; 8401 tokens in, 2903 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The wording needs to distinguish accounts held at a service from the service’s own accounts, Bitcoin withdrawals denominated in dollars from withdrawals of dollars, and classification by transaction shape from inference about purpose.
+Only after the fixes below. The description omits the role of the studies, and two passages need to preserve the distinction between what a transaction looks like on-chain and what it represents.
 
 ## Findings
 
-- **F1** (major, segment 14): “Entre contas de um serviço” can mean between accounts owned by the service. “Between accounts at a service” refers to where the accounts are held.  
-  Proposed fix: entre contas mantidas em um mesmo serviço
-- **F2** (major, segment 24): “Mais saques em lote de valores em dólares” can be read as more withdrawals of US dollars. The alternative explanation concerns Bitcoin withdrawals in amounts denominated in dollars.  
-  Proposed fix: ou simplesmente mais saques de bitcoin com valores denominados em dólares, processados em lote.
-- **F3** (major, segment 26): “O formato restringe a variedade de operações em cada grupo” adds a claim about the variety of underlying operations in each group. The English says that grouping by shape narrows the mix being examined, not that shape establishes which operations took place.  
-  Proposed fix: A classificação por formato permite analisar grupos mais específicos. Ela não identifica a finalidade da transação.
+- **F1** (major, segment 2): "Como os tratamos" omits that the note explains how the studies themselves handle these patterns. "Pagamentos em lote" also narrows the general practice of batching to payments.  
+  Proposed fix: Por que as saídas registradas na cadeia não são pagamentos: troco, agrupamento em lote, consolidação e autotransferências; como esses padrões distorcem as medidas do Bitcoin e como nossos estudos os tratam.
+- **F2** (major, segment 14): "Entre contas de um serviço" can suggest accounts owned by the service rather than accounts held at it. "Aparece na cadeia exatamente como" adds emphasis that can be read as exact equivalence of the records, rather than sameness in how the activity looks on-chain.  
+  Proposed fix: <b>Autotransferências.</b> Na cadeia, mover moedas entre as próprias carteiras, para armazenamento a frio ou entre contas mantidas em um serviço tem a mesma aparência que um pagamento a um desconhecido.
+- **F3** (major, segment 26): "Separar as transações pelo formato permite analisar uma combinação mais restrita de operações" replaces a statement about what the structural class tells us with a statement about what analysts can do after grouping transactions. The point is that shape narrows the mix without identifying purpose.  
+  Proposed fix: O formato restringe a variedade de operações no grupo. Não identifica a finalidade da transação.
 
 ## Could not verify
 
-- The data rows of the table and the body of the Python script referred to in segments 37–38 were not supplied.
+- The body of the annual table and the Python script itself were not supplied, so they could not be compared.

@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Por que saídas na cadeia não são pagamentos: troco, lotes, consolidação e autotransferências; como distorcem medidas do Bitcoin e como nossos estudos os tratam."
+   "tr": "Por que saídas na cadeia não são pagamentos: troco, pagamentos em lote, consolidação e autotransferências; como distorcem medidas do Bitcoin e como os tratamos."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Alguém define preços em bitcoin?</a>."
+   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]."
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
-   "tr": "Uma transação de Bitcoin gasta saídas anteriores (suas entradas) e cria novas. Cada saída é uma quantia de bitcoin bloqueada por uma condição de gasto, geralmente uma chave. É tudo o que a cadeia sabe. Ela não registra quem enviou a transação, quem recebeu cada saída, por que ela foi enviada nem se bens ou serviços mudaram de mãos."
+   "tr": "Uma transação de Bitcoin gasta saídas anteriores (suas entradas) e cria novas. Cada saída é uma quantia de bitcoin bloqueada por uma condição de gasto, geralmente uma chave. É tudo o que a cadeia sabe. Ela não registra quem enviou a transação, quem recebeu cada saída, por que ela foi enviada nem se houve transferência de bens ou prestação de serviços."
   },
   {
    "kind": "text",
@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
-   "tr": "<b>Lotes.</b> Um serviço que paga muitos clientes de uma vez, por exemplo ao processar saques, pode colocar dezenas ou centenas de saídas em uma única transação para economizar taxas. Uma transação, muitos pagamentos e, em geral, também uma saída de troco."
+   "tr": "<b>Pagamentos em lote.</b> Um serviço que paga muitos clientes de uma vez, por exemplo ao processar saques, pode colocar dezenas ou centenas de saídas em uma única transação para economizar taxas. Uma transação, muitos pagamentos e, em geral, também uma saída de troco."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato restringe a variedade de operações em cada grupo. Não identifica a finalidade."
+   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. Separar as transações pelo formato permite analisar uma combinação mais restrita de operações, mas não identifica a finalidade de cada transação."
   },
   {
    "kind": "text",

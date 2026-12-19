@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "ビットコインのチェーンが記録するのはトランザクションと出力（アウトプット）であり、支払いではありません。一回の支払いが二つの出力を生むことがあり、一つのトランザクションが百人に支払うこともあり、誰にも支払わないトランザクションも数多くあります。オンチェーンデータから作られるすべての指標はこのずれを引き継ぐため、他では「支払い」や「人」と言うかもしれないところで、私たちの研究は「出力」や「トランザクション」と言います。このノートでは、私たちの研究<a href=\"/research/does-anyone-price-in-bitcoin/\">ビットコイン建てで価格を付ける人はいるのか？</a>の公開データを使ってその理由を説明します。"
+   "tr": "ビットコインのチェーンが記録するのはトランザクションと出力（アウトプット）であり、支払いではありません。一回の支払いが二つの出力を生むことがあり、一つのトランザクションが百人に支払うこともあり、誰にも支払わないトランザクションも数多くあります。オンチェーンデータから作られるすべての指標はこのずれを引き継ぐため、他では「支払い」や「人」と言うかもしれないところで、私たちの研究は「出力」や「トランザクション」と言います。このノートでは、私たちの研究<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]の公開データを使ってその理由を説明します。"
   },
   {
    "kind": "attr",
@@ -35,7 +35,7 @@
   {
    "kind": "text",
    "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果を報告せず、結果の種類も持たず、研究としては数えません。"
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果を報告せず、結果の種別も付与されず、研究としては数えません。"
   },
   {
    "kind": "text",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>お釣り。</b>入力は丸ごと使われます。100,000 satsのコインから30,000 satsを支払うには、ウォレットは二つの出力を作ります。受取人への30,000と、残りから手数料を引いた分を自分自身に戻す出力です。意図された支払いは一回かもしれませんが、チェーンには二つの出力が記録され、どちらかが支払いを表しているのか、表しているとすればどちらなのかを識別できません。"
+   "tr": "<b>お釣り。</b>入力は丸ごと使われます。100,000 satsのコインから30,000 satsを支払うには、ウォレットは二つの出力を作ります。受取人への30,000と、残りから手数料を引いた分を自分自身に戻す出力です。一回の支払いが意図されていた可能性はありますが、チェーンには二つの出力が記録され、どちらかが支払いを表しているのか、表しているとすればどちらなのかを識別できません。"
   },
   {
    "kind": "text",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
-   "tr": "<b>統合。</b>小さなコインを多数持つウォレットは、それらを一つの大きな出力にまとめることができます。通常は手数料が安いときに行われます。多くの入力、一つの出力、支払いはありません。"
+   "tr": "<b>統合。</b>小さなコインを多数持つウォレットは、それらを、より大きな一つの出力にまとめることができます。通常は手数料が安いときに行われます。多くの入力、一つの出力、支払いはありません。"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "トランザクションの形は構造上の分類であり、それが何だったかを示すラベルではありません。シンプルなトランザクションには、支払い、出金、自己送金のいずれも含まれ得ます。バッチは、どの取引所、決済代行業者、カストディサービスから来たものでもあり得ます。形で分類すると、各グループにどのような用途のトランザクションが混在し得るかは絞れますが、個々のトランザクションの目的までは特定できません。"
+   "tr": "トランザクションの形は構造上の分類であり、それが何だったかを示すラベルではありません。シンプルなトランザクションには、支払い、出金、自己送金のいずれも含まれ得ます。バッチは、どの取引所、決済代行業者、カストディサービスから来たものでもあり得ます。形によって、どのような活動が混ざり得るかは絞り込めますが、個々のトランザクションの目的までは特定できません。"
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "私たちは、こうした推測を指標に使いません。理由は二つあります。第一に、それらは推測にすぎません。現代のウォレットはそれを無効にするよう工夫しており、ウォレットのソフトウェアが変わるにつれて誤り率も時間とともに変わるため、それ自体が一つの傾向を持ち込んでしまいます。第二に、その一部は答えを前提にしています。金額がビットコインで表すと切りがよいのか、ドルに換算すると切りがよいのかを問う研究では、切りのよさで支払いを選ぶ経験則は使えません。その経験則が結果を決めてしまうからです。そこでその研究は、お釣りを含むすべての出力を数え、お釣りが、ドル換算額が切りのよい出力の割合と、ビットコインで表した金額が切りのよい出力の割合のどちらを動かすこともあり得ること、そしてデータではそれを切り分けられないことを明記しています。"
+   "tr": "私たちは、こうした推測を指標に使いません。理由は二つあります。第一に、それらは推測にすぎません。現代のウォレットはそれを無効にするよう工夫しており、ウォレットのソフトウェアが変わるにつれて誤り率も時間とともに変わるため、それ自体が一つの傾向を持ち込んでしまいます。第二に、その一部は答えを前提にしています。金額がビットコインで表すと切りがよいのか、ドルに換算すると切りがよいのかを問う研究では、金額の切りのよさを基準に、どの出力を支払いとみなすかを決める経験則は使えません。その経験則が結果を決めてしまうからです。そこでその研究は、お釣りを含むすべての出力を数え、お釣りが、ドル換算額が切りのよい出力の割合と、ビットコインで表した金額が切りのよい出力の割合のどちらを動かすこともあり得ること、そしてデータではそれを切り分けられないことを明記しています。"
   },
   {
    "kind": "text",

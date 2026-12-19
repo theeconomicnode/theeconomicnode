@@ -1,47 +1,66 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ko",
- "translation_sha256": "e3059832ee68afa1173cd87581200dc2b4ddb58e0599b2628b60d5d6bd4255d8",
- "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
+ "translation_sha256": "b69e941a77905db9c6018c1f4736e6b7d202c43776069ab9ce60451bd6b43e12",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
  "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28236,
- "tokens_in": 7153,
- "tokens_out": 2598,
- "cost_usd": 0.0201,
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36283,
+ "tokens_in": 8979,
+ "tokens_out": 4577,
+ "cost_usd": 0.0319,
  "usage": {
-  "prompt_tokens": 7153,
-  "completion_tokens": 2598,
-  "total_tokens": 9751,
+  "prompt_tokens": 8979,
+  "completion_tokens": 4577,
+  "total_tokens": 13556,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2368,
+   "reasoning_tokens": 3917,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should keep the proposed explanation in segment 24 as broad as it is in the English.",
+ "verdict": "Only after the fixes below. The translation needs to identify the excluded output category precisely, preserve what could explain the rise in round-dollar outputs, and distinguish the hypothetical effects of change-detection rules from what the study actually measures.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 17,
+   "problem": "“데이터를 담도록 설계된 출력” describes outputs by their intended design rather than naming the specific data-carrier output category. Readers could apply a broader exclusion than the study uses.",
+   "fix": "Replace “데이터를 담도록 설계된 출력이 아니며” with “데이터 운반용 출력(data-carrier output)이 아니며”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
    "segment": 24,
-   "problem": "\"달러 기준 금액으로 일괄 처리된 비트코인 출금\" adds \"Bitcoin\" as an explicit qualifier and can read as if the dollar amount determines how the withdrawals are batched. In the English, the withdrawals are batched, and \"dollar amounts\" describes the amounts withdrawn.",
-   "fix": "또는 단지 달러 기준 금액을 출금하는 건이 일괄 처리에 더 많이 포함됐다는 뜻일 수도 있습니다."
+   "problem": "“달러 금액의 출금이 일괄 처리되는 경우가 늘었다” can be read as more occasions of batching withdrawals of actual dollars. The English refers to more individual withdrawals of bitcoin amounts specified in dollars being included in batches.",
+   "fix": "\"달러 기준으로 딱 떨어지는 출력\"이 늘었다는 것은 달러를 기준으로 금액을 정하는 사람이 늘었다는 뜻일 수도 있고, 단지 달러 기준으로 금액을 정한 비트코인 출금 가운데 일괄 처리된 건수가 늘었다는 뜻일 수도 있습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“그 자체로 하나의 추세를 끌어들이게 됩니다” can read as an effect that occurs as wallet software changes. The English describes a trend that changing error rates would introduce into the measure if the heuristics were used.",
+   "fix": "첫째, 그런 경험칙은 추측일 뿐입니다. 요즘 지갑은 이런 경험칙을 무력화하려 하며, 지갑 소프트웨어가 바뀌면 경험칙의 오류율도 시간에 따라 달라집니다. 이런 경험칙을 사용한다면 오류율의 변화 자체가 지표에 별도의 추세를 만들어 낼 것입니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“지불을 고르는” can mean selecting among known payments. The rule instead uses roundness to decide which output to classify as the payment.",
+   "fix": "Replace “금액이 얼마나 딱 떨어지는지로 지불을 고르는 규칙” with “출력 금액이 얼마나 딱 떨어지는지를 기준으로 어느 출력을 지불로 분류할지 정하는 규칙”."
   }
  ],
  "could_not_verify": [
-  "The annual table rows and Python script referred to in the text were not included in the supplied segments."
+  "The annual table’s data rows and the Python script referenced in segments 37–38 were not included in the supplied segments."
  ],
- "responses": {
-  "F1": "rejected: round 3 (last); nuance; 비트코인 출금 makes explicit what the English implies (withdrawals of bitcoin in dollar amounts)"
- }
+ "responses": {}
 }

@@ -1,10 +1,10 @@
 # Translation review: /pt/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `c96284b1b4edc42e7d108b17ec8d8bb8e629ccd242d179c23a5050841e3ab223`; 7564 tokens in, 3321 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `17a5cf84a9f86ed5e8db90964c86915549e5e48886f355e99212db2a6a8ba75b`; 8948 tokens in, 1903 out; about $0.02.
 
 ## Verdict
 
-Yes. The translation is faithful enough to publish as a labelled translation; no critical or major fixes are required.
+Yes. The supplied Portuguese segments are faithful enough to publish as a labelled translation. No critical or major fixes are needed.
 
 ## Findings
 
@@ -12,5 +12,5 @@ None.
 
 ## Could not verify
 
-- Segment 9: The English does not specify whether “output size” means the amount of bitcoin in an output or its size in bytes. The Portuguese preserves that ambiguity.
-- Segments 24–25: The two OpenTimestamps commands are mentioned but not included in the supplied segments, so their transcription could not be checked.
+- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked.
+- Segment 9 does not specify whether “output size” means the amount in an output or its serialized size in bytes. The Portuguese preserves that ambiguity.

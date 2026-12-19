@@ -1,21 +1,17 @@
 # Translation review: /es/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `b044c8a4dfa16acda1a056aa08c5fdfaa7e2a03ff09da2b854566991a9068168`; 7585 tokens in, 2271 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `4d2b5d4262bd101ee06c4c2900462839528ff01a0c287c8444fb04be26d00b92`; 8967 tokens in, 2404 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The title omits the time element, the description can be read as saying the team writes test code rather than documents its tests, and the December 13 update does not use the fixed term for the public protocol ledger.
+Only after the fix below. The title must say that the tests receive a timestamp, not merely that they are sealed.
 
 ## Findings
 
-- **F1** (major, segment 1): “Sellamos nuestras pruebas” says the tests are sealed, but does not say they are timestamped. That distinction is central to the title.  
+- **F1** (major, segment 1): «Sellamos nuestras pruebas» can mean that the tests are sealed or finalized. It omits the time component of “timestamp” and is inconsistent with the same heading in segment 4.  
   Proposed fix: Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados
-- **F2** (major, segment 2): “Escribimos las pruebas” can mean writing or implementing the tests. “Write down each study’s tests” refers to documenting them before the confirming run.  
-  Proposed fix: Replace “escribimos las pruebas de cada estudio” with “dejamos por escrito las pruebas de cada estudio”.
-- **F3** (major, segment 39): “Registro público de protocolos” uses the same generic term as the research register for a different record. The English calls this record a “ledger,” for which the glossary specifies “registro contable”.  
-  Proposed fix: Replace “nuestro registro público de protocolos” with “nuestro registro contable público de protocolos”.
 
 ## Could not verify
 
-- Segment 9: “Output size” does not specify whether it means the output amount or its size in bytes. The intended measure cannot be determined from the excerpt.
-- Segments 24–25: The two OpenTimestamps commands are described but not supplied, so their preservation could not be checked.
+- The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked.
+- Segment 9 does not specify whether “output size” means the output amount or its serialized size in bytes. «Tamaño de salida» leaves the same distinction unresolved.
