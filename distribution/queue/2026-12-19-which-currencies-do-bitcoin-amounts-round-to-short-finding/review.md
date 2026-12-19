@@ -2,11 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.02 (one call shared by 2 posts on the same source).
 
-The finding is supported, but the comparison needs a qualification and the description uses an unexplained term.
+The figures are supported, but the description does not clearly limit them to amounts recorded on the blockchain. Clarify the measured population before publication.
 
 ## Findings
 
-- **F1** (critical, rule 0, YouTube description): “Including change” does not explain what change means in a Bitcoin transaction.  
-  Fix: Say “including any change back to the sender.”
-- **F2** (major, rule 10, YouTube description, opening comparison): “Round in dollars far more often” compares estimates without noting that the other currencies were measured after amounts round in dollars or bitcoin were set aside. This can move their figures up or down.  
-  Fix: Add: “The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down.”
+- **F1** (critical, rule 2, YouTube description, first two paragraphs): “Bitcoin amounts under $10,000” does not say that the study measured amounts created by on-chain transactions. It can be read as covering Bitcoin amounts generally, including off-chain activity.  
+  Fix: Identify them as amounts created by Bitcoin transactions on the blockchain, of at least 1,000 sats, including change.
+- **F2** (major, rule 10, YouTube description, first paragraph): “Round in dollars far more often than in the euro, yuan, yen or pound” omits that the other currencies were measured after setting aside amounts round in dollars or bitcoin. That choice can move their estimates either way.  
+  Fix: Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”
+- **F3** (minor, rule 0, YouTube description): The description gives the pattern and its limit but does not explain what the round amounts are a clue to.  
+  Fix: Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”

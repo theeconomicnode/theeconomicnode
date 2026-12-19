@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "a5c71723d252c5381941fe9ae9ddc974514a36e1f851b7d6c0dc47c5e56f0bce",
+ "post_sha256": "7535979d274f6f4daf0948367bca7ebce447ad9b8fdd8bf5cf5dcb7cf355d175",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,45 +8,53 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0221,
+ "cost_usd": 0.0229,
  "usage": {
-  "prompt_tokens": 22114,
-  "completion_tokens": 4437,
-  "total_tokens": 26551,
+  "prompt_tokens": 22125,
+  "completion_tokens": 4747,
+  "total_tokens": 26872,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3702,
+   "reasoning_tokens": 3760,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported, but the comparison needs a qualification and the description uses an unexplained term.",
+ "verdict": "The figures are supported, but the description does not clearly limit them to amounts recorded on the blockchain. Clarify the measured population before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "YouTube description",
-   "problem": "“Including change” does not explain what change means in a Bitcoin transaction.",
-   "fix": "Say “including any change back to the sender.”"
+   "rule": 2,
+   "where": "YouTube description, first two paragraphs",
+   "problem": "“Bitcoin amounts under $10,000” does not say that the study measured amounts created by on-chain transactions. It can be read as covering Bitcoin amounts generally, including off-chain activity.",
+   "fix": "Identify them as amounts created by Bitcoin transactions on the blockchain, of at least 1,000 sats, including change."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 10,
-   "where": "YouTube description, opening comparison",
-   "problem": "“Round in dollars far more often” compares estimates without noting that the other currencies were measured after amounts round in dollars or bitcoin were set aside. This can move their figures up or down.",
-   "fix": "Add: “The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down.”"
+   "where": "YouTube description, first paragraph",
+   "problem": "“Round in dollars far more often than in the euro, yuan, yen or pound” omits that the other currencies were measured after setting aside amounts round in dollars or bitcoin. That choice can move their estimates either way.",
+   "fix": "Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description",
+   "problem": "The description gives the pattern and its limit but does not explain what the round amounts are a clue to.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
   }
  ],
  "could_not_verify": [
-  "Whether the video narration and subtitles match published sentences, or whether the rendered chart retains its source, units, date range and caption.",
-  "The video’s duration, the identity and license of the voice model, human approval of the video, or the CC BY 4.0 license for the video."
+  "The video transcript, subtitles and visible chart were not supplied, so their wording and the chart’s source, units, date range and caption cannot be checked.",
+  "The voice model, video duration and human approval of the video cannot be verified from the study."
  ],
  "responses": {}
 }
