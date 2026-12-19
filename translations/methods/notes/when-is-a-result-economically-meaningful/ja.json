@@ -1,0 +1,216 @@
+{
+ "lang": "ja",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "知見はどれだけ大きければ意味があるのか"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "結果に統計的な裏づけがあるだけでは、なぜ不十分なのでしょうか。私たちの研究では、意味のある最小の効果と、検定で何を検出できるかを、データを見る前に定めます。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> <span class=\"muted\">2026年12月14日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "知見はどれだけ大きければ意味があるのか"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "何億ものトランザクションがあれば、二つのグループの間のほとんどどんな差でも「統計的に有意」になります。それが示すのは、差がまったくないという状態とデータが両立しにくいということです。その差が、ビットコインをどう理解すべきかを見直すほど大きいかどうかは示しません。そこで現在、私たちのプロトコルはどれも、検定を実行する前に、さらに二つの数字を固定しています。意味を持つ最小の効果と、検定で検出できる最小の効果です。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物の種類"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "統計的な裏づけがあることと、重要であることは別です"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "統計的検定が問うのは、検定の前提のもとで、観察されたパターンが特定の帰無仮説と両立しにくいかどうかです。何億ものトランザクションがあれば、ごく小さな差でも統計的に検出できることがあります。私たちが扱うデータは、そもそも標本に当たらないことがよくあります。研究でブロックチェーン上のすべてのコインを数える場合、その集計の抽出元となる、より広い母集団は存在しません。2015 年と 2025 年の差は、そのまま差そのものです。"
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "そのため、本当の問いは「それは存在するか」から「意味を持つほど大きいか」に移ります。結果に統計的な裏づけがあるだけでは不十分です。私たちの理解を実質的に深めるか、何がまだ分かっていないのかを実質的に明らかにしなければなりません（<a href=\"/methods/\">私たちの方法の仕組み</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "事前に固定する二つの数字"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "2026年12月11日以降に凍結したプロトコルにはすべて、確認データを調べる前に、次の事項を明記します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>経済的に意味のある最小の効果。</b>効果がこの大きさを下回ると、統計的な強さにかかわらず、対象の挙動を読者がどう記述すべきかは変わりません。データからではなく、問いから選びます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>検定の検出能力。</b>検定する結果指標ごとに、この設計で何を明らかにできるかを示します。検出能力は設計と結果指標によって異なるため、研究間で比較できる一つの閾値としてではなく、検定ごとに適した形（区間、上限または下限、すでに観察された効果の大きさ）で示します。検定が意味のある効果を検出できないなら、何かが見つからなかったことを、それが存在しない証拠として読むことはできません。"
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "これらを事前に固定することが重要なのは、検定を固定することが重要なのと同じ理由です（<a href=\"/methods/notes/why-we-timestamp-protocols/\">検定にタイムスタンプを付ける理由</a>）。答えが見えてしまうと、たまたま見つかった効果こそがちょうど意味のある大きさだと決めてしまうのは簡単すぎます。その日より前に凍結したプロトコルは、<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]のものも含め、この二つの数字を述べていませんでした。"
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "具体例：コインの大きさと回転率"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "私たちの研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [金額の大きいビットコインのコインほど速く動くが、その差は縮まっている]は、大きさの異なるコインで保有されているビットコインがどれだけ速く使われるか、そしてそれが 2014–19 年、2020–22 年、2023–25 年の三つの期間で変わったかを問うています。期間を比較する検定では、コインの大きさによる差と期間間の変化のいずれについても、意味のある効果を<b>2倍</b>と定めました。プロトコルはその理由を一行で述べています。それより小さな差では、大きさに応じたコインの使われ方を読者がどう記述すべきかは変わらない、というものです。"
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "その結果のうち二つが、この基準がどう働くかを示しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>基準を明らかに上回る。</b>モデルで推定した、最大のコインサイズと最小のコインサイズの間の比は、2014–19年に約54、2020–22年に38、2023–25年に6.5でした。検定では、この比が最も高かった期間と最も低かった期間の間に少なくとも2倍の開きがあるかどうかを、区間の下限で判定しました。その開きは8.3倍で、区間は5.9倍から11.3倍でした。下限でも2倍を大きく上回っているので、「差は縮まっている」は、単に検出できただけでなく、意味のある結果です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>基準をわずかに下回る。</b>二つ目の検定では、特に大きいコイン（作成時の金額が 10,000 BTC 以上のもの）を除くと、2020–22 年の 100+ BTC のコインの回転率が少なくとも半減するかを調べました。回転率の減少幅は最大で 47.2% でした。大きな効果で、基準にも近いものの、基準は 50% だったため、この検定については「支持されず」と報告しています。あと少しで届かなかった結果を、後から切り上げることは決してありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "検出能力：「何も見つからない」が「判断できない」を意味するとき"
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "二つ目の数字は、別の誤りを防ぎます。検定が弱すぎて見えなかったものを、存在しないと言ってしまう誤りです。私たちのルールでは、意味のある効果を検定が検出できない場合、効果が検出されなかった結果（ヌル）は必ず「判断できない」と報告し、「効果なし」とは決して報告しません。"
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "検出能力の評価方法は設計によって異なり、どの方法が当てはまるかはプロトコルに書かれています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>母集団の全数集計。</b>その研究はすべてのコインを数えています。その区間は月を再標本化して得たもので、数字が特定の月にどれだけ左右されるかを示すものであり、標本抽出による不確実性を示すものではありません。プロトコルでは、探索で観察された効果（コインの大きさ間の比は約8から100超まで）が2倍をはるかに上回っていたため、仮に検定で肯定的な結果が得られなかったとしても、その結果は判断材料になったはずだと述べています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>上下限。</b>量によっては、一定の範囲内でしか分からないものがあります。その研究では、最も大きいコインのストックの正確な値は分からず、上下限だけが分かっています。そのため、検定の判定はこの上下限によって決まり、「上下限では判定できない」ことも、ありうる結果の一つとして事前にプロトコルに明記しました。上下限の間に入る結果は「判定できない」と報告し、無理に結論を出すことはしません。"
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "自動的な足切りはない"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "これらの数字は読み方の手引きであり、それだけで研究を公開したり却下したりするものではありません。最終判断では、人間の編集者が三つの問いを別々に判断します。結果は統計的に信頼できるか、経済的に意味を持つほど大きいか、そしてこれまでの知識を更新するものか、です。一つを満たしても、ほかを満たしたことにはなりません。注意深く、きちんと測定された結果が、意味を持つには小さすぎる場合でも、小さいと明記する限り、公開する価値はありえます。「公開するには、結果から得られる情報が不十分」と判断することも妥当です。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "このノートで扱わないこと"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "このノートは、効果の大きさをどう判断するかを説明するものです。各研究が具体的な閾値をどう選ぶかは説明しません。各プロトコルがそれぞれの言葉で独自の理由を示しており、研究の資料とあわせて読むことができます。閾値は事前に下す判断であって普遍的な定数ではなく、読者が別の閾値を選ぶのももっともなことです。データとコードは公開しているので、誰でも自分の閾値を当てはめることができます。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "このノートについて"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> 方法論の説明であり、実証的な知見ではありません"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "公開日"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "発行者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "ライセンス"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "本文は <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>、ノート内のコードは MIT です。<a href=\"/licence/\">詳細</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "すべての出版物とともに<a href=\"/research/#methods-notes\">研究登録簿</a>に掲載"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用形式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [知見はどれだけ大きければ意味があるのか]. 方法ノート. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}

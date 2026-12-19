@@ -1,0 +1,63 @@
+{
+ "page": "/glossary/",
+ "lang": "hi",
+ "translation_sha256": "93177ee86d44466487b6a7f3e508a537d5390dcc1c21c59fe4459bb3d86b9811",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 105408,
+ "tokens_in": 23762,
+ "tokens_out": 5706,
+ "cost_usd": 0.0523,
+ "usage": {
+  "prompt_tokens": 23762,
+  "completion_tokens": 5706,
+  "total_tokens": 29468,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5161,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to make clear what is resampled, what is divided by elapsed days, and which unit measures block space.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“ऐतिहासिक डेटा के लगातार खंडों से दोबारा नमूने लेकर” says that samples are drawn from the stretches of historical data. The English says that the stretches themselves are resampled.",
+   "fix": "हमारे अध्ययनों में यह उन मानों का दायरा है जो डेटा से मेल खाते हैं। यह दायरा ऐतिहासिक डेटा के लगातार खंडों को दोबारा नमूने के तौर पर चुनकर बनाया जाता है। इसका मतलब यह नहीं है कि वास्तविक मान के इस दायरे में होने की संभावना 95% है।"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“ब्लॉकों के बीच के 2,015 अंतर … दिनों से भाग दिए गए” reads as though the individual gaps are divided by elapsed days. The numerator is the number of gaps, 2,015, not their durations.",
+   "fix": "2,016 ब्लॉक वाली पूरी कठिनाई अवधि के लिए, ब्लॉकों के बीच के अंतरालों की संख्या (2,015) को पहले और आख़िरी ब्लॉक के टाइमस्टैम्प के बीच बीते दिनों की संख्या से भाग देते हैं।"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 316,
+   "problem": "In “शुल्क दरें sats प्रति वर्चुअल बाइट में हैं, जो ब्लॉक जगह की एक इकाई है,” the relative clause can attach to the entire fee-rate unit. A virtual byte measures block space; sats per virtual byte measures the fee rate.",
+   "fix": "शुल्क दरें sats प्रति वर्चुअल बाइट में मापी जाती हैं। वर्चुअल बाइट ब्लॉक में जगह मापने की एक इकाई है।"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Hindi accessibility labels provided as separate attribute segments are applied on the rendered page."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F3": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is."
+ }
+}

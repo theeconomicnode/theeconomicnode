@@ -201,7 +201,9 @@ def check_archives(token, dispatch):
 
 
 def check_freshness():
-    return [f'"{s["title"]}" has no freshness block, so the weekly freshness check does not cover it'
+    return [(f'"{s["title"]}" has no freshness block yet: {sj["freshness_pending"].get("reason")} (needs '
+             f'{sj["freshness_pending"].get("needs")})') if isinstance(sj.get('freshness_pending'), dict) else
+            f'"{s["title"]}" has no freshness block, so the weekly freshness check does not cover it'
             for s, sj in published_studies() if not sj.get('freshness')]
 
 

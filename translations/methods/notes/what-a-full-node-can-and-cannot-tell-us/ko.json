@@ -1,0 +1,246 @@
+{
+ "lang": "ko",
+ "source": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
+   "tr": "비트코인 자체 기록이 알려 줄 수 있는 것과 없는 것"
+  },
+  {
+   "kind": "description",
+   "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
+   "tr": "비트코인 풀 노드가 정확히 기록하는 것, 추론만 가능한 것, 결코 관찰하지 못하는 것, 그리고 우리 연구에서 증거의 각 유형을 어떻게 표시하는지."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 14일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What Bitcoin's own records can and can't tell us",
+   "tr": "비트코인 자체 기록이 알려 줄 수 있는 것과 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "우리의 모든 연구는 우리가 운영하는 비트코인 풀 노드에서 읽은 데이터로 시작합니다. 이 풀 노드는 비트코인의 규칙에 따라 검증된 블록체인의 완전한 사본을 보관합니다. 덕분에 한 경제에 대해 보기 드물게 완전한 기록을 얻습니다. 동시에 보기 드물게 좁은 기록이기도 합니다. 이 노트는 노드가 정확히 기록하는 것, 노드의 기록을 바탕으로 추론만 할 수 있는 것, 그리고 노드가 결코 볼 수 없는 것을 설명합니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "발행물 유형"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>방법론 노트: 방법론에 대한 설명이며 실증적 발견이 아닙니다.</b> 우리가 일하는 방식을 설명합니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the node records exactly",
+   "tr": "노드가 정확히 기록하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
+   "tr": "풀 노드는 2009년에 생성된 비트코인의 첫 블록부터 모든 블록을 내려받고, 각 블록에 담긴 모든 트랜잭션을 프로토콜 규칙에 따라 검증합니다. 표본 추출도 추정도 전혀 없습니다. 각 트랜잭션에 대해 노드는 다음을 압니다."
+  },
+  {
+   "kind": "text",
+   "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
+   "tr": "어떤 이전 출력을 지출하는지(입력)와 어떤 새 출력을 만드는지, 그리고 그 정확한 금액(satoshi 단위);"
+  },
+  {
+   "kind": "text",
+   "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
+   "tr": "각 출력에 붙은 지출 조건의 유형(해당 출력의 script 유형), 따라서 어떤 출력이 비트코인 금액을 담는 대신 데이터를 담는지;"
+  },
+  {
+   "kind": "text",
+   "en": "the block it was confirmed in, and from that its order relative to every other transaction;",
+   "tr": "해당 트랜잭션이 확인된 블록, 그리고 그 블록을 바탕으로 파악한 해당 트랜잭션과 다른 모든 트랜잭션의 상대적 순서;"
+  },
+  {
+   "kind": "text",
+   "en": "its fee, which is simply inputs minus outputs, and its size.",
+   "tr": "수수료(단순히 입력에서 출력을 뺀 값)와 크기."
+  },
+  {
+   "kind": "text",
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "이로부터 일부 양은 정확히 재구성할 수 있습니다. 가장 분명한 것은 미지출 코인의 재고입니다. 어느 블록에서든 그 블록까지 생성된 모든 출력에서 그 블록까지 지출된 모든 출력을 빼면, 그 시점의 미지출 코인 전체와 각 코인의 나이와 금액을 알 수 있습니다. 우리 연구 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [금액이 큰 비트코인 코인은 더 빨리 움직이지만 그 격차는 줄었다]가 바로 이 작업을 합니다. 어떤 검정도 실행하기 전에, 재구성한 코인 재고가 프로토콜이 발행한 비트코인과 일치하는지 확인했습니다. 블록 979,414를 기준으로 재구성한 재고는 그때까지 발행된 비트코인의 99.9996%였습니다. 이런 확인은 기록이 완전하기 때문에만 가능합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What it records only roughly",
+   "tr": "대략적으로만 기록하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
+   "tr": "<b>시간.</b> 각 블록에는 그 블록을 찾은 채굴자가 정한 타임스탬프가 있습니다. 비트코인의 규칙은 타임스탬프를 일정한 범위로 제한합니다(직전 열한 블록의 타임스탬프 중앙값보다 늦고, 네트워크 시간에 두 시간을 더한 시각을 넘지 않음). 그렇다고 타임스탬프가 정확한 것은 아닙니다. 하루 단위 패턴은 대체로 쓸 수 있지만, 타임스탬프는 정확한 시각에 대한 주장을 뒷받침할 만큼 정밀하지 않습니다. 날짜 경계 근처의 활동이 이웃한 날로 배정될 수도 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
+   "tr": "<b>미확인 트랜잭션.</b> 노드는 확인을 기다리는 트랜잭션(즉, 자기 멤풀에 있는 트랜잭션)을 대기 중에만 볼 수 있으며, 그 이력은 보관하지 않습니다. 과거의 대기열과, 교체되었거나 끝내 확인되지 않은 수수료 제시는 블록체인에 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What can only be inferred",
+   "tr": "추론만 할 수 있는 것"
+  },
+  {
+   "kind": "text",
+   "en": "The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:",
+   "tr": "체인은 코인과 지출 조건을 기록할 뿐, 소유자를 기록하지 않습니다. 누가 비트코인을 보유하거나 옮기는지에 관한 것은 모두 추론해야 하며, 모든 추론은 틀릴 수 있는 가정입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
+   "tr": "<b>지불.</b> 출력은 지불이 아닙니다. 잔돈, 일괄 처리, 통합, 자기 지갑 사이의 이체는 모두 아무에게도 지불하지 않는 출력을 만듭니다(<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [트랜잭션이 지불이 아닐 때])."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
+   "tr": "<b>소유.</b> 경험칙으로 함께 통제되고 있을 가능성이 높은 코인을 묶을 수는 있지만, 그것은 추측일 뿐이고, 지갑 소프트웨어는 이를 무력화하려 하며, 그 정확도는 시간에 따라 달라집니다. 우리 연구는 코인과 트랜잭션을 기술할 뿐 사람을 기술하지 않으며, 누구도 식별하려 하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>보유.</b> 코인이 지출될 때의 나이는 정확합니다. 누군가 비트코인을 얼마나 오래 보유했는지는 그것과 다릅니다. 코인은 자기 지갑 사이에서 옮겨질 수 있고, 그러면 아무도 팔지 않았는데 나이가 초기화됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.",
+   "tr": "연구가 이런 종류의 척도를 쓸 때는 <b>대리 지표</b>로 표시합니다. 경제적 행동을 추론하기 위해 쓰는 간접적인 척도로, 직접 관찰한 것과 구분해 둡니다."
+  },
+  {
+   "kind": "text",
+   "en": "What needs evidence from outside the chain",
+   "tr": "체인 밖의 증거가 필요한 것"
+  },
+  {
+   "kind": "text",
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "어떤 질문은 노드로는 전혀 답할 수 없습니다. 체인에는 가격이 없습니다. 어떤 금액이 달러로 딱 떨어지는 액수였는지 알기 위해, 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]는 외부 출처의 일별 종가로 모든 출력의 가치를 매깁니다. 그 가격은 <b>외부 데이터셋</b>이며, 연구는 그것이 가져오는 한계까지 포함해 이를 밝힙니다. 가격이 크게 움직인 날에는 일별 종가가 달러로 딱 떨어지는 금액 일부를 놓칩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
+   "tr": "우리 연구는 중요한 주장마다 무엇에 근거하는지 표시합니다. <b>노드 데이터</b>, <b>대리 지표</b>, <b>외부 데이터셋</b> 중 하나입니다(<a href=\"/methods/\">우리 방법이 작동하는 방식</a>). 글은 대리 지표나 외부 결과를 직접 관찰한 것처럼 제시하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What it can never see",
+   "tr": "결코 볼 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
+   "tr": "<b>체인 밖의 지불.</b> 라이트닝을 통한 지불이나 거래소 등에서 제공하는 수탁형 계정 안에서 이루어지는 지불은, 그러한 지불에 자금을 대거나 이를 정산하는 트랜잭션을 통해서만 보입니다. 소액 지불이 체인 밖으로 옮겨 가면, 체인에서는 소액 지불이 줄어든 것처럼 보입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.",
+   "tr": "<b>목적과 의도.</b> 누군가 왜 트랜잭션을 보냈는지, 무엇을 샀는지, 가격을 달러로 매겼는지 비트코인으로 매겼는지."
+  },
+  {
+   "kind": "text",
+   "en": "<b>People.</b> How many users there are, who they are, or where they live.",
+   "tr": "<b>사람.</b> 사용자가 몇 명인지, 누구인지, 어디에 사는지."
+  },
+  {
+   "kind": "text",
+   "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
+   "tr": "이것들은 데이터의 한계이지 노력의 부족이 아니므로, 우회해서 추정하기보다 밝혀 둡니다. 각 연구의 \"보여 주지 않는 것\" 섹션은 그 결과에 중요한 한계를 짚습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we publish from the node",
+   "tr": "노드 데이터를 바탕으로 우리가 공개하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "우리가 공개하는 데이터는 집계값뿐입니다. 날짜별, 크기 구간별 또는 트랜잭션 형태별로 집계한 건수와 합계입니다. 주소, 트랜잭션 식별자, 개별 금액은 들어 있지 않습니다. 예를 들어 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]의 일별 표에는 UTC 기준 날짜, 트랜잭션 형태, 달러 기준 금액 구간의 조합마다 한 행이 있으며, 해당 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>는 모든 열을 설명합니다. 자기 풀 노드를 가진 사람이라면 누구나 같은 블록에서 같은 집계값을 재구성할 수 있습니다. 그래서 우리는 날짜만이 아니라 블록 범위를 제시합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "이 노트가 다루지 않는 것"
+  },
+  {
+   "kind": "text",
+   "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
+   "tr": "이 노트는 풀 노드가 제공하는 증거의 종류를 설명합니다. 우리가 데이터를 어떻게 추출하는지는 자세히 설명하지 않으며, 풀 노드를 구동하는 기계에 대해서는 전혀 설명하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "이 노트에 대하여"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 방법론에 대한 설명이며 실증적 발견이 아님"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026년 12월 14일"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "발행처"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "라이선스"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "본문 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href=\"/licence/\">자세히</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "색인"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "모든 발행물과 함께 <a href=\"/research/#methods-notes\">연구 등록부</a>에 수록"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "인용 방법"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [비트코인 자체 기록이 알려 줄 수 있는 것과 없는 것]. 방법론 노트. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Small bitcoin coins (under 0.01 BTC) are spent more often than coins of the same age were in 2013-16. Bitcoin as a whole is spent less; how much of that is just older coins is unresolved.">
-<title>Small coins move more, while bitcoin as a whole moves less | The Economic Node</title>
+<title>Small bitcoin coins move more; bitcoin overall moves less | The Economic Node</title>
 <link rel="canonical" href="https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/">
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -167,7 +167,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 2.2 · Published December 13, 2026</span></p>
-<h1>Small coins move more, while bitcoin as a whole moves less</h1>
+<h1>Small bitcoin coins move more; bitcoin overall moves less</h1>
+<p class="lede">You may have read that bitcoin is changing hands less and less. The chain tells a more mixed story. Small coins (separate pieces of bitcoin) are spent more often than coins of the same age used to be, even as bitcoin overall moves less. Part of that slowdown may simply be that the coins have grown older.</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
@@ -189,7 +190,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>Less spending, or older coins?</h2>
 <p>You may have read that bitcoin is changing hands less and less. <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate's 2024 report</a>, for example, said bitcoin's "velocity", a measure of how often money moves, had hit a 12-year low. It read that as people holding on to their bitcoin. That is not the measure we test here. It divides all bitcoin moved in a year by all bitcoin in existence, and this study does not check that figure. We ask a narrower question about the bitcoin that already exists.</p>
-<p>Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an "unspent transaction output".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, there are two possible reasons. Coins of each age may be spent less often than before. Or the coins may simply have got older, and older coins are spent less. To tell the two apart, we compare coins of the same age across the years, using a standard method from population research (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>).</p>
+<p>Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an "unspent transaction output".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, it helps to keep two questions apart. First: are coins of a given age spent more or less often than before? Second: has the stock of coins got older? Older coins are spent less, so the second can slow things down even if the answer to the first is &quot;no change&quot;. To tell the two apart, we compare coins of the same age across the years, using a standard method from population research (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>).</p>
 <p>What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period (each quarter), we take every coin that exists. We then count how much of its bitcoin is spent during those three months, and turn that into a yearly rate. For example, if bitcoin worth a tenth of those coins is spent during the quarter, the yearly rate is 0.4. At that pace, bitcoin worth 40% of them would be spent in a year. The rate counts how much bitcoin is spent; each coin is still spent only once. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.</p>
 
 <h2>Small coins are spent more often than before</h2>
@@ -329,7 +330,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>To see how much of this is just older coins, we made two comparisons. <b>First, aging alone:</b> suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages:</b> suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart below shows both.</p>
+<p>To see how much of this is just older coins, we made two comparisons. <b>First, aging alone</b> (the second question, about older coins): suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages</b> (the first question, about coins of a given age): suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart below shows both.</p>
 <figure class="fig" id="chart-lines">
 <p class="ctitle">Older coins explain part of the slowdown</p>
 <p class="csub">Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026</p>
@@ -620,13 +621,18 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 
 <h2>What the blockchain can't tell us</h2>
-<p>This is about <b>coins, not people</b>. It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. Work that traces coins to exchanges suggests most movement on the chain is of this kind: <a href="https://www.nber.org/papers/w29396">Makarov and Schoar</a> (2021) estimated that about 90% of Bitcoin's on-chain volume is not tied to economically meaningful transactions. A coin's age is not how long anyone held bitcoin. A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held. Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out. Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.</p>
-<p>We had looked at the main yearly figures while exploring, before we set the tests, so this was not a blind test. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 11 and describe a partial year.</p>
+<ul>
+<li><b>Coins, not people.</b> It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. Work that traces coins to exchanges suggests most movement on the chain is of this kind: <a href="https://www.nber.org/papers/w29396">Makarov and Schoar</a> (2021) estimated that about 90% of Bitcoin's on-chain volume is not tied to economically meaningful transactions.</li>
+<li><b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.</li>
+<li><b>Lost coins.</b> Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.</li>
+<li><b>What is left out.</b> Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.</li>
+<li><b>Not a blind test.</b> We had looked at the main yearly figures while exploring, before we set the tests. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 11 and describe a partial year.</li>
+</ul>
 
 <h2>The strongest counterargument</h2>
-<p><b>Why might the results look this way?</b> Small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.</p>
-<p><b>What else could produce the same results?</b> The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.</p>
-<p><b>What evidence would tell them apart?</b> Looking at which kinds of transactions spend small coins, and at fee conditions; and a later period that was not used here. <b>Still unresolved:</b> who moved the coins, and why.</p>
+<p>The plain reading is that small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.</p>
+<p>But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.</p>
+<p>Telling these apart would take a look at which kinds of transactions spend small coins and at fee conditions, and a later period that was not used here. So the open question is who moved the coins, and why.</p>
 
 <h2>What it means</h2>
 <p>When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older. How large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system the pattern went the other way. Small coins are spent more often than coins of the same age used to be, though moving a coin need not mean paying anyone.</p>
@@ -729,7 +735,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Reviews:</b> <a href="/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
 <div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). Small coins move more, while bitcoin as a whole moves less: an age-standardised analysis of spending by Bitcoin's existing coins, 2012 to 2026. Study, version 2.3. https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/</pre></div>
+<pre>The Economic Node (2026). Small bitcoin coins move more; bitcoin overall moves less: an age-standardised analysis of spending by Bitcoin's existing coins, 2012 to 2026. Study, version 2.3. https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/</pre></div>
 </section>
 </details>
 </main>

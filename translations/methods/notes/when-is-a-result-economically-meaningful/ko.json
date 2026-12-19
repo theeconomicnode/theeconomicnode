@@ -1,0 +1,216 @@
+{
+ "lang": "ko",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "발견은 얼마나 커야 의미가 있을까?"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "통계적으로 실재하는 결과만으로는 부족한 이유: 우리 연구에서는 데이터를 보기 전에 의미 있는 최소 효과를 어떻게 정하고, 검정이 무엇을 검출할 수 있는지를 어떻게 명시하는지 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 14일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "발견은 얼마나 커야 의미가 있을까?"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "수억 건의 트랜잭션이 있으면, 두 집단 사이의 거의 모든 차이가 \"통계적으로 유의\"합니다. 이는 데이터가 차이가 전혀 없는 상태와 맞아떨어지기 어렵다는 뜻입니다. 그 차이가 비트코인을 어떻게 이해해야 하는지를 바꿀 만큼 큰지는 알려 주지 않습니다. 그래서 이제 우리의 모든 프로토콜은 검정을 실행하기 전에 두 개의 숫자를 더 고정합니다. 의미가 있을 최소 효과와, 검정이 찾아낼 수 있는 최소 효과입니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "발행물 유형"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>방법론 노트: 방법론에 대한 설명이며 실증적 발견이 아닙니다.</b> 우리가 일하는 방식을 설명합니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "실재한다고 해서 중요한 것은 아니다"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "통계적 검정은 검정의 가정 아래에서, 관찰된 패턴이 지정된 영가설과 맞아떨어지기 어려운지를 묻습니다. 수억 건의 트랜잭션이 있으면 아주 작은 차이도 통계적으로 검출될 수 있습니다. 우리 데이터는 아예 표본이 아닌 경우도 많습니다. 연구가 체인의 모든 코인을 셀 때는, 그 데이터를 뽑아 온 더 넓은 모집단이 없습니다. 2015년과 2025년 사이의 차이는 그냥 그 차이 자체입니다."
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "그래서 진짜 질문은 \"그것이 있는가?\"에서 \"의미가 있을 만큼 큰가?\"로 옮겨 갑니다. 결과는 통계적으로 실재하는 것 이상이어야 합니다. 우리의 이해를 실질적으로 개선하거나, 우리가 아직 무엇을 알지 못하는지를 실질적으로 밝혀야 합니다(<a href=\"/methods/\">우리 방법이 작동하는 방식</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "미리 고정하는 두 숫자"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "2026년 12월 11일부터, 동결된 모든 프로토콜은 확인 데이터를 살펴보기 전에 다음을 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>경제적으로 의미 있는 최소 효과.</b> 이 기준보다 효과가 작으면, 통계적 근거가 얼마나 강하든 그 결과는 독자가 해당 행동을 어떻게 설명해야 하는지를 바꾸지 못합니다. 데이터가 아니라 질문에서 정합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>검정의 검출 능력.</b> 이 설계로 검정하는 각 결과 지표에 대해 무엇을 검출할 수 있는지를 뜻합니다. 검출 능력은 설계와 검정하는 결과 지표에 따라 달라지므로, 연구 간에 비교할 수 있는 하나의 기준값이 아니라 검정마다 알맞은 형태(구간, 상한이나 하한, 이미 관찰된 효과의 크기)로 밝힙니다. 검정이 의미 있는 효과를 찾아낼 수 없다면, 무언가를 찾지 못했다는 것을 그것이 없다는 증거로 읽을 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "이 숫자들을 미리 고정하는 것이 중요한 이유는 검정을 미리 고정하는 것이 중요한 이유와 같습니다(<a href=\"/methods/notes/why-we-timestamp-protocols/\">검정에 타임스탬프를 찍는 이유</a>). 답이 보이고 나면, 우연히 찾은 효과가 바로 의미 있는 크기라고 정해 버리기가 너무 쉽습니다. 그 날짜 이전에 동결된 프로토콜은 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]의 것을 포함해 이 두 숫자를 밝히지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "적용 사례: 코인 크기와 회전율"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "우리 연구 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [비트코인에서 큰 코인은 더 빨리 움직이지만, 격차는 줄었다]는 크기가 다른 코인에 보유된 비트코인이 얼마나 빨리 지출되는지, 그리고 그것이 2014–19년, 2020–22년, 2023–25년의 세 기간에 걸쳐 바뀌었는지를 묻습니다. 기간 간 비교 검정에서는 코인 크기에 따른 격차와 기간 간 변화 모두에 대해 의미 있는 효과를 <b>2배</b>로 정했습니다. 프로토콜은 그 이유를 한 줄로 밝힙니다. 그보다 작은 차이는 독자가 코인 크기에 따른 행동을 어떻게 설명해야 하는지를 바꾸지 못한다는 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "그 결과 중 두 가지가 이 기준이 어떻게 작동하는지 보여 줍니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>기준을 분명히 넘음.</b> 코인 크기가 가장 큰 경우와 가장 작은 경우를 비교한 모형 추정 비율은 2014–19년에 약 54, 2020–22년에 38, 2023–25년에 6.5였습니다. 검정에서는 추정 비율이 가장 높은 기간과 가장 낮은 기간 사이에 적어도 2배의 격차가 있는지를 구간의 아래쪽 끝으로 판단했습니다. 두 기간을 비교한 배율은 8.3이었고, 그 구간은 5.9에서 11.3이었습니다. 아래쪽 끝조차 2를 훨씬 넘으므로, \"격차가 줄었다\"는 단지 검출 가능한 결과가 아니라 의미 있는 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>기준에 조금 못 미침.</b> 두 번째 검정에서는 가장 큰 코인들(생성 당시 크기가 10,000 BTC 이상인 코인)을 제외하면 100+ BTC 코인의 2020–22년 회전율이 절반 이상 감소하는지를 확인했습니다. 회전율은 최대 47.2% 감소했습니다. 큰 효과이고 기준에 가깝지만, 기준은 50%였으므로 이 검정에서는 절반 이상 감소한다는 것이 ‘뒷받침되지 않음’으로 보고합니다. 아깝게 못 미친 결과를 나중에 반올림해 올리는 일은 결코 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "검출 능력: \"아무것도 찾지 못함\"이 \"판단할 수 없음\"을 뜻할 때"
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "두 번째 숫자는 다른 실수를 막아 줍니다. 검정이 너무 약해 보지 못한 것을 없다고 말하는 실수입니다. 우리의 규칙은, 검정이 의미 있을 효과를 찾아낼 수 없다면 영(null) 결과를 \"효과 없음\"이 아니라 반드시 \"판단할 수 없음\"으로 보고하는 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "검출 능력은 설계에 따라 다르게 작동하며, 어느 것이 적용되는지는 프로토콜에 적혀 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>모집단 전수.</b> 그 연구는 모든 코인을 셉니다. 그 구간은 월을 재표본추출해 얻은 것으로, 수치가 특정 월에 얼마나 좌우되는지를 나타낼 뿐 표본추출에서 오는 불확실성을 나타내지 않습니다. 그 프로토콜은 탐색에서 본 효과(코인 크기별 비교 비율이 약 8배에서 100배를 넘는 수준까지)가 2배를 훨씬 넘으므로, 검정에서 기준을 충족하지 못했더라도 그 결과는 판단에 도움이 되었을 것이라고 적고 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>상한과 하한.</b> 어떤 양은 일정한 범위 안에서만 알 수 있습니다. 그 연구에서는 가장 큰 코인이 얼마나 남아 있는지 정확히 알 수 없고 상한과 하한만 알려져 있으므로, 그 범위에 근거해 검정 결과를 판정했습니다. 프로토콜에는 “상한과 하한만으로는 판정 불가”를 가능한 결과로 미리 명시했습니다. 결과가 하한과 상한 사이에 놓이면 판정 불가로 보고하며, 억지로 판정을 내리지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "발행 여부를 자동으로 가르는 기준값은 없습니다"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "이 숫자들은 해석의 길잡이일 뿐, 그 자체로 연구를 발행하거나 기각하지 않습니다. 최종 결정에서 사람인 편집자가 세 가지 질문을 따로 판단합니다. 결과가 통계적으로 신뢰할 만한가, 경제적으로 의미 있을 만큼 큰가, 그리고 알려진 것을 바꾸는가입니다. 한 기준을 충족했다고 해서 다른 기준도 충족했다고 볼 수는 없습니다. 신중하고 잘 측정된 결과가 의미를 갖기에는 너무 작더라도, 작다고 밝히는 한 발행할 가치가 있을 수 있습니다. “발행할 만큼 충분한 정보를 주지 않음”도 정당한 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "이 노트가 다루지 않는 것"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "이 노트는 효과의 크기를 어떻게 판단하는지 설명합니다. 각 연구가 구체적인 기준값을 어떻게 고르는지는 설명하지 않습니다. 각 프로토콜이 자기 방식으로 자기 이유를 밝히며, 연구 자료와 함께 읽을 수 있습니다. 기준값은 미리 내린 판단이지 보편적인 상수가 아니며, 독자가 다른 기준값을 선호하는 것이 합리적일 수도 있습니다. 데이터와 코드가 공개되어 있으므로 누구나 자기 기준값을 적용할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "이 노트에 대하여"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 방법론에 대한 설명이며 실증적 발견이 아님"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026년 12월 14일"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "발행처"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "라이선스"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "본문 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href=\"/licence/\">자세히</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "색인"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "모든 발행물과 함께 <a href=\"/research/#methods-notes\">연구 등록부</a>에 수록"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "인용 방법"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [발견은 얼마나 커야 의미가 있을까?]. 방법론 노트. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}

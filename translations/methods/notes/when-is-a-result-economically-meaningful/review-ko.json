@@ -1,0 +1,63 @@
+{
+ "page": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "lang": "ko",
+ "translation_sha256": "ff22af7d54a64daea97178d834430bce2b50fc720824e17c9fa406d37f58752b",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35090,
+ "tokens_in": 8465,
+ "tokens_out": 4123,
+ "cost_usd": 0.0291,
+ "usage": {
+  "prompt_tokens": 8465,
+  "completion_tokens": 4123,
+  "total_tokens": 12588,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3631,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish the two comparisons covered by the period test, state the rule for reporting a near miss, and identify what quantity is bounded.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“기간 간 비교 검정” makes the period test sound limited to comparisons between periods. The English says the test set the 2-fold threshold both for the gap between coin sizes and for the change between periods.",
+   "fix": "이 연구에서 기간을 다룬 검정에서는 코인 크기에 따른 격차와 기간 간 변화 모두에 대해 의미 있는 효과를 <b>2배</b>로 정했습니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“아깝게 못 미친” makes the miss sound regrettable, while “반올림해 올리는” can read as a rule about numerical rounding alone. The point is that a result just below the preset threshold is never counted as meeting it after the fact.",
+   "fix": "기준에 근소하게 못 미친 결과를 사후에 기준을 충족한 것으로 처리하는 일은 결코 없습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“가장 큰 코인이 얼마나 남아 있는지” can be read as the number of individual coins still remaining. The English refers to the stock of the largest coins, whose value is known only within bounds.",
+   "fix": "그 연구에서는 가장 큰 코인의 보유량에 대해 정확한 값이 아니라 상한과 하한만 알 수 있으므로, 그 상한과 하한을 근거로 검정 결과를 판정했습니다."
+  }
+ ],
+ "could_not_verify": [
+  "In segment 19, the English does not make clear whether “about” qualifies only 54 or all three fitted ratios. The Korean explicitly qualifies only 54."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, nuance wording; the English period test is named for the period comparison; the gap-between-sizes comparison is covered in the following sentence, no meaning error.",
+  "F2": "rejected: round 3, nuance wording; '반올림해 올리지 않는다' renders 'never rounded up after the fact'; the threshold meaning is clear from the preceding sentence.",
+  "F3": "rejected: round 3, nuance wording; the segment says how much of the largest coins is left (stock), matching the English; the individual-coin reading is not supported by the context."
+ }
+}

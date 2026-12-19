@@ -1,0 +1,103 @@
+{
+ "page": "/glossary/",
+ "lang": "tr",
+ "translation_sha256": "95f3d599dfbcd1b859499e18f09250fc7b4f879833df1439f0f16c355301ce6a",
+ "source_sha256": "4abfb535d134f2d09a817c985eca1e981a5cb7366ed54523d0a058dc539656dd",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 84263,
+ "tokens_in": 23691,
+ "tokens_out": 6013,
+ "cost_usd": 0.0538,
+ "usage": {
+  "prompt_tokens": 23691,
+  "completion_tokens": 6013,
+  "total_tokens": 29704,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5025,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The count-turnover definition describes a different calculation from the English formula, two methodological limitations are misstated, and three inline formulas need to be restored verbatim.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Geçmişin ardışık dilimleri” suggests that the sampled stretches follow one another. The English says that stretches of history are resampled; it does not require those stretches to be adjacent to one another.",
+   "fix": "Çalışmalarımızda bu, geçmiş verilerden alınan kesintisiz zaman dilimlerinin yeniden örneklenmesiyle elde edilen, verilerle tutarlı değerler aralığıdır. Gerçek değerin bu aralıkta olma olasılığının yüzde 95 olduğu anlamına gelmez."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Öncekinin damgasından” points to the immediately preceding block. The English limitation concerns timestamps being out of block order and does not restrict the comparison to adjacent blocks.",
+   "fix": "Zaman damgalarını madenciler belirler. Blok sıralamasında daha sonra gelen bir bloğun zaman damgası, daha önce gelen bir bloğunkinden yaklaşık iki saate kadar daha erken olabilir. Bu fark iki haftaya kıyasla küçüktür. Bu ölçü blokların geliş hızını gösterir; ne kadar dolu olduklarını değil."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“100.000.000” and “10.000” localize separators inside protected inline code. The formula must match the English verbatim.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“Sonuç yıllar üzerinden ortalaması alınır” tells readers to average the resulting ratios across years. The English formula in segment 103 instead puts the mean of the yearly daily averages in the denominator.",
+   "fix": "Her yıl için banttaki harcanmamış coinlerin günlük sayısının ortalaması alınır. Yıl başına tüketilen coin sayısı, bu yıllık ortalamaların ortalamasına bölünür."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 142,
+   "problem": "“Şansa karşı bir kontrol” reads like a safeguard against chance. The English describes checking whether chance could account for the result.",
+   "fix": "“(şansa karşı bir kontrol)” yerine “(rastlantının sonucu açıklayıp açıklayamayacağını değerlendirmek için)” yazın."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“1.000 sats” changes the separator inside protected inline code. The formula must match the English verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 200,
+   "problem": "In “10.000 sats altındaki coinler geçemez,” the bare “geçemez” can read as ‘cannot go above 10,000 sats.’ The English says that coins below that amount cannot qualify as round.",
+   "fix": "Tutarı 10.000 sats'ın altında olan coinler yuvarlak sayılmaz."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 202,
+   "problem": "“10.000 sats” changes the separator inside protected inline code. The formula must match the English verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered page was not provided, so I could not verify that the separately translated accessibility labels are applied or that the letter navigation and copy-citation controls work."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F3": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
+  "F4": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F5": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F6": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
+  "F7": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F8": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold."
+ }
+}

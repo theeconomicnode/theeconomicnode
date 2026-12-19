@@ -1,0 +1,53 @@
+{
+ "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "lang": "es",
+ "translation_sha256": "714204ffec00612f6ca863648a2b2f58104b8bca7e54284516ad068319db44e5",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32858,
+ "tokens_in": 7848,
+ "tokens_out": 2270,
+ "cost_usd": 0.0192,
+ "usage": {
+  "prompt_tokens": 7848,
+  "completion_tokens": 2270,
+  "total_tokens": 10118,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits both the subject of the studies and the fact that the note explains why the stated practices matter.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Nuestros estudios» omits «Bitcoin», which specifies what the studies are about.",
+   "fix": "Replace «nuestros estudios» with «nuestros estudios sobre Bitcoin»."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The description ends at «afirmaciones más acotadas» and omits «and why they matter».",
+   "fix": "Replace «afirmaciones más acotadas.» with «afirmaciones más acotadas, y por qué todo ello importa.»"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: adding 'de Bitcoin' takes the description past the 160-character limit (151 now, 162 with it); the title and page already name Bitcoin",
+  "F2": "rejected: adding 'y por qué importan' would push the description past the 160-character limit"
+ }
+}

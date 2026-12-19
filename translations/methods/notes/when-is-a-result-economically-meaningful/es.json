@@ -1,0 +1,216 @@
+{
+ "lang": "es",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "¿Cuándo es un hallazgo lo bastante grande para importar?"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "Por qué no basta un resultado estadísticamente real: cómo fijan nuestros estudios, antes de ver los datos, el menor efecto relevante y lo que la prueba detecta."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">14 de diciembre de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "¿Cuándo es un hallazgo lo bastante grande para importar?"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "Con cientos de millones de transacciones, casi cualquier diferencia entre dos grupos es \"estadísticamente significativa\". Eso indica que los datos son difíciles de conciliar con la ausencia total de diferencia. No indica si esa diferencia es lo bastante grande como para cambiar la manera en que alguien debería entender Bitcoin. Por eso, antes de ejecutar una prueba, cada uno de nuestros protocolos fija ahora dos números más: el menor efecto que importaría y el menor efecto que la prueba puede detectar."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Tipo de publicación"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Nota metodológica: una explicación metodológica, no un hallazgo empírico.</b> Explica cómo trabajamos. No presenta ningún resultado, no tiene asignado ningún tipo de resultado y no se cuenta como estudio."
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "Real no es lo mismo que importante"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "Una prueba estadística pregunta si el patrón observado es difícil de conciliar con una hipótesis nula especificada, dados los supuestos de la prueba. Con cientos de millones de transacciones, incluso diferencias muy pequeñas pueden ser estadísticamente detectables. A menudo, nuestros datos ni siquiera son muestras. Cuando un estudio cuenta todas las monedas de la cadena, no hay una población más amplia de la que se hayan extraído: la diferencia entre 2015 y 2025 es, sencillamente, la diferencia."
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "Eso desplaza la verdadera pregunta de \"¿está ahí?\" a \"¿es lo bastante grande para importar?\". Un resultado tiene que ser algo más que estadísticamente real. Debe mejorar de forma sustancial lo que entendemos, o establecer de forma sustancial qué es lo que no entendemos (<a href=\"/methods/\">cómo funcionan nuestros métodos</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "Dos números fijados de antemano"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "Desde el 11 de diciembre de 2026, cada protocolo congelado declara, antes de examinar los datos de confirmación:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>El menor efecto económicamente relevante.</b> El tamaño por debajo del cual el resultado no cambiaría la manera en que un lector debería describir el comportamiento, sea cual sea su fuerza estadística. Se elige a partir de la pregunta, no de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>La capacidad de detección de la prueba.</b> Lo que este diseño puede revelar para cada resultado que evalúa. La detección depende del diseño y del resultado evaluado, así que se declara prueba por prueba, en los términos adecuados (un intervalo, una cota o el tamaño de los efectos ya vistos), y no como un único umbral comparable entre estudios. Si una prueba no puede detectar el efecto relevante, no encontrar algo no puede leerse como evidencia de que no existe."
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "Fijarlos de antemano importa por la misma razón por la que importa fijar las pruebas (<a href=\"/methods/notes/why-we-timestamp-protocols/\">por qué sellamos en el tiempo nuestras pruebas</a>): una vez visible la respuesta, es demasiado fácil decidir que el efecto que acabamos encontrando tiene justo la magnitud que importa. Los protocolos congelados antes de esa fecha, incluido el de <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?], no declaraban estos dos números."
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "Un ejemplo práctico: tamaño de las monedas y rotación"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "Nuestro estudio <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido] pregunta a qué velocidad se gasta el bitcoin guardado en monedas de distintos tamaños, y si eso cambió a lo largo de tres periodos: 2014–19, 2020–22 y 2023–25. Su prueba por periodos fijó el efecto relevante en <b>un factor de 2</b> para la diferencia por tamaño y para el cambio entre periodos. El protocolo da la razón en una línea: diferencias menores no cambiarían la manera en que un lector debería describir el comportamiento por tamaño de moneda."
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "Dos de sus resultados muestran el listón en acción:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>Claramente por encima del listón.</b> La razón ajustada entre las categorías de monedas de mayor y menor tamaño fue de aproximadamente 54 en 2014–19, 38 en 2020–22 y 6.5 en 2023–25. La prueba evaluó si las razones más alta y más baja de los tres periodos diferían en un factor de al menos 2, según el extremo inferior del intervalo. El factor de diferencia fue de 8.3, con un intervalo de 5.9 a 11.3. Incluso su extremo inferior está muy por encima de 2, así que \"la brecha se ha reducido\" es un resultado relevante, no solo detectable."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>Justo por debajo del listón.</b> Una segunda prueba preguntaba si quitar las monedas más grandes de todas (las creadas con 10 000 BTC o más) reduciría en la mitad o más la rotación de las monedas de 100+ BTC en 2020–22. La redujo como máximo en un 47.2 %. Es un efecto grande y cercano al umbral, pero el umbral era del 50 %, así que la prueba se informa como \"no respaldada\". Si un resultado se queda por poco por debajo del umbral, nunca se redondea al alza a posteriori."
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "Detección: cuando \"no encontramos nada\" significa \"no se pudo determinar\""
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "El segundo número protege contra un error distinto: dar algo por ausente porque la prueba era demasiado débil para verlo. Nuestra regla es que, si la prueba no puede detectar un efecto que importaría, un resultado nulo se informa como \"no se pudo determinar\", nunca como \"sin efecto\"."
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "La detección funciona de forma distinta según el diseño, y el protocolo indica cuál se aplica:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>Recuentos de población.</b> Ese estudio cuenta todas las monedas. Sus intervalos proceden de remuestrear meses, y describen cuánto depende una cifra de meses concretos, no la incertidumbre del muestreo. Su protocolo señala que los efectos vistos en la exploración (razones por tamaño de aproximadamente 8 a más de 100) superan con mucho un factor de 2, así que un resultado que no cumpliera el criterio de la prueba habría sido informativo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>Cotas.</b> Algunas magnitudes solo se conocen dentro de unos límites. En ese estudio, del stock de las monedas más grandes solo se conocen las cotas, no el valor exacto, así que el resultado de la prueba se determinó a partir de esas cotas. El protocolo contemplaba de antemano «sin resolver por las cotas» como resultado posible. Un resultado que cae entre las cotas se informa como sin resolver, no se fuerza a un veredicto."
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "Sin corte automático"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "Estos números orientan la lectura; no publican ni rechazan un estudio por sí solos. En la decisión final, un editor humano juzga tres preguntas por separado: ¿es el resultado estadísticamente fiable?, ¿es lo bastante grande para importar económicamente? y ¿cambia lo que se sabe? Superar una nunca implica superar las otras. Un resultado cuidadoso y bien medido que es demasiado pequeño para importar puede merecer publicarse igualmente, siempre que se describa como pequeño. \"No es lo bastante informativo para publicarse\" también es un resultado legítimo."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Lo que esta nota no cubre"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "Explica cómo se juzga el tamaño de un efecto. No explica cómo elige cada estudio su umbral concreto; cada protocolo da su propia razón, en sus propios términos, y puede leerse con los materiales del estudio. Los umbrales son decisiones de criterio que se toman de antemano, no constantes universales, y es razonable que un lector prefiera otro. Como los datos y el código se publican, cualquiera puede aplicar el suyo."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Acerca de esta nota"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicación metodológica, no un hallazgo empírico"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicada"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Entidad editora"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Licencia"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; el código de la nota, MIT. <a href=\"/licence/\">Detalles</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Índice"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Incluida en el <a href=\"/research/#methods-notes\">registro de investigaciones</a> junto con todas las publicaciones"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Cómo citar"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [¿Cuándo es un hallazgo lo bastante grande para importar?]. Nota metodológica. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "lang": "ja",
+ "translation_sha256": "813379b1c164877c621fa7b14913616776ae6aa53d1a7081d8e8e8d49dcd59db",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36281,
+ "tokens_in": 8970,
+ "tokens_out": 3282,
+ "cost_usd": 0.0254,
+ "usage": {
+  "prompt_tokens": 8970,
+  "completion_tokens": 3282,
+  "total_tokens": 12252,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3040,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation otherwise preserves the distinction between what the node records, what must be inferred, and what requires outside evidence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「ただし、その時刻は正確ではありません」 states categorically that the timestamp is inaccurate. The English says that Bitcoin's rules constrain the timestamp without ensuring that it is exact.",
+   "fix": "ただし、これらのルールはタイムスタンプが正確な時刻を示すことまでは保証しません。"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 35: The English does not make clear whether “it” in “the machine it runs on” refers to the full node or the data extraction process. 「それ」 in the translation can be read as referring to the latter."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, nuance wording; 'ただし、その時刻は正確ではありません' renders 'but not exact' directly, immediately after stating the rule limits; the English is equally categorical. Not a factual error."
+ }
+}

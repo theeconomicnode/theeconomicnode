@@ -1,20 +1,22 @@
 # Outside review of 2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.05 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-18, about $0.09.
 
-The title and headline finding are supported, with no publication blocker in the supplied post text. Give the written versions a dated numerical result, and verify that the video itself retains the own-wallet caveat and chart credits.
+No publication blockers in the supplied copy. The figures match the study, including the rounded period comparisons and the exact 1,000–9,999-sat range; the main improvements are to explain what the movement rate counts and distinguish the two ways of measuring the gap.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky part 1, X part 1 and YouTube description): “Bitcoin held in large coins … is spent far more often … but the gap has narrowed sharply since 2014–19” follows the published summary, but gives neither the measured size groups nor a numerical result. “Since 2014–19” also leaves the end of the comparison unstated; the 2026 check did not establish that the whole size pattern persisted.  
-  Fix: Use the published comparison: “Over 2014–2025, bitcoin in coins (separate pieces of bitcoin) of 100 BTC or more was spent about 39 times as often, for the amount held, as in coins of 1,000–10,000 sats. The gap narrowed sharply in 2023–25.” Keep the own-wallet caveat.
-- **F2** (major, rule 10, Video title card and narration): The title card quoted in the alt text says bitcoin in large coins “is spent far more often,” but the supplied video description does not establish that the on-screen text or narration explains that this is coin movement, not necessarily money changing hands. The written platform descriptions carry the caveat; check that it also travels with the video.  
-  Fix: If the caveat is absent from the video, put it beside the finding on screen and in the narration: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F3** (major, rule 5, Video charts): “3 charts from the study, each with its published caption” does not establish that the study's source credit is visible on each chart. No credit appears in the supplied chart descriptions.  
-  Fix: Retain the credit on all 3 charts: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
-- **F4** (major, rule 5, Video alt, slope chart): “Slope chart of turnover by coin size across three eras” leaves the dates and per-year unit implicit, and the description cuts off at “The lines converg,” losing the chart's takeaway.  
-  Fix: Restore the caption and spell out the periods: “How many times a year each coin size was spent, for the amount held, in 2014–19, 2020–22 and 2023–25. Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”
-- **F5** (minor, rule 0, YouTube description): “Spending includes moves between one owner's own wallets” is repeated in the next paragraph. The description could use that space to say what the result means before giving the caveat once.  
-  Fix: Replace the first own-wallet sentence with “Coin size alone can't be used to tell working balances from savings.” Keep the “What it does not show” paragraph.
-- **F6** (minor, rule 0, YouTube sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation. The promise line is fixed.  
-  Fix: Set the promise on its own as “Understanding Bitcoin's economy, one finding at a time.”
+- **F1** (major, rule 2, Bluesky part 1, X part 1, and YouTube opening): “Moved far more often, for the amount held” preserves the study’s comparison, but leaves implicit that this is the amount of bitcoin moved relative to the amount held by each size group, not how often an individual coin moves. “This is about coins, not people” addresses a different limitation.  
+  Fix: Add: “This describes each size as a whole, not how likely any single coin is to move.”
+- **F2** (major, rule 3, YouTube, second paragraph): “Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times” signals that the comparison uses all eight sizes, but the next sentence gives a direct comparison of the largest and smallest groups. Readers could take the two sentences as using the same calculation. The earlier periods swap order when only the two end groups are compared.  
+  Fix: Say “The gap shown by that line was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.” Start the next sentence with “Comparing only the smallest and largest sizes over 2014–2025…”
+- **F3** (minor, rule 0, Bluesky, X, and YouTube): The copy gives the finding and the caveat, but skips the economic puzzle behind them. “This is about coins, not people” tells readers what not to infer, but not why the result is interesting.  
+  Fix: After the finding, add the study’s contrast: “You might expect the very large ones to sit still while small change circulates. On the chain it has been the other way round.”
+- **F4** (minor, rule 0, YouTube, second paragraph): “Moving coins between one owner’s own wallets counts too” opens the evidence paragraph, separating this caveat from the related explanation under “What it does not show.”  
+  Fix: Move that sentence to “What it does not show,” after the numerical comparisons.
+- **F5** (minor, rule 0, Video title and title card): “Bitcoin: More moved per BTC held in big pieces” leaves the subject of “moved” implicit. The comparison is supported, but the wording is harder to read than it needs to be.  
+  Fix: Use “Bitcoin moved more per BTC held in big pieces. Gap narrowed” in both places.
+- **F6** (minor, rule 0, Video alt, heatmap description): “Annualised” uses UK spelling rather than the house’s US spelling.  
+  Fix: Use “annualized.”
+- **F7** (note, rule 4, Claim table): The table cites the overall finding but does not trace “about 39 times” or “54 times … 38 times … and 6.5 times” to their separate results. Both are supported by the source.  
+  Fix: Add separate claim-table entries for P009c H1 (39.1 over 2014–2025) and P009c H2 (the comparison across all eight sizes, 53.9, 38.5 and 6.5, with the study’s rounded wording used in the description).

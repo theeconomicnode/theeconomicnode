@@ -69,6 +69,12 @@ def check(root=ROOT, themes=None):
     rel = os.path.join(root, 'distribution', 'releases.toml')
     if os.path.isfile(rel):
         known |= {r.get('slug') for r in tomllib.load(open(rel, 'rb')).get('release', [])}
+    st = data.get('start') or {}
+    if st:
+        if st.get('study') not in known: errs.append(f'reading-paths.json start: {st.get("study")!r} is not a study')
+        if not (st.get('why') or '').strip(): errs.append('reading-paths.json start: "why" is missing')
+        m = CHAIN.search(st.get('why') or '')
+        if m: errs.append(f'reading-paths.json start: {m.group(0)!r} reads as a chain of steps')
     seen = set()
     for p in data.get('paths', []):
         pid = p.get('id', '')
@@ -133,8 +139,17 @@ def _meta(st):
     return f'{n} {"study" if n == 1 else "studies"} · ' + ('all published' if pub == n else f'{pub} published so far')
 
 
-def _step_html(x):
+def _step_html(x, seen=None):
+    """One step. A study already shown in full in an earlier path on this page (seen: {slug: (path id, question)})
+    appears compactly: its title, why it is in this path, and a link to the full summary (UX audit, founder decision
+    Dec 19, 2026: the same finding and limits repeated two or three times made the page long)."""
     e = html.escape
+    if x['kind'] == 'study' and seen and x['slug'] in seen:
+        pid, pq = seen[x['slug']]
+        return (f'<li class="again"><span class="badge b-study">Study</span> <span class="muted">{long_date(x["date"])}</span>\n'
+                f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
+                f'<p class="why"><b>Why it is in this path:</b> {e(x["why"])}</p>'
+                f'<p class="lim muted">Its finding and limits are summarized under <a href="#{e(pid)}">{e(pq)}</a>.</p></li>')
     if x['kind'] == 'study':
         return (f'<li><span class="badge b-study">Study</span> <span class="muted">{long_date(x["date"])}</span>\n'
                 f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
@@ -148,41 +163,75 @@ def _step_html(x):
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
-def body(S, root, reg, booked_list, explore_card=''):
+def topic_id(short_name):
+    """A topic's address from its short name ("What the chain shows" -> what-the-chain-shows), as build.py topic_id."""
+    return re.sub(r'[^a-z0-9]+', '-', short_name.lower()).strip('-')
+
+
+def start_card(root, reg):
+    """"New here?": one published study suggested for a first read (reading-paths.json "start"). Left out if the
+    study is not published."""
+    e, st = html.escape, load(root).get('start') or {}
+    pub = {x['slug']: x for x in reg['studies'] if x.get('published')}
+    slug = st.get('study')
+    if slug not in pub: return ''
+    sj = _study(root, slug) or {}
+    return (f'<aside class="rp-start" aria-labelledby="rp-start-h"><p class="kicker-top" id="rp-start-h">New here? Start with this study</p>'
+            f'<a class="pt" href="/research/{e(slug)}/">{e(pub[slug].get("title") or sj.get("title", ""))}</a>'
+            f'<p class="find">{e(sj.get("finding_sentence", ""))}</p><p class="why">{e(st.get("why", ""))}</p>'
+            f'<p class="go"><a href="/research/{e(slug)}/">Read the study</a></p></aside>')
+
+
+def body(S, root, reg, booked_list, explore_card='', signup=''):
     """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
     filters and "Show more" for when there are many."""
     e = html.escape
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
-    out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
-           '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
-           'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
+    out = ['<div class="rp">', '<p class="kicker-top">Start here</p>', '<h1>Start with a question</h1>',
+           '<p class="lede">Bitcoin gets called money, an investment and a payment network. But how does it actually work '
+           'as an economy? Do people spend it or keep it? What does it cost to use? Do miners follow the rules when bending '
+           'them would pay?</p>',
+           '<p class="lede2">We look for answers in Bitcoin\'s public record, which keeps every transaction and every block, '
+           'and we say what that record can\'t tell us. You don\'t need to know Bitcoin to follow along. Pick a question '
+           'below, or start with the study we suggest for newcomers.</p>']
+    out.append(start_card(root, reg))
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
     short = S.get('research_themes', {}).get('short', {})
-    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}">{e(short.get(g, g))} <b></b></button>' for i, g in enumerate(groups))
+    # data-id is the topic address (?topic=money), the same one the research register and charts use (build.py topic_id)
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(g)}">{e(short.get(g, g))} <b></b></button>'
+                    for i, g in enumerate(groups))
     out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
                'aria-label="Find a reading path" autocomplete="off"></div>'
                f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
                '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
     out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
                + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
+    out.append('<p class="rp-order muted"><b>How to read a path.</b> The numbers are a suggested reading order, not a '
+               'chain of proven steps. Each study stands on its own.</p>')
+    seen = {}
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
         out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
         for p, st in ps:
-            words = ' '.join([p['question'], p['intro']] + [x['title'] for x in st]).lower()
+            # Search reads the question, intro and each step's title, finding and reason (Dec 18, 2026 audit: "difficulty"
+            # found nothing because only titles were searched).
+            words = ' '.join([p['question'], p['intro']] + [' '.join([x['title'], x.get('finding') or x.get('question') or '', x.get('why') or ''])
+                                                             for x in st]).lower()
             out.append(f'<section class="path" id="{e(p["id"])}" data-t="{e(words)}" aria-labelledby="{e(p["id"])}-h">'
                        f'<h3 id="{e(p["id"])}-h">{e(p["question"])}</h3><p class="intro">{e(p["intro"])}</p>'
-                       '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
+                       '<ol class="steps2">' + ''.join(_step_html(x, seen) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
+            for x in st:
+                if x['kind'] == 'study': seen.setdefault(x['slug'], (p['id'], p['question']))
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
     out.append(explore_card)  # shared with the research register; empty before the explorer launches
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
                'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
                '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
+    out.append(signup)  # the "Get the next finding" box (build.py home_signup style); empty without a newsletter
     out.append('<p class="muted small">Prefer a full list? See the <a href="/research/">research register</a>.</p></div>')
     out.append(SCRIPT.replace('__STEPS__', str(STEPS_SHOWN)).replace('__PATHS__', str(PATHS_SHOWN)))
     return '\n'.join(out)
@@ -192,7 +241,9 @@ def body(S, root, reg, booked_list, explore_card=''):
 SCRIPT = r'''<script>(function(){var R=document.querySelector('.rp');if(!R)return;
 var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(R.querySelectorAll('.chips button')),
 paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
-F.hidden=false;if(paths.length>8)R.querySelector('.qs').hidden=true;
+function clr(i){var w=document.createElement('span');w.className='sbox';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='sclear';b.setAttribute('aria-label','Clear search');b.textContent='\u00d7';b.hidden=!i.value;w.appendChild(b);
+ i.addEventListener('input',function(){b.hidden=!i.value});b.addEventListener('click',function(){i.value='';b.hidden=true;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()})}
+F.hidden=false;clr(q);if(paths.length>8)R.querySelector('.qs').hidden=true;
 paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
  li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
  b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');
@@ -206,8 +257,13 @@ function run(){var t=q.value.trim().toLowerCase(),n=0;
  groups.forEach(function(s){var ps=paths.filter(function(p){return p.closest('.pgroup')===s}),shown=0,lim=(t||g!==''||open[s.dataset.g])?1e9:P,m=0;
   ps.forEach(function(p){var ok=hit(p);if(ok)m++;p.hidden=!ok||shown>=lim;if(ok&&shown<lim)shown++});
   s.hidden=m===0;n+=m;var b=s.querySelector('.more-p');b.hidden=m<=shown;b.textContent='Show all '+m+' paths'});
- R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
-q.addEventListener('input',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
+ var sc=R.querySelector('.sclear');if(sc)sc.hidden=!q.value;R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
+function save(){var u=new URLSearchParams(location.search),t=q.value.trim(),c=chips.filter(function(x){return x.dataset.g===g})[0];
+ if(c&&c.dataset.id)u.set('topic',c.dataset.id);else u.delete('topic');if(t)u.set('q',t);else u.delete('q');
+ var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}
+(function(){var u=new URLSearchParams(location.search),c=chips.filter(function(x){return x.dataset.id&&x.dataset.id===u.get('topic')})[0];
+ if(c)g=c.dataset.g;if(u.get('q'))q.value=u.get('q')})();
+q.addEventListener('input',function(){run();save()});q.addEventListener('search',function(){run();save()});q.addEventListener('change',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run();save()})});
 function reveal(){var h=decodeURIComponent(location.hash.slice(1)),p=h&&document.getElementById(h);
  if(p&&p.classList.contains('path')&&p.hidden){q.value='';g='';open[p.closest('.pgroup').dataset.g]=1;run();p.scrollIntoView()}}
 run();reveal();addEventListener('hashchange',reveal)})();</script>'''

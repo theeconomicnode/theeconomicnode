@@ -25,8 +25,9 @@ PLAIN_RE = getattr(pw, 'PAGE_TOP_RE', pw.PLAIN_TOP_RE)
 
 # Founder, Dec 16, 2026: every post stands on its own. A post (or a thread's first part) never opens by answering a
 # question the reader can't see ("Yes, strongly: ...", "Small coins, yes: ...", "Partly: ..."), the page's short answer.
-ANSWER_OPENER = re.compile(r"^\s*(?:(?:yes|no|partly|mostly|not really|not clearly|somewhat|largely|only partly)\b[^.?!\n]{0,25}?[,:;.]"
-                           r"|[^.?!\n]{0,40}?,\s*(?:yes|no)\s*[:;,])", re.I)
+# One rule for posts and a study's reused texts: tools/standalone_check.py ANSWER_OPENER.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from standalone_check import ANSWER_OPENER
 
 
 def check_standalone(post):
@@ -42,9 +43,89 @@ def check_standalone(post):
     return out
 
 
+# Founder, Dec 18, 2026 (new posting standard, PLAYBOOK section 7f): every post AND every thread part stands alone, since
+# feeds and search show replies on their own. A part that opens by pointing back ("That estimate...", "We'd need...",
+# "Yet across...") fails. Threads keep to 3 parts and parts to 2 numbers by default; both are warnings, because the
+# founder allows a longer thread that genuinely adds value and a three-way comparison set out as a short list.
+STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+# Clear back-references fail: a connector, or a pronoun standing for something said earlier. "This/that/these/those
+# <noun>" only warns, since "This study counted..." can name its subject.
+# "So far ...", "Then-record ..." and a part that opens with its own question ("Which currencies ...? Mostly ...") name
+# their subject, so they pass.
+BACK_OPENER = re.compile(r"^\s*(?:yet|but|so(?!\s+far\b)|and|also|even so|then(?!-)|still|we'd|which(?![^.!?\n]*\?)|it|it's|its|they|"
+                         r"(?:this|that|these|those)(?:'s|\s+(?:is|are|was|were|means|shows|estimate|figure|number|share)))\b", re.I)
+SOFT_OPENER = re.compile(r"^\s*(?:this|that|these|those)\b", re.I)
+DEFAULT_MAX_PARTS = 3
+DEFAULT_MAX_NUMBERS = 2
+_YEARS = re.compile(r"\b(?:19|20)\d\d(?:\s*(?:–|-|to)\s*(?:(?:19|20)?\d\d))?\b")
+_FIGURE = re.compile(r"\d[\d,.]*")
+
+
+_SCOPE = re.compile(r"\$\d[\d,.]*|\d[\d,.]*\s*(?:sats?|BTC|blocks?)\b|\d+\s*(?:of|in)\s+\d+|\b(?:one|two|three)\b")
+
+
+def _numbers(line):
+    """Result figures in a line: years, dollar and sat/BTC amounts that set the population, and "8 of 12" style counts
+    are left out, so the count is of the results a reader has to hold in mind."""
+    line = _SCOPE.sub('', re.sub(r'https?://\S+', '', _YEARS.sub('', line)))
+    return len(_FIGURE.findall(line))
+
+
+def check_context_free(post):
+    """Writing standard (founder, Dec 19, 2026; distribution/WRITING-STANDARD.md): a post part must not say "did it" for an
+    action it never names, and its first line must not state a present-tense rise, fall or cause as a general rule.
+    Same demonstrable checks as tools/standalone_check.py for a study's reused texts; posts scheduled from Dec 19."""
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < STANDARD_FROM:
+        return []
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    import standalone_check as sc
+    out = []
+    for platform in post.platforms:
+        for i, part in enumerate(post.parts(platform), 1):
+            t = part.get('text', '')
+            m = sc.dangling_action(t)
+            if m:
+                out.append(f'standalone: {platform} part {i} says "{m.group(0)}" without naming the action; it must stand alone')
+            first = t.strip().splitlines()[0] if t.strip() else ''
+            if i == 1 and sc.RULE.match(first):
+                out.append(f'standalone: the {platform} opening states a present-tense rule ("{first[:50]}"); say what happened in the period studied')
+    return out
+
+
+def check_parts_standalone(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < STANDARD_FROM:
+        return [], []
+    E, W = [], []
+    for platform in post.platforms:
+        if platform == 'youtube':
+            continue
+        parts = post.parts(platform)
+        for i, part in enumerate(parts, 1):
+            text = part.get('text', '')
+            if BACK_OPENER.match(text):
+                E.append(f'standalone: {platform} part {i} opens by pointing back ("{text[:30]}..."); every part must make '
+                         'sense on its own: name its subject (PLAYBOOK 7f, founder Dec 18, 2026)')
+            elif SOFT_OPENER.match(text):
+                W.append(f'standalone: {platform} part {i} opens with "{text.split()[0]}"; check that it names its own subject '
+                         '(PLAYBOOK 7f)')
+            prose = [ln for ln in text.splitlines() if not ln.lstrip().startswith(('•', '-'))]
+            n = sum(_numbers(ln) for ln in prose)
+            if n > DEFAULT_MAX_NUMBERS:
+                W.append(f'{platform} part {i}: {n} numbers outside a list; two per part is the default (PLAYBOOK 7f)')
+        if len(parts) > DEFAULT_MAX_PARTS and post.kind != 'video':
+            W.append(f'{platform}: {len(parts)} parts; 3 is the default (PLAYBOOK 7f): keep a longer thread only when '
+                     'every extra part adds something a reader would miss')
+    return E, W
+
+
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
 GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
+# A guide that warns on nearly every post is not read (Dec 19 audit: 20 of 23 posts). Warn only when a post is well above
+# the guide, and count each list line as its own sentence (a three-line list is not one 30-word sentence).
+GRADE_WARN_MARGIN = 2.0
 
 
 def _syllables(w):
@@ -57,7 +138,7 @@ def _syllables(w):
 
 def reading_grade(text):
     text = re.sub(r'https?://\S+|#\w+', '', text)
-    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}', text) if re.search(r'[A-Za-z]', s)]
+    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}|\n(?=\s*[•-])|(?<=:)\n', text) if re.search(r'[A-Za-z]', s)]
     words = re.findall(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.%]*", text)
     if not words:
         return 0.0
@@ -74,8 +155,8 @@ def warn_grade(post):
         return []
     pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
     g = reading_grade(text)
-    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
-            'words help'] if g > GRADE_GUIDE else []
+    return [f'reading grade {g:.1f} ({pl}) is well above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
+            'words help'] if g > GRADE_GUIDE + GRADE_WARN_MARGIN else []
 
 
 def check_plain(post):
@@ -85,7 +166,7 @@ def check_plain(post):
     out, seen = [], set()
     for platform in post.platforms:
         for part in post.parts(platform):
-            text = part.get('text', '')
+            text = re.sub(r'https?://\S+', '', part.get('text', ''))   # a study's link may hold a term (confirmation-bunching) the reader never sees as text
             for m in PLAIN_RE.finditer(text):
                 term = m.group(0).lower()
                 if text[m.end():m.end() + 2] == ' (' or term in seen:
@@ -112,6 +193,93 @@ def check_narrated(posts, published):
     return out
 
 
+def warn_repeat_chart(posts, all_posts):
+    """Founder Dec 18 2026: the same chart must not appear in a video and in a text post of the same study within 48 hours
+    (it looks repetitive in the feed). Warns on the video; fix by picking other charts for the video."""
+    import json
+    W = []
+    post_ids = {}
+    if posts.kind != 'video' or not isinstance(posts.scheduled, dt.datetime) or posts.scheduled.date().isoformat() < '2026-12-18':
+        return W
+    vj = os.path.join(posts.dir, 'video.json')
+    if not os.path.isfile(vj):
+        return W
+    spec = json.load(open(vj))
+    mine = {os.path.splitext(os.path.basename(x))[0] for x in [spec.get('cover')] + [sl.get('image') for sl in spec.get('slides', [])] if x}
+    for o in all_posts:
+        if o is posts or o.source != posts.source or o.kind == 'video' or not isinstance(o.scheduled, dt.datetime):
+            continue
+        if abs((o.scheduled - posts.scheduled).total_seconds()) > 48 * 3600:
+            continue
+        theirs = {os.path.splitext(i.get('file', ''))[0] for pt in o.parts('bluesky') for i in pt.get('images', [])}
+        if mine & theirs:
+            W.append(f'chart repeat: {sorted(mine & theirs)} is in this video and in {o.id} within 48 h; use other charts for the video')
+    return W
+
+
+def check_media(media_dir=None):
+    """(errors, notes) for distribution/media/<slug>.toml clip data (founder, Dec 19, 2026, audit item 6): valid TOML
+    and a study that exists (errors), and every video caption and Shorts line word for word on the study's page, every
+    chart a published chart of it: an error while the study is upcoming, a note once launched (pages rewritten since
+    their launch no longer match older clip data; fix it before the clip is used again)."""
+    import bank as _bank
+    media_dir = media_dir or q.MEDIA_DIR
+    E, N = [], []
+    for name in sorted(os.listdir(media_dir)) if os.path.isdir(media_dir) else []:
+        if not name.endswith('.toml'): continue
+        slug = name[:-5]; sd = os.path.join(q.ROOT, 'studies', slug)
+        if not os.path.isfile(os.path.join(sd, 'study.json')):
+            E.append(f'distribution/media/{name}: no study {slug}'); continue
+        try:
+            import tomllib
+            with open(os.path.join(media_dir, name), 'rb') as fh: tomllib.load(fh)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'distribution/media/{name}: not valid TOML: {e}'); continue
+        try:
+            import package as P, json as _j
+            with open(os.path.join(sd, 'study.json'), encoding='utf-8') as fh:
+                st = q.with_media(_j.load(fh))
+            if not os.path.isfile(os.path.join(sd, 'index.html')): continue
+            text = P.page_text(sd)
+            if st.get('video'): P.video_slides(st, sd, text)
+            if st.get('shorts'):
+                sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+                import shorts as SH
+                sj, page = SH.load(sd); SH.scripts(sj, page)
+        except SystemExit as e:
+            (E if _bank.upcoming(slug) else N).append(f'distribution/media/{name}: {e}')
+    return E, N
+
+
+def check_manifests(queue=None):
+    """(errors, notes) for each launch's package manifest (package.py MANIFEST; founder, Dec 19, 2026, release-process
+    audit item 7). A malformed manifest, or a skipped asset without its reason, is an error. A missing asset is listed
+    on every run until a follow-up completes it or the owner records it as skipped with the reason."""
+    import tomllib
+    queue = queue or q.QUEUE
+    E, N = [], []
+    for name in sorted(os.listdir(queue)) if os.path.isdir(queue) else []:
+        path = os.path.join(queue, name, 'package.toml')
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, 'rb') as f:
+                m = tomllib.load(f)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'{name}/package.toml: not valid TOML: {e}')
+            continue
+        for a in m.get('asset', []):
+            st, note, an = a.get('status'), str(a.get('note', '')).strip(), a.get('name', '?')
+            if st not in ('completed', 'skipped', 'missing'):
+                E.append(f'{name}/package.toml: {an}: status must be completed, skipped or missing')
+            elif st == 'skipped' and not note:
+                E.append(f'{name}/package.toml: {an} is skipped without a reason; say why in note')
+            elif st == 'missing':
+                N.append(f'{m.get("slug", name)}: {an} is MISSING ({note or "no note"}); complete it in a follow-up pull '
+                         'request, or record it as skipped with the reason')
+    return E, N
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -127,8 +295,9 @@ def main(argv):
         bad = True
     for post in posts:
         E, W = q.check_post(post, published)
-        E += check_plain(post) + check_standalone(post)
-        W += warn_grade(post)
+        E2, W2 = check_parts_standalone(post)
+        E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
@@ -153,7 +322,13 @@ def main(argv):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
     import retract
-    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
+    mE, mN = check_manifests()
+    dE, dN = check_media(); mE += dE
+    for n in dN:
+        print(f'MEDIA {n}')
+    for n in mN:
+        print(f'PACKAGE {n}')
+    for e in mE + q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')

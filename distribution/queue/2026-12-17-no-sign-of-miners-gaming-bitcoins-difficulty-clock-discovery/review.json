@@ -1,79 +1,55 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "a00bce917206f9f5686254ed9430ad79d51cd0bb6a5be01bd2760844ebd2fce9",
+ "post_sha256": "409971dd03b30c05b083c51b3b534b3d173365a8011b62bb464f1ebc325b0dee",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
+ "source_sha256": "85056e2e785c5164d74ee3f710bc109c8cac376c1e31e4f68568740b406cc1fe",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0621,
+ "cost_usd": 0.0359,
  "usage": {
-  "prompt_tokens": 15331,
-  "completion_tokens": 3148,
-  "total_tokens": 18479,
+  "prompt_tokens": 17250,
+  "completion_tokens": 3738,
+  "total_tokens": 20988,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
+   "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2276,
+   "reasoning_tokens": 3294,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The figures and network-wide caveat are supported, but the post should clarify what Bitcoin measures, what the two percentages compare, and what counted as a meaningful slowdown.",
+ "verdict": "No publication-blocking overclaim found. Add context for the 74-second result and clarify the opening.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Slower blocks before a reset would make mining easier afterwards” leaves out which clock the reset uses. Bitcoin uses the times miners write into blocks, not the times the network sees them arrive. The study also used those written times.",
-   "fix": "Say: “About every two weeks, Bitcoin resets how hard mining is using the times miners write into blocks. A slower or later-dated end to that stretch would make mining easier afterwards, all else equal.”"
+   "problem": "“The last recorded time was on average only 74 seconds later than estimated” does not identify the last block or give the benchmark that makes 74 seconds a small result.",
+   "fix": "On average the period’s last block was dated 74 seconds later than expected. That is about an eighth of the 600 seconds set in advance as the smallest shift that would matter."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Within 2% of its usual pace” does not say what the pace was compared with. The study compared the last day with what the previous five days suggested, then subtracted the same comparison made in the middle of the stretch.",
-   "fix": "Replace “of its usual pace” with “of what the previous five days would suggest, after allowing for the same comparison in the middle of the stretch”."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening does not name Bitcoin or explain what the two-week periods are; the reset appears only in part 3.",
+   "fix": "Open: “About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt",
-   "problem": "“−0.8% in one half of the data, +1.6% in the other” leaves the direction of each figure implicit and does not distinguish the half explored first from the 235 stretches used for the formal test.",
-   "fix": "Say: “−0.8% (faster) in the half we explored first; 1.6% slower in the 235 stretches we tested.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1 and 3",
-   "problem": "“No meaningful slowdown” and “effects smaller than we decided in advance would matter” do not give the study’s 5% benchmark. With “within 2%” as the headline figure, readers could mistake 2% for the cutoff.",
-   "fix": "Add in part 3: “We had set 5% in advance as the smallest last-day slowdown that would matter.”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt",
-   "problem": "“Since December 2009” gives the start but not the end of the fixed data range for the 470 stretches.",
-   "fix": "Use “from December 30, 2009 to December 12, 2026” for the full set of 470 stretches."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "All three versions repeat the same copy, beginning “We found no meaningful slowdown”; only the link and image treatment differ.",
-   "fix": "Lead one version with the study’s slowdown question and another with the 1.6% result. Keep the network-wide caveat in each."
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Slowing down just before would make mining easier afterward” leaves out the study’s shared-benefit, private-cost tension.",
+   "fix": "Add: “A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner.”"
   }
  ],
  "could_not_verify": [],

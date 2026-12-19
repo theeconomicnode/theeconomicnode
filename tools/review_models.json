@@ -3,15 +3,45 @@
  "jobs": {
   "posts": {
    "what": "outside review of social posts against the published page and the editorial rules (tools/distribute/review_posts.py)",
-   "model": "gpt-6.2-sol",
+   "model": "gpt-6.1-terra",
    "effort": "high",
-   "eval": null
+   "eval": {
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "prompt_sha256": "cae698c548c5230f7ee286f7367a25403fb0f92c6c4666a9701b345a2294c367",
+    "verdict": "PASS",
+    "date": "2026-12-19",
+    "result": "evals/reviewers/results/2026-12-19-both-b12922a9.json",
+    "recall": 0.95,
+    "false_rate": 0.85,
+    "baseline": {
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "recall": 0.95,
+     "false_rate": 0.9
+    }
+   }
   },
   "translations": {
    "what": "outside review of each translation against the English (tools/translate/review.py)",
    "model": "gpt-6.2-sol",
    "effort": "high",
-   "eval": null
+   "eval": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "prompt_sha256": "3ada8c1071627051e9026eb173a60be1d2365830973e18712a00d5e9a40aa00e",
+    "verdict": "PASS",
+    "date": "2026-12-19",
+    "result": "evals/reviewers/results/2026-12-19-both-b12922a9.json",
+    "recall": 0.874,
+    "false_rate": 0.0068,
+    "baseline": {
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "recall": 0.793,
+     "false_rate": 0.0041
+    }
+   }
   }
  }
 }

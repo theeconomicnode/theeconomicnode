@@ -77,12 +77,13 @@ class SlotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']):
                 slot_post(root, f'p{i}', d, 'launch')
-            slot_post(root, 'dup', '2027-01-11', 'follow-up')
+            for k in range(3):
+                slot_post(root, f'dup{k}', '2027-01-11', 'follow-up')           # four on one day: over the three-a-day cap
             slot_post(root, 'sun', '2027-01-17', 'follow-up')                   # smaller posts use the days between
             slot_post(root, 'yt', '2027-01-18', 'follow-up', '["youtube"]')    # YouTube only: outside the slots
             E = q.check_slots(q.load_all(root)[0], releases=[])
             self.assertTrue(any('p4: launch on 2027-01-15 (Friday)' in e for e in E), E)
-            self.assertTrue(any('2 slot posts on one day' in e for e in E))
+            self.assertTrue(any('4 slot posts on one day' in e for e in E))
             self.assertFalse(any('sun' in e for e in E))
             self.assertTrue(any('p2: launch on 2027-01-13 (Wednesday)' in e for e in E))
 
@@ -91,7 +92,12 @@ class SlotTests(unittest.TestCase):
             slot_post(root, 'f', '2027-01-12', 'follow-up')
             rel = [{'slug': 'x', 'date': dt.date(2027, 1, 12), 'status': 'scheduled'}]
             self.assertTrue(any('reserved for a release' in e for e in q.check_slots(q.load_all(root)[0], releases=rel)))
-            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 13))
+            posts = q.load_all(root)[0]
+            self.assertEqual(q.free_day(posts, dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 12))   # midday and 4 PM stay free
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), releases=rel), dt.time(12, 30))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), [dt.date(2027, 1, 12)], releases=rel), dt.time(16, 0))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), releases=[]), dt.time(9, 45))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), [dt.date(2027, 1, 20)] * 2, releases=[]), dt.time(16, 0))
 
     def test_next_release_day(self):
         with tempfile.TemporaryDirectory() as root:
@@ -140,10 +146,10 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra=self.ED, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'limits', 'method', 'next-question', 'surprise'])
+                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'next-question', 'surprise'])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                     self.assertTrue(p.parts('bluesky')[-1]['text'].endswith('https://theeconomicnode.com/research/s/'), p.id)
@@ -157,7 +163,7 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**self.ED, 'finding_sentence': 'Outputs soared.'}, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
 
 
 class CaveatTests(unittest.TestCase):
@@ -169,7 +175,7 @@ class CaveatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**FormatTests.ED, 'does_not_show': self.DNS}, page=page)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 for p in posts:
@@ -181,7 +187,7 @@ class CaveatTests(unittest.TestCase):
                 self.assertIn('What it does not show: ' + self.DNS, raw)        # Nostr article summary
             sd2 = study_root(root, slug='t', extra={'does_not_show': 'Not on the page.'}, page='<p>Other text.</p>')
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media'])
+                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media', '--reason', 'test without media'])
 
     def test_press_package(self):
         sys.path.insert(0, os.path.join(HERE, '..'))
@@ -406,7 +412,7 @@ class PostReviewBatchTests(unittest.TestCase):
                 RP.main([])   # a synchronous run collects first and pays nothing more
                 self.assertFalse(os.path.isfile(RP.STATE))
                 rec = json.load(open(os.path.join(d, 'review.json')))
-                self.assertEqual(rec['cost_usd'], TR.PRICE[0])   # batch rate, not twice it
+                self.assertEqual(rec['cost_usd'], RP.PRICE[0])   # the posts route's batch rate, not twice it
                 self.assertEqual(len(rec['findings']), 1)
                 self.assertNotIn(('POST', '/chat/completions'), calls)
 
@@ -432,6 +438,21 @@ class JustInTimeReviewTests(unittest.TestCase):
                 self.assertIsNotNone(q.current_review(post)[1])
                 self.assertTrue(any('outside review F1' in e for e in q.check_review(post)[0]))
 
+
+
+class ReachScorecard(unittest.TestCase):
+    """metrics.scorecard: before/after the Dec 18 posting standard (founder "All three", Dec 18, 2026)."""
+    def rec(self, day, **counts):
+        import datetime as dt
+        return {'post': f'p{day}', 'platform': 'x', 'scheduled': dt.datetime(2026, 12, day, 14, tzinfo=dt.timezone.utc),
+                'counts': counts, 'labels': {}}
+
+    def test_splits_at_the_standard_and_rates_engagement(self):
+        import metrics
+        text = '\n'.join(metrics.scorecard([self.rec(17, likes=1, impressions=10), self.rec(20, likes=3, impressions=100)]))
+        self.assertIn('| x | before | 1 (too few) | 1 | 10 | 10.0% |', text)
+        self.assertIn('| x | after | 1 (too few) | 3 | 100 | 3.0% |', text)
+        self.assertIn('Not connected', text)
 
 if __name__ == '__main__':
     unittest.main()

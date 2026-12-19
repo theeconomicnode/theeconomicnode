@@ -183,6 +183,14 @@ class Zenodo(unittest.TestCase):
         self.assertIn('arXiv:2605.21316. https://doi.org/10.48550/arXiv.2605.21316', m['references'][1])
         self.assertIn('not peer review', m['notes'])
 
+    def test_description_and_abstract_lead_with_the_finding(self):
+        # Founder, Dec 19, 2026: from FINDING_LED_FROM the deposit and citation lead with the standalone finding sentence
+        sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.')
+        self.assertIn('<p>Small on-chain amounts were round in dollars', json.loads(zenodo_meta.zenodo(sj))['description'])
+        self.assertIn('abstract: "Small on-chain amounts were round in dollars', zenodo_meta.cff(sj))
+        old = dict(sj, date='2026-12-11')   # earlier studies keep their signed metadata until their next version
+        self.assertIn('<p>Mostly dollars for small amounts.</p>', json.loads(zenodo_meta.zenodo(old))['description'])
+
     def test_related_entries_name_studies(self):
         # study.json related holds {"study": id, "relation": ...} entries; an earlier study of ours with a DOI is referenced
         reg = {'studies': [{'id': 8, 'slug': 'fees', 'date': '2026-12-11', 'doi': '10.5281/zenodo.8'},
@@ -226,6 +234,27 @@ class Zenodo(unittest.TestCase):
         self.assertIn('doi: "10.5281/zenodo.101"', text)
         self.assertIn('  - name: "The Economic Node"', text)
 
+
+
+class FreshnessMissing(unittest.TestCase):
+    """release_check 12 without a freshness block (Dec 18, 2026)."""
+    def setUp(self):
+        import release_check
+        self.f = release_check.freshness_missing
+
+    def test_new_study_without_block_fails(self):
+        self.assertEqual(self.f({'id': 'F99'})[0], 'FAIL')
+
+    def test_pending_with_reason_warns(self):
+        lvl, msg = self.f({'id': 'F99', 'freshness_pending': {'reason': 'frozen code needs the 10,000+ BTC cohort input',
+                                                               'needs': 'the Monday refresh to extend p016'}})
+        self.assertEqual(lvl, 'WARN'); self.assertIn('p016', msg)
+
+    def test_pending_without_reason_fails(self):
+        self.assertEqual(self.f({'id': 'F99', 'freshness_pending': {'reason': 'later'}})[0], 'FAIL')
+
+    def test_study_from_before_the_rule_warns(self):
+        self.assertEqual(self.f({'id': '9'})[0], 'WARN')
 
 
 class DoiCheck(unittest.TestCase):

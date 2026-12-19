@@ -1,0 +1,216 @@
+{
+ "lang": "vi",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "Khi nào một phát hiện đủ lớn để có ý nghĩa?"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "Vì sao chỉ có ý nghĩa thống kê chưa đủ: chúng tôi ấn định hiệu ứng nhỏ nhất có ý nghĩa kinh tế và điều phép kiểm định có thể phát hiện, trước khi xem dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">ngày 14 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "Khi nào một phát hiện đủ lớn để có ý nghĩa?"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "Với hàng trăm triệu giao dịch, hầu như mọi chênh lệch giữa hai nhóm đều \"có ý nghĩa thống kê\". Điều đó chỉ cho biết dữ liệu khó dung hòa với giả định rằng không có chênh lệch nào. Nó không cho biết chênh lệch đó có đủ lớn để thay đổi cách ai đó nên hiểu về Bitcoin hay không. Vì vậy, trước khi chạy một phép kiểm định, mỗi giao thức của chúng tôi nay ấn định thêm hai con số: hiệu ứng nhỏ nhất có ý nghĩa kinh tế, và hiệu ứng nhỏ nhất mà phép kiểm định có thể phát hiện."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Loại ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Ghi chú phương pháp: một giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú này giải thích cách chúng tôi làm việc. Nó không báo cáo kết quả nào, không được gắn nhãn loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "Có thật không đồng nghĩa với quan trọng"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "Một phép kiểm định thống kê hỏi liệu mẫu hình quan sát được có khó dung hòa với một giả thuyết không (null) xác định hay không, với các giả định của phép kiểm định. Với hàng trăm triệu giao dịch, ngay cả những chênh lệch rất nhỏ cũng có thể phát hiện được về mặt thống kê. Dữ liệu của chúng tôi thường hoàn toàn không phải là mẫu. Khi một nghiên cứu đếm mọi coin trên chuỗi, không có tổng thể rộng hơn nào mà dữ liệu được lấy ra từ đó: chênh lệch giữa năm 2015 và năm 2025 đơn giản chính là chênh lệch."
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "Điều đó chuyển câu hỏi thực sự từ \"nó có tồn tại không?\" sang \"nó có đủ lớn để có ý nghĩa không?\" Một kết quả phải hơn là có thật về mặt thống kê. Nó phải cải thiện đáng kể những gì chúng ta hiểu, hoặc xác lập một cách đáng kể những gì chúng ta chưa hiểu (<a href=\"/methods/\">phương pháp của chúng tôi vận hành thế nào</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "Hai con số được ấn định trước"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "Mọi giao thức được đóng băng từ ngày 11 tháng 12 năm 2026 trở đi đều nêu, trước khi dữ liệu xác nhận được xem xét:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>Hiệu ứng nhỏ nhất có ý nghĩa kinh tế.</b> Mức kích thước mà dưới đó kết quả sẽ không thay đổi cách người đọc nên mô tả hành vi, bất kể bằng chứng thống kê cho kết quả đó mạnh đến đâu. Mức này được chọn từ câu hỏi, không phải từ dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>Khả năng phát hiện của phép kiểm định.</b> Điều mà thiết kế này có thể cho thấy đối với từng đại lượng được kiểm định. Khả năng phát hiện phụ thuộc vào thiết kế và đại lượng được kiểm định, nên được nêu cho từng phép kiểm định, theo cách phù hợp (một khoảng, một cận, hoặc độ lớn của các hiệu ứng đã thấy), chứ không phải một ngưỡng duy nhất có thể so sánh giữa các nghiên cứu. Nếu một phép kiểm định không thể phát hiện hiệu ứng ở mức có ý nghĩa kinh tế, việc không tìm thấy gì không thể được đọc là bằng chứng rằng hiệu ứng đó không tồn tại."
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "Ấn định trước những điều này quan trọng vì cùng lý do như việc ấn định trước các phép kiểm định (<a href=\"/methods/notes/why-we-timestamp-protocols/\">vì sao chúng tôi đóng dấu thời gian cho các phép kiểm định</a>): khi đã thấy đáp án, người ta rất dễ cho rằng hiệu ứng mình tình cờ tìm thấy có độ lớn đúng bằng mức có ý nghĩa. Các giao thức được đóng băng trước ngày đó, kể cả giao thức của <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?], không nêu hai con số này."
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "Một ví dụ cụ thể: kích thước coin và tốc độ luân chuyển"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "Nghiên cứu <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Các coin bitcoin lớn luân chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp] của chúng tôi hỏi bitcoin nằm trong các coin có kích thước khác nhau được chi tiêu nhanh đến đâu, và điều đó có thay đổi qua ba giai đoạn hay không: 2014–19, 2020–22 và 2023–25. Phép kiểm định giai đoạn của nó ấn định hiệu ứng có ý nghĩa kinh tế là <b>gấp 2 lần</b>, áp dụng cho chênh lệch về tốc độ luân chuyển giữa các nhóm coin theo kích thước và cho sự thay đổi giữa các giai đoạn. Giao thức nêu lý do trong một dòng: chênh lệch nhỏ hơn sẽ không thay đổi cách người đọc nên mô tả hành vi theo kích thước coin."
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "Hai kết quả của nó cho thấy ngưỡng này vận hành ra sao:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>Vượt rõ ràng ngưỡng.</b> Tỷ số ước tính từ mô hình khi so sánh tốc độ luân chuyển của nhóm coin lớn nhất với nhóm coin nhỏ nhất là khoảng 54 trong giai đoạn 2014–19, 38 trong 2020–22 và 6,5 trong 2023–25. Phép kiểm định hỏi liệu giai đoạn có tỷ lệ cao nhất và giai đoạn có tỷ lệ thấp nhất có khác nhau ít nhất hệ số 2 hay không, xét theo đầu dưới của khoảng. Hệ số chênh lệch là 8,3, với khoảng từ 5,9 đến 11,3. Ngay cả đầu dưới cũng cao hơn 2 nhiều, nên \"khoảng cách đã thu hẹp\" là một kết quả có ý nghĩa, chứ không chỉ là một kết quả phát hiện được."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>Ngay dưới ngưỡng.</b> Một phép kiểm định thứ hai hỏi liệu việc loại bỏ những coin lớn nhất (được tạo ra ở mức 10.000 BTC trở lên) có làm giảm tốc độ luân chuyển của các coin 100+ BTC trong giai đoạn 2020–22 ít nhất một nửa hay không. Mức giảm tối đa là 47,2%. Đó là một hiệu ứng lớn và gần ranh giới, nhưng ranh giới là 50%, nên phép kiểm định được báo cáo với kết quả “không được ủng hộ”. Một kết quả suýt đạt không bao giờ được làm tròn lên sau khi sự việc đã xảy ra."
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "Khả năng phát hiện: khi \"không tìm thấy gì\" nghĩa là \"không thể kết luận\""
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "Con số thứ hai bảo vệ trước một sai lầm khác: coi một điều là không có vì phép kiểm định quá yếu để thấy nó. Quy tắc của chúng tôi là nếu phép kiểm định không thể phát hiện một hiệu ứng đủ lớn để có ý nghĩa kinh tế, kết quả rỗng (null) được báo cáo là \"không thể kết luận\", không bao giờ là \"không có hiệu ứng\"."
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "Khả năng phát hiện vận hành khác nhau với các thiết kế khác nhau, và giao thức nêu rõ trường hợp nào áp dụng:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>Đếm toàn bộ tổng thể.</b> Nghiên cứu đó đếm mọi coin. Các khoảng của nó đến từ việc lấy mẫu lại, trong đó chính các tháng là đơn vị được lấy mẫu, và chúng mô tả một con số phụ thuộc bao nhiêu vào những tháng cụ thể, chứ không phải độ bất định do lấy mẫu. Giao thức của nó ghi nhận rằng các hiệu ứng thấy trong giai đoạn khám phá (các tỷ số so sánh tốc độ luân chuyển giữa các nhóm coin theo kích thước, từ khoảng 8 đến hơn 100) vượt xa hệ số 2, nên nếu phép kiểm định không phát hiện được hiệu ứng ở mức có ý nghĩa kinh tế thì điều đó vẫn sẽ cung cấp thông tin hữu ích."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>Cận.</b> Một số đại lượng chỉ được biết trong những giới hạn nhất định. Trong nghiên cứu đó, lượng tồn của các coin lớn nhất chỉ được biết trong phạm vi các cận chứ không có con số chính xác, nên kết quả phép kiểm định của nó được xác định dựa trên các cận đó, và \"chưa phân định được bằng các cận\" đã được ghi vào giao thức từ trước như một kết quả có thể xảy ra. Một kết quả nằm giữa các cận được báo cáo là chưa phân định, chứ không bị ép thành một kết luận."
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "Không có ngưỡng cắt tự động"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "Những con số này định hướng cách đọc; chúng không tự quyết định việc đăng hay bác một nghiên cứu. Ở quyết định cuối cùng, một biên tập viên (con người) xét riêng ba câu hỏi: kết quả có đáng tin cậy về mặt thống kê không, có đủ lớn để có ý nghĩa về mặt kinh tế không, và có thay đổi những gì đã biết không? Vượt qua một câu hỏi không bao giờ hàm ý vượt qua những câu còn lại. Một kết quả cẩn thận, đo lường tốt nhưng quá nhỏ để có ý nghĩa vẫn có thể đáng được công bố, miễn là nó được mô tả là nhỏ. \"Không cung cấp đủ thông tin hữu ích để công bố\" cũng là một quyết định biên tập chính đáng."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Những điều ghi chú này không đề cập"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "Ghi chú giải thích cách đánh giá độ lớn của một hiệu ứng. Nó không giải thích cách từng nghiên cứu chọn ngưỡng riêng; mỗi giao thức nêu lý do riêng, theo cách riêng, và có thể đọc cùng tài liệu của nghiên cứu. Các ngưỡng là những phán đoán được đưa ra từ trước, không phải hằng số phổ quát, và việc người đọc ưu tiên một ngưỡng khác cũng có thể là hợp lý. Vì dữ liệu và mã được công bố, bất kỳ ai cũng có thể áp dụng ngưỡng của riêng mình."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Về ghi chú này"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Loại"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Giải thích về phương pháp, không phải phát hiện thực nghiệm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Ngày công bố"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "ngày 14 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Nhà xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Giấy phép"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Văn bản <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Chỉ mục"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng mọi ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Trích dẫn"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [Khi nào một phát hiện đủ lớn để có ý nghĩa?]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "ko",
+ "translation_sha256": "706777c10dfe641f25b5ce2aae9cec922c68f947e59d44b3fc35d3495179cf78",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 43334,
+ "tokens_in": 10484,
+ "tokens_out": 4471,
+ "cost_usd": 0.0328,
+ "usage": {
+  "prompt_tokens": 10484,
+  "completion_tokens": 4471,
+  "total_tokens": 14955,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4120,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should not imply that calm days served as a benchmark, and it should distinguish making a case for a limit from demonstrating it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“가격 변동이 작은 날을 기준으로 한 점검” suggests that low-volatility days served as the benchmark. “Calm-day check” identifies the subject of the check without specifying that design.",
+   "fix": "가격 변동이 작은 날에 대한 점검에는 한 거래소에서 가져온 각 날짜의 고가와 저가를 사용합니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“한계는 논증될 수도 있고 입증될 수도 있습니다” blurs the distinction between arguing that a limit exists and demonstrating it. In Korean, “논증” can itself mean establishing something by proof.",
+   "fix": "한계가 있다고 근거를 들어 주장할 수도 있고, 그 한계가 실제로 있음을 입증할 수도 있습니다. 우리는 두 경우를 구분합니다."
+  }
+ ],
+ "could_not_verify": [
+  "Whether “보여 주지 않는 것” in segment 30 matches the heading used in the Korean versions of the studies."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, '가격 변동이 작은 날을 기준으로 한 점검' glosses 'calm-day check' and names the check; it does not claim a benchmark design, and the study page defines it.",
+  "F2": "rejected: round 3, '논증' vs '입증' keeps the argued/demonstrated contrast of the English, and the next sentences give data-based examples, so the contrast is not blurred."
+ }
+}
