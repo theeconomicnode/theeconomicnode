@@ -41,6 +41,16 @@ RELEASE_WINDOW_UTC = (13, 16)
 # Launches the founder moved outside the usual rules by name (post id -> reason). Exempt from the release window and the
 # one-slot-post-a-day rule only; everything else still applies.
 FOUNDER_EXCEPTIONS = {
+    '2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-20-does-anyone-price-in-bitcoin-thread-plain':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
     '2026-12-12-bitcoins-big-coins-move-its-small-coins-sit-thread':
         'founder, Dec 12 2026 20:33Z: release #9 today at 4 PM New York, posts aligned with the page going live',
     '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
