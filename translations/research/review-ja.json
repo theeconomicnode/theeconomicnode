@@ -1,35 +1,50 @@
 {
  "page": "/research/",
  "lang": "ja",
- "translation_sha256": "75f2cc78da7964600e288a0cb288b50f482ef34332adc65484494cc7d213a4b7",
- "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
+ "translation_sha256": "76d44494c2c07634e8773579727fcd554f5a1d328b5aee95110c2784d7f72177",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 23878,
- "tokens_in": 5785,
- "tokens_out": 1065,
- "cost_usd": 0.0111,
+ "bytes_sent": 24204,
+ "tokens_in": 5869,
+ "tokens_out": 1637,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 5785,
-  "completion_tokens": 1065,
-  "total_tokens": 6850,
+  "prompt_tokens": 5869,
+  "completion_tokens": 1637,
+  "total_tokens": 7506,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1004,
+   "reasoning_tokens": 1293,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Japanese is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
+ "verdict": "Only after the fixes below. The translation should distinguish the tests from their pass/fail rules and make clear that the ledger records when each protocol was timestamped relative to the run.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 20,
+   "problem": "「検証と合否の基準」 can be read as two kinds of criteria, rather than as the tests themselves and the separate rules for deciding whether they pass or fail.",
+   "fix": "実施する検証の内容と合否の判定基準、およびそれらがいつ固定されたかを示す証拠です。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 28,
+   "problem": "「ビットコインのタイムスタンプが実行の前か後か」 leaves unclear whose timestamp is meant and can be read as referring to the time shown on the timestamp rather than when each protocol was timestamped.",
+   "fix": "公開しているプロトコル台帳には、私たちが凍結したすべてのプロトコルのフィンガープリントを記載しています。各プロトコルについて、実際の日付と、ビットコイン上でそのプロトコルにタイムスタンプを付けたのが実行前か実行後かも示しています。"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }
