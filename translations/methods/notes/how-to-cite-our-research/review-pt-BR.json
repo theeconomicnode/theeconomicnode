@@ -1,38 +1,67 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "pt-BR",
- "translation_sha256": "6289c101d7481015c20d086195943a8b190db532bb57f3ff017f315fbc2ef409",
- "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
+ "translation_sha256": "ed8d13f4fcfab72c372c2ed3f8c93254eea0cdb523e497f1bb9a19f31c1f3991",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36673,
- "tokens_in": 8947,
- "tokens_out": 2207,
- "cost_usd": 0.02,
+ "bytes_sent": 37466,
+ "tokens_in": 9170,
+ "tokens_out": 2065,
+ "cost_usd": 0.0195,
  "usage": {
-  "prompt_tokens": 8947,
-  "completion_tokens": 2207,
-  "total_tokens": 11154,
+  "prompt_tokens": 9170,
+  "completion_tokens": 2065,
+  "total_tokens": 11235,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2050,
+   "reasoning_tokens": 1651,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The supplied segments are faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
+ "verdict": "Only after the fixes below. The title and its citation translate “paper” as the broader “trabalho,” and the archiving paragraph does not clearly identify the downloadable data as what is preserved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“No seu trabalho ou artigo” can mean in the reader’s work generally. Here “paper” means an academic paper, as reflected in segment 5.",
+   "fix": "Cite nossa pesquisa no seu trabalho acadêmico ou artigo"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "The repeated heading uses “trabalho” without the academic sense of “paper.”",
+   "fix": "Cite nossa pesquisa no seu trabalho acadêmico ou artigo"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“O download dos dados” can refer to the act of downloading. The English identifies the downloadable data as one of the items saved to the archive.",
+   "fix": "os dados disponibilizados para download"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 50,
+   "problem": "The bracketed translation of the cited title repeats the broader “trabalho” for “paper.” Keep the English title unchanged.",
+   "fix": "[Cite nossa pesquisa no seu trabalho acadêmico ou artigo]"
+  }
+ ],
  "could_not_verify": [
-  "The BibTeX excerpt, Python example, and sample output referred to in segments 15 and 25–26 were not supplied.",
-  "In segment 33, the English pronoun “They” could refer to the studies or to the adversarial reviews. The translation distinguishes the two and preserves the warning not to imply that the studies underwent journal peer review."
+  "Whether the section label actually displayed on the localized study pages is “Cite this study,” as shown in segments 8 and 13.",
+  "The citation entries introduced in segments 16 and 20 and the Python example and output introduced in segments 26 and 27 were not included."
  ],
  "responses": {}
 }

@@ -1,48 +1,67 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "412ef312d424d77376841df215e7dd61b8c9ba847d14f46a0336fa895edd8991",
- "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
- "round": 2,
+ "translation_sha256": "95dc7ea69c09ce92a55f42d2967e1018a9ee6a0201057c4cfe1936316b6faab2",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39145,
- "tokens_in": 9711,
- "tokens_out": 2869,
- "cost_usd": 0.0241,
+ "bytes_sent": 40095,
+ "tokens_in": 9966,
+ "tokens_out": 3067,
+ "cost_usd": 0.0253,
  "usage": {
-  "prompt_tokens": 9711,
-  "completion_tokens": 2869,
-  "total_tokens": 12580,
+  "prompt_tokens": 9966,
+  "completion_tokens": 3067,
+  "total_tokens": 13033,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2626,
+   "reasoning_tokens": 2410,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The BibTeX instruction can be read as telling readers to cite the citation file itself rather than use it to cite the study.",
+ "verdict": "Only after the fixes below. The translation should distinguish the observed decline in round bitcoin amounts from a decline in rounding activity and clarify the instructions for citing and locating research materials.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "「このファイルを参考文献に加え」 suggests listing the .bib file as a cited work. In context, the file supplies the bibliography data, and the key cites the study.",
-   "fix": "このファイルを文献データベースとして指定し、<code>\\cite{economicnode1v10}</code> で研究を引用してください。"
+   "segment": 17,
+   "problem": "「このファイルを参考文献に加え」 reads as an instruction to list the .bib file itself as a reference, rather than to use it as the bibliography data source.",
+   "fix": "このファイルを BibTeX の参考文献データとして指定し、<code>\\cite{economicnode1v10}</code> で引用してください。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "「ビットコインの端数丸めの減少」 describes a decline in the act of rounding off fractions. The finding concerns how often amounts are round in bitcoin terms, not whether anyone rounded them.",
+   "fix": "その研究では、ビットコイン建てで切りのよい金額が見られる頻度の低下が番号付きの知見の一つで、<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">専用のリンク</a>があります。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 30,
+   "problem": "「正確なバージョン用」 suggests a correct or accurate version rather than one specific version. 「継続中の作業として」 suggests that the study is unfinished, rather than that the citation refers to the study as a whole across versions.",
+   "fix": "一つは特定のバージョンを指す DOI で、もう一つは常に最新版に行き着く「全バージョン」の DOI です。主張が特定の数字に左右されるとき（ほとんどの場合そうです）は、バージョン DOI を引用してください。全バージョン DOI は、個別のバージョンではなく、版を重ねていく研究全体を指すときだけ使ってください。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 31,
+   "problem": "「データのダウンロード」 names the act of downloading, not the downloadable research material that is saved to the Internet Archive.",
+   "fix": "「データのダウンロード」を「ダウンロード用のデータ」に置き換えてください。"
   }
  ],
  "could_not_verify": [
-  "The BibTeX examples introduced in segments 15 and 19 were not supplied.",
-  "The Python example and its output introduced in segments 25–26 were not supplied."
+  "The BibTeX and dataset citation examples and the Python snippet and its output are not included in the supplied segments.",
+  "The supplied text does not show which label the live Japanese study pages use for “Cite this study.”"
  ],
- "responses": {
-  "F1": "rejected: the English says 'Add the file to your bibliography', which is what 参考文献に加え renders; the key then cites the study, as the sentence goes on to say."
- }
+ "responses": {}
 }
