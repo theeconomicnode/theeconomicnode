@@ -1,0 +1,221 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "lang": "id",
+ "translation_sha256": "6f3a07fd07164a5f97a3296778a243cbfa22251efa95c527d4f1367437a0f846",
+ "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 144460,
+ "tokens_in": 38885,
+ "tokens_out": 11825,
+ "cost_usd": 0.098,
+ "usage": {
+  "prompt_tokens": 38885,
+  "completion_tokens": 11825,
+  "total_tokens": 50710,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8323,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian translation needs corrections where it changes the strength of a claim, obscures what was measured, or makes a methodological limitation or audit disclosure easy to misread.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Dua pemeriksaan dapat membedakannya” weakens the conditional “would tell these apart” to a statement of possibility or capability. “Harga bergerak lebih sedikit” can also refer to fewer price movements rather than smaller movements.",
+   "fix": "Jika dilakukan, dua pemeriksaan ini akan membedakan kedua mekanisme tersebut. Untuk memeriksa efek deteksi, ulangi perbandingan pada hari-hari tenang, ketika pergerakan harga lebih kecil dan lebih sedikit jumlah yang bulat dalam dolar terlewat (lebih sedikit, bukan berarti tidak ada yang terlewat)."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“Mata uang yang menjadi kerangka berpikir seseorang tentang jumlah” adds “tentang jumlah” to the limitation about identifying the currency anyone thinks in. Earlier, “berbelanja” narrows “spend with” to shopping.",
+   "fix": "Use “mula-mula orang menabung dalam mata uang itu, lalu membelanjakannya, dan baru setelah itu menetapkan harga dalam mata uang tersebut” for the stages, and “pembulatan tidak mengidentifikasi harga, mata uang yang digunakan orang sebagai acuan saat berpikir, ataupun tahap moneter” for the limitation."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Apa yang ditegaskan” means what is asserted, not what the study establishes. “Barang atau jasa dihargai dalam dolar” can mean that they are valued in dollars; the limitation specifically concerns whether prices are set in either currency.",
+   "fix": "Use “<b>Apa yang dapat dan tidak dapat disimpulkan dari hasil ini.</b>” and “<b>Tidak ada hasil di sini yang menunjukkan bahwa harga barang atau jasa ditetapkan dalam dolar atau dalam bitcoin.</b>”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 61,
+   "problem": "In “Data ini tidak dapat memisahkannya,” the pronoun can refer to the two shares just mentioned. The limitation is that the data cannot isolate change outputs.",
+   "fix": "Data ini tidak dapat memisahkan output kembalian dari output lainnya."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 77,
+   "problem": "In “seberapa besar bagian itu berasal dari ukuran itu sendiri,” “ukuran” can refer to output size. The English says it remains open how much of the difference is caused by the rounding measure itself.",
+   "fix": "Output besar jauh lebih sering bulat dalam bitcoin daripada dalam dolar, tetapi belum diketahui seberapa besar perbedaan itu berasal dari cara kebulatan diukur."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 80,
+   "problem": "“Menyesuaikan diri dengan besar jumlah menceritakan kisah yang sama” is a literal rendering that obscures the question: whether scaling the test with the amount produces the same pattern.",
+   "fix": "Apakah uji pembulatan dalam bitcoin yang skalanya disesuaikan dengan besarnya jumlah menunjukkan pola yang sama?"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“Hampir tidak mendukungnya” means the measure offers virtually no support. The English says it offers little support.",
+   "fix": "Jika Anda mendengar bahwa harga kini ditetapkan dalam bitcoin, ukuran pembulatan ini hanya memberi sedikit dukungan bagi klaim itu."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 94,
+   "problem": "“Bukti penetapan harga ke arah mana pun” leaves the two alternatives unclear. “Either way” refers to pricing in bitcoin or in dollars.",
+   "fix": "Jadi, kami tidak menafsirkan hasil ini sebagai bukti bahwa harga ditetapkan dalam bitcoin ataupun dalam dolar."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 111,
+   "problem": "The placement of “pada hari-hari yang memiliki harga” inside “tidak termasuk output OP_RETURN dan coinbase” makes the price-data requirement read as a condition on those exclusions rather than on which outputs are eligible. “Perubahan penyebut untuk output token” can also read as a change to a denominator composed of identified token outputs.",
+   "fix": "Open with “Dengan menggunakan setiap blok dari 0 hingga 979.414, kami mengklasifikasikan output sebesar 1.000 sats atau lebih sebagai bulat dalam dolar atau bulat dalam bitcoin. Hanya output pada hari dengan data harga yang disertakan; output OP_RETURN dan coinbase dikecualikan.” Later, use “dan dalam pemeriksaan sensitivitas eksploratif yang menyesuaikan penyebut untuk memperhitungkan kemungkinan adanya output token.”"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Membatasi cakupan” reduces “qualifies” to narrowing scope. The status can also change when later evidence calls for a qualification of the finding without narrowing its scope.",
+   "fix": "Status hanya berubah jika bukti yang muncul kemudian mereplikasi suatu temuan, menunjukkan bahwa temuan itu perlu diberi kualifikasi, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 128,
+   "problem": "“Yang bertahan pada tahun-tahun berikutnya” adds a persistence clause to this finding’s “first lead” and does not explicitly bound it to the observed data. The English also lists an earlier calm-day lead, so “first” cannot safely be rendered as first ever.",
+   "fix": "Dalam data ini, 2025 menandai awal keunggulan dolar, baik dalam perbandingan yang mencakup semua hari maupun dalam perbandingan yang hanya mencakup hari tenang; jika hanya hari tenang yang disertakan, dolar juga unggul pada 2020–22, sedangkan hasil 2023–24 tergolong seri."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 129,
+   "problem": "“Prediksi terbukti sesuai dengan hasil pemeriksaan dalam cakupan yang lebih sempit” can make “dalam cakupan yang lebih sempit” describe the check rather than the extent to which the predictions held.",
+   "fix": "Hasil riset: prediksi terbukti dalam cakupan yang lebih sempit (kelas protokol \"terkonfirmasi, lebih sempit\"; pemeriksaan yang ditetapkan sebelumnya pada data yang sudah dieksplorasi)."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 144,
+   "problem": "“Kelipatan tepat 10.000 sats … atau 1.000 sats” can be read as counting multiples at the first level but only the exact amount of 1.000 sats at the second.",
+   "fix": "Kelipatan tepat 10.000 sats (angka utama) atau kelipatan tepat 1.000 sats (dilaporkan di sampingnya)"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 149,
+   "problem": "“Relatif terhadap absolut” means “relative to the absolute.” The heading contrasts a relative test with an absolute test.",
+   "fix": "<b>Uji relatif dan uji absolut.</b>"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Porsi bitcoin mentah dikurangi 0,01% … dan 0,1%” can be read as reducing the shares by those percentages of their original values, rather than subtracting the stated baseline shares directly. “Keunggulan jumlah 1.000 sats” can also be read as referring only to amounts of exactly 1.000 sats.",
+   "fix": "Koreksi protokol untuk kemunculan kelipatan sats secara kebetulan, dengan asumsi sebaran seragam (mengurangi porsi mentah sebesar 0,01 poin persentase pada tingkat 10.000 sats dan 0,1 poin persentase pada tingkat 1.000 sats), tidak membalikkan hasil apa pun, tetapi memperkecil selisih keunggulan porsi kelipatan 1.000 sats atas porsi yang bulat dalam dolar pada 2026 menjadi 0,03 poin persentase."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 192,
+   "problem": "“Penurunan 10.000 sats” can mean a decrease of 10.000 sats. The figures are shares of outputs that are exact multiples of 10.000 sats. “Barang atau jasa dihargai dalam dolar” also blurs the distinction between valuation and setting prices.",
+   "fix": "Tidak ada hasil di sini yang menunjukkan bahwa harga barang atau jasa ditetapkan dalam dolar. Penurunan porsi output yang merupakan kelipatan tepat 10.000 sats (16,24% pada 2015–19 dibandingkan 2,99% pada 2022–26) tidak termasuk dalam uji yang dibekukan dan hanya bersifat deskriptif."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 194,
+   "problem": "“Interval bootstrap hari 95%” leaves it unclear whether 95% describes the interval or the days. “10.000 penarikan” does not identify resampling draws, and “mengambil sampel ulang hari tunggal” can suggest drawing only one day per resample.",
+   "fix": "\"Seri\" berarti interval 95% untuk selisih porsi, yang dihitung dengan bootstrap pada tingkat hari (10.000 pengambilan sampel ulang, seed tetap), mencakup nol; bukan berarti kedua porsi sama. Bootstrap menggunakan hari sebagai unit pengambilan sampel ulang, sehingga mengabaikan keterkaitan antarhari yang bersebelahan dan menghasilkan interval yang agak terlalu sempit."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 242,
+   "problem": "“Pada semua hari, bitcoin yang unggul” can mean that bitcoin led on every individual day in 2020. The finding concerns the aggregate comparison when all days are included.",
+   "fix": "Pada 2020, dolar unggul jika hanya hari tenang yang disertakan, sedangkan bitcoin unggul jika seluruh hari disertakan dalam perbandingan."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 243,
+   "problem": "“Pilihan itu sudah di-commit ke dalam kode” obscures what the audit trail records: the implementation choice was included in a code commit and logged before the run. “Tahun pembalikan pada semua hari” can also be read as a result for each individual day rather than the comparison using all days.",
+   "fix": "Use “Pilihan itu sudah tercantum dalam commit kode dan dicatat sebelum proses dijalankan, tetapi tidak tercantum dalam teks yang dibekukan.” Later, use “Penentuan tahun pembalikan menggunakan estimasi titik jika seluruh hari disertakan, dan status bootstrap jika hanya hari tenang yang disertakan.”"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 258,
+   "problem": "“Telah mengosongkan kelompok sederhana” reads as literal elimination of the simple group. The sensitivity check addresses whether the shift to batch transactions substantially depleted that group, not whether it left zero observations.",
+   "fix": "Semua bentuk transaksi selain konsolidasi digabung untuk mengantisipasi kemungkinan bahwa peralihan bursa ke transaksi batch telah banyak mengurangi jumlah output dalam kelompok transaksi sederhana."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 261,
+   "problem": "“Meninjau draf halaman terhadap protokol, kode, dan hasil analisis” does not clearly state that those materials were the references against which the draft was checked.",
+   "fix": "Tinjauan artefak teknis memeriksa hasil analisis baris demi baris. Setelah itu, tim merah AI (red team) yang terpisah memeriksa kesesuaian draf halaman dengan protokol, kode, dan hasil analisis."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 263,
+   "problem": "“Pada output di rantai yang sama” can mean outputs on the same blockchain, not the same individual outputs. The wording also leaves room to read the comparison as counting only amounts that are round in both currencies, rather than comparing two counts side by side.",
+   "fix": "Di antara karya yang kami baca, tidak ada yang menggunakan output on-chain yang sama untuk membandingkan secara berdampingan jumlah output yang bulat dalam dolar dan jumlah output yang bulat dalam bitcoin, menurut kelas ukuran, sepanjang sejarah Bitcoin."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 265,
+   "problem": "“Kisi satoshi yang diskalakan menjadi sekitar $1” makes $1 sound like the value of the entire grid. It is the spacing of the grid that corresponds to about $1. The gloss “memikirkan jumlah dalam dolar” also inserts “amounts” into the quoted assumption.",
+   "fix": "Use “\"users frequently think in terms of dollars\" [pengguna kerap berpikir dalam satuan dolar]: salah satu aturan mereka mengidentifikasi pembayaran dalam sebuah transaksi sebagai output yang bulat pada kisi satoshi dengan jarak antartitik sekitar $1 pada harga hari itu.”"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 279,
+   "problem": "“Prediksi terbukti sesuai dengan hasil pemeriksaan dalam cakupan yang lebih sempit” leaves it unclear whether the result or the check was narrower. The narrower scope belongs to the outcome.",
+   "fix": "Selesai (10 Desember 2026): prediksi terbukti dalam cakupan yang lebih sempit (kelas protokol \"terkonfirmasi, lebih sempit\")"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 298,
+   "problem": "“Pemeriksaan amandemen” can mean a review of the amendment document. The reference is to a check specified by an amendment.",
+   "fix": "Setiap angka di halaman ini terkait dengan uji yang dibekukan, pemeriksaan yang ditetapkan dalam amandemen, atau perhitungan eksploratif yang diberi label."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 350,
+   "problem": "“Kutipan dikoreksi” can mean that quoted text was corrected. The revision corrected the attribution in a bibliographic reference, not a quotation.",
+   "fix": "Rujukan dikoreksi: arXiv 2403.00523 ditulis oleh Hugo Schnoering, Pierre Porthaux, dan Michalis Vazirgiannis, bukan \"Kappos et al.\" seperti yang semula tercantum."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 128 does not explicitly define “first lead” within the finding itself, which also lists an earlier calm-day lead. The dating rule elsewhere on the page supports reading 2025 as the start of the lead that persists in the observed data.",
+  "The supplied segments do not establish whether the link text in segment 100 is the formal title of the linked methods note or descriptive navigation text, or whether “reviews folder” in segment 273 names a literal directory. Those distinctions determine whether the English title or directory name must be retained."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,150 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "lang": "tr",
+ "translation_sha256": "62c7d0cbb58dd330c1ccc776d2dd1664f039f6e406c4deda924d3be093cf5b12",
+ "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 145721,
+ "tokens_in": 40694,
+ "tokens_out": 10196,
+ "cost_usd": 0.0917,
+ "usage": {
+  "prompt_tokens": 40694,
+  "completion_tokens": 10196,
+  "total_tokens": 50890,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8163,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several passages change or obscure what was measured, how the dollar estimate was calculated, or what the evidence supports.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Ölçek küçük sayıları büyütür” suggests that the scale increases the numerical values. The English says it stretches the display so that all three lines remain visible.",
+   "fix": "Ölçek, küçük değerlerin grafikte daha geniş bir alana yayılmasını sağlar; böylece üç çizgi de görünür kalır."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“İki kontrol bunları birbirinden ayırırdı” reads as a past counterfactual or a missed opportunity. The English describes what the checks would distinguish if applied; one was run and the other is still needed.",
+   "fix": "Bu iki kontrol, uygulandığında, söz konusu nedenleri birbirinden ayırır."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Hizmet gelenekleri” reads as service traditions rather than operating practices, and “borsa çekimleri ve ödemeleri” does not clearly distinguish withdrawals from payouts made by exchanges.",
+   "fix": "Hizmetlerdeki yerleşik uygulamalar, fiyatlamada hiçbir değişiklik olmadan iki payı da etkileyebilir: borsalardan yapılan çekimler, borsaların yaptığı ödemeler, cüzdanların varsayılan ayarları, ücret kesintisi ve coin seçimi."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Sakin günlerdeki çıktıları sayar” says the second bar counts outputs. The bar shows a difference between shares, calculated using only calm days.",
+   "fix": "Her yılın ikinci çubuğundaki fark hesaplanırken yalnızca sakin günler hesaba katılır."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 76,
+   "problem": "“Bitcoin'in bir hesap birimi olmasına karşı yönde işaret ediyordu” obscures the distinction between already being a unit of account and becoming one. The cited result pointed against the latter.",
+   "fix": "Bu da bitcoin’in bir hesap birimi hâline gelmekte olduğu görüşünün aleyhine bir işaretti."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Bir çıktı, orada şansla beklenen sayı çıkarıldıktan sonra ... yuvarlak sayılır” makes the aggregate chance subtraction sound like part of classifying an individual output. The subtraction is from the total count, not from individual outputs.",
+   "fix": "Önce, o günün kapanış fiyatına göre yuvarlak bir dolar tutarından (1, 2, 2,5 veya 5 doların 10ⁿ katı) en fazla %1 uzaklıkta olan çıktılar sayılır. Dolar cinsinden yuvarlak çıktıların net sayısını bulmak için bu sayıdan, rastlantı sonucu o aralıkta bulunması beklenen çıktı sayısı çıkarılır."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Bir bulguyu tekrarladığında, kapsamını sınırladığında” can mean that later evidence merely repeats the finding, and it limits “qualifies” to narrowing its scope. The English requires replication and allows other qualifications.",
+   "fix": "Durum ancak sonraki kanıtlar bulguyu yeniden ortaya koyduğunda, bulguya ilişkin bir koşul veya çekince getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Kalıcı üstünlüğü 2025'te kazanır” can imply that the lead is permanent. The surrounding definitions support a narrower reading: 2025 is the start of an uninterrupted lead in the years examined, not the first lead ever or a claim about future years.",
+   "fix": "İncelenen yıllarda doların kesintisiz biçimde önde kaldığı dönem, hem tüm günler birlikte alındığında hem de yalnızca sakin günler alındığında 2025'te başlar."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 142,
+   "problem": "“Dolar düzeylerinin her birinin çevresinde ... bant içinde” can be read as requiring an output to fall within the band around every target. The test requires proximity to any one target.",
+   "fix": "0,50 $'dan itibaren, 1, 2, 2,5 veya 5 doların 10ⁿ katı olan değerlerden herhangi birinin çevresindeki, logaritmik ölçekte simetrik ±%1'lik bandın içinde olmak."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 149,
+   "problem": "“Yuvarlak bir rakamın %1'i içinde” can be read as a limit of 1% of the target value rather than a maximum distance of 1% from the target.",
+   "fix": "Dolar testi görelidir: tutar, yuvarlak bir değerden en fazla %1 uzakta olmalıdır. Test her büyüklükte aynı ölçüde katıdır."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 178,
+   "problem": "“Toplu biçimli ve basit işlemlerin karşılaştırması” names transactions as the objects compared. T4 compares small outputs in the two transaction classes.",
+   "fix": "Küçük çıktılar: toplu biçimli işlemlerdeki çıktılarla basit işlemlerdeki çıktıların karşılaştırması (sonuç bildirildi; geçti/kaldı değerlendirmesi yapılmadı)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 243,
+   "problem": "“Kesişme yılı nokta tahminlerini kullanır; sakin gün yılı bootstrap durumunu kullanır” obscures the distinction between the two rules for assigning a year. One uses point estimates; the other uses the lead classification from the bootstrap.",
+   "fix": "Tüm günler birlikte alındığında kesişme yılı nokta tahminlerine göre, yalnızca sakin günler alındığında ise bootstrap ile belirlenen üstünlük durumuna göre saptanır."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 261,
+   "problem": "“Sabit değerli CoinJoin çıktıları” can imply a stable market value. “Fixed-denomination” refers to outputs in standard bitcoin denominations.",
+   "fix": "Bitcoin cinsinden belirli standart tutarlara sahip CoinJoin çıktıları büyük olasılıkla çoğunlukla toplu biçimli ve diğer işlem türlerinde bulunur; ancak bazıları basit işlemlerde de yer alabilir."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "“Tutarı belirli bir dolar miktarı olarak girilerek yapılmış” adds a specific input mechanism: that someone entered the amount in dollars. The English says only that the output may reflect an exchange withdrawal of a set dollar sum.",
+   "fix": "Bu, bu sayfadaki bir uyarıyı destekler: bir çıktı bir ödeme değildir ve dolar cinsinden yuvarlak küçük bir tutar, bir fiyatı değil, belirli bir dolar tutarına karşılık gelen bir borsa çekimini yansıtıyor olabilir."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 334,
+   "problem": "“Karşıt bir güvenilirlik incelemesi” suggests a review that took an opposing position. “Adversarial” describes how the review was conducted: it challenged the public claims to test their credibility.",
+   "fix": "iddiaları sorgulayarak güvenilirliklerini sınayan bir inceleme"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 338,
+   "problem": "“Yuvarlak-dolar stablecoin makalesi” makes it unclear whether “round-dollar” describes the stablecoin or the amounts studied in the paper.",
+   "fix": "Dolar cinsinden yuvarlak tutarları ele alan ve tam metnini okuyamadığımız stablecoin makalesi (Applied Economics Letters, 2026) kaynak listesinden çıkarıldı; bu makaleyle yapılan karşılaştırma da kaldırıldı."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 128: The English says “first lead in 2025” but also reports earlier calm-day leads. The proposed wording follows the sustained-lead rule defined elsewhere on the page; whether the authors intended that reading in this segment needs confirmation."
+ ],
+ "responses": {}
+}
