@@ -14,8 +14,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
-   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> <span class=\"muted\">12 Desember 2026</span>"
+   "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-guide\">Panduan</span> <span class=\"muted\">12 Desember 2026</span>"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "Ingin melihat sendiri angka di balik sebuah studi, atau mencoba pertanyaan Anda sendiri? Setiap studi yang kami terbitkan disertai data di baliknya, yang bebas digunakan untuk tujuan apa pun. Catatan ini menunjukkan cara memuatnya, cara membangun ulang temuan yang sudah terbit dalam beberapa baris, dan cara melangkah lebih jauh, dengan studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang menetapkan harga dalam bitcoin?] sebagai contoh. Semua alat yang ditunjukkan gratis dan bersumber terbuka (Python, DuckDB, dan R), dan setiap contoh telah dijalankan pada berkas yang diterbitkan."
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "Ingin melihat sendiri angka di balik sebuah studi, atau mencoba pertanyaan Anda sendiri? Setiap studi yang kami terbitkan disertai data di baliknya, bebas dipakai untuk tujuan apa pun, tanpa perlu mendaftar. Catatan ini menunjukkan cara memuatnya, cara membangun ulang temuan yang sudah terbit dalam beberapa baris, dan cara melangkah lebih jauh, dengan studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang menetapkan harga dalam bitcoin?] sebagai contoh. Semua alat yang ditunjukkan gratis dan bersumber terbuka (Python, DuckDB, dan R), dan setiap contoh dijalankan pada berkas yang diterbitkan."
   },
   {
    "kind": "attr",
@@ -34,8 +34,33 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Catatan metode: panduan untuk memakai ulang riset kami, bukan temuan empiris.</b> Catatan ini menunjukkan cara menggunakan apa yang kami terbitkan. Catatan ini tidak melaporkan hasil, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Panduan: cara memakai riset kami, bukan temuan empiris.</b> Catatan ini menunjukkan cara memakai apa yang kami terbitkan. Ia tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href=\"/methods/notes/asking-an-ai-about-a-study/\">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.",
+   "tr": "<b>Anda tidak perlu menjadi peneliti.</b> Bagian kode di bawah ditujukan bagi orang yang ingin bekerja langsung dengan angkanya. Jika Anda hanya ingin tahu apa temuan sebuah studi, baca studinya atau <a href=\"/methods/notes/asking-an-ai-about-a-study/\">minta asisten AI menjelaskannya</a>. Untuk melihat seperti apa menjelajahi data, coba ini tanpa kode. Buka <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> di spreadsheet apa pun (Excel, Google Sheets, atau LibreOffice). Setiap baris adalah satu hari."
+  },
+  {
+   "kind": "text",
+   "en": "Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.",
+   "tr": "Pertahankan hanya baris dengan <code>shape</code> bernilai <code>simple</code>, <code>size</code> bernilai <code>small</code>, dan <code>day</code> diawali 2025."
+  },
+  {
+   "kind": "text",
+   "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
+   "tr": "Jumlahkan kolom <code>n</code>, <code>usd_near</code>, dan <code>usd_bg</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
+   "tr": "Hitung (<code>usd_near</code> dikurangi setengah dari <code>usd_bg</code>) dibagi <code>n</code>. Hasilnya seharusnya 3,9%: pangsa output ini yang bulat dalam dolar, setelah dikoreksi untuk kebetulan, yaitu angka yang ada di studi."
+  },
+  {
+   "kind": "text",
+   "en": "Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI guide</a> shows how to have a study's data explained in conversation.",
+   "tr": "Nyaman dengan sedikit kode, atau ingin meminta AI mengerjakannya untuk Anda? Bagian di bawah mencakup Python, DuckDB, dan R, dan <a href=\"/methods/notes/asking-an-ai-about-a-study/\">panduan AI</a> menunjukkan cara meminta data sebuah studi dijelaskan lewat percakapan."
   },
   {
    "kind": "text",
@@ -109,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "Temuan F1 studi ini berbunyi: \"Di antara output kecil (di bawah $100) pada transaksi sederhana tahun 2025, 3,9% bulat dalam dolar (setelah dikurangi bagian yang diperkirakan terjadi secara kebetulan) dan 2,0% merupakan kelipatan 10.000 sats.\" Temuan N1 menambahkan bahwa 5,6% merupakan kelipatan 1.000 sats. Setiap contoh di bawah ini mereproduksi ketiga angka tersebut."
+   "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "Temuan pertama studi ini berbunyi: \"Di antara output kecil (di bawah $100) dalam transaksi sederhana pada 2025, 3,9% bulat dalam dolar (setelah dikurangi kebetulan) dan 2,0% bulat ke 10.000 sats.\" Temuan lain menambahkan bahwa 5,6% adalah kelipatan 1.000 sats. Setiap contoh di bawah mereproduksi ketiga angka itu."
   },
   {
    "kind": "text",
@@ -169,8 +194,8 @@
   },
   {
    "kind": "text",
-   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Setelah angka yang diterbitkan cocok, ubah satu hal dalam satu waktu. Ganti <code>year(day) = 2025</code> dengan <code>GROUP BY year(day)</code> untuk mendapatkan deret tahunan. Ubah <code>size</code> menjadi <code>large</code> untuk melihat pola sebaliknya pada output besar (temuan F4). Ubah <code>shape</code> menjadi <code>batch</code> untuk melihat bagaimana transaksi batch berbeda (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika sebuah transaksi bukan pembayaran] menjelaskan mengapa hal itu penting)."
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "Setelah angka yang diterbitkan cocok, ubah satu hal pada satu waktu. Ganti <code>year(day) = 2025</code> dengan <code>GROUP BY year(day)</code> untuk mendapatkan deret tahunan. Ubah <code>size</code> menjadi <code>large</code> untuk melihat pola kebalikannya pada output besar (lihat temuan tentang output besar). Ubah <code>shape</code> menjadi <code>batch</code> untuk melihat apa bedanya transaksi batch (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika sebuah transaksi bukan pembayaran] menjelaskan mengapa itu penting)."
   },
   {
    "kind": "text",
@@ -209,8 +234,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
-   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> Panduan untuk memakai ulang riset kami, bukan temuan empiris"
+   "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-guide\">Panduan</span> Panduan memakai ulang riset kami, bukan temuan empiris"
   },
   {
    "kind": "text",
@@ -259,8 +284,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Jelajahi sendiri data kami dengan alat gratis]. Methods note [Catatan metode]. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Jelajahi sendiri data kami dengan alat gratis]. Panduan. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }
