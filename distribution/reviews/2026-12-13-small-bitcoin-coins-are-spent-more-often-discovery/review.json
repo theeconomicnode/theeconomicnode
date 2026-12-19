@@ -1,0 +1,89 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
+ "post_sha256": "73fbf96eec39ad28e36d40717a7866b6a58adc051035333e752c7a7b3af46d9e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "f8c841a89297277feaced76f96eac1a3b2121e3e8318a308f42bdae6e030dbeb",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0472,
+ "usage": {
+  "prompt_tokens": 28080,
+  "completion_tokens": 3829,
+  "total_tokens": 31909,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8099,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2926,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication. Each first thread part omits the measured population and the finding’s uncertainty; each second part also needs to stand alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins of 1,000 sats to under 0.01 BTC” presents the comparison as covering all such coins. The study follows only coins existing at the start of each three-month period.",
+   "fix": "Add that the comparison follows “coins that exist at the start of each three-month period” and leaves out coins created during it."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Small pieces of bitcoin are spent more often” states the finding without its material uncertainty. The study says the result passed narrowly and is not firmly established; the qualification in part 2 does not travel with part 1.",
+   "fix": "Add: “The small-coin result passed the test we set, but narrowly, and it is not firmly established.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“are spent more often than same-age pieces used to be” states a present-tense general pattern, although the comparison concerns 2023–25 and 2013–16.",
+   "fix": "Use: “In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“spent more often” can be read as paying someone, but moves between one owner’s wallets also count. Part 1 travels without the explanation in part 2.",
+   "fix": "Add: “Moves between one owner’s own wallets count as spending.”"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“small-coin result” and “coins” use the study’s special meaning of coin without explaining it in this standalone part.",
+   "fix": "Explain that bitcoin coins are “separate pieces of bitcoin.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The small-coin result” and “It counts” point to a finding outside this part. The text does not say what happened, to which bitcoin coins, or when.",
+   "fix": "State the finding in this part: “In 2023–25, coins of 1,000 sats to under 0.01 BTC were spent more often than coins of the same age in 2013–16.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“The small-coin result only just holds up” gives one reason for caution but does not mention that the test’s threshold was chosen after rough estimates had been seen. That may affect how readers interpret the result.",
+   "fix": "For human approval, consider adding: “We chose that bar after we had seen rough estimates, so this was not a blind prediction.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
