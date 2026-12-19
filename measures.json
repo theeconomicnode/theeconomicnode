@@ -463,6 +463,27 @@
    "alternatives": [
     "size-class-output-usd"
    ]
+  },
+  {
+   "id": "recurring-amount-dollar-excess",
+   "name": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "unit": "percentage points of move pairs (per 100 swings)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-28",
+     "definition": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart), take consecutive pairs of counted outputs whose daily-close BTC/USD price changed by 20% or more between them. Dollar side: the share of such pairs whose USD value stayed within 2%; bitcoin side: the share whose sats amount stayed within 0.5%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move size (the chance level; 100 permutations), in percentage points of move pairs.",
+     "sha256": "c26bf997b9bbe56ffd1b0a5b4fccf6bd415b9771926c73bfbd02a9742246c863",
+     "formula": "share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δprice| ≥ 20%",
+     "denominator": "move pairs of consecutive counted outputs in recurring series with a daily-close price change of 20% or more",
+     "spec_sha256": "e2b7658432f1be0f8b3e0bb7e62c3e1cb4d93d9473a38756995d4608152b8800"
+    }
+   ],
+   "introduced_by": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+   "coverage": "Held-out half of receiving scripts (odd first byte of the script's SHA-256), blocks 1 to 980,300 (2011 to December 15, 2026), in four periods: 2011–15, 2016–20, 2021–23, 2024–26.",
+   "limitations": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "sensitivities": [],
+   "alternatives": []
   }
  ]
 }
