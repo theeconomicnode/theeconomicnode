@@ -215,6 +215,9 @@ def main(out):
     sp = small_panels(r)
     open(os.path.join(out, 'smallcoins.svg'), 'w', encoding='utf-8').write(interval_svg(*SMALL_T, sp, vmin=-5, vmax=2, unit=' pts',
         desc='; '.join(f'{lab} {txt}' for lab, _, _, _, txt, _ in sp[0][3]) + '.'))
+    sys.path.insert(0, HERE)
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('outcomes:', r['H1']['outcome'], r['H2']['outcome'], r['H3']['outcome'])
 
 
