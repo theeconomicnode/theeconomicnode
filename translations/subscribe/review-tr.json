@@ -1,41 +1,55 @@
 {
  "page": "/subscribe/",
  "lang": "tr",
- "translation_sha256": "e391c56d3423614a24a5cd326ee7885b450cc16f9e5926f8df51320a7897ee68",
+ "translation_sha256": "45a1af1eacdde6158ce562f2f3b82c8017bf374b4094a60cdba5ec05a4a0c2ad",
  "source_sha256": "3a2f1fe3555e471c5b4c92fe55d3f86bfc812c8b21f19972aa30ef439fa2bbc2",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 22615,
- "tokens_in": 5639,
- "tokens_out": 1098,
- "cost_usd": 0.0111,
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 40155,
+ "tokens_in": 9460,
+ "tokens_out": 1902,
+ "cost_usd": 0.019,
  "usage": {
-  "prompt_tokens": 5639,
-  "completion_tokens": 1098,
-  "total_tokens": 6737,
+  "prompt_tokens": 9460,
+  "completion_tokens": 1902,
+  "total_tokens": 11362,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cache_write_tokens": 7920,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 953,
+   "reasoning_tokens": 1604,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The release schedule should apply explicitly to new studies, as it does in the English.",
+ "verdict": "Only after the fixes below. The title and heading should read as invitations to receive new research as it comes out, and the opening line should make clear that understanding builds from one finding to the next.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Çalışmalar” drops “new” from “New studies,” making the fixed-day release schedule read as applying to studies generally.",
-   "fix": "Yeni çalışmalar, her biri kendi kontrollerinden geçtikten sonra önceden belirlenmiş günlerde yayımlanır."
+   "segment": 1,
+   "problem": "As a standalone title, “Yeni araştırmaları alın” reads like an instruction to fetch research now rather than an invitation to receive new research as it is published.",
+   "fix": "Yeni araştırmalar size ulaşsın"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“Yeni araştırmaları alın” makes the page heading sound like a one-time retrieval instruction rather than a subscription invitation.",
+   "fix": "Yeni araştırmalar size ulaşsın"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Her seferinde bir bulguyla” can suggest that each attempt to understand Bitcoin’s economy relies on just one finding. The English describes understanding that builds with each finding.",
+   "fix": "Bitcoin ekonomisini her yeni bulguyla biraz daha iyi anlamak."
   }
  ],
  "could_not_verify": [],
