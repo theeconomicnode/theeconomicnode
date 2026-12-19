@@ -1,0 +1,291 @@
+{
+ "lang": "vi",
+ "source": "/methods/notes/how-to-use-our-data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "Tự khám phá dữ liệu của chúng tôi bằng các công cụ miễn phí"
+  },
+  {
+   "kind": "description",
+   "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
+   "tr": "Tự xem các con số đằng sau một nghiên cứu về Bitcoin: tải dữ liệu, dựng lại một phát hiện đã công bố bằng vài dòng mã và thử câu hỏi của riêng bạn."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-guide\">Hướng dẫn</span> <span class=\"muted\">ngày 12 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "Tự khám phá dữ liệu của chúng tôi bằng các công cụ miễn phí"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "Bạn muốn tự xem các con số đằng sau một nghiên cứu, hoặc thử một câu hỏi của riêng bạn? Mỗi nghiên cứu chúng tôi công bố đều kèm dữ liệu đằng sau nó, được dùng miễn phí cho mọi mục đích, không cần đăng ký. Ghi chú này chỉ cách nạp dữ liệu vào công cụ, cách dựng lại một phát hiện đã công bố bằng vài dòng mã và cách đi xa hơn, lấy nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] của chúng tôi làm ví dụ. Mọi công cụ được giới thiệu đều miễn phí và mã nguồn mở (Python, DuckDB và R), và mỗi ví dụ đã được chạy trên tệp đã công bố."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Loại ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Hướng dẫn: cách dùng nghiên cứu của chúng tôi, không phải một phát hiện thực nghiệm.</b> Bài chỉ cách dùng những gì chúng tôi công bố. Bài không báo cáo kết quả nào, không có loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href=\"/methods/notes/asking-an-ai-about-a-study/\">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.",
+   "tr": "<b>Bạn không cần là nhà nghiên cứu.</b> Các phần mã bên dưới dành cho những ai muốn làm việc trực tiếp với các con số. Nếu bạn chỉ muốn biết một nghiên cứu đã tìm thấy gì, hãy đọc nghiên cứu đó hoặc <a href=\"/methods/notes/asking-an-ai-about-a-study/\">nhờ một trợ lý AI giải thích</a>. Để xem việc khám phá dữ liệu trông như thế nào, hãy thử cách này không cần mã. Mở <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> trong bất kỳ bảng tính nào (Excel, Google Sheets hoặc LibreOffice). Mỗi hàng là một ngày."
+  },
+  {
+   "kind": "text",
+   "en": "Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.",
+   "tr": "Chỉ giữ các hàng có <code>shape</code> là <code>simple</code>, <code>size</code> là <code>small</code> và <code>day</code> bắt đầu bằng 2025."
+  },
+  {
+   "kind": "text",
+   "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
+   "tr": "Tính tổng riêng cho từng cột <code>n</code>, <code>usd_near</code> và <code>usd_bg</code> trên các hàng đã giữ lại."
+  },
+  {
+   "kind": "text",
+   "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
+   "tr": "Tính (<code>usd_near</code> trừ một nửa <code>usd_bg</code>) chia cho <code>n</code>. Kết quả dự kiến là 3,9%: tỷ lệ các đầu ra này tròn theo đô la, sau khi hiệu chỉnh cho yếu tố ngẫu nhiên, đó là con số trong nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI guide</a> shows how to have a study's data explained in conversation.",
+   "tr": "Bạn quen với một chút mã, hay muốn nhờ AI làm giúp? Các phần bên dưới bao gồm Python, DuckDB và R, và <a href=\"/methods/notes/asking-an-ai-about-a-study/\">hướng dẫn AI</a> chỉ cách nhờ giải thích dữ liệu của một nghiên cứu trong cuộc trò chuyện."
+  },
+  {
+   "kind": "text",
+   "en": "Where the data lives",
+   "tr": "Dữ liệu nằm ở đâu"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "Dữ liệu của mỗi nghiên cứu nằm ở một địa chỉ cố định, có phiên bản: <code>/data/&lt;study&gt;/v1/</code>. Với <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?], thư mục đó chứa:"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, bảng theo ngày, cũng có ở dạng <code>.parquet</code> (nhỏ hơn và nhanh hơn) và <code>.json</code>;"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, which explains every column in words;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, giải thích mọi cột bằng lời;"
+  },
+  {
+   "kind": "text",
+   "en": "<code>datapackage.json</code>, the same description in the open <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> format, so software can read the column types and meanings;",
+   "tr": "<code>datapackage.json</code>, cùng phần mô tả đó theo định dạng mở <a href=\"https://frictionlessdata.io/\">Frictionless Data</a>, để phần mềm đọc được kiểu và ý nghĩa của các cột;"
+  },
+  {
+   "kind": "text",
+   "en": "a zip of everything, and <code>index.json</code>, which lists the files.",
+   "tr": "một tệp zip chứa tất cả, và <code>index.json</code>, liệt kê các tệp."
+  },
+  {
+   "kind": "text",
+   "en": "The data is released under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, with no API key or sign-up: they are plain files. A list of every published dataset is at <a href=\"/data/index.json\">/data/index.json</a>.",
+   "tr": "Dữ liệu được phát hành theo <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, không cần khóa API hay đăng ký: đó chỉ là các tệp thông thường. Danh sách mọi bộ dữ liệu đã công bố nằm ở <a href=\"/data/index.json\">/data/index.json</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
+   "tr": "<b>Nội dung tại một địa chỉ không bao giờ thay đổi.</b> Dữ liệu tại <code>/v1/</code> được cố định khi công bố. Nếu một nghiên cứu được sửa hoặc mở rộng, dữ liệu mới sẽ có đường dẫn mới (<code>/v2/</code>), nên mã trỏ tới phiên bản 1 vẫn trả về đúng những con số mà nó được viết cho. Các thay đổi được thông báo trong nguồn cấp thay đổi dữ liệu (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Read the README first",
+   "tr": "Hãy đọc README trước"
+  },
+  {
+   "kind": "text",
+   "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
+   "tr": "Bảng đếm các đầu ra (output) của giao dịch theo từng ngày UTC, theo dạng giao dịch (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) và theo nhóm quy mô tính bằng đô la (<code>small</code>: dưới 100 $, <code>mid</code>, <code>large</code>: trên 10.000 $). Mỗi hàng chứa số đếm chứ không phải tỷ trọng, nên tỷ trọng được tính bằng cách cộng các số đếm rồi mới chia. Có hai cột cần lưu ý:"
+  },
+  {
+   "kind": "text",
+   "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
+   "tr": "Các cột <code>btc_round_*</code> loại trừ nhau: mỗi đầu ra chỉ được đếm một lần, ở cột ứng với đơn vị tròn lớn nhất mà số tiền của đầu ra đó là bội số của nó. \"Bội số của 10.000 sats\" là tổng các cột từ 10.000 trở lên; \"bội số của 1.000 sats\" cộng thêm <code>btc_round_1000</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
+   "tr": "Tỷ trọng các số tiền gần một mức tròn tính bằng đô la được hiệu chỉnh để trừ phần do ngẫu nhiên: tỷ trọng ròng là <code>(usd_near − usd_bg / 2) / n</code>, vì một số khoản tiền tình cờ rơi gần một mức đô la tròn."
+  },
+  {
+   "kind": "text",
+   "en": "Skipping these two rules is the quickest way to get numbers that don't match the study.",
+   "tr": "Bỏ qua hai quy tắc này là cách nhanh nhất để ra những con số không khớp với nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild a published finding",
+   "tr": "Dựng lại một phát hiện đã công bố"
+  },
+  {
+   "kind": "text",
+   "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "Phát hiện đầu tiên của nghiên cứu viết: \"Trong các đầu ra nhỏ (dưới 100 $) của giao dịch đơn giản năm 2025, 3,9% tròn theo đô la (sau khi trừ yếu tố ngẫu nhiên) và 2,0% có số tiền là bội số của 10.000 sats.\" Một phát hiện khác bổ sung rằng 5,6% là bội số của 1.000 sats. Mỗi ví dụ bên dưới đều tái tạo cả ba con số này."
+  },
+  {
+   "kind": "text",
+   "en": "Python, standard library only",
+   "tr": "Python, chỉ dùng thư viện chuẩn"
+  },
+  {
+   "kind": "text",
+   "en": "Nothing to install. This reads the file straight from the site:",
+   "tr": "Không cần cài gì. Đoạn mã này đọc tệp trực tiếp từ trang web:"
+  },
+  {
+   "kind": "text",
+   "en": "DuckDB SQL",
+   "tr": "DuckDB SQL"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://duckdb.org/\">DuckDB</a> is a free, open-source database that runs on a laptop with no server. It can query the Parquet file over the web without downloading it first:",
+   "tr": "<a href=\"https://duckdb.org/\">DuckDB</a> là một cơ sở dữ liệu miễn phí, mã nguồn mở, chạy trên laptop mà không cần máy chủ. Nó có thể truy vấn tệp Parquet qua web mà không cần tải về trước:"
+  },
+  {
+   "kind": "text",
+   "en": "R",
+   "tr": "R"
+  },
+  {
+   "kind": "text",
+   "en": "It prints the same 3.9%, 2.0% and 5.6%.",
+   "tr": "Kết quả in ra vẫn là 3,9%, 2,0% và 5,6%."
+  },
+  {
+   "kind": "text",
+   "en": "Python, with our package",
+   "tr": "Python, với gói của chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "If you use Python often, our small open-source package <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a> fetches any study's tables from these same addresses, so you don't need to copy URLs:",
+   "tr": "Nếu bạn thường dùng Python, gói mã nguồn mở nhỏ của chúng tôi <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a> lấy các bảng của bất kỳ nghiên cứu nào từ chính những địa chỉ này, nên bạn không cần sao chép URL:"
+  },
+  {
+   "kind": "text",
+   "en": "The rules above still apply: the package loads the published table and does no calculation of its own.",
+   "tr": "Các quy tắc ở trên vẫn áp dụng: gói chỉ tải bảng đã công bố và tự nó không tính toán gì."
+  },
+  {
+   "kind": "text",
+   "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
+   "tr": "Nếu bạn thích dùng notebook, bản tái lập đầy đủ của nghiên cứu cũng được công bố dưới dạng notebook <a href=\"https://jupyter.org/\">Jupyter</a>, có liên kết trong README của bộ dữ liệu. README cũng có các lệnh chỉ gồm một dòng để nhập dữ liệu vào bảng tính."
+  },
+  {
+   "kind": "text",
+   "en": "Take it further",
+   "tr": "Đi xa hơn"
+  },
+  {
+   "kind": "text",
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "Khi con số đã công bố khớp, hãy mỗi lần chỉ đổi một thứ. Thay <code>year(day) = 2025</code> bằng <code>GROUP BY year(day)</code> để có chuỗi theo năm. Đổi <code>size</code> thành <code>large</code> để thấy mô thức ngược lại ở các đầu ra lớn (xem phát hiện về các đầu ra lớn). Đổi <code>shape</code> thành <code>batch</code> để xem các giao dịch gộp khác ra sao (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [khi một giao dịch không phải là thanh toán] giải thích vì sao điều đó quan trọng)."
+  },
+  {
+   "kind": "text",
+   "en": "Two cautions when you do:",
+   "tr": "Hai lưu ý khi làm vậy:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>Một lát cắt mới mang tính khám phá.</b> Các kiểm định của nghiên cứu được cố định trước lượt chạy xác nhận. Một phép so sánh bạn chọn sau khi đã thấy dữ liệu là một quan sát mới, không phải phát hiện đã xác nhận, và nên được mô tả đúng như vậy. Các quy tắc quyết định của chính nghiên cứu, chẳng hạn quy tắc xác định năm đầu tiên mà tỷ trọng đầu ra tròn theo đô la dẫn trước, nằm trong giao thức của nó."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>Các hạn chế đi cùng dữ liệu.</b> Bảng đếm các đầu ra, kể cả các đầu ra trả lại tiền thừa, định giá chúng theo giá đóng cửa hằng ngày và không quan sát được các khoản thanh toán qua Lightning hoặc qua dịch vụ lưu ký. Mọi hạn chế trong mục \"What it doesn't show\" của nghiên cứu đều áp dụng cho bất cứ thứ gì bạn xây từ bảng này."
+  },
+  {
+   "kind": "text",
+   "en": "Citing what you build",
+   "tr": "Trích dẫn những gì bạn xây dựng"
+  },
+  {
+   "kind": "text",
+   "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
+   "tr": "CC0 nghĩa là không bắt buộc trích dẫn. Nếu bạn công bố điều gì đó dựa trên dữ liệu, việc trích dẫn bộ dữ liệu và phiên bản của nó giúp người đọc tìm đúng thứ bạn đã dùng; các tệp trích dẫn trên mỗi trang nghiên cứu có một mục riêng cho bộ dữ liệu. Nếu bạn phát hiện vấn đề trong dữ liệu, hoặc dựng lại một kết quả mà ra đáp số khác, hãy <a href=\"/challenge/\">cho chúng tôi biết</a>: một lỗi đã được xác nhận sẽ được sửa trong một phiên bản mới có ghi ngày."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Về ghi chú này"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Loại"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-guide\">Hướng dẫn</span> Hướng dẫn tái sử dụng nghiên cứu của chúng tôi, không phải một phát hiện thực nghiệm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Ngày công bố"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "ngày 12 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Đơn vị công bố"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Giấy phép"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Văn bản theo <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Danh mục"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng mọi ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Trích dẫn như sau"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Tự khám phá dữ liệu của chúng tôi bằng các công cụ miễn phí]. Hướng dẫn. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ]
+}

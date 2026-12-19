@@ -1,0 +1,85 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "hi",
+ "translation_sha256": "7ec522449cff554cef8fe08735fd026903f6332abcd0c6ec925ebf36afe82818",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 44791,
+ "tokens_in": 9485,
+ "tokens_out": 4050,
+ "cost_usd": 0.0297,
+ "usage": {
+  "prompt_tokens": 9485,
+  "completion_tokens": 4050,
+  "total_tokens": 13535,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3307,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The calculation needs to make clear that only usd_bg is halved, and the wording about reproducing findings should distinguish recalculating published results from writing conclusions anew.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“प्रकाशित निष्कर्ष को कुछ पंक्तियों में दोबारा बनाएँ” reads as creating the conclusion again, rather than reproducing it by calculating from the data.",
+   "fix": "प्रकाशित निष्कर्ष की गणना कुछ पंक्तियों में दोहराएँ"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“प्रकाशित निष्कर्ष को कुछ पंक्तियों में कैसे दोबारा बनाएँ” obscures that the guide shows how to reproduce the published finding from the data.",
+   "fix": "प्रकाशित निष्कर्ष की गणना कुछ पंक्तियों में कैसे दोहराएँ"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 11,
+   "problem": "“(<code>usd_near</code> घटा <code>usd_bg</code> का आधा)” can be read as halving the difference. The English halves only <code>usd_bg</code> before subtracting it.",
+   "fix": "पहले <code>usd_near</code> में से <code>usd_bg</code> का आधा घटाएँ, फिर नतीजे को <code>n</code> से भाग दें।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“सबसे आसान तरीका” means the easiest way, but the English says the quickest way.",
+   "fix": "इन दो नियमों को छोड़ देना ऐसी संख्याएँ पाने का सबसे तेज़ तरीका है जो अध्ययन से मेल नहीं खातीं।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“प्रकाशित निष्कर्ष को दोबारा बनाएँ” frames the task as creating the conclusion again rather than reproducing a published finding.",
+   "fix": "प्रकाशित निष्कर्ष को पुनरुत्पादित करें"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“तीनों संख्याओं को दोबारा बनाता है” says each example makes the numbers again rather than yielding the same three values.",
+   "fix": "नीचे दिए गए हर उदाहरण से वही तीनों संख्याएँ मिलती हैं।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“आप कोई परिणाम दोबारा बनाएँ” obscures that readers should report a discrepancy when they repeat the calculation and get a different answer.",
+   "fix": "यदि आपको डेटा में कोई समस्या मिले, या किसी परिणाम की गणना दोहराने पर आपको अलग उत्तर मिले, तो <a href=\"/challenge/\">हमें बताएँ</a>: पुष्ट त्रुटि को तारीख़ वाले नए संस्करण में सुधारा जाता है।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

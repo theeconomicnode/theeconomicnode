@@ -1,0 +1,94 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "id",
+ "translation_sha256": "4967928f29fb6479da2875324b5988126c811a08685ff45d58ac16c43fbb84e0",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35819,
+ "tokens_in": 9131,
+ "tokens_out": 3834,
+ "cost_usd": 0.0283,
+ "usage": {
+  "prompt_tokens": 9131,
+  "completion_tokens": 3834,
+  "total_tokens": 12965,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2899,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish a new way of slicing existing data from an analysis of new data, and use clearer wording for reproducing findings, versioned data, and citation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "\"bangun ulang temuan\" reads like an instruction to reconstruct the finding itself rather than reproduce it from the data. \"coba pertanyaan Anda sendiri\" is a literal rendering that does not clearly tell readers to investigate their own questions.",
+   "fix": "Lihat sendiri angka di balik studi Bitcoin: unduh datanya, hasilkan kembali temuan yang telah dipublikasikan dengan beberapa baris kode, dan coba jawab pertanyaan Anda sendiri."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "\"mencoba pertanyaan Anda sendiri\" and \"membangun ulang temuan yang sudah terbit\" obscure the two actions described: investigating a question and reproducing a published finding.",
+   "fix": "Replace \"mencoba pertanyaan Anda sendiri\" with \"mencoba menjawab pertanyaan Anda sendiri\" and \"cara membangun ulang temuan yang sudah terbit dalam beberapa baris\" with \"cara mereproduksi temuan yang telah dipublikasikan dengan beberapa baris kode\"."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 20,
+   "problem": "\"angka yang menjadi dasar penulisannya\" says the numbers were the basis for writing the code. The English says the code keeps returning the numbers it was originally written to retrieve.",
+   "fix": "sehingga kode yang menunjuk ke versi 1 tetap mengembalikan angka yang sejak awal dimaksudkan untuk diambil oleh kode tersebut."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 26,
+   "problem": "\"Bangun ulang temuan\" suggests reconstructing the finding itself. This heading introduces a reproduction of the published result from the data.",
+   "fix": "Hasilkan kembali temuan yang telah dipublikasikan"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 41,
+   "problem": "\"Pemilahan data yang baru\" can be read as slicing new data because \"yang baru\" can modify \"data\". The caution applies to a new way of slicing the existing data.",
+   "fix": "<b>Pemilahan data dengan cara baru bersifat eksploratif.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 42,
+   "problem": "\"Keterbatasan ikut bersama data\" is a literal calque that does not clearly state that the study's limitations still apply when the data are reused. In the last sentence, \"Anda bangun darinya\" also leaves the reference to the data unclear.",
+   "fix": "<b>Keterbatasan studi tetap berlaku saat data digunakan kembali.</b> Tabel ini menghitung output, termasuk kembalian, menilainya dengan harga penutupan harian, dan tidak dapat mengamati pembayaran melalui Lightning atau melalui kustodian. Setiap keterbatasan yang dijelaskan dalam bagian \"What it doesn't show\" pada studi berlaku untuk apa pun yang Anda hasilkan dari data tersebut."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 43,
+   "problem": "\"Mengutip apa yang Anda bangun\" sounds like an instruction to quote or cite your own work. The English heading is compressed; the following paragraph makes clear that the section is about citation in work that uses the data.",
+   "fix": "Sitasi dalam karya yang menggunakan data ini"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 44,
+   "problem": "\"membangun ulang suatu hasil\" obscures what readers should report: a different answer when they try to reproduce a result.",
+   "fix": "atau mencoba mereproduksi suatu hasil dan mendapatkan jawaban yang berbeda"
+  }
+ ],
+ "could_not_verify": [
+  "The code examples and the contents of linked files and pages were not supplied. The review covers the supplied prose, link text, URLs, and inline code."
+ ],
+ "responses": {}
+}

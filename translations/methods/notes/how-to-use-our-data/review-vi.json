@@ -1,0 +1,52 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "vi",
+ "translation_sha256": "945926f25fef30195337dc1e54b438c665819f27ca79fc3b7ec732f2e25da274",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37582,
+ "tokens_in": 9335,
+ "tokens_out": 3400,
+ "cost_usd": 0.0263,
+ "usage": {
+  "prompt_tokens": 9335,
+  "completion_tokens": 3400,
+  "total_tokens": 12735,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2953,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should make clear what the 5.6% measures and distinguish changing a filter value from replacing a column name.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“5,6% là bội số của 1.000 sats” can read as saying that the percentage itself is a multiple of 1,000 sats. The English refers to the amounts of outputs in the same group.",
+   "fix": "Một phát hiện khác bổ sung rằng 5,6% số đầu ra trong cùng nhóm có số tiền là bội số của 1.000 sats."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Đổi <code>size</code> thành <code>large</code>” and “Đổi <code>shape</code> thành <code>batch</code>” can be read as instructions to replace the column names. The English instructs readers to change the values used to filter those columns.",
+   "fix": "Lọc cột <code>size</code> theo giá trị <code>large</code> để thấy mô thức ngược lại ở các đầu ra lớn (xem phát hiện về các đầu ra lớn). Lọc cột <code>shape</code> theo giá trị <code>batch</code> để xem các giao dịch gộp khác ra sao (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [khi một giao dịch không phải là thanh toán] giải thích vì sao điều đó quan trọng)."
+  }
+ ],
+ "could_not_verify": [
+  "The runnable code examples are not included in the supplied segments, so their preservation could not be checked."
+ ],
+ "responses": {}
+}
