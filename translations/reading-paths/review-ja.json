@@ -1,0 +1,101 @@
+{
+ "page": "/reading-paths/",
+ "lang": "ja",
+ "translation_sha256": "684306c20aef3f520571307d1321091b4358e2be17f0dab0715f628e63abdda8",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 42935,
+ "tokens_in": 11085,
+ "tokens_out": 6072,
+ "cost_usd": 0.0414,
+ "usage": {
+  "prompt_tokens": 11085,
+  "completion_tokens": 6072,
+  "total_tokens": 17157,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4983,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs a limit on what the research can show, adds an unspecified historical comparison to two copies of a study title, and turns a comparison about block timing and fee rates into a graded claim.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「分からないこと」can mean what is not currently known. “What they can't show” specifically concerns what the studies cannot establish.",
+   "fix": "私たちの研究で分かったことと、その研究では示せないことを見てみましょう。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 19,
+   "problem": "「それぞれの研究は単独で読めます」says that each study can be read separately. “Each study stands on its own” says that the studies do not depend on one another to support their findings.",
+   "fix": "各研究はそれぞれ独立して成り立っています。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 22,
+   "problem": "「どのくらいの大きさか」can be read as the physical size of a coin. Here “what size they are” refers to how much bitcoin each coin contains.",
+   "fix": "私たちに見えるのは人ではなくコインだけです。分かるのは、コインがどのくらいの頻度で動くかと、それぞれにいくらのビットコインが含まれているかです。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "「以前より頻繁に」makes the headline sound like a direct comparison between small coins now and small coins in the past. The English title leaves the baseline unstated; the following summary specifies a comparison with historical coins of the same age.",
+   "fix": "［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 43,
+   "problem": "「自分の取り分以上」suggests paying more than an allocation one is entitled to receive. “More than their share” means bearing more than a fair share of the fee burden.",
+   "fix": "小口の利用者は、公平といえる負担分を超えて手数料を支払うことになっていないでしょうか。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "「以前より頻繁に」adds a general past-versus-present comparison for small coins that the English title does not specify. The study summary gives the more specific comparison with historical coins of the same age.",
+   "fix": "［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 50,
+   "problem": "「小さなコイン」does not make clear that “small coins” are defined by their bitcoin amount. In a section about block space and fees, readers could take “small” to refer to data size instead.",
+   "fix": "少額のコインがどのくらいの頻度で使われるかを示しています。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "「記録された時刻のずれ」reports small discrepancies in recorded times. “Recorded times were barely pushed” reports that there was very little shifting of the recorded times, not simply that the timestamps differed little from actual times.",
+   "fix": "記録された時刻がずらされた程度もごくわずかでした。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "「遅いときほど」implies that fee rates rose progressively as blocks came more slowly. The English only reports that fee rates were higher when blocks came more slowly.",
+   "fix": "ブロックの生成ペースがより遅かったときには、手数料率はより高い水準にありました。"
+  }
+ ],
+ "could_not_verify": [
+  "Segments 45 and 60 do not specify whether “10% slower” is calculated from the block arrival rate or the interval between blocks. Segments 45, 46 and 60 also do not specify whether “cheapest” is ranked by total fee or fee rate."
+ ],
+ "responses": {}
+}

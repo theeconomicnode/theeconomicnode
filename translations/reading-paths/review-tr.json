@@ -1,0 +1,64 @@
+{
+ "page": "/reading-paths/",
+ "lang": "tr",
+ "translation_sha256": "d5e415ed6e44b3f5d499756586dbea038afd7047a2aed4845351038e1224409e",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 40076,
+ "tokens_in": 10315,
+ "tokens_out": 3295,
+ "cost_usd": 0.0268,
+ "usage": {
+  "prompt_tokens": 10315,
+  "completion_tokens": 3295,
+  "total_tokens": 13610,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2815,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the hypothetical payoff in the opening question, clarify that each study can be assessed independently, and state the scope and perspective of the two study summaries accurately.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Kuralları esnetmek kazandırdığında” can be read as referring to a payoff that actually occurred. “Would pay” asks whether miners follow the rules in situations where bending them would be profitable, without assuming they did so.",
+   "fix": "Kuralları esnetmenin kazanç sağlayacağı durumlarda madenciler kurallara uyuyor mu?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Her çalışma kendi başına durur” is a literal rendering that does not clearly convey that each study can be assessed independently of the others in the suggested sequence.",
+   "fix": "Her çalışma diğerlerinden bağımsız olarak değerlendirilebilir."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“235 iki haftalık dönem boyunca” can imply a single continuous span of 235 consecutive periods. The English reports results from 235 two-week periods since 2009 without saying those periods were consecutive.",
+   "fix": "Replace “2009'dan bu yana 235 iki haftalık dönem boyunca,” with “2009'dan bu yana incelenen 235 iki haftalık dönemde”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Kullanıcı tarafından” can be read as saying the user performs the analysis. “From the user's side” identifies the perspective the study takes.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Blokların ne zaman geldiğine kullanıcı açısından bakar: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

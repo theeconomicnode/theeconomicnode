@@ -1,0 +1,108 @@
+{
+ "page": "/reading-paths/",
+ "lang": "zh-Hans",
+ "translation_sha256": "7ca4eb304461fa1d94cadbc9d1300e29262042189491ae97c62da66b3b47d3c5",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 38711,
+ "tokens_in": 10068,
+ "tokens_out": 4982,
+ "cost_usd": 0.035,
+ "usage": {
+  "prompt_tokens": 10068,
+  "completion_tokens": 4982,
+  "total_tokens": 15050,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3734,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes how readers may understand the studies’ independence, what some measurements mean, and what the evidence can rule out.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“每项研究都可以单独阅读” says each study can be read separately. The English says each study stands on its own, so a later study does not depend on an earlier one as a proven step.",
+   "fix": "<b>如何阅读一条路径。</b>编号只表示建议的阅读顺序，并不代表一系列环环相扣、已经证实的步骤。每项研究都独立成立。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“面额有多大” suggests that the coins have face values or denominations. The English refers simply to the amount each coin contains.",
+   "fix": "我们看不到人，只能看到币：这些币移动得有多频繁，每个币所含的比特币金额有多大。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“像 50 美元这样的整数” makes being a whole number the defining feature. Not every whole number is round, and the next example, 0.001 BTC, shows that a round amount need not be a whole number.",
+   "fix": "像 50 美元这样数值整齐的金额，换成比特币就显得别扭；0.001 BTC 换成美元也显得别扭。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“小额用户” suggests users who transact in small amounts. The English does not define small users by transaction amount, and the heading uses the broader “使用规模较小的用户”.",
+   "fix": "使用规模较小的用户最终是否承担了超过其合理份额的手续费？"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“手续费率涨幅最大” is more specific than “moved most”: it states an increase and, next to the 36% figure, can be read as a comparison of percentage increases. The English clause does not specify that comparison.",
+   "fix": "2016 年至 2024 年间，区块出得慢 10% 时，典型手续费率约高 36%，而最便宜的交易的手续费率变化最大。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "“故意让部分区块空间空着” narrows “hold back space” to deliberately leaving space empty. The English states the limitation without specifying how pools withhold space.",
+   "fix": "<b>它没有说明的：</b>它无法证明矿池从不故意限制所提供的区块空间；即使单个矿池这样做，也不一定能从这些汇总数据中看出来。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“矿工联手” makes the finding about deliberate coordination. In this sentence, “miners together” describes what miners did collectively, without itself asserting coordination.",
+   "fix": "在所考察的 2009 年以来的 235 个两周周期中，我们没有发现矿工的行为合在一起使下一周期的挖矿变得更容易的迹象：区块生成没有实质性放缓，记录的时间也几乎没有被推移。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“手续费率涨幅最大” is more specific than “moved most”: it states an increase and, next to the 36% figure, can be read as a comparison of percentage increases. The English clause does not specify that comparison.",
+   "fix": "2016 年至 2024 年间，区块出得慢 10% 时，典型手续费率约高 36%，而最便宜的交易的手续费率变化最大。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“区块出得越慢时，手续费率越高” implies that fee rates rise with every further slowdown. The English reports higher fee rates when blocks came more slowly, without claiming that the relationship is monotonic.",
+   "fix": "<b>为什么列入此路径：</b>它从用户的角度考察出块时间：区块出得较慢时，手续费率较高。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“故意让部分区块空间空着” narrows “hold back space” to deliberately leaving space empty. The English states the limitation without specifying how pools withhold space.",
+   "fix": "<b>它没有说明的：</b>它无法证明矿池从不故意限制所提供的区块空间；即使单个矿池这样做，也不一定能从这些汇总数据中看出来。"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied segments do not define which units count as “bitcoin’s main round units” or whether “moved most” compares absolute or relative fee-rate changes."
+ ],
+ "responses": {}
+}
