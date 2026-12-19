@@ -77,12 +77,13 @@ class SlotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']):
                 slot_post(root, f'p{i}', d, 'launch')
-            slot_post(root, 'dup', '2027-01-11', 'follow-up')
+            for k in range(3):
+                slot_post(root, f'dup{k}', '2027-01-11', 'follow-up')           # four on one day: over the three-a-day cap
             slot_post(root, 'sun', '2027-01-17', 'follow-up')                   # smaller posts use the days between
             slot_post(root, 'yt', '2027-01-18', 'follow-up', '["youtube"]')    # YouTube only: outside the slots
             E = q.check_slots(q.load_all(root)[0], releases=[])
             self.assertTrue(any('p4: launch on 2027-01-15 (Friday)' in e for e in E), E)
-            self.assertTrue(any('2 slot posts on one day' in e for e in E))
+            self.assertTrue(any('4 slot posts on one day' in e for e in E))
             self.assertFalse(any('sun' in e for e in E))
             self.assertTrue(any('p2: launch on 2027-01-13 (Wednesday)' in e for e in E))
 
@@ -91,7 +92,12 @@ class SlotTests(unittest.TestCase):
             slot_post(root, 'f', '2027-01-12', 'follow-up')
             rel = [{'slug': 'x', 'date': dt.date(2027, 1, 12), 'status': 'scheduled'}]
             self.assertTrue(any('reserved for a release' in e for e in q.check_slots(q.load_all(root)[0], releases=rel)))
-            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 13))
+            posts = q.load_all(root)[0]
+            self.assertEqual(q.free_day(posts, dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 12))   # midday and 4 PM stay free
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), releases=rel), dt.time(12, 30))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), [dt.date(2027, 1, 12)], releases=rel), dt.time(16, 0))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), releases=[]), dt.time(9, 45))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), [dt.date(2027, 1, 20)] * 2, releases=[]), dt.time(16, 0))
 
     def test_next_release_day(self):
         with tempfile.TemporaryDirectory() as root:
