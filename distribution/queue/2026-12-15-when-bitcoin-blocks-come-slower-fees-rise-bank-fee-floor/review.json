@@ -1,61 +1,41 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
- "post_sha256": "b4f0f6929b15af2c2c970b28b49b71d747dd1dbec79f3c26ab3f01e904f4665f",
+ "post_sha256": "b55047263dfe538e4f05e8118f2f14334a96f3c25cc7b9ad06b16d91526976b5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
+ "source_sha256": "1200a296d26c75e6f4aeff533888bf15632e488e6554f8b5bb205f4784e4c5e5",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0296,
+ "cost_usd": 0.0233,
  "usage": {
-  "prompt_tokens": 16874,
-  "completion_tokens": 2541,
-  "total_tokens": 19415,
+  "prompt_tokens": 17208,
+  "completion_tokens": 1221,
+  "total_tokens": 18429,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2140,
+   "reasoning_tokens": 1024,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the fee-floor wording and the limited coverage of 2026 are corrected.",
+ "verdict": "The finding and its uncertainty match the source, but the sample description is not clear enough to stand alone.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The lowest level wallets pay” presents the floor as an absolute minimum. The source says it was the lowest level wallets commonly pay.",
-   "fix": "Change to “the lowest level wallets commonly pay.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2025–26” presents the result across both years without saying that 24 of the 26 pairs of periods were from 2025. The evidence barely covers 2026.",
-   "fix": "Add: “Of the 26 pairs of roughly two-week periods, 24 were from 2025.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The text never names Bitcoin, leaving the subject unclear when read on its own, especially on X where there is no link.",
-   "fix": "Change “Fees per unit of block space” to “Bitcoin fees per unit of block space.”"
+   "problem": "“24 of 26 two-week pairs” does not explain what is paired or compared.",
+   "fix": "Replace it with: “We compared each two-week period with the one before it; 24 of the 26 comparisons were from 2025.”"
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "fixed: now 'commonly pay'",
-  "F2": "fixed: added 24 of 26 pairs from 2025",
-  "F3": "fixed: names Bitcoin"
- }
+ "responses": {}
 }
