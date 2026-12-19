@@ -13,6 +13,9 @@ build.py), and recommends only changes that help readers find research that alre
     the first should link to the second.
   - Near page one: a page at positions 8 to 20 for a search with real demand; a clearer summary or more internal links
     may help. Never a change to a finding, a claim or a title's meaning.
+  - Reread the title and description: a page whose click rate is under half of what its average position usually earns,
+    with the words searchers used that its search title and description lack. A prompt to reread, never a rewrite; any
+    new wording follows SEARCH-METADATA.md and goes through the usual pull request.
   - Questions no page answers: searches with impressions that match no published page. A reading list for the studies
     workstream's idea generation, under the challenge note like any idea; never a reason to write a generic article.
 Search demand never selects research or changes a finding (operating rules, section 8; PLAYBOOK.md section 13).
@@ -262,8 +265,44 @@ def recommend(rows, pages):
     return link_to, wrong, near[:15], gaps[:15]
 
 
+# Rough click rate a result usually gets at an average position (public click-through studies; a guide for ordering the list,
+# never a target): the report only lists pages clicked well below half of it.
+TYPICAL_CTR = ((1.5, .28), (2.5, .15), (3.5, .10), (4.5, .07), (5.5, .05), (7.5, .035), (10.5, .02), (20.5, .008))
+SNIPPET_SHARE = .5
+
+
+def typical_ctr(pos):
+    return next((c for p, c in TYPICAL_CTR if pos < p), None)
+
+
+def snippet_candidates(rows, pages):
+    """Pages found in search but clicked far less than their position usually earns, with the words searchers used that
+    the page's search title and description do not contain: (page, impressions, clicks, click rate, typical rate,
+    position, [missing words], [top searches]). A prompt to reread the title and description, never a rewrite."""
+    by_page = collections.defaultdict(lambda: {'impr': 0, 'clicks': 0, 'pos': 0.0, 'q': collections.Counter()})
+    for qy, page, clicks, impr, pos in rows:
+        d = by_page[page]
+        d['impr'] += impr; d['clicks'] += clicks; d['pos'] += pos * impr; d['q'][qy] += impr
+    out = []
+    for page, d in by_page.items():
+        if page not in pages or d['impr'] < MIN_IMPRESSIONS:
+            continue
+        pos = d['pos'] / d['impr']
+        typ = typical_ctr(pos)
+        ctr = d['clicks'] / d['impr']
+        if typ is None or ctr >= typ * SNIPPET_SHARE:
+            continue
+        have = words(pages[page]['title'] + ' ' + pages[page]['description'])
+        top = [qy for qy, _ in d['q'].most_common(5)]
+        missing = sorted({w for qy in top for w in words(qy)} - have)
+        out.append((page, d['impr'], d['clicks'], ctr, typ, round(pos, 1), missing[:6], top[:3]))
+    out.sort(key=lambda x: -x[1])
+    return out[:15]
+
+
 def section(rows, pages, prop):
     link_to, wrong, near, gaps = recommend(rows, pages)
+    snippets = snippet_candidates(rows, pages)
     impr = sum(r[3] for r in rows)
     clicks = sum(r[2] for r in rows)
     title = lambda u: pages.get(u, {}).get('title', u)
@@ -279,6 +318,12 @@ def section(rows, pages, prop):
           for q, i, r, b in wrong] or ['None.']
     L += ['', '### Near page one (positions 8 to 20)', '']
     L += [f'- {title(p)}: {q!r}, {i:,} impressions, position {pos}' for p, q, i, pos in near] or ['None.']
+    L += ['', '### Reread the title and description: clicked less than the position usually earns', '',
+          'A prompt, not a rewrite. Any new wording follows SEARCH-METADATA.md: searcher intent and the real subject, never more '
+          'conclusive than the finding, and a study\'s search title needs its package re-signed.', '']
+    L += [f'- {title(p)} ({p}): {i:,} impressions, {c:,} clicks ({r:.1%}; about {t:.0%} is usual at position {pos}). Searchers also used: '
+          + (', '.join(repr(w) for w in m) if m else 'nothing the page lacks') + f'. Top searches: {", ".join(repr(x) for x in q)}.'
+          for p, i, c, r, t, pos, m, q in snippets] or ['None.']
     L += ['', '### Questions no page answers (reading list for idea generation, not article topics)', '']
     L += [f'- {q!r}: {i:,} impressions' for q, i in gaps] or ['None.']
     return '\n'.join(L) + '\n'

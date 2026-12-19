@@ -397,3 +397,10 @@ main.wide{max-width:1100px}
 
 /* Mobile audit (Dec 19, 2026): a soft shadow at the edge of a table that still has columns to scroll to. */
 .tblwrap,.data-set .tblwrap{background:linear-gradient(to right,var(--bg) 30%,transparent),linear-gradient(to left,var(--bg) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent),radial-gradient(farthest-side at 100% 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
+/* Site search (founder, Dec 19, 2026; tools/site_search.py, static/search.js). */
+.sr .kicker-top{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.sr .tools{display:flex;margin:20px 0 6px}.sr .tools input{flex:1 1 240px;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sr .count{min-height:1.4em;margin:6px 0 10px}.sr .results{list-style:none;margin:0;padding:0}.sr .results li{padding:14px 0;border-top:1px solid var(--line)}
+.sr .rk{display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.sr .rt{font:600 18px/1.35 var(--serif)}.sr .rd{margin:4px 0 0;color:var(--ink2);font-size:var(--t-small,17px)}
+.sr .more{margin:14px 0;font:inherit;padding:10px 16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--acc);cursor:pointer}.sr .more[hidden],.sr [hidden]{display:none}
