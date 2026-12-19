@@ -520,11 +520,21 @@ class ReviewRoundTests(unittest.TestCase):
             self.assertEqual(q.review_round(post), 4)
             with mock.patch.object(q, 'needs_review', return_value=True):
                 E, W = q.check_review(post)
-            self.assertTrue(any('REVIEW ROUND CAP' in w for w in W))
+            self.assertTrue(any('REVIEW ROUND CAP' in e for e in E))   # an error: held or escalated, never left to miss its slot
             rec = json.load(open(os.path.join(d, 'review.json')))
             rec['post_sha256'] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
             json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
             self.assertEqual(q.review_round(post), 3)      # the version that was reviewed keeps its round
+            # with two records, the newest decides, whatever their rounds
+            os.makedirs(os.path.join(d, 'r', 'x'))
+            with mock.patch.object(q, 'REVIEWS', os.path.join(d, 'r')):
+                json.dump({'post_sha256': 'older', 'round': 3, 'reviewed_at': '2026-12-19T01:00:00Z',
+                           'findings': [{'id': 'F1', 'severity': 'critical'}], 'responses': {}},
+                          open(os.path.join(d, 'review.json'), 'w'))
+                json.dump({'post_sha256': 'newer', 'round': 1, 'reviewed_at': '2026-12-19T09:00:00Z',
+                           'findings': [{'id': 'F1', 'severity': 'critical'}], 'responses': {}},
+                          open(os.path.join(d, 'r', 'x', 'review.json'), 'w'))
+                self.assertEqual(q.review_round(post), 2)
 
 
 class MetricsTests(unittest.TestCase):

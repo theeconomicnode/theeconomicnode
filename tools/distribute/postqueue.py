@@ -721,7 +721,8 @@ def latest_review(post):
             recs.append(json.load(open(f, encoding='utf-8')))
         except ValueError:
             continue
-    return max(recs, key=lambda r: (r.get('round', 1), r.get('date', '')), default=None)
+    # the newest record: reviewed_at (a full time, since Dec 19, 2026) or its date; on a tie, the distribution/reviews copy
+    return max(enumerate(recs), key=lambda ir: (ir[1].get('reviewed_at') or ir[1].get('date', ''), ir[0]), default=(0, None))[1]
 
 
 def review_round(post):
@@ -748,9 +749,9 @@ def check_review(post):
                 if not in_review_window(post) else 'the nightly review workflow reviews it')
         if review_files(post):
             if review_round(post) > MAX_REVIEW_ROUNDS:
-                return [], [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
+                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
                             'so this version is not reviewed again and is never sent; hold the post (distribution/held/, '
-                            'with the reason) or ask the coordinator (founder, Dec 19, 2026)']
+                            'with the reason) or ask the coordinator (founder, Dec 19, 2026)'], []
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})

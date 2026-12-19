@@ -198,6 +198,7 @@ def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
     rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
            'brief_sha256': brief_sha, 'source_sha256': source_sha(p), 'source_sent': source_sent, 'reviewed_with': shared,
            'cost_usd': round(cost, 4), 'round': rnd,
+           'reviewed_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
     json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
