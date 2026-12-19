@@ -64,7 +64,7 @@ def supply_svg(d, th, W=600, bare=False, desc=''):
 
 def scatter_svg(d, th, W=600, bare=False, desc=''):
     """C2: change in blocks per day against change in the median fee rate (both log scales), with the fitted slope."""
-    T = 0 if bare else 76; H = T + 400 + (0 if bare else 36)
+    T = 0 if bare else 76; H = T + 400 + (6 if bare else 36)
     s = frame(W, H, th, 'Slower blocks, higher fees', 'Change from one period to the next, 241 pairs of periods, 2016–2024', bare)
     top, bot, L, R = T + 24, T + 340, 54, W - 16
     X0, X1, YM = math.log(0.7), math.log(1.4), math.log(5)
@@ -89,7 +89,7 @@ def scatter_svg(d, th, W=600, bare=False, desc=''):
     s.append(f'<text x="{xv(X0) - 4:.1f}" y="{top + 14}" {F} font-size="13" text-anchor="end" fill="{th["ink"]}">Slower blocks →</text>')
     n_out = sum(1 for p in d['pairs'] if not (X0 <= p['dx'] <= X1 and abs(p['dfr50']) <= YM))
     s.append(f'<text x="16" y="{bot + 42}" {F} font-size="13" fill="{th["muted"]}">' + ('Across: change in blocks per day, fewer to the right. Up: change in the median fee rate.' if W >= 500 else 'Across: blocks per day, fewer to the right. Up: median fee rate.') + '</text>')
-    s.append(f'<text x="16" y="{bot + 60}" {F} font-size="13" fill="{th["muted"]}">Orange line: the fitted relationship. {n_out} pairs beyond the edges are drawn at the edge.</text>')
+    s.append(f'<text x="16" y="{bot + 60}" {F} font-size="13" fill="{th["muted"]}">' + (f'Orange line: the fitted relationship. {n_out} pairs beyond the edges are drawn at the edge.' if W >= 500 else f'Orange line: the fitted relationship. {n_out} pairs drawn at the edge.') + '</text>')
     return close(s, W, H, th, bare, desc)
 
 
