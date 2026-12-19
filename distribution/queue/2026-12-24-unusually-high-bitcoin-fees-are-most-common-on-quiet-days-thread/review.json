@@ -1,6 +1,6 @@
 {
  "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
- "post_sha256": "6e59683a625fe3e6727ad097693aa1ec6b81f3a7796d9ce4b0302bc185c32ec8",
+ "post_sha256": "380efd96eb5600e96e8ac3b76b190a3a38e01728387a04c0e6e3d50348faceb5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,76 +8,76 @@
  "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0399,
+ "cost_usd": 0.0459,
  "usage": {
   "prompt_tokens": 22175,
-  "completion_tokens": 3537,
-  "total_tokens": 25712,
+  "completion_tokens": 4751,
+  "total_tokens": 26926,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2757,
+   "reasoning_tokens": 3967,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the address comparison omits part of the study’s definition of an unusually high fee. The thread also needs a text-only X version.",
+ "verdict": "Publication is blocked by two definitions that change the scope of the findings. The thread also needs a clearer explanation of what the comparison does and does not show.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Paid at least ten times the typical rate about twice as often” applies the 1.99 ratio to a broader group than the study measured. The study also required the rate to be at least 10 sats per unit of space above the typical rate.",
-   "fix": "Say “paid a rate at least ten times the typical rate and at least 10 sats per unit of space above it about twice as often.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Quiet: fees low against the month before” misstates the classification. A quiet day could have a typical rate almost 1.5 times the previous 30-day average, not necessarily a lower rate.",
+   "fix": "Replace with: “Quiet means the day's typical rate was less than 1.5 times the average of the previous 30 days' typical rates.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Allowing for how spread out its fees were” does not explain that a wider spread raises the cutoff and can lower the measured share. This matters to interpreting the quiet-versus-spike comparison; the study did not run a common-cutoff sensitivity.",
-   "fix": "Add that busy days vary more, a wider spread raises the cutoff and can lower the measured share, and a common-cutoff sensitivity was not run."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Paid at least ten times the typical rate about twice as often” omits a second condition. The reported ratio is for fees at least ten times the typical rate and at least 10 sats per unit of space above it.",
+   "fix": "Add: “and at least 10 sats per unit of space above the typical rate.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 10,
-   "where": "Bluesky, Nostr and X thread",
-   "problem": "The thread gives exclusions but omits the study’s central limit on interpretation: the chain cannot show why a fee was chosen or whether a high fee was a mistake.",
-   "fix": "Add: “The chain records fees, not reasons. Paying far above the typical rate is not necessarily a mistake.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Allowing for how spread out its fees were” does not convey that the cutoff can be higher when fees are more spread out, potentially lowering the measured share. The study did not run a comparison using a common cutoff.",
+   "fix": "Add: “A wider spread can raise the cutoff and lower the measured share; a comparison using the same cutoff was not run.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X thread",
-   "problem": "The thread lists comparisons and exclusions without explaining why the finding is interesting.",
-   "fix": "Add the study’s possible mechanism: “A setting chosen once can be ordinary on a busy day but many times the going rate on a quiet one.”"
+   "problem": "The thread gives findings but no interpretation or reason why they matter, and does not say that the chain cannot show why a fee was chosen.",
+   "fix": "Add: “A fixed fee setting can be ordinary on a busy day but many times the going rate on a quiet one. The chain records fees, not reasons.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "The alt text gives the ratios but does not say they compare shares of transactions paying unusually high fees, or give the source and date range.",
-   "fix": "Add that the dots compare shares of transactions paying a fee far above the day’s typical rate, from 2022 to December 6, 2026; source: The Economic Node."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 3",
+   "problem": "“Transactions an approximate rule flags as data such as images” makes the transactions themselves sound like data, rather than transactions recording data.",
+   "fix": "Replace with: “transactions an approximate rule flags as recording data such as images.”"
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 9,
    "where": "X part 1 image",
-   "problem": "An image is supplied for X, but the house rule says X posts are text only.",
+   "problem": "The X version includes image alt text, indicating an image attachment; X posts are text only by house rule.",
    "fix": "Remove the image from the X version."
   }
  ],
  "could_not_verify": [
-  "Whether the chart itself retains its source, units, date range and meaningful caption: only its alt text was supplied."
+  "Whether the attached charts retain their source, units, date range and meaningful caption: only the image alt text is supplied."
  ],
  "responses": {}
 }
