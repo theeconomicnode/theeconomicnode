@@ -1,0 +1,36 @@
+# From the content bank distribution/bank/unusually-high-bitcoin-fees-are-most-common-on-quiet-days.toml (secondary-finding, high, initial). PLAYBOOK.md section 7d.
+id = "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-fee-marks"
+kind = "study"
+scheduled = 2027-01-21T14:50:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"
+
+[labels]
+format = "single"
+hook = "number"
+angle = "secondary"
+slot = "follow-up"
+visual = "chart"
+link_position = "last"
+
+[[claims]]
+claim = """About 32.5% of quiet-day money above the typical rate came from fees with a round-sat or whole-rate mark; share carrying a mark, not share caused by fixed settings"""
+support = """Page: 'About 32.5% of the quiet-day money paid above the typical rate came from fees with one of those marks. That is the share carrying a mark, not the share caused by fixed settings: ordinary fee estimates are often rounded and can leave the same marks'"""
+
+[[parts]]
+text = """Of Bitcoin fee money paid above the day's typical rate on quiet days, about 32.5% came from fees with a fixed-looking mark, such as round sat amounts (tiny bitcoin units). A mark, not a cause.
+
+https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"""
+[[parts.images]]
+file = "patterns.png"
+alt = """Bitcoin fees on quiet days: two 100% bars. Round sat amounts or whole sat-per-byte rates: 32.5% of quiet-day money paid above the typical rate, 67.5% other fees. The 20 most repeated fee and size pairs: 4.1%, 95.9% everything else."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/patterns.png"
+
+[[variants.x.parts]]
+text = """Of the Bitcoin fee money paid above the day's typical rate on quiet days, about 32.5% came from fees with a fixed-looking mark: round sat amounts (tiny bitcoin units) or whole sat-per-unit rates.
+
+A mark, not a cause: ordinary fee estimates can leave the same marks."""
+[[variants.x.parts.images]]
+file = "patterns.png"
+alt = """Bitcoin fees on quiet days: two 100% bars. Round sat amounts or whole sat-per-byte rates: 32.5% of quiet-day money paid above the typical rate, 67.5% other fees. The 20 most repeated fee and size pairs: 4.1%, 95.9% everything else."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/patterns.png"
