@@ -1,37 +1,45 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "ko",
- "translation_sha256": "8101d5c2b011c7518fc3580556974eeb365994f6a955d684d97f176bd41e59bc",
- "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
+ "translation_sha256": "2ba65d0cfff47c4a0331e6068d0d00f8ac328d6cf6c2c6dead0a45047d06f238",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39096,
- "tokens_in": 9599,
- "tokens_out": 2461,
- "cost_usd": 0.0219,
+ "bytes_sent": 38168,
+ "tokens_in": 9381,
+ "tokens_out": 2412,
+ "cost_usd": 0.0214,
  "usage": {
-  "prompt_tokens": 9599,
-  "completion_tokens": 2461,
-  "total_tokens": 12060,
+  "prompt_tokens": 9381,
+  "completion_tokens": 2412,
+  "total_tokens": 11793,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2344,
+   "reasoning_tokens": 2188,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Korean translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
- "findings": [],
+ "verdict": "Only after the fix below. The citation of the first study omits the required Korean translation of its title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 36,
+   "problem": "The citation gives only “Does anyone price in bitcoin?” The glossary requires citations of The Economic Node’s own pages to keep the English title and add the Korean translation in square brackets.",
+   "fix": "첫 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인 단위로 가격을 매기는 사람이 있습니까?]는"
+  }
+ ],
  "could_not_verify": [
-  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not included, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {}
 }

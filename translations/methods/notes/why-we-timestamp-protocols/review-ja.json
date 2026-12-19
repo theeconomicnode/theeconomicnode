@@ -1,47 +1,45 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "ja",
- "translation_sha256": "1c6f9e45b4c7eed38d83eec8ee9c5b5b7c589392420138efa3a47e97190d1c85",
- "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 3,
+ "translation_sha256": "0ac76c29dd1f0b3f8aa3d25428fabd214569fa253818c77b6a0eb6898918e736",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40466,
- "tokens_in": 10075,
- "tokens_out": 2687,
- "cost_usd": 0.0235,
+ "bytes_sent": 39318,
+ "tokens_in": 9796,
+ "tokens_out": 3028,
+ "cost_usd": 0.0249,
  "usage": {
-  "prompt_tokens": 10075,
-  "completion_tokens": 2687,
-  "total_tokens": 12762,
+  "prompt_tokens": 9796,
+  "completion_tokens": 3028,
+  "total_tokens": 12824,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2461,
+   "reasoning_tokens": 2802,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. Segment 36 should preserve the distinction between tests used to assess a result and tests the result was meant to pass.",
+ "verdict": "Only after the fix below. Segment 36 omits the Japanese translation required alongside the English title of the cited study.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 36,
-   "problem": "「その結果を判定するために定められていた検定」 says only that the tests were set to assess the result. It omits that these were the tests the result was meant to pass.",
-   "fix": "公開された結果を、その結果が通過すべきものとされていた検定と照らし合わせたりする"
+   "problem": "The citation gives only “Does anyone price in bitcoin?” The glossary requires citations to The Economic Node’s own pages to retain the English title and add its Japanese translation in square brackets.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで値付けをする人はいるのか？]"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 are not included in the supplied segments, so their wording and preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked."
  ],
- "responses": {
-  "F1": "rejected: the segment was replaced by main's new English ('Now open to checking'), so this finding no longer applies."
- }
+ "responses": {}
 }

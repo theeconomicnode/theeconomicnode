@@ -1,31 +1,36 @@
 # Translation review: /ko/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f7d73fd6f71c0b2c26f067dd682973d3aa5ecc0e1e24adbeaf9ef53345bc0856`; 41884 tokens in, 9714 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ccddd97d8ddd4555889928d2e93754a6f6d1395c26e1185ca5043cdbaf131013`; 42234 tokens in, 11049 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The Korean wording can misstate the headline’s bitcoin benchmark and the dollar test’s 1% tolerance, and it weakens the distinction between prices not being visible in the data and prices simply not being examined.
+Only after the fixes below. The translation needs to distinguish measuring whether recorded amounts are round from rounding the amounts themselves, and to preserve the scope of the comparisons and the status of untested alternatives.
 
 ## Findings
 
-- **F1** (major, segment 5): “그 트랜잭션이 지급한 모든 금액” sounds as though it refers to one particular transaction and can suggest payments alone. The English refers to every amount produced by Bitcoin transactions, including change and transfers between a person's own wallets.  
-  Proposed fix: 비트코인의 공개 기록에는 트랜잭션에서 나온 금액이 모두 남습니다. 지불이든, 잔돈이든, 한 사람이 자기 지갑 사이에서 옮긴 금액이든 모두 포함됩니다.
-- **F2** (critical, segment 8): “비트코인의 주요 단위” can mean Bitcoin's ordinary denominations rather than the study's main criteria for what counts as a round bitcoin amount. That distinction defines the headline comparison.  
-  Proposed fix: <b>이제 비트코인 네트워크에 기록된 소액은 비트코인 쪽의 주요 기준에서 딱 떨어지는 것으로 집계되는 경우보다 달러로 딱 떨어지는 경우가 더 많으며, 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다.</b>
-- **F3** (major, segment 13): “딱 떨어지는 정도의 차이” can be read as a difference in how close amounts are to round figures. The 10.9% and 0.4% figures compare how often amounts meet the two rounding criteria.  
-  Proposed fix: 데이터는 두 통화에서 금액이 딱 떨어지는 빈도의 차이를 보여 줄 뿐, 그 이유는 보여 주지 않습니다.
-- **F4** (critical, segment 19): “딱 떨어지는 달러 금액의 1% 이내” can mean that the output is worth no more than 1% of the target amount. The chart counts outputs within 1% on either side of the target, then subtracts the expected chance count.  
-  Proposed fix: 파란 선은 그날 가격으로 환산한 금액이 딱 떨어지는 달러 금액을 중심으로 위아래 1% 이내에 있는 출력의 수에서, 우연히 그 범위에 들어올 것으로 예상되는 출력의 수를 뺀 값을 나타냅니다.
-- **F5** (critical, segment 88): “달러 금액[…]의 1% 이내” can be read as a ceiling of 1% of the target, not as a tolerance around the target.  
-  Proposed fix: 그날 종가로 환산한 출력 금액이 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]을 중심으로 위아래 1% 이내이면 집계에 넣고, 그 집계치에서 우연히 그 범위에 들어올 것으로 예상되는 출력 수를 빼서 달러로 딱 떨어지는 출력 수를 구합니다.
-- **F6** (critical, segment 149): “딱 떨어지는 금액의 1% 이내” can be read as a fraction of the target amount rather than a tolerance on either side of it. This obscures how the relative dollar test differs from the fixed bitcoin test.  
-  Proposed fix: 딱 떨어지는 금액을 중심으로 위아래 1% 이내에 들어야 하므로, 금액의 규모와 관계없이 똑같이 엄격합니다.
-- **F7** (critical, segment 266): “우리는 가격을 관찰하지 않습니다” sounds like a choice not to examine prices. In context, “we see no prices” is a limitation of what the observed on-chain amounts reveal.  
-  Proposed fix: 그는 우리가 측정하는 온체인 금액을 살펴보지 않았습니다. 우리가 보는 온체인 금액에서는 가격이 드러나지 않습니다.
-- **F8** (major, segment 339): “가격은 관찰하지 않는다” recasts “no prices observed” as a decision not to look at prices, rather than a caution about what was observed.  
-  Proposed fix: 새 자료는 기존의 주의점(출력은 지불이 아니며, 온체인 금액에서 가격이 관찰된 것은 아님)과 일치합니다.
+- **F1** (critical, segment 8): “비트코인의 주요 기준” drops the unit reference from “bitcoin’s main round units.” The headline comparison is against amounts that are round at specified bitcoin denominations, not against a general Bitcoin criterion.  
+  Proposed fix: <b>이제 비트코인 네트워크에 기록된 소액은 비트코인 쪽의 주요 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많은데, 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다.</b>
+- **F2** (major, segment 11): “달러 비율” does not say what the 1.7%–5.1% figures count. In this standalone summary point, readers could take them to be the share of amounts denominated in dollars rather than the share that look round in dollars.  
+  Proposed fix: 달러로 딱 떨어지는 소액의 비율은 연도별로 1.7%에서 5.1% 사이였으며, 평균은 2015–19년보다 조금 높았습니다.
+- **F3** (critical, segment 27): “큰 금액일수록 통과하기 쉽기 때문입니다” says the test gets easier to pass as the amount increases. The English only says the test is easier to pass for large amounts; it does not claim that passability increases with size.  
+  Proposed fix: 큰 금액은 이 검정을 통과하기가 더 쉽기 때문입니다("두 지표를 비교할 수 있는가?" 참고).
+- **F4** (major, segment 37): In “놓치는 달러로 딱 떨어지는 금액이 적은,” “놓치는” can attach to “달러,” obscuring the point that the test misses fewer dollar-round amounts on calm days, but can still miss some.  
+  Proposed fix: 탐지 문제를 살펴보려면 가격 움직임이 작은 평온한 날에 비교를 반복합니다. 그런 날에는 달러로 딱 떨어지는 금액을 놓치는 경우가 더 적지만, 전혀 없는 것은 아닙니다.
+- **F5** (major, segment 39): “금액은 평온한 날에 가장 많이 나타납니다” can be read as saying calm days have the greatest number of dollar-round amounts. The heading describes where dollar rounding shows up most clearly in the measured share.  
+  Proposed fix: 달러로 딱 떨어지는 것으로 집계된 소액 출력의 비율은 평온한 날에 가장 높습니다
+- **F6** (critical, segment 73): “토큰 프로토콜이 영향을 미쳤을 가능성과 부합” recasts the observed timing match as a claim about possible causal influence. The English reports that the timing fits token protocols and then says the data cannot identify the relevant outputs.  
+  Proposed fix: 증가 시점은 토큰 프로토콜의 활동 시기와 부합하지만, 이 데이터로는 어느 출력이 토큰 프로토콜과 관련됐는지 식별할 수 없습니다.
+- **F7** (critical, segment 83): “반올림 측정” suggests a measurement based on rounding values. The study measures whether recorded amounts are already round under its criteria.  
+  Proposed fix: 이제 가격이 비트코인으로 정해진다는 말을 듣는다면, 금액이 어느 단위로 딱 떨어지는지를 보는 이 지표는 그 주장을 거의 뒷받침하지 않습니다.
+- **F8** (major, segment 104): “비트코인 경제를 발견 하나씩 이해합니다” is a broken calque: it does not clearly convey that each finding helps readers understand Bitcoin’s economy.  
+  Proposed fix: 발견을 하나씩 살펴보며 비트코인 경제를 이해합니다.
+- **F9** (critical, segment 111): “2015–19년 평균 21.5%에서 2022–26년 6.7%로” marks only the first figure as a mean. The 6.7% is also a mean of yearly shares, not a share pooled over all outputs in the later period.  
+  Proposed fix: 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%에서 2022–26년 평균 6.7%로 떨어졌습니다.
+- **F10** (critical, segment 354): “한 번도 검증하지 않은 대안” can mean alternatives that were tried but never validated. “The ones never tested” says those alternatives were not tested at all.  
+  Proposed fix: 결과를 약하게 하거나 뒤집는 대안과 한 번도 시험하지 않은 대안도 포함합니다.
+- **F11** (critical, segment 366): “그 반올림” says the revised text describes rounding the amounts, rather than whether the recorded amounts are round. “결제” departs from the fixed term “지불,” and “당신에게 의미하는 것” does not match the Korean heading in segment 82.  
+  Proposed fix: 검색 제목, 독자 질문, 차트 설명 두 개, 그리고 &quot;여러분에게 주는 의미&quot;는 이제 지불, 사람들의 송금, 가격 책정이 아니라 비트코인 네트워크에 기록된 금액과 그 금액이 어느 단위로 딱 떨어지는지를 설명합니다.
 
 ## Could not verify
 
-- Segment 128 says “first lead in 2025” but also lists earlier calm-day leads. The Korean resolves this as the first year of a lasting lead, consistent with the rule described elsewhere on the page.
-- Segment 259 says “all shapes” without repeating the exclusion of consolidations stated for the pooled check in segment 258. The excerpts do not establish whether segment 259 uses shorthand for that same population.
+- The official English title of the linked methods note in segment 100 is not supplied. I could not verify whether the link text is a cited title, which would require keeping the English and adding the Korean translation in square brackets, or descriptive link text.

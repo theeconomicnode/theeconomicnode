@@ -1,16 +1,16 @@
 # Translation review: /ja/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1c6f9e45b4c7eed38d83eec8ee9c5b5b7c589392420138efa3a47e97190d1c85`; 10075 tokens in, 2687 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0ac76c29dd1f0b3f8aa3d25428fabd214569fa253818c77b6a0eb6898918e736`; 9796 tokens in, 3028 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. Segment 36 should preserve the distinction between tests used to assess a result and tests the result was meant to pass.
+Only after the fix below. Segment 36 omits the Japanese translation required alongside the English title of the cited study.
 
 ## Findings
 
-- **F1** (major, segment 36): 「その結果を判定するために定められていた検定」 says only that the tests were set to assess the result. It omits that these were the tests the result was meant to pass.  
-  Proposed fix: 公開された結果を、その結果が通過すべきものとされていた検定と照らし合わせたりする
+- **F1** (major, segment 36): The citation gives only “Does anyone price in bitcoin?” The glossary requires citations to The Economic Node’s own pages to retain the English title and add its Japanese translation in square brackets.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [ビットコイン建てで値付けをする人はいるのか？]
 
 ## Could not verify
 
-- The two OpenTimestamps commands introduced in segment 24 and described in segment 25 are not included in the supplied segments, so their wording and preservation could not be checked.
+- The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked.

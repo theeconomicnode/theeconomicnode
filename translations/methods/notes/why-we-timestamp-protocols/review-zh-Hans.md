@@ -1,19 +1,17 @@
 # Translation review: /zh/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0ab5a2645e3ede4d6e7251c2c376d18957980908b69828ef41279cb754a61ec6`; 9168 tokens in, 3073 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6422c3dd4e250c5b5a8bea7263e8ff3fa27527b9586a9f0401bd209c13f5d193`; 8972 tokens in, 1672 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description should distinguish the tests recorded in advance from the run that applies them, and the status label should make clear that the procedure had not yet been independently verified.
+Only after the fix below. The translation is faithful enough to publish as a labelled translation once the first study’s citation includes its Chinese title, as the glossary requires.
 
 ## Findings
 
-- **F1** (major, segment 2): “在执行确认检验之前写下每项研究的检验” blurs the distinction between the tests specified for each study and the confirming run in which those tests are applied.  
-  Proposed fix: 为什么我们在用于确认结果的那一轮检验开始前，先记录每项研究将采用的检验，并在比特币上为写下的内容加盖时间戳；这能证明什么，以及我们在哪些地方没有做到位。
-- **F2** (major, segment 36): “尚未展示” suggests that something has not yet been shown or presented. “Not yet demonstrated” refers to the lack of external verification at that point, not just a lack of presentation.  
-  Proposed fix: <b>尚未经外部验证：</b>
+- **F1** (major, segment 36): The citation gives only “Does anyone price in bitcoin?” and omits the required bracketed Chinese title. Chinese readers relying on the translation are not told that the study asks about pricing in bitcoin, not paying with it.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [有人用比特币计价吗？]
 
 ## Could not verify
 
-- Segment 9: The supplied text does not establish whether “output size” means the amount of bitcoin in an output or its serialized size in bytes.
-- Segments 24–25: The two command lines are not included, so their preservation cannot be checked.
+- Segment 9: The English does not specify whether “output size” means the amount in an output or its size in bytes. “输出大小” leaves the same distinction unresolved.
+- Segments 24–25: The two OpenTimestamps commands are not included in the supplied segments, so their preservation could not be checked.
