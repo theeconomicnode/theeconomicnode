@@ -47,4 +47,6 @@ if __name__ == '__main__':
     print(json.dumps(r['primary']['decisions']))
     if os.path.exists(os.path.join(HERE, 'charts20.py')):
         subprocess.run([sys.executable, os.path.join(HERE, 'charts20.py'), out], check=True)
+        import standalone   # the charts say what they show inside the image (December 19, 2026)
+        standalone.apply(out)
     sys.exit(0 if ok else 1)

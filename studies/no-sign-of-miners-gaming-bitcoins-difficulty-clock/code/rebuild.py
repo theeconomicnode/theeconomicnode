@@ -163,6 +163,13 @@ def era_rows(r):
     return [(ERA_SHORT[k], v['H2_mean_s'], v['periods']) for k, v in r['by_era'].items()]
 
 
+def restate_charts(out):
+    # Each chart says, inside the image, what it finds and measures (December 19, 2026); text only, no number changes.
+    sys.path.insert(0, HERE)
+    import standalone
+    standalone.apply(out)
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     r, x = load()
@@ -197,6 +204,7 @@ def main(out):
     er = era_rows(r)
     open(os.path.join(out, 'eras.svg'), 'w', encoding='utf-8').write(era_svg(*ERA_T, er,
         desc='Average forward shift of the last timestamp by era: ' + '; '.join(f'{e} {v:.0f} seconds ({k} periods)' for e, v, k in er) + '; the bar is 600 seconds.'))
+    restate_charts(out)
     print('outcomes:', {k: r[k]['outcome'] for k in ('H1', 'H2')})
 
 

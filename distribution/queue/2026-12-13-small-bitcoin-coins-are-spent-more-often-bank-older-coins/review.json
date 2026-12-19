@@ -1,67 +1,35 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "3e29864667fd4cbffecb67798f6bd7a1ad5ae49933959ef27abe586d21caf063",
+ "post_sha256": "9aa6f8f2b1181c70170ce0b52b54f18c08ff9346668b2a8f19d2376e36098c7b",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
+ "source_sha256": "baa07e5b43143004405692240793bb6770e16f1582657510e0eead37b7ed1ec3",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.037,
+ "cost_usd": 0.0196,
  "usage": {
-  "prompt_tokens": 23423,
-  "completion_tokens": 6422,
-  "total_tokens": 29845,
+  "prompt_tokens": 26053,
+  "completion_tokens": 6563,
+  "total_tokens": 32616,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3250,
+   "reasoning_tokens": 6056,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The 21% and 39% figures match the study, and the post treats unchanged spending by age as a hypothetical comparison, not an observed cause. No finding blocks publication; clarify the comparison period and restore the chart attribution.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“A smaller share of these coins’ bitcoin spent each year” does not name the periods being compared. The 2013–16 dates are the reference for spending at each age, not the starting period for the fall.",
-   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, the yearly share would still have fallen from 2016–17 to 2023–25.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "The description gives the chart’s units and age breakdown, but “2012 to 2026” does not say that 2026 is a partial year, and the description omits the source credit.",
-   "fix": "Add: “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“At each quarter’s start” and “4+ years old” are more compressed than the study’s plain-language wording.",
-   "fix": "Use “at the start of each three-month period” and “4 or more years old.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The “X part 1 image alt” indicates an image attachment, but the house format for X is text only.",
-   "fix": "Keep the finding in the X text and omit the image and its alt text there."
-  }
- ],
+ "verdict": "No editorial finding blocks publication.",
+ "findings": [],
  "could_not_verify": [
-  "Whether the attached chart itself retains the published source credit, units, date range and caption; only the alt text was supplied."
+  "Whether the rendered chart retains its source, units, date range and caption; only its alt text was supplied."
  ],
- "responses": {}
+ "responses": {},
+ "reused_from": "2549f92bbc48"
 }

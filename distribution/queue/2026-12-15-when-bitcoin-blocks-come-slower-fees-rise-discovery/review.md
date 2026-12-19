@@ -1,10 +1,14 @@
 # Outside review of 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.02 (one call shared by 2 posts on the same source).
 
-No publication blocker. The figures and mining-pool caveat match the study, but the opening should make clear that the estimate compares consecutive two-week periods and allows for bitcoin price moves.
+The headline figure is supported, but the comparison and its limits could be clearer. The card also uses the study’s old title.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “When bitcoin had 10% fewer blocks a day” (or “when blocks came 10% slower” in the alt text) gives the unit of the slowdown but not the comparison period. Readers could mistake the 36% estimate for a comparison of individual days. The study compared consecutive two-week periods and allowed for bitcoin price moves.  
-  Fix: Use “From 2016 to 2024, 10% fewer blocks per day from one two-week period to the next went with a typical fee per unit of block space about 36% higher, allowing for bitcoin price moves.” Keep the 21% to 46% range.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “In periods with 10% fewer blocks a day” does not say what those periods are compared with or that the estimate allowed for bitcoin price moves.  
+  Fix: Add: “We compared each two-week period with the one before it, allowing for moves in the bitcoin price.”
+- **F2** (major, rule 10, Bluesky, Nostr and X, part 2): The caveat addresses individual pools but not the possibility that another influence links mining and demand, which matters when interpreting the association.  
+  Fix: Add: “Something that moves mining and demand together could also link the two.”
+- **F3** (minor, rule 5, Bluesky and Nostr, part 1 image alt): The source credit uses the old title, “When bitcoin blocks come slower, fees rise,” rather than the published title.  
+  Fix: Use “When bitcoin blocks came slower, fees were higher” in the card’s source credit and alt text.
