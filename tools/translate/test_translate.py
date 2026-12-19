@@ -416,5 +416,19 @@ class TestAssembleLinks(Base):
         self.assertIn('<a href="…">example</a>', out)
         self.assertIn('href="/research/t/data/x.csv"', out)
 
+class TestEnglishFreeze(unittest.TestCase):
+    """Dec 19, 2026: no English edit merges while the review batch of that page is out."""
+    def test_edit_to_page_with_batch_in_flight_is_frozen(self):
+        import translate
+        lost = [('/research/a/', ['es', 'ko']), ('/research/b/', ['de'])]
+        batches = {'claude/translations-a': [('/research/a/', 'es'), ('/research/c/', 'es')]}
+        self.assertEqual(translate.frozen_pages(lost, batches), [('/research/a/', 'es', 'claude/translations-a')])
+
+    def test_no_batch_or_other_page_is_not_frozen(self):
+        import translate
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {}), [])
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {'x': [('/research/a/', 'ja')]}), [])
+        self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
+
 if __name__ == '__main__':
     unittest.main()
