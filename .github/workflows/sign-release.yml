@@ -1,0 +1,125 @@
+name: "Sign releases"
+# Signs study packages with the release signing key (security audit, December 19, 2026, founder approval): the key
+# lives only as the secret RELEASE_SIGNING_KEY of the environment `release-signing`, which deploys from main only, so
+# no agent session or project file holds it. Run from main with `branch` = the pull request branch and `studies` =
+# slugs (space-separated) or "all"; the job signs with main's tools/sign.py (never code from the branch), commits
+# SHA256SUMS and SHA256SUMS.sig to the branch, and starts the privacy and trust checks on it (a commit made with the
+# workflow token starts no workflow by itself). `rotate` (once, after a new key is put in the secret) makes that key
+# the published one on a new branch, moves the old key to static/retired_signers, re-signs every live study and opens
+# the pull request. RUNBOOK.md, "Signed releases".
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'pull request branch to sign (not main); ignored when rotate is on'
+        type: string
+        default: ''
+      studies:
+        description: 'study slugs, space-separated, or "all" (every study that is already signed)'
+        type: string
+        default: ''
+      rotate:
+        description: 'make the key in the secret the published key, re-sign every study, open a pull request'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write          # start the checks on the signed commit
+  pull-requests: write    # rotate opens its pull request
+concurrency:
+  group: sign-release
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet cryptography
+      - name: Check the inputs
+        env:
+          BRANCH: ${{ inputs.branch }}
+          STUDIES: ${{ inputs.studies }}
+          ROTATE: ${{ inputs.rotate }}
+        run: |
+          if [ "$ROTATE" != "true" ]; then
+            [[ "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::branch is empty or has unexpected characters"; exit 1; }
+            [ "$BRANCH" != main ] || { echo "::error::never sign on main: sign the pull request branch"; exit 1; }
+            [ -n "$STUDIES" ] || { echo "::error::name the studies to sign, or all"; exit 1; }
+          fi
+          for s in $STUDIES; do
+            [ "$s" = all ] || [[ "$s" =~ ^[a-z0-9-]+$ ]] || { echo "::error::bad study slug: $s"; exit 1; }
+          done
+      - name: Load the key
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          [ -n "$RELEASE_SIGNING_KEY" ] || { echo "::error::the release-signing environment has no RELEASE_SIGNING_KEY"; exit 1; }
+          umask 077
+          printf '%s\n' "$RELEASE_SIGNING_KEY" | tr -d '\r' > "$RUNNER_TEMP/k"
+          python3 tools/sign.py pubkey --key "$RUNNER_TEMP/k" | tail -1 | sed 's/^/Key in the secret: /'
+      - name: Check out the branch to sign
+        env:
+          BRANCH: ${{ inputs.branch }}
+          ROTATE: ${{ inputs.rotate }}
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "$ROTATE" = "true" ]; then
+            BRANCH="release-signing/rotate-${{ github.run_id }}"
+            git worktree add -q -b "$BRANCH" "$RUNNER_TEMP/t" origin/main
+          else
+            git fetch -q origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git worktree add -q -B "$BRANCH" "$RUNNER_TEMP/t" "origin/$BRANCH"
+          fi
+          echo "TARGET=$BRANCH" >> "$GITHUB_ENV"
+      - name: Rotate the published key
+        if: inputs.rotate
+        run: |
+          set +e; python3 tools/sign.py rotate --key "$RUNNER_TEMP/k" --root "$RUNNER_TEMP/t"; rc=$?; set -e
+          [ $rc -eq 0 ] || [ $rc -eq 3 ] || exit $rc
+      - name: Sign
+        env:
+          STUDIES: ${{ inputs.rotate && 'all' || inputs.studies }}
+        run: |
+          cd "$RUNNER_TEMP/t"
+          if [ "$STUDIES" = all ]; then
+            list=$(for d in studies/*/; do [ -f "$d/SHA256SUMS" ] && basename "$d"; done)
+          else
+            list="$STUDIES"
+          fi
+          [ -n "$list" ] || { echo "::error::no study to sign"; exit 1; }
+          for s in $list; do
+            [ -f "studies/$s/study.json" ] || { echo "::error::no study at studies/$s on this branch"; exit 1; }
+            python3 "$GITHUB_WORKSPACE/tools/sign.py" sign "studies/$s" --key "$RUNNER_TEMP/k" --allowed static/allowed_signers
+            python3 "$GITHUB_WORKSPACE/tools/sign.py" verify "studies/$s" --allowed static/allowed_signers
+          done
+      - name: Forget the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/k"
+      - name: Push, open the pull request, start the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROTATE: ${{ inputs.rotate }}
+        run: |
+          cd "$RUNNER_TEMP/t"
+          git add -A studies static content
+          if git diff --cached --quiet; then echo "Already signed: nothing to commit."; exit 0; fi
+          if [ "$ROTATE" = "true" ]; then msg="Rotate the release signing key and sign every study again"; else msg="Sign study packages (sign-release run ${{ github.run_id }})"; fi
+          git commit -q -m "$msg"
+          for i in 1 2 3 4; do git push -q origin "HEAD:$TARGET" && break; sleep $((i * 5)); [ $i -lt 4 ] || exit 1; done
+          if [ "$ROTATE" = "true" ]; then
+            body="The key in the release-signing environment is now the published key (static/allowed_signers, static/signing-key.pub and the fingerprint on /verify/); the old key moved to static/retired_signers so copies signed before today (for example on Zenodo) still verify; every live study is signed again. An agent adds the rotation note to /verify/ and the corrections page (RUNBOOK.md, \"Signed releases\"), then merges once checks pass. Run ${{ github.run_id }}."
+            gh api "repos/${{ github.repository }}/pulls" -f title="$msg" -f head="$TARGET" -f base=main -f body="$body" --jq .html_url \
+              || gh api "repos/${{ github.repository }}/issues" -f title="Open a pull request from $TARGET (key rotation)" -f body="$body" -f "labels[]=escalation" --jq .html_url
+          fi
+          for wf in privacy-check.yml trust-checks.yml; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref="$TARGET" || echo "::warning::could not start $wf on $TARGET"
+          done
+          { echo "Signed and pushed to \`$TARGET\`: $(git rev-parse --short HEAD)"; } >> "$GITHUB_STEP_SUMMARY"

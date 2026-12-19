@@ -6,6 +6,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:      # a branch whose last commit the workflow token made (signing, DOI write-back, media) gets no
+                          # pull_request run; dispatch this on that branch so the required check reports on its head
 permissions:
   contents: read
 jobs:
