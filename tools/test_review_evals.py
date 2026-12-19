@@ -94,7 +94,10 @@ class CandidatePrompt(unittest.TestCase):
                 shutil.copy(os.path.join(root, rel), os.path.join(d, rel))
             self.assertEqual(E.prompt_sha('posts', d), RM.prompt_sha('posts', root))
             f = os.path.join(d, 'tools/review_models.py')
-            src = open(f).read().replace("'distribution/VOICE.md']", "'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md']", 1)
-            open(f, 'w').write(src)
-            self.assertIn('HOUSE WRITING STANDARD', E.system_prompt('posts', d))
-            self.assertNotEqual(E.prompt_sha('posts', d), RM.prompt_sha('posts', root))
+            import re
+            for files, want in ((["'tools/distribute/brief-posts.md'", "'distribution/VOICE.md'"], False),
+                                (["'tools/distribute/brief-posts.md'", "'distribution/VOICE.md'", "'distribution/WRITING-STANDARD.md'"], True)):
+                src = re.sub(r"'posts': \[[^\]]*\]", "'posts': [" + ', '.join(files) + "]", open(f).read(), count=1)
+                open(f, 'w').write(src)
+                self.assertEqual('HOUSE WRITING STANDARD' in E.system_prompt('posts', d), want)
+                self.assertEqual(E.prompt_sha('posts', d) == RM.prompt_sha('posts', root), want == ('distribution/WRITING-STANDARD.md' in RM.PROMPTS['posts']))

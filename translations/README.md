@@ -32,7 +32,13 @@ translations/
 
 Charts that are inline SVG get their labels translated (each `<text>` is a segment). Data, code, downloadable files and the site navigation stay in English. Translated pages are not part of a study's Zenodo deposit or its release check, so adding or fixing a translation never changes a study's version or DOI.
 
-## Per publication, the day after (founder rules, Dec 10, 2026)
+## When a page is first translated (founder, Dec 19, 2026)
+
+A study or methods note is first translated once its English has settled, not after a fixed wait: it is published, the post-release cold read is done (the page top and every reused text read as a first-time reader would, `distribution/WRITING-STANDARD.md` sections 1 and 3), no substantive change to it is pending (no open pull request changes its study folder), and its reusable text passes the writing standard. `translate.py settle <path> --note "<how the cold read was done, and its outcome>"` checks what a tool can (published; the study's standalone check) and records the page in `settled.json`; `translate.py todo` shows an unsettled new page as `WAIT` and lists it once it is recorded. Pages published before this rule were recorded as settled when it started. Site pages and the landing pages are not gated, and a page that already has translations keeps being maintained.
+
+Minor changes don't take translations offline. Besides spelling-, link- and spacing-only edits (below), the revision-log table and the "Last revised <date>" line are kept in English on translated pages (`<!--tr-keep-->`), so a new revision-log entry changes nothing that is translated. When `prepare` finds that the only translated text that went away is now inside a kept block, the review is carried over and recorded under `carried_over`. Any other removed, added or changed text still restarts the review. The outside reviewer also reads the writing standard, so reused texts (title, description, chart text, alt text) must stand alone in each language as they do in English.
+
+## Per publication, once settled (founder rules, Dec 10, 2026; start rule Dec 19, 2026)
 
 Every page is translated after its English version is published, in its own pull request, never in the publication pull request. A scheduled task runs once a day at 1:41 PM New York (founder, Dec 17, 2026: after the nightly review batch is back and after the morning release, so fixes and new pages both reach that night's review; it checks for work first and stops when there is none; standing prompt in project files research/tasks/standing/translations.md):
 

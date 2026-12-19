@@ -1536,8 +1536,10 @@ def revision_log(entry):
     latest = (f'<!--tr-keep:inline--><p class="muted"><b>Latest substantive update, {month_year(un[0])}:</b> {e(un[1])}</p><!--/tr-keep-->' if un else '')
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
             'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>' + latest +
-            '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div>')
+            # the table itself is kept in English in every language (founder, Dec 19, 2026: a revision-log row must not
+            # take translations offline); the heading and the sentence above it are translated as usual
+            '<!--tr-keep--><div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><!--/tr-keep-->')
 
 # Accuracy PR (credibility audit M5, Dec 13, 2026): a change made before a study was first published is shown as such,
 # never read as a correction to a published finding.
@@ -2983,6 +2985,13 @@ def finish_study_pages():
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
                 if lr and ' · Last revised ' not in new:
                     new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
+                # "Last revised <date>" moves with every revision-log entry: its own span, kept in English in the
+                # translations (<!--tr-keep:inline-->), so a new revision never takes a translated page offline (Dec 19, 2026)
+                new = re.sub(r' · Last revised ([A-Z][a-z]+ \d{1,2}, \d{4})\s*</span>(\s*)</p>',
+                             r'</span><!--tr-keep:inline--><span class="muted lastrev"> · Last revised \1</span><!--/tr-keep-->\2</p>', new, count=1)
+                if ' · Last revised ' in new and 'class="muted lastrev"' not in new:
+                    raise SystemExit(f'{s["slug"]}: the page\'s "Last revised" line is not at the end of its version line, so it '
+                                     'cannot be kept out of the translations; end the version line with it')
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)

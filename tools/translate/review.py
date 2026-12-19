@@ -36,6 +36,7 @@ STATE = os.path.join(T.TDIR, '_batch.json')
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
+STANDARD = os.path.join(T.ROOT, 'distribution', 'WRITING-STANDARD.md')
 MAX_BYTES = 400_000
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
@@ -43,9 +44,11 @@ MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
 
 def system_prompt():
-    """The fixed part of every request: the brief, then the glossary. It is identical across requests and comes first,
-    so OpenAI can cache it (prompt caching works on an identical prefix); the page-specific text follows in the user message."""
-    return (open(BRIEF, encoding='utf-8').read() + '\n\n===== GLOSSARY =====\n' + open(GLOSSARY, encoding='utf-8').read())
+    """The fixed part of every request: the brief, the writing standard (founder, Dec 19, 2026: the translation reviewer
+    gets it), then the glossary. It is identical across requests and comes first, so OpenAI can cache it (prompt caching
+    works on an identical prefix); the page-specific text follows in the user message."""
+    return (open(BRIEF, encoding='utf-8').read() + '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(STANDARD, encoding='utf-8').read()
+            + '\n\n===== GLOSSARY =====\n' + open(GLOSSARY, encoding='utf-8').read())
 
 def bundle(path, doc, lang):
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)

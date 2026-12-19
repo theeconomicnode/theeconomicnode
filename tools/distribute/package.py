@@ -27,9 +27,9 @@ It writes, under distribution/queue/:
                          two narrated vertical YouTube Shorts (tools/media/shorts.py), one complete idea each: the finding,
                          and what the study does not establish. YouTube only, so they don't count against the social caps
 
-and, through tools/media/make_media.py, the study's one narration: media/<id>/ (episode.json, transcript, subtitles,
-chapters) plus the podcast audio and the long video in a draft GitHub release that the merge publishes. The podcast
-episode, the Listen line on the study page and the long video all come from that same narration of the page's text.
+The study's one narration (podcast, Listen line, long video) is made only by CI (media.yml, after the release merges;
+founder, Dec 19, 2026). Once it is on the branch, this script queues the narrated video post; before that, the manifest
+records it as missing (waiting for CI), and the release-day run reruns this script after the narration lands.
 
 Everything is built from the published package only: studies.json (title, summary), studies/<slug>/study.json (question,
 short_answer, finding_type, unit, population, period, limitations, key_chart, charts, protocol, and the optional
@@ -586,7 +586,7 @@ def main(argv):
     ap.add_argument('--no-video', action='store_true')
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
     ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
-    ap.add_argument('--no-upload', action='store_true', help='make the narration but keep audio and video local')
+    ap.add_argument('--no-upload', action='store_true', help='ignored since Dec 19, 2026: CI makes the narration')
     ap.add_argument('--force', action='store_true', help='overwrite generated posts even if they were edited by hand')
     ap.add_argument('--reason', default='', help='why assets are skipped (--no-video, --no-media, --no-shorts); '
                     'recorded in the package manifest')
@@ -837,14 +837,14 @@ def main(argv):
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import make_media as M
         src = M.N.find(a.study_dir)
+        # One narration path (founder, Dec 19, 2026, after the timing check): CI makes every narration (media.yml: the
+        # main-branch catch-up narrates a new release a few minutes after it merges, and lands it on main). This script
+        # never narrates; it queues the narrated video once that narration is on the branch it runs from.
         ep = M.N.episode(src) if M.N.state(src) == 'current' else None
         if not ep:
-            try:
-                ep = M.make(src, upload=not a.no_upload, video=True)
-            except ImportError:
-                ep = {'assets': {}}
-                assets['narrated'] = ('missing', 'the text-to-speech packages are not installed here (pip install -r '
-                                      'tools/media/requirements.txt); the media workflow narrates the page on main')
+            ep = {'assets': {}}
+            assets['narrated'] = ('missing', 'waiting for the CI narration (media.yml catch-up after the release merges); '
+                                  'merge main in and run package.py again once it has landed')
         v = ep['assets'].get('video.mp4')
         if v:
             pid = f'{day}-{slug}-narrated'
@@ -862,8 +862,6 @@ def main(argv):
             assets['narrated'] = ('completed', pid)
         else:
             assets.setdefault('narrated', ('missing', 'the narration has no long video yet (media workflow)'))
-        if os.path.isdir(os.path.join(M.MEDIA, src['id'])):
-            made.append(os.path.join(M.MEDIA, src['id']))
 
     # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
     if a.no_media or a.no_shorts:
