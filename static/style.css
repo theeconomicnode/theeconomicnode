@@ -162,26 +162,6 @@ nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);
 .rp .count,.gl .count{font-size:14px;margin:10px 0 0}
 .rp .none,.gl .none{display:none}
 .rp .more,.gl .more{display:block;font:600 14px var(--sans);color:var(--acc);background:none;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:40px;margin:8px 0 4px;cursor:pointer}
-/* Open questions (/research/open-questions/, .oq): founder, December 18, 2026, moved off the register onto its own page */
-.oq .tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
-.oq .tools input{flex:1 1 240px;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.oq .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
-.oq .chips .clab{font:600 14px var(--sans);color:var(--ink3);margin-right:2px;min-width:3.2em}
-.oq .chips button{font:inherit;font-size:14.5px;padding:5px 12px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer}
-.oq .chips button b{font-weight:600;opacity:.65;margin-left:3px}
-.oq .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.oq .count{font-size:14px;margin:12px 0 0}
-.oq .none{display:none}.oq .none button{font:inherit;color:var(--acc);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.oq .small{font-size:14px}
-.oq-group{margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line)}
-.oq-group h2{font:600 var(--t-h3,20px)/1.3 var(--serif);margin:0 0 2px}.oq-group h2 a{color:var(--ink);text-decoration:none}.oq-group h2 a:hover{text-decoration:underline}
-.oq-group p.muted{margin:0 0 8px}
-.oq-group ul{list-style:none;margin:0;padding:0}
-.oq-group li{padding:10px 0;border-top:1px dashed var(--line);line-height:1.45}.oq-group li:first-child{border-top:0}
-.oq-st{display:block;margin-top:4px;font:500 13px var(--sans);color:var(--ink3)}
-.oq-st.oq-connection::before{content:"";display:inline-block;width:14px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:6px}
-.oq-st.oq-taken-up{color:var(--ink2)}
-.openq-link{margin:20px 0;font-family:var(--sans);font-size:var(--t-small)}
 /* Topics wrap onto new lines on /reading-paths/, never a sideways scroll (founder, December 17, 2026: design B) */
 .rp .chips{flex-wrap:wrap;overflow:visible;align-items:center}
 .rp .chips .clab{font:600 14px var(--sans);color:var(--ink3);margin-right:2px}
@@ -397,10 +377,3 @@ main.wide{max-width:1100px}
 
 /* Mobile audit (Dec 19, 2026): a soft shadow at the edge of a table that still has columns to scroll to. */
 .tblwrap,.data-set .tblwrap{background:linear-gradient(to right,var(--bg) 30%,transparent),linear-gradient(to left,var(--bg) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent),radial-gradient(farthest-side at 100% 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
-/* Site search (founder, Dec 19, 2026; tools/site_search.py, static/search.js). */
-.sr .kicker-top{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
-.sr .tools{display:flex;margin:20px 0 6px}.sr .tools input{flex:1 1 240px;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.sr .count{min-height:1.4em;margin:6px 0 10px}.sr .results{list-style:none;margin:0;padding:0}.sr .results li{padding:14px 0;border-top:1px solid var(--line)}
-.sr .rk{display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-.sr .rt{font:600 18px/1.35 var(--serif)}.sr .rd{margin:4px 0 0;color:var(--ink2);font-size:var(--t-small,17px)}
-.sr .more{margin:14px 0;font:inherit;padding:10px 16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--acc);cursor:pointer}.sr .more[hidden],.sr [hidden]{display:none}

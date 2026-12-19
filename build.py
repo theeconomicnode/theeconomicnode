@@ -60,7 +60,6 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
-import site_search as SSEARCH  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -246,10 +245,10 @@ def footer():
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
         if head == 'Research':
-            # Glossary and open questions were reachable from one or two pages only (UX audit, founder decision Dec 19,
+            # Glossary was reachable from one or two pages only (UX audit, founder decision Dec 19,
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
-                                  '<li><a href="/research/open-questions/">Open questions</a></li><li><a href="/search/">Search</a></li><!--/en-only--><li><a href="/releases/">', 1)
+                                  '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -1892,89 +1891,6 @@ def use_more(entry):
     return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + challenge + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
-def open_questions_items(pub):
-    """Every next question (study.json open_questions) and possible connection a published study leaves, newest study
-    first: (study entry, anchor, text, status, later studies). Connections are listed only where the study page shows
-    them (to another published study), so every link has its anchor."""
-    out = []
-    for s in pub:
-        sj = study_json(s['slug'])
-        for q in sj.get('open_questions') or []:
-            later = addressed_by(s['slug'], q['id'])
-            out.append((s, f'q-{q["id"]}', q['text'], 'taken-up' if later else 'open', later))
-        for c in sj.get('connections') or []:
-            if not any(x.get('published') and _match(c.get('study'), x) and x['slug'] != s['slug'] for x in REG['studies']): continue
-            later = addressed_by(s['slug'], c.get('id'))
-            out.append((s, f'c-{c.get("id") or ""}', c.get('question') or '', 'taken-up' if later else 'connection', later))
-    return out
-
-OPENQ_STATUS = {'open': 'Open', 'connection': 'Untested connection', 'taken-up': 'Taken up by a later study'}
-
-def open_questions_link(pub):
-    """The research register's pointer to /research/open-questions/ (founder, December 18, 2026: the collapsed list
-    had grown too long for the register, so it moved to its own page with filters)."""
-    n = len(open_questions_items(pub))
-    if not n: return ''
-    return (f'<p class="openq-link"><a href="/research/open-questions/">Questions our studies leave open ({n})</a>: what each '
-            'study could not answer, by topic and status, and where a later study takes one up.</p>')
-
-def open_questions_body():
-    """/research/open-questions/: every question our published studies leave open, grouped by study, with topic and
-    status filters and a search box. Without the script every question is listed."""
-    e = html.escape
-    pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
-    items = open_questions_items(pub)
-    # topics: the big reader questions, short names on the buttons (one topic vocabulary, UX audit Dec 19, 2026)
-    topics = [q for q in topic_questions() if any(topic_of(s['slug']) == q for s, *_ in items)]
-    groups = []
-    for s in pub:
-        lis = []
-        for st, anchor, text, status, later in (x for x in items if x[0]['slug'] == s['slug']):
-            lab = ('Further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else OPENQ_STATUS[status]
-            lis.append(f'<li data-s="{status}" data-t="{e(text.lower())}"><a href="/research/{s["slug"]}/#{e(anchor)}">{e(text)}</a> '
-                       f'<span class="oq-st oq-{status}">{lab}</span></li>')
-        if not lis: continue
-        q = topic_of(s['slug'])
-        groups.append(f'<section class="oq-group" data-topic="{topic_id(q) if q else ""}"><h2><a href="/research/{s["slug"]}/">{e(s["title"])}</a></h2>'
-                      f'<p class="muted small">{e(q)} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
-    counts = collections.Counter(st for *_, st, _ in items)
-    tchips = ''.join(f'<button type="button" aria-pressed="false" data-k="{topic_id(t)}" title="{e(t)}">{e(topic_short(t))}</button>' for t in topics)
-    schips = ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{e(v)} <b>{counts[k]}</b></button>' for k, v in OPENQ_STATUS.items() if counts[k])
-    return ('<div class="oq">'
-            '<h1>Questions our studies leave open</h1>'
-            f'<p class="lede">Every study we publish ends with the questions it could not answer. There are {len(items)} so far.</p>'
-            '<p class="small muted">Each is reviewed at publication and filed into our list of future research. When a later study '
-            'takes one up, it is linked here and on the original study. An <b>untested connection</b> is a possible link between '
-            'two of our studies: a question, not a finding.</p>'
-            '<div class="finder" hidden><div class="tools"><input id="oq-q" type="search" placeholder="Search the questions" '
-            'aria-label="Search the questions" autocomplete="off"></div>'
-            f'<div class="chips" role="group" aria-labelledby="oq-tl"><span class="clab" id="oq-tl">Topic</span><button type="button" aria-pressed="true" data-k="">All</button>{tchips}</div>'
-            f'<div class="chips" role="group" aria-labelledby="oq-sl" data-f="s"><span class="clab" id="oq-sl">Status</span><button type="button" aria-pressed="true" data-k="">All <b>{len(items)}</b></button>{schips}</div>'
-            '<p class="count muted" aria-live="polite"></p></div>'
-            + ''.join(groups) +
-            '<p class="none muted">No question matches. <button type="button" class="oq-reset">Show all questions</button></p>'
-            '<p class="muted small" style="margin-top:30px">Questions about Bitcoin\'s economy that we have not studied yet, and earlier work '
-            'by others, are in the <a href="/research-index/">Bitcoin economics research index</a>. Studies under way are on the '
-            '<a href="/releases/">research program</a> page.</p></div>' + OPENQ_JS)
-
-OPENQ_JS = r'''<script>(function(){var R=document.querySelector('.oq');if(!R)return;
-var q=R.querySelector('#oq-q'),bars=R.querySelectorAll('.chips'),G=[].slice.call(R.querySelectorAll('.oq-group')),
-cnt=R.querySelector('.count'),F=R.querySelector('.finder'),none=R.querySelector('.none'),total=R.querySelectorAll('.oq-group li').length,t='',st='';
-function run(){var w=q.value.trim().toLowerCase(),n=0;G.forEach(function(g){var m=0,tok=!t||g.dataset.topic===t;
-[].slice.call(g.querySelectorAll('li')).forEach(function(li){var ok=tok&&(!st||li.dataset.s===st)&&(!w||li.dataset.t.indexOf(w)>-1);
-li.hidden=!ok;if(ok)m++});g.hidden=!m;n+=m});cnt.textContent=n===total?'Showing all '+total+' questions':'Showing '+n+' of '+total+' questions';
-none.style.display=n?'none':'block'}
-[].forEach.call(bars,function(bar){var bs=[].slice.call(bar.querySelectorAll('button'));bs.forEach(function(b){b.addEventListener('click',function(){
-bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(bar.dataset.f==='s')st=b.dataset.k;else t=b.dataset.k;run()})})});
-R.querySelector('.oq-reset').addEventListener('click',function(){q.value='';t='';st='';[].forEach.call(bars,function(bar){
-[].forEach.call(bar.querySelectorAll('button'),function(x,i){x.setAttribute('aria-pressed',i?'false':'true')})});run()});
-function save(){var u=new URLSearchParams(location.search),w=q.value.trim();if(t)u.set('topic',t);else u.delete('topic');if(st)u.set('status',st);else u.delete('status');
-if(w)u.set('q',w);else u.delete('q');var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}
-[].forEach.call(bars,function(bar){bar.addEventListener('click',save)});R.querySelector('.oq-reset').addEventListener('click',save);
-(function(){var u=new URLSearchParams(location.search);[].forEach.call(bars,function(bar){var k=u.get(bar.dataset.f==='s'?'status':'topic'),bs=[].slice.call(bar.querySelectorAll('button')),
-b=bs.filter(function(x){return k&&x.dataset.k===k})[0];if(!b)return;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(bar.dataset.f==='s')st=k;else t=k});if(u.get('q'))q.value=u.get('q')})();
-F.hidden=false;q.addEventListener('input',function(){run();save()});run()})()</script>'''
-
 # Topic links from the homepage (/research/?topic=<topic>, a big question's short-name id such as "money"): a small
 # script shows that topic's studies and a line to show them all. Older links name a territory
 # (?topic=monetary-structure) and still work. Without the script, or with an unknown topic, every study is listed.
@@ -2006,8 +1922,6 @@ def register_body():
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
         out.append(TOPIC_FILTER_NOTE + '<!--tr-keep:list--><ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul><!--/tr-keep-->' + TOPIC_FILTER_JS)
-        oq = open_questions_link(pub)  # the page links into the English studies' question lists: English page only
-        out.append(f'<!--en-only-->{oq}<!--/en-only-->' if oq else '')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -2330,6 +2244,19 @@ def chartbook_redirect():
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chartbook</title>'
         f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
         f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
+# Pages the founder removed on December 19, 2026 (/search/ and /research/open-questions/): the old addresses stay as
+# noindex redirects to the research register so no link or bookmark breaks. Not in the sitemap, nothing links to them.
+REMOVED_PAGES = {'search': '/research/', 'research/open-questions': '/research/'}
+
+def removed_page_redirects():
+    for old, new in REMOVED_PAGES.items():
+        to = S['base_url'] + new; e = html.escape(to)
+        d = os.path.join(DIST, *old.split('/')); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+            f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
 def chartbook_check():
     """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
@@ -3198,11 +3125,6 @@ def build():
     pages += chartbook_pages()
     pages.append(releases_page())
     pages.append(data_page())
-    if open_questions_items([x for x in REG['studies'] if x.get('published')]):
-        pages.append(({'title': 'Questions our studies leave open', 'path': '/research/open-questions/', 'nav': 'research',
-                       'seo_title': f'Open questions in our Bitcoin research | {S["name"]}',
-                       'description': 'The questions each of our Bitcoin studies could not answer, by topic and status, and the later studies that take them up.'},
-                      open_questions_body()))
     pages.append(({'title': 'Bitcoin economics research index', 'path': '/research-index/', 'nav': 'research', 'ld_list': RINDEX.ld(S, ROOT),
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
@@ -3282,6 +3204,7 @@ def build():
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
     write_release_feeds()
     chartbook_redirect()
+    removed_page_redirects()
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -3348,8 +3271,6 @@ def build():
     add_image_sizes()
     focusable_tables()
     preload_fonts()
-    # Site search (founder, Dec 19, 2026; tools/site_search.py): the index is written from the finished English pages.
-    SSEARCH.build(DIST)
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(robots_txt())
@@ -3379,7 +3300,6 @@ def build():
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
             f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
-            f'- [Open questions]({S["base_url"]}/research/open-questions/): the questions each published study could not answer, and possible links between studies not yet tested, with the later study that takes each up',
             f'- [Reading paths]({S["base_url"]}/reading-paths/): reader questions, each with a short list of our studies that bear on it; an editorial reading order, not a chain of proven steps',
             f'- [TEN operational definitions]({S["base_url"]}/glossary/): plain-language definitions of our measures and key words, how we count them, their limits and a citation for each',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
@@ -3606,7 +3526,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel == 'chartbook/index.html': continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel in ('chartbook/index.html', 'search/index.html', 'research/open-questions/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
@@ -3634,7 +3554,7 @@ def seo_check(files):
             except ValueError as e:
                 bad.append(f'{rel}: invalid JSON-LD ({e})')
         if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
-        if rel.startswith('research/') and rel.count('/') == 2 and rel not in ('research/extraction/index.html', 'research/open-questions/index.html', 'research/explore/index.html') and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+        if rel.startswith('research/') and rel.count('/') == 2 and rel not in ('research/extraction/index.html', 'research/explore/index.html') and not {'ScholarlyArticle', 'Dataset'} <= set(types):
             bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
         if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
         if noindex: continue
@@ -3822,7 +3742,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'search-index.json', 'search.js', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
@@ -3856,7 +3776,6 @@ def check():
     bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
     bad += ['reading paths: ' + x for x in RPATHS.check_short(S.get('research_themes', {}))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
-    bad += ['search: ' + x for x in SSEARCH.check(DIST)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
     if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
     bad += conversion_check()
