@@ -11,16 +11,39 @@ demonstrable failures only; ambiguous cases are left to the editorial reviewer, 
                                                              and build.py --check)
 
 FAIL (blocks): a reused text that opens with a pronoun or demonstrative that points outside it ("It", "This", "They",
-"These", "The gap ..."), or that uses "did it" / "do it" / "does so" for an action it never names; a headline or search
-title that states a rise, fall or cause as a present-tense general rule ("When blocks come slower, fees rise"), unless
-study.json says "causal_design": true.
-WARN: a finding sentence with no number or period in it (missing scope).
-CHARTS (same file): each chart must carry a finding title, a subtitle, a source line, the subject (Bitcoin) and no cut-off text, and its title must not point at the article ("the bar", "both tests"). Studies dated from Dec 19, 2026 fail; older ones warn until their next version.
+"These", "Such", "The gap ..." unless the gap is named straight after, "The gap between ..."), or with a bare answer to a
+question the reader can't see ("Yes, strongly: ...", "Small coins, yes: ...", "Mostly the US dollar."), or that uses
+"did it" / "do it" / "does so" for an action it never names; a headline or search title that states a rise, fall or cause
+as a present-tense general rule ("When blocks come slower, fees rise"), unless study.json says "causal_design": true.
+Studies dated before SHORT_FROM only warn on short_answer, whose rule is newer.
+WARN (the reviewer decides): a finding sentence with no number or period in it (missing scope); a title, chart title or
+caption that opens "When/As/If ..." with no past-tense verb (tense carries strength, WRITING-STANDARD section 3); a label
+coined inside the study ("the bar", "main measure", "H1"); a word for people, payments or decisions where the chain
+records coins and amounts (evidence_words.NOUNS); a caption over 170 characters.
+CHARTS (same file): each chart must carry a finding title, a subtitle, a source line, the subject (Bitcoin) and no cut-off text, and its title must not point at the article ("the bar", "both tests"). Studies dated from Dec 19, 2026 fail; older ones warn until their next version. Captions get the text checks above.
+Every chart, shared or page-only (study.json chart "page_only": true, WRITING-STANDARD.md section 3b): one typeface (Inter) and no
+text past the chart's edges, judged from each text's position and anchor. Shared charts also warn on study shorthand anywhere in
+the chart ("set in advance", "main test", "Population B"; "the bar" fails), on more than two ranges written into labels as
+"(a to b)" (draw them instead), and on "points" or "pts" with no "percentage" to say what kind of points. A page-only chart can't
+be the key chart.
 """
 import json, os, re, sys
 
-FIELDS = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary')
-OPENER = re.compile(r"^\W*(it|this|that|these|those|they|them|such|the (?:gap|reset|result|effect|pattern|change|rule|same|former|latter))\b", re.I)
+FIELDS = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary', 'short_answer')
+# A noun phrase such as "The gap" points outside the text unless the text names it straight away ("The gap between ...").
+OPENER = re.compile(r"^\W*(it|this|that|these|those|they|them|such|the (?:gap|reset|result|effect|pattern|change|rule|former|latter)\b(?! (?:between|of)\b))\b", re.I)
+SOFT_THE = re.compile(r"^\W*the same\b", re.I)
+# A bare answer to a question the reader never sees (founder, December 16, 2026; same rule as posts in tools/distribute/check.py).
+ANSWER_OPENER = re.compile(r"^\s*(?:(?:yes|no|partly|mostly|not really|not clearly|somewhat|largely|only partly)\b[^.?!\n]{0,25}?[,:;.]"
+                           r"|[^.?!\n]{0,40}?,\s*(?:yes|no)\s*[:;,])", re.I)
+SHORT_FROM = '2026-12-20'   # short_answer joined the checked fields on December 19, 2026; older studies warn
+# Labels coined while doing a study, which a cold reader can't place (WRITING-STANDARD section 3, "No private names").
+PRIVATE = re.compile(r"\b(?:the bar|its bar|(?:our )?main measure|the (?:dollar|bitcoin) side|H[1-9]\b|class (?:confirmed|supported)|"
+                     r"point estimate|preset (?:doubling|bar)|held[- ]out|population [A-Z]\b|specifications?\b|both tests|every version)", re.I)
+# A general rule in the present tense: "When/As/If X, Y" with no past-tense verb anywhere (WRITING-STANDARD section 3, tense).
+WHEN_START = re.compile(r"^\W*(?:when|as|if|whenever|once)\b", re.I)
+PAST = re.compile(r"\b(?:\w+ed|came|were|was|rose|fell|grew|got|went|made|had|did|paid|kept|held|took|gave|shrank|left|ran|sat|"
+                  r"spent|sent|became|drew|brought|stood|saw|bore|led|meant|won|lost)\b", re.I)
 ELLIPSIS = re.compile(r"\b(?:did|do|does|doing|done) (?:it|so)\b(?! (?:again|too|differently))", re.I)
 # "When X, Y rise(s)/fall(s)", "X cause(s)/drive(s)/make(s) Y": a general rule in the present tense.
 RULE = re.compile(r"^(?:when|as|if|whenever|once)\b[^,?]{3,80},[^?]{2,80}\b(?:rise|rises|fall|falls|grow|grows|shrink|shrinks|jump|jumps|drop|drops|surge|surges)\W*$", re.I)
@@ -32,25 +55,56 @@ def dangling_action(t):
     Later in a text the action is usually named by an earlier sentence ("...leaving block space unused. One pool doing it..."),
     which is fine, so that case is left to the reviewer."""
     m = ELLIPSIS.search(t)
-    return m if m and not re.search(r'[.!?]\s', t[:m.start()]) else None
+    if not m or re.search(r'[.!?]\s', t[:m.start()]):
+        return None
+    # "do so" after a modal that names the action earlier in the same sentence ("Miners could slow blocks ..., but ... they
+    # did so") is fine; "did it" always needs its action named.
+    if m.group(0).lower().endswith(' so') and re.search(r"\b(?:could|would|can|may|might|should)\s+(?!be\b|have\b)[a-z]{3,}", t[:m.start()], re.I):
+        return None
+    return m
 
 
 YEARISH = re.compile(r"\b(?:19|20)\d\d\b|\d")
 
 
-def check_text(field, text, causal=False):
+def tense_warning(field, t):
+    """WARN when a title or caption reads as a present-tense general rule ("When fees rise, clean-ups get smaller")."""
+    if t.rstrip().endswith('?') or not WHEN_START.match(t) or PAST.search(t):
+        return []
+    return [('WARN', f'{field} reads as a present-tense rule ("{t[:60]}"); use the past tense for what happened in the period studied, unless the design is causal')]
+
+
+def soft_warnings(field, t):
+    """Judgement calls the reviewer decides: private labels and words for people, payments or decisions."""
+    import evidence_words
+    out = []
+    m = PRIVATE.search(t)
+    if m:
+        out.append(('WARN', f'{field} uses "{m.group(0)}", a label from inside the study; say what it is or leave it out'))
+    for w in evidence_words.noun_hits(t)[:1]:
+        out.append(('WARN', f'{field} says "{w}": the chain records coins, amounts and addresses, not people, payments or decisions; check the study shows it'))
+    return out
+
+
+def check_text(field, text, causal=False, strict_short=True):
     """Returns [(level, message)] for one reused text."""
     out = []
     t = (text or '').strip()
     if not t:
         return out
+    hard = 'FAIL' if (field != 'short_answer' or strict_short) else 'WARN'
     if field != 'reader_question' and OPENER.match(t):
-        out.append(('FAIL', f'{field} opens with "{OPENER.match(t).group(1)}", which points outside the text; name the subject'))
+        out.append((hard, f'{field} opens with "{OPENER.match(t).group(1)}", which points outside the text; name the subject'))
+    elif field != 'reader_question' and SOFT_THE.match(t):
+        out.append(('WARN', f'{field} opens with "the same"; check that the text names what it is the same as'))
+    if field != 'reader_question' and ANSWER_OPENER.match(t):
+        # Blocks only the short answer, which is where the habit lives; elsewhere "No pool, in 2009-2026, ..." is a fine opening.
+        out.append((hard if field == 'short_answer' else 'WARN', f'{field} opens by answering a question the reader can\'t see ("{t[:30]}..."); state the finding with its subject'))
     elif field == 'reader_question' and re.match(r"^\W*(it|this|that|these|those|they)\b", t, re.I):
         out.append(('FAIL', f'{field} opens with a pronoun that points outside the text; name the subject'))
     m = dangling_action(t)
-    if m and field in ('finding_sentence', 'search_description', 'summary', 'title', 'search_title'):
-        out.append(('FAIL', f'{field} says "{m.group(0)}" without naming the action; the sentence must stand without the headline'))
+    if m and field in ('finding_sentence', 'search_description', 'summary', 'title', 'search_title', 'short_answer'):
+        out.append((hard, f'{field} says "{m.group(0)}" without naming the action; the sentence must stand without the headline'))
     if field in ('title', 'search_title') and not causal:
         if RULE.match(t):
             out.append(('FAIL', f'{field} states a present-tense rule ("{t}"); say what happened in the period studied, e.g. "came slower, ... were higher"'))
@@ -58,6 +112,9 @@ def check_text(field, text, causal=False):
             out.append(('FAIL', f'{field} states a cause ("{t}"); say what went with what, unless study.json sets "causal_design": true'))
     if field == 'finding_sentence' and not YEARISH.search(t):
         out.append(('WARN', f'{field} has no number or period in it, so its scope is unstated'))
+    if field in ('title', 'search_title') and not causal and not any(l == 'FAIL' and 'rule' in msg for l, msg in out):
+        out += tense_warning(field, t)
+    out += soft_warnings(field, t)
     return out
 
 
@@ -68,14 +125,17 @@ def check_study(d):
     except Exception as ex:
         return [('FAIL', f'cannot read {p}: {ex}')]
     out = []
+    strict_short = str(sj.get('date') or '') >= SHORT_FROM
     for f in FIELDS:
         v = sj.get(f)
         if isinstance(v, str):
-            out += check_text(f, v, bool(sj.get('causal_design')))
+            out += check_text(f, v, bool(sj.get('causal_design')), strict_short)
     out += check_charts(d)
     return out
 
 
+CAPTION_MAX = 170
+CAPTION_POINTER = re.compile(r"^\W*(?:both|neither|these|those|the same|the (?:ratio|bar|line|gap|former|latter)\b(?! (?:between|of)\b))\b", re.I)
 CHART_FROM = '2026-12-19'     # studies dated from this day fail; older published studies warn until their next version
 UNDEFINED_TITLE = re.compile(r"^(?:both|these|those|this|that|the same)\b|\b(?:the bar|the line|the gap|the former|the latter)\b", re.I)
 
@@ -121,6 +181,80 @@ def chart_footer(svg):
     return ' '.join(t for _, t in items[i:j + 1])
 
 
+# Study shorthand: words that only make sense inside the study (WRITING-STANDARD.md section 3b). "the bar" fails because the
+# rule names it; the rest warn, because a few have plain uses.
+BAR = re.compile(r"\bthe bar\b", re.I)
+SHORTHAND = re.compile(r"\b(?:set in advance|preset|the test|tested measure|main test|main measure|main comparison|second comparison|"
+                       r"other half of (?:the )?data|population [a-z]\b|baseline years?|pooled|held[- ]out|break point|own trend|added trend)", re.I)
+WRITTEN_RANGE = re.compile(r"\(\s*[−+-]?[\d.,]+\s*(?:%|s|pts?|×)?\s*(?:to|–)\s*[−+-]?[\d.,]+")
+BARE_POINTS = re.compile(r"(?:\d|\bin|\bper)\s*(?:points|pts)\b", re.I)   # a unit ("+5 points", "in points"), not "data points"
+
+
+def _width(text, size, bold=False):
+    """Rough rendered width of a line of Inter: within about 10% of what a browser draws for the charts in studies/."""
+    w = 0.0
+    for ch in text:
+        w += (0.3 if ch in "il.,:;'|!’ ()[]ftjrI" else 0.45 if ch == '1' else 0.85 if ch in 'mwMW%' else
+              0.64 if ch.isupper() or ch.isdigit() or ch in '+−-–×$#?' else 0.27 if ch == ' ' else 0.55)
+    return w * size * (1.06 if bold else 1)
+
+
+def _geometry(svg):
+    """(x_min, x_max, font-family, text) of every line of text (a <text>, or each of its <tspan> lines), its x shifted by any
+    translate() of the groups around it. None when the file is not well-formed XML (a browser then shows nothing or
+    falls back to defaults)."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(svg)
+    except ET.ParseError:
+        return None
+    out = []
+
+    def num(v, d):
+        try:
+            return float(str(v).split()[0])
+        except (TypeError, ValueError, IndexError):
+            return d
+
+    def walk(el, dx, fam, anchor, size, weight):
+        m = re.match(r'\s*translate\(\s*([-\d.]+)', el.get('transform') or '')
+        dx += float(m.group(1)) if m else 0
+        fam, anchor = el.get('font-family') or fam, el.get('text-anchor') or anchor
+        size, weight = num(el.get('font-size'), size), el.get('font-weight') or weight
+        if el.tag.split('}')[-1] == 'text':
+            spans = [c for c in el if c.tag.split('}')[-1] == 'tspan']
+            lines = [(num(c.get('x'), num(el.get('x'), 0)), num(c.get('font-size'), size), ''.join(c.itertext()).strip()) for c in spans] \
+                or [(num(el.get('x'), 0), size, ''.join(el.itertext()).strip())]
+            for x, fs, t in lines:
+                if not t:
+                    continue
+                w = _width(t, fs, str(weight).isdigit() and int(weight) >= 600)
+                x0 = x + dx - (w if anchor == 'end' else w / 2 if anchor == 'middle' else 0)
+                out.append((x0, x0 + w, fam, t))
+            return
+        for ch in el:
+            walk(ch, dx, fam, anchor, size, weight)
+    walk(root, 0.0, root.get('font-family'), 'start', 16.0, '400')
+    return out
+
+
+def check_mechanics(svg, name='chart'):
+    """Checks that apply to every chart, shared or page-only: one typeface, nothing drawn past the edges."""
+    out = []
+    m = re.search(r'viewBox="0 0 ([\d.]+)', svg)
+    width = float(m.group(1)) if m else 600
+    geo = _geometry(svg)
+    if geo is None:
+        return [('FAIL', f'{name}: the SVG is not well-formed XML, so browsers may drop or misdraw parts of it')]
+    odd = sorted({t for _, _, f, t in geo if not (f or '').startswith('Inter')})
+    if odd:
+        out.append(('FAIL', f'{name}: text not set in Inter (the house typeface): "{odd[0][:40]}"'))
+    edge = [t for x0, x1, _, t in geo if x0 < 0 or x1 > width]
+    if edge:
+        out.append(('FAIL', f'{name}: "{edge[0][:40]}" runs past the chart edge; move or shorten it'))
+    return out
+
+
 def check_chart(svg, name='chart'):
     """A chart must stand alone: people embed it, copy it and see it in the chart gallery with no article around it
     (founder, December 19, 2026). Returns [(level, message)]; the caller raises WARN to FAIL for new studies."""
@@ -134,6 +268,7 @@ def check_chart(svg, name='chart'):
         out.append(('FAIL', f'{name}: no source line ("Source: The Economic Node.")'))
     if not re.search(r'bitcoin', ' '.join(ts), re.I):
         out.append(('FAIL', f'{name}: nothing in the chart says it is about Bitcoin; put the subject in the subtitle or scope line'))
+    out += tense_warning(f'{name}: the title', title)
     if UNDEFINED_TITLE.search(title):
         out.append(('FAIL', f'{name}: the title "{title}" refers to something only the article explains ("{UNDEFINED_TITLE.search(title).group(0)}"); name the thing'))
     note = ' '.join(t for t in ts if re.search(r'\bsource\b', t, re.I))
@@ -144,6 +279,17 @@ def check_chart(svg, name='chart'):
     clipped = [t for t in ts if len(t) * 6.0 > width - 48]
     if clipped:
         out.append(('FAIL', f'{name}: this line may be cut off at the chart edge: "{clipped[0][:60]}..."; wrap it'))
+    allt = ' '.join(ts)
+    if BAR.search(allt):
+        out.append(('FAIL', f'{name}: "the bar" is study shorthand; say what the line means ("the smallest change that would matter")'))
+    sh = sorted({m.group(0).lower() for m in SHORTHAND.finditer(allt)})
+    if sh:
+        out.append(('WARN', f'{name}: study shorthand in the chart ({", ".join(sh)}); say it plainly, or mark the chart page_only'))
+    rng = [t for t in ts if WRITTEN_RANGE.search(t)]
+    if len(rng) > 2:
+        out.append(('WARN', f'{name}: {len(rng)} labels write out a range ("{rng[0][:40]}"); draw ranges, do not write them'))
+    if BARE_POINTS.search(allt) and not re.search(r'percentage', allt, re.I):
+        out.append(('WARN', f'{name}: "points" with no unit; say "percentage points" once'))
     return out
 
 
@@ -155,15 +301,30 @@ def check_charts(d):
         return []
     new = str(sj.get('date') or '') >= CHART_FROM
     out = []
+    kc = (sj.get('key_chart') or {}).get('file')
     for c in sj.get('charts', []) or []:
         p = os.path.join(d, 'outputs', c.get('file', ''))
         if not os.path.exists(p) or not p.endswith('.svg'):
             continue
-        for lvl, msg in check_chart(open(p, encoding='utf-8').read(), c['file']):
+        svg = open(p, encoding='utf-8').read()
+        for lvl, msg in check_mechanics(svg, c['file']):
             out.append((lvl if new else 'WARN', msg))
-        cap = c.get('caption') or ''
+        if c.get('page_only'):
+            if c['file'] == kc:
+                out.append(('FAIL', f'{c["file"]}: a page-only chart cannot be the key chart; pick the clearest shared chart'))
+            continue
+        for lvl, msg in check_chart(svg, c['file']):
+            out.append((lvl if new else 'WARN', msg))
+        cap = (c.get('caption') or '').strip()
         if cap and OPENER.match(cap):
             out.append(('FAIL' if new else 'WARN', f'{c["file"]}: caption opens with a word that points outside it'))
+        if cap:
+            # The caption travels beside the chart (gallery, chartbook, embeds, videos): one standalone sentence, no method.
+            if ANSWER_OPENER.match(cap) or CAPTION_POINTER.match(cap):
+                out.append(('WARN', f'{c["file"]}: caption refers to something only the article explains ("{cap[:40]}..."); name the thing'))
+            if len(cap) > CAPTION_MAX:
+                out.append(('WARN', f'{c["file"]}: caption is {len(cap)} characters; one sentence of about 25 words (under {CAPTION_MAX} characters) travels best'))
+            out += tense_warning(f'{c["file"]}: caption', cap) + soft_warnings(f'{c["file"]}: caption', cap)
         if not c.get('alt') or not re.search(r'bitcoin', cap + ' ' + c.get('alt', ''), re.I):
             out.append(('FAIL' if new else 'WARN', f'{c["file"]}: caption or alt text should say the chart is about Bitcoin and what it measures'))
     return out

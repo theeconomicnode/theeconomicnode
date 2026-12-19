@@ -1,5 +1,7 @@
 # Voice examples: study openings before and after
 
+> Where an example here disagrees with `distribution/WRITING-STANDARD.md`, the standard wins (December 19, 2026).
+
 Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each shows the top of a real study page as first written and as rewritten under the guide, with the reason. Every number is the study's own. Use them as models of the method, not as templates to copy.
 
 ## F19: Tension: a shared incentive nobody seems to act on
@@ -14,9 +16,9 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 
 - Headline: Bitcoin's mining reset tempts miners. No sign they act on it
 - Opening: Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.
-- Finding: Across 235 two-week periods since 2009, we found no sign that miners did it together: blocks did not meaningfully slow before resets, and recorded times were barely pushed.
+- Finding: In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.
 
-**Why:** the opening explains the mechanism step by step for someone new to mining, and ends on a statement, not a question. The headline says only what the study showed: the reset creates a temptation, and there is no sign miners act on it (see "F19 headline" below). The finding keeps "no sign".
+**Why:** the opening explains the mechanism step by step for someone new to mining, and ends on a statement, not a question. The headline says only what the study showed: the reset creates a temptation, and there is no sign miners act on it (see "F19 headline" below). The finding keeps "no sign". A December 17 draft of it said "no sign that miners did it together": "did it" only made sense under the headline, and the sentence is reused on the homepage and in search results, so it now names the action (WRITING-STANDARD.md section 3).
 
 ## #1: A trace: everyday behavior leaves a mark on the chain
 
@@ -44,11 +46,11 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 
 **After**
 
-- Headline: When bitcoin blocks come slower, fees rise (unchanged)
+- Headline: When bitcoin blocks came slower, fees were higher (December 19, 2026; the December 17 rewrite had kept "When bitcoin blocks come slower, fees rise")
 - Opening: Few markets let us watch what happens when supply shifts. Bitcoin's block space does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the amount of block space (room for transactions) arriving each day rises and falls. The size limit of each block never changes. When less space arrives, what happens to the price of getting in?
 - Finding: From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.
 
-**Why:** Headline and bullets already work. The page had no opening, and the most interesting idea (a market where supply moves and you can see it) sat in the second section. The finding now carries the headline number instead of a general direction. An earlier draft said "the room for transactions rises and falls", which could read as the block size limit changing; what changes is how much block space arrives each day.
+**Why:** The first headline, in the present tense, read as a general law; the study found an association in 2016 to 2024, so the headline now says what happened in the period studied (WRITING-STANDARD.md section 3, "Tense carries strength"). The page had no opening, and the most interesting idea (a market where supply moves and you can see it) sat in the second section. The finding now carries the headline number instead of a general direction. An earlier draft said "the room for transactions rises and falls", which could read as the block size limit changing; what changes is how much block space arrives each day.
 
 ## #68: Puzzle: the usual story against another one
 
@@ -103,9 +105,9 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 
 ## A post (F19, grade 6)
 
-"In 235 two-week periods, we found no sign that Bitcoin miners teamed up to make mining easier. They could. If many switched machines off before mining resets (about every two weeks), mining would get easier for everyone afterwards. But the miners who switch off lose their own chances at a reward."
+"In 235 two-week periods, we found no sign that Bitcoin miners teamed up to make mining easier. If many switched machines off before a mining reset (about every two weeks), mining would get easier for everyone afterwards. But each miner who switched off would give up its own chances at a reward."
 
-The finding comes first, followed by the tension in short sentences. The post stands alone and keeps "no sign".
+The finding comes first, followed by the tension in short sentences, worded as hypothetical (PLAYBOOK 7f rule 10). The post stands alone and keeps "no sign". An earlier version added "They could.", a fragment that points back and suggests an ability the study never tested.
 
 ## A process page for general readers (Methods page, founder review, December 18, 2026)
 

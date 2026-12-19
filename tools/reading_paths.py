@@ -139,8 +139,17 @@ def _meta(st):
     return f'{n} {"study" if n == 1 else "studies"} · ' + ('all published' if pub == n else f'{pub} published so far')
 
 
-def _step_html(x):
+def _step_html(x, seen=None):
+    """One step. A study already shown in full in an earlier path on this page (seen: {slug: (path id, question)})
+    appears compactly: its title, why it is in this path, and a link to the full summary (UX audit, founder decision
+    Dec 19, 2026: the same finding and limits repeated two or three times made the page long)."""
     e = html.escape
+    if x['kind'] == 'study' and seen and x['slug'] in seen:
+        pid, pq = seen[x['slug']]
+        return (f'<li class="again"><span class="badge b-study">Study</span> <span class="muted">{long_date(x["date"])}</span>\n'
+                f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
+                f'<p class="why"><b>Why it is in this path:</b> {e(x["why"])}</p>'
+                f'<p class="lim muted">Its finding and limits are summarized under <a href="#{e(pid)}">{e(pq)}</a>.</p></li>')
     if x['kind'] == 'study':
         return (f'<li><span class="badge b-study">Study</span> <span class="muted">{long_date(x["date"])}</span>\n'
                 f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
@@ -152,6 +161,11 @@ def _step_html(x):
             f'<span class="pt">{e(x["title"])}</span>\n'
             + (f'<p class="find">{e(x["question"])}</p>' if x['question'] else '')
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
+
+
+def topic_id(short_name):
+    """A topic's address from its short name ("What the chain shows" -> what-the-chain-shows), as build.py topic_id."""
+    return re.sub(r'[^a-z0-9]+', '-', short_name.lower()).strip('-')
 
 
 def start_card(root, reg):
@@ -186,7 +200,9 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
     short = S.get('research_themes', {}).get('short', {})
-    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}">{e(short.get(g, g))} <b></b></button>' for i, g in enumerate(groups))
+    # data-id is the topic address (?topic=money), the same one the research register and charts use (build.py topic_id)
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(g)}">{e(short.get(g, g))} <b></b></button>'
+                    for i, g in enumerate(groups))
     out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
                'aria-label="Find a reading path" autocomplete="off"></div>'
                f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
@@ -195,6 +211,7 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
                + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     out.append('<p class="rp-order muted"><b>How to read a path.</b> The numbers are a suggested reading order, not a '
                'chain of proven steps. Each study stands on its own.</p>')
+    seen = {}
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
         out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
@@ -205,7 +222,9 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
                                                              for x in st]).lower()
             out.append(f'<section class="path" id="{e(p["id"])}" data-t="{e(words)}" aria-labelledby="{e(p["id"])}-h">'
                        f'<h3 id="{e(p["id"])}-h">{e(p["question"])}</h3><p class="intro">{e(p["intro"])}</p>'
-                       '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
+                       '<ol class="steps2">' + ''.join(_step_html(x, seen) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
+            for x in st:
+                if x['kind'] == 'study': seen.setdefault(x['slug'], (p['id'], p['question']))
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
     out.append(explore_card)  # shared with the research register; empty before the explorer launches
@@ -239,7 +258,12 @@ function run(){var t=q.value.trim().toLowerCase(),n=0;
   ps.forEach(function(p){var ok=hit(p);if(ok)m++;p.hidden=!ok||shown>=lim;if(ok&&shown<lim)shown++});
   s.hidden=m===0;n+=m;var b=s.querySelector('.more-p');b.hidden=m<=shown;b.textContent='Show all '+m+' paths'});
  var sc=R.querySelector('.sclear');if(sc)sc.hidden=!q.value;R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
-q.addEventListener('input',run);q.addEventListener('search',run);q.addEventListener('change',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
+function save(){var u=new URLSearchParams(location.search),t=q.value.trim(),c=chips.filter(function(x){return x.dataset.g===g})[0];
+ if(c&&c.dataset.id)u.set('topic',c.dataset.id);else u.delete('topic');if(t)u.set('q',t);else u.delete('q');
+ var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}
+(function(){var u=new URLSearchParams(location.search),c=chips.filter(function(x){return x.dataset.id&&x.dataset.id===u.get('topic')})[0];
+ if(c)g=c.dataset.g;if(u.get('q'))q.value=u.get('q')})();
+q.addEventListener('input',function(){run();save()});q.addEventListener('search',function(){run();save()});q.addEventListener('change',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run();save()})});
 function reveal(){var h=decodeURIComponent(location.hash.slice(1)),p=h&&document.getElementById(h);
  if(p&&p.classList.contains('path')&&p.hidden){q.value='';g='';open[p.closest('.pgroup').dataset.g]=1;run();p.scrollIntoView()}}
 run();reveal();addEventListener('hashchange',reveal)})();</script>'''

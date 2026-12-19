@@ -49,6 +49,11 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
           'inconclusive': 'Inconclusive'}
 
 
+def shared(st):
+    """The study's charts that may leave the page: all but those marked "page_only" (WRITING-STANDARD.md section 3b)."""
+    return [c for c in st.get('charts', []) if not c.get('page_only')]
+
+
 def toml_str(s):
     return '"""' + str(s).replace('\\', '\\\\').replace('"""', '\\"""') + '"""'
 
@@ -215,7 +220,7 @@ def followups(st, entry, url, ed):
     out = []
     sp = ed['surprise']
     if sp and sp.get('text'):
-        chart = next((c for c in st.get('charts', []) if c.get('file') == sp.get('chart')), None)
+        chart = next((c for c in shared(st) if c.get('file') == sp.get('chart')), None)
         out.append(('surprise', 'finding', [sp['text'], cav], chart,
                     [('surprise', sp['text'], f'study.json surprise.text (on the page): \'{sp["text"]}\''), c_lim]))
     # Founder, Dec 18, 2026 (PLAYBOOK 7f): no standalone method or limits posts; the caveat travels with each finding post.
@@ -251,7 +256,7 @@ def video_slides(st, study_dir, page):
     """study.json "video": {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
     Founder rule, December 12, 2026: a clip carries the finding, the qualification that materially changes how it should
     be read, and why it matters, in published sentences that stay accurate heard on their own."""
-    by_file = {c.get('file'): c for c in st.get('charts', [])}
+    by_file = {c.get('file'): c for c in shared(st)}
     charts, slides = [], []
     flat = re.sub(r'\s+', ' ', page)
     for i, sl in enumerate(st['video'].get('slides') or []):
@@ -430,7 +435,7 @@ def main(argv):
 
     text = page_text(a.study_dir)
     ed = editorial(st, text)
-    kc = st.get('key_chart') or next((c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')), None)
+    kc = st.get('key_chart') or next((c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')), None)
     if kc and not os.path.isfile(os.path.join(a.study_dir, 'outputs', kc['file'])):
         sys.exit(f'chart {kc["file"]} is listed in study.json but not in outputs/')
     now = dt.datetime.now(dt.timezone.utc)
@@ -475,7 +480,7 @@ def main(argv):
             img = B.render_graphic({'slug': slug}, {**ap_, 'id': f'announcement-{n + 1}'}, url, folder)
             rows.append((fit(ap_['text'].strip(), 'bluesky'), fit((ap_.get('x_text') or ap_['text']).strip(), 'x'), img))
     else:
-        charts2 = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')
+        charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
         p3 = f'What this does not show: {caveat(st, ed)}'
@@ -575,7 +580,7 @@ def main(argv):
         if chart:
             shutil.copy(chart['src'], os.path.join(made[-1], chart['file']))
 
-    charts = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')][:3]
+    charts = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')][:3]
     for c in charts:
         if not os.path.isfile(os.path.join(a.study_dir, 'outputs', c['file'])):
             sys.exit(f'chart {c["file"]} is listed in study.json but not in outputs/')
