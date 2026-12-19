@@ -219,6 +219,9 @@ def main(out):
     open(os.path.join(out, 'by_year.svg'), 'w', encoding='utf-8').write(year_svg(*YEAR_T, year_rows(r), desc='Block space per mixed coin by design and year.'))
     open(os.path.join(out, 't1j_counts.svg'), 'w', encoding='utf-8').write(count_svg(*COUNT_T, count_rows(r), desc='JoinMarket-like transactions above 10,000 sats per year.'))
     open(os.path.join(out, 'share_2024.svg'), 'w', encoding='utf-8').write(share_svg(*SHARE_T, share_rows(r), desc='Share ratio 2024/2022 with interval and sensitivities.'))
+    sys.path.insert(0, HERE)
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('written', out)
 
 
