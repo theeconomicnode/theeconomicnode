@@ -1,0 +1,56 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "ja",
+ "translation_sha256": "57e5c4320ec479f7b4c7174b0c44243a43dd17dd35bd2a73d2c378a72b557f87",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34975,
+ "tokens_in": 8928,
+ "tokens_out": 3107,
+ "cost_usd": 0.0245,
+ "usage": {
+  "prompt_tokens": 8928,
+  "completion_tokens": 3107,
+  "total_tokens": 12035,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2692,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should make clear which units determine an output’s classification and that the protocol’s first-lead rule concerns a comparison of measured values.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 18,
+   "problem": "「その金額がちょうど割り切れる単位のうち最大のもの」 can be read as the largest divisor of the amount, rather than the largest qualifying round unit represented by the columns. Those readings can assign the same output to different categories.",
+   "fix": "<code>btc_round_*</code> の列は互いに排他的です。各出力は、これらの列が表す単位のうち、その金額が割り切れる最大の単位に対応する列で、一度だけ数えられます。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 36,
+   "problem": "「ドルが初めて先行する年」 can suggest that dollars come first in time. In context, “first lead” refers to the first year in which the dollar-side measure is higher than the measure it is compared with.",
+   "fix": "ドル側の指標が比較対象を初めて上回る年の判定ルールなど、研究自体の判定ルールはそのプロトコルに記載されています。"
+  }
+ ],
+ "could_not_verify": [
+  "The code examples introduced by the prose were not supplied, so their preservation could not be checked.",
+  "The study’s protocol was not supplied, so the exact measure compared with the dollar-side measure in segment 36 could not be identified."
+ ],
+ "responses": {
+  "F1": "rejected: the translation says the column for the largest unit that divides the amount, which is the English meaning (columns are mutually exclusive, each output counted once in the largest unit it divides); the reviewer's fix restates the same rule in longer words.",
+  "F2": "rejected: 'first lead' is rendered as the year the dollar side first leads, which matches the English; the sentence is about the study's own rule in the protocol and the proposed wording changes only style."
+ }
+}
