@@ -1,0 +1,65 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you",
+ "post_sha256": "453a7e637c1b8902b48ae476bc2ddc8032ca3b6ea44554dc6d37e5cac3530cd0",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "079aef4a1fab02052e197db117fdbfbefe0a2051fe4c6613aa15016d4234b60c",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0221,
+ "usage": {
+  "prompt_tokens": 21713,
+  "completion_tokens": 4492,
+  "total_tokens": 26205,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8099,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3429,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the personal claim and unexplained fee-rate terminology are corrected. The claim table also relies on an outdated quotation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most” claims an effect on a person paying the minimum. The study measured fee rates in blocks, not what an individual paid; its cheap-end measure was the cheapest tenth of block space, not the minimum.",
+   "fix": "Use: “In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions.” Retain “in percentage terms.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“fee rate” is unexplained. It is not the total fee a person paid.",
+   "fix": "Explain it at first use: “the fee a transaction offers for each unit of block space it uses.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Claim table",
+   "problem": "“expect to pay more, especially at the minimum” presents a historical association as a forecast and cites wording no longer in the current “What this means for you.” The table also gives “about 79% higher” without saying that this estimate is for blocks coming 10% slower.",
+   "fix": "Replace the claim and citation with: “In the years studied, fee rates were higher when blocks had been coming slowly”; “For blocks coming 10% slower, fees at the cheap end were about 79% higher.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The present-facing “If you usually pay” makes later evidence useful context: in 2025–26, the study found no clear response in the middle of the fee market. That result does not establish what happened at the cheap end.",
+   "fix": "For human approval, consider adding: “In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay,” and showed “no clear response to the pace of blocks.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

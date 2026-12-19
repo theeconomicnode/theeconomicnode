@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-small-shift",
+ "post_sha256": "519ccfefb9c7aa42992cb1d1e7eb077e260cc610efc0b54812433f1d278e0a4c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "d948b43cd2c9394835093bcd8e061b666d996102e0b055beeb385c15da6aa349",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0216,
+ "usage": {
+  "prompt_tokens": 21709,
+  "completion_tokens": 4300,
+  "total_tokens": 26009,
+  "prompt_tokens_details": {
+   "cached_tokens": 8099,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3101,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the finding is limited to the measured sample and the proxy is distinguished from a clock change.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The last Bitcoin block ... is dated slightly late, on average” presents a present-tense general rule. The positive 74-second estimate was for 235 tested periods from 2009 to 2026; the other half’s estimate was −48 seconds.",
+   "fix": "Say that across 235 tested two-week periods from December 2009 to November 2026, the last block was dated 74 seconds later than expected on average; in the other half, the figure was −48 seconds."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The mining reset” is not explained for a reader unfamiliar with Bitcoin’s mining rules.",
+   "fix": "Explain that about every two weeks Bitcoin resets how hard the mining work is."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A longer gap ... a shorter one ... or pool habits could each do it” follows a claim that the block was dated late. The gaps can raise the study’s measure without anyone changing a clock; the measure is not a measured clock change.",
+   "fix": "Say a longer gap into the last block or a shorter gap out of it can raise the estimate without anyone changing a clock, and that mining software or pool conventions could produce either."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

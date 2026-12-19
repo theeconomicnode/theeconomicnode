@@ -1,0 +1,65 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-faint-euro",
+ "post_sha256": "7941d7d35431f3b04459daa9f57551275b117473f3b44aaaa57a08dc4346bc93",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a0517770dbe3189a308cf5dfd6e6502dd832862b35dd18682cbad5ef2bc0e3f3",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0217,
+ "usage": {
+  "prompt_tokens": 24738,
+  "completion_tokens": 3744,
+  "total_tokens": 28482,
+  "prompt_tokens_details": {
+   "cached_tokens": 8099,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2892,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the post extends the finding beyond the currencies and amounts studied.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The euro is the only currency besides the dollar” presents a finding across currencies generally. The study tested five and could miss small patterns; it did not establish that no other currency has one.",
+   "fix": "Say: “Among the five currencies tested, only the euro besides the dollar showed a detectable pattern, and a faint one.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In Bitcoin amounts” and “about a thirteenth of the dollar’s level” omit the size limit. The comparison applies to amounts under $10,000, not all Bitcoin amounts.",
+   "fix": "Specify “amounts under $10,000, 2023 to November 2026.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A thirteenth of the dollar’s level” does not say what the levels measure: the extra share of amounts round in each currency beyond what chance would put there.",
+   "fix": "Say the euro’s extra share of round amounts was about a thirteenth of the dollar’s, beyond what chance would put there."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post presents the euro pattern without noting that it was a descriptive secondary result. A stricter measure put the recent euro inside the chance range in exploration and was not rerun on the full data.",
+   "fix": "For human approval, add that a stricter check on the 1-in-100 sample put the recent euro within what chance would produce and was not rerun on the full data."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
