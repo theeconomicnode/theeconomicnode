@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
+ "post_sha256": "83ded0ee3283e93a80e3f568f8dca66a461ad8a2a97986dad324d6e957b1560d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "48443f60949efb032ee7dc760c62574a503a5a1e97849ca890022b15a24cffc9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0381,
+ "usage": {
+  "prompt_tokens": 19090,
+  "completion_tokens": 3805,
+  "total_tokens": 22895,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3217,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Not ready for publication: the wording can misstate both the unit of the 94.7% finding and the population behind its caveat. The X version also includes images despite the text-only rule.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“94.7% of that change” can mean 94.7% of the bitcoin value. The study measures the share of identified change amounts, not their value.",
+   "fix": "Say the guessed change “went back to the same original kind of address 94.7% of the time.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“The 6 to 10% of such transactions with guessable change” refers back to transactions already described as having guessable change. The percentage is instead a share of all two-amount transactions paying only from old-format addresses.",
+   "fix": "Say: “The share rests on the 6 to 10% of two-amount transactions paying only from old-format addresses where a round amount identifies the change.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread does not explain why keeping the old address format is economically interesting.",
+   "fix": "Add: “In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later.” Explain coins as separately spendable pieces of bitcoin."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2",
+   "problem": "Both parts include image alt text, indicating attached images, but X posts are text only by house rule.",
+   "fix": "Remove the images from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart images themselves retain their source, units, full date ranges—including the partial years 2017 and 2026—and meaningful captions; only their alt text is supplied."
+ ],
+ "responses": {}
+}
