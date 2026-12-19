@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "hi",
+ "translation_sha256": "0a339bb6309e0c406c9c3ef9e1be312a31b2e3d745bf51422b5ab0e2583b7b95",
+ "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 40308,
+ "tokens_in": 8314,
+ "tokens_out": 1720,
+ "cost_usd": 0.0169,
+ "usage": {
+  "prompt_tokens": 8314,
+  "completion_tokens": 1720,
+  "total_tokens": 10034,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1479,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The wording of the main chart’s finding could lead readers to think that the amounts themselves became smaller.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“बिटकॉइन में गोल राशियों में गिरावट आई है” uses the unclear calque “गोल राशियाँ” for amounts that are round numbers when expressed in bitcoin. It can also be read as saying that the amounts themselves fell, rather than the charted measure for those amounts.",
+   "fix": "Replace the clause before “लेकिन” with “उसके मुख्य चार्ट में उन आउटपुट से जुड़े माप में गिरावट दिखती है जिनकी राशि बिटकॉइन में व्यक्त करने पर राउंड नंबर होती है,”."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 33 does not specify whether the charted measure is a count, a share, or another statistic, and the chart itself was not supplied."
+ ],
+ "responses": {}
+}
