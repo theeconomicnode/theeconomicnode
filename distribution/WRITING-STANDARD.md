@@ -80,18 +80,20 @@ Charts should be visually clear, attractive and easy to understand, including wh
 Every chart needs:
 
 - A clear title describing what is shown, in plain words, naming its subject.
-- Clear labels and units for axes, series and comparisons. No study shorthand ("confirmation", "the bar", "held out"): say it plainly.
+- Clear labels and units for axes, series and comparisons, with the unit in full at least once ("percentage points", not "points"), and every plotted group that looks different (colour, marker, shading) named. No study shorthand ("confirmation", "the bar", "held out", "main test"): say it plainly.
 - A time period and population or sample where these aren't already obvious.
 - A short caption explaining what the reader is looking at (the subtitle inside the image; the caption and alt text beside it). The caption travels beside the chart in the gallery, chartbook, embeds and videos, so write it as one standalone sentence even where it also appears in the article: name the subject, say what the reader is looking at, about 25 words, no method or test language.
 - A link or reference to the underlying study (the source line; the site adds the study's short link where it shows a chart).
 
-Keep text minimal. Avoid repeating the article's explanation, methodology or limitations: the article carries them. Prioritise visual clarity, accuracy and aesthetics. Nothing is cut off or overlaps. A title is never stronger than the finding.
+Keep text minimal. Avoid repeating the article's explanation, methodology or limitations: the article carries them. Uncertainty is normally drawn (a line or band, explained once in the note), not written into the labels. Prioritise visual clarity, accuracy and aesthetics. One typeface; nothing is cut off or overlaps. A title is never stronger than the finding.
+
+**Shared or page-only (founder, December 19, 2026).** A chart that shows a finding is shared: it can be embedded and appears on chart pages, cards, posts and videos. A chart that shows how a finding was checked (other ways of counting, other samples, an estimate split into parts, a result measured against a threshold set before the analysis) is page-only (study.json chart `"page_only": true`): it stays on the study page beside the paragraph that explains it and needs no standalone text. The key chart is the clearest shared chart.
 
 **Test:** can someone understand what the chart displays without reading the article?
 
 The chart's job is to make the evidence visible, not to reproduce the article.
 
-`tools/standalone_check.py` checks the mechanical parts: a title and subtitle, a source line, the subject named, no title that points at the article, no cut-off text, and short text (title up to 80 characters, subtitle up to 120, note up to 170). Studies dated from Dec 19, 2026 fail on it; published studies warn until their next version. Each study's `code/standalone.py` holds its charts' title, subtitle, note and plain labels, applied by `code/rebuild.py`, so the published images rebuild byte for byte.
+`tools/standalone_check.py` checks the mechanical parts: a title and subtitle, a source line, the subject named, no title that points at the article, no cut-off text, and short text (title up to 80 characters, subtitle up to 120, note up to 170). On every chart, page-only included, it also fails text set in another typeface or running past the chart's edges. On shared charts it warns on study shorthand anywhere in the chart ("the bar" fails), on more than two ranges written into labels, and on "points" without "percentage"; a page-only key chart fails. Studies dated from Dec 19, 2026 fail on it; published studies warn until their next version. Each study's `code/standalone.py` holds its charts' title, subtitle, note and plain labels, applied by `code/rebuild.py`, so the published images rebuild byte for byte.
 
 ## 4. Evidence and meaning survive simplification
 

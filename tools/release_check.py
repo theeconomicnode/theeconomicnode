@@ -770,6 +770,8 @@ def main(d):
     kerr = [m for ok, m in [(kf, 'no key_chart.file'), (not kf or os.path.isfile(os.path.join(d, 'outputs', kf)), f'outputs/{kf} missing'),
                             (not kf.startswith('latest/') and 'latest' not in kf.split('/')[:-1], 'must be a published chart, not a latest-data one'),
                             (kc.get('caption'), 'no caption (the principal finding, a sentence from the page)'),
+                            (not any(c.get('page_only') for c in meta.get('charts') or [] if c.get('file') == kf),
+                             'a page-only chart cannot be the key chart (WRITING-STANDARD.md 3b)'),
                             (40 <= len(kc.get('alt') or '') <= 1000, 'alt text must be 40 to 1,000 characters')] if not ok]
     out('FAIL' if kerr else 'PASS', 'key chart' + (': ' + '; '.join(kerr) if kerr else f': outputs/{kf}'))
     import corpus
