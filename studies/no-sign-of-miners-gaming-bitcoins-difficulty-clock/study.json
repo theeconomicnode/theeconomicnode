@@ -205,26 +205,27 @@
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
    "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
-   "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+   "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend.",
+   "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
    "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "Every era sits far below the 600 seconds that would matter.",
+   "caption": "In every era since 2009, the last Bitcoin block before a difficulty reset was dated on average far less than 600 seconds later than expected, the shift that would matter.",
    "alt": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds."
   }
  ],
  "key_chart": {
-  "file": "thresholds.svg",
-  "figure": "chart-thresholds",
-  "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
-  "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+  "file": "phase.svg",
+  "figure": "chart-phase",
+  "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
+  "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -407,6 +408,15 @@
    "why": "Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.",
    "affects_conclusion": false,
    "affects": "Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte."
+  },
+  {
+   "date": "2026-12-19",
+   "version": "1",
+   "type": "editorial",
+   "text": "The day-by-day chart is now the key chart, and the chart that measures both results against the effects that would matter stays on this page only. Two chart subtitles and captions say plainly what is measured (\"dated later than expected\", \"slower than the period trend\").",
+   "why": "Chart rule (WRITING-STANDARD.md 3b, December 19, 2026): the key chart is the clearest shared chart, and a chart that compares results with thresholds set before the analysis is not shared on its own.",
+   "affects_conclusion": false,
+   "affects": "Chart text, captions and which chart is shared only; no number, mark or finding changed."
   }
  ],
  "search_title": "Do Bitcoin miners game the difficulty adjustment?",

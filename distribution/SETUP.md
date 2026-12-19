@@ -477,7 +477,9 @@ The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub
 
 That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
 
-## 22. Substack: a copy of the weekly digest (10 minutes, once; approved December 16, 2026)
+## 22. Substack: each study posted and emailed on its own (10 minutes, once; approved December 16, 2026)
+
+**Current rule (founder, Dec 19, 2026: "per release on substack"):** every new study is posted to Substack on its own and emailed to Substack subscribers, up to 4 a week at release pace. Older studies (published before Dec 16) are backfilled silently, one a day, with no email. The Monday digest is Buttondown's one weekly email only and is not copied to Substack. The "One email a week" signup promise applies to the site and Buttondown signup, not Substack. Check opens and unsubscribes after about a month (about Jan 19, 2027). The paragraphs below describe the setup; where they say the digest is copied, this rule wins.
 
 Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
 
@@ -492,6 +494,12 @@ Earlier studies are posted too, one a day, oldest first, until Substack holds ev
 5. GitHub: **Settings → Secrets and variables → Actions → Variables**, twice: `SUBSTACK_PUBLICATION_URL` = your publication's address (for example `https://theeconomicnode.substack.com`), and `SUBSTACK_ENABLED` = `true`.
 
 That's all. The next Monday digest is copied to Substack after the email goes out; earlier digests are not back-posted.
+
+## 23. Release signing key: keep it in GitHub only (2 minutes, once; approved December 19, 2026)
+
+Security audit, December 19, 2026: the key that signs every study package was an unencrypted file any agent session could read. The founder moves it into a GitHub environment that only `main` can use, with a new key, so no session ever holds it again. Paste this into a terminal on the PC, signed in to the login where `gh` is set up (no sudo). It makes the environment `release-signing` (main only), makes a new Ed25519 key in memory, stores it as the secret `RELEASE_SIGNING_KEY`, destroys the local copy and starts the rotation run (`sign-release.yml` with `rotate`), which opens a pull request that an agent finishes (RUNBOOK.md, "Signed releases"). The same paste rotates the key again later.
+
+The paste is kept in the project files as `pc-pastes/pc-paste-release-signing-key.sh`; it stops without changing anything if `gh` is not signed in or the workflow is not on main yet.
 
 ## What happens afterwards
 

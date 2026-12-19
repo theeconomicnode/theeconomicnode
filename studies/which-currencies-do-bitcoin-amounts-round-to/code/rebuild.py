@@ -159,7 +159,7 @@ def strip_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
     bottom = T + len(rows) * RH
     for g in (-0.2, 0, 0.2, 0.4):
         s.append(f'<line x1="{x(g):.1f}" x2="{x(g):.1f}" y1="{T - z(8)}" y2="{bottom}" stroke="{th["grid"]}" stroke-opacity="{0.8 if g == 0 else 0.35}" stroke-width="1"/>')
-        s.append(f'<text x="{x(g):.1f}" y="{bottom + z(20)}" text-anchor="middle" {F} font-size="{z(14)}" fill="{th["muted"]}">{g:g}%</text>'.replace('-', '−'))
+        s.append(f'<text x="{x(g):.1f}" y="{bottom + z(20)}" text-anchor="middle" {F} font-size="{z(14)}" fill="{th["muted"]}">{f"{g:g}".replace("-", "−")}%</text>')   # the minus sign in the number only, never in the attribute names
     for i, (lab, v, nulls) in enumerate(rows):
         cy = T + i * RH + RH / 2
         s.append(f'<text x="{L - 12}" y="{cy + z(5):.1f}" text-anchor="end" {F} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{lab}</text>')
