@@ -19,6 +19,7 @@ build.py), and recommends only changes that help readers find research that alre
   - Questions no page answers: searches with impressions that match no published page. A reading list for the studies
     workstream's idea generation, under the challenge note like any idea; never a reason to write a generic article.
 Search demand never selects research or changes a finding (operating rules, section 8; PLAYBOOK.md section 13).
+search_demand.py adds the query-to-study map and the searches no study answers, with the weak-results check (see its docstring).
 
 It also gives the plain numbers (top searches with clicks, impressions, click rate and position) and an indexing
 section: the sitemap's status in Google and, for every page in our sitemap, whether Google has indexed it and why not
@@ -337,7 +338,7 @@ def section(rows, pages, prop):
     return '\n'.join(L) + '\n'
 
 
-def run(since, until, dist, env=os.environ, fetch=None, index=None):
+def run(since, until, dist, env=os.environ, fetch=None, index=None, state=None):
     """The report section, or a one-line note saying why there is none. Never raises."""
     if not configured(env):
         return ('## Search: pages that should link better\n\nNot set up: no Search Console access (tools/monitor/gsc.json is '
@@ -350,6 +351,11 @@ def run(since, until, dist, env=os.environ, fetch=None, index=None):
     if not os.path.isdir(dist):
         return '## Search: pages that should link better\n\nThe built site (dist/) is missing; run python3 build.py first.\n'
     text = section(rows, site_pages(dist), prop) + '\n' + top_searches(rows) + '\n'
+    try:
+        import search_demand
+        text += search_demand.run_section(rows, state=state, month=since[:7]) + '\n'
+    except Exception as e:
+        text += f'## Search demand\n\nCould not build the search-demand map: {type(e).__name__}: {e}\n\n'
     urls = sitemap_urls(dist)
     try:
         maps, inspected = index(prop, urls) if index else (sitemap_status(prop, tok), inspect(urls, prop, tok))
