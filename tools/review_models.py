@@ -11,7 +11,8 @@ repository, evals/reviewers/) scores at least as well as the current setup. The 
   python3 tools/review_models.py show     the routing and each job's prompt hash
   python3 tools/review_models.py check    CI: fails if a job's model, effort or prompt differs from its last passing eval
 
-Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md (the system
+Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md +
+distribution/WRITING-STANDARD.md (since Dec 19, 2026) (the system
 prompt review_posts.py sends); translations = tools/translate/brief-translation.md. The translation glossary is left
 out on purpose: it is reference data that translation runs extend daily, not reviewer instructions.
 """
@@ -19,7 +20,7 @@ import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, 'tools', 'review_models.json')
-PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md'],
+PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md'],
            'translations': ['tools/translate/brief-translation.md']}
 # Batch API USD per 1M tokens (input, output); synchronous calls cost about twice. Check openai.com/api/pricing
 # (developers.openai.com/api/docs/pricing, read Dec 17, 2026).

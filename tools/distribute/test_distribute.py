@@ -498,6 +498,35 @@ class PackageTests(unittest.TestCase):
                 package.main([sd])
 
 
+class ReviewRoundTests(unittest.TestCase):
+    """Founder, Dec 19, 2026: at most three outside-review rounds per post."""
+    def test_rounds_count_only_after_an_open_critical_and_cap_at_three(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'post.toml')
+            post = q.Post(path, {'id': 'x'})
+            post.dir = d
+
+            def version(text, rnd, critical):
+                open(path, 'w').write(text)
+                rec = {'post_sha256': 'old', 'round': rnd,
+                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'major'}], 'responses': {}}
+                json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+            version('a', 1, True)
+            self.assertEqual(q.review_round(post), 2)
+            version('b', 2, False)
+            self.assertEqual(q.review_round(post), 1)      # a clean review resets the count
+            version('c', 3, True)
+            self.assertEqual(q.review_round(post), 4)
+            with mock.patch.object(q, 'needs_review', return_value=True):
+                E, W = q.check_review(post)
+            self.assertTrue(any('REVIEW ROUND CAP' in w for w in W))
+            rec = json.load(open(os.path.join(d, 'review.json')))
+            rec['post_sha256'] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+            json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+            self.assertEqual(q.review_round(post), 3)      # the version that was reviewed keeps its round
+
+
 class MetricsTests(unittest.TestCase):
     def test_report_from_records(self):
         import metrics

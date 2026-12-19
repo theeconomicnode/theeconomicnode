@@ -26,6 +26,7 @@ import postqueue as q  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
 VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
+STANDARD = os.path.join(q.ROOT, 'distribution', 'WRITING-STANDARD.md')
 REVIEWED_KINDS = q.REVIEWED_KINDS
 OUT = [None]   # --out: write reviews to <dir>/<post id>/ (posts already on main), else into the post's folder
 
@@ -110,6 +111,9 @@ def system_prompt():
     s = open(BRIEF, encoding='utf-8').read()
     if os.path.isfile(VOICE):
         s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(VOICE, encoding='utf-8').read()
+    # Founder, Dec 19, 2026 (release-process audit item 2): the reviewer judges against the same standard the writers use.
+    if os.path.isfile(STANDARD):
+        s += '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(STANDARD, encoding='utf-8').read()
     return s
 
 
@@ -133,6 +137,10 @@ def todo(posts):
             continue
         _, rec = q.current_review(p)   # in the post's folder or in distribution/reviews
         if rec is not None and rec.get('brief_sha256') in (None, brief_sha()):
+            continue
+        if rec is None and q.review_round(p) > q.MAX_REVIEW_ROUNDS:
+            print(f'{p.id}: {q.MAX_REVIEW_ROUNDS} review rounds ended with an open critical finding; not reviewed again '
+                  '(hold the post or ask the coordinator)')
             continue
         out.append(p)
     return out
@@ -183,12 +191,13 @@ def reuse_review(p, brief_sha):
 
 
 def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
+    rnd = q.review_round(p)   # before the new record replaces the previous one
     findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                  'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                 for i, f in enumerate(out.get('findings') or [], 1)]
     rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
            'brief_sha256': brief_sha, 'source_sha256': source_sha(p), 'source_sent': source_sent, 'reviewed_with': shared,
-           'cost_usd': round(cost, 4),
+           'cost_usd': round(cost, 4), 'round': rnd,
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
     json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

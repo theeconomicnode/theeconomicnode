@@ -52,6 +52,9 @@ def system_prompt(job, root):
         v = os.path.join(root, 'distribution/VOICE.md')
         if os.path.isfile(v):
             s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(v, encoding='utf-8').read()
+        w = os.path.join(root, 'distribution/WRITING-STANDARD.md')
+        if os.path.isfile(w):   # as review_posts.system_prompt sends it (founder, Dec 19, 2026)
+            s += '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(w, encoding='utf-8').read()
         return s
     return (open(os.path.join(root, 'tools/translate/brief-translation.md'), encoding='utf-8').read()
             + '\n\n===== GLOSSARY =====\n' + open(os.path.join(root, 'translations/GLOSSARY.md'), encoding='utf-8').read())

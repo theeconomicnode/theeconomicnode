@@ -701,6 +701,40 @@ def current_review(post):
     return None, None
 
 
+# Founder, Dec 19, 2026 (release-process audit item 2): at most three outside-review rounds per post, as for translations.
+# A round is a review of a new version made after the previous version had an open critical finding. After the third,
+# the post is not reviewed again: the writer holds it (distribution/held/ with the reason) or asks the coordinator,
+# instead of looping against its send time. #6's thread took seven rounds on Dec 19, 2026.
+MAX_REVIEW_ROUNDS = 3
+
+
+def open_criticals(rec):
+    answered = (rec or {}).get('responses', {})
+    return [x for x in (rec or {}).get('findings', []) if x.get('severity') == 'critical' and x.get('id') not in answered]
+
+
+def latest_review(post):
+    """The newest review record of any version of the post, or None."""
+    recs = []
+    for f in review_files(post):
+        try:
+            recs.append(json.load(open(f, encoding='utf-8')))
+        except ValueError:
+            continue
+    return max(recs, key=lambda r: (r.get('round', 1), r.get('date', '')), default=None)
+
+
+def review_round(post):
+    """The round the post's current text would be reviewed in (1 for a first review or after a clean one)."""
+    import hashlib
+    prev = latest_review(post)
+    if prev is None:
+        return 1
+    if prev.get('post_sha256') == hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
+        return prev.get('round', 1)
+    return prev.get('round', 1) + 1 if open_criticals(prev) else 1
+
+
 def check_review(post):
     """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
     on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
@@ -713,6 +747,10 @@ def check_review(post):
         when = ('the nightly review covers it once it is within %d days of its slot' % REVIEW_WINDOW_DAYS
                 if not in_review_window(post) else 'the nightly review workflow reviews it')
         if review_files(post):
+            if review_round(post) > MAX_REVIEW_ROUNDS:
+                return [], [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
+                            'so this version is not reviewed again and is never sent; hold the post (distribution/held/, '
+                            'with the reason) or ask the coordinator (founder, Dec 19, 2026)']
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})
