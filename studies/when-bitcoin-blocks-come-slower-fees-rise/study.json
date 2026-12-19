@@ -173,27 +173,28 @@
   {
    "file": "scatter.svg",
    "figure": "chart-scatter",
-   "caption": "Faster blocks, cheaper fees",
-   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9."
+   "caption": "Slower blocks, higher fees",
+   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the median fee rate up; points slope up to the right: when blocks came slower the median fee rate rose."
   },
   {
    "file": "ends.svg",
    "figure": "chart-ends",
-   "caption": "The cheap end of the fee market moves most",
-   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%."
+   "caption": "The cheap end of the fee market rose most",
+   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals of how much higher the fee rate was when blocks came 10% slower: cheapest tenth +79% (46% to 104%), median +36% (21% to 46%), dearest tenth +16% (8% to 24%)."
   },
   {
    "file": "open.svg",
    "figure": "chart-open",
    "caption": "Fullness and concentration: neither question is settled",
-   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question."
+   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
+   "page_only": true
   }
  ],
  "key_chart": {
   "file": "scatter.svg",
   "figure": "chart-scatter",
   "caption": "Faster blocks, cheaper fees",
-  "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: when blocks came faster the median fee rate fell, and when they came slower it rose."
+  "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the median fee rate up; points slope up to the right: when blocks came slower the median fee rate rose."
  },
  "themes": {
   "question": "The economics of Bitcoin transactions",
@@ -400,6 +401,15 @@
    "why": "Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.",
    "affects_conclusion": false,
    "affects": "Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte."
+  },
+  {
+   "date": "2026-12-19",
+   "version": "1",
+   "type": "editorial",
+   "text": "Two fee charts now run in the same direction as the article: the scatter puts slower blocks on the right, and the three-point chart shows how much higher fees were when blocks came 10% slower (+79%, +36%, +16%, the figures the article gives) instead of the slope for 1% more blocks (−5.5, −2.9, −1.4). The chart of the two unsettled questions stays on this page only.",
+   "why": "Site audit (December 19, 2026): a reader had to flip the sign twice to match the charts to the text. Chart rule (WRITING-STANDARD.md 3b): a chart that shows how a finding was checked is not shared on its own.",
+   "affects_conclusion": false,
+   "affects": "Chart direction and labels only; the same estimates and intervals, re-expressed exactly (100 × (0.9^slope − 1)), as the article already states them."
   }
  ],
  "connections": [],

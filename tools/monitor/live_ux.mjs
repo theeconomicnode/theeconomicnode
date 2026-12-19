@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const [base = 'https://theeconomicnode.com', out = 'live-ux.md', shots = 'live-ux-shots'] = process.argv.slice(2);
 fs.mkdirSync(shots, { recursive: true });
-const PAGES = ['/', '/research/', '/research/?topic=monetary-structure', '/research/does-anyone-price-in-bitcoin/',
+const PAGES = ['/', '/research/', '/research/?topic=money', '/research/does-anyone-price-in-bitcoin/',
   '/research/small-bitcoin-coins-are-spent-more-often/', '/methods/', '/methods/notes/how-to-cite-our-research/', '/about/',
   '/contact/', '/subscribe/', '/support/', '/verify/',
   // Added in the Dec 16, 2026 audit: pages new that day, plus the newest study and the corrections page.

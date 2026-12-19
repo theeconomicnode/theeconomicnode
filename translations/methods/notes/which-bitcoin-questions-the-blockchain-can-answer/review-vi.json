@@ -1,0 +1,85 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "vi",
+ "translation_sha256": "ab45295953a0f36deca1951d36db352709e585f55fabf07b2912e818aeec1a52",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 44760,
+ "tokens_in": 10393,
+ "tokens_out": 4315,
+ "cost_usd": 0.032,
+ "usage": {
+  "prompt_tokens": 10393,
+  "completion_tokens": 4315,
+  "total_tokens": 14708,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3555,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title should tell readers to check a specific question, the description should state that the note explains how to apply the framework, and the sampling example should identify which coins were present at each quarter's start.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Câu hỏi về Bitcoin có trả lời được từ chuỗi khối không?” asks a general yes-or-no question instead of telling readers to check whether a particular question is answerable.",
+   "fix": "Kiểm tra xem một câu hỏi về Bitcoin có thể được trả lời dựa trên chuỗi khối hay không"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“cách chúng tôi dùng trước khi thiết kế nghiên cứu, và áp dụng cho mọi nhận định on-chain” leaves out what is used and does not clearly say that the note explains how to apply the framework to any on-chain claim.",
+   "fix": "Khung phân loại gồm bốn nhóm, cho biết hồ sơ công khai của Bitcoin có thể và không thể trả lời những câu hỏi nào, cách chúng tôi dùng khung này trước khi thiết kế một nghiên cứu, và cách áp dụng khung này cho bất kỳ nhận định nào dựa trên dữ liệu on-chain."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Câu hỏi về Bitcoin có trả lời được từ chuỗi khối không?” turns the instruction to check a particular question into a general yes-or-no question.",
+   "fix": "Kiểm tra xem một câu hỏi về Bitcoin có thể được trả lời dựa trên chuỗi khối hay không"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“khám phá với một mẫu 1%” does not clearly identify an exploratory analysis, and “đồng coin hiện có … vào đầu mỗi quý” can be read as referring to coins that exist today rather than the stock of coins present at the start of each quarter.",
+   "fix": "Nghiên cứu đó thực hiện phân tích thăm dò trên một mẫu 1%, rồi dựng lại toàn bộ chuỗi để đo tất cả các đồng coin từ 1.000 sats trở lên còn tồn tại vào đầu mỗi quý."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“Nhà xuất bản” can identify The Economic Node as a publishing house rather than simply the organization that published the note.",
+   "fix": "Đơn vị xuất bản"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 65,
+   "problem": "The bracketed title “Câu hỏi về Bitcoin có trả lời được từ chuỗi khối không?” repeats the shift from an instruction to a general yes-or-no question.",
+   "fix": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Kiểm tra xem một câu hỏi về Bitcoin có thể được trả lời dựa trên chuỗi khối hay không]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: round 3, the title follows the site's title convention within the vi length limit; an imperative would risk the limit.",
+  "F2": "rejected: round 3, 'cách chúng tôi dùng ... và áp dụng cho mọi nhận định on-chain' keeps both clauses; the limit leaves no room for more.",
+  "F3": "rejected: round 3, repeat of F1.",
+  "F4": "rejected: round 3, 'đồng coin hiện có ... vào đầu mỗi quý' states the coins present at each quarter start, and 'khám phá' renders 'explored'; no meaning error.",
+  "F5": "rejected: round 3, 'Nhà xuất bản' is the standard Vietnamese label for 'Publisher' in citation metadata.",
+  "F6": "rejected: round 3, repeat of F1/F3 for the bracketed title."
+ }
+}
