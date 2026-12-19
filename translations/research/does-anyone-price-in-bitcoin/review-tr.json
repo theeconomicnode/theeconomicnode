@@ -1,281 +1,150 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "tr",
- "translation_sha256": "d5ef084a688a9997c6f7503834a2158d5f41979281ed9853e52eb108a69b5827",
- "source_sha256": "63c7c5064a2f656def96db5688eb75285047fedcc5d2f90f7365682b4a84faef",
- "round": 3,
+ "translation_sha256": "62c7d0cbb58dd330c1ccc776d2dd1664f039f6e406c4deda924d3be093cf5b12",
+ "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 144607,
- "tokens_in": 40380,
- "tokens_out": 13792,
- "cost_usd": 0.1093,
+ "bytes_sent": 145721,
+ "tokens_in": 40694,
+ "tokens_out": 10196,
+ "cost_usd": 0.0917,
  "usage": {
-  "prompt_tokens": 40380,
-  "completion_tokens": 13792,
-  "total_tokens": 54172,
+  "prompt_tokens": 40694,
+  "completion_tokens": 10196,
+  "total_tokens": 50890,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 9756,
+   "reasoning_tokens": 8163,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The main publication blockers are ambiguities in the dollar-roundness test, one sensitivity check that no longer clearly refers to growth in the number of outputs, and missing percentage-point units. Several passages also need to distinguish an observed property of recorded amounts from an act of rounding.",
+ "verdict": "Only after the fixes below. Several passages change or obscure what was measured, how the dollar estimate was calculated, or what the evidence supports.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "In “dolar mı, bitcoin mi cinsinden,” the placement of “cinsinden” makes the first alternative read differently from the second. The question is which currency the amounts look round in.",
-   "fix": "Küçük bitcoin tutarları artık dolar cinsinden mi, bitcoin cinsinden mi yuvarlak görünüyor?"
+   "segment": 19,
+   "problem": "“Ölçek küçük sayıları büyütür” suggests that the scale increases the numerical values. The English says it stretches the display so that all three lines remain visible.",
+   "fix": "Ölçek, küçük değerlerin grafikte daha geniş bir alana yayılmasını sağlar; böylece üç çizgi de görünür kalır."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 13,
-   "problem": "“Yuvarlamadaki farkı” can be read as a difference in how someone rounded the amounts. The data show a difference in how often recorded amounts are round in the two currencies, not how that difference arose.",
-   "fix": "Veriler, tutarların iki para biriminde ne sıklıkta yuvarlak göründüğü arasındaki farkı gösterir, nedenini değil: tasarrufları, ödemeleri ve hesaplar arası aktarımları birbirinden ayıramaz."
+   "segment": 37,
+   "problem": "“İki kontrol bunları birbirinden ayırırdı” reads as a past counterfactual or a missed opportunity. The English describes what the checks would distinguish if applied; one was run and the other is still needed.",
+   "fix": "Bu iki kontrol, uygulandığında, söz konusu nedenleri birbirinden ayırır."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 39,
-   "problem": "The standalone heading “Dolar yuvarlaması en çok sakin günlerde görünür” can be read as referring to a dollar-rounding operation rather than to the observed roundness of output amounts.",
-   "fix": "Dolar cinsinden yuvarlak tutarlar en çok sakin günlerde görülür"
+   "segment": 63,
+   "problem": "“Hizmet gelenekleri” reads as service traditions rather than operating practices, and “borsa çekimleri ve ödemeleri” does not clearly distinguish withdrawals from payouts made by exchanges.",
+   "fix": "Hizmetlerdeki yerleşik uygulamalar, fiyatlamada hiçbir değişiklik olmadan iki payı da etkileyebilir: borsalardan yapılan çekimler, borsaların yaptığı ödemeler, cüzdanların varsayılan ayarları, ücret kesintisi ve coin seçimi."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 61,
-   "problem": "“Her iki payı da değiştirebilir” reads as saying that change can shift both shares together. The English says it could shift either share.",
-   "fix": "Para üstü çıktıları bitcoin sayımına girebilir, yuvarlak bir dolar tutarının yakınına ya da arka plan bandına düşebilir; dolayısıyla iki paydan herhangi birini değiştirebilir."
+   "segment": 70,
+   "problem": "“Sakin günlerdeki çıktıları sayar” says the second bar counts outputs. The bar shows a difference between shares, calculated using only calm days.",
+   "fix": "Her yılın ikinci çubuğundaki fark hesaplanırken yalnızca sakin günler hesaba katılır."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 63,
-   "problem": "“Hizmet gelenekleri” suggests traditions rather than service practices, and “borsa çekimleri ve ödemeleri” does not clearly distinguish payouts made by exchanges from payments in general.",
-   "fix": "Hizmet sağlayıcıların uygulamaları, fiyatlamada hiçbir değişiklik olmadan iki paydan herhangi birini etkileyebilir: borsalardan yapılan çekimler ve borsaların yaptığı ödemeler, cüzdan varsayılanları, ücret kesintisi ve coin seçimi."
+   "segment": 76,
+   "problem": "“Bitcoin'in bir hesap birimi olmasına karşı yönde işaret ediyordu” obscures the distinction between already being a unit of account and becoming one. The cited result pointed against the latter.",
+   "fix": "Bu da bitcoin’in bir hesap birimi hâline gelmekte olduğu görüşünün aleyhine bir işaretti."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 73,
-   "problem": "“Bitcoin yuvarlaması taşımadığı” does not clearly state the assumption: none of the excess outputs has an amount that is round in bitcoin. It can instead be read as an assumption about whether a rounding operation occurred.",
-   "fix": "Çıktı sayısının 2022 düzeyini aşan kısmındaki hiçbir tutarın bitcoin cinsinden yuvarlak olmadığı varsayılsa bile düşüş görülür: 2015–19'da %21,5'e karşılık 2022–26'da %8,7."
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Bir çıktı, orada şansla beklenen sayı çıkarıldıktan sonra ... yuvarlak sayılır” makes the aggregate chance subtraction sound like part of classifying an individual output. The subtraction is from the total count, not from individual outputs.",
+   "fix": "Önce, o günün kapanış fiyatına göre yuvarlak bir dolar tutarından (1, 2, 2,5 veya 5 doların 10ⁿ katı) en fazla %1 uzaklıkta olan çıktılar sayılır. Dolar cinsinden yuvarlak çıktıların net sayısını bulmak için bu sayıdan, rastlantı sonucu o aralıkta bulunması beklenen çıktı sayısı çıkarılır."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 76,
-   "problem": "“Bitcoin'in bir hesap birimi olmasına karşı yönde işaret ediyordu” loses the direction of change in “becoming a unit of account” and can sound like an objection to bitcoin serving as a unit of account.",
-   "fix": "Bu bulgu, bitcoin'in bir hesap birimi hâline gelmekte olduğu görüşünün aleyhine bir işaretti."
+   "segment": 122,
+   "problem": "“Bir bulguyu tekrarladığında, kapsamını sınırladığında” can mean that later evidence merely repeats the finding, and it limits “qualifies” to narrowing its scope. The English requires replication and allows other qualifications.",
+   "fix": "Durum ancak sonraki kanıtlar bulguyu yeniden ortaya koyduğunda, bulguya ilişkin bir koşul veya çekince getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 88,
-   "problem": "“1, 2, 2,5 ya da 5 × 10ⁿ dolar” leaves the power of ten attached to 5 alone, although the dollar grid uses all four coefficients at each power. “Bir çıktı ... sayı çıkarıldıktan sonra ... sayılır” also makes the chance subtraction sound like a rule applied to an individual output rather than to the aggregate count.",
-   "fix": "O günkü kapanış fiyatıyla (1; 2; 2,5 veya 5) × 10ⁿ dolar biçimindeki bir tutara en fazla %1 uzaklıkta olan çıktılar dolar cinsinden yuvarlak sayılır. Net sayı için bu bantlara rastlantıyla düşmesi beklenen çıktı sayısı toplamdan çıkarılır."
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Kalıcı üstünlüğü 2025'te kazanır” can imply that the lead is permanent. The surrounding definitions support a narrower reading: 2025 is the start of an uninterrupted lead in the years examined, not the first lead ever or a claim about future years.",
+   "fix": "İncelenen yıllarda doların kesintisiz biçimde önde kaldığı dönem, hem tüm günler birlikte alındığında hem de yalnızca sakin günler alındığında 2025'te başlar."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 111,
-   "problem": "In the technical definition, “1, 2, 2,5 veya 5 × 10ⁿ USD” leaves it unclear that the power of ten applies to all four coefficients, not only to 5.",
-   "fix": "Dolar cinsinden yuvarlak, günlük kapanış fiyatıyla (1; 2; 2,5 veya 5) × 10ⁿ USD biçimindeki bir tutarın ±%1'lik bandında olmak demektir; %3–5 uzaklıktaki bantlardan hesaplanan ve rastlantıyla beklenen pay çıkarılır."
+   "segment": 142,
+   "problem": "“Dolar düzeylerinin her birinin çevresinde ... bant içinde” can be read as requiring an output to fall within the band around every target. The test requires proximity to any one target.",
+   "fix": "0,50 $'dan itibaren, 1, 2, 2,5 veya 5 doların 10ⁿ katı olan değerlerden herhangi birinin çevresindeki, logaritmik ölçekte simetrik ±%1'lik bandın içinde olmak."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 122,
-   "problem": "“Kapsamını sınırladığında” limits status changes to evidence that narrows a finding's scope. “Qualifies” also covers evidence that warrants a condition or caveat without necessarily narrowing the population or scope.",
-   "fix": "Durum yalnızca sonraki kanıtlar bir bulguyu yeniden ürettiğinde, bulguya bir koşul veya çekince getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+   "segment": 149,
+   "problem": "“Yuvarlak bir rakamın %1'i içinde” can be read as a limit of 1% of the target value rather than a maximum distance of 1% from the target.",
+   "fix": "Dolar testi görelidir: tutar, yuvarlak bir değerden en fazla %1 uzakta olmalıdır. Test her büyüklükte aynı ölçüde katıdır."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 124,
-   "problem": "“1.000 sats'a kadar inildiğinde” can mean lowering the minimum eligible output amount. The 5.6% comes from counting exact multiples of 1,000 sats in the same set of outputs.",
-   "fix": "1.000 sats'ın tam katları da sayıldığında, aynı çıktıların %5,6'sı bitcoin cinsinden yuvarlaktı; yani bitcoin cinsinden yuvarlak tutarların payı bu daha ince düzeyde hâlâ önde."
+   "severity": "major",
+   "segment": 178,
+   "problem": "“Toplu biçimli ve basit işlemlerin karşılaştırması” names transactions as the objects compared. T4 compares small outputs in the two transaction classes.",
+   "fix": "Küçük çıktılar: toplu biçimli işlemlerdeki çıktılarla basit işlemlerdeki çıktıların karşılaştırması (sonuç bildirildi; geçti/kaldı değerlendirmesi yapılmadı)"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 131,
-   "problem": "“Büyük çıktıların bitcoin yuvarlaması” can be read as a process applied to large outputs. The interpretation concerns the fact that their amounts are round in bitcoin.",
-   "fix": "Büyük çıktıların bitcoin cinsinden yuvarlak olması saklama, borsa ve hazine hareketleriyle tutarlıdır; fiyatlamaya kanıt oluşturmaz. Veriler bu hareketleri birbirinden ayıramaz."
+   "segment": 243,
+   "problem": "“Kesişme yılı nokta tahminlerini kullanır; sakin gün yılı bootstrap durumunu kullanır” obscures the distinction between the two rules for assigning a year. One uses point estimates; the other uses the lead classification from the bootstrap.",
+   "fix": "Tüm günler birlikte alındığında kesişme yılı nokta tahminlerine göre, yalnızca sakin günler alındığında ise bootstrap ile belirlenen üstünlük durumuna göre saptanır."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“1, 2, 2,5 ya da 5 × 10ⁿ dolar düzeylerinin her birinin” suggests that the first three dollar levels are fixed and only 5 is scaled by powers of ten. That changes the set of amounts that qualify.",
-   "fix": "0,50 $ ve üzerindeki çıktılar için, (1; 2; 2,5 veya 5) × 10ⁿ dolar biçimindeki bir tutarın çevresindeki, logaritmik ölçekte simetrik ±%1'lik bant içinde olmak."
+   "severity": "major",
+   "segment": 261,
+   "problem": "“Sabit değerli CoinJoin çıktıları” can imply a stable market value. “Fixed-denomination” refers to outputs in standard bitcoin denominations.",
+   "fix": "Bitcoin cinsinden belirli standart tutarlara sahip CoinJoin çıktıları büyük olasılıkla çoğunlukla toplu biçimli ve diğer işlem türlerinde bulunur; ancak bazıları basit işlemlerde de yer alabilir."
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 149,
-   "problem": "“Yuvarlak bir rakamın %1'i içinde” can mean within the first one percent of the amount itself. The criterion is a distance of at most 1% from a round dollar amount.",
-   "fix": "Dolar testi görelidir: yuvarlak bir dolar tutarından en fazla %1 sapmaya izin verir ve her tutar büyüklüğünde aynı derecede katıdır."
+   "segment": 266,
+   "problem": "“Tutarı belirli bir dolar miktarı olarak girilerek yapılmış” adds a specific input mechanism: that someone entered the amount in dollars. The English says only that the output may reflect an exchange withdrawal of a set dollar sum.",
+   "fix": "Bu, bu sayfadaki bir uyarıyı destekler: bir çıktı bir ödeme değildir ve dolar cinsinden yuvarlak küçük bir tutar, bir fiyatı değil, belirli bir dolar tutarına karşılık gelen bir borsa çekimini yansıtıyor olabilir."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 151,
-   "problem": "“Sats cinsinden cüzdanlar” attaches the denomination to the wallets themselves without making clear that sats are the unit the wallets use for amounts.",
-   "fix": "Tutarları sats cinsinden ifade eden cüzdanlar çoğu zaman 5.000 ya da 21.000 sats gibi tutarlar kullanır; bunlar yalnızca 1.000 sats düzeyinde sayılır."
+   "segment": 334,
+   "problem": "“Karşıt bir güvenilirlik incelemesi” suggests a review that took an opposing position. “Adversarial” describes how the review was conducted: it challenged the public claims to test their credibility.",
+   "fix": "iddiaları sorgulayarak güvenilirliklerini sınayan bir inceleme"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 152,
-   "problem": "“Tekdüze şans düzeltmesi” can be read as a uniform correction, although the deductions differ. It is the chance model that is uniform. The deductions are from the shares, not relative percentage reductions.",
-   "fix": "Protokolde sats için kullanılan, tekdüze rastlantı varsayımına dayalı düzeltme (10.000 sats düzeyindeki paydan 0,01 yüzde puan, 1.000 sats düzeyindeki paydan 0,1 yüzde puan çıkarmak) hiçbir sonucu tersine çevirmez, ancak 2026'da 1.000 sats düzeyindeki bitcoin payının dolar payına üstünlüğünü 0,03 yüzde puana indirir."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 155,
-   "problem": "“0,1 puan” drops the percentage-point unit. Also, “1,933 kat geniştir” can be read as an increase over the near-band width rather than as the ratio of the two widths.",
-   "fix": "Ölçebildiğimiz bir örnek: logaritmik ölçekte şans bantlarının genişliği, yakın bandın genişliğinin tam 2 katı değil, 1,933 katıdır. Tam oranı kullanmak her yılın dolar payını yaklaşık 0,1 yüzde puan düşürür (2025: %3,94'ten %3,82'ye) ve hiçbir testi ya da sıralamayı değiştirmez."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 156,
-   "problem": "“Sakin gün aralıkları” can mean stretches of calm days. The English refers to statistical intervals calculated by resampling days, and it is those intervals that exclude the listed sources of error.",
-   "fix": "Sakin gün analizindeki istatistiksel aralıklar, günler yeniden örneklenerek hesaplanır. Bu aralıklar fiyat kaynağı, zamanlama ya da belirtim hatasını kapsamaz."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“Doğrulama protokolü ve değişikliği ... zaman damgası vuruldu” leaves the documents grammatically unattached to the timestamping action. Both documents received timestamps on Bitcoin before the second scan's outputs were opened.",
-   "fix": "Doğrulama protokolüne ve protokol değişikliğine, ikinci taramanın çıktıları açılmadan önce, Bitcoin üzerinde sırasıyla 979.441 (9 Aralık 2026, 15:59 UTC) ve 979.463 (19:38 UTC) numaralı bloklarda zaman damgası vuruldu."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“Toplu biçimli ve basit işlemlerin karşılaştırması” makes the transactions the units being compared. T4 compares small outputs in the two transaction shapes.",
-   "fix": "Toplu biçimli işlemlerdeki ve basit işlemlerdeki küçük çıktıların karşılaştırması (sonuç bildirilir; geçti/kaldı değerlendirmesi yapılmaz)"
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 194,
-   "problem": "“Bitcoin yaklaşık 28 puan önde” does not state that the lead is a difference in shares measured in percentage points.",
-   "fix": "2014'te bitcoin yaklaşık 28 yüzde puan önde olduğundan bu yıl kesişme yılını etkileyemez"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 199,
-   "problem": "“Puan” does not identify the unit of the interval endpoints. They are percentage points because the interval is for the difference between two shares.",
-   "fix": "%95 aralık, dolar payı eksi bitcoin payı (yüzde puan)"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 242,
-   "problem": "“Tam sakin ve çok sakin tabloları” makes “tam” appear to modify how calm the days are. The English says that the complete tables for both day categories are released.",
-   "fix": "Sakin ve çok sakin günlere ilişkin tabloların tamamı, dört fiyat aralığı bandı da dahil olmak üzere, çalışmayla birlikte yayımlanır."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 243,
-   "problem": "“Sakin gün yılı bootstrap durumunu kullanır” does not identify the year being dated as the crossover year. “Kesişmenin düşebileceği” also obscures which years could qualify as that year.",
-   "fix": "Tüm günler birlikte alındığında kesişme yılı nokta tahminlerine göre, yalnızca sakin günler alındığında ise bootstrap sonucundaki üstünlük durumuna göre belirlenir. Sakin günlerde nokta tahminlerine dayalı kural da 2025'i verir. […] Bu durum, 2014 ve sonrasında kesişme yılı olabilecek hiçbir yılı etkilemez."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 256,
-   "problem": "“Sayıca bu sınırı aşan her çıktı, bitcoin yuvarlaması taşımıyormuş gibi” obscures the construction of the sensitivity check: the cap applies to the aggregate number of outputs, and every excess output is treated as not round in bitcoin.",
-   "fix": "2022–26'da basit işlemlerdeki küçük çıktıların sayısı 2022 düzeyiyle sınırlandırılır (yılda 60,0 milyon; 2026 için 343 güne göre orantılanır). Sayı bu sınırı aştığında, sınırın üzerindeki çıktıların hiçbirinin tutarı bitcoin cinsinden yuvarlak sayılmaz."
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 259,
-   "problem": "“Küçük çıktılardaki tüm büyüme” can refer to growth in the size of the outputs. The assumption concerns every additional output above the 2022 count, not an increase in the amount of any output.",
-   "fix": "Token satırı, küçük çıktı sayısında 2022 düzeyinin üzerindeki artışı oluşturan çıktıların hiçbirinin bitcoin cinsinden yuvarlak olmadığını varsayar."
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 267,
-   "problem": "“2025 ve şimdiye kadar 2026'da” muddles the time qualifier. The result covers 2025 and only the portion of 2026 observed in the study.",
-   "fix": "Basit işlemlerdeki küçük çıktılar arasında, dolar cinsinden yuvarlak tutarların net payı, 2025'te ve 2026'nın incelenen bölümünde, hem tüm günler birlikte alındığında hem de yalnızca sakin günler alındığında 10.000 sats payının üzerindedir, ancak 1.000 sats payının üzerinde değildir."
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 276,
-   "problem": "“Doğrulama protokolü ve değişikliği ... zaman damgası vuruldu” is ungrammatical and does not clearly identify the two documents as what was timestamped.",
-   "fix": "Doğrulama protokolüne ve protokol değişikliğine Bitcoin üzerinde zaman damgası vurulması"
-  },
-  {
-   "id": "F29",
-   "severity": "major",
    "segment": 338,
-   "problem": "“Yuvarlak-dolar stablecoin makalesi” can sound like a paper about a type of stablecoin, rather than about round-dollar amounts. “Eksiksiz bir derleme iddia etme” also obscures the disclosure rule against claiming complete coverage of the literature.",
-   "fix": "Replace “yuvarlak-dolar stablecoin makalesi” with “stablecoin tutarlarının dolar cinsinden yuvarlaklığına ilişkin makale” and “asla eksiksiz bir derleme iddia etme” with “literatürün eksiksiz tarandığını asla ileri sürme”."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 346,
-   "problem": "“Taşıdığı nitelendirmeler” suggests descriptions or characterizations. The revision log says the qualifications limiting the original claim were retained in the summary and the article.",
-   "fix": "Önceki cümlenin içerdiği koşullar ve sınırlamalar “30 saniyede” bölümünde ve makalede korunuyor."
+   "problem": "“Yuvarlak-dolar stablecoin makalesi” makes it unclear whether “round-dollar” describes the stablecoin or the amounts studied in the paper.",
+   "fix": "Dolar cinsinden yuvarlak tutarları ele alan ve tam metnini okuyamadığımız stablecoin makalesi (Applied Economics Letters, 2026) kaynak listesinden çıkarıldı; bu makaleyle yapılan karşılaştırma da kaldırıldı."
   }
  ],
  "could_not_verify": [
-  "The supplied text does not establish which navigation captions are formal titles of other pages, or whether “outputs” and “reviews” are literal directory names rather than descriptive labels.",
-  "In segment 128, a literal reading of “first lead in 2025” conflicts with the stated 2020–22 calm-day lead. The surrounding dating rule supports the Turkish reading of 2025 as the start of the lasting lead.",
-  "The exact role or task labels behind the compressed English “challenger and edit” in segment 290 are not given."
+  "Segment 128: The English says “first lead in 2025” but also reports earlier calm-day leads. The proposed wording follows the sustained-lead rule defined elsewhere on the page; whether the authors intended that reading in this segment needs confirmation."
  ],
- "responses": {
-  "F1": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F2": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F3": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F4": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F5": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F6": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F7": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F8": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F9": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F10": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F11": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F12": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F13": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F14": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F15": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F16": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F17": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F18": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F19": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F20": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F21": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F22": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F23": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F24": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F25": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F26": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F27": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F28": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F29": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed",
-  "F30": "rejected: round 3, no clear factual/number error; the Turkish tracks the English wording and glossary (the ×10ⁿ and percent notation mirror the English), and the proposed rewording is nuance that cannot be re-reviewed"
- }
+ "responses": {}
 }

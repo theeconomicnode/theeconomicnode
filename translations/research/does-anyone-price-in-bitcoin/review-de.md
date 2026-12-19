@@ -1,58 +1,68 @@
 # Translation review: /de/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `bf008118d571f04724991e30147c04cb73302135bbc2025f5b511fcf88ae1404`; 38765 tokens in, 9796 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `517ab342f6245800a381daa74ed20225ea3e5a9bd4b37503abb3e29c58bbc627`; 39069 tokens in, 9287 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The German text changes or obscures several material points: which Bitcoin rounding measures the summary refers to, which outputs are used in the dollar chance correction, what the protocol’s outcome class requires, and when the price-file hash was recorded.
+Only after the fixes below. The German needs to preserve which rounding measures are compared, distinguish observed shares from explanations, and state the scope of the protocol and review disclosures accurately.
 
 ## Findings
 
-- **F1** (critical, segment 8): “Nach dem Hauptmaß” turns the plural “bitcoin’s main round units” into a single primary measure. This changes the scope of the headline finding.  
-  Proposed fix: <b>Kleine Beträge, die im Bitcoin-Netzwerk erfasst sind, sind heute häufiger in Dollar rund als nach den wichtigsten Bitcoin-Rundungsrastern, vor allem weil in Bitcoin runde Beträge deutlich seltener geworden sind.</b>
-- **F2** (major, segment 25): “Bei kleinen sind eher Dollarbeträge rund” can be read as a finding about amounts already denominated in dollars. The English compares how the same small outputs fare under the two rounding measures.  
-  Proposed fix: Große Outputs sind häufiger in Bitcoin rund; bei kleinen Outputs liegt eher das Dollar-Maß vorn
-- **F3** (major, segment 33): “Runde Beträge in Dollar [übertreffen] das wichtigste Maß … zahlenmäßig” compares a group of amounts with a measure, rather than comparing the shares that meet the two criteria.  
-  Proposed fix: Die Belege legen nahe, dass in Bitcoin runde Beträge unter kleinen On-Chain-Outputs selten geworden sind und dass der Anteil der in Dollar runden Beträge inzwischen über dem Anteil nach dem wichtigsten Bitcoin-Rundungsmaß liegt.
-- **F4** (major, segment 34): “Die beiden Maße könnten … verändern” leaves the verb without an object or reflexive pronoun. The English says the measures themselves could be shifting for mechanical rather than behavioral reasons.  
-  Proposed fix: Die beiden Maße könnten sich jedoch aus mechanischen Gründen verändern und nicht aufgrund eines veränderten Verhaltens. Zwei Mechanismen sind dabei am wichtigsten.
-- **F5** (major, segment 58): “Dann womit sie ausgeben” leaves the spending stage incomplete in German. The English says people use the money to pay for things.  
-  Proposed fix: Geld entwickelt sich in Stufen: Zuerst sparen Menschen darin, dann bezahlen sie damit, und erst danach geben sie Preise darin an.
-- **F6** (major, segment 77): “Über dem Anteil des wichtigsten Maßes” makes the share sound like a property of the measure. The comparison is with the share of the same small outputs that meet the main Bitcoin rounding criterion.  
-  Proposed fix: <b>Jetzt:</b> Wir können sagen, dass bei kleinen On-Chain-Outputs der zufallsbereinigte Anteil der in Dollar runden Beträge über dem Anteil der nach dem wichtigsten Bitcoin-Rundungsmaß runden Beträge liegt.
-- **F7** (critical, segment 88): “Von der Gesamtzahl” introduces an unspecified total and can mean all eligible outputs. The expected chance count is subtracted from the count inside the ±1% band, not from the total number of outputs.  
-  Proposed fix: Für die Dollar-Rundung zählen wir die Outputs, deren Dollarwert zum Schlusskurs des jeweiligen Tages höchstens 1 % von einer runden Dollarzahl (1, 2, 2,5 oder 5 × 10ⁿ Dollar) abweicht. Von dieser Zahl ziehen wir die Anzahl der Outputs ab, die in diesem Band zufällig zu erwarten sind.
-- **F8** (critical, segment 119): “Wenn sich der Dollar-Vorsprung im Hauptvergleich … bestätigt” replaces the main crossover with a dollar lead. The outcome criterion concerns the change in which measure leads, not just the existence of a lead.  
-  Proposed fix: Die Ergebnistabelle des Protokolls verwendet diese Einstufung, wenn sich der Wechsel zum Dollar-Vorsprung im Hauptvergleich und der Rückgang bestätigen, nicht aber der Dollar-Vorsprung beim feineren Bitcoin-Maß.
-- **F9** (major, segment 129): “Vorhersagen haben sich bestätigt, enger” leaves it unclear what “enger” qualifies. The English limits the form in which the predictions held, separately from naming the protocol class.  
+- **F1** (critical, segment 8): “Nach dem Hauptmaß für runde Bitcoin-Beträge” replaces the English plural “bitcoin’s main round units” with a single named-in-effect measure, narrowing the headline comparison.  
+  Proposed fix: <b>Kleine im Bitcoin-Netzwerk erfasste Beträge sind heute häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten, vor allem weil runde Bitcoin-Beträge deutlich seltener geworden sind.</b>
+- **F2** (major, segment 25): “Bei kleinen sind eher Dollarbeträge rund” can suggest a separate group of dollar-denominated amounts. The comparison is between two ways of assessing the same Bitcoin outputs.  
+  Proposed fix: Große Outputs sind häufiger in Bitcoin rund; kleine sind eher in Dollar rund
+- **F3** (major, segment 33): “Runde Beträge in Dollar [übertreffen] das wichtigste Maß … zahlenmäßig” compares a count of amounts with a measure, rather than with the amounts that meet that measure.  
+  Proposed fix: Die Belege legen nahe, dass bei kleinen On-Chain-Outputs in Bitcoin runde Beträge selten geworden sind und dass inzwischen mehr Beträge in Dollar rund sind, als nach dem Hauptmaß in Bitcoin als rund gelten.
+- **F4** (major, segment 34): “Die beiden Maße könnten … verändern” leaves the verb without an object and obscures the counterargument: the measures themselves could be shifting for mechanical rather than behavioral reasons.  
+  Proposed fix: Die beiden Maße könnten sich aber aus mechanischen Gründen verändern, ohne dass sich das Verhalten ändert. Zwei Mechanismen sind dabei besonders wichtig.
+- **F5** (critical, segment 39): “Am deutlichsten erkennbar” frames the chart result as better detection. The heading describes the observed pattern; the study cannot separate better detection from differences in activity.  
+  Proposed fix: An ruhigen Tagen ist der Anteil der in Dollar runden Beträge am höchsten
+- **F6** (major, segment 61): “Outputs, keine Zahlungen” can be read as saying that the outputs exclude payments. The distinction is about the unit counted, not the exclusion of outputs that represent payments.  
+  Proposed fix: <b>Wir zählen Outputs, nicht Zahlungen.</b>
+- **F7** (major, segment 76): “Mit immer feinerer Genauigkeit geschrieben” can imply greater accuracy. The cited result concerns the increasing numerical granularity of the recorded amounts.  
+  Proposed fix: zeigte, dass Bitcoin-Beträge mit immer feineren Abstufungen angegeben wurden
+- **F8** (major, segment 77): “Über dem Anteil des wichtigsten Maßes” attributes a share to the measure itself instead of to the outputs meeting it.  
+  Proposed fix: Wir können sagen, dass bei kleinen Outputs auf der Chain der zufallsbereinigte Anteil der in Dollar runden Beträge höher ist als der Anteil, der nach dem Hauptmaß in Bitcoin als rund gilt.
+- **F9** (critical, segment 88): “Von der Gesamtzahl” can make the chance correction sound as if it is subtracted from all eligible outputs. The subtraction applies to the count within the rounding band.  
+  Proposed fix: Gezählt werden Outputs, deren Dollarwert zum Schlusskurs des Tages höchstens 1 % von einer runden Dollarzahl (1, 2, 2,5 oder 5 × 10ⁿ Dollar) abweicht. Von dieser Anzahl wird abgezogen, wie viele Outputs in diesem Band durch Zufall zu erwarten sind.
+- **F10** (critical, segment 111): “Ergebnisdateien” limits the disclosure about when the predictions were frozen and timestamped to files. The English refers to the second scan’s outputs without specifying their format.  
+  Proposed fix: bevor die Ausgaben des zweiten Scans geöffnet wurden
+- **F11** (critical, segment 113): “Ergebnisdateien” narrows the timing disclosure from the second scan’s outputs to result files.  
+  Proposed fix: bevor die Ausgaben des zweiten Scans geöffnet wurden
+- **F12** (critical, segment 115): “Ergebnisdateien” adds a file-format restriction to the disclosure about what had not been opened when the predictions were timestamped.  
+  Proposed fix: bevor die Ausgaben des zweiten Scans geöffnet wurden
+- **F13** (critical, segment 119): “Der Dollar-Vorsprung im Hauptvergleich” reduces the protocol’s “main crossover” to a lead. The condition is that dollars overtake Bitcoin in the main comparison, not simply that the dollar measure is ahead.  
+  Proposed fix: Die Ergebnistabelle des Protokolls vergibt diese Bezeichnung, wenn sich im Hauptvergleich bestätigt, dass Dollar Bitcoin überholen, und sich der Rückgang bestätigt, nicht aber das Überholen beim feineren Bitcoin-Maß.
+- **F14** (critical, segment 129): “Vorhersagen haben sich bestätigt, enger” leaves “enger” as a detached label rather than making clear that the predictions held only in a narrower form.  
   Proposed fix: Forschungsergebnis: Die Vorhersagen haben sich in engerer Form bestätigt (die Klasse &quot;bestätigt, enger&quot; des Protokolls; eine vorab festgelegte Prüfung an bereits untersuchten Daten).
-- **F10** (critical, segment 131): “Dass die Beträge großer Outputs in Bitcoin rund sind” reads as a general claim that large outputs have round amounts. The English interprets the rounding observed among large outputs, without saying they are generally round.  
-  Proposed fix: Der Umstand, dass ein Teil der großen Outputs in Bitcoin runde Beträge aufweist, ist mit Verwahr-, Börsen- und Treasury-Bewegungen vereinbar, aber kein Beleg dafür, in welcher Währung Preise festgelegt werden. Die Daten können diese Arten von Bewegungen nicht voneinander unterscheiden.
-- **F11** (critical, segment 164): “Am 9. Dezember in unserem Entscheidungsprotokoll und im Laufprotokoll festgehalten” makes December 9 apply to both log entries. The English dates only the entry in the decision log.  
-  Proposed fix: Vor T1 wurde geprüft, ob die Preisdatei mit der des ersten Scans byteidentisch war: Beide Scans verwendeten dieselbe Datei mit dem SHA-256-Hash <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>. Der Hash wurde am 9. Dezember im Entscheidungsprotokoll festgehalten und ist auch im Laufprotokoll vermerkt.
-- **F12** (major, segment 194): “Wenn mehr als ein Drittel der Jahre außerhalb von 0,8–1,25 läge” does not say what is compared with the interval. The criterion applies to the ratio of the calm-day Bitcoin share to the all-days Bitcoin share in each year, not to the years themselves.  
-  Proposed fix: Die Änderung sieht einen Warnhinweis zur Zusammensetzung vor, wenn das Verhältnis des Bitcoin-Anteils an ruhigen Tagen zum Bitcoin-Anteil über alle Tage in mehr als einem Drittel der Jahre außerhalb des Bereichs von 0,8 bis 1,25 liegt. Das Verhältnis liegt in keinem Jahr außerhalb dieses Bereichs.
-- **F13** (major, segment 243): “Das betrifft kein Jahr ab 2014” can mean that the sparse trading and single-trade days do not occur in any relevant year. The English says they do not affect any year that could be the crossover year.  
-  Proposed fix: Das hat keinen Einfluss auf die Auswertung eines Jahres ab 2014, das als Jahr des Überholens infrage kommt.
-- **F14** (major, segment 261): “Prüfung auf technische Artefakte” describes a search for spurious technical effects. The review described in English examined the technical research artefacts, going through the analysis outputs line by line.  
-  Proposed fix: Bei einer Prüfung der technischen Analyseunterlagen wurden die Analyseergebnisse Zeile für Zeile durchgesehen,
-- **F15** (critical, segment 264): “Bis zur letzten Satoshi-Stelle ausgeschrieben” suggests a display convention, such as printing all digits, rather than an amount that uses the full precision of a single satoshi. The 40%, 70% and 60.1% figures refer to precision, not formatting.  
-  Proposed fix: Der Anteil der Outputs, deren Beträge die volle Genauigkeit bis auf einen einzelnen satoshi ausschöpften, stieg von etwa 40 % im Jahr 2012 auf über 70 % in den letzten Jahren (60,1 % über alle Jahre).
-- **F16** (critical, segment 264): “Ganze Bitcoin-Beträge sanken” says the amounts fell. The figures refer to a drop in the share of outputs whose amounts were whole numbers of BTC.  
-  Proposed fix: Der Anteil der Outputs mit ganzzahligen Bitcoin-Beträgen sank von etwa 10 % im Jahr 2012 auf etwa 0,6 % ab 2019.
-- **F17** (major, segment 284): “Prüfung auf technische Artefakte” labels this audit step as a check for artefacts rather than a review of the technical analysis materials, as described in segment 261.  
-  Proposed fix: Prüfung der technischen Analyseunterlagen
-- **F18** (major, segment 298): “Ergebnisdateien” replaces “outputs,” the name the English uses for the location of the generated tables and charts. The location name should remain recognizable.  
-  Proposed fix: das Neuaufbauskript, das die eingefrorenen Tests anhand der Tagestabelle erneut ausführt und alle Tabellen und Diagramme unter <a href="/research/does-anyone-price-in-bitcoin/materials/#outputs">outputs</a> neu erzeugt.
-- **F19** (major, segment 322): “Auf Lesbarkeit und offene Links” can mean that the founder checked for unresolved links. The English refers to reviewing readability and whether the linked material could be opened.  
-  Proposed fix: <span class="muted">Grund: Der Gründer prüfte die veröffentlichte Seite auf Lesbarkeit und darauf, ob sich die verlinkten Inhalte öffnen ließen.</span>
-- **F20** (major, segment 334): “Gutachter-Audit R1, R7” can read as an audit performed by a referee. The English describes a review conducted by the project’s own AI agents in the style of a referee, not a review conducted by a referee.  
-  Proposed fix: <span class="muted">Grund: Genauigkeit und Offenlegung: Glaubwürdigkeits-Audit H3, M2, M4 und KI-Prüfung im Gutachterstil R1, R7 (13. Dezember 2026), vom Gründer freigegeben.</span>
-- **F21** (major, segment 338): “Dessen Artikeltext” cannot grammatically refer to “die Arbeit,” leaving it unclear what the authors could not read. The disclosure concerns the full text of the stablecoin paper, not the journal.  
-  Proposed fix: Die Arbeit zu runden Dollarbeträgen bei Stablecoins (Applied Economics Letters, 2026), deren Volltext wir nicht lesen konnten, wurde aus den Quellen entfernt, und der Vergleich mit dieser Arbeit entfiel.
+- **F15** (critical, segment 131): “Dass die Beträge großer Outputs in Bitcoin rund sind” reads as a claim about large outputs as a class. The English refers to the rounding observed among large outputs, not to all their amounts being round.  
+  Proposed fix: Die bei großen Outputs beobachteten runden Bitcoin-Beträge sind mit Verwahr-, Börsen- und Treasury-Bewegungen vereinbar, aber kein Beleg für Preisfestsetzung. Die Daten können diese Vorgänge nicht voneinander unterscheiden.
+- **F16** (major, segment 140): “Zugeordnet nach Blockzeit” can be read as a match based on the interval between blocks. The daily price is matched using the time recorded for each block.  
+  Proposed fix: zugeordnet anhand des Zeitstempels des jeweiligen Blocks
+- **F17** (critical, segment 152): “Vorsprung der Beträge bei 1.000 sats” can refer to amounts of exactly 1,000 sats. The 0.03-percentage-point lead applies to the share of all exact multiples of 1,000 sats under the adjustment.  
+  Proposed fix: ändert keines der Ergebnisse, verringert aber 2026 den Vorsprung des Anteils der exakten Vielfachen von 1.000 sats gegenüber dem Dollaranteil auf 0,03 Prozentpunkte.
+- **F18** (critical, segment 164): “Ergebnisdateien” restricts the timestamping disclosure to result files, whereas the source refers to the second scan’s outputs generally.  
+  Proposed fix: bevor die Ausgaben des zweiten Scans geöffnet wurden
+- **F19** (major, segment 194): “Wenn mehr als ein Drittel der Jahre außerhalb … läge. Bei keinem ist das der Fall” does not make clear what falls outside the range. “Bei keinem” can be read as saying that no flag triggered, rather than that no year’s ratio was outside the range.  
+  Proposed fix: Die in der Änderung vorgesehene Warnmarkierung zur Zusammensetzung würde gesetzt, wenn das Verhältnis in mehr als einem Drittel der Jahre außerhalb des Bereichs von 0,8–1,25 läge. Das Verhältnis liegt in keinem Jahr außerhalb dieses Bereichs.
+- **F20** (major, segment 243): “Im Code verbindlich festgelegt und gesondert protokolliert” obscures the distinction between committing the code and logging the choice. “Verbindlich” and “gesondert” also add claims about the status of the decision and the logging procedure.  
+  Proposed fix: Diese Wahl wurde vor dem Lauf in einem Code-Commit festgehalten und protokolliert, steht aber nicht im eingefrorenen Text.
+- **F21** (major, segment 261): “Prüfung auf technische Artefakte” describes a search for technical distortions. The source describes a review of the technical artefacts, specifically a line-by-line review of the scan outputs.  
+  Proposed fix: Bei einer Prüfung der technischen Artefakte wurden die Analyseergebnisse Zeile für Zeile durchgesehen, und anschließend prüfte ein separates KI-Red-Team den Seitenentwurf anhand des Protokolls, des Codes und der Analyseergebnisse.
+- **F22** (major, segment 264): “Bis zur letzten Satoshi-Stelle ausgeschrieben” can suggest that the display merely printed all decimal places. “Ganze Bitcoin-Beträge sanken” also makes the amounts themselves, rather than their share of outputs, the thing that declined.  
+  Proposed fix: Der Anteil der Beträge mit einer Abstufung bis auf einen satoshi stieg von etwa 40 % im Jahr 2012 auf über 70 % in den letzten Jahren (60,1 % über alle Jahre). Der Anteil der Outputs mit ganzzahligen BTC-Beträgen sank von etwa 10 % im Jahr 2012 auf etwa 0,6 % ab 2019.
+- **F23** (critical, segment 267): “Das neue Ergebnis ist eng” can be read as a close numerical result. “The new result is narrow” limits the scope of the finding, not the size of the gap.  
+  Proposed fix: Der neue Befund hat einen begrenzten Geltungsbereich.
+- **F24** (major, segment 268): “Eine enge neue Messung” does not clearly convey that the scope of the new measurement is limited.  
+  Proposed fix: Neu ist der methodische Beitrag mit einer neuen Messung von begrenzter Reichweite.
+- **F25** (major, segment 284): “Prüfung auf technische Artefakte” labels the audit as a search for distortions rather than a review of the technical artefacts.  
+  Proposed fix: Prüfung der technischen Artefakte
+- **F26** (major, segment 366): “Absender” shifts “people sending” to the identity or role of senders. The revision note says the wording no longer describes people as sending the recorded amounts.  
+  Proposed fix: Der Suchtitel, die Leserfrage, zwei Diagrammbeschriftungen und „Was das für Sie bedeutet“ beschreiben jetzt im Bitcoin-Netzwerk erfasste Beträge und deren Rundheit, statt von Zahlungen, von Menschen, die Beträge senden, oder von Preisfestsetzung zu sprechen.
 
 ## Could not verify
 
-- Segment 8: The English summary uses the plural “main round units” without identifying them. The surrounding results say dollars lead at 10,000 sats but not at 1,000 sats, so the intended scope of the plural cannot be verified from the supplied text.
-- Segment 128: “First lead in 2025” conflicts with the earlier calm-day lead stated in the same sentence if “first” means the first lead of any kind. The German interprets it as the first lasting lead, consistent with the rule explained elsewhere on the page.
-- The rendered charts, linked materials, and archive copies were not supplied. The review could check the provided text, tags, and link targets, but not the contents or availability of those destinations.
+- Segment 128 says dollars “first lead in 2025” and also says they led on calm days in 2020–22. The German supplies “dauerhaft,” consistent with the rule in segments 65 and 242, but the authors would need to confirm that this is the intended reading of Finding 6.
+- Segment 366 describes a title and reader-question revision away from pricing, but the supplied English titles in segments 1 and 4 still ask about setting prices in Bitcoin. The German follows those English titles; the intended live wording cannot be established from the supplied segments.
+- The linked materials and live page were not supplied for inspection. The review checks the supplied text and markup, not the contents of the linked files or the live rendering.
