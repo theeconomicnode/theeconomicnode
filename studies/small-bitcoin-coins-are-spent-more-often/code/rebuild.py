@@ -49,6 +49,8 @@ def main():
         r = run(agg, os.path.join(tmp, name)); m = same(r, json.load(open(ref)))
         print(name, 'matches the published output' if m else 'DIFFERS from the published output'); ok &= m
     subprocess.run([sys.executable, os.path.join(HERE, 'charts16.py'), out], check=True)
+    import standalone   # the charts say what they show inside the image (December 19, 2026)
+    standalone.apply(out)
     sys.exit(0 if ok else 1)
 
 

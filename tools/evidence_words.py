@@ -40,6 +40,8 @@ def text(path):
     t = open(path, encoding='utf-8').read()
     t = re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', t)
     t = re.sub(r'(?s)<!--tr-keep.*?-->', ' ', t)
+    # The revision log quotes the old wording it corrected, on purpose (founder, December 19, 2026).
+    t = re.sub(r'(?s)<h3 id="revisions">.*?</table></div>', ' ', t)
     return html.unescape(re.sub(r'<[^>]+>', ' ', t))
 
 
@@ -66,8 +68,27 @@ def scan(dist):
     return out
 
 
+REUSED = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary')
+
+
+def scan_studies(root='studies'):
+    """Evidence-word hits in the reused fields of each study.json (headline, search title and description, finding
+    sentence, reader question, summary), which `scan` cannot see because it reads built pages only."""
+    import json
+    out = []
+    if not os.path.isdir(root): return out
+    for d in sorted(os.listdir(root)):
+        p = os.path.join(root, d, 'study.json')
+        if not os.path.exists(p): continue
+        sj = json.load(open(p, encoding='utf-8'))
+        for f in REUSED:
+            if isinstance(sj.get(f), str):
+                for h, why in hits_in(sj[f]): out.append((f'studies/{d}/study.json [{f}]', h, why))
+    return out
+
+
 if __name__ == '__main__':
-    found = scan(sys.argv[1] if len(sys.argv) > 1 else 'dist')
+    found = scan(sys.argv[1] if len(sys.argv) > 1 else 'dist') + scan_studies()
     for p, h, why in found:
         print(f'{p}: "{h}": say {why}')
     print(f'{len(found)} evidence-wording hits')
