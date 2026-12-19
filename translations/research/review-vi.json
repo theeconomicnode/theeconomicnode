@@ -1,76 +1,41 @@
 {
  "page": "/research/",
  "lang": "vi",
- "translation_sha256": "4f5f8e5306a3789fc4a08c300dcd6b0f07f3ca7e3b21726c1ffe0181db134641",
- "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
- "round": 2,
+ "translation_sha256": "a667b85fcb90cf2dd26f5fd98ab1ba5e4b04974db14241bd0e6b2e2782424464",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 24312,
- "tokens_in": 5711,
- "tokens_out": 3131,
- "cost_usd": 0.0214,
+ "bytes_sent": 24780,
+ "tokens_in": 5829,
+ "tokens_out": 2000,
+ "cost_usd": 0.0158,
  "usage": {
-  "prompt_tokens": 5711,
-  "completion_tokens": 3131,
-  "total_tokens": 8842,
+  "prompt_tokens": 5829,
+  "completion_tokens": 2000,
+  "total_tokens": 7829,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2390,
+   "reasoning_tokens": 1804,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify the distinction between previously explored and held-out data, the evidence used to date a protocol, and a few phrases that could mislead Vietnamese readers.",
+ "verdict": "Only after the fix below. The translation adds a claim about how the held-out data were handled that the English does not make.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“Duyệt nghiên cứu” can mean approving studies rather than browsing them. “Thay đổi trong cách sử dụng” also narrows “changing use” to changes in how Bitcoin is used.",
-   "fix": "Xem các nghiên cứu thực nghiệm về Bitcoin: cấu trúc tiền tệ, hành vi kinh tế, chi phí giao dịch và những thay đổi trong việc sử dụng Bitcoin. Các nghiên cứu có kèm theo phát hiện, dữ liệu và mã."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Các phát hiện thực nghiệm gốc” can suggest raw or initial findings. The English refers to original findings from the project's own empirical work.",
-   "fix": "Các phát hiện từ chính công việc thực nghiệm của chúng tôi, được kiểm định theo một giao thức đã được ấn định trước khi chạy kiểm định."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Dữ liệu giữ lại” can mean data that were simply retained. “Held-out data” means data set aside from exploration for later testing.",
-   "fix": "<b>Câu hỏi và một câu trả lời ngắn,</b> kèm loại kết quả, cho biết kiểm định dùng dữ liệu đã được khám phá trước đó hay dữ liệu được giữ riêng, không dùng trong quá trình khám phá."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
+   "severity": "critical",
    "segment": 18,
-   "problem": "In “dấu thời gian Bitcoin được tạo trước lần chạy nếu chúng tôi có,” the trailing condition is unclear. The fallback is triggered by the absence of a pre-run Bitcoin timestamp, not merely by the absence of any Bitcoin timestamp.",
-   "fix": "<b>Phương pháp và giao thức đã được đóng băng của phương pháp đó.</b> Các kiểm định và quy tắc đạt/không đạt, cùng bằng chứng về thời điểm chúng được ấn định: nếu có dấu thời gian Bitcoin được tạo trước khi chạy kiểm định thì dùng dấu thời gian đó; nếu không thì dùng bản ghi nội bộ của chúng tôi. Nghiên cứu nêu rõ loại bằng chứng được dùng."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Khi chính ghi chú nói như vậy” leaves unclear what the note must say. The English makes inclusion conditional on the note itself stating that it includes the material.",
-   "fix": "và chỉ kèm giao thức, dữ liệu hoặc mã nếu chính ghi chú nêu rõ là có kèm."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Đang được điều tra” can suggest a formal investigation or survey rather than a research question that is still being studied.",
-   "fix": "Các câu hỏi đang được nghiên cứu sẽ không được liệt kê cho đến khi nghiên cứu tương ứng được công bố."
+   "problem": "The added phrase “tức dữ liệu để riêng, chưa dùng trong lúc khám phá” says that the held-out data were not used at all during the exploration phase. The English distinguishes previously explored data from held-out data without making that broader claim about use.",
+   "fix": "<b>Câu hỏi và một câu trả lời ngắn,</b> kèm loại kết quả, cho biết kiểm định dùng dữ liệu đã khám phá hay dữ liệu giữ lại."
   }
  ],
  "could_not_verify": [],

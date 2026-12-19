@@ -1,48 +1,55 @@
 {
  "page": "/research/",
  "lang": "tr",
- "translation_sha256": "5f780a48fc72700c921150cd9679b3e054453c4f959ab0646674eab1c4e84681",
- "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
- "round": 2,
+ "translation_sha256": "5ccffff435b3ccfbc21cf2342323cff56ac0c508f0e035a0329c60e9da7c293c",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 23445,
- "tokens_in": 5674,
- "tokens_out": 1950,
- "cost_usd": 0.0154,
+ "bytes_sent": 23783,
+ "tokens_in": 5780,
+ "tokens_out": 2627,
+ "cost_usd": 0.0189,
  "usage": {
-  "prompt_tokens": 5674,
-  "completion_tokens": 1950,
-  "total_tokens": 7624,
+  "prompt_tokens": 5780,
+  "completion_tokens": 2627,
+  "total_tokens": 8407,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1675,
+   "reasoning_tokens": 2172,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should use the fixed label for a null result and make clear that the listing standard applies to empirical publications classified as studies.",
+ "verdict": "Only after the fixes below. The translation should identify the register as the definitive index and distinguish when a Bitcoin timestamp was created from when it was obtained.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 4,
-   "problem": "“sıfır (null) ve daha dar sonuçlar” leaves “sıfır” open to being read as a numerical zero rather than using the fixed label for a null result, “sıfır sonuç (null)”.",
-   "fix": "Sıfır sonuç (null) ve daha dar sonuçlar da dahil olmak üzere yayımladığımız her şeyin esas dizini."
+   "problem": "“Esas dizini” can read as “main index.” The English identifies this as the definitive index, not merely the primary one.",
+   "fix": "Sıfır sonuç (null) ve daha dar sonuçlar da dahil olmak üzere, yayımladığımız her şey için esas alınacak dizin."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“Her ampirik yayının, çalışmanın” reads like an unfinished list of two categories. “Study” identifies the type of empirical publication subject to the standard.",
-   "fix": "Her ampirik yayının, yani her çalışmanın, burada listelenmeden önce karşılaması gereken standart."
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Çalıştırmadan önce alınmış” can mean that the timestamp was obtained before the run. The English makes the timestamp’s creation before the run the criterion, not when the authors obtained it.",
+   "fix": "<b>Yöntem ve dondurulmuş protokolü.</b> Testler ve geçme/kalma kuralları, ne zaman belirlendiklerini gösteren kanıtla birlikte verilir: varsa testler çalıştırılmadan önce oluşturulmuş bir Bitcoin zaman damgası, yoksa kendi iç kaydımız. Çalışma, hangisinin kullanıldığını belirtir."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Önce mi sonra mı alındığı” can make the ledger sound as though it reports when the timestamp was obtained. The English says it reports whether the timestamp itself predates or postdates the run.",
+   "fix": "Herkese açık protokol defterimiz, dondurduğumuz her protokolün parmak izini ve gerçek tarihlerini listeler; ayrıca protokolün Bitcoin zaman damgasının testler çalıştırılmadan önce mi yoksa sonra mı oluşturulduğunu belirtir."
   }
  ],
  "could_not_verify": [],

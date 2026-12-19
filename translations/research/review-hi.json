@@ -1,41 +1,48 @@
 {
  "page": "/research/",
  "lang": "hi",
- "translation_sha256": "ec89ec6d627952b57081f62c97b5a6bbd496ead4d9a9e331ea490b2bfd17a165",
- "source_sha256": "277a9499673cca3f324d93e1f74d77fe3ed4b83c156d2c13f7a83d6632a763d8",
- "round": 2,
+ "translation_sha256": "a59a0530678e678b0445c35dbd2e972f89420d82be4ea92f762c8be03b02cfd4",
+ "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 26975,
- "tokens_in": 5701,
- "tokens_out": 1071,
- "cost_usd": 0.0111,
+ "bytes_sent": 27521,
+ "tokens_in": 5809,
+ "tokens_out": 1404,
+ "cost_usd": 0.0128,
  "usage": {
-  "prompt_tokens": 5701,
-  "completion_tokens": 1071,
-  "total_tokens": 6772,
+  "prompt_tokens": 5809,
+  "completion_tokens": 1404,
+  "total_tokens": 7213,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 822,
+   "reasoning_tokens": 1128,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should make clear when the study cites a pre-run Bitcoin timestamp and when it relies on the internal record instead.",
+ "verdict": "Only after the fixes below. The guide should distinguish citing from quoting, and the corrections notice should make clear that no published findings have been corrected.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 18,
-   "problem": "In “जहाँ हमारे पास है वहाँ,” the object of “हमारे पास है” is unstated. A reader could take it to mean that evidence in general is available, rather than that a Bitcoin timestamp applied before the run is available. That distinction determines which record the study cites.",
-   "fix": "<b>पद्धति और उसका फ़्रीज़ किया गया प्रोटोकॉल।</b> परीक्षण और पास/फ़ेल के नियम, साथ ही यह प्रमाण कि उन्हें कब तय किया गया था। अगर हमारे पास रन से पहले लगाया गया Bitcoin टाइमस्टैम्प है, तो वही प्रमाण दिया जाता है; नहीं तो हमारा आंतरिक रिकॉर्ड दिया जाता है। अध्ययन बताता है कि इन दोनों में से कौन-सा प्रमाण दिया गया है।"
+   "segment": 10,
+   "problem": "“उद्धरण” can be read as quoting the text. The English “cite” means giving a reference to the publication, whether or not any text is quoted.",
+   "fix": "Replace “उद्धरण, पुन:उपयोग, एम्बेड, पुनरुत्पादन” with “संदर्भ देना, फिर से उपयोग करना, एम्बेड करना और पुनरुत्पादन करना”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“प्रकाशित निष्कर्षों में अभी तक कोई सुधार नहीं है” can read as saying the findings have not improved. The English says that no corrections have been made to published findings yet.",
+   "fix": "प्रकाशित निष्कर्षों में अभी तक कोई त्रुटि-सुधार नहीं किया गया है।"
   }
  ],
  "could_not_verify": [],
