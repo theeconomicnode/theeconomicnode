@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
- "post_sha256": "2898429133c8f6bba84ba54454317936a420bd1b37c39d17fca891651551d8ba",
+ "post_sha256": "939d3e239c49ac67c73de53b96e4a41f0add0b2577c581ca08597613ecd83519",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,68 +8,52 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0234,
+ "cost_usd": 0.0221,
  "usage": {
-  "prompt_tokens": 22058,
-  "completion_tokens": 4954,
-  "total_tokens": 27012,
+  "prompt_tokens": 22114,
+  "completion_tokens": 4437,
+  "total_tokens": 26551,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3629,
+   "reasoning_tokens": 3702,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish yet. Each first part needs to identify the rounding comparison, and the 2.7-in-100 figure needs its population stated explicitly.",
+ "verdict": "The figures are supported, but the comparison needs a qualification and the thread uses an unexplained term. The X version also includes images despite the text-only rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The dollar was far ahead ... in Bitcoin amounts” does not say the comparison concerns amounts near round figures beyond chance. The first part can be read as a broader claim about currency use.",
-   "fix": "Say: “From 2023 to November 2026, Bitcoin amounts under $10,000 were round in dollars far more often than in the euro, yuan, yen or pound, beyond what chance would give.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Including change” does not explain what change means in a Bitcoin transaction.",
+   "fix": "Say “including any change back to the sender.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“About 2.7 in every 100” follows a definition of amounts as those of at least 1,000 sats, without repeating that this figure is for amounts under $10,000. The limit in part 1 is attached to a different period.",
-   "fix": "Say: “From 2020 to November 2026, about 2.7 in every 100 Bitcoin amounts under $10,000 landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Round in dollars far more often” compares estimates without noting that the other currencies were measured after amounts round in dollars or bitcoin were set aside. This can move their figures up or down.",
+   "fix": "Add: “The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1 chart",
-   "problem": "The chart alt lists “yuan 0.15%” without the study’s qualification that this figure cannot be told apart from chance. The non-dollar estimates also use a different pool from the dollar estimate.",
-   "fix": "Add a caption explaining: “The yuan’s 0.15% can’t be told apart from chance.” Also state that amounts round in dollars or bitcoin were set aside for the other currencies."
-  },
-  {
-   "id": "F4",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, thread",
-   "problem": "The thread gives the rounding result but does not explain why round-dollar amounts matter.",
-   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "rule": 0,
+   "rule": 9,
    "where": "X, parts 1 and 3",
-   "problem": "The parts have image alt text, indicating attached charts, while the house rule specifies text-only X posts.",
+   "problem": "Both parts include image alt text, indicating images in an X version that must be text only.",
    "fix": "Remove the images from the X version."
   }
  ],
  "could_not_verify": [
-  "The rendered charts were not supplied, so their visible source credits and captions cannot be checked from the alt text alone."
+  "Whether the rendered charts retain their source, units, date ranges and meaningful captions; only their alt text was supplied."
  ],
  "responses": {}
 }

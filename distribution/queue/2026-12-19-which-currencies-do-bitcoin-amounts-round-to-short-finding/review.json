@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "ccd809770fc8b4cca85539509a7a7132332d10514e493acbca5fe33bcf80d113",
+ "post_sha256": "a5c71723d252c5381941fe9ae9ddc974514a36e1f851b7d6c0dc47c5e56f0bce",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,61 +8,45 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0234,
+ "cost_usd": 0.0221,
  "usage": {
-  "prompt_tokens": 22058,
-  "completion_tokens": 4954,
-  "total_tokens": 27012,
+  "prompt_tokens": 22114,
+  "completion_tokens": 4437,
+  "total_tokens": 26551,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3629,
+   "reasoning_tokens": 3702,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish yet. The opening does not say what the dollar is ahead in, and the 2.7-in-100 figure needs its population stated explicitly.",
+ "verdict": "The finding is supported, but the comparison needs a qualification and the description uses an unexplained term.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "YouTube part 1, opening",
-   "problem": "“The dollar was far ahead ... in Bitcoin amounts” does not say the comparison concerns amounts near round figures beyond chance. It can be read as a broader claim about currency use.",
-   "fix": "Say: “From 2023 to November 2026, Bitcoin amounts under $10,000 were round in dollars far more often than in the euro, yuan, yen or pound, beyond what chance would give.”"
+   "rule": 0,
+   "where": "YouTube description",
+   "problem": "“Including change” does not explain what change means in a Bitcoin transaction.",
+   "fix": "Say “including any change back to the sender.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1, second paragraph",
-   "problem": "“About 2.7 in every 100” follows a definition of amounts as those of at least 1,000 sats, without repeating that this figure is for amounts under $10,000. The earlier limit is attached to a different period.",
-   "fix": "Say: “From 2020 to November 2026, about 2.7 in every 100 Bitcoin amounts under $10,000 landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "rule": 10,
-   "where": "YouTube part 1, result label",
-   "problem": "“Result: Confirmed” follows a comparison of each currency, but the confirmed test compared the dollar with the signed sum of the other four. Their individual ordering is descriptive.",
-   "fix": "Say: “Research outcome: confirmed: dollar-led, concentrated in small amounts.” Add that the individual currency ordering is based on observed figures, not four separate tests."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube part 1",
-   "problem": "The description gives the rounding result but does not explain why round-dollar amounts matter.",
-   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
+   "where": "YouTube description, opening comparison",
+   "problem": "“Round in dollars far more often” compares estimates without noting that the other currencies were measured after amounts round in dollars or bitcoin were set aside. This can move their figures up or down.",
+   "fix": "Add: “The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down.”"
   }
  ],
  "could_not_verify": [
-  "The rendered video, its 42-second duration, narration, subtitles and chart attribution were not supplied.",
-  "The source does not establish that Phonon was used or that this particular recording was approved by a human editor."
+  "Whether the video narration and subtitles match published sentences, or whether the rendered chart retains its source, units, date range and caption.",
+  "The video’s duration, the identity and license of the voice model, human approval of the video, or the CC BY 4.0 license for the video."
  ],
  "responses": {}
 }
