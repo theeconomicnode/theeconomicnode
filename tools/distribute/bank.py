@@ -46,6 +46,9 @@ TYPES = {   # founder's content types -> post angle label
     'unexpected': 'surprise', 'method': 'method', 'limitation': 'limits', 'implication': 'implication',
     'cross-study': 'cross-study', 'open-question': 'next-question',
     'myth-vs-data': 'myth'}   # a common claim, stated as a claim, answered by one published chart (PLAYBOOK 7d)
+# Founder, Dec 18, 2026 (PLAYBOOK 7f): a caveat or counting rule supports a finding post; it is no longer a post of its
+# own. Bank posts of these types stay in the file as notes for writers, but are never queued.
+NOT_STANDALONE = ('method', 'limitation')
 RESHARE_FROM = ('announcement', 'discovery')   # besides bank post ids, what reshare_of may name
 PRIORITIES = ('essential', 'high', 'optional')
 MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
@@ -298,7 +301,8 @@ def queue_initial(b, after=None, extra_taken=()):
     slug = b['slug']
     launch = launch_day(slug)
     done = set(queued_ids(slug)) | held_ids(slug)
-    todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done]
+    todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done
+            and p.get('type') not in NOT_STANDALONE]
     todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
     posts, _ = q.load_all()
     promised = set(extra_taken)
@@ -321,7 +325,8 @@ def release(count=1, after=None, state=None, exclude=()):
             continue
         done = set(queued_ids(b['slug'])) | sent_ids(b['slug'], state)
         for p in b.get('post', []):
-            if p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done:
+            if (p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done
+                    and p.get('type') not in NOT_STANDALONE):
                 cands.append((not p.get('reshare_of'), launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
     cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
