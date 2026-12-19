@@ -27,7 +27,7 @@ run records that day), so no backlog floods a new publication. Record: <state>/d
 Switches and secrets: SUBSTACK_ENABLED (variable, "true"), SUBSTACK_PUBLICATION_URL (variable, e.g.
 https://theeconomicnode.substack.com), SUBSTACK_COOKIE (secret: the browser's substack.sid cookie).
 """
-import argparse, datetime as dt, glob, json, os, re, sys
+import argparse, datetime as dt, glob, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -233,11 +233,49 @@ def publish(api, title, md, subtitle, send):
     return {'draft': {'id': draft_id}, 'publish': retry(lambda: api.publish_draft(draft_id, send=send))}
 
 
+UNAVAILABLE_WAITS = (20, 60, 180)    # seconds between tries when Substack answers "publication is unavailable"
+
+
+def unavailable(err):
+    """python-substack raises this when the signed-in profile it fetched lists no publication matching ours."""
+    return 'publication is unavailable' in str(err)
+
+
+def diagnose(cookie):
+    """Tell "signed out" from "answered, but with no publication list" after the tries are used up (Dec 19, 2026: one run
+    failed this way after two good days, so the cause must be readable from the log, not guessed)."""
+    try:
+        import requests
+        r = requests.get('https://substack.com/api/v1/user/profile/self', headers={'Cookie': cookie}, timeout=30)
+    except Exception as e:      # noqa: BLE001
+        return f'could not reach Substack ({str(e)[:80]})'
+    if r.status_code in (401, 403):
+        return f'SIGNED OUT: Substack answered {r.status_code}; the substack.sid cookie needs replacing'
+    try:
+        prof = r.json()
+    except ValueError:
+        return f'Substack answered {r.status_code} with a page, not data (likely its bot check)'
+    if not isinstance(prof, dict) or not prof.get('id'):
+        return 'SIGNED OUT: the profile has no user in it; the substack.sid cookie needs replacing'
+    n = len(prof.get('publicationUsers') or [])
+    return f'signed in (user {prof["id"]}) but the profile lists {n} publications; Substack-side, trying again tomorrow'
+
+
 def connect(cookie, pub):
     import substack
     if '=' not in cookie:
         cookie = f'substack.sid={cookie}'
-    return retry(lambda: substack.Api(cookies_string=cookie, publication_url=pub))
+    for i, w in enumerate((0,) + UNAVAILABLE_WAITS):
+        if w:
+            print(f'Substack lists no matching publication; trying again in {w} s ({i}/{len(UNAVAILABLE_WAITS)}).')
+            time.sleep(w)
+        try:
+            return retry(lambda: substack.Api(cookies_string=cookie, publication_url=pub))
+        except Exception as e:      # noqa: BLE001
+            if not unavailable(e) or i == len(UNAVAILABLE_WAITS):
+                if unavailable(e):
+                    print(f'::error::Substack sign-in: {diagnose(cookie)}.')
+                raise
 
 
 def main(argv=None, api=None, today=None):
