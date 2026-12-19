@@ -1,67 +1,53 @@
 {
- "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "b1547e62b9265f6f2d843a78e78b53740a1c07c6909a649f91753fe2a9b04d7a",
- "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e0fc063b1d9b75dbdca9460425b3e4a12700244f9a827e9271e13ae93dc38850",
- "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0579,
- "usage": {
-  "prompt_tokens": 24240,
-  "completion_tokens": 6728,
-  "total_tokens": 30968,
-  "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
-   "audio_tokens": 0
+  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
+  "post_sha256": "461dbe8e6a2024164608b24ed4a9d219e3b00a5fd98629c7693c7d0cecad4711",
+  "reviewer": "openai",
+  "model": "gpt-6.1-terra",
+  "date": "2026-12-18",
+  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+  "source_sha256": "d6f521a0801149eee668fa3386c815547d001f09127971a690ed09d36c01db83",
+  "source_sent": true,
+  "reviewed_with": 2,
+  "cost_usd": 0.0254,
+  "usage": {
+    "prompt_tokens": 23870,
+    "completion_tokens": 5379,
+    "total_tokens": 29249,
+    "prompt_tokens_details": {
+      "cached_tokens": 4230,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4608,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
   },
-  "completion_tokens_details": {
-   "reasoning_tokens": 5345,
-   "audio_tokens": 0,
-   "accepted_prediction_tokens": 0,
-   "rejected_prediction_tokens": 0
+  "verdict": "The gap figures are supported, but the comparison needs the measured coin-size boundaries before publication.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "rule": 2,
+      "where": "Bluesky, Nostr and X, part 1 and image alt text",
+      "problem": "“Largest vs smallest” and “the smallest coins” do not identify the measured bands. The smallest band starts at 1,000 sats; coins below that were excluded. The largest band is coins of 100 BTC or more.",
+      "fix": "Identify the comparison as coins of 100 BTC or more versus coins of 1,000–9,999 sats, and retain that the figures come from one line through all 8 size bands."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "rule": 2,
+      "where": "Bluesky, Nostr and X, part 1",
+      "problem": "“Used to move far more often” can suggest the large difference has gone away. The study says the gap narrowed, but bitcoin in large coins was still spent more often for the amount held.",
+      "fix": "Say: “Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply.”"
+    }
+  ],
+  "could_not_verify": [
+    "The chart image itself was not supplied, so its source, units, date range and caption cannot be checked; only its alt text was supplied."
+  ],
+  "responses": {
+    "F1": "rejected: the post's wording is accurate as it stands. \"Largest vs smallest\" names the top and bottom of the study's 8 size bands, and the post says the figures come from one line drawn through all 8 sizes, which is the page's own framing. The band edges (100 BTC or more; 1,000 to 9,999 sats) are on the attached chart and the linked page. Leaving them out does not change the finding or its scope. Fitting them into the 280-character X part would mean cutting the finding itself."
   }
- },
- "verdict": "No publication blocker. The figures are supported; distinguish the all-size estimate from the rates shown in the dot plot, and check the chart credit.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Drawing one line through all eight sizes puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” gives the study’s estimate across all sizes. The adjacent plot shows the rates for the individual sizes. Comparing just the largest and smallest reverses the order of the first two periods, though both comparisons show a much smaller gap in 2023–25.",
-   "fix": "Call it “the gap estimated from all eight sizes.” If keeping the plot alongside those figures, add: “Comparing only the smallest and largest sizes gives about 66, 115 and 9 times. Either way, 2023–25 is far smaller.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart and image alt",
-   "problem": "“Dot plot of turnover per year by coin size” supplies the periods, yearly units and takeaway, but the supplied chart copy does not include a source credit. It also leaves out “for the amount held,” which tells readers what the yearly rates measure.",
-   "fix": "Retain “Source: The Economic Node” on the chart or in its caption. Describe the measure in the alt text as “how much bitcoin moved per year, for the amount held in each coin size.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 2 image attachment",
-   "problem": "The X version includes image alt text beginning “Dot plot of turnover per year,” indicating a chart attachment in a text-only version.",
-   "fix": "Remove the chart attachment and its alt text from X. Keep the comparison in the post text."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X parts 3–4",
-   "problem": "The thread goes from “moved about 39 times as often” straight to “This is about coins, not people,” without saying what the changing gap means for the reader.",
-   "fix": "Before the caveat, add the study’s takeaway: “A pattern from one period may not hold in the next.”"
-  }
- ],
- "could_not_verify": [
-  "Whether the rendered dot plot already carries the source credit and a visible caption; only its alt text was supplied."
- ],
- "responses": {}
 }

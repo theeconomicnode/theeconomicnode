@@ -228,6 +228,27 @@ class Zenodo(unittest.TestCase):
 
 
 
+class FreshnessMissing(unittest.TestCase):
+    """release_check 12 without a freshness block (Dec 18, 2026)."""
+    def setUp(self):
+        import release_check
+        self.f = release_check.freshness_missing
+
+    def test_new_study_without_block_fails(self):
+        self.assertEqual(self.f({'id': 'F99'})[0], 'FAIL')
+
+    def test_pending_with_reason_warns(self):
+        lvl, msg = self.f({'id': 'F99', 'freshness_pending': {'reason': 'frozen code needs the 10,000+ BTC cohort input',
+                                                               'needs': 'the Monday refresh to extend p016'}})
+        self.assertEqual(lvl, 'WARN'); self.assertIn('p016', msg)
+
+    def test_pending_without_reason_fails(self):
+        self.assertEqual(self.f({'id': 'F99', 'freshness_pending': {'reason': 'later'}})[0], 'FAIL')
+
+    def test_study_from_before_the_rule_warns(self):
+        self.assertEqual(self.f({'id': '9'})[0], 'WARN')
+
+
 class DoiCheck(unittest.TestCase):
     """release_check 28: a live study carries a DOI once the grace days are over."""
     def setUp(self):
