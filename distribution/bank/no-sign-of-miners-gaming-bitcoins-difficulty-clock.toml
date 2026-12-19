@@ -87,12 +87,10 @@ type = "historical-change"
 priority = "high"
 status = "reserve"
 chart = "eras.svg"
-text = """By era, the last-timestamp shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021, about 131 in 2022 to 2026. All far below 600. Descriptive: the explored half had −12 for the last era.
+text = """In 2022–2026, the last Bitcoin block before the mining reset was dated about 131 seconds later than expected, on average. The other half of our data showed no such delay, so no change is established.
 
 https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
-x_text = """By era, the last-timestamp shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021, about 131 in 2022 to 2026.
-
-All far below 600. Descriptive only: in the half we explored first, 2022 to 2026 was −12, so no recent change is established."""
+x_text = """In 2022–2026, the last Bitcoin block before the mining reset was dated about 131 seconds later than expected, on average. The other half of our data showed no such delay, so no change is established."""
 [[post.claims]]
 claim = "Era means 35/73/32/131 s; all far below 600; descriptive; exploration half 2022-26 -12 s, no recent change"
 support = "Page: 'By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026 ... their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.'"
@@ -102,12 +100,10 @@ id = "averages-hide"
 type = "limitation"
 priority = "optional"
 status = "reserve"
-text = """An average can hide offsetting behaviour: if some miners slowed while others sped up, or a few pools pushed timestamps while most did not, the figures would stay small. Our test sees the network as a whole.
+text = """Bitcoin blocks didn't slow before difficulty resets on average, but an average can hide offsetting moves. If some miners slowed while others sped up, the network-wide figures would stay small.
 
 https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
-x_text = """A network-wide average can hide offsetting behaviour.
-
-If some Bitcoin miners slowed while others sped up, or a few pools pushed timestamps while most did not, the figures would stay small. Our test sees the network as a whole."""
+x_text = """Bitcoin blocks didn't slow before difficulty resets on average, but an average can hide offsetting moves. If some miners slowed while others sped up, the network-wide figures would stay small."""
 [[post.claims]]
 claim = "Averages can hide offsetting behaviour by some miners or pools; study sees network as a whole"
 support = "Page counterargument: 'the average can hide offsetting behaviour: if some miners slowed while others ... sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small' and 'this study sees the network as a whole'."
@@ -117,12 +113,10 @@ id = "small-shift"
 type = "open-question"
 priority = "optional"
 status = "reserve"
-text = """Open question: why does the last timestamp of a Bitcoin difficulty period land slightly later? A longer gap into the last block, a shorter one out, or pool conventions could do it, with no clock change at all.
+text = """The last Bitcoin block before the mining reset is dated slightly late, on average, and why is open. A longer gap into that block, a shorter one after it, or pool habits could each do it.
 
 https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
-x_text = """An open question from our study: what makes the last timestamp of a Bitcoin difficulty period land slightly later?
-
-A longer gap into the last block, a shorter one out of it, or mining software and pool conventions could each do it, with no clock change at all."""
+x_text = """The last Bitcoin block before the mining reset is dated slightly late, on average, and why is open. A longer gap into that block, a shorter one after it, or pool habits could each do it."""
 [[post.claims]]
 claim = "Possible sources of the shift: gap lengths, mining software or pool conventions; no clock change needed"
 support = "Page counterargument: 'a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either' and next question on the source of the shift."
