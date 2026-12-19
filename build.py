@@ -1591,11 +1591,26 @@ def corrections_body():
            'if(document.readyState!=="loading")o();else addEventListener("DOMContentLoaded",o);})();</script>')
     return css + body + (''.join(parts) if parts else '<p>None yet.</p>')
 
+# A soft shadow at whichever edge of a horizontally scrolling table still hides columns (scroll shadows drawn with
+# background-attachment: the covers move with the content, the shadows stay with the box). Mobile audit, Dec 19, 2026.
+SCROLL_SHADOW_CSS = ('.tblwrap,details.layer table:not(.tblwrap table){background:'
+                     'linear-gradient(to right,var(--bg) 30%,transparent),linear-gradient(to left,var(--bg) 30%,transparent) 100% 0,'
+                     'radial-gradient(farthest-side at 0 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent),'
+                     'radial-gradient(farthest-side at 100% 50%,light-dark(rgba(0,0,0,.2),rgba(255,255,255,.22)),transparent) 100% 0;'
+                     'background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;'
+                     'background-attachment:local,local,scroll,scroll}')
+
 BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
              # heights for the use bar, per-chart controls and footer links, and long identifiers that wrap.
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
-             '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
+             # Mobile audit (Dec 19, 2026): header links never break inside ("Start / here" at 360px), the Cite and Ask
+             # your AI link-buttons keep their padding, citations wrap, and a table wider than the screen shows a shadow
+             # at the edge that still has columns to scroll to.
+             '.site nav{flex-wrap:wrap;row-gap:2px}.site nav a{white-space:nowrap}@media (max-width:374px){.site nav{gap:6px;font-size:14px}}'
+             '@media (max-width:350px){.site nav{gap:4px;font-size:13px}}@media (max-width:330px){.site nav{gap:3px;font-size:12px}}'
+             'details.cite-here pre{white-space:pre-wrap;overflow-wrap:anywhere}' + SCROLL_SHADOW_CSS +
+             '.use-bar a:not(.cbtn){display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
              'code,kbd,samp{overflow-wrap:anywhere}'
              '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
@@ -1993,6 +2008,48 @@ def png_size(path):
         pass
     return None
 
+def phone_chart_state(study_slug, c):
+    """('ok' | 'missing' | 'stale' | 'none', path) for a chart's phone version. tools/cards/phone_charts.mjs records the
+    SHA-256 of the chart's sources it photographed (phone_chart_source_hash) in cards/phone/sources.json, so a phone image made before the
+    chart changed is never served (the desktop card is shown instead) and build.py --check says to remake it."""
+    if not c.get('figure'): return 'none', None   # the tool photographs the study page's <figure>; none to photograph
+    stem = CORPUS.chart_stem(c['file']); pdir = os.path.join(ROOT, 'studies', study_slug, 'cards', 'phone')
+    png = os.path.join(pdir, stem + '.png')
+    if not os.path.isfile(png): return 'missing', png
+    try: made = json.load(open(os.path.join(pdir, 'sources.json'), encoding='utf-8')).get(stem)
+    except (OSError, ValueError): made = None
+    return ('ok' if made and made == phone_chart_source_hash(study_slug, c['file']) else 'stale'), png
+
+def phone_chart_source_hash(study_slug, file):
+    """SHA-256 of what a chart is drawn from: its outputs/ file and, when there is one, the CSV of the same name.
+    tools/cards/phone_charts.mjs computes the same value when it photographs the chart."""
+    h = hashlib.sha256()
+    for f in (file, os.path.splitext(file)[0] + '.csv'):
+        path = os.path.join(ROOT, 'studies', study_slug, 'outputs', f)
+        if os.path.isfile(path): h.update(open(path, 'rb').read())
+    return h.hexdigest()
+
+def chart_phone_image(study_slug, c, page_slug):
+    """(url, (width, height)) of the chart's phone version, or None. A chart card is a 1440px desktop picture whose
+    lettering shrinks to 5-8px on a phone (mobile audit, December 19, 2026), so tools/cards/phone_charts.mjs photographs
+    the chart as the study page draws it for a 390px screen into studies/<slug>/cards/phone/<stem>.png; chart pages and
+    /charts/ show it below 600px wide. The card stays the link target, download and share image."""
+    state, src = phone_chart_state(study_slug, c)
+    if state != 'ok': return None
+    name = f'{page_slug}-phone.png'
+    CHART_IMAGES.append((src, os.path.join('charts', 'img', name)))
+    return f'/charts/img/{name}', png_size(src)
+
+def chart_picture(img, alt, size, phone, lazy=False):
+    """The chart image, with its phone version (chart_phone_image) as a <picture> source below 600px wide."""
+    e = html.escape
+    tag = (f'<img src="{img}" alt="{e(alt)}"' + (' loading="lazy"' if lazy else '')
+           + (f' width="{size[0]}" height="{size[1]}"' if size else '') + '>')
+    if not phone: return tag
+    url, psize = phone
+    return (f'<picture><source media="(max-width:600px)" srcset="{url}"'
+            + (f' width="{psize[0]}" height="{psize[1]}"' if psize else '') + f'>{tag}</picture>')
+
 def chart_pages():
     """(meta, body) for each chart page and for the /charts/ index; records the images to copy and the sitemap entries."""
     e = html.escape; b = S['base_url']; pages = []; cards = []
@@ -2016,6 +2073,7 @@ def chart_pages():
         data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}materials/#data'
         size = None if generated else png_size(src)
         CHART_IMAGES.append((src, os.path.join('charts', 'img', img_name)))
+        phone = chart_phone_image(st['slug'], c, slug)
         IMAGE_SITEMAP[b + url] = [b + img]
         obj = {'@type': 'ImageObject', '@id': b + url + '#image', 'contentUrl': b + img, 'url': b + img, 'name': title,
                'caption': cap or title, 'description': alt, 'encodingFormat': 'image/png' if img_name.endswith('.png') else 'image/svg+xml',
@@ -2026,8 +2084,7 @@ def chart_pages():
         if size: obj['width'], obj['height'] = size
         body = CHART_CSS + (f'<p class="muted"><a href="/charts/">Charts</a> · from the study <a href="{study}">{e(st["title"])}</a></p>'
                 f'<h1>{e(title)}</h1>'
-                f'<figure class="chart-page"><a href="{img}"><img src="{img}" alt="{e(alt)}"'
-                + (f' width="{size[0]}" height="{size[1]}"' if size else '') + '></a>'
+                f'<figure class="chart-page"><a href="{img}">{chart_picture(img, alt, size, phone)}</a>'
                 + (f'<figcaption>{e(cap)}</figcaption>' if cap else '') + '</figure>'
                 + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
                 + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
@@ -2053,14 +2110,13 @@ def chart_pages():
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
-        cards.append((st, url, img, title, alt, size, CORPUS.chart_stem(c['file']) == CORPUS.chart_stem((sj.get('key_chart') or {}).get('file') or '')))
+        cards.append((st, url, img, title, alt, size, CORPUS.chart_stem(c['file']) == CORPUS.chart_stem((sj.get('key_chart') or {}).get('file') or ''), phone))
     if entries:
         # Organized the way Our World in Data organizes its charts (founder, Dec 16, 2026): grouped by topic (the research
         # territories, the same topics as the research page filter), one key chart per study in each topic with the rest
         # behind "More from this study", and a topic filter (/charts/?topic=<territory>). Every chart keeps its own page.
-        def card(st, u, i, t, a, z, key):
-            return (f'<li><a href="{u}"><img src="{i}" alt="{e(a)}" loading="lazy"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
-                    + f'><span>{e(t)}</span></a></li>')
+        def card(st, u, i, t, a, z, key, ph):
+            return f'<li><a href="{u}">{chart_picture(i, a, z, ph, lazy=True)}<span>{e(t)}</span></a></li>'
         pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
         sections, chips = [], []
         for name, _ in TERRITORIES:
@@ -2099,7 +2155,7 @@ CHART_FILTER_JS = ('<script>(function(){var t=new URLSearchParams(location.searc
                    'a.textContent="Show all topics";a.onclick=function(ev){ev.preventDefault();sec.forEach(function(x){x.hidden=false});p.hidden=true;'
                    'history.replaceState(null,"","/charts/")};p.append(a);p.hidden=false})()</script>')
 
-CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height:auto;border:1px solid var(--rule,#ddd);background:#fff}'
+CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page picture,.chart-grid picture{display:block}.chart-page img{width:100%;height:auto;border:1px solid var(--rule,#ddd);background:#fff}'
              '.chart-page figcaption{margin-top:8px}.chart-grid{list-style:none;padding:0;display:grid;gap:20px;'
              'grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.chart-grid img{width:100%;height:auto;border:1px solid var(--rule,#ddd);'
              'background:#fff}.chart-grid a span{display:block;margin-top:6px;font-weight:600}'
@@ -2360,6 +2416,10 @@ def chart_pages_check():
         if not objs or not all(objs[0].get(k) for k in ('contentUrl', 'license', 'acquireLicensePage', 'creditText', 'creator')):
             bad.append(f'{where}: ImageObject markup missing or lacks license fields')
         if f'href="/charts/{slug}/"' not in listing: bad.append(f'{where}: not listed on /charts/')
+        state, _ = phone_chart_state(st['slug'], c)
+        if state in ('missing', 'stale'):
+            print(f'WARNING: {where}: ' + ('no phone version' if state == 'missing' else 'phone version predates the current chart')
+                  + f', so phones get the desktop card (run node tools/cards/phone_charts.mjs {st["slug"]})')
         if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
             print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
     return bad
