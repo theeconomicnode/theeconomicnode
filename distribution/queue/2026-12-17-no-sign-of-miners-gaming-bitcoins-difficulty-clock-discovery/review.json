@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "27ff6fde0f8ee5529a55ae9e1c307e79cb2cfbfebd91194376cbde39bdd3bf85",
+ "post_sha256": "409971dd03b30c05b083c51b3b534b3d173365a8011b62bb464f1ebc325b0dee",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,40 +8,48 @@
  "source_sha256": "85056e2e785c5164d74ee3f710bc109c8cac376c1e31e4f68568740b406cc1fe",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0339,
+ "cost_usd": 0.0359,
  "usage": {
-  "prompt_tokens": 17244,
-  "completion_tokens": 3330,
-  "total_tokens": 20574,
+  "prompt_tokens": 17250,
+  "completion_tokens": 3738,
+  "total_tokens": 20988,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3038,
+   "reasoning_tokens": 3294,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post needs a plain-language explanation of the statistical comparison before publication. The 74-second result also needs context.",
+ "verdict": "No publication-blocking overclaim found. Add context for the 74-second result and clarify the opening.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“The trend of the days before them” uses a statistical term without explaining what was compared.",
-   "fix": "Say: “Blocks on the last day came on average 1.6% slower than the pattern of block times in the five days before it would predict, compared with the same measure in the middle of the period.”"
-  },
-  {
-   "id": "F2",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The last recorded time was on average only 74 seconds later than estimated” does not identify the block or give the benchmark that makes the shift small.",
-   "fix": "Say: “The time written in each period’s last block was, on average, 74 seconds later than estimated, below the 600 seconds we set in advance as meaningful.”"
+   "problem": "“The last recorded time was on average only 74 seconds later than estimated” does not identify the last block or give the benchmark that makes 74 seconds a small result.",
+   "fix": "On average the period’s last block was dated 74 seconds later than expected. That is about an eighth of the 600 seconds set in advance as the smallest shift that would matter."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening does not name Bitcoin or explain what the two-week periods are; the reset appears only in part 3.",
+   "fix": "Open: “About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Slowing down just before would make mining easier afterward” leaves out the study’s shared-benefit, private-cost tension.",
+   "fix": "Add: “A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner.”"
   }
  ],
  "could_not_verify": [],
