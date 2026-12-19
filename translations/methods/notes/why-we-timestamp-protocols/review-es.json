@@ -1,75 +1,46 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "44e9b962831d677cd044bb370e5b4d25a6bfe0cf4f0d19b7291c44b8987440d2",
+ "translation_sha256": "4d2b5d4262bd101ee06c4c2900462839528ff01a0c287c8444fb04be26d00b92",
  "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37419,
- "tokens_in": 8949,
- "tokens_out": 2739,
- "cost_usd": 0.0226,
+ "bytes_sent": 37482,
+ "tokens_in": 8967,
+ "tokens_out": 2404,
+ "cost_usd": 0.021,
  "usage": {
-  "prompt_tokens": 8949,
-  "completion_tokens": 2739,
-  "total_tokens": 11688,
+  "prompt_tokens": 8967,
+  "completion_tokens": 2404,
+  "total_tokens": 11371,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2224,
+   "reasoning_tokens": 2174,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title should explicitly refer to timestamping, and the description and publication disclosure should state clearly what is documented and how readers can verify it.",
+ "verdict": "Only after the fix below. The title must say that the tests receive a timestamp, not merely that they are sealed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Sellamos nuestras pruebas» can mean sealing or finalizing the tests; it does not say that they receive a timestamp.",
+   "problem": "«Sellamos nuestras pruebas» can mean that the tests are sealed or finalized. It omits the time component of “timestamp” and is inconsistent with the same heading in segment 4.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 2,
-   "problem": "«Escribimos las pruebas» can mean drafting or coding the tests. The English says the tests are put on record before the confirming run.",
-   "fix": "dejamos por escrito las pruebas de cada estudio antes de la ejecución de confirmación"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 36,
-   "problem": "«Una declaración de si el protocolo se siguió exactamente, con cualquier desviación» does not clearly say that the statement lists every deviation.",
-   "fix": "una declaración que indique si el protocolo se siguió exactamente y que enumere todas las desviaciones, si las hubo"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 36,
-   "problem": "«Comprobarlos frente a Bitcoin» does not clearly identify Bitcoin's public record as the evidence readers can use to check the published materials.",
-   "fix": "para que cualquiera pueda cotejarlos con la cadena de bloques de Bitcoin"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 36,
-   "problem": "The cited study, «Does anyone price in bitcoin?», lacks the bracketed Spanish title required for citations to the project's own pages, leaving its research question untranslated.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?]"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands described in segments 24–25 are not included in the supplied material, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked.",
+  "Segment 9 does not specify whether “output size” means the output amount or its serialized size in bytes. «Tamaño de salida» leaves the same distinction unresolved."
  ],
- "responses": {
-  "F1": "rejected: the title is at the 62-character limit (es/pt); 'sellamos nuestras pruebas' is the established title wording and the H1/citation segments already say 'sellamos en el tiempo'."
- }
+ "responses": {}
 }

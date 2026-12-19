@@ -1,115 +1,108 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ko",
- "translation_sha256": "ccddd97d8ddd4555889928d2e93754a6f6d1395c26e1185ca5043cdbaf131013",
+ "translation_sha256": "9fa8463d494415dafc02476064f8d7c95482411dc372fa07c8f40b9fa9507295",
  "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 153861,
- "tokens_in": 42234,
- "tokens_out": 11049,
- "cost_usd": 0.0975,
+ "bytes_sent": 153983,
+ "tokens_in": 42269,
+ "tokens_out": 8167,
+ "cost_usd": 0.0831,
  "usage": {
-  "prompt_tokens": 42234,
-  "completion_tokens": 11049,
-  "total_tokens": 53283,
+  "prompt_tokens": 42269,
+  "completion_tokens": 8167,
+  "total_tokens": 50436,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 9506,
+   "reasoning_tokens": 6868,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish measuring whether recorded amounts are round from rounding the amounts themselves, and to preserve the scope of the comparisons and the status of untested alternatives.",
+ "verdict": "Only after the fixes below. The Korean summary needs to identify the bitcoin rounding benchmark accurately, and the methods and interpretation need to distinguish how outputs are counted from how people pay or think about amounts.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 8,
-   "problem": "“비트코인의 주요 기준” drops the unit reference from “bitcoin’s main round units.” The headline comparison is against amounts that are round at specified bitcoin denominations, not against a general Bitcoin criterion.",
-   "fix": "<b>이제 비트코인 네트워크에 기록된 소액은 비트코인 쪽의 주요 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많은데, 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다.</b>"
+   "problem": "“비트코인의 주요 단위” means Bitcoin’s main denomination units, not the main increments used to classify amounts as round. That leaves the comparison in the headline finding unclear.",
+   "fix": "<b>이제 비트코인 네트워크에 기록된 소액은 비트코인 쪽의 주요 반올림 기준 단위에 딱 맞아떨어지는 경우보다 달러로 딱 떨어지는 경우가 더 많으며, 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다.</b>"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "“달러 비율” does not say what the 1.7%–5.1% figures count. In this standalone summary point, readers could take them to be the share of amounts denominated in dollars rather than the share that look round in dollars.",
-   "fix": "달러로 딱 떨어지는 소액의 비율은 연도별로 1.7%에서 5.1% 사이였으며, 평균은 2015–19년보다 조금 높았습니다."
+   "segment": 31,
+   "problem": "“사람들이 어떤 돈으로 계산하는지” can mean which currency people pay with. The English refers to the currency in which people reckon amounts.",
+   "fix": "Replace “사람들이 어떤 돈으로 계산하는지에 대한” with “사람들이 금액을 생각할 때 어느 통화를 기준으로 삼는지에 대한”."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“큰 금액일수록 통과하기 쉽기 때문입니다” says the test gets easier to pass as the amount increases. The English only says the test is easier to pass for large amounts; it does not claim that passability increases with size.",
-   "fix": "큰 금액은 이 검정을 통과하기가 더 쉽기 때문입니다(\"두 지표를 비교할 수 있는가?\" 참고)."
+   "severity": "major",
+   "segment": 37,
+   "problem": "“크기가 조정되는 비트코인 검정” makes it sound as if the size of the test changes. What needs to scale with the amount is the criterion for classifying it as round.",
+   "fix": "sats 간격의 영향을 확인하려면 금액 규모에 따라 딱 떨어짐의 판정 기준이 달라지는 비트코인 검정이 필요합니다."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 37,
-   "problem": "In “놓치는 달러로 딱 떨어지는 금액이 적은,” “놓치는” can attach to “달러,” obscuring the point that the test misses fewer dollar-round amounts on calm days, but can still miss some.",
-   "fix": "탐지 문제를 살펴보려면 가격 움직임이 작은 평온한 날에 비교를 반복합니다. 그런 날에는 달러로 딱 떨어지는 금액을 놓치는 경우가 더 적지만, 전혀 없는 것은 아닙니다."
+   "segment": 62,
+   "problem": "In the context of small payments, “sats로 계산하는 사람들” can be read as people who pay in sats. The hypothesis concerns people who use sats as their unit for reckoning amounts.",
+   "fix": "수수료가 오르면서 sats를 금액의 기준 단위로 삼는 사람들이 소액 지불을 그쪽으로 옮겼을 수 있으며, 그랬다면 온체인에서 비트코인으로 딱 떨어지는 금액의 비율은 낮아졌을 것입니다."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 39,
-   "problem": "“금액은 평온한 날에 가장 많이 나타납니다” can be read as saying calm days have the greatest number of dollar-round amounts. The heading describes where dollar rounding shows up most clearly in the measured share.",
-   "fix": "달러로 딱 떨어지는 것으로 집계된 소액 출력의 비율은 평온한 날에 가장 높습니다"
+   "segment": 83,
+   "problem": "“아무도 비트코인으로 계산하지 않는다” can be read as saying nobody pays in bitcoin. The English is about using bitcoin as the unit for reckoning amounts.",
+   "fix": "아무도 비트코인을 금액의 기준 단위로 삼지 않는다는 말을 듣는다면, 그것 역시 지나칩니다."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 73,
-   "problem": "“토큰 프로토콜이 영향을 미쳤을 가능성과 부합” recasts the observed timing match as a claim about possible causal influence. The English reports that the timing fits token protocols and then says the data cannot identify the relevant outputs.",
-   "fix": "증가 시점은 토큰 프로토콜의 활동 시기와 부합하지만, 이 데이터로는 어느 출력이 토큰 프로토콜과 관련됐는지 식별할 수 없습니다."
+   "severity": "major",
+   "segment": 149,
+   "problem": "“금액에 따라 크기가 조정되는 검정” does not say what scales and could refer to the size of the test rather than its rounding criterion.",
+   "fix": "다음 스캔에서는 금액 규모에 따라 딱 떨어짐의 판정 기준이 달라지는 검정을 두 통화 모두에 적용할 계획입니다."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 83,
-   "problem": "“반올림 측정” suggests a measurement based on rounding values. The study measures whether recorded amounts are already round under its criteria.",
-   "fix": "이제 가격이 비트코인으로 정해진다는 말을 듣는다면, 금액이 어느 단위로 딱 떨어지는지를 보는 이 지표는 그 주장을 거의 뒷받침하지 않습니다."
+   "severity": "major",
+   "segment": 151,
+   "problem": "“sats로 계산하는 사용자들” can be read as users who settle payments in sats. The proposed mechanism concerns users who reckon amounts in sats.",
+   "fix": "수수료 부담과 라이트닝 때문에 sats를 금액의 기준 단위로 삼는 사용자들이 체인 밖으로 옮겨 갔을 수 있습니다."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 104,
-   "problem": "“비트코인 경제를 발견 하나씩 이해합니다” is a broken calque: it does not clearly convey that each finding helps readers understand Bitcoin’s economy.",
-   "fix": "발견을 하나씩 살펴보며 비트코인 경제를 이해합니다."
+   "severity": "critical",
+   "segment": 153,
+   "problem": "“사람들이 계산하는 방식에 관한 확정된 사실” sounds like a statement about how people perform calculations. The limitation concerns whether the measured pattern establishes which unit people use to reckon amounts.",
+   "fix": "그래서 1,000 sats 결과를 대표 수치 옆에 두고, 달러의 우위를 사람들이 금액을 어느 단위로 생각하는지에 관한 확정된 사실이 아니라 측정된 패턴으로 설명합니다."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 111,
-   "problem": "“2015–19년 평균 21.5%에서 2022–26년 6.7%로” marks only the first figure as a mean. The 6.7% is also a mean of yearly shares, not a share pooled over all outputs in the later period.",
-   "fix": "1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%에서 2022–26년 평균 6.7%로 떨어졌습니다."
+   "severity": "major",
+   "segment": 156,
+   "problem": "“출력 수를 기준으로 집계한 시계열” can be read as a time series of output counts. The limitation is that each output contributes to the series, so repeated automated activity can dominate it.",
+   "fix": "각 출력에 같은 가중치를 부여한 시계열에서는 반복되는 자동화 활동이 전체 양상을 좌우할 수 있고, 인접한 날들은 서로 연관되어 있습니다."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 354,
-   "problem": "“한 번도 검증하지 않은 대안” can mean alternatives that were tried but never validated. “The ones never tested” says those alternatives were not tested at all.",
-   "fix": "결과를 약하게 하거나 뒤집는 대안과 한 번도 시험하지 않은 대안도 포함합니다."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 366,
-   "problem": "“그 반올림” says the revised text describes rounding the amounts, rather than whether the recorded amounts are round. “결제” departs from the fixed term “지불,” and “당신에게 의미하는 것” does not match the Korean heading in segment 82.",
-   "fix": "검색 제목, 독자 질문, 차트 설명 두 개, 그리고 &quot;여러분에게 주는 의미&quot;는 이제 지불, 사람들의 송금, 가격 책정이 아니라 비트코인 네트워크에 기록된 금액과 그 금액이 어느 단위로 딱 떨어지는지를 설명합니다."
+   "severity": "major",
+   "segment": 265,
+   "problem": "“사용자들은 흔히 달러로 생각한다” is a literal rendering that does not clearly convey the cited assumption that users commonly think of amounts in dollar terms.",
+   "fix": "\"users frequently think in terms of dollars\"(\"사용자는 금액을 생각할 때 달러를 기준으로 삼는 경우가 많다\")"
   }
  ],
  "could_not_verify": [
-  "The official English title of the linked methods note in segment 100 is not supplied. I could not verify whether the link text is a cited title, which would require keeping the English and adding the Korean translation in square brackets, or descriptive link text."
+  "The supplied text does not establish whether the link label in segment 100 is the official English title of the linked methods note or descriptive link text, so the glossary's rule for titles of the project's own pages could not be applied conclusively."
  ],
  "responses": {}
 }

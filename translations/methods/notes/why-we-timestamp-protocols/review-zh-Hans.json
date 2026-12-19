@@ -1,46 +1,46 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "zh-Hans",
- "translation_sha256": "6422c3dd4e250c5b5a8bea7263e8ff3fa27527b9586a9f0401bd209c13f5d193",
+ "translation_sha256": "59ae021d6293bc2bfdafb4257721f1c5f84af69851c04ba3714d18c20799d625",
  "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36059,
- "tokens_in": 8972,
- "tokens_out": 1672,
- "cost_usd": 0.0173,
+ "bytes_sent": 36091,
+ "tokens_in": 8983,
+ "tokens_out": 2242,
+ "cost_usd": 0.0202,
  "usage": {
-  "prompt_tokens": 8972,
-  "completion_tokens": 1672,
-  "total_tokens": 10644,
+  "prompt_tokens": 8983,
+  "completion_tokens": 2242,
+  "total_tokens": 11225,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1416,
+   "reasoning_tokens": 1983,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation is faithful enough to publish as a labelled translation once the first study’s citation includes its Chinese title, as the glossary requires.",
+ "verdict": "Only after the fix below. Segment 9 should make clear what property of a transaction output is used to group the data.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 36,
-   "problem": "The citation gives only “Does anyone price in bitcoin?” and omits the required bracketed Chinese title. Chinese readers relying on the translation are not told that the study asks about pricing in bitcoin, not paying with it.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币计价吗？]"
+   "segment": 9,
+   "problem": "“输出大小” can readily be read as the size of an output in bytes rather than its bitcoin amount. The English “output size” does not specify the unit, so the intended grouping needs to be confirmed before the wording is made explicit.",
+   "fix": "If the grouping is by bitcoin amount, use “按年份、输出金额、一天中的小时段或 script 类型拆分数据”. If it is by byte size, use “按年份、输出的字节数、一天中的小时段或 script 类型拆分数据”."
   }
  ],
  "could_not_verify": [
-  "Segment 9: The English does not specify whether “output size” means the amount in an output or its size in bytes. “输出大小” leaves the same distinction unresolved.",
-  "Segments 24–25: The two OpenTimestamps commands are not included in the supplied segments, so their preservation could not be checked."
+  "Whether “output size” in segment 9 means bitcoin amount or byte size.",
+  "The two OpenTimestamps commands referenced in segments 24–25 were not included, so their preservation could not be checked."
  ],
  "responses": {}
 }
