@@ -3160,6 +3160,7 @@ def build():
     compact_top_translated()
     localize_release_notes()
     serve_versions()
+    standardize_footers()
     add_language_menu()
     add_lang_support()
     add_image_sizes()
@@ -3277,7 +3278,17 @@ def focusable_tables():
             open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
 
 FLANG_CSS = ('.flang{flex-basis:100%;margin:0;color:var(--ink3);line-height:1.9}.flang a{margin:0 2px;white-space:nowrap}'
-             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}')
+             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}.flang-note{display:block;font-size:.85em}')
+
+def standardize_footers():
+    """One footer on every page (founder, Dec 19, 2026: "footer should be standardized all pages"). Kept study versions and
+    other pages built earlier carry an older footer; each is replaced by the current site footer, so the language menu
+    and the legal line are the same everywhere."""
+    cur = footer()
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<footer>' not in doc or 'class="flinks"' in doc.split('<footer>', 1)[1].split('</footer>')[0]: continue
+        open(f, 'w', encoding='utf-8').write(re.sub(r'<footer>.*?</footer>', lambda m: cur, doc, count=1, flags=re.S))
 
 def add_language_menu():
     """Footer language menu (founder, Dec 18, 2026: "do it footer", reversing his Dec 12 no-visible-switch rule). Every page that
@@ -3285,23 +3296,34 @@ def add_language_menu():
     languages the page is live in, each in its own name. The list is read from the page's own hreflang block, so it can
     never offer a page that is not built, and it appears on the translated pages too (language names are never translated).
     Choosing English records that choice (tools/translate/lang.js) so a reader is not sent back."""
-    from translation import LANGS as TL
-    by_html = {v['html_lang']: v for v in TL.values()}
+    from translation import LANGS as TL, NOTICE
+    by_html = {v['html_lang']: {**v, 'gt': NOTICE[k]['gt']} for k, v in TL.items()}
     for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
         doc = open(f, encoding='utf-8').read()
         if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
         alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
-        if not any(h in by_html for h, _ in alts): continue
         canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
-        items = []
-        for h, u in alts:
-            if h == 'en': items.append(('English', 'en', u))
-            elif h in by_html: items.append((by_html[h]['name'], h, u))
-        links = []
-        for name, h, u in items:
-            if u == canon: links.append(f'<span aria-current="true" lang="{h}">{name}</span>')
-            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{name}</a>')
-        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}</p>'
+        if not canon: continue
+        live = {h: u for h, u in alts if h in by_html}
+        en_url = dict(alts).get('en', canon)
+        en_path = en_url.replace(S['base_url'], '')
+        host = re.sub(r'^https?://', '', S['base_url']).split('/')[0].replace('-', '--').replace('.', '-')
+        links, machine = [], False
+        for h, v in by_html.items():
+            u = live.get(h)
+            if u is None:
+                # Not reviewed in this language yet: Google machine translation of the English page, marked as such
+                # (the same offer lang.js makes in the reader notice; the English page stays the official one).
+                mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                machine = True
+            elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
+            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
+        en = (f'<span aria-current="true" lang="en">English</span>' if en_url == canon
+              else f'<a href="{en_path}" hreflang="en" lang="en">English</a>')
+        links.insert(0, en)
+        note = ' <span class="flang-note">* Machine translation by Google, not reviewed by The Economic Node. The English page is the official one.</span>' if machine else ''
+        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}{note}</p>'
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
         open(f, 'w', encoding='utf-8').write(doc)
