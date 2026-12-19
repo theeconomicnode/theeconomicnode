@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
+ "post_sha256": "bbfcce9de966adbaa4c792b1c601b15a783bd0085e685f6a397afbca0ef2d75e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "591ff18b9cb563867da385e61c6867c3de994bc1359dae343764955d97972f44",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0432,
+ "usage": {
+  "prompt_tokens": 25591,
+  "completion_tokens": 3515,
+  "total_tokens": 29106,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3072,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked by two scope overclaims. The figures themselves match the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Few small amounts recorded on Bitcoin's blockchain are round” states a finding about small on-chain amounts generally. The study measured eligible amounts in simple transactions; the next sentence describes that sample but does not limit the opening claim to it.",
+   "fix": "Open: “In simple 2025 transactions, few amounts of 1,000 sats or more, worth under $100, were round in dollars or in sats.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Round amounts grew rarer on Bitcoin's blockchain” extends the decline to round amounts generally. The comparison that follows measures multiples of 1,000 sats; the study's average dollar-round share rose between the two periods.",
+   "fix": "Replace the sentence with: “Amounts round to 1,000 sats grew rarer in this group.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–3",
+   "problem": "The thread does not say that the recorded amounts include change. The study cannot separate change, which can affect either rounding share.",
+   "fix": "Add: “Change is included; this data can't separate it.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
