@@ -1,326 +1,277 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "id",
- "translation_sha256": "f34910f046d471c8533b189c96d3f8b27b008dcfac221342e4cab941f9d75c32",
- "source_sha256": "0a42f7f095c741a766e5a1022dce847897c32638c45ddd6e5471a0345c37bb54",
- "round": 2,
+ "translation_sha256": "7958974c176b92eb9703a8322e2e0ae1518d1f9138ee03291853e8db4305b695",
+ "source_sha256": "4fb9f7b1e90addf7fb1cf4caee8d787c34c680e01f143477ea2dc744ad474637",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 124614,
- "tokens_in": 35958,
- "tokens_out": 10987,
- "cost_usd": 0.0909,
+ "bytes_sent": 130276,
+ "tokens_in": 37339,
+ "tokens_out": 13916,
+ "cost_usd": 0.1069,
  "usage": {
-  "prompt_tokens": 35958,
-  "completion_tokens": 10987,
-  "total_tokens": 46945,
+  "prompt_tokens": 37339,
+  "completion_tokens": 13916,
+  "total_tokens": 51255,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6457,
+   "reasoning_tokens": 9650,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several passages confuse differences in coin turnover with differences in coin size, obscure how the turnover ratios were calculated, or fail to preserve a unit, test condition, or limitation.",
+ "verdict": "Only after the fixes below. The translation needs to identify Bitcoin in the standalone title, make clear what the spending rates and chart shares measure, and preserve the distinction between an estimated quantity and a bound established by the study.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Koin besar” omits “bitcoin” from the standalone title, leaving the kind of coin unspecified.",
+   "problem": "“Koin besar” omits “bitcoin,” leaving the subject unspecified in the standalone title.",
    "fix": "Koin bitcoin besar bergerak lebih cepat, tetapi selisihnya menyempit"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Memprediksi geraknya” loses the question about how often a bitcoin coin moves, and “berputar lebih cepat” drops the magnitude qualifier “far.”",
-   "fix": "Apakah ukuran koin bitcoin memprediksi seberapa sering koin itu berpindah? Perputaran koin besar jauh lebih cepat pada 2014–2025, tetapi rasionya turun dari sekitar 54 kali menjadi 6,5 kali pada 2023–25."
+   "problem": "“Apakah ukuran koin memprediksi geraknya?” omits Bitcoin and asks about movement generally instead of how often a coin moves. “Dari sekitar 54 ke 6,5 kali” also leaves the unit implicit at the first endpoint.",
+   "fix": "Apakah ukuran koin bitcoin memprediksi seberapa sering koin itu berpindah? Pada 2014–2025, laju perputaran koin besar jauh lebih tinggi daripada laju perputaran koin kecil, tetapi rasionya turun dari sekitar 54 kali menjadi 6,5 kali pada 2023–25."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 11,
-   "problem": "“Seperseratus juta dari satu bitcoin” can be read as one hundredth of a million bitcoin, rather than one part in a hundred million of one bitcoin.",
-   "fix": "(Satu sat adalah satu dari seratus juta bagian yang sama dari satu bitcoin.)"
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Menarik satu garis melalui kedelapan ukuran” can imply that the line passes through all eight observed values. The reported comparison comes from fitting one line using all eight bands.",
+   "fix": "Replace “dengan menarik satu garis melalui kedelapan ukuran” with “berdasarkan satu garis tren yang diestimasi dari data kedelapan kelompok ukuran”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Bagian tengah melambat, selisih menutup” leaves both referents unclear and can suggest the gap disappeared rather than narrowed.",
-   "fix": "Tahun demi tahun: perputaran koin berukuran menengah melambat, selisih perputaran menyempit"
+   "segment": 25,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as the issuance of Bitcoin coins. The heatmap measures the spending of existing coins.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Kira-kira kelipatan yang sama lebih cepat” makes it unclear that equal steps in shade denote approximately equal multiplicative increases in turnover.",
-   "fix": "Setiap kenaikan satu tingkat ke warna yang lebih gelap menunjukkan bahwa laju perputaran naik dengan faktor yang kurang lebih sama."
+   "segment": 37,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the heatmap.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 53,
-   "problem": "“Selisih ukuran menyusut” makes the coin sizes themselves sound closer. “Selisih antara periode tertinggi dan terendah” also leaves unclear that 6 to 11 is the ratio of the largest period-specific turnover gap to the smallest.",
-   "fix": "Jika dua belas tahun itu dibagi menjadi tiga periode, kesenjangan laju perputaran antarukuran koin menyempit tajam pada periode terakhir. Jika kedelapan kelompok ukuran diperhitungkan, bitcoin dalam koin terbesar dibelanjakan dengan laju sekitar 54 kali laju bitcoin dalam koin terkecil pada 2014–19. Rasionya sekitar 38 kali pada 2020–22 dan sekitar 6,5 kali pada 2023–25. Jika hanya kelompok terkecil dan terbesar yang dibandingkan, rasionya sekitar 66, 115, dan 9 kali: urutan dua periode awal terbalik, tetapi dengan kedua cara pengukuran, kesenjangannya jauh lebih kecil pada 2023–25. Bahkan setelah memperhitungkan seberapa besar pengaruh bulan-bulan tertentu terhadap angka-angka ini, kesenjangan terbesar di antara ketiga periode tetap sekitar 6 hingga 11 kali kesenjangan terkecil. Itu jauh di atas faktor 2 yang sebelumnya kami tetapkan sebagai ambang yang bermakna."
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the dot plot.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Selisih ukuran menyempit” says the difference in size narrowed rather than the difference in turnover across size bands.",
-   "fix": "Kesenjangan laju perputaran antarukuran koin menyempit setelah 2022"
+   "severity": "major",
+   "segment": 65,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the dot plot.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F8",
-   "severity": "critical",
+   "severity": "major",
    "segment": 76,
-   "problem": "“Selisih ukuran bukanlah ciri tetap” makes the main conclusion about the difference in coin sizes rather than how much more often larger coins were spent.",
-   "fix": "Namun, seberapa besar perbedaan laju pembelanjaannya berubah tajam, sehingga kesenjangan laju perputaran antarukuran koin bukanlah ciri tetap sistem ini."
+   "problem": "“Dibelanjakan seperlima hingga sepertiga sesering pada” is an opaque calque that obscures the comparison: one fifth to one third is the fraction of the earlier rate. “Yang terbesar ... turun dari 44 per tahun” also leaves unclear what fell.",
+   "fix": "Tiga hal terjadi sekaligus. Pada 2023–25, laju perputaran koin berukuran 0,01 hingga 1 BTC hanya seperlima hingga sepertiga dari lajunya pada 2014–19. Laju perputaran koin terkecil, 1.000 hingga 10.000 sats, naik dari kurang dari sekali setahun menjadi sekitar dua kali setahun. Laju perputaran koin terbesar, 100 BTC atau lebih, turun dari 44 kali setahun pada 2014–19 dan 74 kali setahun pada 2020–22 menjadi 17 kali setahun. Ini adalah temuan utama. Sepanjang 2014–2025, koin yang lebih besar lebih sering dibelanjakan. Namun, seberapa jauh lebih seringnya berubah banyak, sehingga selisih laju perputaran antarukuran koin bukanlah ciri tetap sistem ini."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 93,
-   "problem": "“Catatan bertanggal mingguan dan bulanan” can mean records issued weekly and monthly. The limitation is that the records date events only at week and month resolution.",
-   "fix": "Untuk koin yang dibelanjakan kembali dalam hitungan jam, stok bitcoinnya sulit ditentukan karena catatan kami hanya mencatat waktu pada tingkat minggu dan bulan."
+   "segment": 78,
+   "problem": "“Berapa banyak yang dibelanjakan dalam satu hari” can refer to the amount of bitcoin spent on a day. The limitation is that the mean does not tell us how many coins were spent within a day of being created.",
+   "fix": "Koin dari kelompok itu yang dibelanjakan rata-rata berusia 0,7 hari. Ini adalah rata-rata sederhana dengan bobot yang sama untuk setiap koin, sehingga angka itu tidak menunjukkan berapa koin yang dibelanjakan dalam waktu satu hari sejak dibuat."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 95,
-   "problem": "“Ukuran-ukuran koin bergerak saling mendekat” suggests the coin sizes themselves changed. It is the turnover rates that converged, and not just in the largest bands.",
-   "fix": "Setelah 2022, laju perputaran antarukuran koin makin mendekati satu sama lain, bukan hanya pada kelompok ukuran terbesar."
+   "segment": 80,
+   "problem": "In “dari koin 100 BTC atau lebih yang berasal dari koin 10.000 BTC atau lebih,” “yang berasal” can modify the coins, implying that the chart traces where coins came from. The chart compares spent value, and the mean age is for the 10,000+ BTC coins.",
+   "fix": "Porsi pembelanjaan kelompok 100 BTC atau lebih yang disumbangkan oleh koin 10.000 BTC atau lebih, serta usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan"
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 96,
-   "problem": "“Koin besar dan kecil saling mendekat” suggests that coins or their sizes came closer together, rather than that their turnover rates converged.",
-   "fix": "Laju perputaran koin besar dan kecil makin mendekati satu sama lain"
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“Pengeluaran koin Bitcoin” can suggest issuance, and “koin 100+ BTC yang berasal dari koin 10.000 BTC atau lebih” can suggest coin ancestry. The percentages are shares of spent value, and the ages refer to the 10,000+ BTC coins.",
+   "fix": "Pembelanjaan koin Bitcoin menurut ukuran koin: setiap kolom menunjukkan porsi total pembelanjaan kelompok 100+ BTC yang disumbangkan oleh koin 10.000 BTC atau lebih: 5% pada 2014-19, 54% pada 2020-22, dan 14% pada 2023-25. Usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan: 31 hari, 0,7 hari, dan 19 hari."
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 98,
-   "problem": "“Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” does not clearly distinguish the modeled turnover ratio from the observed ratio of the two end bands.",
-   "fix": "Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, dan 6,5 kali."
+   "severity": "critical",
+   "segment": 86,
+   "problem": "“Pengeluaran koin Bitcoin” can suggest issuance, and “koin 100+ BTC yang berasal dari koin 10.000 BTC atau lebih” can suggest coin ancestry. The percentages are shares of spent value, and the ages refer to the 10,000+ BTC coins.",
+   "fix": "Pembelanjaan koin Bitcoin menurut ukuran koin: setiap kolom menunjukkan porsi total pembelanjaan kelompok 100+ BTC yang disumbangkan oleh koin 10.000 BTC atau lebih: 5% pada 2014-19, 54% pada 2020-22, dan 14% pada 2023-25. Usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan: 31 hari, 0,7 hari, dan 19 hari."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 107,
-   "problem": "“Menurut garis terpasang” obscures that these figures are estimated from a fitted line, not calculated directly from the two end bands.",
-   "fix": "Rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, diestimasi dari garis regresi untuk kedelapan kelompok: 54× pada 2014–19, 38× pada 2020–22, 6,5× pada 2023–25."
+   "segment": 91,
+   "problem": "“Koin 100 BTC atau lebih yang berasal dari koin 10.000 BTC atau lebih” can be read as a statement about coin ancestry rather than a share of the value spent. “Rata-rata atas koin” also leaves the basis of the average unclear.",
+   "fix": "<b>Cara membaca:</b> setiap kolom menunjukkan porsi total bitcoin yang dibelanjakan dari kelompok 100 BTC atau lebih yang disumbangkan oleh koin 10.000 BTC atau lebih. Di bawah setiap kolom tercantum usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan, dengan bobot yang sama untuk setiap koin."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 108,
-   "problem": "“Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” does not clearly distinguish the modeled turnover ratio from the observed ratio of the two end bands.",
-   "fix": "Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, dan 6,5 kali."
+   "segment": 93,
+   "problem": "“Angka itu tidak mencapai batas tersebut” comes immediately after the preset threshold and can refer back to that threshold rather than to the maximum estimated reduction.",
+   "fix": "Bahkan penurunan maksimum itu tidak mencapai ambang tersebut."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 117,
-   "problem": "“Menurut garis terpasang” obscures that these figures are estimated from a fitted line, not calculated directly from the two end bands.",
-   "fix": "Rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, diestimasi dari garis regresi untuk kedelapan kelompok: 54×, 38×, 6,5×."
+   "segment": 98,
+   "problem": "“Pengeluaran koin Bitcoin” can mean coin issuance, and “grafik kemiringan perputaran” suggests that the chart plots slopes. The lines connect turnover values across periods.",
+   "fix": "Pembelanjaan koin Bitcoin menurut ukuran koin: grafik yang menghubungkan angka perputaran tiap kelompok ukuran dalam tiga periode, dengan skala logaritmik. Perputaran koin 100 BTC atau lebih berturut-turut 43,7, 74,4, dan 16,8; untuk koin terkecil, 0,66, 0,65, dan 1,95. Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, lalu 6,5 kali."
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 140,
-   "problem": "“Atau lebih banyak bitcoin mengendap” no longer explicitly marks the third explanation as a possibility, unlike “could have settled.”",
-   "fix": "Atau, mungkin lebih banyak bitcoin tersimpan dalam koin berukuran menengah tanpa ada perubahan dalam seberapa sering orang membelanjakan bitcoin."
+   "severity": "major",
+   "segment": 108,
+   "problem": "“Pengeluaran koin Bitcoin” can mean coin issuance, and “grafik kemiringan perputaran” suggests that the chart plots slopes. The lines connect turnover values across periods.",
+   "fix": "Pembelanjaan koin Bitcoin menurut ukuran koin: grafik yang menghubungkan angka perputaran tiap kelompok ukuran dalam tiga periode, dengan skala logaritmik. Perputaran koin 100 BTC atau lebih berturut-turut 43,7, 74,4, dan 16,8; untuk koin terkecil, 0,66, 0,65, dan 1,95. Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, lalu 6,5 kali."
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 141,
-   "problem": "“Pengelompokan transaksi (batching)” suggests grouping existing transactions, rather than combining multiple payments in one transaction.",
-   "fix": "penggabungan beberapa pembayaran dalam satu transaksi (batching)"
+   "segment": 122,
+   "problem": "“Koin terkecil tetap sekitar 2 per tahun” can be read as a count of coins per year, rather than annual turnover for the smallest band.",
+   "fix": "Laju perputaran koin terkecil tetap sekitar 2 kali setahun, seperti pada 2023–25."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 144,
-   "problem": "“Studi kami adalah tampilan menurut ukuran koin” reads like a description of a display, obscuring the contrast between studying holders and studying coin sizes.",
-   "fix": "Temuan itu menyangkut pemegang, bukan ukuran koin; studi kami menelaah Bitcoin menurut ukuran koin sepanjang sejarahnya."
+   "segment": 125,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the chart.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“Melaporkan selisih ukuran” makes the original figure sound like a difference in coin size. “Ledakan koin yang sangat besar” suggests a surge in coins rather than a surge in spending them shortly after creation.",
-   "fix": "Awalnya kami melaporkan kesenjangan laju perputaran antarukuran koin sebagai satu angka untuk 2014 hingga 2025. Analisis per periode menunjukkan bahwa kesenjangan itu sendiri berubah. Kesenjangannya sangat besar sebelum 2023 dan jauh lebih kecil sejak itu. Pada periode tersibuk bagi kelompok koin terbesar, terjadi lonjakan pembelanjaan koin yang sangat besar tak lama setelah koin-koin itu dibuat."
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the chart.",
+   "fix": "Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”."
   },
   {
    "id": "F20",
    "severity": "critical",
    "segment": 147,
-   "problem": "“Selisih ukuran menyempit” names the wrong quantity, and “membatasi seberapa besar” reads as imposing a limit on the contribution rather than estimating a bound on it.",
-   "fix": "Studi ini menunjukkan bahwa kesenjangan laju perputaran antarukuran koin menyempit tajam pada 2023–25. Studi ini juga menetapkan batas atas bagi besarnya kontribusi koin yang paling besar terhadap puncak 2020–22."
+   "problem": "“Memperkirakan batas atas” says the study estimates an upper bound. The English says the study establishes a bound; it does not present the bound itself as a tentative estimate.",
+   "fix": "Studi ini juga menetapkan batas atas kontribusi koin-koin terbesar terhadap laju perputaran pada puncak 2020–22."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 155,
-   "problem": "The key technical definition is left entirely in English as “unspent transaction output,” rather than explaining it in Indonesian with the glossary terms “output” and “transaksi.”",
-   "fix": "(Secara teknis, “output transaksi yang belum dibelanjakan”.)"
+   "segment": 172,
+   "problem": "“Mengapa kami menetapkan pengujian sebelum melihat hasilnya” replaces the English title of the linked project page instead of giving the English title followed by the bracketed translation.",
+   "fix": "<b>Baru mengenal cara kerja kami?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results</a> [Mengapa kami menetapkan pengujian sebelum melihat hasilnya]."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 160,
-   "problem": "“Koin 10.000 BTC” can read as coins worth exactly 10,000 BTC. The question refers back to the previously defined group of coins worth 10,000 BTC or more.",
-   "fix": "Apakah koin-koin bernilai 10.000 BTC atau lebih itu tidak penting?"
+   "severity": "major",
+   "segment": 195,
+   "problem": "“Urutannya naik secara ketat” does not clearly say what increased or in which order. The finding is that turnover rose at every step from a smaller band to the next larger one only in the listed years.",
+   "fix": "Replace “urutannya naik secara ketat hanya pada 2016, 2017, dan 2019 (eksploratif)” with “perputaran meningkat dari setiap kelompok ukuran ke kelompok berikutnya yang lebih besar hanya pada 2016, 2017, dan 2019 (hasil eksplorasi)”."
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 183,
-   "problem": "“Jumlah stok akhir hari pada periode itu” can mean the stock level rather than the sum of all daily stock levels. The denominator explicitly sums the end-of-day stock over the period.",
-   "fix": "Perputaran nilai = 365,25 × sats yang dibelanjakan dalam suatu periode ÷ hasil penjumlahan stok akhir hari untuk semua hari dalam periode itu."
+   "segment": 240,
+   "problem": "“Stoknya hanya dapat dibatasi” can mean that the stock itself can be limited. The English states a measurement limitation: the stock is known only within bounds.",
+   "fix": "Replace “stoknya hanya dapat dibatasi” with “stoknya hanya diketahui dalam suatu rentang”."
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 183,
-   "problem": "“Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” obscures the distinction between the fitted turnover ratio in H2 and the observed end-band ratios reported separately.",
-   "fix": "H2 rasio laju perputaran kelompok terbesar terhadap kelompok terkecil yang diestimasi dari garis regresi (exp dari 7 × kemiringan garis regresi ln perputaran untuk kelompok b1–b8)"
+   "segment": 243,
+   "problem": "“Memberi bobot sama pada dua belas rata-rata jumlah yang dipegang tahunan” describes equal weighting without clearly stating that P09 computes the mean of twelve annual mean holdings.",
+   "fix": "P09 menghitung rata-rata dari dua belas angka rata-rata stok tahunan, dengan bobot yang sama untuk setiap tahun; P009c membobot stok menurut hari kalender."
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 186,
-   "problem": "“Wilayah: Struktur moneter” sounds like a geographic label. “Territory” here identifies the study's subject area.",
-   "fix": "Bidang: Struktur moneter"
+   "segment": 248,
+   "problem": "“Output transaksi yang dapat dibelanjakan sebesar 1.000 sats atau lebih” attaches the threshold to what can be spent rather than to the value of the output. The definition requires both spendability and a minimum output value.",
+   "fix": "<b>Koin:</b> output transaksi yang dapat dibelanjakan dan bernilai 1.000 sats atau lebih, dari transaksi apa pun termasuk coinbase."
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 191,
-   "problem": "“Memberi catatan” suggests that adding a comment can change a finding's status. The English says later evidence must qualify the finding itself.",
-   "fix": "Status hanya berubah jika bukti yang muncul kemudian mereplikasi temuan, menunjukkan batas keberlakuannya, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang."
+   "severity": "critical",
+   "segment": 248,
+   "problem": "“Tempat mereka 0,003% darinya” does not clearly identify the denominator. The three outputs account for 0.003% of the 10–100 BTC band's stock.",
+   "fix": "Tiga output coinbase awal yang tidak akan pernah dapat dibelanjakan, yaitu output genesis dan dua output coinbase duplikat tahun 2010 (total 150 BTC), tetap tercatat dalam stok kelompok 10–100 BTC. Ketiganya menyumbang 0,003% dari stok kelompok tersebut dan tidak mengubah hasil apa pun."
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 200,
-   "problem": "“Menurut garis terpasang” does not clearly identify the reported ratio as the estimate from fitting across the size bands rather than the raw end-band comparison.",
-   "fix": "Rasio perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, adalah 53,9 (2014–19), 38,5 (2020–22), dan 6,5 (2023–25); maks ÷ min 8,3 (5,9–11,3)."
+   "segment": 296,
+   "problem": "“Setelah penyesuaian konstruksi transaksi” can imply that the researchers changed how transactions were built. They adjusted the comparison to account for transaction construction.",
+   "fix": "<b>gradien bertahan setelah konstruksi transaksi diperhitungkan</b>"
   },
   {
    "id": "F28",
    "severity": "critical",
-   "segment": 201,
-   "problem": "“54% nilai yang dibelanjakan dari 100+ BTC” leaves it unclear that the denominator is the total spent value from the coin band of 100 BTC or more.",
-   "fix": "Koin yang bernilai 10.000 BTC atau lebih saat dibuat menyumbang 54% dari total nilai yang dibelanjakan dari kelompok koin 100 BTC atau lebih pada 2020–22"
+   "segment": 298,
+   "problem": "“Memperkirakan batas atas” presents the upper bound as an estimate. The English says that the study establishes a bound on the contribution.",
+   "fix": "Studi ini juga menetapkan batas atas kontribusi koin-koin terbesar terhadap laju perputaran pada puncak 2020–22."
   },
   {
    "id": "F29",
    "severity": "major",
-   "segment": 231,
-   "problem": "“Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” obscures which statistic H2 tests. It is the fitted turnover ratio, not the division of the two observed end-band rates.",
-   "fix": "H2 ketergantungan era: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil yang diestimasi dari garis regresi (exp dari 7 × kemiringan garis regresi ln perputaran untuk kelompok b1–b8) berbeda dengan faktor ≥ 2 antarperiode (batas bawah interval 95% untuk maks ÷ min)"
+   "segment": 299,
+   "problem": "“Mempelajari umur menurut kohort usia” reduces “lifespans” to age, obscuring the distinction between the outcome studied and the age cohorts used to group it.",
+   "fix": "Replace “mempelajari umur menurut kohort usia” with “mempelajari masa hidup koin menurut kohort usia”."
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 240,
-   "problem": "“Pembelanjaan oleh koin ... tepat menurut bulan; stoknya hanya diketahui dalam batas” does not clearly convey the contrast: monthly spending totals are known exactly, whereas the stock can only be bounded.",
-   "fix": "<b>Stok koin terbesar:</b> jumlah yang dibelanjakan dari koin yang bernilai 10.000 BTC atau lebih saat dibuat diketahui secara pasti untuk setiap bulan; stoknya hanya dapat dibatasi, karena catatan seluruh blockchain hanya menunjukkan rentang 1.000 blok untuk waktu pembuatan dan bulan untuk waktu pembelanjaan."
+   "segment": 299,
+   "problem": "“Agen yang diidentifikasi melalui pengelompokan ... memiliki velositas lebih tinggi jika lebih kaya” can suggest that real agents were identified and that an agent's velocity changes if it becomes wealthier. The English reports a comparison between wealthier and less wealthy agents inferred by clustering.",
+   "fix": "Replace “agen yang diidentifikasi melalui pengelompokan (clustering) memiliki velositas lebih tinggi jika lebih kaya” with “agen hasil pengelompokan (clustering) yang lebih kaya memiliki velositas lebih tinggi”."
   },
   {
    "id": "F31",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“Tinjauan eksternal” presents the post-run check as an external review. If “outside review” means that the check was performed outside the review process, the translation reverses the disclosure. The English parenthetical is ambiguous in isolation.",
-   "fix": "<b>Pemeriksaan batas setelah pengujian (di luar proses tinjauan):</b>"
+   "severity": "major",
+   "segment": 304,
+   "problem": "“Kumpulan pemindaian-2” can be read as a collection of scans rather than the data batch from the second scan. This obscures what was frozen with P09.",
+   "fix": "Protokol P09 dibekukan bersama kumpulan data dari pemindaian kedua dan diberi cap waktu di Bitcoin sebelum data dibuka."
   },
   {
    "id": "F32",
    "severity": "major",
-   "segment": 243,
-   "problem": "“Rata-rata kepemilikan tahunan” and “membobot kepemilikan” can be read as measuring ownership rather than the amount of bitcoin held. The two methods weight stock differently.",
-   "fix": "<b>Rumus perputaran:</b> P09 menghitung rata-rata dari dua belas nilai rata-rata stok tahunan dengan bobot yang sama; P009c membobot stok menurut hari kalender."
+   "segment": 309,
+   "problem": "“Setelah penyesuaian konstruksi transaksi” can imply that the researchers changed transaction construction. The result is that the gradient persisted after accounting for construction in the comparison.",
+   "fix": "Selesai (12 Desember 2026, 19:08 UTC): gradien bertahan setelah konstruksi transaksi diperhitungkan"
   },
   {
    "id": "F33",
-   "severity": "critical",
-   "segment": 248,
-   "problem": "“Rasio rata-rata,” used twice, can mean an average ratio. The definition specifies a ratio of two means, explicitly contrasted with averaging the yearly ratios.",
-   "fix": "Replace both instances of “rasio rata-rata” with “rasio antara dua nilai rata-rata”."
+   "severity": "major",
+   "segment": 349,
+   "problem": "“Kutipan dikoreksi” says that quotations were corrected. The revision corrected bibliographic references, specifically author and title details.",
+   "fix": "Replace “Kutipan dikoreksi:” with “Rujukan dikoreksi:”."
   },
   {
    "id": "F34",
-   "severity": "critical",
-   "segment": 250,
-   "problem": "“Penerbitan pada blok 979.414” can mean issuance in that single block rather than cumulative issuance through that height. “Jika tidak berhenti” can also read as “if it does not stop,” obscuring the stop rule.",
-   "fix": "T0: stok hasil rekonstruksi harus berada antara 99,9% dan 100% dari jumlah bitcoin yang telah diterbitkan hingga blok 979.414, dan stok tidak boleh negatif pada kelompok mana pun di hari mana pun. Jika salah satu syarat tidak terpenuhi, pengujian dihentikan. Hasil: lolos (99,9996%)."
-  },
-  {
-   "id": "F35",
    "severity": "major",
-   "segment": 283,
-   "problem": "“Campuran gabungan 2014–2025 jenis transaksi” places the year range where it can be read as modifying the number of transaction types. It is the period over which the mix was pooled.",
-   "fix": "distandardisasi berdasarkan komposisi jenis transaksi gabungan untuk periode 2014–2025"
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 295,
-   "problem": "“Didukung (melemah)” can mean the support weakened. The verdict is that the predicted weakening of the gradient was supported.",
-   "fix": "Didukung (pelemahan gradien)"
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 298,
-   "problem": "“Selisih ukuran menyempit” names the wrong quantity, and “membatasi seberapa besar” reads as imposing a limit on the contribution rather than estimating a bound on it.",
-   "fix": "Studi ini menunjukkan bahwa kesenjangan laju perputaran antarukuran koin menyempit tajam pada 2023–25. Studi ini juga menetapkan batas atas bagi besarnya kontribusi koin yang paling besar terhadap puncak 2020–22."
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Agen berkluster” can suggest that the agents themselves operate in clusters. “Clustered agents” refers to analytic units formed by clustering.",
-   "fix": "menemukan pada empat blockchain lain bahwa agen yang diidentifikasi melalui pengelompokan memiliki laju perputaran lebih tinggi jika kekayaannya lebih besar"
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 299,
-   "problem": "“Dasbor berbayar tidak dicari” says the dashboards were not sought out. The limitation is that their contents were not included in the search.",
-   "fix": "Catatan pencarian bukan bukti bahwa tidak ada yang sebanding; penelusuran tidak mencakup dasbor yang hanya dapat diakses dengan membayar."
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 327,
-   "problem": "“Ukuran yang digunakan” can be read as a list of the coin sizes used in the study. This heading introduces the study's measurement metrics.",
-   "fix": "Metrik yang digunakan"
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 328,
-   "problem": "“Halaman ukuran” sounds like a page about coin sizes, rather than the page that defines the metrics and lists the studies that use them.",
-   "fix": "Di <a href=\"/methods/measures/\">halaman metrik</a> kami, setiap definisi bersama dicantumkan beserta daftar studi yang menggunakannya."
+   "segment": 374,
+   "problem": "“Semua berkas keluaran dibangun ulang” reads as a statement that the files were rebuilt. The English states the reproducibility property: every output can be regenerated byte for byte.",
+   "fix": "Replace “semua berkas keluaran dibangun ulang persis sama byte demi byte” with “setiap berkas keluaran dapat dihasilkan ulang dengan hasil yang identik byte demi byte”."
   }
  ],
  "could_not_verify": [
-  "Whether “outside review” in segment 242 means a check outside the review process or a check by an external reviewer. The proposed fix assumes the former.",
-  "The rendered charts and tables, including whether the 2026 share and age appear in the graphic itself. Only the supplied text and attributes were available."
+  "Text embedded in the chart images or contained in linked materials was not supplied; only the extracted labels, captions, and descriptions could be checked.",
+  "The destination pages were not supplied, so descriptive internal link text could not always be distinguished from formal page titles."
  ],
  "responses": {}
 }

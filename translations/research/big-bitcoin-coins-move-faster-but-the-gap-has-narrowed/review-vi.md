@@ -1,71 +1,51 @@
 # Translation review: /vi/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f7cd0385980ca237d825264c2ac6887e95620a8be27791723725e1f79d3d3177`; 37903 tokens in, 10947 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c37f2d5cb433593192d86d448c5b62497a6832a2ee514eb9d602a939803f3346`; 39158 tokens in, 9853 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The Vietnamese translation needs corrections to the turnover comparisons, the scope of the 2026 result, and several descriptions of what the tests and published data establish.
+Only after the fixes below. The Vietnamese generally preserves the study’s findings and limitations, but several passages can mislead readers about what was measured, how a test was defined, or which data a figure refers to.
 
 ## Findings
 
-- **F1** (major, segment 2): “Kích thước coin có cho biết tần suất di chuyển?” drops “bitcoin” and asks whether size tells the reader the frequency rather than whether size predicts it.  
-  Proposed fix: Có thể dự đoán tần suất di chuyển của một coin bitcoin dựa vào kích thước của nó không?
-- **F2** (critical, segment 20): “Nó đã sai” states that the prediction was wrong rather than saying that it did not hold on this measure. “Đó” also follows the sentence saying the opposite of what was predicted.  
-  Proposed fix: Từ cách tiền mặt lưu thông, chúng tôi dự đoán các coin lớn sẽ ít luân chuyển. Chúng tôi ghi lại dự đoán này trước khi mở dữ liệu, nhưng theo thước đo này, dự đoán đó không đứng vững: coin càng lớn thì càng được chi tiêu thường xuyên.
-- **F3** (critical, segment 20): “Tám nhóm xếp theo đúng thứ tự kích thước” says the groups are ordered by size but does not say that their turnover follows that order. That is the finding, not a description of how the groups were listed.  
-  Proposed fix: Xét toàn bộ giai đoạn, vòng quay tăng dần theo kích thước qua cả tám nhóm: vòng quay của nhóm lớn nhất gấp khoảng 39 lần vòng quay của nhóm nhỏ nhất.
-- **F4** (critical, segment 49): “Tăng thêm khoảng cùng một bội số” can be read as adding an increment. Each shade step represents roughly the same multiplicative factor.  
-  Proposed fix: Mỗi bậc đậm hơn tương ứng với việc nhân vòng quay với một hệ số gần như nhau.
-- **F5** (major, segment 74): “Mỗi bước trên thang đo là một phép nhân: 1, 3, 10, 30, 100” makes the listed values sound like successive multipliers. They are tick labels on a multiplicative scale.  
-  Proposed fix: Thang đo là thang logarit, với các mốc 1, 3, 10, 30, 100.
-- **F6** (major, segment 79): “Các coin lớn nhất” loses the distinction between the largest regular size band and the very largest coins within it, which are the subject of this chart.  
-  Proposed fix: Các coin cực lớn: một đợt chi tiêu lại nhanh và dồn dập
-- **F7** (major, segment 98): “Các coin từ 100 BTC trở lên là 43,7, 74,4, 16,8” predicates the numbers of the coins themselves. The numbers are the groups’ turnover in the three periods.  
-  Proposed fix: Vòng quay của nhóm coin từ 100 BTC trở lên lần lượt là 43,7, 74,4 và 16,8; của nhóm coin nhỏ nhất lần lượt là 0,66, 0,65 và 1,95.
-- **F8** (major, segment 108): “Các coin từ 100 BTC trở lên là 43,7, 74,4, 16,8” predicates the numbers of the coins themselves. The numbers are the groups’ turnover in the three periods.  
-  Proposed fix: Vòng quay của nhóm coin từ 100 BTC trở lên lần lượt là 43,7, 74,4 và 16,8; của nhóm coin nhỏ nhất lần lượt là 0,66, 0,65 và 1,95.
-- **F9** (critical, segment 133): “Xu hướng 2023–25 tiếp tục” can mean turnover continued to converge or the gap continued to narrow. The English says the 2026 result is consistent with the pattern observed in 2023–25 persisting, not with a directional trend continuing.  
-  Proposed fix: Kết quả này phù hợp với khả năng đặc điểm quan sát được trong giai đoạn 2023–25 vẫn duy trì đến hết ngày 8 tháng 12 năm 2026, nhưng dữ liệu của một năm chưa trọn vẹn không đủ để kết luận rằng đặc điểm đó đã được duy trì.
-- **F10** (major, segment 140): “Làm các coin nhỏ đắt hơn hoặc rẻ hơn để di chuyển” can be read as making the coins themselves more or less expensive. The hypothesis concerns the cost of moving them.  
-  Proposed fix: Ở những năm khác nhau, phí có thể khiến chi phí chuyển các coin nhỏ cao hơn hoặc thấp hơn.
-- **F11** (major, segment 141): “Cũng có thể như vậy” does not clearly say what the listed mechanisms might explain. “Dịch chuyển số tiền giữa các nhóm bitcoin cố định” can also suggest that existing coins change bands; the English refers to amounts falling into different bands while the thresholds in bitcoin stay fixed.  
-  Proposed fix: Chênh lệch cũng có thể thu hẹp do các thiết lập mặc định của ví về cách chọn coin và xử lý tiền thừa, việc gộp nhiều khoản thanh toán vào một giao dịch, việc hợp nhất (gộp nhiều coin nhỏ thành một), hoặc biến động giá khiến số tiền giao dịch rơi vào các nhóm kích thước khác nhau dù các ngưỡng tính bằng bitcoin vẫn cố định.
-- **F12** (major, segment 144): “Kích thước coin của Bitcoin không xếp theo cách đó” sounds like a statement about how coin sizes are arranged or denominated. The comparison is about how denomination or size relates to spending and holding.  
-  Proposed fix: Mối liên hệ giữa kích thước coin và mức độ luân chuyển của bitcoin không giống mối liên hệ giữa mệnh giá và cách sử dụng tiền mặt.
-- **F13** (critical, segment 146): “Khoảng cách kích thước” makes the reported figure sound like a difference in the sizes of coins. The figure is the gap in turnover between size bands, and it is that gap that changed by period.  
-  Proposed fix: Ban đầu, chúng tôi dùng một con số duy nhất cho giai đoạn 2014 đến 2025 để báo cáo chênh lệch vòng quay giữa các nhóm kích thước. Khi xem xét từng giai đoạn, chúng tôi thấy chính mức chênh lệch này đã thay đổi. Chênh lệch rất lớn trước năm 2023 và nhỏ hơn nhiều kể từ đó.
-- **F14** (critical, segment 147): “Các coin lớn nhất” can refer to the 100+ BTC band as a whole. The bound concerns the very largest subset within that band.  
-  Proposed fix: Nghiên cứu cũng xác định cận trên cho mức đóng góp của các coin cực lớn vào đỉnh 2020–22.
-- **F15** (critical, segment 160): “Các coin 10.000 BTC” reads as coins of exactly 10,000 BTC. The English question uses shorthand for the previously defined group of coins of 10,000 BTC or more.  
-  Proposed fix: Vậy các coin từ 10.000 BTC trở lên khi đó không quan trọng sao?
-- **F16** (critical, segment 163): “Số liệu tổng hợp theo ngày” can include daily averages or other aggregate statistics. The publication disclosure is narrower: only daily totals by size band are published.  
-  Proposed fix: Không. Chúng tôi chỉ công bố các tổng số hằng ngày của từng nhóm kích thước. Không công bố danh tính người nắm giữ hay thông tin nhận diện bất kỳ địa chỉ hoặc giao dịch nào.
-- **F17** (critical, segment 183): “Một phép kiểm tra sau khi chạy trên lưới theo ngày” can mean the original run used the daily grid. The daily grid was used for the separate check carried out after the run.  
-  Proposed fix: một phép kiểm tra trên lưới theo ngày, thực hiện sau lần chạy, cho kết quả 47,2%
-- **F18** (major, segment 185): “Độ dốc theo kích thước được ủng hộ” makes the result sound like support for a fitted slope. The size-gradient result concerns turnover rising with size; the fitted slope is used separately for the period comparison.  
-  Proposed fix: Kết quả ủng hộ nhận định rằng vòng quay tăng theo kích thước coin;
-- **F19** (major, segment 228): “H1 độ dốc theo kích thước” labels H1 as a slope test, although its listed criteria are the end-band turnover ratio and Spearman’s rank correlation.  
-  Proposed fix: H1 vòng quay tăng theo kích thước coin trong giai đoạn 2014–2025: cận dưới 95% của vòng quay b8 ÷ b1 ≥ 2 và Spearman ρ ≥ 0,7
-- **F20** (major, segment 241): “Quy tắc quyết định đã viết sẽ quyết định” puts the decision in the future. The written rule already governs the corrected verdicts stated here.  
-  Proposed fix: Theo quy tắc quyết định đã ghi, H3 không được ủng hộ và phép kiểm tra thứ cấp vẫn chưa có kết luận.
-- **F21** (major, segment 243): “Phép kiểm tra cấu trúc các khối 276.000–931.000” reads as a check of block structure. The check concerns transaction construction and covers that block range.  
-  Proposed fix: phép kiểm tra cấu trúc giao dịch: các khối 276.000–931.000 (2014–2025)
-- **F22** (major, segment 283): “Tỷ lệ gộp 2014–2025 của các loại giao dịch” sounds like a single pooled ratio. The standardization uses the pooled distribution across all listed transaction types.  
-  Proposed fix: được chuẩn hóa theo cơ cấu các loại giao dịch trong dữ liệu gộp của giai đoạn 2014–2025
-- **F23** (critical, segment 283): “Hiệu ứng có ý nghĩa được cố định từ trước” sounds as though the effect itself was fixed, or as though the protocol specifies statistical significance. The group fixed the minimum effect size it would treat as meaningful.  
-  Proposed fix: Ngưỡng để coi hiệu ứng là đủ lớn được đặt trước ở hệ số 2.
-- **F24** (critical, segment 298): “Các coin lớn nhất” can mean the entire 100+ BTC band. The bound applies to the very largest subset within it.  
-  Proposed fix: Nghiên cứu cũng xác định cận trên cho mức đóng góp của các coin cực lớn vào đỉnh 2020–22.
-- **F25** (major, segment 299): “Độ nghỉ” and “độ nghỉ trung bình” are opaque calques for Bitcoin dormancy. The passages describe a measure of how long coins remain unmoved, not a measure of pauses in network activity.  
-  Proposed fix: Replace “độ nghỉ trung bình” with “thời gian trung bình coin không di chuyển” and “độ nghỉ và tuổi coin” with “thời gian coin không di chuyển và tuổi coin”.
-- **F26** (major, segment 316): “Quy tắc quyết định đã viết sẽ quyết định H3” presents the H3 determination as pending. The English says the written rule governs the determination.  
-  Proposed fix: kết luận về H3 căn cứ vào quy tắc quyết định đã ghi
-- **F27** (major, segment 333): “Mọi chỉnh sửa” and “trang chỉnh sửa” refer to edits generally. The second sentence specifically promises a research-wide record of corrections, distinct from the revision log for all changes to this study.  
-  Proposed fix: Mọi đính chính trong các nghiên cứu của chúng tôi đều được liệt kê trên <a href="/corrections/">trang đính chính</a>.
-- **F28** (major, segment 341): In “các bản rà soát, được người sáng lập phê duyệt,” the approval can attach to the reviews. The English says the founder approved publication.  
-  Proposed fix: Công bố lần đầu. <span class="muted">Lý do: Người sáng lập phê duyệt việc công bố sau các phép kiểm định đã đóng băng P09, P009b và P009c, các phiên khám phá, việc rà soát các công trình nghiên cứu trước đây và các bản rà soát.</span>
+- **F1** (major, segment 2): “Kích thước coin có dự đoán tần suất di chuyển?” drops “bitcoin” and does not clearly ask whether a coin’s size predicts how often that same coin moves. The description can be read apart from the page title.  
+  Proposed fix: Kích thước của một coin bitcoin có giúp dự đoán tần suất di chuyển của coin đó không?
+- **F2** (critical, segment 11): “Coin càng lớn càng được chi tiêu thường xuyên hơn” turns the comparative heading into a general rule that spending frequency increases at each step in size. The sentence gives a comparison between two bands, normalized by the amount held.  
+  Proposed fix: <b>Coin lớn được chi tiêu thường xuyên hơn:</b>
+- **F3** (major, segment 12): “Vẽ một đường qua cả tám nhóm kích thước” can suggest that the line passes through every observed point. The reported ratios come from fitting one line using all eight groups, not from joining the observed points.  
+  Proposed fix: khi khớp một đường xu hướng với dữ liệu của cả tám nhóm kích thước
+- **F4** (major, segment 18): “Chúng hình thành từ bất kỳ khoản tiền nào được gửi đi, cộng với tiền thừa” can be read as saying that a coin contains the amount sent plus the change. The preceding sentence identifies change as a separate new coin.  
+  Proposed fix: Kích thước coin không cố định như mệnh giá tiền giấy: kích thước của các coin mới tùy thuộc vào số tiền gửi đi và số tiền thừa trả lại.
+- **F5** (critical, segment 74): “Mỗi bước trên thang đo là một phép nhân: 1, 3, 10, 30, 100” makes the listed values sound like successive multipliers. They are tick values on a multiplicative scale.  
+  Proposed fix: Các bước trên thang đo biểu thị mức tăng theo tỷ lệ; các mốc là 1, 3, 10, 30, 100.
+- **F6** (critical, segment 78): After mentioning both size thresholds, “Những coin được chi tiêu” leaves the 0,7-day mean open to being read as a mean for all spent coins in the 100+ BTC band. It refers to the spent coins of 10.000 BTC or more.  
+  Proposed fix: Những coin từ 10.000 BTC trở lên đã được chi tiêu có tuổi trung bình là 0,7 ngày, tính với trọng số như nhau cho mỗi coin, nên con số này không cho biết có bao nhiêu coin được chi tiêu trong vòng một ngày.
+- **F7** (critical, segment 138): “Nâng tỷ lệ của các coin được chi tiêu lại nhanh” can mean an increase in the proportion of coins that are re-spent quickly. The source says that excluding their holdings from the denominator raises the measured turnover rate.  
+  Proposed fix: Các coin được tạo ra và chi tiêu trong cùng một ngày làm tăng lượng bitcoin được chi tiêu nhưng không bao giờ được tính vào lượng nắm giữ cuối ngày, nên làm tăng vòng quay đo được đối với các coin được chi tiêu lại nhanh. Các coin bị mất hoặc lâu không di chuyển vẫn được tính vào lượng nắm giữ, nên làm giảm vòng quay.
+- **F8** (major, segment 141): “Gộp nhiều khoản thanh toán vào một giao dịch” narrows “batching” to payments. The source does not assume that the transfers being batched are payments.  
+  Proposed fix: việc gộp nhiều lần gửi vào cùng một giao dịch
+- **F9** (major, segment 149): “Lượng bitcoin dồn vào … lại tăng” can be read as an increase in inflows. The question is why so much more bitcoin ended up held in those coin sizes after 2020.  
+  Proposed fix: Vì sao sau năm 2020 lượng bitcoin được nắm giữ dưới dạng các coin từ 0,001 đến 1 BTC lại tăng nhiều đến vậy?
+- **F10** (major, segment 163): “Tổng số hằng ngày” can imply that only counts are published. “Daily totals” covers aggregate values as well as counts; the disclosure is about the level of aggregation.  
+  Proposed fix: Không. Chỉ công bố số liệu tổng hợp hằng ngày cho từng nhóm kích thước. Không địa chỉ, giao dịch hay người nắm giữ nào được xác định.
+- **F11** (critical, segment 183): “Exp của 7 × độ dốc” leaves it unclear whether the slope is inside the exponent. The product of 7 and the slope is the entire argument of exp, as segment 231 also shows.  
+  Proposed fix: (exp(7 × độ dốc của đường hồi quy ln vòng quay theo nhóm từ b1 đến b8))
+- **F12** (major, segment 191): “Cho thấy cần giới hạn phạm vi của nó” narrows “qualifies a finding” to reducing its scope. Later evidence can also qualify a finding by adding a condition or caveat.  
+  Proposed fix: Trạng thái chỉ thay đổi khi bằng chứng về sau tái lập một phát hiện, cho thấy cần bổ sung điều kiện hoặc lưu ý khi diễn giải phát hiện đó, hoặc mâu thuẫn với phát hiện đó; báo cáo này không bao giờ được viết lại.
+- **F13** (critical, segment 228): “Cận dưới 95% của vòng quay b8 ÷ b1” does not clearly attach the bound to the ratio. The threshold applies to the lower bound of the b8-to-b1 turnover ratio, not to a bound on b8 turnover divided afterward by b1.  
+  Proposed fix: H1 vòng quay tăng theo kích thước, 2014–2025: cận dưới 95% của tỷ số vòng quay b8 ÷ b1 ≥ 2 và Spearman ρ ≥ 0,7
+- **F14** (critical, segment 243): “Được dùng đến 2025 … đến tháng 11 năm 2026” can sound like dates when the records were used. These are coverage cutoffs in the records, and the grid check includes the whole of November.  
+  Proposed fix: các bản ghi của nhóm 10.000+ BTC bao quát các khối 0–979.718; dữ liệu được dùng đến hết năm 2025, riêng phép kiểm tra trên lưới dùng dữ liệu đến hết tháng 11 năm 2026.
+- **F15** (major, segment 296): “Loại kết quả được cố định từ trước” can make the assigned outcome sound as though it was fixed in advance. What was set in advance was how to classify the outcome.  
+  Proposed fix: Phân loại theo tiêu chí đặt trước: <b>xu hướng tuổi khi chi tiêu giảm theo kích thước vẫn còn sau khi điều chỉnh theo cấu trúc giao dịch</b>.
+- **F16** (major, segment 365): “Mọi đoạn văn ngắn trích từ một nghiên cứu” can restrict the editorial rule to excerpts. “Every short text drawn from a study” also covers summaries and other wording based on the study.  
+  Proposed fix: mọi đoạn văn ngắn được soạn dựa trên một nghiên cứu đều giữ nguyên các hạn chế mà nghiên cứu đó nêu
+- **F17** (critical, segment 369): “Mốc cắt của nhóm năm 2026” can refer to a cohort formed in 2026. The cutoff is for the 2026 figures of the already-defined cohort of coins of 10.000 BTC or more.  
+  Proposed fix: về mốc chốt số liệu năm 2026 của nhóm coin này
+- **F18** (major, segment 374): “Dấu hiệu” can mean an empirical signal, not a mark plotted on the chart. “Đều được dựng lại” can also read as a report that the files were rebuilt, rather than a claim that the outputs are reproducible byte for byte.  
+  Proposed fix: Không. Chỉ là tiêu đề, phụ đề, ghi chú và văn bản thay thế của biểu đồ; không có con số, ký hiệu biểu diễn dữ liệu hay phát hiện nào thay đổi, và mọi kết quả đầu ra đều có thể được tái tạo giống hệt đến từng byte.
 
 ## Could not verify
 
-- The rendered charts and tables were not supplied, so I could compare their captions, alternative text and labels only against the supplied English segments, not against the visuals.
-- The destination pages were not supplied, so I could not verify whether the link wording in segments 172 and 173 is a formal page title subject to the glossary’s English-title-plus-bracketed-translation rule.
+- Whether the descriptive link wording in segment 172 is the linked page’s official title, which would trigger the glossary rule to keep the English title and add the Vietnamese translation in brackets.
+- Text embedded in chart images, or other page content not included in the supplied segments.

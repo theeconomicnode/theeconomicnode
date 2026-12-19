@@ -1,97 +1,83 @@
 # Translation review: /id/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f34910f046d471c8533b189c96d3f8b27b008dcfac221342e4cab941f9d75c32`; 35958 tokens in, 10987 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `7958974c176b92eb9703a8322e2e0ae1518d1f9138ee03291853e8db4305b695`; 37339 tokens in, 13916 out; about $0.11.
 
 ## Verdict
 
-Only after the fixes below. Several passages confuse differences in coin turnover with differences in coin size, obscure how the turnover ratios were calculated, or fail to preserve a unit, test condition, or limitation.
+Only after the fixes below. The translation needs to identify Bitcoin in the standalone title, make clear what the spending rates and chart shares measure, and preserve the distinction between an estimated quantity and a bound established by the study.
 
 ## Findings
 
-- **F1** (major, segment 1): “Koin besar” omits “bitcoin” from the standalone title, leaving the kind of coin unspecified.  
+- **F1** (major, segment 1): “Koin besar” omits “bitcoin,” leaving the subject unspecified in the standalone title.  
   Proposed fix: Koin bitcoin besar bergerak lebih cepat, tetapi selisihnya menyempit
-- **F2** (critical, segment 2): “Memprediksi geraknya” loses the question about how often a bitcoin coin moves, and “berputar lebih cepat” drops the magnitude qualifier “far.”  
-  Proposed fix: Apakah ukuran koin bitcoin memprediksi seberapa sering koin itu berpindah? Perputaran koin besar jauh lebih cepat pada 2014–2025, tetapi rasionya turun dari sekitar 54 kali menjadi 6,5 kali pada 2023–25.
-- **F3** (critical, segment 11): “Seperseratus juta dari satu bitcoin” can be read as one hundredth of a million bitcoin, rather than one part in a hundred million of one bitcoin.  
-  Proposed fix: (Satu sat adalah satu dari seratus juta bagian yang sama dari satu bitcoin.)
-- **F4** (major, segment 23): “Bagian tengah melambat, selisih menutup” leaves both referents unclear and can suggest the gap disappeared rather than narrowed.  
-  Proposed fix: Tahun demi tahun: perputaran koin berukuran menengah melambat, selisih perputaran menyempit
-- **F5** (major, segment 49): “Kira-kira kelipatan yang sama lebih cepat” makes it unclear that equal steps in shade denote approximately equal multiplicative increases in turnover.  
-  Proposed fix: Setiap kenaikan satu tingkat ke warna yang lebih gelap menunjukkan bahwa laju perputaran naik dengan faktor yang kurang lebih sama.
-- **F6** (critical, segment 53): “Selisih ukuran menyusut” makes the coin sizes themselves sound closer. “Selisih antara periode tertinggi dan terendah” also leaves unclear that 6 to 11 is the ratio of the largest period-specific turnover gap to the smallest.  
-  Proposed fix: Jika dua belas tahun itu dibagi menjadi tiga periode, kesenjangan laju perputaran antarukuran koin menyempit tajam pada periode terakhir. Jika kedelapan kelompok ukuran diperhitungkan, bitcoin dalam koin terbesar dibelanjakan dengan laju sekitar 54 kali laju bitcoin dalam koin terkecil pada 2014–19. Rasionya sekitar 38 kali pada 2020–22 dan sekitar 6,5 kali pada 2023–25. Jika hanya kelompok terkecil dan terbesar yang dibandingkan, rasionya sekitar 66, 115, dan 9 kali: urutan dua periode awal terbalik, tetapi dengan kedua cara pengukuran, kesenjangannya jauh lebih kecil pada 2023–25. Bahkan setelah memperhitungkan seberapa besar pengaruh bulan-bulan tertentu terhadap angka-angka ini, kesenjangan terbesar di antara ketiga periode tetap sekitar 6 hingga 11 kali kesenjangan terkecil. Itu jauh di atas faktor 2 yang sebelumnya kami tetapkan sebagai ambang yang bermakna.
-- **F7** (critical, segment 54): “Selisih ukuran menyempit” says the difference in size narrowed rather than the difference in turnover across size bands.  
-  Proposed fix: Kesenjangan laju perputaran antarukuran koin menyempit setelah 2022
-- **F8** (critical, segment 76): “Selisih ukuran bukanlah ciri tetap” makes the main conclusion about the difference in coin sizes rather than how much more often larger coins were spent.  
-  Proposed fix: Namun, seberapa besar perbedaan laju pembelanjaannya berubah tajam, sehingga kesenjangan laju perputaran antarukuran koin bukanlah ciri tetap sistem ini.
-- **F9** (critical, segment 93): “Catatan bertanggal mingguan dan bulanan” can mean records issued weekly and monthly. The limitation is that the records date events only at week and month resolution.  
-  Proposed fix: Untuk koin yang dibelanjakan kembali dalam hitungan jam, stok bitcoinnya sulit ditentukan karena catatan kami hanya mencatat waktu pada tingkat minggu dan bulan.
-- **F10** (major, segment 95): “Ukuran-ukuran koin bergerak saling mendekat” suggests the coin sizes themselves changed. It is the turnover rates that converged, and not just in the largest bands.  
-  Proposed fix: Setelah 2022, laju perputaran antarukuran koin makin mendekati satu sama lain, bukan hanya pada kelompok ukuran terbesar.
-- **F11** (major, segment 96): “Koin besar dan kecil saling mendekat” suggests that coins or their sizes came closer together, rather than that their turnover rates converged.  
-  Proposed fix: Laju perputaran koin besar dan kecil makin mendekati satu sama lain
-- **F12** (major, segment 98): “Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” does not clearly distinguish the modeled turnover ratio from the observed ratio of the two end bands.  
-  Proposed fix: Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, dan 6,5 kali.
-- **F13** (major, segment 107): “Menurut garis terpasang” obscures that these figures are estimated from a fitted line, not calculated directly from the two end bands.  
-  Proposed fix: Rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, diestimasi dari garis regresi untuk kedelapan kelompok: 54× pada 2014–19, 38× pada 2020–22, 6,5× pada 2023–25.
-- **F14** (major, segment 108): “Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” does not clearly distinguish the modeled turnover ratio from the observed ratio of the two end bands.  
-  Proposed fix: Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, dan 6,5 kali.
-- **F15** (major, segment 117): “Menurut garis terpasang” obscures that these figures are estimated from a fitted line, not calculated directly from the two end bands.  
-  Proposed fix: Rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, diestimasi dari garis regresi untuk kedelapan kelompok: 54×, 38×, 6,5×.
-- **F16** (critical, segment 140): “Atau lebih banyak bitcoin mengendap” no longer explicitly marks the third explanation as a possibility, unlike “could have settled.”  
-  Proposed fix: Atau, mungkin lebih banyak bitcoin tersimpan dalam koin berukuran menengah tanpa ada perubahan dalam seberapa sering orang membelanjakan bitcoin.
-- **F17** (major, segment 141): “Pengelompokan transaksi (batching)” suggests grouping existing transactions, rather than combining multiple payments in one transaction.  
-  Proposed fix: penggabungan beberapa pembayaran dalam satu transaksi (batching)
-- **F18** (major, segment 144): “Studi kami adalah tampilan menurut ukuran koin” reads like a description of a display, obscuring the contrast between studying holders and studying coin sizes.  
-  Proposed fix: Temuan itu menyangkut pemegang, bukan ukuran koin; studi kami menelaah Bitcoin menurut ukuran koin sepanjang sejarahnya.
-- **F19** (critical, segment 146): “Melaporkan selisih ukuran” makes the original figure sound like a difference in coin size. “Ledakan koin yang sangat besar” suggests a surge in coins rather than a surge in spending them shortly after creation.  
-  Proposed fix: Awalnya kami melaporkan kesenjangan laju perputaran antarukuran koin sebagai satu angka untuk 2014 hingga 2025. Analisis per periode menunjukkan bahwa kesenjangan itu sendiri berubah. Kesenjangannya sangat besar sebelum 2023 dan jauh lebih kecil sejak itu. Pada periode tersibuk bagi kelompok koin terbesar, terjadi lonjakan pembelanjaan koin yang sangat besar tak lama setelah koin-koin itu dibuat.
-- **F20** (critical, segment 147): “Selisih ukuran menyempit” names the wrong quantity, and “membatasi seberapa besar” reads as imposing a limit on the contribution rather than estimating a bound on it.  
-  Proposed fix: Studi ini menunjukkan bahwa kesenjangan laju perputaran antarukuran koin menyempit tajam pada 2023–25. Studi ini juga menetapkan batas atas bagi besarnya kontribusi koin yang paling besar terhadap puncak 2020–22.
-- **F21** (major, segment 155): The key technical definition is left entirely in English as “unspent transaction output,” rather than explaining it in Indonesian with the glossary terms “output” and “transaksi.”  
-  Proposed fix: (Secara teknis, “output transaksi yang belum dibelanjakan”.)
-- **F22** (critical, segment 160): “Koin 10.000 BTC” can read as coins worth exactly 10,000 BTC. The question refers back to the previously defined group of coins worth 10,000 BTC or more.  
-  Proposed fix: Apakah koin-koin bernilai 10.000 BTC atau lebih itu tidak penting?
-- **F23** (critical, segment 183): “Jumlah stok akhir hari pada periode itu” can mean the stock level rather than the sum of all daily stock levels. The denominator explicitly sums the end-of-day stock over the period.  
-  Proposed fix: Perputaran nilai = 365,25 × sats yang dibelanjakan dalam suatu periode ÷ hasil penjumlahan stok akhir hari untuk semua hari dalam periode itu.
-- **F24** (major, segment 183): “Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” obscures the distinction between the fitted turnover ratio in H2 and the observed end-band ratios reported separately.  
-  Proposed fix: H2 rasio laju perputaran kelompok terbesar terhadap kelompok terkecil yang diestimasi dari garis regresi (exp dari 7 × kemiringan garis regresi ln perputaran untuk kelompok b1–b8)
-- **F25** (major, segment 186): “Wilayah: Struktur moneter” sounds like a geographic label. “Territory” here identifies the study's subject area.  
-  Proposed fix: Bidang: Struktur moneter
-- **F26** (major, segment 191): “Memberi catatan” suggests that adding a comment can change a finding's status. The English says later evidence must qualify the finding itself.  
-  Proposed fix: Status hanya berubah jika bukti yang muncul kemudian mereplikasi temuan, menunjukkan batas keberlakuannya, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang.
-- **F27** (major, segment 200): “Menurut garis terpasang” does not clearly identify the reported ratio as the estimate from fitting across the size bands rather than the raw end-band comparison.  
-  Proposed fix: Rasio perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, adalah 53,9 (2014–19), 38,5 (2020–22), dan 6,5 (2023–25); maks ÷ min 8,3 (5,9–11,3).
-- **F28** (critical, segment 201): “54% nilai yang dibelanjakan dari 100+ BTC” leaves it unclear that the denominator is the total spent value from the coin band of 100 BTC or more.  
-  Proposed fix: Koin yang bernilai 10.000 BTC atau lebih saat dibuat menyumbang 54% dari total nilai yang dibelanjakan dari kelompok koin 100 BTC atau lebih pada 2020–22
-- **F29** (major, segment 231): “Rasio kelompok terbesar terhadap terkecil menurut garis terpasang” obscures which statistic H2 tests. It is the fitted turnover ratio, not the division of the two observed end-band rates.  
-  Proposed fix: H2 ketergantungan era: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil yang diestimasi dari garis regresi (exp dari 7 × kemiringan garis regresi ln perputaran untuk kelompok b1–b8) berbeda dengan faktor ≥ 2 antarperiode (batas bawah interval 95% untuk maks ÷ min)
-- **F30** (major, segment 240): “Pembelanjaan oleh koin ... tepat menurut bulan; stoknya hanya diketahui dalam batas” does not clearly convey the contrast: monthly spending totals are known exactly, whereas the stock can only be bounded.  
-  Proposed fix: <b>Stok koin terbesar:</b> jumlah yang dibelanjakan dari koin yang bernilai 10.000 BTC atau lebih saat dibuat diketahui secara pasti untuk setiap bulan; stoknya hanya dapat dibatasi, karena catatan seluruh blockchain hanya menunjukkan rentang 1.000 blok untuk waktu pembuatan dan bulan untuk waktu pembelanjaan.
-- **F31** (critical, segment 242): “Tinjauan eksternal” presents the post-run check as an external review. If “outside review” means that the check was performed outside the review process, the translation reverses the disclosure. The English parenthetical is ambiguous in isolation.  
-  Proposed fix: <b>Pemeriksaan batas setelah pengujian (di luar proses tinjauan):</b>
-- **F32** (major, segment 243): “Rata-rata kepemilikan tahunan” and “membobot kepemilikan” can be read as measuring ownership rather than the amount of bitcoin held. The two methods weight stock differently.  
-  Proposed fix: <b>Rumus perputaran:</b> P09 menghitung rata-rata dari dua belas nilai rata-rata stok tahunan dengan bobot yang sama; P009c membobot stok menurut hari kalender.
-- **F33** (critical, segment 248): “Rasio rata-rata,” used twice, can mean an average ratio. The definition specifies a ratio of two means, explicitly contrasted with averaging the yearly ratios.  
-  Proposed fix: Replace both instances of “rasio rata-rata” with “rasio antara dua nilai rata-rata”.
-- **F34** (critical, segment 250): “Penerbitan pada blok 979.414” can mean issuance in that single block rather than cumulative issuance through that height. “Jika tidak berhenti” can also read as “if it does not stop,” obscuring the stop rule.  
-  Proposed fix: T0: stok hasil rekonstruksi harus berada antara 99,9% dan 100% dari jumlah bitcoin yang telah diterbitkan hingga blok 979.414, dan stok tidak boleh negatif pada kelompok mana pun di hari mana pun. Jika salah satu syarat tidak terpenuhi, pengujian dihentikan. Hasil: lolos (99,9996%).
-- **F35** (major, segment 283): “Campuran gabungan 2014–2025 jenis transaksi” places the year range where it can be read as modifying the number of transaction types. It is the period over which the mix was pooled.  
-  Proposed fix: distandardisasi berdasarkan komposisi jenis transaksi gabungan untuk periode 2014–2025
-- **F36** (major, segment 295): “Didukung (melemah)” can mean the support weakened. The verdict is that the predicted weakening of the gradient was supported.  
-  Proposed fix: Didukung (pelemahan gradien)
-- **F37** (critical, segment 298): “Selisih ukuran menyempit” names the wrong quantity, and “membatasi seberapa besar” reads as imposing a limit on the contribution rather than estimating a bound on it.  
-  Proposed fix: Studi ini menunjukkan bahwa kesenjangan laju perputaran antarukuran koin menyempit tajam pada 2023–25. Studi ini juga menetapkan batas atas bagi besarnya kontribusi koin yang paling besar terhadap puncak 2020–22.
-- **F38** (major, segment 299): “Agen berkluster” can suggest that the agents themselves operate in clusters. “Clustered agents” refers to analytic units formed by clustering.  
-  Proposed fix: menemukan pada empat blockchain lain bahwa agen yang diidentifikasi melalui pengelompokan memiliki laju perputaran lebih tinggi jika kekayaannya lebih besar
-- **F39** (critical, segment 299): “Dasbor berbayar tidak dicari” says the dashboards were not sought out. The limitation is that their contents were not included in the search.  
-  Proposed fix: Catatan pencarian bukan bukti bahwa tidak ada yang sebanding; penelusuran tidak mencakup dasbor yang hanya dapat diakses dengan membayar.
-- **F40** (major, segment 327): “Ukuran yang digunakan” can be read as a list of the coin sizes used in the study. This heading introduces the study's measurement metrics.  
-  Proposed fix: Metrik yang digunakan
-- **F41** (major, segment 328): “Halaman ukuran” sounds like a page about coin sizes, rather than the page that defines the metrics and lists the studies that use them.  
-  Proposed fix: Di <a href="/methods/measures/">halaman metrik</a> kami, setiap definisi bersama dicantumkan beserta daftar studi yang menggunakannya.
+- **F2** (critical, segment 2): “Apakah ukuran koin memprediksi geraknya?” omits Bitcoin and asks about movement generally instead of how often a coin moves. “Dari sekitar 54 ke 6,5 kali” also leaves the unit implicit at the first endpoint.  
+  Proposed fix: Apakah ukuran koin bitcoin memprediksi seberapa sering koin itu berpindah? Pada 2014–2025, laju perputaran koin besar jauh lebih tinggi daripada laju perputaran koin kecil, tetapi rasionya turun dari sekitar 54 kali menjadi 6,5 kali pada 2023–25.
+- **F3** (major, segment 12): “Menarik satu garis melalui kedelapan ukuran” can imply that the line passes through all eight observed values. The reported comparison comes from fitting one line using all eight bands.  
+  Proposed fix: Replace “dengan menarik satu garis melalui kedelapan ukuran” with “berdasarkan satu garis tren yang diestimasi dari data kedelapan kelompok ukuran”.
+- **F4** (major, segment 25): “Pengeluaran koin Bitcoin” can be read as the issuance of Bitcoin coins. The heatmap measures the spending of existing coins.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F5** (major, segment 37): “Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the heatmap.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F6** (major, segment 56): “Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the dot plot.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F7** (major, segment 65): “Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the dot plot.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F8** (major, segment 76): “Dibelanjakan seperlima hingga sepertiga sesering pada” is an opaque calque that obscures the comparison: one fifth to one third is the fraction of the earlier rate. “Yang terbesar ... turun dari 44 per tahun” also leaves unclear what fell.  
+  Proposed fix: Tiga hal terjadi sekaligus. Pada 2023–25, laju perputaran koin berukuran 0,01 hingga 1 BTC hanya seperlima hingga sepertiga dari lajunya pada 2014–19. Laju perputaran koin terkecil, 1.000 hingga 10.000 sats, naik dari kurang dari sekali setahun menjadi sekitar dua kali setahun. Laju perputaran koin terbesar, 100 BTC atau lebih, turun dari 44 kali setahun pada 2014–19 dan 74 kali setahun pada 2020–22 menjadi 17 kali setahun. Ini adalah temuan utama. Sepanjang 2014–2025, koin yang lebih besar lebih sering dibelanjakan. Namun, seberapa jauh lebih seringnya berubah banyak, sehingga selisih laju perputaran antarukuran koin bukanlah ciri tetap sistem ini.
+- **F9** (critical, segment 78): “Berapa banyak yang dibelanjakan dalam satu hari” can refer to the amount of bitcoin spent on a day. The limitation is that the mean does not tell us how many coins were spent within a day of being created.  
+  Proposed fix: Koin dari kelompok itu yang dibelanjakan rata-rata berusia 0,7 hari. Ini adalah rata-rata sederhana dengan bobot yang sama untuk setiap koin, sehingga angka itu tidak menunjukkan berapa koin yang dibelanjakan dalam waktu satu hari sejak dibuat.
+- **F10** (major, segment 80): In “dari koin 100 BTC atau lebih yang berasal dari koin 10.000 BTC atau lebih,” “yang berasal” can modify the coins, implying that the chart traces where coins came from. The chart compares spent value, and the mean age is for the 10,000+ BTC coins.  
+  Proposed fix: Porsi pembelanjaan kelompok 100 BTC atau lebih yang disumbangkan oleh koin 10.000 BTC atau lebih, serta usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan
+- **F11** (critical, segment 81): “Pengeluaran koin Bitcoin” can suggest issuance, and “koin 100+ BTC yang berasal dari koin 10.000 BTC atau lebih” can suggest coin ancestry. The percentages are shares of spent value, and the ages refer to the 10,000+ BTC coins.  
+  Proposed fix: Pembelanjaan koin Bitcoin menurut ukuran koin: setiap kolom menunjukkan porsi total pembelanjaan kelompok 100+ BTC yang disumbangkan oleh koin 10.000 BTC atau lebih: 5% pada 2014-19, 54% pada 2020-22, dan 14% pada 2023-25. Usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan: 31 hari, 0,7 hari, dan 19 hari.
+- **F12** (critical, segment 86): “Pengeluaran koin Bitcoin” can suggest issuance, and “koin 100+ BTC yang berasal dari koin 10.000 BTC atau lebih” can suggest coin ancestry. The percentages are shares of spent value, and the ages refer to the 10,000+ BTC coins.  
+  Proposed fix: Pembelanjaan koin Bitcoin menurut ukuran koin: setiap kolom menunjukkan porsi total pembelanjaan kelompok 100+ BTC yang disumbangkan oleh koin 10.000 BTC atau lebih: 5% pada 2014-19, 54% pada 2020-22, dan 14% pada 2023-25. Usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan: 31 hari, 0,7 hari, dan 19 hari.
+- **F13** (major, segment 91): “Koin 100 BTC atau lebih yang berasal dari koin 10.000 BTC atau lebih” can be read as a statement about coin ancestry rather than a share of the value spent. “Rata-rata atas koin” also leaves the basis of the average unclear.  
+  Proposed fix: <b>Cara membaca:</b> setiap kolom menunjukkan porsi total bitcoin yang dibelanjakan dari kelompok 100 BTC atau lebih yang disumbangkan oleh koin 10.000 BTC atau lebih. Di bawah setiap kolom tercantum usia rata-rata koin 10.000 BTC atau lebih saat dibelanjakan, dengan bobot yang sama untuk setiap koin.
+- **F14** (major, segment 93): “Angka itu tidak mencapai batas tersebut” comes immediately after the preset threshold and can refer back to that threshold rather than to the maximum estimated reduction.  
+  Proposed fix: Bahkan penurunan maksimum itu tidak mencapai ambang tersebut.
+- **F15** (major, segment 98): “Pengeluaran koin Bitcoin” can mean coin issuance, and “grafik kemiringan perputaran” suggests that the chart plots slopes. The lines connect turnover values across periods.  
+  Proposed fix: Pembelanjaan koin Bitcoin menurut ukuran koin: grafik yang menghubungkan angka perputaran tiap kelompok ukuran dalam tiga periode, dengan skala logaritmik. Perputaran koin 100 BTC atau lebih berturut-turut 43,7, 74,4, dan 16,8; untuk koin terkecil, 0,66, 0,65, dan 1,95. Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, lalu 6,5 kali.
+- **F16** (major, segment 108): “Pengeluaran koin Bitcoin” can mean coin issuance, and “grafik kemiringan perputaran” suggests that the chart plots slopes. The lines connect turnover values across periods.  
+  Proposed fix: Pembelanjaan koin Bitcoin menurut ukuran koin: grafik yang menghubungkan angka perputaran tiap kelompok ukuran dalam tiga periode, dengan skala logaritmik. Perputaran koin 100 BTC atau lebih berturut-turut 43,7, 74,4, dan 16,8; untuk koin terkecil, 0,66, 0,65, dan 1,95. Garis-garisnya saling mendekat pada 2023-25: rasio laju perputaran kelompok terbesar terhadap kelompok terkecil, yang diestimasi dari garis regresi untuk kedelapan kelompok, berturut-turut 54 kali, 38 kali, lalu 6,5 kali.
+- **F17** (major, segment 122): “Koin terkecil tetap sekitar 2 per tahun” can be read as a count of coins per year, rather than annual turnover for the smallest band.  
+  Proposed fix: Laju perputaran koin terkecil tetap sekitar 2 kali setahun, seperti pada 2023–25.
+- **F18** (major, segment 125): “Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the chart.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F19** (major, segment 128): “Pengeluaran koin Bitcoin” can be read as coin issuance rather than the spending measured in the chart.  
+  Proposed fix: Replace “Pengeluaran koin Bitcoin menurut ukuran koin” with “Pembelanjaan koin Bitcoin menurut ukuran koin”.
+- **F20** (critical, segment 147): “Memperkirakan batas atas” says the study estimates an upper bound. The English says the study establishes a bound; it does not present the bound itself as a tentative estimate.  
+  Proposed fix: Studi ini juga menetapkan batas atas kontribusi koin-koin terbesar terhadap laju perputaran pada puncak 2020–22.
+- **F21** (major, segment 172): “Mengapa kami menetapkan pengujian sebelum melihat hasilnya” replaces the English title of the linked project page instead of giving the English title followed by the bracketed translation.  
+  Proposed fix: <b>Baru mengenal cara kerja kami?</b> <a href="/methods/notes/why-we-timestamp-protocols/">Why we fix our tests before looking at the results</a> [Mengapa kami menetapkan pengujian sebelum melihat hasilnya].
+- **F22** (major, segment 195): “Urutannya naik secara ketat” does not clearly say what increased or in which order. The finding is that turnover rose at every step from a smaller band to the next larger one only in the listed years.  
+  Proposed fix: Replace “urutannya naik secara ketat hanya pada 2016, 2017, dan 2019 (eksploratif)” with “perputaran meningkat dari setiap kelompok ukuran ke kelompok berikutnya yang lebih besar hanya pada 2016, 2017, dan 2019 (hasil eksplorasi)”.
+- **F23** (critical, segment 240): “Stoknya hanya dapat dibatasi” can mean that the stock itself can be limited. The English states a measurement limitation: the stock is known only within bounds.  
+  Proposed fix: Replace “stoknya hanya dapat dibatasi” with “stoknya hanya diketahui dalam suatu rentang”.
+- **F24** (major, segment 243): “Memberi bobot sama pada dua belas rata-rata jumlah yang dipegang tahunan” describes equal weighting without clearly stating that P09 computes the mean of twelve annual mean holdings.  
+  Proposed fix: P09 menghitung rata-rata dari dua belas angka rata-rata stok tahunan, dengan bobot yang sama untuk setiap tahun; P009c membobot stok menurut hari kalender.
+- **F25** (major, segment 248): “Output transaksi yang dapat dibelanjakan sebesar 1.000 sats atau lebih” attaches the threshold to what can be spent rather than to the value of the output. The definition requires both spendability and a minimum output value.  
+  Proposed fix: <b>Koin:</b> output transaksi yang dapat dibelanjakan dan bernilai 1.000 sats atau lebih, dari transaksi apa pun termasuk coinbase.
+- **F26** (critical, segment 248): “Tempat mereka 0,003% darinya” does not clearly identify the denominator. The three outputs account for 0.003% of the 10–100 BTC band's stock.  
+  Proposed fix: Tiga output coinbase awal yang tidak akan pernah dapat dibelanjakan, yaitu output genesis dan dua output coinbase duplikat tahun 2010 (total 150 BTC), tetap tercatat dalam stok kelompok 10–100 BTC. Ketiganya menyumbang 0,003% dari stok kelompok tersebut dan tidak mengubah hasil apa pun.
+- **F27** (major, segment 296): “Setelah penyesuaian konstruksi transaksi” can imply that the researchers changed how transactions were built. They adjusted the comparison to account for transaction construction.  
+  Proposed fix: <b>gradien bertahan setelah konstruksi transaksi diperhitungkan</b>
+- **F28** (critical, segment 298): “Memperkirakan batas atas” presents the upper bound as an estimate. The English says that the study establishes a bound on the contribution.  
+  Proposed fix: Studi ini juga menetapkan batas atas kontribusi koin-koin terbesar terhadap laju perputaran pada puncak 2020–22.
+- **F29** (major, segment 299): “Mempelajari umur menurut kohort usia” reduces “lifespans” to age, obscuring the distinction between the outcome studied and the age cohorts used to group it.  
+  Proposed fix: Replace “mempelajari umur menurut kohort usia” with “mempelajari masa hidup koin menurut kohort usia”.
+- **F30** (major, segment 299): “Agen yang diidentifikasi melalui pengelompokan ... memiliki velositas lebih tinggi jika lebih kaya” can suggest that real agents were identified and that an agent's velocity changes if it becomes wealthier. The English reports a comparison between wealthier and less wealthy agents inferred by clustering.  
+  Proposed fix: Replace “agen yang diidentifikasi melalui pengelompokan (clustering) memiliki velositas lebih tinggi jika lebih kaya” with “agen hasil pengelompokan (clustering) yang lebih kaya memiliki velositas lebih tinggi”.
+- **F31** (major, segment 304): “Kumpulan pemindaian-2” can be read as a collection of scans rather than the data batch from the second scan. This obscures what was frozen with P09.  
+  Proposed fix: Protokol P09 dibekukan bersama kumpulan data dari pemindaian kedua dan diberi cap waktu di Bitcoin sebelum data dibuka.
+- **F32** (major, segment 309): “Setelah penyesuaian konstruksi transaksi” can imply that the researchers changed transaction construction. The result is that the gradient persisted after accounting for construction in the comparison.  
+  Proposed fix: Selesai (12 Desember 2026, 19:08 UTC): gradien bertahan setelah konstruksi transaksi diperhitungkan
+- **F33** (major, segment 349): “Kutipan dikoreksi” says that quotations were corrected. The revision corrected bibliographic references, specifically author and title details.  
+  Proposed fix: Replace “Kutipan dikoreksi:” with “Rujukan dikoreksi:”.
+- **F34** (major, segment 374): “Semua berkas keluaran dibangun ulang” reads as a statement that the files were rebuilt. The English states the reproducibility property: every output can be regenerated byte for byte.  
+  Proposed fix: Replace “semua berkas keluaran dibangun ulang persis sama byte demi byte” with “setiap berkas keluaran dapat dihasilkan ulang dengan hasil yang identik byte demi byte”.
 
 ## Could not verify
 
-- Whether “outside review” in segment 242 means a check outside the review process or a check by an external reviewer. The proposed fix assumes the former.
-- The rendered charts and tables, including whether the 2026 share and age appear in the graphic itself. Only the supplied text and attributes were available.
+- Text embedded in the chart images or contained in linked materials was not supplied; only the extracted labels, captions, and descriptions could be checked.
+- The destination pages were not supplied, so descriptive internal link text could not always be distinguished from formal page titles.
