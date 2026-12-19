@@ -192,9 +192,15 @@ MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 # where it was, its first element marked lang="en", with no "kept in English" note, so lists stay valid HTML.
 KEEP = re.compile(r'<!--tr-keep(:list|:inline)?-->(.*?)<!--/tr-keep-->', re.S)
 KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
-# Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
-# Privacy and the methods page stay in English.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/')
+# Site pages translated besides studies and methods notes (founder, Dec 16, 2026; widened Dec 19, 2026: "add every remaining
+# page to the nightly translation queue", so the footer language menu is the same on every page and the Google machine
+# translation link it shows for a missing language goes away page by page as each reviewed translation is built).
+# Not in the list because their text changes daily or is generated: /releases/, /charts/ and every chart page, /chartbook/,
+# /research-index/, /corrections/, /thank-you/. They keep the machine translation link until the founder decides otherwise.
+SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
+              '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
+              '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
+              '/research/open-questions/', '/research/extraction/')
 
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
