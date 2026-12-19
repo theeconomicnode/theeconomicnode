@@ -1,0 +1,287 @@
+{
+ "id": "F17",
+ "slug": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+ "kind": "study",
+ "title": "Bitcoin's extra spending at six blocks shrank to a seventh",
+ "version": "1.0",
+ "date": "2026-12-21",
+ "reader_question": "Did Bitcoin coin spends ever bunch at six confirmations, and do they still?",
+ "question": "From January 2015 to November 2026, how strongly do Bitcoin coin spends bunch at six to seven blocks of age relative to neighbouring ages, did that bunching exist in 2015-18, fade by 2022-25, and differ by coin value?",
+ "short_answer": "Extra coin spends at six to seven blocks stood out every year 2015–18 (+21 to +30 points, after subtracting the same measure at comparison ages) and by 2022–25 were 0.14 of that size on the measure set in advance (0.01 on the second baseline).",
+ "finding_sentence": "Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure.",
+ "does_not_show": "It sees when coins were spent, not why.",
+ "why_it_matters": "Finality is what makes a payment usable. Until it is settled, the receiver bears the risk of reversal, and waiting has a cost. Six confirmations is a convention, not a protocol rule, yet it left a visible trace in when coins were spent. The trace was strong in 2015 to 2018 and much smaller by 2022 to 2025. The decline holds on both baselines. The size of what remains does not, so whether any remaining pattern matters is unresolved. The record shows that trace, not the decisions behind it. It does not reveal how much assurance anyone chose, how many people followed the rule, or why the pattern shrank.",
+ "for_you": "Six confirmations is a convention, not a rule of Bitcoin itself. This study shows that the extra spending at six blocks is now much smaller than it was. It does not say what depth is safe for any amount, or that anyone now waits less.",
+ "discovery": {
+  "number": "0.14",
+  "sentence": "Extra coin spends at six confirmations, clearly bunched in 2015 to 2018, shrank to about a seventh of that size by 2022 to 2025 on the measure set in advance."
+ },
+ "surprise": {
+  "text": "The pattern did not shrink in one step. Year by year it went from 21 to 30 points in 2015 to 2018, to about 10 in 2019 to 2021, +7.7 in 2022 and under 4 from 2023. And the largest coins showed 15.5 points less of it than mid-size coins, not more.",
+  "chart": "monthly.svg"
+ },
+ "counterargument": "Services may simply have changed their own rules. If large exchanges moved from six confirmations to fewer, or to risk-scored waits, the overall pattern would shrink without any individual changing habits. The age at which coins are spent also moves for reasons that have nothing to do with settlement: change returned to a sender and spent again quickly, transfers between one's own wallets and consolidations, wallet coin selection, fee levels and congestion that delay when a spend is mined, and changes in scripts and timelocks. Our comparison ages and value bands do not remove the effect of one large automated operator.",
+ "finding_type": "supported (existed 2015–18; shrank by 2022–25; largest coins not stronger); contradicted (faded by 2022)",
+ "outcome": "H1 supported; H2 contradicted; H2b supported; H3 supported",
+ "unit": "calendar months x value band x spend age in blocks",
+ "population": "Every transaction input spending an earlier output, outside the 1-in-100 discovery sample (ages 0 to 24 blocks)",
+ "period": "2015-01 to 2026-11",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   336000,
+   980170
+  ],
+  "test_code_sha256": "75a9bf9646e7cad55c502318723bcb1d2fa0f4c4eb93debd020e42469368c4a2",
+  "scan_code_sha256": "dcfc675b7505140319afd28381c7755b4b434a0c1e63107e80ea726bbd5d954b",
+  "results_sha256": "d853ad0445a64d44915b2c9781a7e6281f42804200948bfb57431a9fe4ddf2ca",
+  "run_utc": "2026-12-15T11:34Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "4891107a2e077ab66069ce667e5104c7076a58e3fe0c703f00e3c349be36a82d",
+  "manifest": "protocol/MANIFEST-PDEC14.txt",
+  "manifest_sha256": "6c35be6afda4a8d0af340bbce60b2722d759b4c366f4e62bdb4b2d5a0178813c",
+  "attested_block": 980169
+ },
+ "limitations": [
+  "Spends, not decisions: no claim that anyone waited deliberately or stopped waiting.",
+  "Custodial and exchange-internal waiting is invisible on chain.",
+  "One automated spender can create bunching; placebo ages and value bands guard against it imperfectly.",
+  "H2 is decided by the B1 baseline; B2 sits 3 to 4 points lower in 2022-25 and would make H2 inconclusive.",
+  "Coin value is not payment value; H3 says nothing about waits deeper than six blocks.",
+  "The public chronology of service confirmation policies (descriptive context in the protocol, deciding nothing) is not included in v1.0; recorded as follow-up."
+ ],
+ "references": [
+  {
+   "citation": "Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421",
+   "url": "https://arxiv.org/abs/2511.15421"
+  }
+ ],
+ "keywords": [
+  "confirmations",
+  "finality",
+  "settlement",
+  "conventions",
+  "six blocks"
+ ],
+ "charts": [
+  {
+   "file": "years.svg",
+   "figure": "chart-years",
+   "caption": "Coins six blocks old were spent unusually often on Bitcoin in every year from 2015 to 2018; by 2022 to 2025 that bump had shrunk to about a seventh.",
+   "alt": "Bitcoin six-block spending: dot-and-interval chart by year, points: 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8; 2026 (January to November, not tested) +1.6."
+  },
+  {
+   "file": "monthly.svg",
+   "figure": "chart-monthly",
+   "caption": "Month by month, the extra spending of Bitcoin coins six to seven blocks old faded from 2015 to 2026, with the best-fitting single step down in November 2018.",
+   "alt": "Bitcoin six-block spending: line chart of the monthly measure, from about +40 points in early 2015 to near 0 in 2026; best two-level split 2018-11 (a description, not a tested break)."
+  },
+  {
+   "file": "bands.svg",
+   "figure": "chart-bands",
+   "caption": "The largest coins showed less six-block bunching than mid-size coins in 2015 to 2018.",
+   "alt": "Bitcoin six-block spending: dot-and-interval: 1 BTC+ minus mid-size coins -15.5 points (-17.9 to -13.1).",
+   "page_only": true
+  }
+ ],
+ "key_chart": {
+  "file": "years.svg",
+  "figure": "chart-years",
+  "caption": "Coins six blocks old were spent unusually often on Bitcoin in every year from 2015 to 2018; by 2022 to 2025 that bump had shrunk to about a seventh.",
+  "alt": "Bitcoin six-block spending: dot-and-interval chart by year, points: 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8; 2026 (January to November, not tested) +1.6."
+ },
+ "measures": [
+  "six-confirmation-bunching"
+ ],
+ "open_questions": [
+  {
+   "id": "six-confirmations-services",
+   "text": "Did published confirmation policies of exchanges and payment services change at the same time as the six-block bunching shrank?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "PF17 sees spends only; the policy chronology is descriptive context."
+   }
+  },
+  {
+   "id": "six-confirmations-large-coins",
+   "text": "Do the largest coins wait for more than six confirmations instead, at depths this study did not test?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H3: 1 BTC+ minus mid -15.5 points, interval wholly below 0."
+   }
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no measurement of how strongly Bitcoin spending bunches at six confirmations, or how that changed over time and by coin value; this study adds one for every spend from 2015 to November 2026, with its tests fixed in advance.",
+ "changelog": [
+  {
+   "date": "2026-12-21",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.1299,
+   "file": "reviews/outside-methods-openai-2026-12-15.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.0674,
+   "file": "reviews/outside-editorial-openai-2026-12-15.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421",
+   "status": "read",
+   "how": "full text (arXiv v1), read December 14, 2026",
+   "url": "https://arxiv.org/abs/2511.15421",
+   "data": "simulated fork rates (100 miners) and pool shares over the latest 1,000 blocks (June 2025)",
+   "period": "2025",
+   "finding": "Normative model: the minimum confirmation depth rises with transaction value and network delay; about 6 blocks for a $100 transaction at 1 second of delay.",
+   "comparison": "A model of how deep a transaction should be; we measure when coins were actually spent, by age in blocks and by coin value, 2015 to 2026. It does not observe waiting or service policies.",
+   "note": "Our largest coins showed less six-block bunching, which does not contradict the model: it says nothing about waits beyond six blocks."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-14",
+  "where": [
+   "web search across academic indexes and arXiv (December 12, 2026, prior research check)",
+   "stage B reading before the freeze (December 14, 2026)"
+  ],
+  "terms": [
+   "bitcoin confirmation depth payment value empirical",
+   "how many confirmations users wait before spending",
+   "bitcoin finality confirmations exchanges"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Second baseline (smooth curve over ages 3 to 14) instead of the deciding one",
+   "result": "holds",
+   "note": "D interval wholly above 0 in every year 2015 to 2018 under both baselines."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Second baseline",
+   "result": "holds",
+   "note": "Ratio 0.009: the decline is larger, close to nothing left."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Independent recount of ages and value bands (four 2,000-block stretches)",
+   "result": "holds",
+   "note": "749 of 749 cells equal; no change to any input."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Second baseline",
+   "result": "weakens",
+   "note": "B2 sits 3 to 4 points lower in 2022 to 2025; the fading test would be inconclusive rather than contradicted."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Second baseline",
+   "result": "holds",
+   "note": "1 BTC+ minus mid-size -13.3 points (point estimate)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In every year 2015 to 2018, coin spends at ages six to seven blocks exceeded what neighbouring ages predict, net of placebo ages (W 21.0 to 30.0 points).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The 2022 to 2025 bunching was 0.14 of its 2015 to 2018 size (0.11 to 0.17).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H2b"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "contradicted",
+   "text": "The bunching had not fallen inside +-5 points by 2022 (+7.7 points).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H2"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Coins of 1 BTC or more showed 15.5 points less six-block bunching than 100,000 to 10 million sat coins, 2015 to 2018.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H3",
+    "note": "frozen rule: supported unless the interval lies wholly above 0; the negative direction is an observation, not a tested claim"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "settlement conventions",
+   "waiting for confirmations"
+  ],
+  "measurement": [
+   "spend age in blocks",
+   "bunching against neighbouring ages"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Bitcoin: A Peer-to-Peer Electronic Cash System (Nakamoto, 2008)",
+   "text": [
+    "original Bitcoin paper"
+   ],
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+   "name": "Bitcoin Wiki: Confirmation",
+   "text": [
+    "classic Bitcoin client showed a transaction as unconfirmed until it was six blocks deep"
+   ],
+   "url": "https://en.bitcoin.it/wiki/Confirmation"
+  },
+  {
+   "name": "Hicks, Oglio, Nesterenko and Sharma (2025)",
+   "text": [
+    "Hicks and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2511.15421"
+  }
+ ],
+ "search_title": "Do Bitcoin users still wait for six confirmations?",
+ "search_description": "Bitcoin spends bunched at six confirmations in 2015-18; by 2022-25 that bunching was about a seventh of its size, and the largest coins showed less of it."
+}

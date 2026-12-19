@@ -166,7 +166,7 @@ def check_plain(post):
     out, seen = [], set()
     for platform in post.platforms:
         for part in post.parts(platform):
-            text = part.get('text', '')
+            text = re.sub(r'https?://\S+', '', part.get('text', ''))   # a study's link may hold a term (confirmation-bunching) the reader never sees as text
             for m in PLAIN_RE.finditer(text):
                 term = m.group(0).lower()
                 if text[m.end():m.end() + 2] == ' (' or term in seen:
