@@ -82,11 +82,11 @@ def restate(svg, title, subtitle, note):
 # What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
-SPEC = {'eras.svg': ('Big bitcoin coins move far more often than small ones, but less so since 2022', 'Times a year the bitcoin in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
- 'heatmap.svg': ('Big bitcoin coins were the busiest until 2022', 'Times a year the bitcoin in coins of each size is spent; darker = more often', 'Bitcoin. *2026 to December 8. Source: theeconomicnode.com', []),
- 'slope.svg': ('Big and small bitcoin coins now move at closer speeds', 'Times a year the bitcoin in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
- 'largest.svg': ('In 2020–22, the very largest bitcoin coins did over half of big-coin spending', 'Share of spending from coins of 100+ BTC that came from coins of 10,000+ BTC', 'Second row: average age of those coins when spent. Source: theeconomicnode.com', []),
- 'heldout.svg': ('In 2026, big bitcoin coins moved like 2023–25, not 2020–22', 'Times a year the bitcoin in coins of 100 BTC or more is spent', '2026 to December 8, scaled to a full year. Source: theeconomicnode.com', [('2026 (held out)', '2026 (to Dec 8)')])}
+SPEC = {'eras.svg': ('Big bitcoin coins move far more often than small ones, but less so since 2022', 'Times a year the value held in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
+ 'heatmap.svg': ('Big bitcoin coins were the busiest until 2022', 'Times a year the value held in coins of each size is spent; darker = more often', 'Bitcoin. Lines separate 2014–19, 2020–22, 2023–25 and 2026*. *2026 to December 8. Source: theeconomicnode.com', []),
+ 'slope.svg': ('Big and small bitcoin coins now move at closer speeds', 'Times a year the value held in coins of each size is spent (log scale)', 'Bitcoin, 2014–2025. Source: theeconomicnode.com', []),
+ 'largest.svg': ('In 2020–22, coins of 10,000+ BTC did over half the spending by coins of 100+ BTC', 'Share of spending from bitcoin coins of 100+ BTC that came from coins of 10,000+ BTC', 'Bitcoin. Age: how long those coins had sat unspent, on average. Source: theeconomicnode.com', [('>31 days<', '>average age 31 days<'), ('>0.7 days<', '>average age 0.7 days<'), ('>19 days<', '>average age 19 days<')]),
+ 'heldout.svg': ('In 2026, big bitcoin coins moved like 2023–25, not 2020–22', 'Times a year the value held in bitcoin coins of 100 BTC or more is spent', '2026 to December 8, scaled to a full year. Source: theeconomicnode.com', [('2026 (held out)', '2026 (to Dec 8)')])}
 
 
 def apply(out):

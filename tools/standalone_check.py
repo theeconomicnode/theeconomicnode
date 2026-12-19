@@ -132,7 +132,7 @@ BAR = re.compile(r"\bthe bar\b", re.I)
 SHORTHAND = re.compile(r"\b(?:set in advance|preset|the test|tested measure|main test|main measure|main comparison|second comparison|"
                        r"other half of (?:the )?data|population [a-z]\b|baseline years?|pooled|held[- ]out|break point|own trend|added trend)", re.I)
 WRITTEN_RANGE = re.compile(r"\(\s*[−+-]?[\d.,]+\s*(?:%|s|pts?|×)?\s*(?:to|–)\s*[−+-]?[\d.,]+")
-BARE_POINTS = re.compile(r"\b(?:points|pts)\b", re.I)
+BARE_POINTS = re.compile(r"(?:\d|\bin|\bper)\s*(?:points|pts)\b", re.I)   # a unit ("+5 points", "in points"), not "data points"
 
 
 def _width(text, size, bold=False):
