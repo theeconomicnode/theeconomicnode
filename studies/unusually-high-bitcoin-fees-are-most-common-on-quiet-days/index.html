@@ -190,7 +190,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>How a Bitcoin fee is set</h2>
 <p>Bitcoin adds a new block of transactions about every ten minutes, and each block has limited room. Every transaction offers a fee, and miners, who build the blocks and keep the fees, have every reason to prefer the best offers. What counts is the fee per unit of space, not the amount of money sent. A transaction moving a fortune can be small, and one moving a few dollars can be large. Size depends on how the transaction is built (how many separately spendable pieces of bitcoin it spends and creates), not on its value. Fees are counted in sats, hundred-millionths of a bitcoin, per unit of space. When many transactions are waiting, the price of a place in the next block rises. When blocks have room to spare, a low fee usually gets in, though never with a guarantee.</p>
-<p>Fees are often set by software rather than by hand. Wallets and services may estimate what recent blocks charged, offer "slow", "normal" and "fast" options, or apply a fixed setting chosen once. A fixed setting of, say, 40 sats per unit is ordinary on a busy day. On a quiet day, when the market asks for 1 or 2, it is many times the typical rate. We wanted to know when fees sit far above the day's typical rate. We also wanted to know what that says about how market conditions reach the software that sets fees.</p>
+<p>Fees are often set by software rather than by hand. Wallets and services may estimate what recent blocks charged, offer "slow", "normal" and "fast" options, or apply a fixed setting chosen once. A fixed setting of, say, 40 sats per unit is ordinary on a busy day. On a quiet day, when the market asks for 1 or 2, it is many times the typical rate. We wanted to know when fees sit far above the day's typical rate. We counted a fee as far above it when its rate was at least 10 times the day's typical (median) rate and at least 10 sats per unit higher. We called a day quiet when its typical rate was under 1.5 times the average of the previous 30 days' typical rates, and a fee-spike day when it was at least 3 times that average. We also wanted to know what that says about how market conditions reach the software that sets fees.</p>
 
 <figure class="fig" id="chart-ratios">
 <p class="ctitle">Unusual fees: more on quiet days and older types</p>
@@ -365,7 +365,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-address">
 <p class="ctitle">Older kinds of address: more unusual fees every year</p>
-<p class="csub">How many times as often one-coin transactions from the older address type paid a far-above-typical fee as those from the newer type, quiet days only</p>
+<p class="csub">How many times as often transactions spending one coin and creating one or two from the older address type paid a far-above-typical fee as those from the newer type, quiet days only</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" role="img">
 <line x1="40" x2="570" y1="230.0" y2="230.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="32" y="235.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0×</text>
