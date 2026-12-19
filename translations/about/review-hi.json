@@ -1,57 +1,94 @@
 {
  "page": "/about/",
  "lang": "hi",
- "translation_sha256": "ed3ce7b8e286f79a2c74eea4178526b4da8273e6b59b07a2bb766c0cf30db847",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 2,
+ "translation_sha256": "e2e8d2243838c4155b0533e0cd39b7aaac5584561f9ad409b0883919f3fbc9d1",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43551,
- "tokens_in": 8119,
- "tokens_out": 2801,
- "cost_usd": 0.0221,
+ "bytes_sent": 43389,
+ "tokens_in": 8101,
+ "tokens_out": 3973,
+ "cost_usd": 0.028,
  "usage": {
-  "prompt_tokens": 8119,
-  "completion_tokens": 2801,
-  "total_tokens": 10920,
+  "prompt_tokens": 8101,
+  "completion_tokens": 3973,
+  "total_tokens": 12074,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2412,
+   "reasoning_tokens": 3044,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi should distinguish having no one in charge from having no one operating the system, specify where the optional timestamp is recorded, and distinguish commissioned research from research done at someone's request.",
+ "verdict": "Only after the fixes below. The Hindi needs to clarify what is directly observed, which model information is disclosed, and what outside work the project takes on.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 9,
-   "problem": "“किसी के भी संचालन के बिना” can mean that nobody operates Bitcoin. “With no one in charge” is about who has authority, not whether anyone operates the system.",
-   "fix": "2009 से Bitcoin की मदद से दुनिया भर के लोग ऐसी व्यवस्था में पैसे से जुड़े कामों का आपसी तालमेल कर सकते हैं जिसका कोई प्रभारी नहीं है"
+   "segment": 7,
+   "problem": "“वे अर्थशास्त्र के लिए अधिक व्यापक रूप से क्या सुझा सकते हैं” can read as recommendations for economics rather than as tentative implications of the evidence for economics more broadly.",
+   "fix": "अर्थशास्त्र के व्यापक संदर्भ में उनसे क्या संकेत मिल सकते हैं"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Bitcoin के ज़रिए टाइमस्टैम्प भी लगाया गया है” says Bitcoin was used to timestamp the protocol, but does not specify that the timestamp was recorded on Bitcoin.",
-   "fix": "अगर प्रोटोकॉल का टाइमस्टैम्प भी Bitcoin ब्लॉकचेन पर दर्ज किया गया था, तो प्रमाण दिखाता है कि वह कब दर्ज किया गया था;"
+   "segment": 10,
+   "problem": "In “और जिसे … अवलोकन से देखा गया है,” the singular “जिसे” can attach to the monetary system or to the record. The English contrasts observed transaction information with self-reported information.",
+   "fix": "इससे Bitcoin उन गिने-चुने मौद्रिक तंत्रों में से एक बन जाता है जिनके सभी पुष्ट लेनदेन किसी नमूने के बजाय एक संपूर्ण सार्वजनिक रिकॉर्ड में दर्ज हैं। इन लेनदेनों की जानकारी अवलोकन से मिलती है, न कि लोगों की अपनी रिपोर्टों से।"
   },
   {
    "id": "F3",
    "severity": "major",
+   "segment": 10,
+   "problem": "“लोग या उनके कारण नहीं” does not clearly say that the record reveals neither the people behind the transactions nor their reasons for making them.",
+   "fix": "रिकॉर्ड में सिक्के, राशियाँ, शुल्क और समय दिखते हैं, लेकिन यह नहीं दिखता कि लेनदेन किसने किए या क्यों किए।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“सटीक मॉडलों के नाम” can mean the names of accurate models. The English says the materials identify precisely which models were used, not that the models themselves were accurate.",
+   "fix": "हर अध्ययन की शोध सामग्री में इस्तेमाल किए गए मॉडलों के ठीक-ठीक नाम दिए जाते हैं।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“इसे कैसे सत्यापित करें” points to a specific item or to the record just mentioned. The English “verify one” says the methods explain how to verify an individual instance, most likely a timestamp.",
+   "fix": "If “one” means a timestamp: <a href=\"/methods/\">हमारे तरीके</a> बताते हैं कि किसी टाइमस्टैम्प को कैसे सत्यापित करें।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
    "segment": 36,
-   "problem": "“किसी बाहरी पक्ष के अनुरोध पर किया गया शोध” includes research done in response to an informal request. “Commissioned research” is a professional engagement in which a party formally assigns the work.",
-   "fix": "किसी बाहरी पक्ष द्वारा औपचारिक रूप से सौंपा गया शोध"
+   "problem": "“कुछ सीमित काम भी करता है” can describe work that is limited in scope. The English limits the number of engagements, not the scope of each engagement.",
+   "fix": "The Economic Node अपने शोध पर आधारित पेशेवर काम भी लेता है, लेकिन कम संख्या में:"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“औपचारिक रूप से सौंपी गई जाँचें” adds a formality requirement and can sound like internally assigned investigations. The English refers to investigations commissioned by clients.",
+   "fix": "ग्राहकों के अनुरोध पर उनके लिए की जाने वाली जाँचें"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 36,
+   "problem": "In “किसी संगठन के अपने उपयोग के लिए अपने प्रकाशित मापों के एकबारगी एक्सट्रैक्ट,” the second “अपने” can make the published measures sound like the client organization's. The English refers to The Economic Node's measures and offers extracts on a one-off basis.",
+   "fix": "साथ ही किसी संगठन के अपने उपयोग के लिए परियोजना के प्रकाशित मापों से एक बार उपलब्ध कराए जाने वाले डेटा के अंश।"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Segment 27: “one” most likely refers to a timestamp, but the supplied text does not establish whether the intended referent is a timestamp or a protocol."
+ ],
  "responses": {}
 }

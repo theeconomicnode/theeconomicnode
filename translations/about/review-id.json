@@ -1,80 +1,80 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "612a27891d1c65455636699c0501e09499907cfc9affea64942ec16dd1f1134b",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 2,
+ "translation_sha256": "eb04470b6d2d28cc3afae3f0cdcdd7838ed3a7031ab3ca62bfd0e485a59a1203",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33151,
- "tokens_in": 7793,
- "tokens_out": 4764,
- "cost_usd": 0.0316,
+ "bytes_sent": 33066,
+ "tokens_in": 7771,
+ "tokens_out": 5210,
+ "cost_usd": 0.0338,
  "usage": {
-  "prompt_tokens": 7793,
-  "completion_tokens": 4764,
-  "total_tokens": 12557,
+  "prompt_tokens": 7771,
+  "completion_tokens": 5210,
+  "total_tokens": 12981,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4021,
+   "reasoning_tokens": 4495,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation blurs the distinction between reviewing and challenging the research, weakens the timing claim in one heading, and leaves room for misreading who makes design decisions and who uses custom data extracts.",
+ "verdict": "Only after the fixes below. The translation should distinguish critical scrutiny from rebuttal, preserve the section’s distinction between what the project is and what it does, and retain the scope of the founder’s experience, unrestricted support, and extracts for an organization’s own use.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 15,
-   "problem": "“Ditelaah secara kritis” says the tests are critically reviewed, but does not say that the separate AI reviewers actively challenge them.",
-   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu peninjau AI yang terpisah berupaya menyanggahnya.</span>"
+   "problem": "“Lalu disanggah” reads as saying the reviewers rebutted or rejected the tests. The English says they challenged the tests, without stating the outcome of that scrutiny.",
+   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu ditelaah oleh peninjau AI yang terpisah untuk mencari kelemahannya.</span>"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 17,
-   "problem": "“Hasil ditelaah secara kritis” describes critical review, rather than an active attempt to challenge the results as part of the evidence standard.",
-   "fix": "Replace “hasil ditelaah secara kritis” with “ada upaya untuk menyanggah hasilnya”."
+   "problem": "“Hasil disanggah” can be read as saying the results were rebutted. The English says the results are subjected to challenge, not that the challenge overturns them.",
+   "fix": "hasil ditelaah secara kritis untuk mencari kelemahannya"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Mengambil keputusan desain yang diajukan kepadanya” can suggest that someone submits proposed decisions for the director to adopt. The English says that the director makes the decisions on the design questions put to them.",
-   "fix": "Pendiri sekaligus Direktur Riset juga mengambil keputusan atas persoalan desain yang diajukan kepadanya."
+   "segment": 19,
+   "problem": "“Yang tidak kami lakukan” frames the following categories as activities the project never undertakes. In particular, it can imply that the project never uses conventional on-chain analytics, whereas the English says that the project is not itself a conventional on-chain analytics offering.",
+   "fix": "Kami bukan …"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Uji ditetapkan sebelum dijalankan” can mean that each test is fixed before that test is executed. The heading refers to the confirming run as a whole, as the next sentence makes clear.",
-   "fix": "<b>Uji ditetapkan sebelum proses konfirmasi dijalankan.</b>"
+   "segment": 33,
+   "problem": "“Penilaian kelayakan kredit” narrows “credit underwriting” to assessing creditworthiness. Underwriting also covers determining whether and on what terms credit can be offered.",
+   "fix": "underwriting kredit (penilaian risiko dan penentuan apakah kredit dapat diberikan serta dengan syarat apa)"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 36,
-   "problem": "“Riset pesanan” can suggest research ordered to produce a preferred result. “Commissioned research” says only that a client commissions the work.",
-   "fix": "Replace “riset pesanan” with “riset atas penugasan klien”."
+   "segment": 35,
+   "problem": "“Dukungan tanpa pembatasan penggunaan” limits “unrestricted” to restrictions on how the support is used. The English does not limit the qualifier to that kind of restriction.",
+   "fix": "Proyek ini menyambut dukungan tanpa pembatasan, hibah riset, dan pendanaan institusional."
   },
   {
    "id": "F6",
    "severity": "major",
    "segment": 36,
-   "problem": "“Untuk penggunaan organisasi itu sendiri” has no clear antecedent other than The Economic Node, so it can sound as though the project prepares the data for its own use. The English refers to use by the organization for which the data are prepared.",
-   "fix": "Proyek ini juga dapat menyiapkan potongan data khusus dari metriknya untuk keperluan internal suatu organisasi: ekstrak satu kali atau umpan data yang dipelihara dan didokumentasikan."
+   "problem": "“Untuk digunakan oleh organisasi yang bersangkutan” identifies the organization as the user but does not retain the qualification that the extracts are for that organization’s own use.",
+   "fix": "untuk keperluan organisasi itu sendiri"
   }
  ],
  "could_not_verify": [
-  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can refer either to investment in Bitcoin itself and in technology companies, or to investment in companies in the Bitcoin and technology sectors. The translation adopts the second reading; the supplied text does not establish which was intended."
+  "Segment 33: “an early-stage investor in Bitcoin and technology companies” could refer to investments in Bitcoin itself and in technology companies, or to investments in Bitcoin companies and technology companies. “Di perusahaan Bitcoin dan teknologi” selects the companies-only reading; the English does not settle which was intended."
  ],
  "responses": {}
 }

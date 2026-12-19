@@ -1,95 +1,59 @@
 {
  "page": "/about/",
  "lang": "vi",
- "translation_sha256": "6dbfab9599249558953f2f0b5c3af7327e5bd93b6a529b94350b993d0cf745b8",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 2,
+ "translation_sha256": "96fc33b620009796bdf2bf0dd7acff96d838ab703ac8ee152f75a617a8bef867",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35608,
- "tokens_in": 8058,
- "tokens_out": 5383,
- "cost_usd": 0.035,
+ "bytes_sent": 35701,
+ "tokens_in": 8064,
+ "tokens_out": 3756,
+ "cost_usd": 0.0268,
  "usage": {
-  "prompt_tokens": 8058,
-  "completion_tokens": 5383,
-  "total_tokens": 13441,
+  "prompt_tokens": 8064,
+  "completion_tokens": 3756,
+  "total_tokens": 11820,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4400,
+   "reasoning_tokens": 3268,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should preserve the distinction between centralized control and government authority, make clear what has been demonstrated, and resolve the scope of the founder’s investment background before publication.",
+ "verdict": "Only after the fixes below. The translation changes a claim about who sets Bitcoin’s rules, overstates what the project has demonstrated, and resolves an ambiguity about the founder’s investment experience that should be checked with the authors.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“cơ quan trung ương” suggests a national-level government body. “Central authority” refers to an authority in which control is centralized, whether or not it is a government body.",
-   "fix": "Replace “thường dựa vào một cơ quan trung ương” with “thường dựa vào một cơ quan nắm quyền điều hành tập trung”."
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“không có cơ quan nào nắm quyền đặt ra quy tắc cho toàn hệ thống” says that no body has the power to set rules for the entire system. The English says that no central authority sets the rules; it does not make a claim about who has that power or add an entire-system qualifier.",
+   "fix": "khi không có cơ quan điều hành trung tâm nào đặt ra các quy tắc"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“ngân hàng giữ tài khoản” suggests that banks hold the accounts rather than maintain the account records.",
-   "fix": "các ngân hàng quản lý sổ sách tài khoản"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“điều đã được chứng minh” reads as “what has been proven,” which is stronger than “what has been demonstrated.”",
+   "fix": "Chúng tôi phân biệt ba điều: những gì đã được thiết kế, những gì đã được xây dựng và những gì đã được cho thấy trên thực tế."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 10,
-   "problem": "“không có cơ quan trung ương nào đặt ra quy tắc” can be read as saying that no national government body sets the rules. The English says that no central authority does so.",
-   "fix": "khi không có cơ quan nào nắm quyền đặt ra quy tắc cho toàn hệ thống"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“điều tra có AI hỗ trợ” can suggest a formal inquiry or a survey. Here “investigation” is the project's research activity, not a particular method of gathering evidence.",
-   "fix": "The Economic Node kết hợp một nút đầy đủ (full node) của mạng Bitcoin, hoạt động nghiên cứu có AI hỗ trợ và các phương pháp thực nghiệm được ấn định trước để nghiên cứu Bitcoin như một hệ thống kinh tế."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“điều thực tế đã cho thấy” means what has been observed in practice. The English distinguishes what has been demonstrated from what has merely been designed or built.",
-   "fix": "Chúng tôi phân biệt ba điều: những gì đã được thiết kế, những gì đã được xây dựng và những gì đã được chứng minh."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
    "segment": 33,
-   "problem": "“đầu tư giai đoạn đầu vào các công ty Bitcoin và công nghệ” treats both Bitcoin and technology as types of companies. The English can also mean that the founder invested in Bitcoin itself and in technology companies. The choice changes which investments the biography describes.",
-   "fix": "If Bitcoin itself is meant: “cùng kinh nghiệm đầu tư vào Bitcoin từ sớm và đầu tư vào các công ty công nghệ ở giai đoạn đầu”. If both categories are companies: “cùng kinh nghiệm đầu tư từ giai đoạn đầu vào các công ty trong lĩnh vực Bitcoin và các công ty công nghệ”."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“sản phẩm … giao dịch” uses the glossary term for “transaction” and can cover transaction products generally. “Exchange” identifies the narrower category of products for exchanging assets.",
-   "fix": "The Economic Node không bán các sản phẩm tài chính, sản phẩm phục vụ việc mua bán và trao đổi tài sản, sản phẩm lưu ký hay sản phẩm phân tích mà dự án nghiên cứu."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“tài trợ một cuộc điều tra” suggests funding a formal inquiry rather than funding research into a question.",
-   "fix": "Bên tài trợ và khách hàng có thể đề xuất câu hỏi hoặc tài trợ cho việc nghiên cứu một vấn đề; họ không bao giờ kiểm soát phương pháp, phát hiện hay việc công bố."
+   "problem": "“vào các công ty trong lĩnh vực Bitcoin và các công ty công nghệ” unambiguously describes investments in companies. The English “in Bitcoin and technology companies” could instead mean investments in Bitcoin itself and in technology companies. The distinction changes the founder’s stated experience.",
+   "fix": "Confirm the intended reading. If Bitcoin itself is meant, use “cùng kinh nghiệm làm nhà đầu tư giai đoạn đầu vào Bitcoin và vào các công ty công nghệ.” If Bitcoin companies are meant, retain the current wording."
   }
  ],
  "could_not_verify": [
-  "Segment 27: The English does not specify whether “verify one” refers to a timestamp, a proof, or a protocol. The Vietnamese leaves the object unspecified.",
-  "Segment 33: The supplied text does not resolve whether “Bitcoin” names an investment in its own right or modifies “companies”."
+  "Segment 27: The English does not make clear whether “verify one” refers to a timestamp, its proof, or a protocol. The Vietnamese “việc xác minh này” leaves the object unspecified."
  ],
  "responses": {}
 }
