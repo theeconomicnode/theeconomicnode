@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study "When fees rise, Bitcoin clean-ups get smaller".
+"""Rebuild every published table and chart of the study "When fees rose, Bitcoin clean-ups got smaller".
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
