@@ -1,88 +1,59 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "7ea89f6fbdb4c73689c5b0ae5dca948922f3d004928071a9df9e21dab269df19",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 3,
+ "translation_sha256": "3cbdc0d20702c81a221db00c0aa858cca65bbad1e81efe3165530c50b00fe00f",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33504,
- "tokens_in": 7643,
- "tokens_out": 3424,
- "cost_usd": 0.0248,
+ "bytes_sent": 33467,
+ "tokens_in": 7634,
+ "tokens_out": 2629,
+ "cost_usd": 0.0208,
  "usage": {
-  "prompt_tokens": 7643,
-  "completion_tokens": 3424,
-  "total_tokens": 11067,
+  "prompt_tokens": 7634,
+  "completion_tokens": 2629,
+  "total_tokens": 10263,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4162,
+   "cached_tokens": 4162,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2636,
+   "reasoning_tokens": 2158,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish research reviews from revisions, avoid specifying what the methods page verifies where the English is ambiguous, and clarify the scope of the founder’s professional and investment experience.",
+ "verdict": "Only after the fixes below. Make clear that the confirmed transactions, not the sample, are observed rather than self-reported, and resolve the scope of the founder’s investment experience before publication.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 16,
-   "problem": "In “revisões e nossas respostas,” “revisões” can be read as revised versions of the study. The English says that the reviews themselves are published alongside the project’s responses.",
-   "fix": "<b>Materiais abertos</b><span>Cada estudo é publicado com seu código de análise, dados agregados, pareceres e nossas respostas.</span>"
+   "severity": "critical",
+   "segment": 10,
+   "problem": "In “e não de uma amostra, observada e não autodeclarada,” the qualifiers can attach to “amostra.” The English says the confirmed transactions are observed rather than self-reported.",
+   "fix": "Isso faz do Bitcoin um dos poucos sistemas monetários em que todas as transações confirmadas constam de um registro público completo, e não de uma amostra. Essas transações são observadas, não autodeclaradas."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 17,
-   "problem": "In “revisões e achados são documentados,” “revisões” can suggest that changes to the work are documented, rather than the assessments of the work.",
-   "fix": "O processo foi pensado para ser inspecionável: protocolos, código, dados agregados, pareceres e achados são documentados para que outros possam examinar, reproduzir e ampliar o trabalho."
+   "segment": 33,
+   "problem": "“Análise e concessão de crédito” presents granting credit as a separate area of experience. “Credit underwriting” refers to evaluating credit risk and deciding whether and on what terms to approve credit, not to extending the credit itself.",
+   "fix": "experiência profissional em vendas, operações e avaliação de risco para decisões de crédito em grandes instituições financeiras"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Com revisões realizadas por sistemas de IA de um segundo desenvolvedor” can be read as saying that the second developer’s systems edit the work. The disclosure is that those systems review it.",
-   "fix": "A maior parte do trabalho de pesquisa (análise, código, redação, reprodução e avaliação) é feita por sistemas de IA, com avaliações do trabalho realizadas por sistemas de IA de um segundo desenvolvedor, distinto do primeiro."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“Verificar um carimbo de tempo” makes the timestamp the definite object of verification. The English “verify one” does not clearly distinguish between verifying a timestamp and verifying a protocol’s timing.",
-   "fix": "<a href=\"/methods/\">Nossos métodos</a> explicam como fazer essa verificação."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
    "segment": 33,
-   "problem": "“Análise e concessão de crédito” presents granting credit as a separate area of experience. “Credit underwriting” refers to assessing credit risk and deciding whether and on what terms to approve credit.",
-   "fix": "experiência profissional em vendas, operações e avaliação de risco para decisões de concessão de crédito em grandes instituições financeiras"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” limits the claim to investments in companies. The English “in Bitcoin and technology companies” can instead mean direct investment in Bitcoin as well as investment in technology companies.",
-   "fix": "If the English means direct investment in Bitcoin as well as investment in technology companies, use “e experiência como investidor em estágio inicial em Bitcoin e em empresas de tecnologia”. If both categories are companies, retain the current wording after confirming that reading."
+   "problem": "“Empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia” commits to company investments only. The English “early-stage investor in Bitcoin and technology companies” can also refer to investment in Bitcoin itself alongside investment in technology companies.",
+   "fix": "Confirm the intended reading. If the English includes direct investment in Bitcoin, use “e experiência como investidor em estágios iniciais, tanto em Bitcoin quanto em empresas de tecnologia”. If it refers only to companies, keep the current wording."
   }
  ],
  "could_not_verify": [
-  "Segment 27: The supplied text does not establish exactly what “one” refers to in “verify one.”",
-  "Segment 33: The supplied text does not establish whether “Bitcoin and technology companies” means Bitcoin itself and technology companies, or Bitcoin companies and technology companies."
+  "Segment 33: The supplied text does not establish whether “Bitcoin” in “early-stage investor in Bitcoin and technology companies” refers to Bitcoin itself or to Bitcoin-related companies."
  ],
- "responses": {
-  "F1": "rejected: round 3, nuance wording; 'revisões' is the glossary term for reviews; the surrounding text (published alongside responses) makes the meaning clear.",
-  "F2": "rejected: round 3, nuance wording; 'revisões e achados são documentados' follows the English; no change in meaning.",
-  "F3": "rejected: round 3, nuance wording; the sentence says reviews by AI systems of a second developer, matching the English.",
-  "F4": "rejected: round 3, nuance wording; 'verificar um carimbo de tempo' follows the English 'verify one' where the antecedent is the timestamp.",
-  "F5": "rejected: round 3, nuance wording; 'análise e concessão de crédito' is an accepted rendering of credit underwriting; no wrong fact.",
-  "F6": "rejected: round 3, nuance wording; the investment phrase follows the English; the reviewer's direct-Bitcoin reading is not a clear error."
- }
+ "responses": {}
 }

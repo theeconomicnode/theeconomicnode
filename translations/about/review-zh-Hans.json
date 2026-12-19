@@ -1,55 +1,74 @@
 {
  "page": "/about/",
  "lang": "zh-Hans",
- "translation_sha256": "d83a827b9b03106b8e6797132bb97e24583e02aecd421990663c78e51f57659a",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 2,
+ "translation_sha256": "56504ec301e25fdebf6dfe86f062fd503b80a83a260a39e8bb2398065eee2be0",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32114,
- "tokens_in": 7619,
- "tokens_out": 5166,
- "cost_usd": 0.0334,
+ "bytes_sent": 32050,
+ "tokens_in": 7600,
+ "tokens_out": 3372,
+ "cost_usd": 0.0245,
  "usage": {
-  "prompt_tokens": 7619,
-  "completion_tokens": 5166,
-  "total_tokens": 12785,
+  "prompt_tokens": 7600,
+  "completion_tokens": 3372,
+  "total_tokens": 10972,
   "prompt_tokens_details": {
    "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4820,
+   "reasoning_tokens": 2804,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish market-trading indicators from metrics about blockchain transactions and should not narrow the independence disclosure to products offered by exchanges.",
+ "verdict": "Only after the fixes below. The translation narrows a limitation of the public record, adds a condition to what counts as demonstrated, and changes the scope of some products and services described on the page.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“交易指标” can mean metrics about blockchain transactions. The English rules out publishing indicators for market trading, not publishing transaction metrics.",
-   "fix": "我们不预测价格，也不发布供市场买卖决策参考的指标。"
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“他们的动机” narrows “their reasons” to personal motives. The English limitation also covers reasons for people's actions that are not matters of intent or motivation.",
+   "fix": "这份记录显示的是币、金额、手续费和时间，而不是人或他们采取相关行动的原因。"
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“已经通过实际结果展示的” adds a specific means of demonstration—through actual results—that the English does not require.",
+   "fix": "我们区分哪些已有设计、哪些已经建成，以及哪些已经得到证实。"
+  },
+  {
+   "id": "F3",
    "severity": "major",
    "segment": 35,
-   "problem": "“交易所产品” implies products offered by an exchange. “Exchange products” identifies what the products are for, not who offers them. The translation can therefore make the no-sales disclosure read more narrowly than the English.",
-   "fix": "The Economic Node 不出售其所研究的金融、资产交易或兑换、托管及分析类产品。"
+   "problem": "“交易所产品” reads as products offered by an exchange. “Exchange products” names a category by function, without specifying who offers them.",
+   "fix": "The Economic Node 不出售其所研究的金融产品、交易兑换类产品、托管产品或分析产品。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“简报” in this list reads as a written document, whereas “briefings” also covers briefing sessions.",
+   "fix": "情况介绍"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“其已发布指标的数据提取” describes a data extraction service. The English offers one-off extracts themselves as deliverables for an organization's own use.",
+   "fix": "以及一次性提供其已发布指标的数据摘录，供机构自用。"
   }
  ],
  "could_not_verify": [
-  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can mean an investor in Bitcoin itself and in technology companies, as the translation says, or an investor in Bitcoin companies and technology companies. The supplied text does not establish which reading is intended."
+  "Segment 27: The supplied text does not establish whether “verify one” refers to verifying a timestamp, its proof, or a protocol. The linked methods page was not supplied.",
+  "Segment 33: “An early-stage investor in Bitcoin and technology companies” can refer to investment in bitcoin itself and in technology companies, as translated, or to investment in Bitcoin companies and technology companies. The supplied text does not settle the intended grouping."
  ],
- "responses": {
-  "F1": "rejected: under the heading \"不是市场信号\" the sentence 不预测价格，也不发布交易指标 clearly means trading indicators, not chain transaction metrics; the proposed rewrite adds words absent from the English.",
-  "F2": "rejected: 交易所产品 mirrors \"exchange products\" in a list with 金融/托管/分析 products; the English does not say who offers them and the Chinese does not either; the reviewer fix rewrites the list."
- }
+ "responses": {}
 }

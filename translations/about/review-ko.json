@@ -1,71 +1,80 @@
 {
  "page": "/about/",
  "lang": "ko",
- "translation_sha256": "91fe9015ef89dbb4f58205a80773e444fc67afd7e511fc8f4c3ae4ac4321648c",
- "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 3,
+ "translation_sha256": "38d938b5a1ce5126bcfd1cb5b25b07350ef1eefdb1f8653daf07d9b799013942",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34160,
- "tokens_in": 7967,
- "tokens_out": 5133,
- "cost_usd": 0.0336,
+ "bytes_sent": 34113,
+ "tokens_in": 7969,
+ "tokens_out": 4806,
+ "cost_usd": 0.032,
  "usage": {
-  "prompt_tokens": 7967,
-  "completion_tokens": 5133,
-  "total_tokens": 13100,
+  "prompt_tokens": 7969,
+  "completion_tokens": 4806,
+  "total_tokens": 12775,
   "prompt_tokens_details": {
    "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4521,
+   "reasoning_tokens": 4027,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to state what review material is published and clarify who performs the reviews, what restrictions apply to the support the project welcomes, and what investment experience is being disclosed.",
+ "verdict": "Only after the fixes below. The most consequential issue is that the Korean attributes the distinction between observation and self-reporting to Bitcoin itself rather than to its transaction record.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 16,
-   "problem": "In “검토, 저희의 답변과 함께 공개됩니다,” “검토” reads as the review process. The English says the reviews themselves are released alongside the responses.",
-   "fix": "<b>열린 결과물</b><span>각 연구는 분석 코드, 집계 데이터, 검토 내용, 저희의 답변과 함께 공개됩니다.</span>"
+   "severity": "critical",
+   "segment": 10,
+   "problem": "In '비트코인은 … 가운데 하나이며, 자기 보고가 아닌 관찰에 근거합니다,' Bitcoin remains the subject of '관찰에 근거합니다.' The English says that the transaction record is observed rather than self-reported, not that Bitcoin itself is based on observation.",
+   "fix": "그래서 비트코인은 확인된 모든 트랜잭션이 표본이 아닌 완전한 공개 기록에 남아 있는 몇 안 되는 화폐 시스템 가운데 하나입니다. 이 기록은 자기 보고가 아닌 관찰에 근거합니다."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“별개의 두 번째 개발 주체가 만든 AI 시스템의 검토도 받습니다” reads as an additional layer of review. The English identifies the separate developer as the source of the AI systems used for reviews, without describing a second round of review.",
-   "fix": "연구 작업의 대부분(분석, 코드 작성, 초안 작성, 재현, 검토)은 AI 시스템이 수행하며, 검토에는 별개의 두 번째 개발 주체가 만든 AI 시스템을 사용합니다."
+   "severity": "major",
+   "segment": 10,
+   "problem": "'사람이나 그 이유' leaves '그 이유' without a clear referent. The English specifically says the record does not show the people behind the transactions or their reasons for acting.",
+   "fix": "이 기록에는 코인, 금액, 수수료, 시점이 나타나지만, 누가 트랜잭션을 했는지나 왜 했는지는 나타나지 않습니다."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 33,
-   "problem": "“비트코인 및 기술 기업에 대한 초기 단계 투자자로서의 경험” can readily be read as investment in two groups of companies, obscuring the reading that the founder invested early in Bitcoin itself as well as in technology companies.",
-   "fix": "If Bitcoin itself is meant, use “그리고 비트코인에 초기에 투자하고 기술 기업에도 초기 단계부터 투자한 경험”. If two groups of companies are meant, use “그리고 비트코인 관련 기업과 기술 기업에 초기 단계부터 투자한 경험”."
+   "segment": 16,
+   "problem": "In '검토, 저희의 답변과 함께 공개됩니다,' '검토' can mean the act of reviewing. The English says that the reviews themselves are made public alongside the study and the authors’ responses.",
+   "fix": "<b>열린 결과물</b><span>각 연구는 분석 코드, 집계 데이터, 검토 내용, 그리고 검토에 대한 저희의 답변과 함께 공개됩니다.</span>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 35,
-   "problem": "“용도에 제한이 없는 후원” limits “unrestricted support” to support without restrictions on how it is used. The English does not narrow the statement to restrictions on use.",
-   "fix": "이 프로젝트는 제한이 없는 후원, 연구 보조금, 기관 자금을 환영합니다."
+   "segment": 24,
+   "problem": "'사용한 모델이 정확히 기재되어 있습니다' puts the emphasis on accurate reporting. The English specifically promises that the research materials identify the exact models used.",
+   "fix": "각 연구의 연구 자료에는 사용한 모델의 정확한 명칭이 명시되어 있습니다."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 33,
+   "problem": "'비트코인 및 기술 기업에 대한' can be read as referring to Bitcoin companies and technology companies. The English lists Bitcoin itself and technology companies as investment targets, a distinction also made in segment 34.",
+   "fix": "그리고 비트코인에 초기부터 투자하고 기술 기업에도 초기 단계에 투자한 경험"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 36,
+   "problem": "'발표된 측정 지표' drops 'its.' The English limits the one-off extracts to measures published by The Economic Node, not published measures in general.",
+   "fix": "조직이 자체적으로 사용할 수 있도록 The Economic Node가 공개한 측정 지표에서 일회성으로 데이터를 추출해 제공하는 일"
   }
  ],
  "could_not_verify": [
-  "In segment 33, the English does not unambiguously establish whether “Bitcoin and technology companies” means Bitcoin itself and technology companies, or Bitcoin companies and technology companies."
+  "Segment 27: The referent of 'one' in 'explain how to verify one' is not explicit in the English. It could refer to a timestamp or to the proof for an individual protocol."
  ],
- "responses": {
-  "F1": "rejected: round 3, nuance wording; '검토, 저희의 답변과 함께 공개됩니다' follows the English; the object reading is clear in context.",
-  "F2": "rejected: round 3, nuance wording; the translation says reviews are by AI systems from a second, separate developer, which is the English meaning ('with reviews by AI systems from a second, separate developer'); not a clear error.",
-  "F3": "rejected: round 3, nuance wording; the investor line follows the English 'early-stage investor in Bitcoin and technology companies'; the reviewer's alternative reading is speculative.",
-  "F4": "rejected: round 3, nuance wording; 'unrestricted support' is rendered per the site glossary; narrowing to use restrictions is the reviewer's reading."
- }
+ "responses": {}
 }
