@@ -3,6 +3,8 @@
 package.py: turns one published study into its complete distribution package, queued for the publishing Action.
 
   python3 tools/distribute/package.py studies/<slug> [--date 2027-01-14] [--no-video]
+  python3 tools/distribute/package.py --preflight studies/<slug>     every no-compute release check, writes nothing
+  python3 tools/distribute/package.py --preflight-upcoming          the same for every study whose launch is ahead (CI)
 
 Run it in the same pull request that publishes the study. That merge is the founder's research publication decision,
 and it approves the package with it: there is no separate distribution approval (founder decision, December 9, 2026;
@@ -267,7 +269,8 @@ def video_slides(st, study_dir, page):
             if sent and sent not in flat:
                 sys.exit(f'study.json video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
         charts.append({**c, 'caption': sl['caption']})
-        slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption']})
+        slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption'],
+                       'optional': bool(sl.get('optional'))})   # only an optional slide may be dropped to fit the cap
     if not slides:
         sys.exit('study.json video: no slides')
     return charts, slides
@@ -357,11 +360,49 @@ def postable(study_dir, c, url):
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 
 
+# Founder, Dec 19, 2026 (release-process audit item 8): fix a post in its source (the content bank, or study.json for the
+# built-in formats), never in the generated file, because the next run regenerates it. Each generated post.toml ends with
+# the hash of what was generated; a rerun refuses to overwrite a file whose text no longer matches (it was edited by hand)
+# unless --force is given, so a hand fix is never lost silently.
+FORCE = False
+GEN_MARK = '# generated-sha256 = '
+
+
+def _content_hash(body):
+    """Hash of a post's content. The id and scheduled lines are left out: moving a post (reschedule, re-date) is not an
+    edit of its content."""
+    import hashlib
+    keep = [ln for ln in body.splitlines() if not re.match(r'\s*(?:scheduled|id)\s*=', ln)]
+    return hashlib.sha256('\n'.join(keep).encode()).hexdigest()
+
+
+def generated_text(lines):
+    body = '\n'.join(lines) + '\n'
+    return body + GEN_MARK + _content_hash(body) + '\n'
+
+
+def hand_edited(path):
+    """True when a generated post.toml was changed after package.py or bank.py wrote it."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+    except OSError:
+        return False
+    body, sep, mark = text.rpartition(GEN_MARK)
+    if not sep:
+        return False   # written before the mark existed: nothing to compare
+    return _content_hash(body) != mark.strip()
+
+
 def write(qdir, pid, lines):
     d = os.path.join(qdir, pid)
+    path = os.path.join(d, 'post.toml')
+    if not FORCE and hand_edited(path):
+        sys.exit(f'{os.path.relpath(path, q.ROOT)} was edited by hand after it was generated. Put the fix in its source '
+                 '(distribution/bank/<slug>.toml, or study.json) and run again with --force, or keep the file and skip this run.')
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'post.toml'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(generated_text(lines))
     return d
 
 
@@ -413,7 +454,115 @@ def narrated_video_text(M, ep, st, entry, url):
     return desc, title, alt
 
 
+def preflight(study_dir):
+    """Founder, Dec 19, 2026 (release-process audit, item 3): every release-morning failure that needs no new compute,
+    found on the release pull request instead. Writes nothing, renders nothing, makes no voice. Returns a list of errors:
+    editorial fields word for word on the page, the content bank (bank.py check and its text rules), the key chart, the
+    lengths of the launch thread and discovery post, the video slides and the narrated video's estimated length, and the
+    two Shorts' scripts."""
+    errs = []
+
+    def run(what, fn, *args):
+        try:
+            return fn(*args)
+        except SystemExit as e:
+            errs.append(f'{what}: {e}')
+        return None
+
+    with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
+        st = json.load(f)
+    slug = st['slug']
+    with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
+        entry = next((s for s in json.load(f)['studies'] if s['slug'] == slug), None)
+    if not entry:
+        return [f'{slug} is not in studies.json']
+    url = f'{SITE}/research/{slug}/'
+    text = page_text(study_dir)
+    ed = run('editorial fields', editorial, st, text) or editorial(st, '')   # report, then go on with the fields as they are
+    kc = st.get('key_chart') or next((c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')), None)
+    if kc and not os.path.isfile(os.path.join(study_dir, 'outputs', kc['file'])):
+        errs.append(f'key chart {kc["file"]} is not in outputs/')
+    run('finding sentence', standalone, st, ed)
+    bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
+    if os.path.isfile(bank_file):
+        import bank as B
+        b = B.load(bank_file)
+        errs += [f'bank: {e}' for e in B.check(b) + B.check_rules(b, force_ahead=True)[0]]
+    else:
+        errs.append(f'no content bank at distribution/bank/{slug}.toml (PLAYBOOK 7d)')
+    disc = run('discovery', discovery, st, text)
+    if disc:
+        for pl, link in (('bluesky', True), ('x', False)):
+            for x in run('discovery', discovery_parts, st, url, ed, disc, link) or []:
+                run(f'discovery ({pl})', fit, x, pl)
+    charts = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')][:3]
+    slides = [{'caption': c['caption']} for c in charts]
+    if st.get('video'):
+        got = run('video slides', video_slides, st, study_dir, text)
+        slides = [{'caption': s['caption'], 'optional': s.get('optional')} for s in got[1]] if got else []
+    if slides:
+        import video as V
+        spec = {'title': entry['title'], 'summary': st.get('finding_sentence') or st['short_answer'], 'slides': slides}
+        est = V.estimate_narrated(spec)
+        while est > V.EST_MAX_NARRATED and (shorter := V.without_optional(spec)):
+            spec, est = shorter, V.estimate_narrated(shorter)
+        if est > V.EST_MAX_NARRATED:
+            words = sum(len(w) for w in V.frame_words(spec))
+            errs.append(f'narrated social video: about {est:.0f} s estimated ({words} words read aloud), over the '
+                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a study.json "video" block '
+                        'with fewer or shorter published sentences, or mark a non-essential slide "optional": true')
+    sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+    try:
+        import shorts as SH
+        sj, ptext = SH.load(study_dir)
+        run('Shorts', SH.scripts, sj, ptext)
+    except ImportError as e:
+        errs.append(f'Shorts: could not load tools/media/shorts.py ({e})')
+    return errs
+
+
+def upcoming_studies():
+    """Study folders whose launch is still to be packaged (bank.py upcoming): booked or approved, not yet launched."""
+    import bank as B
+    root = os.path.join(q.ROOT, 'studies')
+    return [os.path.join(root, s) for s in sorted(os.listdir(root))
+            if os.path.isfile(os.path.join(root, s, 'study.json')) and B.upcoming(s)]
+
+
+# Founder, Dec 19, 2026 (release-process audit item 7): the release owner accounts for every expected asset. package.py
+# writes the launch's manifest next to its thread post: each asset is completed, skipped (on purpose, with the reason) or
+# missing (it failed or could not be made here). check.py lists anything not completed, so a gap is never forgotten, and
+# the owner updates the manifest when a follow-up pull request completes or deliberately skips it.
+MANIFEST = 'package.toml'
+MANIFEST_STATUSES = ('completed', 'skipped', 'missing')
+
+
+def write_manifest(qdir, thread_pid, slug, assets):
+    path = os.path.join(qdir, thread_pid, MANIFEST)
+    L = ['# The launch package of this study (tools/distribute/package.py): every expected asset and its status.',
+         '# completed | skipped (on purpose: reason required) | missing (failed or not made yet). Update it when a follow-up',
+         '# pull request adds or deliberately skips an asset (PLAYBOOK 12b).', f'slug = "{slug}"',
+         f'made = "{dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}"']
+    for name, (status, note) in assets.items():
+        L += ['', '[[asset]]', f'name = "{name}"', f'status = "{status}"', f'note = {toml_str(note or "")}']
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(L) + '\n')
+    return path
+
+
 def main(argv):
+    if argv[:1] in (['--preflight'], ['--preflight-upcoming']):
+        bad = 0
+        dirs = argv[1:] if argv[0] == '--preflight' else upcoming_studies()
+        if not dirs:
+            print('preflight: no study with a launch ahead')
+        for d in dirs:
+            errs = preflight(d)
+            for e in errs:
+                print(f'ERROR {os.path.basename(os.path.normpath(d))}: {e}')
+            bad |= bool(errs)
+            print(f'{d}: preflight {"FAILED" if errs else "passed"}')
+        return 1 if bad else 0
     ap = argparse.ArgumentParser()
     ap.add_argument('study_dir')
     ap.add_argument('--date', help='publication day (default: study.json date)')
@@ -422,7 +571,16 @@ def main(argv):
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
     ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
     ap.add_argument('--no-upload', action='store_true', help='make the narration but keep audio and video local')
+    ap.add_argument('--force', action='store_true', help='overwrite generated posts even if they were edited by hand')
+    ap.add_argument('--reason', default='', help='why assets are skipped (--no-video, --no-media, --no-shorts); '
+                    'recorded in the package manifest')
     a = ap.parse_args(argv)
+    global FORCE
+    FORCE = a.force
+    if (a.no_video or a.no_media or a.no_shorts) and not a.reason.strip():
+        sys.exit('Give --reason "<why>" with --no-video, --no-media or --no-shorts: a skipped asset is recorded with its '
+                 'reason in the package manifest, so it is never confused with a forgotten one (founder, Dec 19, 2026).')
+    assets = {}   # name -> (status, note): the package manifest (MANIFEST_STATUSES)
     st, entry = load(a.study_dir)
     slug = st['slug']
     url = f'{SITE}/research/{slug}/'
@@ -430,7 +588,7 @@ def main(argv):
     if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.RELEASE_WEEKDAYS and day not in q.FOUNDER_RELEASE_DAYS:
         sys.exit(f'{day} is a {day:%A}: publications launch on {q.RELEASE_DAY_NAMES} only (PLAYBOOK section 10). '
                  f'Next release day: python3 tools/distribute/release_slot.py next')
-    at = lambda d, hh, mm: dt.datetime.combine(day + dt.timedelta(days=d), dt.time(hh, mm)).strftime('%Y-%m-%dT%H:%M:00Z')
+    at = lambda d, t: q.ny_stamp(day + dt.timedelta(days=d), t)   # New York time, written in UTC (daylight saving safe)
     made = []
 
     text = page_text(a.study_dir)
@@ -464,7 +622,7 @@ def main(argv):
     folder = os.path.join(a.queue, pid)
     os.makedirs(folder, exist_ok=True)
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Approved by the study\'s publication merge.',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(0, 14, 45)}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(0, q.LAUNCH_TIME)}',
          'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '',
          '[labels]', 'format = "thread"', 'hook = "finding"', 'angle = "finding"', 'slot = "launch"', 'link_position = "last"']
     if kc:
@@ -504,6 +662,7 @@ def main(argv):
                                                                        for x in (img or [])]
     L += ['', '[article]', f'title = {toml_str(art["title"])}', f'summary = {toml_str(art["summary"])}', f'body = {toml_str(art["body"])}']
     made.append(write(a.queue, pid, L))
+    assets['thread'] = ('completed', pid)
 
     # 1b. The standalone data discovery: one number, one sentence, one caveat, the link, with a big-number card. On every
     #     social platform (X as text), on the first free day after the launch.
@@ -515,7 +674,7 @@ def main(argv):
     dparts = [fit(x, 'bluesky') for x in discovery_parts(st, url, ed, disc)]
     xd = [fit(x, 'x') for x in discovery_parts(st, url, ed, disc, with_link=False)]
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: discovery (PLAYBOOK.md section 7a).',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, dt.time(14, 50)).strftime("%Y-%m-%dT%H:%M:00Z")}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
          'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '', '[labels]', 'format = "thread"', 'hook = "number"',
          'angle = "discovery"', 'slot = "follow-up"', 'visual = "card"', 'link_position = "last"']
     L += claim_lines([('number', disc['number'], f'study.json discovery.number (figures on the page): \'{disc["number"]}\''),
@@ -536,6 +695,7 @@ def main(argv):
     if card:
         shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
         made.append(os.path.join(a.study_dir, 'cards', 'discovery.png'))
+    assets['discovery'] = ('completed', pid + ('' if card else ' (text only: the card did not render)'))
 
     # 2. Supporting posts. The standard (PLAYBOOK.md section 7d): the study's content bank, distribution/bank/<slug>.toml,
     #    written by the agent before this run: six or seven candidates, the strongest three or four queued now on free
@@ -550,6 +710,7 @@ def main(argv):
             sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
         for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
             made.append(os.path.join(a.queue, pid_)); promised.add(d)
+            assets[f'bank:{pid_.rsplit("-bank-", 1)[-1]}'] = ('completed', pid_)
         for pid_, d in B.release(1, after=day + dt.timedelta(days=1), exclude={slug}):
             made.append(os.path.join(a.queue, pid_)); print(f'released {pid_} for {d} from an older study\'s reserve')
     elif os.path.abspath(a.queue) == os.path.abspath(q.QUEUE):
@@ -568,7 +729,7 @@ def main(argv):
         after = when + dt.timedelta(days=3)
         pid = f'{day}-{slug}-{angle}'
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: {angle} (PLAYBOOK.md section 7a).',
-             f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, dt.time(14, 50)).strftime("%Y-%m-%dT%H:%M:00Z")}',
+             f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
              'platforms = ["bluesky", "nostr"]', f'source = "{url}"', '', '[labels]', 'format = "single"', f'hook = "{hook}"',
              f'angle = "{angle}"', 'slot = "follow-up"', f'visual = "{"chart" if chart else "none"}"', 'link_position = "last"']
         L += claim_lines(cl)
@@ -589,6 +750,10 @@ def main(argv):
         charts, slides = video_slides(st, a.study_dir, text)
 
     # 3. Captioned video of the same charts (Bluesky, X, YouTube), the day after the thread.
+    if a.no_video:
+        assets['video'] = ('skipped', a.reason)
+    elif not slides:
+        assets['video'] = ('skipped', 'no shareable chart with a caption and alt text')
     if slides and not a.no_video:
         pid = f'{day}-{slug}-video'
         d = os.path.join(a.queue, pid)
@@ -600,8 +765,16 @@ def main(argv):
                          slides[0]['image'])   # title card shows the key chart: it is the cover (founder, Dec 15, 2026)
             json.dump({'title': entry['title'], 'kicker': 'The finding', 'summary': summary,
                        'cover': os.path.relpath(cover, q.ROOT), 'slides': [
-                {'image': os.path.relpath(s['image'], q.ROOT), 'caption': s['caption']} for s in slides], 'url': url}, f, indent=2)
-        subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.mp4')], check=True, cwd=q.ROOT)
+                {'image': os.path.relpath(s['image'], q.ROOT), 'caption': s['caption'], **({'optional': True} if s.get('optional') else {})}
+                for s in slides], 'url': url}, f, indent=2)
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.mp4')], cwd=q.ROOT,
+                           capture_output=True, text=True)
+        print(r.stdout + r.stderr, end='')
+        if r.returncode:
+            shutil.rmtree(d)
+            assets['video'] = ('missing', f'video.py failed: {(r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else r.returncode}')
+            slides = []   # nothing more to write for the video
+    if slides and not a.no_video:
         title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
@@ -613,7 +786,7 @@ def main(argv):
         vtext = fit(standalone(st, ed), 'bluesky')
         ltext = f'The full study, with its data, methods and limitations: {url}'
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Sent only when VIDEO_ENABLED is true.',
-             f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(1, 15, 0)}', 'platforms = ["bluesky", "x", "youtube"]',
+             f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(1, q.VIDEO_TIME)}', 'platforms = ["bluesky", "x", "youtube"]',
              f'source = "{url}"', '', '[labels]', 'format = "video"', 'hook = "finding"', 'visual = "chart"', '',
              '[video]', 'file = "video.mp4"', 'synthetic = true', f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
         L += claim_lines([claims(st, entry)[1]] + [(None, summary, f'study.json {"finding_sentence" if st.get("finding_sentence") else "short_answer"}: \'{summary}\'')]
@@ -622,9 +795,12 @@ def main(argv):
               '', '[[variants.x.parts]]', f'text = {toml_str(fit(standalone(st, ed), "x"))}',   # X: no link (house rule, cost)
               '', '[[variants.youtube.parts]]', f'text = {toml_str(desc)}']
         made.append(write(a.queue, pid, L))
+        assets['video'] = ('completed', pid)
 
     # 4. The narration: podcast episode (the whole article) + the narrated video for YouTube (the page top only, about
     #    3 minutes; founder, Dec 13, 2026), two days after the thread.
+    if a.no_media:
+        assets['narrated'] = ('skipped', a.reason)
     if not a.no_media:
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import make_media as M
@@ -634,8 +810,9 @@ def main(argv):
             try:
                 ep = M.make(src, upload=not a.no_upload, video=True)
             except ImportError:
-                sys.exit('The narration needs the text-to-speech packages: pip install -r tools/media/requirements.txt '
-                         '(or pass --no-media and let the media workflow make it on the pull request).')
+                ep = {'assets': {}}
+                assets['narrated'] = ('missing', 'the text-to-speech packages are not installed here (pip install -r '
+                                      'tools/media/requirements.txt); the media workflow narrates the page on main')
         v = ep['assets'].get('video.mp4')
         if v:
             pid = f'{day}-{slug}-narrated'
@@ -643,16 +820,22 @@ def main(argv):
             d = os.path.join(a.queue, pid); os.makedirs(d, exist_ok=True)
             L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). The video is fetched from the',
                  '# GitHub release named below and checked against its sha256 before upload. Sent only when VIDEO_ENABLED is true.',
-                 f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(2, 15, 0)}', 'platforms = ["youtube"]',
+                 f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(2, q.VIDEO_TIME)}', 'platforms = ["youtube"]',
                  f'source = "{url}"', '', '[labels]', 'format = "video"', 'hook = "finding"', 'visual = "chart"', '',
                  '[video]', 'file = "video.mp4"', f'release = "{ep["release"]}"', f'sha256 = "{v["sha256"]}"', 'synthetic = true',
                  f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
             L += claim_lines([claims(st, entry)[1]])
             L += ['', '[[parts]]', f'text = {toml_str(desc)}']
             made.append(write(a.queue, pid, L))
-        made.append(os.path.join(M.MEDIA, src['id']))
+            assets['narrated'] = ('completed', pid)
+        else:
+            assets.setdefault('narrated', ('missing', 'the narration has no long video yet (media workflow)'))
+        if os.path.isdir(os.path.join(M.MEDIA, src['id'])):
+            made.append(os.path.join(M.MEDIA, src['id']))
 
     # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
+    if a.no_media or a.no_shorts:
+        assets['short-finding'] = assets['short-limits'] = ('skipped', a.reason)
     if not a.no_media and not a.no_shorts:
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import shorts as SH
@@ -663,8 +846,13 @@ def main(argv):
                 sj, page = SH.load(a.study_dir)
                 sc = SH.scripts(sj, page)[angle]
                 meta = SH.render_short(sj, a.study_dir, angle, sc, os.path.join(d, 'short.mp4'))
-            except ImportError:
-                sys.exit('The Shorts need the text-to-speech packages: pip install -r tools/media/requirements.txt (or pass --no-shorts).')
+            except (ImportError, SystemExit) as e:
+                shutil.rmtree(d, ignore_errors=True)
+                why = ('the text-to-speech packages are not installed here (pip install -r tools/media/requirements.txt)'
+                       if isinstance(e, ImportError) else str(e))
+                assets[f'short-{angle}'] = ('missing', why)
+                print(f'{angle} Short not made: {why}')
+                continue
             os.remove(os.path.join(d, 'short.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
             title = f'{head}: {entry["title"]}'
@@ -677,14 +865,19 @@ def main(argv):
                     'a human editor.\n\n' + q.SIGNOFF)
             L = [f'# Generated by tools/distribute/package.py and tools/media/shorts.py from studies/{slug}/ (published).',
                  '# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube only: outside the social posting caps.',
-                 f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(d_off, 15, 0)}', 'platforms = ["youtube"]',
+                 f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(d_off, q.VIDEO_TIME)}', 'platforms = ["youtube"]',
                  f'source = "{url}"', '', '[labels]', 'format = "short"', f'hook = "{"finding" if angle == "finding" else "method"}"',
                  f'visual = "{"chart" if sc["chart"] else "none"}"', '',
                  '[video]', 'file = "short.mp4"', 'synthetic = true', f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
             L += claim_lines([(None, c['claim'], c['support']) for c in meta['claims']])
             L += ['', '[[parts]]', f'text = {toml_str(desc)}']
             made.append(write(a.queue, pid, L))
+            assets[f'short-{angle}'] = ('completed', pid)
 
+    made.append(write_manifest(a.queue, f'{day}-{slug}-thread', slug, assets))
+    for name, (status, note) in assets.items():
+        if status != 'completed':
+            print(f'{status.upper()}: {name}: {note}')
     for m in made:
         print('wrote', os.path.relpath(m, q.ROOT))
     print('Next: python3 tools/distribute/check.py --preview')

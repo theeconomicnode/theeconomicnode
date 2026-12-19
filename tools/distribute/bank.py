@@ -54,8 +54,8 @@ PRIORITIES = ('essential', 'high', 'optional')
 MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
 GAP_DAYS = 2          # suggested spacing between a study's supporting posts
 SIMILAR = 0.5         # word-overlap (Jaccard) above which two posts count as the same post rewritten
-POST_TIME = dt.time(14, 50)
-FILL_TODAY_BEFORE = dt.time(12, 30)   # a post filled for today needs its outside review and merge before POST_TIME
+POST_TIME = q.DAILY_POST_TIME        # New York time (4 PM daily post, founder Dec 18, 2026)
+FILL_TODAY_BEFORE = dt.time(13, 40)  # New York time: a post filled for today needs its review and merge before POST_TIME
 CARRIED = ('announcement', 'discovery')   # candidates another post of the package already carries
 NUM = re.compile(r'(?<![\w.])\$?\d[\d,]*(?:\.\d+)?%?')
 STOP = set('a an the of in and or to is are was were be been that this it its as at by for on with from than not no but '
@@ -137,7 +137,8 @@ def standard_hash(root=None):
     for spec in STANDARD_FILES:
         path, _, sect = spec.partition('#')
         try:
-            text = open(os.path.join(root, path), encoding='utf-8').read()
+            with open(os.path.join(root, path), encoding='utf-8') as f:
+                text = f.read()
         except OSError:
             text = ''
         if sect:
@@ -402,7 +403,7 @@ def write_post(b, p, when, slot, launch):
     platforms = ['bluesky', 'nostr'] + (['x'] if p.get('x_text') else [])
     img = render_graphic(b, p, url, folder)
     L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, POST_TIME).strftime("%Y-%m-%dT%H:%M:00Z")}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, POST_TIME)}',
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
          f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
@@ -474,15 +475,16 @@ def release(count=1, after=None, state=None, exclude=()):
 
 
 def first_fill_day(now):
-    """Today while there is still time before the posting window, otherwise tomorrow (`now` in UTC)."""
-    return now.date() if now.time() < FILL_TODAY_BEFORE else now.date() + dt.timedelta(days=1)
+    """Today (in New York) while there is still time before the posting window, otherwise tomorrow (`now` aware)."""
+    local = now.astimezone(q.NY)
+    return local.date() if local.time() < FILL_TODAY_BEFORE else local.date() + dt.timedelta(days=1)
 
 
 def fill(days=14, state=None, now=None):
     """Keeps something on the calendar between releases (founder decision, December 11, 2026): releases reserve posts,
     one per free day (no slot post, no reserved release day) over the next `days` days, until the banks run out.
-    Today counts too while there is still time to review and merge before the posting window (FILL_TODAY_BEFORE, UTC):
-    the morning session runs at about 09:50 UTC, so a free today (e.g. a release day whose release is on hold) is not
+    Today counts too while there is still time to review and merge before the posting window (FILL_TODAY_BEFORE, New
+    York): the morning session runs at about 09:50 UTC, so a free today (e.g. a release day whose release is on hold) is not
     left empty."""
     now = now or dt.datetime.now(dt.timezone.utc)
     today, first = now.date(), first_fill_day(now)

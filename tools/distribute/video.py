@@ -29,6 +29,11 @@ from card import INK, INK2, INK3, SOFT, BTC_BRAND, SERIF, SANS, SITE, FORBIDDEN,
 W, H, FPS = 1080, 1920, 30
 MIN_TOTAL, MAX_TOTAL = 30, 60          # silent videos
 MAX_NARRATED = 90                       # narrated: measured after synthesis
+# Founder, Dec 19, 2026 (release-process audit, item 3): estimate the narrated length before release and fail early. The
+# voice reads about 1.9 words a second (#6, Dec 19, 2026: 173 words took 91 s, 154 words 77 s); 1.85 keeps a margin, and
+# 85 s leaves room under the 90 s cap.
+WPS_NARRATED = 1.85
+EST_MAX_NARRATED = 85
 MIN_FRAME = {'title': 4.5, 'slide': 6.0, 'end': 4.0}   # seconds a narrated frame stays up, at least
 OUTRO = ('Read by an AI-generated voice from the published study. The full study, its data and its limitations are at '
          'theeconomicnode.com.')
@@ -159,6 +164,31 @@ def check(spec):
     return errs
 
 
+def frame_words(spec):
+    """Words read aloud per frame (title and summary, each caption, the closing line), as narrate() reads them."""
+    return ([(spec.get('title', '') + ' ' + spec.get('summary', '')).split()]
+            + [s.get('caption', '').split() for s in spec.get('slides', [])] + [OUTRO.split()])
+
+
+def estimate_narrated(spec):
+    """Estimated seconds of the narrated video, without synthesising it."""
+    kinds = ['title'] + ['slide'] * len(spec.get('slides', [])) + ['end']
+    return sum(max(len(w) / WPS_NARRATED, MIN_FRAME[k]) for w, k in zip(frame_words(spec), kinds))
+
+
+class OverCap(Exception):
+    pass
+
+
+def without_optional(spec):
+    """The spec with its last slide marked optional removed, or None when no slide is optional. Founder, Dec 19, 2026:
+    trimming only ever removes material the study's editor marked optional, never the finding or its qualification."""
+    idx = [i for i, s in enumerate(spec.get('slides', [])) if s.get('optional')]
+    if not idx or len(spec['slides']) <= 1:
+        return None
+    return {**spec, 'slides': [s for i, s in enumerate(spec['slides']) if i != idx[-1]]}
+
+
 def narrate(spec, wav):
     """Reads each frame's words (tools/media/tts.py) into wav; returns the seconds each frame stays up."""
     import numpy as np
@@ -177,7 +207,8 @@ def narrate(spec, wav):
         audio.append(a)
         durs.append(len(a) / tts.RATE)
     if sum(durs) > MAX_NARRATED:
-        sys.exit(f'narrated video: {sum(durs):.0f} s, over {MAX_NARRATED} s; use fewer or shorter published captions')
+        raise OverCap(f'narrated video: {sum(durs):.0f} s, over {MAX_NARRATED} s; use fewer or shorter published captions, '
+                      'or mark a slide "optional": true in study.json video')
     pcm = np.clip(np.concatenate(audio), -1, 1).astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2', wav], input=pcm, check=True)
@@ -187,6 +218,19 @@ def narrate(spec, wav):
 def make(spec, out):
     if errs := check(spec):
         sys.exit('Refused:\n  ' + '\n  '.join(errs))
+    while True:
+        try:
+            return _make(spec, out)
+        except OverCap as e:
+            shorter = without_optional(spec)
+            if shorter is None:
+                sys.exit(str(e))
+            gone = next(x for x in spec['slides'] if x not in shorter['slides'])
+            print(f'{e}: dropping the optional slide "{gone.get("caption", "")[:50]}..." and narrating again')
+            spec = shorter
+
+
+def _make(spec, out):
     voice = narrates(spec)
     frames = ([frame_title(spec)] + [frame_slide(s, i, len(spec['slides']), voice) for i, s in enumerate(spec['slides'], 1)]
               + [frame_end(spec)])

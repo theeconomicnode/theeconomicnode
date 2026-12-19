@@ -49,6 +49,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Weekly freshness check of published studies against newer data (never edits the site): `python3 tools/freshness/check.py --research <research checkout>`; tests: `python3 -m unittest tools/freshness/test_freshness.py`
 - Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
+- Release preflight of a study before its launch (no compute; founder, Dec 19, 2026): `python3 tools/distribute/package.py --preflight studies/<slug>`; restamp a content bank after re-reading it against changed writing rules: `python3 tools/distribute/bank.py stamp distribution/bank/<slug>.toml`
 - Narrate published pages (podcast episode of the whole article, narrated video of the page top, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
 - Plan or render a study's two narrated YouTube Shorts: `python3 tools/media/shorts.py plan studies/<slug>` (package.py renders them)
 - Preview next Monday's digest email: `python3 tools/distribute/digest.py --preview`

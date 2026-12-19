@@ -113,7 +113,7 @@ def zenodo(sj):
                       f'https://www.kaggle.com/datasets/theeconomicnode/{mirror}'):
             rel.append(_rid(ident, 'isSupplementedBy', 'dataset'))
     kind = 'Study'
-    desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{sj["short_answer"]}</p>']
+    desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{abstract(sj)}</p>']
     if sj.get('limitations'):
         desc.append('<p>What this evidence cannot tell us:</p><ul>' + ''.join(f'<li>{l}</li>' for l in sj['limitations']) + '</ul>')
     desc.append(f'<p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: {url}</p>')
@@ -139,6 +139,20 @@ def zenodo(sj):
     return json.dumps(meta, indent=2, ensure_ascii=False) + '\n'
 
 
+# Founder, Dec 19, 2026 (release-process audit; writing standard section 3): the deposit's description and the citation
+# abstract travel alone, so they lead with the one-sentence finding, which is written and checked to stand on its own,
+# not the short answer, which answers the page's question. Studies dated from FINDING_LED_FROM; earlier ones keep their
+# signed metadata until their next version (same start as standalone_check.SHORT_FROM).
+FINDING_LED_FROM = '2026-12-20'
+
+
+def abstract(sj):
+    """The sentence a deposit or citation leads with (see FINDING_LED_FROM)."""
+    if str(sj.get('date') or '') >= FINDING_LED_FROM and sj.get('finding_sentence'):
+        return sj['finding_sentence']
+    return sj['short_answer']
+
+
 def _y(s):
     return json.dumps(str(s), ensure_ascii=False)  # JSON strings are valid YAML scalars
 
@@ -155,7 +169,7 @@ def cff(sj):
              f'url: {_y(url)}',
              f'repository-code: {_y(S["repo_url"])}',
              'license:', '  - CC-BY-4.0', '  - MIT', '  - CC0-1.0',
-             f'abstract: {_y(sj["short_answer"])}']
+             f'abstract: {_y(abstract(sj))}']
     if sj.get('doi'): lines.append(f'doi: {_y(sj["doi"])}')
     if sj.get('concept_doi'):
         lines += ['identifiers:', '  - type: doi', f'    value: {_y(sj["concept_doi"])}',

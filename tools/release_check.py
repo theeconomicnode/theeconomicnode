@@ -109,6 +109,8 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  30. Explorer theme (founder, Dec 17, 2026): the study has one primary theme in explorer-themes.json, the editorial theme
      registry of the research explorer, and that theme sits under the study's themes.question. The entry is added in
      the pull request that publishes the study (never earlier: the slug would show an unpublished finding).
+ 31. Release preflight (founder, Dec 19, 2026): until a study's launch is packaged, `package.py --preflight` passes
+     (editorial fields on the page, content bank rules and standards stamp, estimated narrated-video length, Shorts).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -815,6 +817,13 @@ def main(d):
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
+    # 31. Release preflight (founder, Dec 19, 2026, release-process audit item 3): until the study's launch is packaged,
+    # everything package.py would refuse on release morning that needs no new compute (editorial fields word for word,
+    # the content bank and its standards stamp, the narrated video's estimated length, the Shorts' scripts).
+    import bank as _bank, package as _package
+    if _bank.upcoming(os.path.basename(os.path.normpath(d))):
+        pf = _package.preflight(d)
+        out('FAIL' if pf else 'PASS', 'release preflight' + (': ' + '; '.join(pf[:6]) + (f' (+{len(pf) - 6} more)' if len(pf) > 6 else '') if pf else ': posts, video and Shorts can be packaged as they stand'))
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))

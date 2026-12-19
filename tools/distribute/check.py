@@ -217,6 +217,35 @@ def warn_repeat_chart(posts, all_posts):
     return W
 
 
+def check_manifests(queue=None):
+    """(errors, notes) for each launch's package manifest (package.py MANIFEST; founder, Dec 19, 2026, release-process
+    audit item 7). A malformed manifest, or a skipped asset without its reason, is an error. A missing asset is listed
+    on every run until a follow-up completes it or the owner records it as skipped with the reason."""
+    import tomllib
+    queue = queue or q.QUEUE
+    E, N = [], []
+    for name in sorted(os.listdir(queue)) if os.path.isdir(queue) else []:
+        path = os.path.join(queue, name, 'package.toml')
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, 'rb') as f:
+                m = tomllib.load(f)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'{name}/package.toml: not valid TOML: {e}')
+            continue
+        for a in m.get('asset', []):
+            st, note, an = a.get('status'), str(a.get('note', '')).strip(), a.get('name', '?')
+            if st not in ('completed', 'skipped', 'missing'):
+                E.append(f'{name}/package.toml: {an}: status must be completed, skipped or missing')
+            elif st == 'skipped' and not note:
+                E.append(f'{name}/package.toml: {an} is skipped without a reason; say why in note')
+            elif st == 'missing':
+                N.append(f'{m.get("slug", name)}: {an} is MISSING ({note or "no note"}); complete it in a follow-up pull '
+                         'request, or record it as skipped with the reason')
+    return E, N
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -259,7 +288,10 @@ def main(argv):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
     import retract
-    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
+    mE, mN = check_manifests()
+    for n in mN:
+        print(f'PACKAGE {n}')
+    for e in mE + q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')
