@@ -7,6 +7,8 @@
 #  1. Installs the Python packages the tools and CI use, only when a requirements file changed.
 #  2. On a fresh start, fetches main in every sibling clone and fast-forwards a clone that has no work of its own.
 #  3. Links the research repository's skills (.claude/skills/*) into ~/.claude/skills so every session finds them.
+#  4. Installs the research repository's data guard (.claude/hooks/data-guard.py) as a PreToolUse hook in
+#     ~/.claude/settings.json, so no session reads data/scan2 or data/sealed outside frozen code (Dec 19, 2026).
 set -uo pipefail
 
 if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ] && [ -z "${TEN_SESSION_START:-}" ]; then
@@ -66,4 +68,21 @@ for d in "$parent"/*/; do
     ln -sfn "${s%/}" "$HOME/.claude/skills/$(basename "$s")" 2>/dev/null
   done
 done
+
+# 4. Data guard for confirmation and sealed data, in every working folder (founder decision, Dec 19, 2026)
+guard="$parent/research/.claude/hooks/data-guard.py"
+if [ -f "$guard" ]; then
+  python3 -I - "$HOME/.claude/settings.json" "$guard" <<'PY' 2>/dev/null || log "data guard not installed"
+import json, os, sys
+path, guard = sys.argv[1:3]
+cfg = json.load(open(path)) if os.path.isfile(path) else {}
+cmd = f'python3 -I "{guard}"'
+pre = cfg.setdefault('hooks', {}).setdefault('PreToolUse', [])
+if not any(h.get('command', '').endswith('data-guard.py"') for e in pre for h in e.get('hooks', [])):
+    pre.append({'matcher': 'Read|Grep|Edit|Write|MultiEdit|NotebookEdit|Bash', 'hooks': [{'type': 'command', 'command': cmd}]})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(cfg, open(path, 'w'), indent=2)
+    print('session-start: data guard installed', file=sys.stderr)
+PY
+fi
 exit 0
