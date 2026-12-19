@@ -205,8 +205,9 @@ def split_long(parts, platform):
 
 
 def followups(st, entry, url, ed):
-    """The later angles of the five editorial formats (the finding is the launch thread): [(angle, hook, parts, chart,
-    claims)]. Each is a two-part post that stands on its own: observation and evidence, then the caveat and the link.
+    """The later angles of the editorial formats (the finding is the launch thread): [(angle, hook, parts, chart, claims)].
+    Each is a two-part post that stands on its own: observation and evidence, then the caveat and the link. Method and
+    limits are not angles of their own any more (founder, Dec 18, 2026).
     An angle is left out when the study has no published sentence for it."""
     lim = caveat(st, ed)
     cav = f'What this evidence cannot tell us: {lim}\n\n{url}'
@@ -217,19 +218,7 @@ def followups(st, entry, url, ed):
         chart = next((c for c in st.get('charts', []) if c.get('file') == sp.get('chart')), None)
         out.append(('surprise', 'finding', [sp['text'], cav], chart,
                     [('surprise', sp['text'], f'study.json surprise.text (on the page): \'{sp["text"]}\''), c_lim]))
-    pr = st.get('protocol') or {}
-    m = f'How we tested it: we counted {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.'
-    cl = [('measure', f'{st["unit"]}; {st["population"]}; {st["period"]}', 'study.json unit/population/period'), c_lim]
-    if pr.get('timestamped_utc'):
-        when = str(pr['timestamped_utc'])[:10]
-        m += f' The test was written down and timestamped on Bitcoin on {when}, before the confirming data was examined.'
-        cl.append(('protocol', f'timestamped {when}', f'study.json protocol.timestamped_utc: \'{pr["timestamped_utc"]}\''))
-    out.append(('method', 'method', [m, cav], None, cl))
-    second = (f'The strongest alternative explanation: {ed["counterargument"]}\n\n{url}' if ed['counterargument']
-              else f'What it does show: {st["short_answer"]}\n\n{url}')
-    out.append(('limits', 'method', [f'What this study does not establish: {lim}', second], None,
-                [c_lim, ('context', ed['counterargument'] or st['short_answer'],
-                         'study.json ' + ('counterargument (on the page)' if ed['counterargument'] else 'short_answer'))]))
+    # Founder, Dec 18, 2026 (PLAYBOOK 7f): no standalone method or limits posts; the caveat travels with each finding post.
     if ed['next_questions']:
         nq = ed['next_questions'][0]
         out.append(('next-question', 'question', [f'The question that remains: {nq}', f'What we found: {finding(st, ed)}\n\n{url}'],
