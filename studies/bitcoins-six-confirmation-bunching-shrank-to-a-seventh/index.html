@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bitcoin spends bunched at six confirmations in 2015-18; by 2022-25 that bunching was about a seventh of its size, and the largest coins showed less of it.">
+<title>Bitcoin's extra spending at six blocks shrank to a seventh</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 21, 2026</span></p>
+<h1>Bitcoin's extra spending at six blocks shrank to a seventh</h1>
+
+<div id="article">
+<p class="lede">"Wait for six confirmations" is one of Bitcoin's longest-standing rules of thumb. A payment's <dfn>confirmations</dfn> are the blocks added to the chain after it, and once it is six blocks deep, roughly an hour, it is often treated as settled. Nothing in Bitcoin's rules requires that. But if many people followed it, the chain would show it: coins (separately spendable pieces of bitcoin) spent again at six blocks old far more often than at five or eight. Did that trace ever appear, and is it still there?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>A clear pattern in 2015 to 2018:</b> a coin's age is how many blocks old it was when spent. In every year, coins six or seven blocks old were spent far more often than coins of nearby ages would lead you to expect: 21 to 30 percentage points more, after allowing for the general habit of spending young coins.</li>
+<li><b>Much smaller by 2022 to 2025:</b> that extra spending was about a seventh of its earlier size (0.14, likely between 0.11 and 0.17). That is on the <dfn>baseline</dfn>, our way of predicting the expected level from nearby ages, that we chose in advance to decide. On a second baseline, also chosen in advance, it was close to nothing (0.01). This measures the size of the pattern, not how many people or coins follow the rule.</li>
+<li><b>What is solid and what is not:</b> the decline shows on both baselines. How much remains does not, so whether what is left still matters is unresolved.</li>
+<li><b>Not shown to be gone:</b> in 2022 it still stood more than 5 points above the expected level, the bar we set for "no longer standing out", so our test that it had faded by then failed. In 2023 to 2025 it was small: slightly above zero on the deciding baseline, at or just below zero on the second.</li>
+<li><b>Bigger coins showed less of it:</b> in 2015 to 2018, coins worth 1 bitcoin or more showed less of this six-block pattern than mid-size coins, not more.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Where "six confirmations" comes from</h2>
+<p>A Bitcoin transaction is confirmed when it is written into a block, and each block added after it makes it harder to reverse. The <a href="https://bitcoin.org/bitcoin.pdf">original Bitcoin paper</a> worked through the odds of an attacker catching up from behind. The <a href="https://en.bitcoin.it/wiki/Confirmation">classic Bitcoin client showed a transaction as unconfirmed until it was six blocks deep</a>. Six became a widely cited default, although nothing in Bitcoin's rules requires it. Each service sets its own rule. A model by <a href="https://arxiv.org/abs/2511.15421">Hicks and co-authors (2025)</a> argues that the right depth should depend on the amount at stake, with bigger values waiting longer.</p>
+<p>The chain does not record when anyone decided a payment was final. It does record how old each coin was, in blocks, when it was spent. We define a coin's age as the height of the block that spent it minus the height of the block that created it. A coin created in block 800,000 and spent in block 800,006 has age 6. That equals the confirmations the coin had just before the spending block: blocks 800,000 to 800,005, six of them. Suppose many people waited for six confirmations and then moved the coins on. Then coins would be spent at exactly six blocks old more often than at five or eight. A spend sent the moment a coin reaches six confirmations is recorded at age six if it gets into the very next block. It is recorded at seven or more if it waits longer. So we count ages six and seven together. Block heights cannot show when a spend was sent, only when it was recorded.</p>
+
+<h2>What we measured</h2>
+<p>We looked at the coins spent from January 2015 to November 2026 at ages 0 to 24 blocks. We left out the 1-in-100 sample set aside for exploration. For each year we compared the number spent at ages six and seven with what the ages just around them predict. Then we subtracted the same measure at ages where no rule of thumb applies, so that a general tilt toward young coins does not count. The result is in percentage points. For example, +25 means about a quarter more spends at six to seven blocks than the nearby ages predict, beyond that background. The exact ages and formulas are in the methods layer.</p>
+
+<figure class="fig" id="chart-years">
+<p class="ctitle">Six-block bunching shrank to a seventh</p>
+<p class="csub">Extra spends of coins aged six to seven blocks, in points above what neighbouring ages predict, net of the same measure at other ages, by year</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
+<rect x="40" y="188.5" width="544" height="57.5" fill="currentColor" fill-opacity="0.08"/>
+<line x1="40" x2="584" y1="217.2" y2="217.2" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/>
+<text x="34" y="221.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="40" x2="584" y1="159.8" y2="159.8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="34" y="163.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">+10</text>
+<line x1="40" x2="584" y1="102.2" y2="102.2" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="34" y="106.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">+20</text>
+<line x1="40" x2="584" y1="44.8" y2="44.8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="34" y="48.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">+30</text>
+<text x="580" y="183.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">shaded: within ±5 points</text>
+<circle cx="62.7" cy="52.9" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="62.7" cy="89.9" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="108.0" x2="108.0" y1="59.7" y2="78.8" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="108.0" cy="68.7" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="108.0" cy="108.5" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="108.0" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016</text>
+<line x1="153.3" x2="153.3" y1="19.0" y2="68.3" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="153.3" cy="45.0" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="153.3" cy="89.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="198.7" x2="198.7" y1="81.9" y2="111.7" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="198.7" cy="96.3" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="198.7" cy="129.7" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="198.7" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2018</text>
+<line x1="244.0" x2="244.0" y1="146.8" y2="165.8" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="244.0" cy="156.7" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="244.0" cy="184.0" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="289.3" x2="289.3" y1="150.4" y2="161.8" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="289.3" cy="156.3" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="289.3" cy="179.6" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="289.3" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020</text>
+<line x1="334.7" x2="334.7" y1="139.5" y2="167.7" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="334.7" cy="154.7" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="334.7" cy="187.7" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="380.0" x2="380.0" y1="165.7" y2="178.8" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="380.0" cy="172.9" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="380.0" cy="192.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="380.0" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2022</text>
+<line x1="425.3" x2="425.3" y1="191.0" y2="205.2" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="425.3" cy="198.3" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="425.3" cy="222.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="470.7" x2="470.7" y1="192.3" y2="212.9" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="470.7" cy="202.7" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="470.7" cy="220.3" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="470.7" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024</text>
+<line x1="516.0" x2="516.0" y1="197.0" y2="216.3" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="516.0" cy="206.7" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="516.0" cy="225.3" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="561.3" x2="561.3" y1="204.7" y2="211.7" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="561.3" cy="208.3" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="561.3" cy="229.6" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="561.3" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2026</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 328" width="420" height="328" role="img">
+<rect x="46" y="216.0" width="356" height="66.0" fill="currentColor" fill-opacity="0.08"/>
+<line x1="46" x2="402" y1="249.0" y2="249.0" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/>
+<text x="40" y="253.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="46" x2="402" y1="183.0" y2="183.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="40" y="187.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+10</text>
+<line x1="46" x2="402" y1="117.0" y2="117.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="40" y="121.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+20</text>
+<line x1="46" x2="402" y1="51.0" y2="51.0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="40" y="55.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+30</text>
+<text x="398" y="211.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">shaded: within ±5 points</text>
+<circle cx="60.8" cy="60.4" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="60.8" cy="102.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="90.5" x2="90.5" y1="68.1" y2="90.1" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="90.5" cy="78.5" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="90.5" cy="124.2" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="90.5" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<line x1="120.2" x2="120.2" y1="21.5" y2="78.1" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="120.2" cy="51.3" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="120.2" cy="102.7" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="149.8" x2="149.8" y1="93.6" y2="127.8" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="149.8" cy="110.1" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="149.8" cy="148.6" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="149.8" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2018</text>
+<line x1="179.5" x2="179.5" y1="168.1" y2="190.0" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="179.5" cy="179.5" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="179.5" cy="210.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="209.2" x2="209.2" y1="172.2" y2="185.4" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="209.2" cy="179.1" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="209.2" cy="205.8" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="209.2" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<line x1="238.8" x2="238.8" y1="159.8" y2="192.1" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="238.8" cy="177.2" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="238.8" cy="215.1" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="268.5" x2="268.5" y1="189.9" y2="204.9" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="268.5" cy="198.1" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="268.5" cy="221.0" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="268.5" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2022</text>
+<line x1="298.2" x2="298.2" y1="218.9" y2="235.2" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="298.2" cy="227.2" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="298.2" cy="255.4" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="327.8" x2="327.8" y1="220.4" y2="244.0" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="327.8" cy="232.3" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="327.8" cy="252.5" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="327.8" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<line x1="357.5" x2="357.5" y1="225.8" y2="247.9" stroke="var(--c0, #c2571a)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="357.5" cy="236.8" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="357.5" cy="258.3" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<line x1="387.2" x2="387.2" y1="234.6" y2="242.6" stroke="var(--c1, #2f6fb3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="387.2" cy="238.7" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="387.2" cy="263.2" r="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+<text x="387.2" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each filled dot is a year's bunching measured against the average of the comparison ages (we call this W); the line through it is its 95% month-block bootstrap interval, which reflects how much the result varies across the months sampled within that year; it does not cover every source of uncertainty, such as the choice of baseline. W decides the two fading tests. The existence test used a stricter measure, D: bunching minus the single highest comparison age; its intervals are in the full results table in the evidence layer. Orange years were tested (2015 to 2018 for whether the pattern stood out, decided by D, not by the W intervals drawn here; 2022 to 2025 for its fading, decided by W); blue years are shown for context, and 2026 covers January to November only. 2015 has no W interval: the code fixed in advance did not compute one, and we have not added one after the run; the existence test uses D, which has its interval for 2015. Open rings use a second way of predicting the neighbours (a smooth curve over ages 3 to 14), which sits a few points lower; we fixed in advance which one decides. The shaded band is ±5 points, the line we set for "no longer distinctive".</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>W: bunching vs average comparison age (points; decides the fading tests)</th><th>95% interval</th><th>Second baseline</th><th>Tested as</th></tr></thead><tbody><tr><td>2015</td><td>+28.6</td><td>not computed*</td><td>+22.1</td><td>existence (H1)</td></tr><tr><td>2016</td><td>+25.8</td><td>+24.1 to +27.4</td><td>+18.9</td><td>existence (H1)</td></tr><tr><td>2017</td><td>+30.0</td><td>+25.9 to +34.5</td><td>+22.2</td><td>existence (H1)</td></tr><tr><td>2018</td><td>+21.0</td><td>+18.4 to +23.5</td><td>+15.2</td><td>existence (H1)</td></tr><tr><td>2019</td><td>+10.5</td><td>+8.9 to +12.3</td><td>+5.8</td><td>context</td></tr><tr><td>2020</td><td>+10.6</td><td>+9.6 to +11.6</td><td>+6.5</td><td>context</td></tr><tr><td>2021</td><td>+10.9</td><td>+8.6 to +13.5</td><td>+5.1</td><td>context</td></tr><tr><td>2022</td><td>+7.7</td><td>+6.7 to +9.0</td><td>+4.2</td><td>fading (H2)</td></tr><tr><td>2023</td><td>+3.3</td><td>+2.1 to +4.6</td><td>−1.0</td><td>fading (H2)</td></tr><tr><td>2024</td><td>+2.5</td><td>+0.8 to +4.3</td><td>−0.5</td><td>fading (H2)</td></tr><tr><td>2025</td><td>+1.8</td><td>+0.2 to +3.5</td><td>−1.4</td><td>fading (H2)</td></tr><tr><td>2026</td><td>+1.6</td><td>+1.0 to +2.2</td><td>−2.1</td><td>context</td></tr></tbody></table></div><p class="read">* For 2015 the frozen code computes only the interval used by the existence test (bunching minus the highest comparison age: +24.0 to +32.2), not this one, because 2015 has no earlier year in the data.</p></details>
+<p class="src">Source: <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>A clear pattern, then a decline</h2>
+<p>From 2015 to 2018 the <dfn>bunching</dfn>, the extra spending at six and seven blocks, stood out every year: +28.6 in 2015, +25.8 in 2016, +30.0 in 2017 and +21.0 in 2018. In each case it was clearly above every one of the comparison ages. The test that the pattern stood out passed in all four years, on the stricter of our two measures, under both baselines.</p>
+<p>Then it shrank. From 2019 to 2021 it hovered around 10 points. In 2022 it was +7.7 (range +6.7 to +9.0), and from 2023 to 2025 between +1.8 and +3.3. We set two tests for the later years. The first asked whether the bunching had stopped standing out, meaning inside ±5 points in every year from 2022 to 2025. The 2022 figure lies wholly above that line, so that test is contradicted. The pattern had not fallen inside that line by 2022, though it had already shrunk a long way. The second asked whether it had fallen below a quarter of its 2015 to 2018 size. It had. The ratio was 0.14 (range 0.11 to 0.17).</p>
+<p>Both tests are decided by the first way of predicting the neighbours, as fixed in advance. The second way, reported beside it, reads lower in the later years. On it the 2022 to 2025 bunching is about 0.01 of its 2015 to 2018 size, close to nothing. The fading test would then have been inconclusive rather than contradicted. So the decline itself is clear on both. How much is left depends on the baseline, and so does whether "about a seventh" or "close to nothing" describes it.</p>
+
+<figure class="fig" id="chart-monthly">
+<p class="ctitle">The monthly measure fell over several years</p>
+<p class="csub">The same measure month by month, January 2015 to November 2026, in points; dashed line where a two-level split fits best (a post-run description, not a tested break)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 256" width="600" height="256" role="img">
+<line x1="40" x2="590" y1="179.6" y2="179.6" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/>
+<text x="34" y="183.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="40" x2="590" y1="106.9" y2="106.9" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="34" y="110.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">+20</text>
+<line x1="40" x2="590" y1="34.2" y2="34.2" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="34" y="38.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">+40</text>
+<polyline points="40.0,55.6 43.9,32.9 47.7,27.2 51.6,30.2 55.5,77.4 59.4,74.9 63.2,112.8 67.1,91.3 71.0,75.2 74.9,85.1 78.7,97.6 82.6,101.2 86.5,109.1 90.4,103.0 94.2,77.5 98.1,67.5 102.0,80.5 105.8,75.7 109.7,86.4 113.6,81.3 117.5,84.5 121.3,87.6 125.2,94.6 129.1,79.3 133.0,86.6 136.8,110.1 140.7,110.9 144.6,81.6 148.5,67.4 152.3,92.4 156.2,26.3 160.1,43.6 163.9,29.2 167.8,53.5 171.7,47.5 175.6,91.3 179.4,122.4 183.3,97.2 187.2,85.6 191.1,96.4 194.9,81.5 198.8,88.2 202.7,98.1 206.5,111.4 210.4,93.0 214.3,95.6 218.2,130.8 222.0,122.6 225.9,119.0 229.8,133.3 233.7,146.0 237.5,151.4 241.4,157.5 245.3,149.9 249.2,140.6 253.0,126.4 256.9,141.9 260.8,135.8 264.6,141.2 268.5,145.3 272.4,144.5 276.3,141.9 280.1,148.6 284.0,141.1 287.9,137.2 291.8,148.4 295.6,143.9 299.5,138.6 303.4,147.4 307.3,141.4 311.1,133.1 315.0,125.7 318.9,140.6 322.7,148.0 326.6,143.7 330.5,98.6 334.4,116.1 338.2,131.9 342.1,144.7 346.0,153.6 349.9,159.4 353.7,154.8 357.6,145.2 361.5,143.9 365.4,141.0 369.2,145.4 373.1,156.3 377.0,165.4 380.8,153.4 384.7,154.3 388.6,157.2 392.5,152.5 396.3,137.3 400.2,148.9 404.1,152.8 408.0,155.3 411.8,158.3 415.7,163.3 419.6,161.9 423.5,160.5 427.3,170.1 431.2,167.6 435.1,180.9 438.9,165.2 442.8,174.8 446.7,156.8 450.6,180.6 454.4,173.7 458.3,180.4 462.2,172.3 466.1,181.2 469.9,190.7 473.8,172.5 477.7,176.1 481.5,170.1 485.4,168.9 489.3,168.5 493.2,148.9 497.0,159.6 500.9,159.3 504.8,165.2 508.7,163.0 512.5,155.6 516.4,164.2 520.3,170.5 524.2,191.1 528.0,187.3 531.9,180.1 535.8,176.0 539.6,168.1 543.5,180.9 547.4,168.5 551.3,167.4 555.1,178.6 559.0,177.3 562.9,174.8 566.8,167.4 570.6,171.5 574.5,171.7 578.4,174.2 582.3,175.6 586.1,176.0 590.0,179.8" fill="none" stroke="var(--c0, #c2571a)" stroke-width="1.5"/>
+<text x="40.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2015</text>
+<text x="133.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2017</text>
+<line x1="218.2" x2="218.2" y1="16" y2="216" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<text x="223.2" y="28" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">best single break: 2018-11</text>
+<text x="225.9" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2019</text>
+<text x="318.9" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021</text>
+<text x="411.8" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2023</text>
+<text x="504.8" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2025</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 293" width="420" height="293" role="img">
+<line x1="46" x2="409" y1="205.4" y2="205.4" stroke="currentColor" stroke-opacity="0.7" stroke-width="1"/>
+<text x="40" y="209.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="46" x2="409" y1="122.1" y2="122.1" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="40" y="126.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+20</text>
+<line x1="46" x2="409" y1="38.8" y2="38.8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+<text x="40" y="42.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">+40</text>
+<polyline points="46.0,63.4 48.6,37.3 51.1,30.9 53.7,34.2 56.2,88.3 58.8,85.5 61.3,128.8 63.9,104.2 66.5,85.8 69.0,97.2 71.6,111.4 74.1,115.5 76.7,124.6 79.2,117.6 81.8,88.4 84.3,77.0 86.9,91.9 89.5,86.3 92.0,98.6 94.6,92.8 97.1,96.4 99.7,100.0 102.2,108.0 104.8,90.5 107.4,98.9 109.9,125.7 112.5,126.6 115.0,93.1 117.6,76.9 120.1,105.5 122.7,29.8 125.2,49.6 127.8,33.1 130.4,60.9 132.9,54.1 135.5,104.3 138.0,139.8 140.6,111.0 143.1,97.7 145.7,110.0 148.3,93.0 150.8,100.7 153.4,112.0 155.9,127.2 158.5,106.2 161.0,109.2 163.6,149.4 166.1,140.1 168.7,135.9 171.3,152.3 173.8,166.8 176.4,173.1 178.9,180.0 181.5,171.4 184.0,160.7 186.6,144.5 189.2,162.2 191.7,155.2 194.3,161.4 196.8,166.0 199.4,165.1 201.9,162.2 204.5,169.8 207.0,161.3 209.6,156.8 212.2,169.5 214.7,164.5 217.3,158.4 219.8,168.4 222.4,161.6 224.9,152.1 227.5,143.7 230.1,160.6 232.6,169.1 235.2,164.2 237.7,112.5 240.3,132.6 242.8,150.6 245.4,165.4 248.0,175.6 250.5,182.2 253.1,177.0 255.6,165.9 258.2,164.5 260.7,161.2 263.3,166.2 265.8,178.7 268.4,189.0 271.0,175.3 273.5,176.4 276.1,179.7 278.6,174.3 281.2,156.8 283.7,170.2 286.3,174.6 288.9,177.5 291.4,180.9 294.0,186.6 296.5,185.1 299.1,183.4 301.6,194.4 304.2,191.5 306.7,206.8 309.3,188.9 311.9,199.8 314.4,179.2 317.0,206.5 319.5,198.5 322.1,206.2 324.6,197.0 327.2,207.1 329.8,218.0 332.3,197.1 334.9,201.3 337.4,194.5 340.0,193.1 342.5,192.6 345.1,170.2 347.6,182.4 350.2,182.0 352.8,188.8 355.3,186.3 357.9,177.8 360.4,187.7 363.0,194.9 365.5,218.5 368.1,214.2 370.7,205.9 373.2,201.2 375.8,192.2 378.3,206.8 380.9,192.7 383.4,191.3 386.0,204.2 388.5,202.7 391.1,199.9 393.7,191.3 396.2,196.1 398.8,196.2 401.3,199.2 403.9,200.7 406.4,201.3 409.0,205.5" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<text x="46.0" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2015</text>
+<text x="107.4" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<line x1="163.6" x2="163.6" y1="18" y2="247" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<text x="168.6" y="31" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">best single break: 2018-11</text>
+<text x="168.7" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<text x="230.1" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<text x="291.4" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<text x="352.8" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the line is the monthly version of the yearly measure. Single months are noisy and are not interpreted one by one. The dashed line marks the month where splitting the series into two flat levels fits best; it is a description, not a test, and it does not show whether the change was abrupt or gradual.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Month</th><th>Points</th></tr></thead><tbody><tr><td>2015-01</td><td>+34.1</td></tr><tr><td>2015-02</td><td>+40.4</td></tr><tr><td>2015-03</td><td>+41.9</td></tr><tr><td>2015-04</td><td>+41.1</td></tr><tr><td>2015-05</td><td>+28.1</td></tr><tr><td>2015-06</td><td>+28.8</td></tr><tr><td>2015-07</td><td>+18.4</td></tr><tr><td>2015-08</td><td>+24.3</td></tr><tr><td>2015-09</td><td>+28.7</td></tr><tr><td>2015-10</td><td>+26.0</td></tr><tr><td>2015-11</td><td>+22.6</td></tr><tr><td>2015-12</td><td>+21.6</td></tr><tr><td>2016-01</td><td>+19.4</td></tr><tr><td>2016-02</td><td>+21.1</td></tr><tr><td>2016-03</td><td>+28.1</td></tr><tr><td>2016-04</td><td>+30.8</td></tr><tr><td>2016-05</td><td>+27.3</td></tr><tr><td>2016-06</td><td>+28.6</td></tr><tr><td>2016-07</td><td>+25.6</td></tr><tr><td>2016-08</td><td>+27.0</td></tr><tr><td>2016-09</td><td>+26.2</td></tr><tr><td>2016-10</td><td>+25.3</td></tr><tr><td>2016-11</td><td>+23.4</td></tr><tr><td>2016-12</td><td>+27.6</td></tr><tr><td>2017-01</td><td>+25.6</td></tr><tr><td>2017-02</td><td>+19.1</td></tr><tr><td>2017-03</td><td>+18.9</td></tr><tr><td>2017-04</td><td>+27.0</td></tr><tr><td>2017-05</td><td>+30.9</td></tr><tr><td>2017-06</td><td>+24.0</td></tr><tr><td>2017-07</td><td>+42.2</td></tr><tr><td>2017-08</td><td>+37.4</td></tr><tr><td>2017-09</td><td>+41.4</td></tr><tr><td>2017-10</td><td>+34.7</td></tr><tr><td>2017-11</td><td>+36.3</td></tr><tr><td>2017-12</td><td>+24.3</td></tr><tr><td>2018-01</td><td>+15.7</td></tr><tr><td>2018-02</td><td>+22.7</td></tr><tr><td>2018-03</td><td>+25.9</td></tr><tr><td>2018-04</td><td>+22.9</td></tr><tr><td>2018-05</td><td>+27.0</td></tr><tr><td>2018-06</td><td>+25.1</td></tr><tr><td>2018-07</td><td>+22.4</td></tr><tr><td>2018-08</td><td>+18.8</td></tr><tr><td>2018-09</td><td>+23.8</td></tr><tr><td>2018-10</td><td>+23.1</td></tr><tr><td>2018-11</td><td>+13.4</td></tr><tr><td>2018-12</td><td>+15.7</td></tr><tr><td>2019-01</td><td>+16.7</td></tr><tr><td>2019-02</td><td>+12.7</td></tr><tr><td>2019-03</td><td>+9.3</td></tr><tr><td>2019-04</td><td>+7.8</td></tr><tr><td>2019-05</td><td>+6.1</td></tr><tr><td>2019-06</td><td>+8.2</td></tr><tr><td>2019-07</td><td>+10.7</td></tr><tr><td>2019-08</td><td>+14.6</td></tr><tr><td>2019-09</td><td>+10.4</td></tr><tr><td>2019-10</td><td>+12.0</td></tr><tr><td>2019-11</td><td>+10.6</td></tr><tr><td>2019-12</td><td>+9.4</td></tr><tr><td>2020-01</td><td>+9.7</td></tr><tr><td>2020-02</td><td>+10.4</td></tr><tr><td>2020-03</td><td>+8.5</td></tr><tr><td>2020-04</td><td>+10.6</td></tr><tr><td>2020-05</td><td>+11.7</td></tr><tr><td>2020-06</td><td>+8.6</td></tr><tr><td>2020-07</td><td>+9.8</td></tr><tr><td>2020-08</td><td>+11.3</td></tr><tr><td>2020-09</td><td>+8.9</td></tr><tr><td>2020-10</td><td>+10.5</td></tr><tr><td>2020-11</td><td>+12.8</td></tr><tr><td>2020-12</td><td>+14.8</td></tr><tr><td>2021-01</td><td>+10.7</td></tr><tr><td>2021-02</td><td>+8.7</td></tr><tr><td>2021-03</td><td>+9.9</td></tr><tr><td>2021-04</td><td>+22.3</td></tr><tr><td>2021-05</td><td>+17.5</td></tr><tr><td>2021-06</td><td>+13.1</td></tr><tr><td>2021-07</td><td>+9.6</td></tr><tr><td>2021-08</td><td>+7.2</td></tr><tr><td>2021-09</td><td>+5.6</td></tr><tr><td>2021-10</td><td>+6.8</td></tr><tr><td>2021-11</td><td>+9.5</td></tr><tr><td>2021-12</td><td>+9.8</td></tr><tr><td>2022-01</td><td>+10.6</td></tr><tr><td>2022-02</td><td>+9.4</td></tr><tr><td>2022-03</td><td>+6.4</td></tr><tr><td>2022-04</td><td>+3.9</td></tr><tr><td>2022-05</td><td>+7.2</td></tr><tr><td>2022-06</td><td>+7.0</td></tr><tr><td>2022-07</td><td>+6.2</td></tr><tr><td>2022-08</td><td>+7.5</td></tr><tr><td>2022-09</td><td>+11.7</td></tr><tr><td>2022-10</td><td>+8.5</td></tr><tr><td>2022-11</td><td>+7.4</td></tr><tr><td>2022-12</td><td>+6.7</td></tr><tr><td>2023-01</td><td>+5.9</td></tr><tr><td>2023-02</td><td>+4.5</td></tr><tr><td>2023-03</td><td>+4.9</td></tr><tr><td>2023-04</td><td>+5.3</td></tr><tr><td>2023-05</td><td>+2.6</td></tr><tr><td>2023-06</td><td>+3.3</td></tr><tr><td>2023-07</td><td>−0.3</td></tr><tr><td>2023-08</td><td>+4.0</td></tr><tr><td>2023-09</td><td>+1.3</td></tr><tr><td>2023-10</td><td>+6.3</td></tr><tr><td>2023-11</td><td>−0.3</td></tr><tr><td>2023-12</td><td>+1.6</td></tr><tr><td>2024-01</td><td>−0.2</td></tr><tr><td>2024-02</td><td>+2.0</td></tr><tr><td>2024-03</td><td>−0.4</td></tr><tr><td>2024-04</td><td>−3.0</td></tr><tr><td>2024-05</td><td>+2.0</td></tr><tr><td>2024-06</td><td>+1.0</td></tr><tr><td>2024-07</td><td>+2.6</td></tr><tr><td>2024-08</td><td>+2.9</td></tr><tr><td>2024-09</td><td>+3.1</td></tr><tr><td>2024-10</td><td>+8.4</td></tr><tr><td>2024-11</td><td>+5.5</td></tr><tr><td>2024-12</td><td>+5.6</td></tr><tr><td>2025-01</td><td>+4.0</td></tr><tr><td>2025-02</td><td>+4.6</td></tr><tr><td>2025-03</td><td>+6.6</td></tr><tr><td>2025-04</td><td>+4.2</td></tr><tr><td>2025-05</td><td>+2.5</td></tr><tr><td>2025-06</td><td>−3.2</td></tr><tr><td>2025-07</td><td>−2.1</td></tr><tr><td>2025-08</td><td>−0.1</td></tr><tr><td>2025-09</td><td>+1.0</td></tr><tr><td>2025-10</td><td>+3.2</td></tr><tr><td>2025-11</td><td>−0.3</td></tr><tr><td>2025-12</td><td>+3.1</td></tr><tr><td>2026-01</td><td>+3.4</td></tr><tr><td>2026-02</td><td>+0.3</td></tr><tr><td>2026-03</td><td>+0.6</td></tr><tr><td>2026-04</td><td>+1.3</td></tr><tr><td>2026-05</td><td>+3.4</td></tr><tr><td>2026-06</td><td>+2.2</td></tr><tr><td>2026-07</td><td>+2.2</td></tr><tr><td>2026-08</td><td>+1.5</td></tr><tr><td>2026-09</td><td>+1.1</td></tr><tr><td>2026-10</td><td>+1.0</td></tr><tr><td>2026-11</td><td>−0.0</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>Bigger coins showed less of the six-block pattern</h2>
+<p>One might expect the largest coins to line up most with a settlement rule. We set in advance a test that coins worth 1 bitcoin or more did not show a stronger six-block pattern than coins of 100,000 to 10 million sats (a sat is a hundred-millionth of a bitcoin), with 2015 to 2018 taken together. They did not. Their pattern was 15.5 points weaker (range −17.9 to −13.1). The test we fixed would also have passed if the difference had been zero. That it was clearly negative is an observation, not something we tested. Coin value is not payment value, and this says nothing about longer waits. Large holders may wait well beyond six blocks, which this measure does not capture. It does not contradict models in which bigger payments warrant deeper confirmation.</p>
+
+<figure class="fig" id="chart-bands">
+<p class="ctitle">Largest coins: less six-block bunching</p>
+<p class="csub">Six-block bunching for coins of 1 BTC or more minus that for coins of 100,000 to 10 million sats, 2015 to 2018 pooled, in points</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 188" width="600" height="188" role="img">
+<text x="16" y="26" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Points (dashed: zero, no difference)</text>
+<line x1="16.0" x2="16.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="240.0" x2="240.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="464.0" x2="464.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="464.0" x2="464.0" y1="40" y2="152" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Deciding baseline:</tspan> −15.5 points (−17.9 to −13.1)</text>
+<line x1="63.5" x2="170.3" y1="78" y2="78" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="116.0" cy="78" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="112" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor"><tspan font-weight="650">Second baseline (point only):</tspan> −13.3 points</text>
+<line x1="166.0" x2="166.0" y1="134" y2="134" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="166.0" cy="134" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16.0" y="172" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−20</text>
+<text x="240.0" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">−10</text>
+<text x="464.0" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214" role="img">
+<text x="16" y="29" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">Points (dashed: zero, no difference)</text>
+<line x1="16.0" x2="16.0" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="166.8" x2="166.8" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<line x1="317.6" x2="317.6" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<line x1="317.6" x2="317.6" y1="45" y2="173" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="63" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Deciding baseline:</tspan> −15.5 points (−17.9 to −13.1)</text>
+<line x1="48.0" x2="119.9" y1="88" y2="88" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="83.3" cy="88" r="6" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="127" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor"><tspan font-weight="650">Second baseline (point only):</tspan> −13.3 points</text>
+<line x1="117.0" x2="117.0" y1="152" y2="152" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+<circle cx="117.0" cy="152" r="6" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.75"/>
+<text x="16.0" y="196" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−20</text>
+<text x="166.8" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">−10</text>
+<text x="317.6" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> below zero means the largest coins showed less six-block bunching. The orange row is the deciding baseline with its 95% interval; the blue dot is the second baseline (−13.3), a point estimate only.</p>
+<p class="src">Source: <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>The pattern did not shrink in one step. Year by year it went from 21 to 30 points in 2015 to 2018, to about 10 in 2019 to 2021, +7.7 in 2022 and under 4 from 2023. And the largest coins showed 15.5 points less of it than mid-size coins, not more.</p>
+
+<h2>The strongest counterargument</h2>
+<p>Services may simply have changed their own rules. If large exchanges moved from six confirmations to fewer, or to risk-scored waits, the overall pattern would shrink without any individual changing habits.</p>
+<p>The age at which coins are spent also moves for reasons that have nothing to do with settlement: change returned to a sender and spent again quickly, transfers between one's own wallets and consolidations, wallet coin selection, fee levels and congestion that delay when a spend is mined, and changes in scripts and timelocks. Our comparison ages and value bands do not remove the effect of one large automated operator.</p>
+<p>Telling these apart would take the published confirmation policies of large services, dated from their own documents, set against the monthly series, or a way to separate spends into services from other spends, which this study does not attempt. So the open question is whether people stopped waiting, waited differently, or moved the wait off the chain.</p>
+
+<h2>What it means</h2>
+<p>Finality is what makes a payment usable. Until it is settled, the receiver bears the risk of reversal, and waiting has a cost. Six confirmations is a convention, not a protocol rule, yet it left a visible trace in when coins were spent. The trace was strong in 2015 to 2018 and much smaller by 2022 to 2025. The decline holds on both baselines. The size of what remains does not, so whether any remaining pattern matters is unresolved. The record shows that trace, not the decisions behind it. It does not reveal how much assurance anyone chose, how many people followed the rule, or why the pattern shrank.</p>
+
+<h2>What we can't tell</h2>
+<ul>
+<li><b>When, not why.</b> It sees when coins were spent, not why. It cannot say that anyone waited deliberately, that a named service changed its rules, or that people stopped waiting.</li>
+<li><b>Waits off the chain.</b> Waiting that happens inside exchanges and custodial accounts never reaches the chain.</li>
+<li><b>One busy spender.</b> One busy automated spender can create bunching of its own. The comparison ages and value bands guard against that, not perfectly.</li>
+<li><b>Coin value.</b> Coin value is not payment value, and the test of value bands says nothing about waits longer than six blocks.</li>
+<li><b>What the ranges cover.</b> The ranges reflect month-to-month variation within each year, not the choice of baseline. That is why the two baselines can differ by more than the ranges suggest.</li>
+</ul>
+
+<h2>Where this came from, and what comes next</h2>
+<p>This study asked whether a six-confirmation settlement convention left a measurable trace in Bitcoin spending. Its open questions are about where the waiting went.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Did published confirmation policies of exchanges and payment services change at the same time as the six-block bunching shrank?</li><li>Do the largest coins wait for more than six confirmations instead, at depths this study did not test?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>Six confirmations is a convention, not a rule of Bitcoin itself. This study shows that the extra spending at six blocks is now much smaller than it was. It does not say what depth is safe for any amount, or that anyone now waits less.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Does this mean six confirmations is no longer safe?</h3><p>No. This study measures when coins were spent, not how safe any depth is. The security of a given number of confirmations is a separate question.</p></div>
+<div class="qa"><h3>Why count spends at age seven too?</h3><p>A spend sent the moment its coin reaches six confirmations is recorded at age six if it gets into the very next block. It is recorded at seven if it waits one block more, which is common when blocks are full. Counting the two together catches both.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through November 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the four tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every transaction input spending an earlier output, in non-coinbase transactions in blocks 336,000 to 980,170, except transactions in the 1-in-100 discovery sample (int(txid[-8:], 16) mod 100 = 0), read by a frozen aggregate scan from our own node (1,426,761,959 transactions seen, 14,415,178 sample transactions excluded); per calendar month (January 2015 to November 2026) × spent-coin value band (under 100,000 sats; 100,000 to 1 million; 1 to 10 million; 10 to 100 million; 1 BTC or more) × spend age in blocks 0 to 24: count of inputs spent. Primary measure E67 = (n6 + n7) ÷ (e6 + e7) − 1 in percent; B1 (deciding) expected counts e6 = n5<sup>2/3</sup>·n8<sup>1/3</sup>, e7 = n5<sup>1/3</sup>·n8<sup>2/3</sup>; B2 = quadratic in log n over ages 3 to 14 excluding 6 and 7; B3 = year-on-year (change only). Placebo depths 4, 9, 10, 11, each with its own single-age baseline. W = E67 − mean placebo; D = E67 − max placebo. Intervals: month-block bootstrap within year, 1,000 resamples, seed 17, 95%; they cover sampling of months within a year, not the choice of baseline, dependence across months, or correlated activity of the same services. Scope: blocks 336,000 to 980,170 were scanned (tip minus six on December 13, 2026); spends in months January 2015 to November 2026, ages 0 to 24 blocks, discovery sample excluded, are included. Unit: a transaction input spending an earlier output (not a payment, a transaction or an entity). The protocol text's opening question still says "exactly six"; its revision 4, which governs, counts ages six and seven together.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>H1 supported; H2 contradicted; H2b supported; H3 supported.</b> H3 was frozen as "the largest coins did not show a stronger six-block effect", supported unless its interval lies wholly above zero; the interval lies wholly below zero, which is a directional observation that was not itself tested. H1: in each year 2015 to 2018, D's 95% interval lies wholly above 0 under B1 and B2. H2: 2022's W interval (B1) lies wholly above +5 (S = 5), so the "no longer materially distinctive" claim is contradicted; 2023 to 2025 lie inside ±5; under B2 H2 would be inconclusive. H2b: W(2022–25) ÷ W(2015–18) on pooled histograms = 0.144 (0.112 to 0.172), upper endpoint below 0.25. H3: 1 BTC+ minus 100,000 to 10 million sats, 2015 to 2018 pooled, −15.53 (−17.88 to −13.11), not wholly above 0 (the frozen rule for "supported"; a directional test of weaker bunching was not frozen). Second baseline (point estimates only): H2b ratio 0.0087, H3 −13.31 points; B1 minus B2 in 2022 to 2025: 2022 3.47, 2023 4.27, 2024 3.06, 2025 3.25 points.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Human economic behaviour · Study · January 2015 to November 2026 · Transaction inputs (spends of earlier outputs) outside the 1-in-100 discovery sample</p>
+<ul class="notes">
+<li><b>Reported separately:</b> success on one hypothesis never compensates for another; the combination is mixed and reported as mixed.</li>
+<li><b>Interpretation boundary fixed in advance:</b> never "it disappeared" or "users stopped waiting"; the measure sees spends, not decisions.</li>
+<li><b>B1 vs B2:</b> B1 decides H2 by design (bunching against the immediately neighbouring ages); B2 sits 3.1 to 4.3 points lower in 2022 to 2025 and is shown beside it everywhere.</li>
+<li><b>Power:</b> H1 passes all four years with probability about 0.999 at the explored pattern.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Coin, spend:</b> a coin is a transaction output; a spend is a transaction input that uses it. <b>Age of a spent coin:</b> spending block height minus creating block height; this equals the confirmations the coin had just before the spending block (a spend mined in the block right after the coin's sixth confirmation has age six). <b>Bunching (excess):</b> how many more spends occur at an age than the neighbouring ages predict, in percent. <b>Points:</b> differences between such percentages.</p>
+<h3>What we tested, before looking</h3>
+<ul>
+<li><b>December 12 to 14, 2026:</b> exploration on the 1-in-100 discovery sample only.</li>
+<li><b>December 14, 17:19 UTC:</b> protocol approved; frozen with the scan, validation, analysis and power code in a manifest timestamped on Bitcoin (attested in block 980,169).</li>
+<li><b>December 15, 11:34 UTC:</b> validation passed and the frozen analysis ran once (its first and only run; an earlier failure of another study's analysis had stopped the queue before this one started).</li>
+</ul>
+<h3>Full results</h3>
+<div class="tbl on"><table><thead><tr><th>Year</th><th>Baseline</th><th>E67</th><th>E6</th><th>E7</th><th>Placebo 4 / 9 / 10 / 11</th><th>W (interval)</th><th>D interval</th></tr></thead><tbody><tr><td>2015</td><td>B1</td><td>+27.0</td><td>+35.6</td><td>+18.1</td><td></td><td>+28.6</td><td>+24.0 to +32.2</td></tr><tr><td>2015</td><td>B2</td><td>+21.8</td><td>+23.9</td><td>+19.4</td><td></td><td>+22.1</td><td>+11.5 to +19.6</td></tr><tr><td>2016</td><td>B1</td><td>+24.4</td><td>+31.3</td><td>+17.2</td><td>−2.2 / −3.2 / +1.9 / −2.1</td><td>+25.8 (+24.1 to +27.4)</td><td>+20.6 to +24.6</td></tr><tr><td>2016</td><td>B2</td><td>+19.1</td><td>+21.0</td><td>+17.0</td><td>−6.1 / +3.2 / +4.2 / −0.4</td><td>+18.9 (+17.0 to +20.8)</td><td>+12.7 to +17.0</td></tr><tr><td>2017</td><td>B1</td><td>+28.3</td><td>+37.9</td><td>+18.1</td><td>−3.2 / −2.7 / −0.0 / −0.9</td><td>+30.0 (+25.9 to +34.5)</td><td>+24.4 to +32.3</td></tr><tr><td>2017</td><td>B2</td><td>+22.2</td><td>+25.8</td><td>+18.1</td><td>−7.6 / +4.1 / +2.9 / +0.7</td><td>+22.2 (+17.8 to +26.6)</td><td>+14.5 to +22.3</td></tr><tr><td>2018</td><td>B1</td><td>+19.8</td><td>+25.9</td><td>+13.2</td><td>−2.1 / −2.1 / −0.9 / −0.1</td><td>+21.0 (+18.4 to +23.5)</td><td>+17.3 to +22.2</td></tr><tr><td>2018</td><td>B2</td><td>+15.2</td><td>+16.6</td><td>+13.5</td><td>−5.8 / +3.5 / +1.4 / +0.8</td><td>+15.2 (+13.2 to +17.5)</td><td>+9.7 to +13.6</td></tr><tr><td>2019</td><td>B1</td><td>+9.2</td><td>+12.1</td><td>+6.0</td><td>−2.0 / −1.4 / −2.0 / +0.3</td><td>+10.5 (+8.9 to +12.3)</td><td>+7.4 to +10.7</td></tr><tr><td>2019</td><td>B2</td><td>+6.2</td><td>+6.5</td><td>+5.8</td><td>−3.9 / +1.8 / +0.8 / +2.9</td><td>+5.8 (+4.0 to +7.6)</td><td>+1.3 to +5.5</td></tr><tr><td>2020</td><td>B1</td><td>+9.8</td><td>+12.5</td><td>+6.9</td><td>−1.1 / −0.7 / −1.9 / +0.6</td><td>+10.6 (+9.6 to +11.6)</td><td>+8.3 to +10.4</td></tr><tr><td>2020</td><td>B2</td><td>+6.9</td><td>+7.2</td><td>+6.6</td><td>−3.1 / +2.1 / +0.3 / +2.1</td><td>+6.5 (+5.5 to +7.6)</td><td>+3.5 to +5.7</td></tr><tr><td>2021</td><td>B1</td><td>+9.6</td><td>+11.4</td><td>+7.8</td><td>−3.0 / −1.0 / −1.0 / +0.0</td><td>+10.9 (+8.6 to +13.5)</td><td>+7.5 to +12.7</td></tr><tr><td>2021</td><td>B2</td><td>+5.4</td><td>+4.0</td><td>+7.0</td><td>−5.9 / +3.3 / +1.9 / +1.9</td><td>+5.1 (+3.0 to +7.7)</td><td>−0.0 to +4.5</td></tr><tr><td>2022</td><td>B1</td><td>+7.0</td><td>+8.1</td><td>+5.8</td><td>−1.3 / −0.4 / −0.7 / −0.5</td><td>+7.7 (+6.7 to +9.0)</td><td>+6.1 to +8.4</td></tr><tr><td>2022</td><td>B2</td><td>+4.5</td><td>+3.2</td><td>+5.9</td><td>−3.4 / +3.2 / +1.1 / +0.1</td><td>+4.2 (+2.9 to +5.5)</td><td>−0.6 to +3.2</td></tr><tr><td>2023</td><td>B1</td><td>+1.9</td><td>+2.3</td><td>+1.4</td><td>−3.9 / −0.9 / −0.1 / −0.9</td><td>+3.3 (+2.1 to +4.6)</td><td>−0.5 to +3.4</td></tr><tr><td>2023</td><td>B2</td><td>−0.9</td><td>−2.2</td><td>+0.6</td><td>−5.6 / +2.0 / +2.3 / +1.5</td><td>−1.0 (−2.9 to +0.9)</td><td>−6.7 to −1.4</td></tr><tr><td>2024</td><td>B1</td><td>+1.0</td><td>+1.7</td><td>+0.3</td><td>−4.3 / −0.5 / −1.1 / −0.1</td><td>+2.5 (+0.8 to +4.3)</td><td>−1.0 to +3.0</td></tr><tr><td>2024</td><td>B2</td><td>−0.6</td><td>−0.9</td><td>−0.2</td><td>−5.1 / +1.2 / +1.3 / +2.4</td><td>−0.5 (−2.4 to +1.4)</td><td>−5.5 to −0.6</td></tr><tr><td>2025</td><td>B1</td><td>+1.5</td><td>+2.0</td><td>+0.9</td><td>−0.2 / −0.0 / −1.3 / −0.1</td><td>+1.8 (+0.2 to +3.5)</td><td>−0.5 to +3.0</td></tr><tr><td>2025</td><td>B2</td><td>−0.3</td><td>−0.6</td><td>−0.0</td><td>−0.5 / +1.1 / +1.2 / +2.5</td><td>−1.4 (−2.8 to +0.0)</td><td>−4.4 to −1.2</td></tr><tr><td>2026</td><td>B1</td><td>+0.8</td><td>+1.1</td><td>+0.4</td><td>−1.1 / −1.1 / −0.8 / −0.3</td><td>+1.6 (+1.0 to +2.2)</td><td>+0.0 to +1.7</td></tr><tr><td>2026</td><td>B2</td><td>−1.2</td><td>−2.0</td><td>−0.3</td><td>−1.7 / +0.8 / +1.9 / +2.8</td><td>−2.1 (−3.3 to −1.0)</td><td>−6.0 to −2.3</td></tr></tbody></table></div>
+<p>Year-on-year change (B3, the third reference measure: a change only, never a level): 2016 −2.7; 2017 +3.7; 2018 −7.4; 2019 −9.9; 2020 +0.2; 2021 +0.8; 2022 −3.4; 2023 −4.3; 2024 −1.4; 2025 −1.4; 2026 −0.3. The 2026 value is affected by a code defect: its point estimate compares January to November 2026 with all of 2025, while its interval compares January to November of both years; it decides nothing.</p>
+<p>Missing outputs: for 2015 the frozen code wrote neither the placebo values nor a W interval, because they were computed only for years with an earlier year in the data; only D (which H1 uses) has an interval. The depth 1 to 3 excesses are in the run output as descriptive values and are not interpreted (they vary widely between baselines). A supplement computing the missing 2015 values from the frozen aggregates has not been made; it would read the confirmation data again.</p>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Ages six and seven separately (descriptive):</b> in 2015 to 2018 the excess was larger at six than at seven (for example +31.3 and +17.2 in 2016). Block heights do not show when spends were sent, so this is not read as evidence about timing.</li>
+<li><b>Timing (descriptive):</b> the best two-level least-squares split falls at 2018-11; the search excludes splits near the ends of the series, a restriction the protocol does not state. The candidate step set in advance for early 2019 is reported as the difference between the November to January and February to April means, −5.3 points; the January to February monthly change was −3.9 points. The monthly chart shows no decision band, because the ±5-point line applies to years.</li>
+<li><b>How the measures compare:</b> the deciding measure combines two ages using their expected counts, while each placebo is a single age with its own baseline, and W weights the four placebos equally, so they differ in smoothing and noise. A low count at age five raises B1's expected counts at six and seven and lowers the raw excess, and it also enters the age-four placebo, so its net effect is not simply the raw change (in 2023, for example, B1 E67 was +1.9% and, after subtracting a placebo mean of −1.4%, W was +3.3 points). The pooled ratio for H2b can also move with shifts in the mix of spends.</li>
+<li><b>Code notes:</b> the ratio code rejects a non-positive denominator but does not apply the protocol's "inconclusive below 5" rule; the actual point denominator was 26.0 points and the smallest bootstrap one 23.5, so the decision is unaffected. Validation before the run reconciled the scan's totals with the node; the separate check of ages and value bands below was made after the run.</li>
+<li><b>Independent check of ages and value bands:</b> after the run, separately written code recounted spends by age (0 to 24) and value band for four 2,000-block stretches (starting at blocks 336,000, 488,000, 588,000 and 830,000, in 2015, 2017, 2019 and 2024). It found each spent coin's age by looking up the transaction that created it, rather than from the node's stored heights the scan used, and read values as exact whole numbers of sats rather than as rounded decimals. All 749 compared cells matched exactly (14.9 million spends, zero difference), and no spend aged under 25 blocks used a mining reward, as Bitcoin's rules require. It changes no result.</li>
+<li><b>Monthly swings:</b> single months, including a dip seen in exploration, are measurement-sensitive and not interpreted.</li>
+<li><b>Service policy chronology, not included in version 1.0:</b> the protocol listed a public chronology of services' confirmation policies as descriptive context only (it decides nothing). Assembling it from each service's own dated documents is a separate piece of work that this version does not attempt, so it is recorded as follow-up for a later version; no service's policy is used or implied anywhere on this page.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p>Among the work we reviewed, we found no measurement of how strongly Bitcoin spending bunches at six confirmations, or how that changed over time and by coin value; this study adds one for every spend from 2015 to November 2026, with its tests fixed in advance. <a href="https://arxiv.org/abs/2511.15421">Hicks and co-authors (2025)</a> model how deep a transaction should be before it is treated as final, given its value; they do not observe how people wait. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample only</td><td>Done (December 12 to 14, 2026)</td></tr>
+<tr><td>Protocol, scan, validation and analysis code frozen in a manifest timestamped on Bitcoin before any confirmation outcome was computed</td><td>Done (December 14, 2026; attested in block 980,169)</td></tr>
+<tr><td>Confirmation run, once, unchanged</td><td>Done (December 15, 2026): H1 supported, H2 contradicted, H2b supported, H3 supported</td></tr>
+<tr><td>Rebuild of every table and chart from the published run output</td><td>Done (December 15, 2026): from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Stage B done before the freeze (December 14, 2026): closest work read in full</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 15, 2026): methods and editorial, answered; see the responses</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#data">the run output</a> (resultsf17.json) exactly as the frozen analysis wrote it, and its run record. Published after the run, labelled and kept apart from the run output: the monthly age-by-value-band counts the analysis reads (monthly_age_band.csv: month, value band, inputs spent at ages 0 to 24 blocks; no cell withheld), written through the frozen loading step from the same scan output. A short replay script feeds this table to the unchanged analysis code, which then recomputes every measure, interval and outcome; all match the run output to within floating-point rounding. The independent check of ages and value bands wrote validation_f17.json; the replay wrote replayf17_output.txt. Every post-run operation is listed with its time in the addendum. Links on this page resolve on the published site.</li>
+<li><b>Code (MIT):</b> the frozen analysis <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#code">studyf17.py</a> (SHA-256 <code>75a9bf96…c4a2</code>) with its tests, the frozen scan scan_dec14.py (<code>dcfc675b…954b</code>; the published copy differs only in how the node connection is written, see SCAN-COPY.md), the rebuild script for every table and chart, and the post-run scripts: the export of the monthly table, the replay, and the independent check validate_f17.py (published unchanged, <code>17d24bb1…ce76</code>; it needs a node with full blocks and a read-only login).</li>
+<li><b>Protocol:</b> <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#protocol">PF17</a> (SHA-256 <code>4891107a…a82d</code>), frozen in MANIFEST-PDEC14.txt (<code>6c35be6a…813c</code>) with its OpenTimestamps proof.</li>
+<li><b>Reviews:</b> <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Bitcoin's extra spending at six blocks shrank to a seventh: spends at six confirmations on Bitcoin, 2015 to 2026. Study, version 1.0. https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
