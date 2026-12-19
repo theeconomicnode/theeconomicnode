@@ -1,0 +1,55 @@
+{
+ "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "lang": "hi",
+ "translation_sha256": "937af577d5e2f501d4d2a518dc77b41b3fad99f4771890ef1944e74d96dd5519",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 44887,
+ "tokens_in": 9013,
+ "tokens_out": 2331,
+ "cost_usd": 0.0207,
+ "usage": {
+  "prompt_tokens": 9013,
+  "completion_tokens": 2331,
+  "total_tokens": 11344,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2028,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The reported percentages should clearly refer to eligible outputs, and the translation should explicitly state that counting change reduces precision.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“सभी आउटपुट में से” can make the reported percentages read as shares of all on-chain outputs, rather than shares of the eligible outputs in the table described in segment 17.",
+   "fix": "पात्र आउटपुट में से बैच श्रेणी के लेनदेन वाले आउटपुट का हिस्सा 2013 में 16% से बढ़कर 2021 में 42% हो गया, फिर 2025 में घटकर 30% रह गया।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“इस चुनाव की कीमत सटीकता है” leaves the direction of the trade-off unclear. The English says that this choice makes the measure less precise.",
+   "fix": "इस चुनाव से माप की सटीकता घटती है।"
+  }
+ ],
+ "could_not_verify": [
+  "The table rows and the body of the Python script were not included in the supplied segments."
+ ],
+ "responses": {
+  "F1": "rejected: the English itself says 'share of outputs in batch-shaped transactions' and the Hindi matches, with the same 16%, 42%, 30% figures; the table context is in the preceding segments; no number or meaning error; round 3.",
+  "F2": "rejected: 'इस चुनाव की कीमत सटीकता है' renders 'This choice costs precision' directly; round 3."
+ }
+}

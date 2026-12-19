@@ -143,7 +143,7 @@ class FormatTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'limits', 'method', 'next-question', 'surprise'])
+                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'next-question', 'surprise'])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                     self.assertTrue(p.parts('bluesky')[-1]['text'].endswith('https://theeconomicnode.com/research/s/'), p.id)
@@ -406,7 +406,7 @@ class PostReviewBatchTests(unittest.TestCase):
                 RP.main([])   # a synchronous run collects first and pays nothing more
                 self.assertFalse(os.path.isfile(RP.STATE))
                 rec = json.load(open(os.path.join(d, 'review.json')))
-                self.assertEqual(rec['cost_usd'], TR.PRICE[0])   # batch rate, not twice it
+                self.assertEqual(rec['cost_usd'], RP.PRICE[0])   # the posts route's batch rate, not twice it
                 self.assertEqual(len(rec['findings']), 1)
                 self.assertNotIn(('POST', '/chat/completions'), calls)
 
@@ -432,6 +432,21 @@ class JustInTimeReviewTests(unittest.TestCase):
                 self.assertIsNotNone(q.current_review(post)[1])
                 self.assertTrue(any('outside review F1' in e for e in q.check_review(post)[0]))
 
+
+
+class ReachScorecard(unittest.TestCase):
+    """metrics.scorecard: before/after the Dec 18 posting standard (founder "All three", Dec 18, 2026)."""
+    def rec(self, day, **counts):
+        import datetime as dt
+        return {'post': f'p{day}', 'platform': 'x', 'scheduled': dt.datetime(2026, 12, day, 14, tzinfo=dt.timezone.utc),
+                'counts': counts, 'labels': {}}
+
+    def test_splits_at_the_standard_and_rates_engagement(self):
+        import metrics
+        text = '\n'.join(metrics.scorecard([self.rec(17, likes=1, impressions=10), self.rec(20, likes=3, impressions=100)]))
+        self.assertIn('| x | before | 1 (too few) | 1 | 10 | 10.0% |', text)
+        self.assertIn('| x | after | 1 (too few) | 3 | 100 | 3.0% |', text)
+        self.assertIn('Not connected', text)
 
 if __name__ == '__main__':
     unittest.main()

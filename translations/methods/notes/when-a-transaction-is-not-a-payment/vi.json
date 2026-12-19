@@ -1,0 +1,271 @@
+{
+ "lang": "vi",
+ "source": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When a transaction is not a payment",
+   "tr": "Khi một giao dịch không phải là thanh toán"
+  },
+  {
+   "kind": "description",
+   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
+   "tr": "Vì sao đầu ra on-chain không phải thanh toán: tiền thừa, gộp lô, hợp nhất, tự chuyển; chúng làm lệch thước đo Bitcoin ra sao và các nghiên cứu xử lý thế nào."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">ngày 12 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When a transaction is not a payment",
+   "tr": "Khi một giao dịch không phải là thanh toán"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "Chuỗi Bitcoin ghi lại các giao dịch và đầu ra (output), không ghi lại các khoản thanh toán. Một khoản thanh toán có thể tạo ra hai đầu ra, một giao dịch có thể trả tiền cho một trăm người, và nhiều giao dịch không trả cho ai cả. Mọi thước đo xây dựng từ dữ liệu trên chuỗi đều thừa hưởng khoảng cách này, vì vậy các nghiên cứu của chúng tôi dùng \"đầu ra\" và \"giao dịch\" ở chỗ người khác có thể dùng \"thanh toán\" hoặc \"con người\". Ghi chú này giải thích lý do, dựa trên dữ liệu đã công bố của nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Có ai định giá bằng bitcoin không?]</a> của chúng tôi."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Loại ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Ghi chú phương pháp: một lời giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú này giải thích cách chúng tôi làm việc. Nó không báo cáo kết quả nào, không được gán loại kết quả nào và không được tính là một nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "What the chain actually records",
+   "tr": "Chuỗi thực sự ghi lại điều gì"
+  },
+  {
+   "kind": "text",
+   "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
+   "tr": "Một giao dịch Bitcoin chi tiêu các đầu ra trước đó (đầu vào của nó) và tạo ra các đầu ra mới. Mỗi đầu ra là một lượng bitcoin bị khóa theo một điều kiện chi tiêu, thường là một khóa. Chuỗi chỉ biết có vậy. Nó không ghi ai đã gửi giao dịch, ai nhận từng đầu ra, vì sao giao dịch được gửi, hay có hàng hóa hoặc dịch vụ nào được trao đổi hay không."
+  },
+  {
+   "kind": "text",
+   "en": "Four ordinary patterns break the link between an output and a payment:",
+   "tr": "Bốn kiểu thông thường làm đứt mối liên hệ giữa một đầu ra và một khoản thanh toán:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
+   "tr": "<b>Tiền thừa.</b> Đầu vào được chi tiêu nguyên vẹn. Để trả 30.000 sats từ một coin 100.000 sats, ví tạo ra hai đầu ra: 30.000 cho người nhận và phần còn lại, trừ phí, trả về chính nó. Có thể chỉ có một khoản thanh toán được dự định, nhưng chuỗi ghi lại hai đầu ra và không thể xác định đầu ra nào, nếu có, đại diện cho một khoản thanh toán."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
+   "tr": "<b>Gộp theo lô.</b> Một dịch vụ trả tiền cho nhiều khách hàng cùng lúc, chẳng hạn khi xử lý các yêu cầu rút tiền, có thể đặt hàng chục hoặc hàng trăm đầu ra vào một giao dịch để tiết kiệm phí. Một giao dịch, nhiều khoản thanh toán, và thường còn có thêm một đầu ra tiền thừa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
+   "tr": "<b>Hợp nhất.</b> Một ví giữ nhiều coin nhỏ có thể gộp chúng thành một đầu ra lớn hơn, thường là khi phí thấp. Nhiều đầu vào, một đầu ra, không có thanh toán."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
+   "tr": "<b>Tự chuyển.</b> Chuyển coin giữa các ví của chính mình, sang hình thức lưu trữ lạnh hoặc giữa các tài khoản tại một dịch vụ trông giống hệt việc trả tiền cho một người lạ khi nhìn trên chuỗi."
+  },
+  {
+   "kind": "text",
+   "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
+   "tr": "Và một số khoản thanh toán hoàn toàn không nằm trên chuỗi: các khoản thanh toán qua Lightning hoặc trong các tài khoản lưu ký chỉ hiện ra qua những giao dịch cấp vốn hoặc tất toán cho chúng."
+  },
+  {
+   "kind": "text",
+   "en": "Why it matters: composition moves the averages",
+   "tr": "Vì sao điều này quan trọng: cơ cấu làm thay đổi giá trị trung bình"
+  },
+  {
+   "kind": "text",
+   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "Tỷ lệ pha trộn giữa các kiểu này không cố định. Bảng theo ngày của nghiên cứu đó phân loại mọi đầu ra đủ điều kiện (từ 1.000 sats trở lên, không phải đầu ra mang dữ liệu, không nằm trong giao dịch coinbase) theo hình dạng của giao dịch chứa nó: <b>đơn giản</b> (một hoặc hai đầu ra, không phải hợp nhất), <b>lô</b> (mười đầu ra trở lên), <b>hợp nhất</b> (một đầu ra từ ba đầu vào trở lên) và <b>khác</b>. Cộng bảng đã công bố đó theo năm:"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Năm"
+  },
+  {
+   "kind": "text",
+   "en": "Outputs (millions)",
+   "tr": "Số đầu ra (triệu)"
+  },
+  {
+   "kind": "text",
+   "en": "Simple",
+   "tr": "Đơn giản"
+  },
+  {
+   "kind": "text",
+   "en": "Batch",
+   "tr": "Lô"
+  },
+  {
+   "kind": "text",
+   "en": "Consolidation",
+   "tr": "Hợp nhất"
+  },
+  {
+   "kind": "text",
+   "en": "Other",
+   "tr": "Khác"
+  },
+  {
+   "kind": "text",
+   "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
+   "tr": "Tỷ trọng đầu ra nằm trong các giao dịch có dạng lô tăng từ 16% năm 2013 lên 42% năm 2021, rồi giảm xuống 30% năm 2025. Bất kỳ thước đo nào lấy trung bình trên mọi đầu ra đều trộn các nhóm này, nên nó có thể thay đổi vì cơ cấu thay đổi, dù bên trong từng nhóm không có gì thay đổi. Việc \"đầu ra có số tiền tròn đô la\" tăng lên có thể có nghĩa là nhiều người chọn số tiền theo đô la hơn, hoặc đơn giản là có thêm các khoản rút tiền với số tiền tính bằng đô la được gộp vào giao dịch theo lô."
+  },
+  {
+   "kind": "text",
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "Các nhóm quả thực cho thấy kết quả khác nhau. Trong cùng bảng đó cho năm 2025, tính chung mọi mức giá trị đầu ra tính bằng đô la, 4,5% đầu ra trong các giao dịch đơn giản là bội số chính xác của 10.000 sats, so với 3,8% trong các lô và 2,7% trong các giao dịch hợp nhất. Đó là lý do nghiên cứu chỉ nêu các con số chính cho giao dịch đơn giản và báo cáo riêng các lô cùng các dạng khác."
+  },
+  {
+   "kind": "text",
+   "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
+   "tr": "Hình dạng của một giao dịch là một lớp phân loại về cấu trúc, không phải nhãn cho biết giao dịch đó là gì. Một giao dịch đơn giản có thể mang một khoản thanh toán, một khoản rút tiền hoặc một lần tự chuyển. Một lô có thể đến từ bất kỳ sàn giao dịch, đơn vị xử lý thanh toán hay dịch vụ lưu ký nào. Việc phân loại theo hình dạng thu hẹp phạm vi hỗn hợp đang xét, nhưng không xác định mục đích."
+  },
+  {
+   "kind": "text",
+   "en": "Why we don't just remove the change",
+   "tr": "Vì sao chúng tôi không đơn giản loại bỏ tiền thừa"
+  },
+  {
+   "kind": "text",
+   "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
+   "tr": "Các công trình phân tích chuỗi từ lâu đã dùng những quy tắc kinh nghiệm để đoán đầu ra nào là tiền thừa. Một trong những nghiên cứu sớm nhất về các khoản thanh toán Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn và cộng sự (2013)</a>, đã dùng một quy tắc dựa trên các địa chỉ chưa từng xuất hiện trước đó. Một quy tắc khác được mô tả rộng rãi giả định rằng số tiền tròn là khoản thanh toán còn số tiền lẻ là tiền thừa (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "Chúng tôi không dùng những phỏng đoán như vậy trong các thước đo của mình, vì hai lý do. Thứ nhất, đó chỉ là phỏng đoán: các ví hiện đại cố làm chúng thất bại, và tỷ lệ sai của chúng thay đổi theo thời gian khi phần mềm ví thay đổi, điều này sẽ tự tạo ra một xu hướng riêng. Thứ hai, một số quy tắc đã ngầm cho trước đáp án. Một nghiên cứu hỏi liệu số tiền tròn theo bitcoin hay theo đô la thì không thể dùng quy tắc chọn khoản thanh toán dựa trên độ tròn của nó; chính quy tắc sẽ quyết định kết quả. Vì vậy nghiên cứu đếm mọi đầu ra, kể cả tiền thừa, và nói rõ rằng tiền thừa có thể làm lệch tỷ trọng theo đô la hoặc tỷ trọng theo bitcoin, và dữ liệu không thể tách riêng tiền thừa."
+  },
+  {
+   "kind": "text",
+   "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
+   "tr": "Lựa chọn này phải đánh đổi độ chính xác. Một tỷ trọng đo được mô tả các đầu ra, tức là hỗn hợp của thanh toán, tiền thừa và các lần chuyển, chứ không phải số tiền mà mọi người định trả. Đổi lại, thước đo được tính theo cùng một cách cho năm 2013 và năm 2025, và không có giả định của ai bị giấu bên trong."
+  },
+  {
+   "kind": "text",
+   "en": "How it shows up in our wording",
+   "tr": "Điều này thể hiện thế nào trong cách chúng tôi viết"
+  },
+  {
+   "kind": "text",
+   "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
+   "tr": "Chúng tôi viết <b>đầu ra</b> và <b>giao dịch</b>, không bao giờ viết \"thanh toán\" hay \"con người\", trừ khi bằng chứng đi xa hơn những gì chuỗi ghi lại."
+  },
+  {
+   "kind": "text",
+   "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
+   "tr": "Các con số chính nêu rõ tập hợp mà chúng nói đến, ví dụ \"đầu ra có giá trị dưới 100 đô la trong các giao dịch đơn giản\"."
+  },
+  {
+   "kind": "text",
+   "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
+   "tr": "Phần \"Những gì nghiên cứu không cho thấy\" của mỗi nghiên cứu nêu những gì chuỗi không thể quan sát, kể cả tiền thừa và các khoản thanh toán ngoài chuỗi khi các yếu tố này quan trọng đối với nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "Interpretations about behavior (\"consistent with amounts chosen in dollars\") are labeled as interpretations and kept apart from what was counted.",
+   "tr": "Các diễn giải về hành vi (\"phù hợp với việc chọn số tiền theo đô la\") được gắn nhãn là diễn giải và tách biệt khỏi những gì đã được đếm."
+  },
+  {
+   "kind": "text",
+   "en": "Try it yourself",
+   "tr": "Tự thử"
+  },
+  {
+   "kind": "text",
+   "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "Bảng trên lấy từ tệp dữ liệu đã công bố của nghiên cứu, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), tệp này đếm đầu ra theo ngày UTC, hình dạng giao dịch và nhóm quy mô theo đô la. Đoạn mã dưới đây chỉ dùng thư viện chuẩn của Python và in ra hai tỷ trọng cho từng hình dạng: số đầu ra thuộc hình dạng đó trên tổng số đầu ra, và số đầu ra của chính hình dạng đó có số tiền là bội số chính xác của 10.000 sats trên tổng số đầu ra thuộc hình dạng đó:"
+  },
+  {
+   "kind": "text",
+   "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
+   "tr": "Chạy bằng <code>python3 shapes.py econ_shape.csv</code>. Ý nghĩa các cột nằm trong <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> của bộ dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Ghi chú này không đề cập đến điều gì"
+  },
+  {
+   "kind": "text",
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
+   "tr": "Ghi chú mô tả cách cấu trúc giao dịch giới hạn ý nghĩa của một thước đo trên chuỗi. Nó không ước tính có bao nhiêu đầu ra là tiền thừa hay bao nhiêu giao dịch là thanh toán; chuỗi không thể cho biết, và chúng tôi chưa thử đoán. Các tỷ trọng ở trên là số tổng hợp từ bảng đã công bố của nghiên cứu, nêu ra để minh họa luận điểm, không phải phát hiện mới."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Về ghi chú này"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Loại"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Giải thích về phương pháp, không phải phát hiện thực nghiệm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Ngày công bố"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "ngày 12 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Nhà xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Giấy phép"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Văn bản theo <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Chỉ mục"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng với mọi ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Trích dẫn như sau"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). When a transaction is not a payment [Khi một giao dịch không phải là thanh toán]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+  }
+ ]
+}

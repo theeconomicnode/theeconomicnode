@@ -192,9 +192,15 @@ MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 # where it was, its first element marked lang="en", with no "kept in English" note, so lists stay valid HTML.
 KEEP = re.compile(r'<!--tr-keep(:list|:inline)?-->(.*?)<!--/tr-keep-->', re.S)
 KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
-# Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
-# Privacy and the methods page stay in English.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/')
+# Site pages translated besides studies and methods notes (founder, Dec 16, 2026; widened Dec 19, 2026: "add every remaining
+# page to the nightly translation queue", so the footer language menu is the same on every page and the Google machine
+# translation link it shows for a missing language goes away page by page as each reviewed translation is built).
+# Not in the list because their text changes daily or is generated: /releases/, /charts/ and every chart page, /chartbook/,
+# /research-index/, /corrections/, /thank-you/. They keep the machine translation link until the founder decides otherwise.
+SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
+              '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
+              '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
+              '/research/open-questions/', '/research/extraction/')
 
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
@@ -613,7 +619,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     # relative links and images point back to the English page's files (data, charts, code)
     def rel(m):
         v = m.group(2)
-        if re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)
+        if v == '…' or re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)  # '…' = the shortened example snippet in the embed note
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
@@ -634,8 +640,8 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
 def mark_english(doc, path, base, langs):
-    """Adds hreflang links to the English page. No visible language switch (founder, Dec 12, 2026): readers reach
-    their language's page through search engines and AI tools (hreflang, sitemap, llms files), not through links."""
+    """Adds hreflang links to the English page. Readers reach their language's page through search engines and AI tools
+    (hreflang, sitemap, llms files) and, since Dec 18, 2026, through the footer language menu (build.py add_language_menu)."""
     # remove a language switch left by an earlier pass; the page's own <!--tr-->/<!--en-only--> blocks (byline,
     # listen box, use-this-study bar, per-chart embed links, support box) belong to the English page and must stay
     doc = re.sub(r'<!--tr--><p class="langs">.*?<!--/tr-->\n?', '', doc, flags=re.S)
