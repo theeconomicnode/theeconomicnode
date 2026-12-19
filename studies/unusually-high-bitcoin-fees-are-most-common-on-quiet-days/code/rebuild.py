@@ -239,6 +239,9 @@ def main(out):
     cs = cons_rows(r)
     open(os.path.join(out, 'construction.svg'), 'w', encoding='utf-8').write(dumbbell_svg(*CONS_T, cs,
         desc='Quiet days, share with a far-above-typical fee, older (P2PKH) vs newer (P2WPKH) first input: ' + '; '.join(f'{lab} {a:.2f}% vs {b:.2f}%' for lab, a, b in cs) + '.'))
+    sys.path.insert(0, HERE)
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('outcomes:', {k: r[k]['outcome'] for k in ('H1', 'H2', 'H3', 'H4')})
 
 
