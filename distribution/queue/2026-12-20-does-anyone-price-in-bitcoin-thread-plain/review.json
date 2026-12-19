@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "ac2bceb76d43764bf4969fae4918906c5f011a67a3af47dcb08bc9c053e73d37",
+ "post_sha256": "2887e69672289fe7c4c9e6a5629c8a98160e0ba72d4816a21fd7201cdde2ea5f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,50 +8,52 @@
  "source_sha256": "591ff18b9cb563867da385e61c6867c3de994bc1359dae343764955d97972f44",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0442,
+ "cost_usd": 0.0501,
  "usage": {
   "prompt_tokens": 25591,
-  "completion_tokens": 3722,
-  "total_tokens": 29313,
+  "completion_tokens": 4907,
+  "total_tokens": 30498,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3329,
+   "reasoning_tokens": 4383,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The thread needs revision before publication. Its trend sentence generalizes beyond the measured population and rounding test.",
+ "verdict": "Publication is blocked by an overbroad opening. The figures support specific rounding measures in selected transactions, not all ways an amount can be round in sats.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Round amounts grew rarer on Bitcoin's blockchain” extends the finding beyond small amounts in simple transactions and implies a decline in round amounts generally. The figures that follow measure multiples of 1,000 sats; the study does not establish a general decline in dollar rounding.",
-   "fix": "Replace with: “Among small amounts in simple transactions, multiples of 1,000 sats grew rarer.”"
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Few small amounts recorded on Bitcoin's blockchain are round, in dollars or in sats” extends the finding beyond the tested sat thresholds and transaction population. The later figures test multiples of 1,000 and 10,000 sats, not every way an amount might be round in sats.",
+   "fix": "Replace the opening with: “In simple 2025 transactions, few small amounts were multiples of 1,000 sats; 3.9% were round in dollars after subtracting those expected by chance.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Near a round dollar: 3.9%” leaves the dollar test imprecise. The estimate uses amounts within 1% of selected round figures at the day's closing price; some familiar round figures, such as $30, do not count.",
-   "fix": "Say: “An estimated 3.9% were within 1% of selected round dollar figures at the day's closing price, after subtracting the share expected by chance.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–3",
+   "problem": "The post describes recorded amounts and says they do not show prices, but omits that the amounts include change, which can shift either share.",
+   "fix": "Add: “Change is included and can shift either share. This data can't separate it.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "The thread does not say that the recorded amounts include change, which the study cannot separate and which could shift either share.",
-   "fix": "Add: “Change is included, and this data can't separate it.”"
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "The decline is reported accurately, but the post omits that part of it may come from using a fixed sat step rather than a change in behavior.",
+   "fix": "Add: “As bitcoin's price rose, the same 1,000-sat step became a bigger share of a small dollar amount. How much this explains the decline is unknown.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "How often small amounts are round at sat levels below 1,000 sats."
+ ],
  "responses": {}
 }
