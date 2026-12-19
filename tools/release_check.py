@@ -18,7 +18,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  11. Key chart: study.json key_chart names a published chart in outputs/ (not a latest-data chart) with a caption and alt text;
      it is the research register's thumbnail.
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
-     and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
+     and its data end no more than 13 days ago (pipeline-plan: data current within a week). No block: FAIL, unless
+     "freshness_pending" gives a reason and what would unblock it (WARN); studies published or booked by Dec 18,
+     2026 WARN until their next version (FRESHNESS_BEFORE_RULE).
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
      "read" (the full text read and assessed; an abstract or a replication package alone does not count, founder Dec 13, 2026) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication. Literature standard (founder,
@@ -70,7 +72,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  22. Search title and description: study.json "search_title" (at most 60 characters, no brand) is Google's title and
      the headline ("title") is at most 60 characters too (founder, Dec 14, 2026); "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
-     evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
+     evidence (SEARCH-METADATA.md). Missing, wrong length, process wording, a filler word ending the search title
+     ("…? Evidence") or promotional/overclaiming words ("proves", "debunks", "shocking") = FAIL. WARN if the page links
+     to no glossary definition or methods note (SEO rules, founder Dec 18, 2026).
  24. Plain top (founder, Dec 13, 2026: "we must remain accessible and true to charter"): the title, "The finding in one
      sentence" and "In 30 seconds" must work for a newcomer (PLAYBOOK 7c three-reader test). No technical term from
      PLAIN_TOP_TERMS there unless it is explained where it appears, marked <dfn>term</dfn>; no sentence over 45 words
@@ -403,7 +407,12 @@ BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"'
 SEARCH_PROCESS = re.compile(r'\b(protocol|pre-?regist\w*|timestamp\w*|frozen|red[- ]team|confirmatory|exploratory|'
                             r'hypothes\w*|tested with|predictions?)\b', re.I)
 
-TITLE_MAX = 60   # founder, Dec 14, 2026: headline and search title at most 60 characters (Google cuts at about 60)
+TITLE_MAX = 60   # founder, Dec 14, 2026: headline and search title at most 60 characters (a house rule; Google cuts at about 60)
+# SEO operating rules (founder, Dec 18, 2026; SEARCH-METADATA.md): no filler words padding a search title, and no
+# promotional or overclaiming words in the search title or description.
+SEARCH_FILLER = re.compile(r'(?:[:?.,]\s*|\s[-|–]\s*)(evidence|analysis|explained|study|research|data|overview|guide)\s*$', re.I)
+SEARCH_HYPE = re.compile(r'\b(proves?|proven|debunk\w*|definitive\w*|shocking|surprising|ultimate|everything you need|'
+                         r'the truth|secret\w*|must[- ]read|game[- ]chang\w*|revolutionar\w*)\b', re.I)
 
 def search_title_errors(meta):
     t = (meta.get('search_title') or '').strip(); h = (meta.get('title') or '').strip(); bad = []
@@ -413,6 +422,10 @@ def search_title_errors(meta):
         bad.append(f'search_title is {len(t)} characters (want at most {TITLE_MAX})')
     elif 'Economic Node' in t:
         bad.append('search_title must not carry the brand')
+    if t and (m := SEARCH_FILLER.search(t)):
+        bad.append(f'search_title ends in a filler word ("{m.group(1)}"): name the subject the way searchers do instead')
+    if t and (m := SEARCH_HYPE.search(t)):
+        bad.append(f'search_title uses promotional or overclaiming wording ("{m.group(0)}")')
     if len(h) > TITLE_MAX:
         bad.append(f'headline (study.json title) is {len(h)} characters (want at most {TITLE_MAX}: shorter, plain, same finding)')
     return bad
@@ -424,7 +437,16 @@ def search_description_errors(meta):
     bad = [] if 70 <= len(d) <= 160 else [f'search_description is {len(d)} characters (want 70-160)']
     if (m := SEARCH_PROCESS.search(d)):
         bad.append(f'search_description describes the method ("{m.group(0)}"): lead with the question or finding instead')
+    if (m := SEARCH_HYPE.search(d)):
+        bad.append(f'search_description uses promotional or overclaiming wording ("{m.group(0)}")')
     return bad
+
+def context_link_warning(page):
+    """SEO rule 6 (Dec 18, 2026): a study links to at least one glossary definition or methods note it relies on, so
+    readers and search engines reach them. Only where it genuinely helps, so a WARN, never a FAIL."""
+    if re.search(r'href="[^"]*/(glossary/|methods/notes/)', page or ''):
+        return ''
+    return 'the page links to no glossary definition or methods note: link the ones the study relies on, where they genuinely help'
 
 def link_errors(page):
     """Check 17: every link opens without a sign-in."""
@@ -572,6 +594,13 @@ def relation_errors(meta, site=None, reg=None):
     for c in meta.get('changelog') or []:
         miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
         if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
+        u = c.get('updated')
+        if u is not None:  # optional one-line "Updated" note at the top of the page (founder, Dec 17, 2026)
+            if not isinstance(u, str) or not u.strip() or len(u.strip()) > 140: errs.append(f'changelog {c.get("date")}: "updated" is one plain line of at most 140 characters')
+            elif str(c.get('text', '')).lower().startswith('first published') or c.get('date') == min((x.get('date', '') for x in meta.get('changelog') or []), default=''):
+                errs.append(f'changelog {c.get("date")}: "updated" never goes on the first-publication entry or one dated the publication day (the page shows it only after that day)')
+            elif c.get('type') in ('editorial', 'pre-publication'): errs.append(f'changelog {c.get("date")}: "updated" is only for a finding, number, chart, interpretation or literature change, never an editorial or pre-publication entry')
+            elif SEARCH_PROCESS.search(u): errs.append(f'changelog {c.get("date")}: "updated" has process wording ({SEARCH_PROCESS.search(u).group(0)})')
     mp = os.path.join(ROOT, 'measures.json')
     known = {m['id'] for m in json.load(open(mp, encoding='utf-8'))['measures']} if os.path.isfile(mp) else set()
     ms = meta.get('measures')
@@ -636,6 +665,26 @@ def response_errors(meta):
     return errs, str(meta.get('id')) in RESPONSES_BEFORE_RULE
 
 DOI_GRACE_DAYS = 2  # the deposit runs on the push that publishes and daily as a retry; 2 days covers a failed day
+
+
+# Check 12, Dec 18, 2026 (founder "All three", thread "Add three missing automations"): the daily audit had flagged
+# every published study for a missing freshness block since Dec 13 and none got one, so the monthly freshness check
+# watched nothing. A new study now needs a "freshness" block, or a "freshness_pending" {"reason": why the frozen
+# code cannot rerun on the weekly refresh yet, "needs": what would unblock it}. Studies published, booked or held on
+# Dec 18 WARN until their next version.
+FRESHNESS_BEFORE_RULE = {'1', '9', '16', '20', '160', 'F19', '6', '68', '154', '8', '22', 'F17', 'F23', '48'}
+
+def freshness_missing(meta):
+    """Check 12 without a freshness block. Returns (level, message)."""
+    fp = meta.get('freshness_pending')
+    if isinstance(fp, dict) and len(str(fp.get('reason') or '')) >= 20 and fp.get('needs'):
+        return 'WARN', f'freshness: pending ({fp["reason"]}; needs {fp["needs"]})'
+    if fp:
+        return 'FAIL', 'freshness: "freshness_pending" needs a "reason" (20+ characters) and "needs"'
+    if str(meta.get('id')) in FRESHNESS_BEFORE_RULE:
+        return 'WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study; add one at the next version (tools/freshness/README.md)'
+    return 'FAIL', ('freshness: no "freshness" block and no "freshness_pending" reason; add the block from the protocol\'s '
+                    'freshness tolerance (tools/freshness/README.md) or say why it must wait')
 
 
 def doi_status(meta, reg=None, today=None):
@@ -740,7 +789,8 @@ def main(d):
                    ([] if age <= 13 else [f'data end {st["data_through"]}, {age} days ago: rerun before merge'])
             out('FAIL' if ferr else 'PASS', 'freshness' + (': ' + '; '.join(ferr) if ferr else f': data through {st["data_through"]}, within tolerance'))
     else:
-        out('WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study (tools/freshness/README.md)')
+        lvl, msg = freshness_missing(meta)
+        out(lvl, msg)
     ip = os.path.join(d, 'index.html')
     page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else ''
     pe = prior_work_errors(meta, page)
@@ -755,6 +805,13 @@ def main(d):
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     pt_e, pt_w = plain_top(page)
     out('FAIL' if pt_e else ('WARN' if pt_w else 'PASS'), 'plain top' + (': ' + '; '.join(pt_e + pt_w) if pt_e or pt_w else ': title, one-sentence finding and summary in plain language'))
+    # Standalone ("cold reader") and evidence-word checks on every reused text (distribution/WRITING-STANDARD.md, Dec 19, 2026)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import standalone_check, evidence_words
+    sa = standalone_check.check_study(d)
+    sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
+    ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
+    out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
     import digest
     de = digest.study_email_errors(meta)
@@ -793,6 +850,7 @@ def main(d):
     out('FAIL' if st else 'PASS', 'search title and headline length' + (': ' + '; '.join(st) if st else f': {len(meta["search_title"].strip())} and {len(meta["title"].strip())} characters'))
     sd = search_description_errors(meta)
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
+    if (cw := context_link_warning(page)): out('WARN', 'context links: ' + cw)
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     sg = sign.status(d)

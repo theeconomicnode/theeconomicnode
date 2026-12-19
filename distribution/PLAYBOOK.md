@@ -73,18 +73,18 @@ support = "<section name>: '<the published sentence, quoted exactly>'"
 
 ## 6. Voice
 
-**One-page voice guide: `distribution/VOICE.md`** (founder decision, December 10, 2026). Every generator and every agent writing posts, video text, the digest, dataset cards, translations or profiles follows it; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
+**Voice and writing guide: `distribution/VOICE.md`** (founder decision, December 17, 2026, replacing the one-page guide of December 10; worked examples in `distribution/VOICE-EXAMPLES.md`). Every page, email, post, script, description, dataset card, translation and profile follows it, and so does every generator and agent; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
 
 Plain, precise, calm. Write like a careful researcher explaining a result to a smart friend.
 
 - Lead with the question or the result, not with ourselves. No "we're excited to", no "thread:", no 🧵.
 - Short sentences; active voice; one idea per post.
 - Numbers as numerals with units and ranges spelled out: "12% of outputs", "blocks 0 to 900,000", "January 2020 to June 2025".
-- No hype words (breaking, huge, massive, shocking), no rhetorical questions as hooks, no engagement bait ("thoughts?", "like and share").
+- Finding first, then why it is interesting (the tension, puzzle or stakes) in one or two short sentences (VOICE.md section 8). No hype words (breaking, huge, massive, shocking), no question that teases without an answer straight after, no engagement bait ("thoughts?", "like and share").
 - Emoji: none. Hashtags (founder, December 15, 2026): one `#Bitcoin` at the end of the first post on every platform except X, for discovery; added at send time and only where it fits (`postqueue.with_hashtag`). Bluesky's community tag (`#EconSky`, section 7e) sits on the same line. Nothing else.
 - Links (founder, December 15, 2026): every link must be clickable where the platform allows it. Bluesky gets link facets, Nostr, Threads and YouTube link URLs themselves, and X carries no links. Instagram and TikTok captions can't link, so study URLs become the short link `theeconomicnode.com/s/<id>`, with "(link in bio)" on Instagram.
 - Covers and thumbnails (founder, December 15, 2026): always the chart, never text alone or black. Vertical videos open on a title card with the key chart, YouTube gets the key chart card as its thumbnail (`thumbnail.py`), and Instagram images are 4:5. Template for every vertical cover and portrait image (founder, December 16, 2026: "the reel was perfect", the "Does anyone price in bitcoin?" Short): white, orange rule along the top, wordmark, a small upper-case label ("The finding"), the study title in the serif, then the study's own phone-drawn chart (outputs/*.svg) across the full width; the short link at the bottom of images.
-- British spelling, as on the site (behaviour, organisation, licence).
+- US spelling, as on the site since December 16, 2026 (behavior, organization, license).
 - Name what we don't know as readily as what we do.
 - Same message on every platform; only the length and link handling change.
 - One byline everywhere: "The Economic Node". Never a personal name, never "the founder" (founder decision, December 10, 2026).
@@ -94,14 +94,14 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 
 | Format | Use | Shape |
 |---|---|---|
-| **Study thread** | A published study | 3 to 6 parts: the question; the main result with its number; how it was measured; the main limitation; what it means and what it doesn't; link to the study. One chart card at most in part 2. |
+| **Study thread** | A published study | Up to 3 parts by default (section 7f), each one complete on its own: the finding with its number; why it matters or the surprising part; the qualification that changes the reading; link in the last part. A chart on the first part when it makes the finding easier to grasp. |
 | **Single post** | A note, a correction, an announcement | One part with the link. |
 | **Chart card** | One chart from a published study | One part: one sentence stating what the chart shows, the link, the image with full alt text. |
 | **The Week on Chain** | Weekly statistics update | One part, labelled "The Week on Chain", describing measurements only, linking to the statistics page. Generated from the data; approved like any other post until a founder decision says otherwise. |
 | **Nostr article** | Every published study, alongside its thread | A long-form copy (NIP-23) of the published page: same title, its published summary, the text in Markdown, a link back. Nothing that isn't on the page. Format: `distribution/queue/README.md`. |
 | **Correction** | A published study changed | Single post linking to the corrections entry, replying to (or quoting) the original thread where the platform allows. A correction gets at least the reach of the original. Never delete a post silently: deletion is the founder's call, and a deleted post still gets a correction post. |
 
-Threads: at most 6 parts (the check errors above 8). Each part should make sense on its own, since most readers see only one.
+Threads: 3 parts by default; a longer thread only when every extra part adds something a reader would miss (the check warns above 3 and errors above 8). Every part must make sense on its own, since most readers see only one (section 7f; `check.py` fails a part that opens by pointing back).
 
 ## 7a. The five editorial formats (founder decision, December 10, 2026)
 
@@ -195,6 +195,16 @@ The objective is not to make every reader consume every layer. It is to make the
 
 The test to keep coming back to: could someone who knows very little about Bitcoin read the main article, understand what was discovered, and tell another person why it matters? Study #1's language level is the benchmark (no rewrite of #1).
 
+### Voice: question first, then the answer, then how we know (founder decision, December 17, 2026)
+
+Every article follows `distribution/VOICE.md` (examples: `distribution/VOICE-EXAMPLES.md`). Show the reader an interesting economic question, answer it with the evidence, then take them through how we know. In short:
+
+- **The opening** (one short paragraph, usually under about 90 words) makes the reader care through tension, a puzzle, the stakes, a concrete trace or a rare view, built only from facts in the study, with no motive or cause the data can't show. It leads to the question as a question or a statement. The one-sentence finding answers it straight away. A default, not a template: don't rewrite what already pulls.
+- **Headlines** say no more than the finding: no implied ability, cause or effect the study didn't establish, and the right subject (60 characters max, Bitcoin up front).
+- **The body is easy to finish:** each section leads with its main point, and results sections with their result; say why each result matters before the next; examples for abstract results; limits explained with what each means for the reader; end on a real open question where one exists.
+- **Comparisons and analogies** must be economically accurate, worded as comparisons and never presented as findings; the editorial reviewer checks each one.
+- **Seven principles:** human interest, plain language, evidence boundary, natural voice, reader momentum, no artificial drama, never more than the evidence.
+
 ### Reading level and the three-reader target (founder decision, December 12, 2026)
 
 Keep the current tone and reading level for every published, approved and future article. Reading level is part of what makes The Economic Node hard to copy: accessible writing on top of research that is not simplified. The articles read like specialist newspaper or magazine journalism supported by a technical research record, not like academic papers, and not like a basic Bitcoin explainer.
@@ -245,6 +255,33 @@ Each queued post then gets the outside AI review (section 7b, `review_posts.py`)
 **Second life for posts that did well** (founder approval, December 10, 2026). `python3 tools/distribute/reshare.py --state <distribution-log>` names at most one post sent 60 to 90 days earlier that is in the top quarter for interactions (at least 5) and carried a chart. The agent writes a NEW post for it into the same bank: a different angle, sentence or chart, not the old text reworded. It gets `reshare_of = "<bank id | announcement | discovery>"`, `status = "reserve"`, a chart or card, and claims. `bank.py check` enforces one reshare per post, the chart, and the 50% overlap limit against every post including the original. Then `bank.py release --count 1` queues it ahead of other reserves on the next free day. Reshares sit outside the 6–7 count. They go through the same review and slots, with no extra days. The morning distribution session runs this on Mondays.
 
 **Fit with the weekly slots (section 10).** Supporting posts are `follow-up` (initial) or `update` (released reserve) slots, so they use only days left free under the four-publication-days cap, one a day. In a week with four launches, three days stay free for supporting posts across all studies; the reserve waits for quieter weeks.
+
+## 7f. The posting standard: one post, one idea (founder decision, December 18, 2026)
+
+Our posts were accurate and hard to read on a feed: written like a methods section in 280 characters, with every qualifier before anything interesting, thread parts that meant nothing alone, and whole posts that were only a caveat. The founder adopted this standard, with his amendments, on December 18, 2026. It changes where the rigour appears, not how much of it there is: lead with the finding, state the population clearly, keep every qualification that changes the reading, and link to the full evidence. It applies to every post and thread part scheduled from December 19, 2026, and to `package.py` and the content banks.
+
+1. **Every part stands alone** (hard rule). Hide the other posts: this one must still name its subject and make its point. A part that opens by pointing back ("That estimate...", "We'd need...", "Yet across...", "This is about...") fails `check.py`. The outside reviewer's brief is unchanged for now (its eval of December 18, 2026 failed with the new rules: they flagged almost every past post); `check.py` and the writer enforce this standard. Standalone does not mean context-free (founder, December 18, 2026): a part need not repeat every definition or qualification of the parts before it. The test is whether a newcomer can understand its point and how strong its evidence is without reading the earlier posts.
+2. **The finding or the tension comes first.** The first line alone gives a newcomer a finding, a surprise or a meaningful question answered at once. Never a definition, a population list or a caveat first. The population goes in a short plain clause ("amounts under $100 in simple transactions"); the full definition stays on the page.
+3. **Every qualification that prevents a misleading reading stays**, in plain words, near the end. Usually one; sometimes two. Secondary detail goes to the study. Accuracy is never subordinate to a character limit: if it doesn't fit, use a second part, never a weaker claim.
+4. **Two numbers per part by default.** A three-way comparison may go in a compact list ("• 2014–19: about 54"). `check.py` warns above two figures outside a list (years, dollar and sat amounts that define the population are not counted).
+5. **Three parts by default**; a longer thread only when every extra part adds something a reader would miss. A single post is often best.
+6. **No standalone limits or method posts.** A caveat or counting rule supports a finding post as its qualification. Bank posts are findings, surprises, comparisons, what it means and real open questions.
+7. **Charts when they help**, not by rule: use one when it makes the finding easier to understand.
+8. **No routine process talk.** Bars set in advance, test thresholds, intervals and review steps stay out, unless the method is itself the interesting part or a reader needs it to interpret the finding (say it once, plainly: "below the 5% slowdown that would matter"). Explain uncertainty directly ("the likely range runs from barely lower to a third lower") rather than through our thresholds.
+9. **No telegraphic fragments** ("Coins, not people."). Short sentences, yes; cryptic ones, no.
+10. **Hooks never outrun the evidence.** Name what was measured ("fee rates", not "fees", when the study measures the fee per unit of block space). A consequence of something hypothetical is worded as hypothetical ("if miners slowed down..., mining would get easier"), never as something that happened.
+11. **Engagement is a required check**, not decoration. The writer, and the outside reviewer once its eval set reflects this standard, asks: does a non-specialist understand the opening line; does it give a finding, a surprise or a meaningful question; is there a reason to read on; is the post accurate seen without its thread? An opening that is unclear, of no interest to a non-specialist, or misleading is rewritten before it is queued, like an inaccuracy. Engagement is a quality threshold, not a performance guarantee (founder, December 18, 2026): no post needs a dramatic hook, and some important findings are subtle. Clarity and genuine reader interest matter more than manufactured surprise. This never means outrage, bait or false certainty (section 7, VOICE.md section 7).
+12. **Every post has a purpose**, and a next step when one adds value (founder, December 18, 2026): introduce a new reader, bring them to the study, explain a finding that is easy to misread, point to a related study, or build familiarity with our research. Make the natural next step easy (the study link, a related study); never force a call to action or a question at the end.
+13. **Same evidence, platform-appropriate presentation.** The finding and its qualifications stay identical everywhere; format, length, visuals and links adapt to the platform (section 8): a thread where threads read well, one post where they don't, the right image crop and caption. Never paste one text everywhere unchanged when the platform reads differently.
+14. **Graphics must make the evidence easier to understand.** House chart style (section 9), a plain finding as the title where it helps, labels legible on a phone, the source line, and alt text that gives the important information. A graphic is never decoration or an advert.
+
+Not adopted on December 18, 2026: translated social posts (revisit at the March traffic check, once language pages have readers), daily engagement targets, posting on every platform by rule, hashtag quotas, questions at the end of posts, viral tactics and extra approval layers.
+
+**Shape:** finding or tension, with one or two numbers → why it is interesting, if it adds something → the qualification that changes the reading → link (no link on X).
+
+**Measuring it.** Judge the standard by impressions, engagement rate, profile visits, link clicks and readers who reach the research (section 13), not by likes. We are trying to attract serious readers, not reactions.
+
+Worked before-and-after examples: the founder's audit of December 18, 2026, and the queue rewrite in the same pull request.
 
 ## 7e. Community feeds and the fediverse bridge (founder approval, December 10, 2026)
 
@@ -303,7 +340,7 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 - No minimum frequency for research posts. Post when there is published work to share; silence is better than filler.
 - **No batches.** Posts are scheduled when their publication is prepared and ride in its pull request (section 2). A study's package covers its launch and the following two weeks.
 - **Default times (UTC):** Bluesky and Mastodon 14:00 to 16:00; X 13:00 to 15:00; Nostr 15:00 to 17:00. These cover morning in the Americas and afternoon in Europe. Vary within the window rather than posting on the minute, and let the metrics (section 13) move the windows once there is enough data.
-- **At most one thread per day per platform.**
+- **At most one thread per day per platform.** And, provisionally (founder, December 18, 2026), at most one text post a day in all: no second post on a day at 20:50 UTC. Review this limit against reach and engagement (section 13) rather than treating it as permanent.
 - **Fixed release days (founder decisions, December 10 and 11, 2026).** Four releases a week at most, on **Monday, Tuesday, Thursday and Saturday**, spread out so there is working time between them. Studies count as releases; methods notes do not (they are reference pages, published when approved). The launch thread goes out at 9 to 10 AM New York (14:45 UTC in winter; `check.py` accepts 13:00 to 16:00 UTC so summer time fits). Why these days: on X, Tuesday to Thursday mid-morning performs best, Monday is also strong, and Friday and Saturday are the weakest ([Buffer, 8.7 million posts](https://buffer.com/resources/best-time-to-post-on-twitter/); [Sprout Social 2026](https://sproutsocial.com/insights/best-times-to-post-on-twitter/)); on Bluesky, Saturday and Sunday perform best and Thursday is the weakest ([Buffer, 3 million posts](https://buffer.com/resources/best-time-to-post-on-bluesky/)). Let the metrics (section 13) revisit the days once there is enough data.
 - **The release queue.** When the founder approves a publication, the agent runs `python3 tools/distribute/release_slot.py assign <slug> --title "<title>" --question "<the study's reader question>"`. The public release calendar (`/releases/`, with `calendar.ics` and `feed.xml`; founder approval, December 16, 2026) lists every scheduled entry with its title, date and that question, so write it in plain words and never with an internal study number; only approved publications are ever assigned. It reserves the next free release day in `distribution/releases.toml` and moves any smaller post already on that day. The publication pull request uses that date (study.json `date`, `package.py`) and is merged on the morning of the release day, before the launch window; afterwards `release_slot.py done <slug>`. No date is picked by hand. `check.py` refuses a release or launch on another weekday, two on one day, and a release still "scheduled" after its date.
 - **Social posts never go out before the page is live.** A study's posts ride in its own pull request, so they reach the queue only when the page does, and `publish.py` refuses any post whose study is not in `studies.json` as published.

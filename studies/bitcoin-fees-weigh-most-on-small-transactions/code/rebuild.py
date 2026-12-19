@@ -11,3 +11,6 @@ out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '
 os.makedirs(out, exist_ok=True)
 subprocess.run([sys.executable, '-B', os.path.join(HERE, 'p008', 'rebuild.py'), out], check=True)
 subprocess.run([sys.executable, '-B', os.path.join(HERE, 'rebuild022.py'), out], check=True)
+sys.path.insert(0, HERE)
+import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+standalone.apply(out)

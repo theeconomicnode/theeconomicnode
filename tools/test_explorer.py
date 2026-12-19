@@ -52,6 +52,15 @@ class Explorer(unittest.TestCase):
         d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
         self.assertEqual([(s['id'], s['idea']) for s in d['studies']], [('a1', 'Velocity of money')])
 
+    def test_shared_card_follows_the_launch_gate(self):
+        os.environ.pop('TEN_EXPLORER_PREVIEW', None)
+        self.assertEqual(X.card(19), '')
+        c = X.card(20)
+        self.assertIn('Explore how our research connects', c); self.assertIn('href="/research/explore/"', c)
+        os.environ['TEN_EXPLORER_PREVIEW'] = '1'
+        try: self.assertEqual(X.card(3), c)
+        finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
+
     def test_page_waits_for_twenty_studies(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         self.assertFalse(X.live(5)); self.assertTrue(X.live(20))
