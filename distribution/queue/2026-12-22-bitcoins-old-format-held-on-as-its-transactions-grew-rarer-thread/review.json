@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
+ "post_sha256": "ebb9cdb024499f2625a89299cfc697b22a564fa129b87baf04fc33a52500587e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "48443f60949efb032ee7dc760c62574a503a5a1e97849ca890022b15a24cffc9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.042,
+ "usage": {
+  "prompt_tokens": 19135,
+  "completion_tokens": 4574,
+  "total_tokens": 23709,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3886,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked until the first part states the measured transaction scope and explains address in plain language. The chart descriptions also need their partial-year qualifications.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The 94.7% figure is presented for “Bitcoin transactions paying only from the original kind of address,” without saying that the study measured only transactions creating exactly two outputs. That restriction appears only in part 2.",
+   "fix": "In part 1, specify that these transactions created exactly two separate amounts. Keep the explanation that change was guessed from a round amount."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Address” is central to the finding but is not explained. “One starting with 1” identifies the format without saying what an address is.",
+   "fix": "Explain at first use that a Bitcoin address is a place where bitcoin can be received; the original kind starts with 1."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1 and 2 image alt text",
+   "problem": "The chart descriptions give figures for “2017” and “2026” without saying they cover only part of each year. The asterisk after “2026” in part 2 is not explained.",
+   "fix": "Identify 2017 as January to September and 2026 as January to November in both chart descriptions."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread gives the two findings but leaves out the economic tension: a cheaper address format had arrived while the old one persisted in these transactions.",
+   "fix": "Add: “In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later. Nobody was forced to switch.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2",
+   "problem": "Both parts include image alt text, indicating images on a platform whose posts are text only under house rules.",
+   "fix": "Remove the images from the X thread and retain the findings in text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached charts themselves retain source credits, partial-year labels, units and meaningful captions; only their alt text was supplied."
+ ],
+ "responses": {}
+}
