@@ -1758,11 +1758,14 @@ def where_next(paths, slug):
     return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
 
 def path_neighbour(slug):
-    """(study, path): the published study listed after this one in its first reading path (wrapping round to the start),
+    """(study, path): the published study listed after this one in its first reading path under its own big question
+    (any other path after those; wrapping round to the start),
     leaving out studies the page already links under "Related research". None when the study is in no path."""
     pub = {x['slug']: x for x in REG['studies'] if x.get('published')}
     related = {t['slug'] for t, *_ in relations(study_json(slug)) + inverse_relations(slug)}
-    for p in RPATHS.load(ROOT).get('paths', []):
+    paths = RPATHS.load(ROOT).get('paths', [])
+    q = topic_of(slug)
+    for p in sorted(paths, key=lambda p: p.get('group') != q):  # paths under the study's own big question first
         order = [x['study'] for x in p.get('steps', [])]
         if slug not in order: continue
         i = order.index(slug)
