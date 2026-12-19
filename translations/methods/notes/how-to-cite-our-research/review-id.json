@@ -1,81 +1,52 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "id",
- "translation_sha256": "0a2b96bd14b5c55b06095ec93cb84fc2809484a20f5660a4630675b30d1a9047",
- "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
- "round": 2,
+ "translation_sha256": "febe13df0195bf51a2e2e906c8f1e8a0c525d4349b9cd6a93342383eb9092d1c",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36449,
- "tokens_in": 8990,
- "tokens_out": 3491,
- "cost_usd": 0.0264,
+ "bytes_sent": 37330,
+ "tokens_in": 9232,
+ "tokens_out": 2464,
+ "cost_usd": 0.0216,
  "usage": {
-  "prompt_tokens": 8990,
-  "completion_tokens": 3491,
-  "total_tokens": 12481,
+  "prompt_tokens": 9232,
+  "completion_tokens": 2464,
+  "total_tokens": 11696,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2729,
+   "reasoning_tokens": 2096,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the exact version identifiers, the availability of all earlier versions, and the scope of finding F2. It also needs to preserve the strength of the Zenodo deposit statement and follow the glossary in the sample citation.",
+ "verdict": "Only after the fixes below. The translation should make clear that downloading RIS is an alternative to copying the citation and that a later study can contradict a finding without disproving it.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 9,
-   "problem": "\"versi 1,0\" treats a version identifier as a decimal number. The citation must identify the version as 1.0.",
-   "fix": "Replace \"versi 1,0\" with \"versi 1.0\"."
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Unduh berkas <b>RIS</b> dari tempat yang sama” omits “instead,” so readers may take the download to be an additional step rather than an alternative to copying the citation.",
+   "fix": "Memakai Zotero, Mendeley, atau EndNote? Sebagai gantinya, unduh berkas <b>RIS</b> dari tempat yang sama."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 9,
-   "problem": "\"versi berikutnya\" and \"versi sebelumnya\" can be read as referring only to the next version and its immediate predecessor. The English refers to any later version and says all earlier versions stay available.",
-   "fix": "Jika suatu versi yang lebih baru mengoreksi atau memperluas studi, versi itu mendapat nomor versi baru, dan semua versi terdahulu tetap tersedia dengan catatan bertanggal tentang apa yang berubah dan mengapa (<a href=\"/methods/\">cara kerja metode kami</a>)."
-  },
-  {
-   "id": "F3",
    "severity": "critical",
-   "segment": 16,
-   "problem": "\"versi 1,0\" gives the wrong version identifier when explaining what v10 denotes.",
-   "fix": "(1 dan v10 untuk versi 1.0)"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "\"penurunan jumlah nilai bulat\" says F2 found a decline in the count of round values. The English says rounding declined without specifying a count.",
-   "fix": "Dalam studi itu, penurunan pembulatan dalam satuan bitcoin adalah temuan F2, di <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">#finding-F2</a>."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "\"direncanakan untuk disimpan\" presents the deposit as a plan, weakening the English statement that the studies are to be deposited. The next sentence separately says the automated deposit is not yet active.",
-   "fix": "Studi kami akan disimpan di <a href=\"https://zenodo.org/\">Zenodo</a>, repositori riset terbuka yang dijalankan CERN."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 49,
-   "problem": "The sample citation keeps the English title but omits the required bracketed Indonesian title. It also leaves the publication type \"Methods note\" in English rather than using \"Catatan metode\".",
-   "fix": "The Economic Node (2026). Cite our research in your paper or article [Cara mengutip riset kami dalam makalah atau artikel Anda]. Catatan metode. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+   "segment": 25,
+   "problem": "“Dibantah” and “membantah temuan itu” suggest a rebuttal. The English says the later study conflicts with the finding, not that it establishes the finding is wrong.",
+   "fix": "Replace “dibantah” with “bertentangan dengan hasil studi selanjutnya”. Revise the sentence explaining status to: “Status adalah penilaian saat ini dan berubah jika studi selanjutnya mereplikasi temuan itu, memberi catatan pembatas pada temuan itu, atau menghasilkan hasil yang bertentangan dengan temuan itu.”"
   }
  ],
  "could_not_verify": [
-  "Whether \"Cite this study\" in segment 12 matches the label displayed on the Indonesian study page.",
-  "The citation examples introduced in segments 15 and 19 and the Python example and output introduced in segments 25–26 were not supplied."
+  "The citation examples introduced in segments 16 and 20 and the Python example and its output introduced in segments 26–27 were not supplied."
  ],
  "responses": {}
 }

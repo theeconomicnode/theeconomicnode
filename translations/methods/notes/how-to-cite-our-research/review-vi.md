@@ -1,38 +1,32 @@
 # Translation review: /vi/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a510c80ebe4f988ceb25c29d5186a26473fc1bd5e595df4dbfdcfa039d9e1131`; 9298 tokens in, 5457 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `99b20ca96581eaa44f4ef5bf980cb874760a7dce781d0ca695691c0efa7fd89b`; 9604 tokens in, 4632 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation changes the exact version identifier in two places and obscures distinctions the guide asks readers to preserve when citing findings: what declined, whether a finding was tested or confirmed, and what it means for a later study to qualify a finding.
+Only after the fixes below. The translation blurs the reported decline in bitcoin rounding, weakens the distinction between a guide and a result-bearing publication, and changes several citation instructions.
 
 ## Findings
 
-- **F1** (major, segment 2): “liên kết phát hiện” does not clearly say that the links lead to individual findings.  
-  Proposed fix: Cách trích dẫn nghiên cứu đó, dữ liệu của nghiên cứu hoặc một phát hiện được đánh số, với các mẫu trích dẫn có sẵn, tệp BibTeX và RIS, cùng liên kết đến các phát hiện.
-- **F2** (major, segment 5): “cùng các giới hạn đi kèm” narrows “the same qualifications” to limitations. It should also cover conditions and caveats that affect how the findings are read.  
-  Proposed fix: cùng phiên bản, cùng các con số và cùng những điều kiện và lưu ý đi kèm
-- **F3** (major, segment 7): “không mang loại kết quả nào” can read as another way of saying the note reports no result. The English separately discloses that the note has no result-type label.  
-  Proposed fix: Ghi chú không báo cáo kết quả nào, không được gán loại kết quả nào và không được tính là một nghiên cứu.
-- **F4** (critical, segment 9): “phiên bản 1,0” changes the exact version identifier. The dot in “version 1.0” is part of the identifier, not a decimal separator to localize.  
-  Proposed fix: "phiên bản 1.0"
-- **F5** (critical, segment 16): “1 và v10 cho phiên bản 1,0” gives the wrong literal version identifier when explaining how the citation key is formed.  
-  Proposed fix: (1 và v10 cho phiên bản 1.0)
-- **F6** (major, segment 17): “số báo cáo” can mean the number of reports. The metadata field is the identifying number of the report being cited.  
-  Proposed fix: tự lấy tiêu đề, tác giả, ngày, phiên bản và số hiệu báo cáo mà không cần gõ gì.
-- **F7** (critical, segment 22): “sự giảm các số tiền tròn tính bằng bitcoin” can mean that the amounts themselves became smaller. F2 concerns round bitcoin amounts becoming less common.  
-  Proposed fix: Trong nghiên cứu đó, việc các số tiền tròn tính bằng bitcoin xuất hiện ít phổ biến hơn là phát hiện F2, tại <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">#finding-F2</a>.
-- **F8** (critical, segment 23): “phát hiện <b>xác nhận</b>” can be read as a finding that confirms something. “Confirmatory” labels how the finding was tested, not whether the prediction held.  
-  Proposed fix: Một phát hiện <b>qua kiểm tra xác nhận</b> đã được kiểm tra đối chiếu với một dự đoán và các quy tắc ra quyết định được xác định trước khi tiến hành phép kiểm tra xác nhận.
-- **F9** (critical, segment 24): “bị giới hạn phạm vi” and “giới hạn phạm vi” make “qualified” and “qualifies” mean only that the finding's scope was narrowed. A later study can also qualify a finding by adding a condition or caveat.  
-  Proposed fix: Replace “bị giới hạn phạm vi” with “có thêm điều kiện hoặc lưu ý”, and replace “tái lập, giới hạn phạm vi hoặc đưa ra kết quả mâu thuẫn với phát hiện đó” with “tái lập phát hiện đó, bổ sung điều kiện hoặc lưu ý cho phát hiện đó, hoặc đưa ra kết quả mâu thuẫn với phát hiện đó”.
-- **F10** (major, segment 24): “bị mâu thuẫn” can be read as saying the finding is internally inconsistent. The status means that other results contradict it.  
-  Proposed fix: Replace “bị mâu thuẫn” with “có kết quả nghiên cứu khác mâu thuẫn với phát hiện đó”.
-- **F11** (major, segment 32): “Bỏ phần giới hạn” can suggest dropping a separate limitations section, while “nhưng không thường hơn so với tròn theo bước” leaves the second comparison unclear. The omitted qualification is that dollar roundness is not more frequent than roundness in 1.000-sat steps.  
-  Proposed fix: <b>Bỏ vế giới hạn kết luận.</b> Nghiên cứu cho thấy trong số các đầu ra (output) có giá trị nhỏ, tỷ lệ có giá trị tròn tính theo đô la cao hơn tỷ lệ có giá trị là bội số của 10.000 sat, nhưng không cao hơn tỷ lệ có giá trị là bội số của 1.000 sat. Chỉ trích nửa đầu sẽ đảo ngược một phần kết quả.
-- **F12** (major, segment 49): The citation gives the original title without the required Vietnamese title in brackets, and leaves the publication type “Methods note” in English instead of using the glossary label.  
-  Proposed fix: The Economic Node (2026). Cite our research in your paper or article [Trích dẫn nghiên cứu của chúng tôi trong bài báo hoặc bài viết của bạn]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/
+- **F1** (major, segment 2): "phát hiện đánh số" does not make clear that the guide shows how to cite one numbered finding on its own, as distinct from citing the study or its data.  
+  Proposed fix: Cách trích dẫn nghiên cứu đó, dữ liệu của nghiên cứu hoặc một phát hiện được đánh số
+- **F2** (critical, segment 7): "không gắn nhãn loại kết quả nào" says that no result-type label is displayed. The English says the guide has no result type, not merely that it is unlabeled.  
+  Proposed fix: Ghi chú này không báo cáo kết quả nào, không có loại kết quả và không được tính là một nghiên cứu.
+- **F3** (major, segment 8): "Hãy tải tệp <b>RIS</b> từ cùng chỗ đó" omits "instead," so the download reads as an additional step rather than an alternative to copying and pasting the citation.  
+  Proposed fix: Bạn dùng Zotero, Mendeley hoặc EndNote? Thay vì sao chép và dán trích dẫn, hãy tải tệp <b>RIS</b> ngay tại mục đó.
+- **F4** (major, segment 23): "khẳng định có mức độ chắc chắn khác nhau" recasts differences in what the claims assert and how strongly they assert it as differences in certainty alone.  
+  Proposed fix: Một nghiên cứu thường đưa ra nhiều nhận định với mức độ khẳng định khác nhau.
+- **F5** (critical, segment 23): "các số tiền tròn tính bằng bitcoin ít xuất hiện hơn" says round amounts are less frequent without making clear that their frequency declined. It can be read as a comparison with another category rather than a decline over time.  
+  Proposed fix: Trong nghiên cứu đó, sự suy giảm tần suất xuất hiện của các giá trị tròn tính bằng bitcoin là một trong các phát hiện được đánh số, có <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">liên kết riêng</a>.
+- **F6** (major, segment 24): "được kiểm tra dựa trên một dự đoán và các quy tắc quyết định" describes the prediction and rules as the basis for the test, but does not say that the finding was checked against the prediction and assessed using those rules.  
+  Proposed fix: Một phát hiện <b>mang tính xác nhận</b> được kiểm tra bằng cách đối chiếu với một dự đoán và áp dụng các quy tắc ra quyết định. Cả dự đoán lẫn các quy tắc này đều được xác định trước khi tiến hành phép kiểm tra xác nhận.
+- **F7** (major, segment 25): "nếu bạn nêu một trạng thái" broadens the date instruction to any mention of a status. The English asks for the date when quoting the status from the source.  
+  Proposed fix: nếu bạn trích dẫn trạng thái của phát hiện, hãy ghi ngày bạn đọc thông tin đó, vì trạng thái có thể đã thay đổi kể từ đó.
+- **F8** (major, segment 30): "mã định danh cố định" says the identifier is fixed but does not convey that it is permanent.  
+  Proposed fix: DOI là một mã định danh vĩnh viễn, vẫn hoạt động ngay cả khi địa chỉ web thay đổi.
+- **F9** (major, segment 37): "lỗi về cách chúng tôi được trích dẫn được sửa như mọi lỗi khác" can refer to fixing errors in other people's citations. The English says that corrections to the project's own citation information are handled like other corrections.  
+  Proposed fix: Nếu một tệp trích dẫn bị sai hoặc thiếu thông tin, <a href="/contact/">hãy cho chúng tôi biết</a>: chúng tôi xử lý các đính chính về thông tin trích dẫn theo cùng cách như các đính chính khác.
 
 ## Could not verify
 
-- The example study and dataset citation entries, the five lines of Python, and their output are not included in the supplied segments.
+- The citation examples introduced in segments 16 and 20 and the Python snippet and its output introduced in segments 26–27 were not supplied, so their contents could not be compared.

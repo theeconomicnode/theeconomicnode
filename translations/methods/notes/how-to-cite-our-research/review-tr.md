@@ -1,29 +1,30 @@
 # Translation review: /tr/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c27cbb7738fe55d3bcabf0f05fa5a718e1f86c6a255e411233cfec6bf691bf09`; 9367 tokens in, 4580 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `151d01ad5a1cc62b3041fd66edf4f0130d8619564e67a439bba6706a23f72382`; 9631 tokens in, 4612 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation omits a citation resource, changes a literal version identifier, narrows the meaning of a finding status, and misstates what the version-specific DOI identifies.
+Only after the fixes below. The translation should identify the downloadable citation files explicitly, preserve the distinction between a guide and an empirical finding, and clarify the wording on finding status, DOI timing, and the comparison between rounding increments.
 
 ## Findings
 
-- **F1** (major, segment 2): The list ending in “BibTeX ve RIS dosyalarıyla” omits “finding links,” a separate resource the English says the note provides.  
-  Proposed fix: Bitcoin üzerine bir çalışma hakkında mı yazıyorsunuz? Çalışmaya, verilerine veya numaralı bir bulgusuna nasıl atıf yapılır? Bu notta hazır atıflar, BibTeX ve RIS dosyaları ve bulgu bağlantıları yer alır.
-- **F2** (critical, segment 9): “sürüm 1,0” changes the literal version identifier that readers are instructed to cite. The dot in “1.0” separates version components; it is not a decimal separator.  
-  Proposed fix: “sürüm 1.0”
-- **F3** (critical, segment 16): “sürüm 1,0 için 1 ve v10” gives the wrong form of the version identifier encoded by the citation key.  
-  Proposed fix: (sürüm 1.0 için 1 ve v10)
-- **F4** (critical, segment 24): “sınırlandırıldı” and “kapsamını sınırlarsa” make “qualified” and “qualifies” refer only to narrowing a finding’s scope. A later study can qualify a finding by adding a condition or caveat without narrowing its scope.  
-  Proposed fix: Replace “sınırlandırıldı” with “koşul veya çekince eklendi” and “kapsamını sınırlarsa” with “bulguya bir koşul veya çekince getirirse”.
-- **F5** (major, segment 29): “biri atıf yapılan belirli sürüm için” adds a reference to citation. The DOI identifies the exact version deposited, whether or not anyone has cited it.  
-  Proposed fix: biri arşive yüklenen o belirli sürüm için
-- **F6** (major, segment 29): “Savunmanız” can be read as a formal defense or rebuttal. The English instruction applies whenever the reader’s argument relies on specific numbers.  
-  Proposed fix: Argümanınız belirli sayılara dayanıyorsa, ki neredeyse her zaman böyledir, sürüm DOI'sini kullanın;
-- **F7** (major, segment 49): The recommended citation leaves “Methods note” in English rather than using the fixed publication-type label “Yöntem notu,” and it omits the required bracketed Turkish translation of the cited page’s title.  
-  Proposed fix: The Economic Node (2026). Cite our research in your paper or article [Araştırmamızı makalenizde veya yazınızda kaynak gösterin]. Yöntem notu. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/
+- **F1** (major, segment 2): “BibTeX, RIS ve bulgu bağlantılarıyla” names BibTeX and RIS but leaves out that they are supplied as files.  
+  Proposed fix: Bitcoin üzerine bir çalışma hakkında mı yazıyorsunuz? Çalışmanın kendisini, verilerini veya numaralı bulgularından birini kaynak gösterme: hazır atıflar, BibTeX ve RIS dosyaları, bulgu bağlantıları.
+- **F2** (major, segment 5): “Aynı çekinceleri” limits “the same qualifications” to reservations. The English also covers conditions and limits that define the scope of a finding without necessarily expressing doubt.  
+  Proposed fix: aynı sürümü, aynı sayıları ve bulguların kapsamını belirleyen aynı koşul ve çekinceleri.
+- **F3** (major, segment 7): In “araştırmamızın nasıl kullanılacağı, ampirik bir bulgu değildir,” the subject of “is not an empirical finding” is how to use the research. The English applies that classification to the guide itself.  
+  Proposed fix: <b>Bu bir rehberdir: Araştırmamızı nasıl kullanacağınızı açıklar; ampirik bir bulgu değildir.</b>
+- **F4** (major, segment 25): “Koşul veya çekince eklendi” and “bulguya koşul veya çekince eklerse” can read as edits to the original finding. The English says that later research can qualify the finding, changing its current assessment while leaving the original wording intact.  
+  Proposed fix: Bir bulgunun <b>durumu</b> (desteklendi, kapsamı daraltıldı veya geçerliliği koşula bağlandı, aksi yönde sonuç elde edildi vb.) çalışmanın sürümünden farklıdır. Sürüm, yayımlanan rapordaki sayıları ve bulguları ilk yayımlandıkları hâliyle sabitler; bunlar asla değişmez. Durum ise güncel değerlendirmedir. Sonraki bir çalışma aynı bulguyu yeniden elde ederse, bulgunun hangi durumlarda geçerli olduğunu sınırlandırırsa veya bulguyla çelişen bir sonuç verirse bu değerlendirme değişir.
+- **F5** (critical, segment 31): “Yükleme yapılır yapılmaz” promises that the DOIs appear immediately upon deposit. “Once its deposit is made” makes deposit a prerequisite without promising immediate display.  
+  Proposed fix: Yeni bir çalışmanın DOI'leri, çalışma Zenodo'ya yüklendikten sonra, genellikle yayımdan sonraki bir gün içinde görünür;
+- **F6** (major, segment 33): “10.000 sat'lık adımlarda yuvarlak olma” and “1.000 sat'lık adımlardaki sıklık” obscure what is counted: outputs whose amounts fall on multiples of each increment, not outputs subjected to a rounding operation.  
+  Proposed fix: Çalışma, küçük çıktıların dolar cinsinden yuvarlak bir tutara denk gelme sıklığının 10.000 sat'ın katlarına denk gelme sıklığından daha yüksek olduğunu, ancak 1.000 sat'ın katlarına denk gelme sıklığından daha yüksek olmadığını bulur.
+- **F7** (major, segment 37): “Kaynak bilgisiyle birlikte” can mean supplying source information separately. The English specifies that the attribution stays attached to the chart when it is embedded.  
+  Proposed fix: grafikleri, kaynak atıflarını da koruyarak sayfaya gömmenin
+- **F8** (major, segment 48): “Tüm yayımlarla birlikte” uses “yayım” for acts of publication rather than “yayın” for the published works listed in the register.  
+  Proposed fix: Diğer tüm yayınlarla birlikte <a href="/research/#methods-notes">araştırma kaydında</a> listelenir
 
 ## Could not verify
 
-- Whether “Cite this study” is the label actually displayed on the Turkish study page.
-- The sample citation entries, the five-line Python snippet, and its output are not included in the supplied segments.
+- The sample BibTeX entries and the Python snippet and its output are referenced but not included in the supplied segments.
