@@ -23,19 +23,19 @@ DATA = os.path.join(HERE, '..', 'data')
 THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', c2='#5b8c3a', grid='#d0d7de'),
           'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', c2='var(--c2, #5b8c3a)', grid='currentColor')}
 FONT = 'font-family="Inter, system-ui, sans-serif"'
-SRC = 'Source: The Economic Node.'
+SRC = 'Source: theeconomicnode.com'
 PERIODS = ['2011-15', '2016-20', '2021-23', '2024-26']
 PLAB = {'2011-15': '2011–15', '2016-20': '2016–20', '2021-23': '2021–23', '2024-26': '2024–26'}
 VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address'), ('month', 'Matched by month'),
             ('finemove', 'Matched by move size and direction'), ('base20', 'Fewer shuffles, earlier seed')]
 
-DOLLAR_T = ('Keeping the dollar value: from almost nothing to about 6 in 100',
+DOLLAR_T = ('Repeated bitcoin amounts now keep their dollar value about 6 times in 100',
             'Price swings of 20% or more after which the next amount kept its dollar value, beyond chance, per 100 swings')
-BTC_T = ('Keeping the bitcoin amount: still common, but less so',
+BTC_T = ('Repeated bitcoin amounts stay fixed in bitcoin less often than before',
          'Price swings of 20% or more after which the next amount kept its bitcoin amount, beyond chance, per 100 swings')
-VAR_T = ('Every version of the chance comparison shows the same rise',
-         'Dollar side, per 100 price swings, under the main comparison and four alternatives set in advance')
-MOVE_T = ('Bigger swings brought more new amounts, not more dollar-keeping',
+VAR_T = ('Every way of checking shows the same rise in dollar-keeping bitcoin amounts',
+         'Amounts that kept their dollar value, per 100 price swings of 20% or more, five versions of the chance comparison')
+MOVE_T = ('Bigger bitcoin price swings brought more new amounts, not more dollar-keeping',
           'Repeated amounts, 2024–26: doubling-or-halving moves compared with swings of 20–30%, per 100 swings')
 
 
@@ -116,7 +116,7 @@ def columns_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=
         s.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{y(hi):.1f}" y2="{y(lo):.1f}" stroke="{th["ink"]}" stroke-width="1.5"/>')
         s.append(f'<text x="{cx:.1f}" y="{min(top_y, y(hi)) - z(7):.1f}" text-anchor="middle" {FONT} font-size="{z(13)}" font-weight="600" fill="{th["ink"]}">{v:.1f}</text>')
         s.append(f'<text x="{cx:.1f}" y="{base_y + z(18):.1f}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{PLAB[p]}{"*" if p == "2024-26" else ""}</text>')
-    return foot(s, H, note or 'Black lines: 95% intervals. * 2026 to mid-December. ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bitcoin. Black lines: 95% range. *2026 to mid-December. ' + SRC, th, z, bare)
 
 
 def dollar_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -144,6 +144,8 @@ def variants_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, ba
         s.append(f'<text x="{x(i):.1f}" y="{T + PH + z(18)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{PLAB[p]}{"*" if p == "2024-26" else ""}</text>')
     short = {'Main comparison': 'Main', 'Swaps within each address': 'Within address', 'Matched by month': 'By month',
              'Matched by move size and direction': 'By move size', 'Fewer shuffles, earlier seed': 'Fewer shuffles'}
+    # End labels must fit the 134px right of the last point in the downloadable chart (they ran off the edge).
+    fit = dict(short, **{'Main comparison': 'Main comparison', 'Matched by month': 'Matched by month'})
     series = {k: v for k, v in series.items() if k != 'Fewer shuffles, earlier seed' or abs(v[-1][1] - series['Main comparison'][-1][1]) >= 0.3}
     merged = len(series) < len(VARIANTS)
     ends = sorted(((pts[-1][1], lab) for lab, pts in series.items()), reverse=True)
@@ -158,8 +160,8 @@ def variants_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, ba
         for i, (_, v) in enumerate(pts):
             s.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="{z(4) if main else z(3)}" fill="{c}" fill-opacity="{op}"/>')
         s.append(f'<text x="{x(len(pts) - 1) + z(8):.1f}" y="{placed[lab]:.1f}" {FONT} font-size="{z(11.5)}" '
-                 f'font-weight="{600 if main else 400}" fill="{th["ink"]}">{(short[lab] if narrow else lab.replace("Matched by move size and direction", "By move size and direction")) + (", fewer shuffles" if main and merged and not narrow else "")} {pts[-1][1]:.1f}</text>')
-    return foot(s, H, note or 'Points beyond chance per 100 price swings of 20% or more. * 2026 to mid-December. ' + SRC, th, z, bare)
+                 f'font-weight="{600 if main else 400}" fill="{th["ink"]}">{short[lab] if narrow else fit[lab]} {pts[-1][1]:.1f}</text>')
+    return foot(s, H, note or ('Bitcoin. Main line: two versions. ' if merged else 'Bitcoin. ') + '*2026 to mid-December. ' + SRC, th, z, bare)
 
 
 def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -188,7 +190,7 @@ def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy:.1f}" r="{z(6)}" fill="{c}"/>')
         s.append(f'<text x="{x(hi) + z(8):.1f}" y="{cy + z(4):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{p:.1f}</text>')
         yy += RH
-    return foot(s, H, note or 'Lines: 95% intervals. Halving-or-worse falls are rare (62 cases). ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Falls of half or more: only 62 cases. ' + SRC, th, z, bare)
 
 
 def tests_rows(r):
