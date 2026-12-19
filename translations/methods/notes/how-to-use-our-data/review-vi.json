@@ -1,59 +1,67 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "vi",
- "translation_sha256": "08378d13bf63860d6475fd0e1f2f9a851b6c094c01d7e25be03641bb1f39a9ef",
- "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
- "round": 2,
+ "translation_sha256": "1da82d56329e757adf1bb461fee146fad5e5c53b0db6588b7c5d215756c1455b",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34729,
- "tokens_in": 8581,
- "tokens_out": 2847,
- "cost_usd": 0.0228,
+ "bytes_sent": 37481,
+ "tokens_in": 9314,
+ "tokens_out": 3006,
+ "cost_usd": 0.0243,
  "usage": {
-  "prompt_tokens": 8581,
-  "completion_tokens": 2847,
-  "total_tokens": 11428,
+  "prompt_tokens": 9314,
+  "completion_tokens": 3006,
+  "total_tokens": 12320,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2440,
+   "reasoning_tokens": 2478,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish the observed pattern from a model, batched transactions from consolidation transactions, and the share of round outputs from how close amounts are to a round value.",
+ "verdict": "Only after the fixes below. The translation blurs the distinction between loading and downloading data, leaves a calculation step open to misreading, and changes both the certainty of an expected result and the meaning of a published statistic.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 34,
-   "problem": "“mô hình ngược lại” can be read as a different analytical model. The English says the query reveals the opposite pattern in the observed data.",
-   "fix": "Đổi <code>size</code> thành <code>large</code> để thấy mẫu hình ngược lại ở các đầu ra lớn (phát hiện F4)."
+   "segment": 5,
+   "problem": "“chỉ cách tải dữ liệu” reads as instructions for downloading the data. The English already mentions downloading in the description; here “load it” means bringing the data into a tool for use.",
+   "fix": "Ghi chú này chỉ cách nạp dữ liệu vào công cụ"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 34,
-   "problem": "“các giao dịch gộp” can be read as consolidation transactions, which are a separate category from batched transactions in the table.",
-   "fix": "Đổi <code>shape</code> thành <code>batch</code> để xem các giao dịch theo lô khác thế nào"
+   "segment": 10,
+   "problem": "“Cộng các cột” can be read as adding the three columns together. The next step requires a separate total for each column across the retained rows.",
+   "fix": "Tính tổng riêng cho từng cột <code>n</code>, <code>usd_near</code> và <code>usd_bg</code> trên các hàng đã giữ lại."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“độ tròn theo đô la dẫn đầu” can be read as referring to how close amounts are to round dollar values. In context, “dollars first lead” refers to the share of outputs classified as round in dollars.",
-   "fix": "chẳng hạn quy tắc xác định năm đầu tiên mà tỷ trọng đầu ra tròn theo đô la dẫn trước"
+   "severity": "critical",
+   "segment": 11,
+   "problem": "“Bạn sẽ được 3,9%” states that the reader will get this result, whereas “You should get 3.9%” gives the expected result.",
+   "fix": "Kết quả dự kiến là 3,9%:"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“2,0% tròn đến 10.000 sats” can mean that the amounts were rounded to a value or increment of 10,000 sats. The finding counts outputs whose amounts already were multiples of 10,000 sats, as defined in segment 23.",
+   "fix": "và 2,0% có số tiền là bội số của 10.000 sats."
   }
  ],
  "could_not_verify": [
-  "The runnable code examples are not included in the supplied segments, so their preservation in the translation could not be checked."
+  "Segment 41: The protocol was not provided, so the exact measure meant by “dollars first lead” could not be verified.",
+  "Segment 42: The English “from it” could refer to the table or to the study data more broadly. The Vietnamese explicitly chooses the table."
  ],
  "responses": {}
 }

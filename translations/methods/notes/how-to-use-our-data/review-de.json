@@ -1,59 +1,52 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "de",
- "translation_sha256": "0ccb3b3658da7aac0914c380f0bde5f551fa30b5d942ef59fe679813bb66ae52",
- "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
- "round": 2,
+ "translation_sha256": "a7d1bc130c8370d1609a0bc5b013531fc580d4c1b9fbfadd4c73de92dc275bfc",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33465,
- "tokens_in": 8359,
- "tokens_out": 2159,
- "cost_usd": 0.0192,
+ "bytes_sent": 36220,
+ "tokens_in": 9115,
+ "tokens_out": 1894,
+ "cost_usd": 0.0186,
  "usage": {
-  "prompt_tokens": 8359,
-  "completion_tokens": 2159,
-  "total_tokens": 10518,
+  "prompt_tokens": 9115,
+  "completion_tokens": 1894,
+  "total_tokens": 11009,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1772,
+   "reasoning_tokens": 1547,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should preserve the stated limits of what the data can observe and clarify the instructions on spreadsheet imports and dataset citation.",
+ "verdict": "Only after the fixes below. The translation changes a measured property of transaction outputs into a rounding operation and broadens the scope of the AI explanation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 32,
-   "problem": "„einzeilige Importe für Tabellenkalkulationen“ can be read as imports of single rows. The English means the README provides one-line instructions for importing the data into spreadsheets.",
-   "fix": "Die README enthält außerdem einzeilige Importanweisungen für Tabellenkalkulationsprogramme."
+   "segment": 8,
+   "problem": "“lassen Sie sich von einem KI-Assistenten alles erklären” adds “alles” (“everything”), making the AI explanation sound more comprehensive than the English “ask an AI assistant to explain it.”",
+   "fix": "<a href=\"/methods/notes/asking-an-ai-about-a-study/\">bitten Sie einen KI-Assistenten, Ihnen die Studie zu erklären</a>"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 37,
-   "problem": "„erfasst weder Zahlungen über Lightning noch Zahlungen über Verwahrdienste“ says the table does not record these payments. It drops the explicit limitation in „cannot see“: the table cannot observe them.",
-   "fix": "Die Tabelle zählt Outputs, Wechselgeld eingeschlossen, bewertet sie zum täglichen Schlusskurs und kann weder Zahlungen über Lightning noch Zahlungen über Verwahrdienste erfassen."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 38,
-   "problem": "„Arbeiten zitieren, die auf den Daten aufbauen“ suggests that the section explains how to cite work based on the data. The following paragraph instead explains how to cite the dataset in your own work.",
-   "fix": "Den Datensatz in eigenen Arbeiten zitieren"
+   "segment": 27,
+   "problem": "“2,0 % auf 10.000 sats gerundet” implies that the amounts were rounded to a 10.000-sat increment. The finding counts outputs whose original amounts were already multiples of 10.000 sats.",
+   "fix": "Der erste Befund der Studie lautet: „Unter den kleinen Outputs (unter 100 $) in einfachen Transaktionen im Jahr 2025 hatten 3,9 % einen runden Dollarbetrag (zufallsbereinigt), und 2,0 % waren Vielfache von 10.000 sats.“"
   }
  ],
  "could_not_verify": [
-  "The code examples introduced by the Python, DuckDB SQL, and R sections are not included in the supplied segments, so their unchanged reproduction could not be checked."
+  "The code examples mentioned in the text were not supplied, so their contents and outputs could not be checked."
  ],
  "responses": {}
 }

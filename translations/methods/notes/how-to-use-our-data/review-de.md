@@ -1,20 +1,18 @@
 # Translation review: /de/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0ccb3b3658da7aac0914c380f0bde5f551fa30b5d942ef59fe679813bb66ae52`; 8359 tokens in, 2159 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a7d1bc130c8370d1609a0bc5b013531fc580d4c1b9fbfadd4c73de92dc275bfc`; 9115 tokens in, 1894 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation should preserve the stated limits of what the data can observe and clarify the instructions on spreadsheet imports and dataset citation.
+Only after the fixes below. The translation changes a measured property of transaction outputs into a rounding operation and broadens the scope of the AI explanation.
 
 ## Findings
 
-- **F1** (major, segment 32): „einzeilige Importe für Tabellenkalkulationen“ can be read as imports of single rows. The English means the README provides one-line instructions for importing the data into spreadsheets.  
-  Proposed fix: Die README enthält außerdem einzeilige Importanweisungen für Tabellenkalkulationsprogramme.
-- **F2** (critical, segment 37): „erfasst weder Zahlungen über Lightning noch Zahlungen über Verwahrdienste“ says the table does not record these payments. It drops the explicit limitation in „cannot see“: the table cannot observe them.  
-  Proposed fix: Die Tabelle zählt Outputs, Wechselgeld eingeschlossen, bewertet sie zum täglichen Schlusskurs und kann weder Zahlungen über Lightning noch Zahlungen über Verwahrdienste erfassen.
-- **F3** (major, segment 38): „Arbeiten zitieren, die auf den Daten aufbauen“ suggests that the section explains how to cite work based on the data. The following paragraph instead explains how to cite the dataset in your own work.  
-  Proposed fix: Den Datensatz in eigenen Arbeiten zitieren
+- **F1** (major, segment 8): “lassen Sie sich von einem KI-Assistenten alles erklären” adds “alles” (“everything”), making the AI explanation sound more comprehensive than the English “ask an AI assistant to explain it.”  
+  Proposed fix: <a href="/methods/notes/asking-an-ai-about-a-study/">bitten Sie einen KI-Assistenten, Ihnen die Studie zu erklären</a>
+- **F2** (critical, segment 27): “2,0 % auf 10.000 sats gerundet” implies that the amounts were rounded to a 10.000-sat increment. The finding counts outputs whose original amounts were already multiples of 10.000 sats.  
+  Proposed fix: Der erste Befund der Studie lautet: „Unter den kleinen Outputs (unter 100 $) in einfachen Transaktionen im Jahr 2025 hatten 3,9 % einen runden Dollarbetrag (zufallsbereinigt), und 2,0 % waren Vielfache von 10.000 sats.“
 
 ## Could not verify
 
-- The code examples introduced by the Python, DuckDB SQL, and R sections are not included in the supplied segments, so their unchanged reproduction could not be checked.
+- The code examples mentioned in the text were not supplied, so their contents and outputs could not be checked.

@@ -1,20 +1,24 @@
 # Translation review: /hi/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d8790bf00c7b2b20c4bddfc04795ac72fa956e5f391d8dfb761006018586a216`; 8697 tokens in, 3311 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `44d66579251d062a1dc94e249f91d2a9c7fa4e338de59271473df61df35bbbc8`; 9471 tokens in, 4975 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The Hindi should distinguish outputs classified as near a round dollar amount from outputs with exactly round dollar amounts, and make clear that the protocol’s first-lead rule concerns rounding shares, not the dollar’s value.
+Only after the fixes below. The spreadsheet instructions need to make clear that each column is summed separately, and the wording of the study’s finding must distinguish amounts that are multiples of 10,000 sats from amounts that have been rounded.
 
 ## Findings
 
-- **F1** (critical, segment 19): “डॉलर में गोल राशि वाले आउटपुट” reads as outputs with exactly round dollar amounts. The calculation starts from outputs near a round dollar amount and then adjusts their share for chance.  
-  Proposed fix: डॉलर में किसी गोल राशि के करीब आने वाले आउटपुट की हिस्सेदारी में से संयोग का असर घटाया जाता है: शुद्ध हिस्सेदारी <code>(usd_near − usd_bg / 2) / n</code> है, क्योंकि कुछ राशियाँ संयोग से डॉलर में किसी गोल राशि के करीब आ जाती हैं।
-- **F2** (critical, segment 22): “डॉलर में गोल राशि वाले आउटपुट की हिस्सेदारी” makes the 3.9% finding sound like a share of outputs with exactly round dollar amounts, rather than a chance-adjusted share based on the study’s rounding classification.  
-  Proposed fix: Replace “डॉलर में गोल राशि वाले आउटपुट की हिस्सेदारी संयोग का असर घटाने पर 3.9% थी” with “डॉलर में गोल माने गए आउटपुट की शुद्ध हिस्सेदारी (संयोग का असर घटाने पर) 3.9% थी”.
-- **F3** (major, segment 36): “जिसमें डॉलर आगे निकलता है” leaves the comparison unclear in Hindi and can be read as a claim about the dollar’s value. In context, the rule identifies the first year when the dollar-rounding share exceeds the sats-rounding share.  
-  Proposed fix: अध्ययन के अपने निर्णय-नियम, जैसे उस पहले वर्ष की पहचान करने का नियम जिसमें डॉलर में गोल माने गए आउटपुट की हिस्सेदारी sats में गोल माने गए आउटपुट की हिस्सेदारी से अधिक होती है, उसके प्रोटोकॉल में हैं।
+- **F1** (critical, segment 10): “का योग निकालें” can be read as asking for one combined total across all three columns. The next step requires a separate total for each column.  
+  Proposed fix: कॉलम <code>n</code>, <code>usd_near</code> और <code>usd_bg</code> में से हर एक के मान अलग-अलग जोड़ें।
+- **F2** (major, segment 11): “डॉलर में गोल आउटपुट” does not make clear that it is the dollar amount that is round, and “संयोग को घटाने” describes subtracting chance itself rather than adjusting the share for chance.  
+  Proposed fix: <code>usd_near</code> में से <code>usd_bg</code> का आधा घटाएँ और उस अंतर को <code>n</code> से विभाजित करें। आपको 3.9% मिलना चाहिए: यह संयोग के लिए समायोजन के बाद डॉलर में गोल राशि वाले आउटपुट का हिस्सा है, और अध्ययन में भी यही आँकड़ा दिया गया है।
+- **F3** (major, segment 23): “हर आउटपुट केवल एक बार गिना जाता है” can be read as saying that every output appears in these columns. The rule is about where an output is counted if it qualifies, not whether every output qualifies.  
+  Proposed fix: <code>btc_round_*</code> कॉलम परस्पर अपवर्जी हैं: किसी आउटपुट को उसकी सबसे बड़ी गोल इकाई वाले कॉलम में ही गिना जाता है।
+- **F4** (critical, segment 27): “2.0% 10,000 sats पर गोल थे” reads as if the amounts were rounded to 10,000 sats. The finding is that the observed amounts were multiples of 10,000 sats. The first percentage also needs to identify the dollar amount as round and keep the chance adjustment attached to that percentage alone.  
+  Proposed fix: अध्ययन का पहला निष्कर्ष इस प्रकार है: "2025 में सरल लेनदेन के छोटे आउटपुट (100 डॉलर से कम) में से 3.9% की राशि डॉलर में गोल थी (संयोग के लिए समायोजन के बाद), और 2.0% की राशि 10,000 sats का गुणज थी।"
+- **F5** (major, segment 41): “डॉलर में गोल आउटपुट की हिस्सेदारी” specifies the metric used in the protocol rule, whereas the English only says “dollars first lead.” The excerpt does not establish that more specific reading.  
+  Proposed fix: अध्ययन के अपने निर्णय-नियम उसके प्रोटोकॉल में दिए गए हैं। इनमें यह तय करने का नियम भी है कि डॉलर पहली बार किस वर्ष आगे रहे।
 
 ## Could not verify
 
-- The exact sats threshold used in the first-lead rule is not specified in the supplied segments.
+- The exact metric and comparator in the protocol rule described as “dollars first lead”; the protocol itself was not supplied.
