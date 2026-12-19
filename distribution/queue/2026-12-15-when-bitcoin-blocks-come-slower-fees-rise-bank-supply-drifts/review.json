@@ -1,32 +1,44 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "22ee8169614bad873cc38af0339c7b3e499e201b35f37f08f3ab158b355dc9c5",
+ "post_sha256": "5d572882bb1c96d8adcfb113dd8bfe12a333b0f7deb9088bdd7325d20008ada8",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "93bfae88efea74e96f11f730a5a54a1128d425c25fd3f74c6c6516051268ad03",
+ "source_sha256": "1200a296d26c75e6f4aeff533888bf15632e488e6554f8b5bb205f4784e4c5e5",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0174,
+ "cost_usd": 0.0218,
  "usage": {
-  "prompt_tokens": 17643,
-  "completion_tokens": 3449,
-  "total_tokens": 21092,
+  "prompt_tokens": 18242,
+  "completion_tokens": 5066,
+  "total_tokens": 23308,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3044,
+   "reasoning_tokens": 4444,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Supported and standalone; no changes needed.",
- "findings": [],
- "could_not_verify": [],
- "responses": {}
+ "verdict": "The block-pace figures are supported. The post could give the fee comparison’s result rather than leaving it open.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "The post says researchers “can compare fees” but does not give the result of that comparison.",
+   "fix": "Add: “When blocks came 10% slower, the typical fee rate was about 36% higher, allowing for bitcoin price moves.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the line-chart image itself retains the source credit; only its alt text is supplied."
+ ],
+ "responses": {},
+ "reused_from": "2549f92bbc48"
 }
