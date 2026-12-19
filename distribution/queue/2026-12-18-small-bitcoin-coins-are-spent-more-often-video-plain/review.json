@@ -1,83 +1,49 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "e9291e27c46026e2737213a8353b35a4cfd40547bb9e41e111ef51a18a645b65",
+ "post_sha256": "5137b2e7b217b487298554c48783e433aa56859318b1b0c1d2dc9b602d2a69c1",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
+ "source_sha256": "baa07e5b43143004405692240793bb6770e16f1582657510e0eead37b7ed1ec3",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0951,
+ "cost_usd": 0.0463,
  "usage": {
-  "prompt_tokens": 24868,
-  "completion_tokens": 4540,
-  "total_tokens": 29408,
+  "prompt_tokens": 24462,
+  "completion_tokens": 4374,
+  "total_tokens": 28836,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3654,
+   "reasoning_tokens": 4023,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication-blocking issues. The figures and scope match the study, and the post preserves both the narrow pass for small coins and the unresolved estimate for how much older coins explain.",
+ "verdict": "The post is broadly faithful to the study. The short social versions could explain the narrow result and its significance more clearly.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and X parts 3–4; YouTube test paragraph",
-   "problem": "“Above what their ages alone would predict” leaves the benchmark implicit. The 0.052 is the low end of the range for 2023–25, compared with 2013–16 spending at the same ages. In the threads, “using groups of four periods instead of two” also leaves it unclear that the change is to how the range was worked out, not to which coins were followed.",
-   "fix": "Name the comparison as “2023–25, compared with coins of the same age in 2013–16.” In the threads, say “Had we worked out the range from runs of four three-month periods instead of two, the small-coin result would have been unsettled.”"
+   "rule": 10,
+   "where": "Bluesky and X, part 1",
+   "problem": "“It only just holds up” signals uncertainty but does not explain that the test bar was set after rough estimates were seen, or that another way of calculating the range would leave the result unsettled.",
+   "fix": "Replace with: “The test was set after rough estimates; another way of working out the range would leave the result unsettled.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and X part 1",
-   "problem": "“At each three-month start” and “Own-wallet moves” are compressed enough to slow down the opening.",
-   "fix": "Use “at the start of each three-month period” and “Moves between one owner's wallets count as spending.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X parts 2–5; YouTube description",
-   "problem": "“The test also required…” introduces the pass criteria before readers get the economic contrast: more small coins were spent at the same age, even as less bitcoin by value moved from the coins already there.",
-   "fix": "Move the paragraph beginning “We counted bitcoin spent over the next three months” ahead of the test details. Keep the narrow-pass caveat with the small-coin finding."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube description",
-   "problem": "“A coin's age is not how long anyone held bitcoin” appears twice in adjacent paragraphs.",
-   "fix": "Keep it once, under “What it does not show.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Video title",
-   "problem": "“Now” is less precise than the title card and can suggest that the tested comparison includes 2026. The comparison ends in 2025; the 2026 figures are descriptive.",
-   "fix": "Use “Bitcoin: Did small pieces move more often at the same age?” Keep the comparison dates in the title-card answer."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 5,
-   "where": "Video alt, chart descriptions",
-   "problem": "The alt says the charts have “each with its published caption,” but supplies descriptions rather than naming those captions. The second description also says “as a share of those coins,” which is less clear than stating that the share is measured by value, not by coin count.",
-   "fix": "Name the captions “The coins got older” and “Older coins explain part of the slowdown.” Use “as a share of their value” for the second chart."
+   "where": "Bluesky and X, part 1",
+   "problem": "The versions give the finding but omit the study’s contrast: less bitcoin moved from existing pieces across all sizes, even as small pieces moved more often at a given age.",
+   "fix": "Add the contrast that bitcoin spent from existing coins across sizes fell from 2016–17 to 2023–25."
   }
  ],
- "could_not_verify": [
-  "The supplied text does not let me check the rendered video: whether the AI-generated voice reads the on-screen words or whether the chart credits, units, dates and captions appear as described."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

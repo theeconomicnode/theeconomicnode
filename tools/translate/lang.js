@@ -59,7 +59,18 @@
   });
   var path = norm(location.pathname), seg = path.split('/')[1], here = byDir(seg);
   // 2. A translated page: remember its language
-  if (here && document.documentElement.lang === here) { set(KEY, here); return; }
+  if (here && document.documentElement.lang === here) {
+    set(KEY, here);
+    // the header, footer and body links to English pages open the reader's own language where that page is live in it
+    var liveHere = {}; L[here].live.forEach(function (p) { liveHere[p] = 1; });
+    var ens = document.querySelectorAll('a[hreflang="en"][href^="/"]');
+    for (var q = 0; q < ens.length; q++) {
+      if (ens[q].closest('.flang, .tr-label') || ens[q].getAttribute('lang') === 'en') continue;   // the language menu and "read the original" stay English
+      var hm = ens[q].getAttribute('href').match(/^(\/[^#?]*)(.*)$/);
+      if (hm && liveHere[hm[1]]) { ens[q].setAttribute('href', trPath(hm[1], here) + hm[2]); ens[q].setAttribute('hreflang', here); }
+    }
+    return;
+  }
   if (document.documentElement.lang.slice(0, 2) !== 'en') return;
 
   // 3. An English page
@@ -90,7 +101,13 @@
   if (!lang || !L[lang] || get(OFF) === lang) return;
   // a reader who just chose "Read the original" on this page's translation is not offered it again
   try { if (document.referrer && new URL(document.referrer).pathname === trPath(path, lang)) return; } catch (e) {}
+  // nor one who clicked from a page in that language to an English page (the header and footer links) on purpose,
+  // nor offered a machine translation on every page they open on this site: that offer is for the page they arrive on
   var N = L[lang], has = N.live.indexOf(path) >= 0, box;
+  try {
+    var ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.origin === location.origin && (ref.pathname.indexOf('/' + N.dir + '/') === 0 || !has)) return;
+  } catch (e) {}
   if (has) {
     box = show('<p>' + esc(N.has) + ' <a href="' + esc(trPath(path, lang)) + '" hreflang="' + esc(lang) + '">' + esc(N.read) + '</a></p>', lang, true);
   } else {
