@@ -1,22 +1,21 @@
 # Daily audit, 2026-12-19
 
-**Result: 54 problem(s)** (run 2026-12-19T10:53Z)
+**Result: 54 problem(s)** (run 2026-12-19T15:37Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Failing: Monitor: podcast feed and listings" (issue 582, https://github.com/theeconomicnode/theeconomicnode/issues/582)
-- Open escalation for 0 day(s): "Failing: Distribution: publish approved posts" (issue 581, https://github.com/theeconomicnode/theeconomicnode/issues/581)
+- Open escalation for 0 day(s): "Failing: Distribution: publish approved posts" (issue 616, https://github.com/theeconomicnode/theeconomicnode/issues/616)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-50488957531" (issue 591, https://github.com/theeconomicnode/theeconomicnode/issues/591)
 - Open escalation for 0 day(s): "Merge narration from branch narration/catch-up-50429603524" (issue 572, https://github.com/theeconomicnode/theeconomicnode/issues/572)
-- Open escalation for 2 day(s): "Failing: Monitor: every link" (issue 399, https://github.com/theeconomicnode/theeconomicnode/issues/399)
+- Open escalation for 3 day(s): "Failing: Monitor: every link" (issue 399, https://github.com/theeconomicnode/theeconomicnode/issues/399)
 
 ## Scheduled workflows: problem
-- "Distribution: publish approved posts": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50477505738)
+- "Distribution: publish approved posts": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50505247790)
 - "Monitor: every link": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50285278116)
-- "Monitor: podcast feed and listings": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50470118441)
 
 ## Posts and releases, next 7 days: ok
 
 ## Independent archive copies: problem
-- No Internet Archive copy yet: https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.0.zip
 - Re-requested the "Archive published studies" workflow
 
 ## Weekly freshness coverage: problem
@@ -25,6 +24,7 @@
 - "Big bitcoin coins move faster, but the gap has narrowed" has no freshness block, so the weekly freshness check does not cover it
 - "When bitcoin blocks came slower, fees were higher" has no freshness block, so the weekly freshness check does not cover it
 - "Bitcoin's mining reset tempts miners. No sign they act on it" has no freshness block, so the weekly freshness check does not cover it
+- "Which currencies do Bitcoin amounts round to?" has no freshness block, so the weekly freshness check does not cover it
 
 ## DOIs on published studies: ok
 
