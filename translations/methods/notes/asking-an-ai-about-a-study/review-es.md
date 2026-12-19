@@ -1,19 +1,21 @@
 # Translation review: /es/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c507cd2bf6a10ba96ba59e48e14c06d986eb5cb8e9b39d62f3f80e3655c8b8af`; 9132 tokens in, 3451 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6b3c6fcc5ef4dd26165fb68ab3d71987a6b0ebdcb39d258de381d0c96c1713c1`; 9467 tokens in, 3545 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description should present fidelity to the study as a constraint to maintain, not as a feature of the answers. The definition of “confirmatorio” should make clear that both the prediction and the decision rules were specified before the test.
+Only after the fixes below. The wording should distinguish output amounts from technical output size, tie the limitation in the sample question to the finding, and avoid implying that the cited study examines rounding only in bitcoin-denominated amounts.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Con respuestas fieles al estudio” presents fidelity as a feature of the answers, whereas “keeping answers true to the study” describes a constraint to maintain. The placement of “una IA” also makes its role explicit only for the explanation, not for the questions, data exploration, or search for discoveries.  
-  Proposed fix: Pídale a una IA que le explique un estudio de Bitcoin como usted prefiera, hágale preguntas, explore con ella los datos del estudio y busque sus propios descubrimientos, cuidando que las respuestas se mantengan fieles al estudio.
-- **F2** (critical, segment 22): In “una predicción y unas reglas de decisión especificadas antes de ejecutar la prueba de confirmación,” “especificadas” can be read as modifying only the decision rules. The timing requirement applies to both the prediction and the rules; whether the test was designed before the data was examined is a separate question.  
-  Proposed fix: <b>Confirmatorio</b> significa contrastado con una predicción según unas reglas de decisión. Tanto la predicción como las reglas se especificaron antes de ejecutar la prueba de confirmación.
+- **F1** (major, segment 17): “Otro tamaño de salida” can be read as the serialized size of an output in bytes rather than its monetary amount, which is what the surrounding economic examples point to.  
+  Proposed fix: Pídale que busque algo que el estudio no puso a prueba, como otro año, otro importe de salida u otra forma de contar.
+- **F2** (major, segment 42): “Salidas grandes” does not make clear that the outputs are large in monetary value. “La limitación que más le afecta” can also be read as the limitation that most affects the person addressed, whereas “for it” refers to the finding.  
+  Proposed fix: "Explica el hallazgo sobre las salidas de gran importe y cuál es la limitación más relevante para ese hallazgo."
+- **F3** (major, segment 47): “El estudio sobre el redondeo en bitcoin” makes “en bitcoin” sound like the denomination in which amounts are round. The English identifies the Bitcoin study about rounding without specifying that denomination.  
+  Proposed fix: <b>Cada hallazgo citado por su número.</b> Busque ese número en la página del estudio (por ejemplo, <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">Hallazgo 1 del estudio sobre importes redondos en los datos de Bitcoin</a>) y compare la redacción.
 
 ## Could not verify
 
-- The rendered study-page button labels are not shown, so their correspondence to the labels in segments 14, 30, and 31 could not be checked.
-- The Python script and the two-sentence example answer referred to in segments 43–45 were not supplied, so the described output and the attribution of the example sentences could not be checked.
+- The cited study itself was not supplied, so the monetary reading of “output size” and “large outputs” is based on the context of the guide rather than checked against the study.
+- The script described in segment 48 and the example answer introduced in segment 49 were not supplied. The command and printed output that were supplied match.
