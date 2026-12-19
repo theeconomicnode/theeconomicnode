@@ -3661,10 +3661,18 @@ def check():
     # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import evidence_words
-    for rel, hit, why in evidence_words.scan(DIST):
+    # Hard failures since December 19, 2026 (founder: standard enforced, not advisory); TEN_STRICT_EVIDENCE=0 downgrades.
+    for rel, hit, why in evidence_words.scan(DIST) + evidence_words.scan_studies(os.path.join(ROOT, 'studies')):
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
-        if os.environ.get('TEN_STRICT_EVIDENCE') == '1': bad.append(msg)
+        if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
+    import standalone_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in standalone_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
+            else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
