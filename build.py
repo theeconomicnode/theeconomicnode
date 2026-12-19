@@ -2546,7 +2546,7 @@ def study_head(entry, sj, files, head_doc=''):
     dataset['measurementTechnique'] = 'Aggregates computed from the public Bitcoin blockchain with our own full node, by a method fixed in advance in a published protocol (see the study\'s methods)'
     dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
-           'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
+           'abstract': reused_abstract(sj), 'description': reused_abstract(sj), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
@@ -2652,9 +2652,15 @@ def search_meta(dest, sj):
         head = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), head)
     open(page_f, 'w', encoding='utf-8').write(head + sep + rest)
 
+def reused_abstract(sj):
+    """The text that stands for a study away from its page (JSON-LD abstract, fallback meta description): the finding
+    sentence, which is written to stand alone and is checked for it, rather than short_answer, which can answer the page's
+    question ("Yes, strongly: ..."). WRITING-STANDARD.md section 3, founder decision December 19, 2026."""
+    return sj.get('finding_sentence') or sj.get('short_answer', '')
+
 def share_tags(head, url, sj, kind):
     """Canonical, description, Open Graph and Twitter tags a study page lacks, filled from study.json."""
-    e = html.escape; img = S['base_url'] + S['og_image']; t = e(sj['title']); d = e(sj.get('short_answer', ''))
+    e = html.escape; img = S['base_url'] + S['og_image']; t = e(sj['title']); d = e(reused_abstract(sj))
     want = [('<link rel="canonical"', f'<link rel="canonical" href="{url}">'),
             ('name="description"', f'<meta name="description" content="{d}">'),
             ('property="og:title"', f'<meta property="og:title" content="{t}">'),
