@@ -15,6 +15,7 @@ FAIL (blocks): a reused text that opens with a pronoun or demonstrative that poi
 title that states a rise, fall or cause as a present-tense general rule ("When blocks come slower, fees rise"), unless
 study.json says "causal_design": true.
 WARN: a finding sentence with no number or period in it (missing scope).
+CHARTS (same file): each chart must carry a finding title, a subtitle, a source line, the subject (Bitcoin) and no cut-off text, and its title must not point at the article ("the bar", "both tests"). Studies dated from Dec 19, 2026 fail; older ones warn until their next version.
 """
 import json, os, re, sys
 
@@ -71,6 +72,62 @@ def check_study(d):
         v = sj.get(f)
         if isinstance(v, str):
             out += check_text(f, v, bool(sj.get('causal_design')))
+    out += check_charts(d)
+    return out
+
+
+CHART_FROM = '2026-12-19'     # studies dated from this day fail; older published studies warn until their next version
+UNDEFINED_TITLE = re.compile(r"\b(?:the bar|the line|the gap|both|these|those|this|that|the same|the former|the latter)\b", re.I)
+
+
+def chart_texts(svg):
+    """(title, subtitle, other visible text lines) of a chart SVG made by tools/ or a study's rebuild code."""
+    import html as _h
+    ts = [_h.unescape(t).strip() for t in re.findall(r'<text[^>]*>([^<]+)</text>', svg)]
+    ts = [t for t in ts if t]
+    return (ts[0] if ts else ''), (ts[1] if len(ts) > 1 else ''), ts
+
+
+def check_chart(svg, name='chart'):
+    """A chart must stand alone: people embed it, copy it and see it in the chart gallery with no article around it
+    (founder, December 19, 2026). Returns [(level, message)]; the caller raises WARN to FAIL for new studies."""
+    out = []
+    title, sub, ts = chart_texts(svg)
+    m = re.search(r'viewBox="0 0 (\d+)', svg)
+    width = int(m.group(1)) if m else 600
+    if not title or not sub:
+        out.append(('FAIL', f'{name}: needs a title that states the finding and a subtitle that says what is measured'))
+    if not any(re.search(r'\bsource\b', t, re.I) for t in ts):
+        out.append(('FAIL', f'{name}: no source line ("Source: The Economic Node.")'))
+    if not re.search(r'bitcoin', ' '.join(ts), re.I):
+        out.append(('FAIL', f'{name}: nothing in the chart says it is about Bitcoin; put the subject in the subtitle or scope line'))
+    if UNDEFINED_TITLE.search(title):
+        out.append(('FAIL', f'{name}: the title "{title}" refers to something only the article explains ("{UNDEFINED_TITLE.search(title).group(0)}"); name the thing'))
+    clipped = [t for t in ts if len(t) * 6.0 > width - 48]
+    if clipped:
+        out.append(('FAIL', f'{name}: this line may be cut off at the chart edge: "{clipped[0][:60]}..."; wrap it'))
+    return out
+
+
+def check_charts(d):
+    """Chart check for one study directory. Studies dated before CHART_FROM only warn."""
+    try:
+        sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))
+    except Exception:
+        return []
+    new = str(sj.get('date') or '') >= CHART_FROM
+    out = []
+    for c in sj.get('charts', []) or []:
+        p = os.path.join(d, 'outputs', c.get('file', ''))
+        if not os.path.exists(p) or not p.endswith('.svg'):
+            continue
+        for lvl, msg in check_chart(open(p, encoding='utf-8').read(), c['file']):
+            out.append((lvl if new else 'WARN', msg))
+        cap = c.get('caption') or ''
+        if cap and OPENER.match(cap):
+            out.append(('FAIL' if new else 'WARN', f'{c["file"]}: caption opens with a word that points outside it'))
+        if not c.get('alt') or not re.search(r'bitcoin', cap + ' ' + c.get('alt', ''), re.I):
+            out.append(('FAIL' if new else 'WARN', f'{c["file"]}: caption or alt text should say the chart is about Bitcoin and what it measures'))
     return out
 
 

@@ -33,7 +33,7 @@ Check that the opening earns the reader's attention: a newcomer should see why t
 
 ## 3. Standalone test (cold reader): every reusable text
 
-Applies to: headline, search title and description, finding sentence, "In 30 seconds" bullets, reader question, register and homepage summary, chart title, caption, alt text, reading-path line, dataset description, email and digest text, **social posts, threads, Shorts, video and podcast titles and descriptions, scripts**, and the English source of translations.
+Applies to: headline, search title and description, finding sentence, "In 30 seconds" bullets, reader question, register and homepage summary, chart (title, subtitle, labels, caption, alt text), reading-path line, dataset description, email and digest text, **social posts, threads, Shorts, video and podcast titles and descriptions, scripts**, and the English source of translations.
 
 Cut the text out of its page. A reader who has never seen the study must be able to say what is discussed, what was measured, what was found, over what period or scope, and how strong the claim is.
 
@@ -45,6 +45,18 @@ Social posts already carry standalone and grade-6 rules (Dec 16-17). They are no
 - Fails: "Across 235 two-week periods since 2009, we found no sign that miners did it together: ..."
 - Passes: "In 235 two-week periods since 2009, we found no sign miners eased the next difficulty reset: blocks did not meaningfully slow and block times were barely pushed."
 - Fails: "When bitcoin blocks come slower, fees rise." Passes: "When bitcoin blocks came slower, fees were higher."
+
+## 3b. Charts stand alone too (founder, December 19, 2026)
+
+People embed, copy and share a chart with no article around it, and the chart gallery and chartbook show it that way. A chart is a reused text and must pass the same cold-reader test. Every chart must carry, inside the image:
+
+- a **title that states the finding** in plain words, naming its subject ("Small bitcoin coins are spent more often than large ones"), never pointing at the article ("Both tests land well short of the bar", "the gap closed");
+- a **subtitle that says what is measured**, in what unit, for which period or sample, and that it is about Bitcoin;
+- every label, legend entry and reference line explained where it appears (what "confirmation", "exploration half" or "the bar" mean, in a few words, or replaced by plain words);
+- a **scope and source line** (period, sample, "Source: The Economic Node") that is fully visible, never cut off;
+- an alt text and a caption that restate the finding on their own.
+
+`tools/standalone_check.py` checks the mechanical parts (finding title and subtitle present, source line present, Bitcoin named, no title that points at the article, no cut-off text, caption and alt text name the subject). Studies dated from Dec 19, 2026 fail on it; published studies warn until their next version. Undefined labels are left to the editorial reviewer, who looks at each chart image on its own, with no page around it, and answers the four questions in section 3 for the chart.
 
 ## 4. Evidence and meaning survive simplification
 

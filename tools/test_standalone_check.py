@@ -33,5 +33,21 @@ class Standalone(unittest.TestCase):
         self.assertTrue(w)
 
 
+class Charts(unittest.TestCase):
+    SVG = ('<svg viewBox="0 0 600 428"><text>%s</text><text>%s</text><text>Periods 16-485. Source: The Economic Node.</text></svg>')
+
+    def test_missing_subject_and_pointing_title_fail(self):
+        f = [m for l, m in sc.check_chart(self.SVG % ('Both tests land well short of the bar', 'Each estimate as a share of the smallest effect'), 'c.svg')]
+        self.assertTrue(any('Bitcoin' in m for m in f)); self.assertTrue(any('refers to' in m for m in f))
+
+    def test_standalone_chart_passes(self):
+        self.assertEqual(sc.check_chart(self.SVG % ('Small bitcoin coins are spent more often than large ones', 'Bitcoin coins spent per year, by coin size, 2014 to 2026'), 'c.svg'), [])
+
+    def test_cut_off_line_fails(self):
+        long = 'x' * 120
+        svg = '<svg viewBox="0 0 600 428"><text>A bitcoin finding</text><text>Bitcoin subtitle</text><text>%s Source</text></svg>' % long
+        self.assertTrue(any('cut off' in m for l, m in sc.check_chart(svg)))
+
+
 if __name__ == '__main__':
     unittest.main()
