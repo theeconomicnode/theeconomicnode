@@ -2,11 +2,9 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.03.
 
-Publication is blocked until the spending-rate measure is explained more clearly. The figures themselves match the study.
+The figures are supported, but the spending rate needs a clearer denominator and group-level explanation.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “Per amount held, their bitcoin was spent: 44 times a year” does not explain the ratio and can suggest that individual coins were spent repeatedly. The study measures bitcoin spent relative to the band's average daily holdings; each coin is spent only once.  
-  Fix: Explain that the bitcoin spent from coins of 100 BTC or more in a year was about 44 times the bitcoin held in those coins on an average day in 2014–19, 74 times in 2020–22 and 17 times in 2023–25. Add: “Every coin is spent only once, and many never move.”
-- **F2** (minor, rule 0, Bluesky, Nostr and X, part 1): The post gives the rates but does not explain why the change matters.  
-  Fix: Add: “A pattern from one period may not hold in the next.”
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the size group on an average day. It also leaves room to mistake the figures for how often individual coins moved.  
+  Fix: Say the figures compare bitcoin spent from the size group in a year with the bitcoin it held on an average day. Add: “This describes the group as a whole; it does not mean each coin moved that many times.”

@@ -1,6 +1,6 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "91a86e94fb9dd93a2040c8088b7cdce2f71b54d84f7bf0150ad7e273a9fe0017",
+ "post_sha256": "e8560051c02f03c678ffb38683e0a1eb5c7df527b9e1e6d10ffe3e2299d926a7",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,40 +8,32 @@
  "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0223,
+ "cost_usd": 0.0211,
  "usage": {
-  "prompt_tokens": 24206,
-  "completion_tokens": 4073,
-  "total_tokens": 28279,
+  "prompt_tokens": 24173,
+  "completion_tokens": 3624,
+  "total_tokens": 27797,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3509,
+   "reasoning_tokens": 3363,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication: distinguish the share of bitcoin spent from the amount spent.",
+ "verdict": "No publication-blocking issues. The explanation of why an older mix matters could be clearer.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Older coins mean less spending each year” omits the denominator. The study's comparison concerns the share of existing coins' value spent, not necessarily the total amount of bitcoin spent each year.",
-   "fix": "Say: “An older mix of coins can lower the share of their bitcoin spent each year, even if coins of each age are spent as often as before.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "The post focuses on coins getting older but does not explain that a coin's age is not how long anyone held bitcoin. “Own-wallet moves count” does not say that such a move resets the coin's age.",
-   "fix": "Add: “A coin moved between one owner's wallets starts again at age zero; its age is not how long anyone held bitcoin.”"
+   "problem": "“An older mix of coins can lower the share” does not explain that older coins are spent less often.",
+   "fix": "Add: “Older coins are spent less.”"
   }
  ],
  "could_not_verify": [],

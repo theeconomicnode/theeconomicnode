@@ -1,6 +1,6 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
- "post_sha256": "8e3a002616433360e507fb84e6775630d384018d830aeab92daa0094922076fe",
+ "post_sha256": "373bed9087b8b696c429a35960a0e150cc8d464ccd103ece76f1a64f7f03007c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,34 +8,25 @@
  "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0223,
+ "cost_usd": 0.0211,
  "usage": {
-  "prompt_tokens": 24206,
-  "completion_tokens": 4073,
-  "total_tokens": 28279,
+  "prompt_tokens": 24173,
+  "completion_tokens": 3624,
+  "total_tokens": 27797,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4230,
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3509,
+   "reasoning_tokens": 3363,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication: the explanation omits the denominator of the spending rate.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "The post says the “yearly rate of spending fell” and explains that it counts “how much bitcoin” was spent, but does not say the rate is measured against the value of the coins at the start. Readers could take this as a fall in the amount spent rather than in the share spent.",
-   "fix": "Say that the share of bitcoin in existing coins spent during each three-month period, turned into a yearly rate, fell."
-  }
- ],
+ "verdict": "No issues found.",
+ "findings": [],
  "could_not_verify": [],
  "responses": {}
 }

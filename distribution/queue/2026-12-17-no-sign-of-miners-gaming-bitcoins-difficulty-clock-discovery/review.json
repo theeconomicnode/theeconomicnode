@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "e86754a9119a4128268bfde536b5a7a0f9de29fdd3b3aa06c89d343b40096b83",
+ "post_sha256": "27ff6fde0f8ee5529a55ae9e1c307e79cb2cfbfebd91194376cbde39bdd3bf85",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,40 +8,40 @@
  "source_sha256": "85056e2e785c5164d74ee3f710bc109c8cac376c1e31e4f68568740b406cc1fe",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0364,
+ "cost_usd": 0.0339,
  "usage": {
-  "prompt_tokens": 17250,
-  "completion_tokens": 3823,
-  "total_tokens": 21073,
+  "prompt_tokens": 17244,
+  "completion_tokens": 3330,
+  "total_tokens": 20574,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3454,
+   "reasoning_tokens": 3038,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post needs a correction before publication. Its wording implies that recorded times were deliberately changed, which the study did not establish.",
+ "verdict": "The post needs a plain-language explanation of the statistical comparison before publication. The 74-second result also needs context.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Recorded times were barely pushed” implies actual clock-pushing and does not identify the period’s final recorded time as the measure. The study’s small shift is a proxy, not a measured clock change, and its cause is unknown.",
-   "fix": "Replace the phrase with: “the period’s final recorded time was, on average, 74 seconds later than our estimate of where it would otherwise have been. That small shift has no known cause.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The trend of the days before them” uses a statistical term without explaining what was compared.",
+   "fix": "Say: “Blocks on the last day came on average 1.6% slower than the pattern of block times in the five days before it would predict, compared with the same measure in the middle of the period.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Compared with the same measure taken in the middle of the period” makes the comparison difficult to follow.",
-   "fix": "Say: “The last day took 1.6% longer than expected from the previous five days, after subtracting the equivalent difference in the middle of the period.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The last recorded time was on average only 74 seconds later than estimated” does not identify the block or give the benchmark that makes the shift small.",
+   "fix": "Say: “The time written in each period’s last block was, on average, 74 seconds later than estimated, below the 600 seconds we set in advance as meaningful.”"
   }
  ],
  "could_not_verify": [],

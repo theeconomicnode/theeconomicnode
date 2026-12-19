@@ -1,6 +1,6 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
- "post_sha256": "828dea0b90ee144188a2b700a6674927d06f81c6fcd5b454dc976f8dcb1f222a",
+ "post_sha256": "89efdcfa649bf771ac232c0fe61c9f1ec61fb068e1d060fda2e8c0f1f5570034",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,40 +8,32 @@
  "source_sha256": "08a8a53ace1efb7ba3a0c5ec330244cdd5e11a9df57237bfbbe5ca49cfb3d8d1",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0338,
+ "cost_usd": 0.0315,
  "usage": {
   "prompt_tokens": 22530,
-  "completion_tokens": 2250,
-  "total_tokens": 24780,
+  "completion_tokens": 1787,
+  "total_tokens": 24317,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1886,
+   "reasoning_tokens": 1536,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked until the spending-rate measure is explained more clearly. The figures themselves match the study.",
+ "verdict": "The figures are supported, but the spending rate needs a clearer denominator and group-level explanation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Per amount held, their bitcoin was spent: 44 times a year” does not explain the ratio and can suggest that individual coins were spent repeatedly. The study measures bitcoin spent relative to the band's average daily holdings; each coin is spent only once.",
-   "fix": "Explain that the bitcoin spent from coins of 100 BTC or more in a year was about 44 times the bitcoin held in those coins on an average day in 2014–19, 74 times in 2020–22 and 17 times in 2023–25. Add: “Every coin is spent only once, and many never move.”"
-  },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post gives the rates but does not explain why the change matters.",
-   "fix": "Add: “A pattern from one period may not hold in the next.”"
+   "problem": "“Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the size group on an average day. It also leaves room to mistake the figures for how often individual coins moved.",
+   "fix": "Say the figures compare bitcoin spent from the size group in a year with the bitcoin it held on an average day. Add: “This describes the group as a whole; it does not mean each coin moved that many times.”"
   }
  ],
  "could_not_verify": [],
