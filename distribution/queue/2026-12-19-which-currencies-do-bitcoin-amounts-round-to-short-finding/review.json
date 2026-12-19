@@ -1,0 +1,44 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
+ "post_sha256": "73453dfb7c0f95fa15d817aa1a70e76f6e507cd02988c8d201495765b75c7cbd",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0205,
+ "usage": {
+  "prompt_tokens": 22291,
+  "completion_tokens": 3755,
+  "total_tokens": 26046,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3191,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The research claims are supported. The description repeats its explanation of the chance estimate.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "The explanation that amounts “3% to 5% from the round number” estimate chance appears twice.",
+   "fix": "Remove the second parenthetical explanation, keeping the first."
+  }
+ ],
+ "could_not_verify": [
+  "The video’s duration, narration, subtitles, voice model and human approval are not established by the supplied study.",
+  "The video itself is not supplied, so its chart’s displayed source, units, date range and caption cannot be checked."
+ ],
+ "responses": {}
+}

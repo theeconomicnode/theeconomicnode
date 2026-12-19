@@ -61,10 +61,19 @@ class ReadingPaths(unittest.TestCase):
         self.d = repo([path([{'study': 'a', 'why': 'It counts coins.'}])], {'a': self.sj})
         reg = {'studies': [{'slug': 'a', 'title': 'A study', 'published': True}]}
         page = RP.body({'research_themes': {'questions': THEMES, 'short': {THEMES[0]: 'Money'}}}, self.d, reg, [])
-        self.assertIn('data-g="0">Money <b>', page); self.assertIn(f'id="g0-h">{THEMES[0]}</h2>', page)
+        self.assertIn(f'data-g="0" data-id="money" title="{THEMES[0]}">Money <b>', page); self.assertIn(f'id="g0-h">{THEMES[0]}</h2>', page)
         self.assertEqual(RP.check_short({'questions': THEMES, 'short': {'_note': 'x', THEMES[0]: 'Money'}}), [])
         self.assertTrue(RP.check_short({'questions': THEMES, 'short': {'Other': 'Money'}}))
         self.assertTrue(RP.check_short({'questions': THEMES, 'short': {THEMES[0]: 'A name far too long for a phone chip'}}))
+
+    def test_repeated_study_is_compact(self):
+        p1 = path([{'study': 'a', 'why': 'It counts coins.'}])
+        p2 = dict(path([{'study': 'a', 'why': 'It looks at fees.'}]), id='q', question='Are fees fair?')
+        self.d = repo([p1, p2], {'a': self.sj})
+        reg = {'studies': [{'slug': 'a', 'title': 'A study', 'published': True}]}
+        page = RP.body({'research_themes': {'questions': THEMES}}, self.d, reg, [])
+        self.assertEqual(page.count('It found X.'), 1); self.assertEqual(page.count('Not Y.'), 1)
+        self.assertIn('It looks at fees.', page); self.assertIn('summarized under <a href="#p">Is bitcoin money?</a>', page)
 
     def test_path_without_published_study_is_left_out(self):
         self.d = repo([path([{'study': 'b', 'why': 'It asks about prices.'}])], {})

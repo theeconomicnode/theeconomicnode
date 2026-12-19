@@ -25,8 +25,9 @@ PLAIN_RE = getattr(pw, 'PAGE_TOP_RE', pw.PLAIN_TOP_RE)
 
 # Founder, Dec 16, 2026: every post stands on its own. A post (or a thread's first part) never opens by answering a
 # question the reader can't see ("Yes, strongly: ...", "Small coins, yes: ...", "Partly: ..."), the page's short answer.
-ANSWER_OPENER = re.compile(r"^\s*(?:(?:yes|no|partly|mostly|not really|not clearly|somewhat|largely|only partly)\b[^.?!\n]{0,25}?[,:;.]"
-                           r"|[^.?!\n]{0,40}?,\s*(?:yes|no)\s*[:;,])", re.I)
+# One rule for posts and a study's reused texts: tools/standalone_check.py ANSWER_OPENER.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from standalone_check import ANSWER_OPENER
 
 
 def check_standalone(post):
@@ -49,7 +50,9 @@ def check_standalone(post):
 STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
 # Clear back-references fail: a connector, or a pronoun standing for something said earlier. "This/that/these/those
 # <noun>" only warns, since "This study counted..." can name its subject.
-BACK_OPENER = re.compile(r"^\s*(?:yet|but|so|and|also|even so|then|still|we'd|which|it|it's|its|they|"
+# "So far ...", "Then-record ..." and a part that opens with its own question ("Which currencies ...? Mostly ...") name
+# their subject, so they pass.
+BACK_OPENER = re.compile(r"^\s*(?:yet|but|so(?!\s+far\b)|and|also|even so|then(?!-)|still|we'd|which(?![^.!?\n]*\?)|it|it's|its|they|"
                          r"(?:this|that|these|those)(?:'s|\s+(?:is|are|was|were|means|shows|estimate|figure|number|share)))\b", re.I)
 SOFT_OPENER = re.compile(r"^\s*(?:this|that|these|those)\b", re.I)
 DEFAULT_MAX_PARTS = 3
@@ -120,6 +123,9 @@ def check_parts_standalone(post):
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
 GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
+# A guide that warns on nearly every post is not read (Dec 19 audit: 20 of 23 posts). Warn only when a post is well above
+# the guide, and count each list line as its own sentence (a three-line list is not one 30-word sentence).
+GRADE_WARN_MARGIN = 2.0
 
 
 def _syllables(w):
@@ -132,7 +138,7 @@ def _syllables(w):
 
 def reading_grade(text):
     text = re.sub(r'https?://\S+|#\w+', '', text)
-    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}', text) if re.search(r'[A-Za-z]', s)]
+    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}|\n(?=\s*[•-])|(?<=:)\n', text) if re.search(r'[A-Za-z]', s)]
     words = re.findall(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.%]*", text)
     if not words:
         return 0.0
@@ -149,8 +155,8 @@ def warn_grade(post):
         return []
     pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
     g = reading_grade(text)
-    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
-            'words help'] if g > GRADE_GUIDE else []
+    return [f'reading grade {g:.1f} ({pl}) is well above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
+            'words help'] if g > GRADE_GUIDE + GRADE_WARN_MARGIN else []
 
 
 def check_plain(post):
@@ -160,7 +166,7 @@ def check_plain(post):
     out, seen = [], set()
     for platform in post.platforms:
         for part in post.parts(platform):
-            text = part.get('text', '')
+            text = re.sub(r'https?://\S+', '', part.get('text', ''))   # a study's link may hold a term (confirmation-bunching) the reader never sees as text
             for m in PLAIN_RE.finditer(text):
                 term = m.group(0).lower()
                 if text[m.end():m.end() + 2] == ' (' or term in seen:
@@ -211,6 +217,35 @@ def warn_repeat_chart(posts, all_posts):
     return W
 
 
+def check_manifests(queue=None):
+    """(errors, notes) for each launch's package manifest (package.py MANIFEST; founder, Dec 19, 2026, release-process
+    audit item 7). A malformed manifest, or a skipped asset without its reason, is an error. A missing asset is listed
+    on every run until a follow-up completes it or the owner records it as skipped with the reason."""
+    import tomllib
+    queue = queue or q.QUEUE
+    E, N = [], []
+    for name in sorted(os.listdir(queue)) if os.path.isdir(queue) else []:
+        path = os.path.join(queue, name, 'package.toml')
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, 'rb') as f:
+                m = tomllib.load(f)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'{name}/package.toml: not valid TOML: {e}')
+            continue
+        for a in m.get('asset', []):
+            st, note, an = a.get('status'), str(a.get('note', '')).strip(), a.get('name', '?')
+            if st not in ('completed', 'skipped', 'missing'):
+                E.append(f'{name}/package.toml: {an}: status must be completed, skipped or missing')
+            elif st == 'skipped' and not note:
+                E.append(f'{name}/package.toml: {an} is skipped without a reason; say why in note')
+            elif st == 'missing':
+                N.append(f'{m.get("slug", name)}: {an} is MISSING ({note or "no note"}); complete it in a follow-up pull '
+                         'request, or record it as skipped with the reason')
+    return E, N
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -253,7 +288,10 @@ def main(argv):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
     import retract
-    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
+    mE, mN = check_manifests()
+    for n in mN:
+        print(f'PACKAGE {n}')
+    for e in mE + q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')

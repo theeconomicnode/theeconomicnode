@@ -31,7 +31,7 @@ def key_card(slug):
         st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
     except (OSError, ValueError):
         return None
-    files = [(st.get('key_chart') or {}).get('file')] + [c.get('file') for c in st.get('charts', [])]
+    files = [(st.get('key_chart') or {}).get('file')] + [c.get('file') for c in st.get('charts', []) if not c.get('page_only')]
     for f in files:
         if f:
             p = os.path.join(sd, 'cards', os.path.splitext(os.path.basename(f))[0] + '.png')

@@ -9,6 +9,24 @@ import datetime as dt, json, os, re, struct, sys, tomllib, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
 SITE = 'https://theeconomicnode.com'
+# Founder rules set posting times in New York time: launches in the 9 to 10 AM release window, the daily post at 4 PM
+# (Dec 18, 2026). Times are computed in America/New_York and written in UTC, so they stay right across daylight saving
+# (release-process audit item 4, founder, Dec 19, 2026: fixed UTC times would drift an hour late from March 14, 2027).
+from zoneinfo import ZoneInfo
+NY = ZoneInfo('America/New_York')
+LAUNCH_TIME = dt.time(9, 45)        # the launch thread, inside the 9-10 AM release window
+VIDEO_TIME = dt.time(10, 0)         # videos and Shorts on later days
+DAILY_POST_TIME = dt.time(16, 0)    # the one supporting post a day (discovery, bank, fills), 4 PM New York
+
+
+def ny(day, t):
+    """A New York wall-clock time on `day`, as an aware UTC datetime."""
+    return dt.datetime.combine(day, t, NY).astimezone(dt.timezone.utc)
+
+
+def ny_stamp(day, t):
+    """The same, as the TOML value a post's `scheduled` field takes (e.g. 2027-03-15T13:45:00Z)."""
+    return ny(day, t).strftime('%Y-%m-%dT%H:%M:00Z')
 PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
 # The closing line of every generated video description (founder decision, December 10, 2026: the promise line beside
 # the Charter tagline; conversion path: a link to subscribe). Voice rules: distribution/VOICE.md.
