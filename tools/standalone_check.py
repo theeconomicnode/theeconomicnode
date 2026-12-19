@@ -77,15 +77,20 @@ def check_study(d):
 
 
 CHART_FROM = '2026-12-19'     # studies dated from this day fail; older published studies warn until their next version
-UNDEFINED_TITLE = re.compile(r"\b(?:the bar|the line|the gap|both|these|those|this|that|the same|the former|the latter)\b", re.I)
+UNDEFINED_TITLE = re.compile(r"^(?:both|these|those|this|that|the same)\b|\b(?:the bar|the line|the gap|the former|the latter)\b", re.I)
 
 
 def chart_texts(svg):
     """(title, subtitle, other visible text lines) of a chart SVG made by tools/ or a study's rebuild code."""
     import html as _h
-    ts = [_h.unescape(t).strip() for t in re.findall(r'<text[^>]*>([^<]+)</text>', svg)]
-    ts = [t for t in ts if t]
-    return (ts[0] if ts else ''), (ts[1] if len(ts) > 1 else ''), ts
+    els = [(m.group(1), _h.unescape(m.group(2)).strip()) for m in re.finditer(r'<text([^>]*)>([^<]+)</text>', svg)]
+    els = [(a, t) for a, t in els if t]
+    ts = [t for a, t in els]
+    # A wrapped title or subtitle is several elements in a row at the same size (22 and 14 px).
+    title = ' '.join(t for a, t in els[:4] if 'font-size="22"' in a) or (ts[0] if ts else '')
+    rest = [t for a, t in els if 'font-size="22"' not in a]
+    sub = ' '.join(t for a, t in els[:8] if re.search(r'font-size="1[46]"', a) and 'text-anchor' not in a)[:400]
+    return title, sub, ts
 
 
 def check_chart(svg, name='chart'):

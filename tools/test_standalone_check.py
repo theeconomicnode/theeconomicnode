@@ -34,7 +34,7 @@ class Standalone(unittest.TestCase):
 
 
 class Charts(unittest.TestCase):
-    SVG = ('<svg viewBox="0 0 600 428"><text>%s</text><text>%s</text><text>Periods 16-485. Source: The Economic Node.</text></svg>')
+    SVG = ('<svg viewBox="0 0 600 428"><text font-size="22">%s</text><text font-size="14">%s</text><text font-size="13">Periods 16-485. Source: The Economic Node.</text></svg>')
 
     def test_missing_subject_and_pointing_title_fail(self):
         f = [m for l, m in sc.check_chart(self.SVG % ('Both tests land well short of the bar', 'Each estimate as a share of the smallest effect'), 'c.svg')]
@@ -45,7 +45,7 @@ class Charts(unittest.TestCase):
 
     def test_cut_off_line_fails(self):
         long = 'x' * 120
-        svg = '<svg viewBox="0 0 600 428"><text>A bitcoin finding</text><text>Bitcoin subtitle</text><text>%s Source</text></svg>' % long
+        svg = '<svg viewBox="0 0 600 428"><text font-size="22">A bitcoin finding</text><text font-size="14">Bitcoin subtitle</text><text font-size="13">%s Source</text></svg>' % long
         self.assertTrue(any('cut off' in m for l, m in sc.check_chart(svg)))
 
 
