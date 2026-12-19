@@ -18,7 +18,7 @@ prepare and check build the site first (python3 build.py), because segments are 
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
 translations/GLOSSARY.md, then run check. The outside review runs in CI on the pull request (tools/translate/review.py).
 """
-import argparse, os, subprocess, sys
+import argparse, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -35,7 +35,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('prepare'); p.add_argument('path'); p.add_argument('--lang', nargs='+', default=list(T.LANGS))
+    p.add_argument('--force', action='store_true', help='prepare a new page that is not settled yet (translate.py settle)')
     sub.add_parser('todo')
+    st = sub.add_parser('settle', help='record that a published page has settled (cold read done, nothing pending)')
+    st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
     a = ap.parse_args()
@@ -43,11 +46,18 @@ def main():
         return impact(a.base)
     if a.cmd == 'prepare':
         path = '/' + a.path.strip('/') + '/'
+        if T.needs_settling(path) and not a.force:
+            sys.exit(f'{path} has not settled yet: do the post-release cold read, then translate.py settle {path} --note "..." '
+                     '(translations/README.md, "When a page is first translated")')
         build(); doc = english(path)
+        fp = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
+        full = open(fp, encoding='utf-8').read() if path != T.HOME and os.path.isfile(fp) else None
         for lang in a.lang:
-            f, todo = T.prepare(path, doc, lang)
+            f, todo = T.prepare(path, doc, lang, full)
             print(f'{os.path.relpath(f, T.ROOT)}: {todo} segment(s) to translate')
         return
+    if a.cmd == 'settle':
+        return settle('/' + a.path.strip('/') + '/', a.note)
     if a.cmd == 'todo':
         n = 0
         sys.path.insert(0, T.ROOT); import build as B
@@ -59,6 +69,9 @@ def main():
             doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
             if doc is None: continue
             states = {lang: T.status(path, doc, lang)[0] for lang in T.LANGS}
+            if T.needs_settling(path):
+                print(f'WAIT {path}: not settled yet (after the post-release cold read: translate.py settle {path} --note "...")')
+                continue
             # a language added after this page was translated (founder, Dec 16, 2026: five more languages): its missing
             # translations are backfill, paced so the review key's spend limit is never hit (translations/README.md)
             late = [l for l, st in states.items() if st == 'missing'] if any(st != 'missing' for st in states.values()) else []
@@ -96,6 +109,21 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+def settle(path, note):
+    """Checks what a tool can check before a page's first translation (published; for a study, its reusable texts pass
+    the writing standard's standalone check) and records the page in translations/settled.json. The cold read and the
+    "no substantive change pending" check (no open pull request changes the page's study folder) are the agent's, and
+    the note says how they were done."""
+    build(); english(path)
+    m = re.match(r'/research/([^/]+)/$', path)
+    if m and os.path.isdir(os.path.join(T.ROOT, 'studies', m.group(1))):
+        sys.path.insert(0, os.path.join(T.ROOT, 'tools')); import standalone_check as S
+        errs = [msg for level, msg in S.check_study(os.path.join(T.ROOT, 'studies', m.group(1))) if level == 'FAIL']
+        if errs:
+            sys.exit(f'{path}: reusable text fails the writing standard; fix it first (not settled):\n  ' + '\n  '.join(errs))
+    T.record_settled(path, note.strip())
+    print(f'{path} settled; `todo` lists it from now on.')
 
 ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
 
