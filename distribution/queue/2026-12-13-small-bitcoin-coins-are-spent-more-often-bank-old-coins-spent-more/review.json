@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more",
+ "post_sha256": "1486917004551535cc0961bc1b4be7c1405d56c8620b9c80fc4895665ce71293",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-18",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0223,
+ "usage": {
+  "prompt_tokens": 24223,
+  "completion_tokens": 4086,
+  "total_tokens": 28309,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4428,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3056,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication. The opening blurs a value-based result into a claim about coins, and the post omits the measured population and the meaning of “coin.”",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Old bitcoin coins” uses the study’s special meaning of “coin” without explaining it. “Spent” includes moves between one owner’s wallets, not just payments.",
+   "fix": "Explain that coins are separate pieces of bitcoin and that moves between one owner’s own wallets count as spending."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Old bitcoin coins are spent far more than they used to be” suggests a finding about how often old coins are spent generally. The figures that follow measure the share of bitcoin value spent from coins four to eight years old.",
+   "fix": "Lead with: “Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Coins four to eight years old” presents the figures as applying to all such coins. The measure covers coins of 1,000 sats or more existing at each three-month period’s start.",
+   "fix": "Specify coins of 1,000 sats or more existing at the start of each three-month period."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 9,
+   "where": "x, part 1 image alt",
+   "problem": "The X version carries image alt text, indicating a chart, although X posts are text only by house rule.",
+   "fix": "Remove the image from the X version and retain the finding in text."
+  }
+ ],
+ "could_not_verify": [
+  "The chart itself was not supplied, so its visible source, units, date range and caption cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
