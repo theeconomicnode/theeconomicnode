@@ -165,6 +165,8 @@ def main(out):
     sys.path.insert(0, HERE)
     import v1charts
     v1charts.main(out)
+    import standalone   # the charts say what they show inside the image (December 19, 2026)
+    standalone.apply(out)
 
 
 if __name__ == '__main__':
