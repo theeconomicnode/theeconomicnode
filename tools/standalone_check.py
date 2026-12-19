@@ -83,19 +83,25 @@ UNDEFINED_TITLE = re.compile(r"^(?:both|these|those|this|that|the same)\b|\b(?:t
 def chart_texts(svg):
     """(title, subtitle, other visible text lines) of a chart SVG made by tools/ or a study's rebuild code."""
     import html as _h
-    els = [(m.group(1), _h.unescape(m.group(2)).strip()) for m in re.finditer(r'<text([^>]*)>([^<]+)</text>', svg)]
-    els = [(a, t) for a, t in els if t]
-    ts = [t for a, t in els]
-    # A wrapped title or subtitle is several elements in a row at the same size (22 px, then 14 to 16 px). The
+    # A <text> may hold its wrapped lines as <tspan>s (charts from the December 18 chart code on): read it as one
+    # text for the title and subtitle, and as separate lines for the cut-off check.
+    els, ts = [], []
+    for m in re.finditer(r'<text([^>]*)>(.*?)</text>', svg, re.S):
+        lines = [_h.unescape(x).strip() for x in re.split(r'<tspan[^>]*>|</tspan>', m.group(2))]
+        lines = [x for x in lines if x and '<' not in x]
+        if lines:
+            els.append((m.group(1), ' '.join(lines))); ts += lines
+    # A wrapped title or subtitle is several elements in a row at the same size (20 or 22 px, then 13 to 16 px). The
     # subtitle is only the run directly under the title: legend and row labels of the same size are the plot.
-    title = ' '.join(t for a, t in els[:4] if 'font-size="22"' in a) or (ts[0] if ts else '')
-    rest = [(a, t) for a, t in els if 'font-size="22"' not in a]
+    big = lambda a: re.search(r'font-size="2[02]"', a)
+    title = ' '.join(t for a, t in els[:4] if big(a)) or (ts[0] if ts else '')
+    rest = [(a, t) for a, t in els if not big(a)]
     size = lambda a: (re.search(r'font-size="(\d+)"', a) or [None, ''])[1]
     yof = lambda a: float((re.search(r'\by="([\d.]+)"', a) or [None, '0'])[1])
     xof = lambda a: (re.search(r'\bx="([\d.]+)"', a) or [None, ''])[1]
     run = []
     for a, t in rest[:8]:
-        if size(a) not in ('14', '15', '16') or 'text-anchor' in a: break
+        if size(a) not in ('13', '14', '15', '16') or 'text-anchor' in a: break
         if run and (size(a) != size(run[0][0]) or xof(a) != xof(run[0][0]) or not 0 < yof(a) - yof(run[-1][0]) <= 24): break
         run.append((a, t))
     sub = ' '.join(t for a, t in run)[:400]
