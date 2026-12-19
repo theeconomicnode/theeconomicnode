@@ -1,104 +1,48 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "id",
- "translation_sha256": "7291c5bb5a3cb3b0d6d6225c29006a9e7999a94cd7149b6a137e0cd9a9f07fb5",
+ "translation_sha256": "9217505c15f28aa2e07c026f976dff086922a0786dd58feae2d96e5e6dd49cdf",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 41474,
- "tokens_in": 9941,
- "tokens_out": 6241,
- "cost_usd": 0.0411,
+ "bytes_sent": 41617,
+ "tokens_in": 9968,
+ "tokens_out": 4131,
+ "cost_usd": 0.0306,
  "usage": {
-  "prompt_tokens": 9941,
-  "completion_tokens": 6241,
-  "total_tokens": 16182,
+  "prompt_tokens": 9968,
+  "completion_tokens": 4131,
+  "total_tokens": 14099,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4985,
+   "reasoning_tokens": 3856,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the scope of the description, make clear which records and measurements the methods use, and preserve the limits on what the evidence can establish.",
+ "verdict": "Only after the fixes below. The description broadens the stated scope of the method, and one passage can be read as referring to the size of the blockchain rather than to a measure derived from it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“catatan Bitcoin” omits that the record is public, and “ke klaim on-chain” does not make explicit that the map applies to any on-chain claim.",
-   "fix": "Peta empat bagian: apa yang dapat dan tidak dapat dijawab berdasarkan catatan publik Bitcoin, cara kami menggunakannya sebelum merancang studi, dan cara menerapkannya pada klaim on-chain apa pun."
+   "problem": "“penerapannya pada klaim apa pun” omits “on-chain” and makes the description say the method applies to any claim, not any on-chain claim.",
+   "fix": "cara menerapkannya pada klaim on-chain apa pun"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 9,
-   "problem": "“transaksi berikutnya” can mean the immediately following transaction. The English says outputs can be spent by later transactions, not necessarily the next one.",
-   "fix": "Replace “dapat dibelanjakan oleh transaksi berikutnya” with “dapat dibelanjakan oleh transaksi yang terjadi kemudian”."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 13,
-   "problem": "The first standalone use of “chain” is in a category heading. It is not defined as shorthand for the “blockchain” introduced in segment 9, so readers can mistake it for a different record. The same terminology issue recurs in segments 15, 16, 18, 19, 20, 25, 26, 28, 29, 31, 33, 35, 36, 43, 46, 47 and 48.",
-   "fix": "<b>1. Sama sekali tidak ada di blockchain</b>. In the other listed segments, replace standalone “chain” or “Chain” with “blockchain” or “Blockchain”, respectively. Leave “on-chain” unchanged."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“perusahaan swasta” means private-sector companies, which can include publicly traded companies. The English limitation concerns privately held companies, in contrast to the public company in the preceding sentence.",
-   "fix": "Replace “atau perusahaan swasta” with “atau perusahaan tertutup”."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“dipilah menurut usia dan jumlah” can mean sorting by age and the number of coins, rather than by age and the amount of bitcoin in each coin. “terlalu bervariasi” also leaves unclear that the problem is noise in the difference estimated from the two separate samples.",
-   "fix": "Namun sampel tidak cukup untuk menyusun ulang seluruh persediaan koin pada suatu tanggal di masa lalu dan memilahnya menurut usia serta besarnya jumlah bitcoin pada setiap koin, karena koin yang tercipta dan koin yang dibelanjakan diambil sampelnya secara terpisah, sehingga selisih yang diperkirakan dari kedua sampel itu terlalu dipengaruhi variasi pengambilan sampel untuk diandalkan."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 33,
-   "problem": "In “uji kebulatan jumlah bitcoin yang disesuaikan dengan besar jumlahnya”, the relative clause can attach to the bitcoin amounts, suggesting that the amounts are adjusted. The English says the test itself scales with the size of the amount.",
-   "fix": "Replace the phrase with “pengujian apakah jumlah bitcoin tergolong bulat, dengan skala pengujian yang mengikuti besarnya jumlah tersebut”."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "The unqualified “harga per jam, atau per blok, bisa” reads as saying that finer-grained prices can separate the two effects. The English “could” presents full separation as a possibility, not an established capability.",
-   "fix": "Dengan harga harian, keduanya tidak dapat dipisahkan sepenuhnya; data harga per jam atau per blok mungkin cukup untuk memisahkan keduanya sepenuhnya."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "“pengukuran yang lebih baik seperti apa yang dapat menjawab pertanyaan itu” says what measurement could answer the question, but loses the force of “would settle it”: the measurement would resolve the uncertainty.",
-   "fix": "Replace the phrase with “perbaikan pengukuran apa yang akan memberikan jawaban yang meyakinkan atas pertanyaan itu”."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“menjalankan ukuran tersebut pada data sintetis” reads as running a quantity or metric value on the data. The example is about applying the measurement procedure to data for which the true answer is already known.",
-   "fix": "Replace “dengan menjalankan ukuran tersebut pada data sintetis yang jawaban sebenarnya diketahui” with “dengan menerapkan metode pengukuran itu pada data sintetis yang jawaban sebenarnya sudah diketahui”."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 46,
-   "problem": "“(teramati)” labels the spending as observed. The English “(observable)” classifies it as something that can be observed, in contrast to selling and ownership duration.",
-   "fix": "Replace “(teramati)” with “(dapat diamati)”."
+   "segment": 28,
+   "problem": "“suatu ukuran chain” can be read as the size of the blockchain. “A chain measure” means a measure derived from blockchain data.",
+   "fix": "Sebagian batasan ini mudah terlewat karena suatu pengukuran berdasarkan data blockchain tampak dapat menjawab pertanyaan terkait."
   }
  ],
  "could_not_verify": [],

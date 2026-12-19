@@ -1,71 +1,80 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "tr",
- "translation_sha256": "2c9fae8afed8590fe6ba853b2ec77583a799fd6d97d5998279c4eaf457ede421",
+ "translation_sha256": "c40c0a8cb23377df791a3979a7ec5b65aac3797a5728677e69d3b34af530ccee",
  "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 41555,
- "tokens_in": 10311,
- "tokens_out": 4004,
- "cost_usd": 0.0303,
+ "bytes_sent": 41589,
+ "tokens_in": 10316,
+ "tokens_out": 6274,
+ "cost_usd": 0.0417,
  "usage": {
-  "prompt_tokens": 10311,
-  "completion_tokens": 4004,
-  "total_tokens": 14315,
+  "prompt_tokens": 10316,
+  "completion_tokens": 6274,
+  "total_tokens": 16590,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3330,
+   "reasoning_tokens": 5317,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the scope of the public record in the description and clarify how questions are classified, which data the studies use, and why fee bidding requires outside data.",
+ "verdict": "Only after the fixes below. The translation needs to preserve when the framework is used, identify which studies performed the analyses, and state the measurement and evidence limits as precisely as the English does.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Bitcoin kaydının” omits that the record is public. “Zincir üstü iddialara uygulanışı” also loses the promise to explain how the reader can apply the framework to any on-chain claim.",
-   "fix": "Bitcoin'in herkese açık kaydının hangi soruları yanıtlayabildiğini ve hangilerini yanıtlayamadığını gösteren dört kategorili bir çerçeve. Bu çerçeveyi bir çalışma tasarlamadan önce nasıl kullandığımızı ve zincir üstü herhangi bir iddiaya nasıl uygulayabileceğinizi açıklıyoruz."
+   "problem": "“Neyi yanıtlayıp yanıtlayamadığının” reads like a question of whether the record can answer something, rather than a map of which questions it can and cannot answer. “Çalışma öncesi” also loses the specific timing: before the study is designed.",
+   "fix": "Bitcoin'in herkese açık kaydının hangi soruları yanıtlayabildiğini ve hangilerini yanıtlayamadığını dört kategoride gösteren bir çerçeve. Bu çerçeveyi bir çalışmayı tasarlamadan önce nasıl kullandığımızı ve sizin de herhangi bir zincir üstü iddiaya nasıl uygulayabileceğinizi açıklıyoruz."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Dört sınır türünden birine göre sınıflandırırız” makes one of the types sound like the criterion used for classification. The English says the question is assigned to one of the four types.",
-   "fix": "Bir çalışma tasarlamadan önce, çalışmanın sorusunu dört sınır türünden birine yerleştiririz; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz."
+   "segment": 33,
+   "problem": "“Bu çalışma %1'lik bir örneklemle keşif yaptı” can attribute the sampling and chain reconstruction to the current methods note. “That study” refers back to the study on how often small coins are spent.",
+   "fix": "Daha önce anılan çalışma %1'lik bir örneklem üzerinde keşif yaptı"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 33,
-   "problem": "“Çalışmanın ayıklanmış verisinde” suggests that the data was cleaned or filtered. The limitation is that the required data is not in the extract used for the study, regardless of how that extract was prepared.",
-   "fix": "Replace “çalışmanın ayıklanmış verisinde bulunmayan veriye” with “çalışma için çıkarılan veri kümesinde yer almayan verilere”."
+   "segment": 36,
+   "problem": "“Bu çalışma” at the start of this section can make the methods note sound like the study that valued the outputs and ran the calm-day check. “That study” refers to the pricing study cited in the preceding section.",
+   "fix": "Bir önceki bölümde son anılan çalışma, tutarların dolar cinsinden yuvarlak olup olmadığını sorar"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“Hangi ayıklanmış veriye” suggests identifying a cleaned or filtered dataset. The English says to identify the particular data extract the result rests on.",
-   "fix": "Replace “bir sonucun hangi ayıklanmış veriye dayandığını belirtiriz” with “bir sonucun, çıkarılan veri kümelerinden hangisine dayandığını belirtiriz”."
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Ayrılabilir hale gelebilir” does not carry forward “tam olarak.” The English says finer-grained prices could fully separate missed detection from differences in activity, not merely make some separation possible.",
+   "fix": "Günlük fiyatlarla bu iki etki tam olarak birbirinden ayrılamaz; saatlik ya da her blok için ayrı fiyatlar, bu etkileri tam olarak ayırmayı sağlayabilir."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Ücret teklifleri başka bir örnektir” names the bids themselves rather than the bidding process. This blurs the distinction between the fees recorded on-chain and the preceding bidding activity that requires archived data to study.",
-   "fix": "İşlem ücreti teklif etme süreci de buna bir örnektir."
+   "severity": "critical",
+   "segment": 43,
+   "problem": "In “Diğerlerinden yalnızca verinin nasıl üretildiğine bakılarak şüphelenilir,” “yalnızca” limits the basis for the suspicion rather than the status of the limit. “Diğerlerinden ... şüphelenilir” can also mean that the limits are doubted, whereas the English says their existence is suspected but not demonstrated.",
+   "fix": "Diğer sınırların varlığı gösterilmiş değildir; verinin nasıl üretildiği, yalnızca böyle sınırlar olabileceğini düşündürür. Bir sınırın olası görülmesi, soruyu bir kenara bırakmak için değil, ölçüte güvenmeden önce sınama yapmak için bir nedendir. Karşılaştığımız her sınırı, türü ve kanıt durumu (varlığı gösterilmiş veya yalnızca olası görülmüş) ile birlikte sürekli güncellediğimiz bir iç kayda işleriz. Her yeni çalışmayı tasarlamadan önce bu kaydı okuruz."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Fiyatın o anda ne kadar iyi bilindiğine” places “o anda” with the act of knowing. This can make the limitation sound like a question of what was known at the time, rather than how precisely the price for that moment can be established.",
+   "fix": "tespit, o andaki fiyatın ne kadar kesin bilindiğine bağlıdır (dördüncü tür)."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether “Neyi göstermiyor” in segment 30 matches the heading used on the Turkish study pages; those pages were not supplied."
+ ],
  "responses": {}
 }
