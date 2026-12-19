@@ -493,6 +493,12 @@ Earlier studies are posted too, one a day, oldest first, until Substack holds ev
 
 That's all. The next Monday digest is copied to Substack after the email goes out; earlier digests are not back-posted.
 
+## 23. Release signing key: keep it in GitHub only (2 minutes, once; approved December 19, 2026)
+
+Security audit, December 19, 2026: the key that signs every study package was an unencrypted file any agent session could read. The founder moves it into a GitHub environment that only `main` can use, with a new key, so no session ever holds it again. Paste this into a terminal on the PC, signed in to the login where `gh` is set up (no sudo). It makes the environment `release-signing` (main only), makes a new Ed25519 key in memory, stores it as the secret `RELEASE_SIGNING_KEY`, destroys the local copy and starts the rotation run (`sign-release.yml` with `rotate`), which opens a pull request that an agent finishes (RUNBOOK.md, "Signed releases"). The same paste rotates the key again later.
+
+The paste is kept in the project files as `pc-pastes/pc-paste-release-signing-key.sh`; it stops without changing anything if `gh` is not signed in or the workflow is not on main yet.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
