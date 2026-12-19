@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "21b0203d7602e517b52f5b7a1daadd8784618d4564698fa9daaa166d906daf80",
+ "post_sha256": "ccd809770fc8b4cca85539509a7a7132332d10514e493acbca5fe33bcf80d113",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,61 +8,61 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0231,
+ "cost_usd": 0.0234,
  "usage": {
-  "prompt_tokens": 21895,
-  "completion_tokens": 4853,
-  "total_tokens": 26748,
+  "prompt_tokens": 22058,
+  "completion_tokens": 4954,
+  "total_tokens": 27012,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3698,
+   "reasoning_tokens": 3629,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by the comparison period and the description of what was measured.",
+ "verdict": "Do not publish yet. The opening does not say what the dollar is ahead in, and the 2.7-in-100 figure needs its population stated explicitly.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "YouTube description, opening",
-   "problem": "“From 2020 to November 2026, the dollar was far ahead of the euro” presents the euro comparison as readable for the whole period. The study says its euro results for 2020–22 cannot be interpreted.",
-   "fix": "Give the currency comparison for 2023 to November 2026, when all five currencies can be measured; give the dollar's 2.7-in-100 figure separately for 2020 to November 2026."
+   "rule": 1,
+   "where": "YouTube part 1, opening",
+   "problem": "“The dollar was far ahead ... in Bitcoin amounts” does not say the comparison concerns amounts near round figures beyond chance. It can be read as a broader claim about currency use.",
+   "fix": "Say: “From 2023 to November 2026, Bitcoin amounts under $10,000 were round in dollars far more often than in the euro, yuan, yen or pound, beyond what chance would give.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "YouTube description, opening and finding",
-   "problem": "“Bitcoin amounts under $10,000” presents the figure without identifying the measured population: on-chain amounts created by transactions, at least 1,000 sats, including change.",
-   "fix": "Describe the measured amounts as amounts of at least 1,000 sats created by Bitcoin transactions on the blockchain, including change."
+   "where": "YouTube part 1, second paragraph",
+   "problem": "“About 2.7 in every 100” follows a definition of amounts as those of at least 1,000 sats, without repeating that this figure is for amounts under $10,000. The earlier limit is attached to a different period.",
+   "fix": "Say: “From 2020 to November 2026, about 2.7 in every 100 Bitcoin amounts under $10,000 landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube description, finding",
-   "problem": "“Landed on round dollar figures” implies exact round amounts. The study counts amounts within approximately 1% of a round figure.",
-   "fix": "Say “landed within 1% of a round dollar figure, like $50 or $100, beyond what chance alone would give.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, result label",
+   "problem": "“Result: Confirmed” follows a comparison of each currency, but the confirmed test compared the dollar with the signed sum of the other four. Their individual ordering is descriptive.",
+   "fix": "Say: “Research outcome: confirmed: dollar-led, concentrated in small amounts.” Add that the individual currency ordering is based on observed figures, not four separate tests."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 5,
-   "where": "Video alt text",
-   "problem": "“The study's key chart” does not describe what the chart shows.",
-   "fix": "Add that the chart shows the extra share of amounts under $10,000 on round figures, beyond chance, for each currency in 2023 to November 2026: dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01% and pound −0.09%."
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "The description gives the rounding result but does not explain why round-dollar amounts matter.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
   }
  ],
  "could_not_verify": [
-  "The chart's visible source, units, date range and caption, because the video itself was not provided.",
-  "The narration, its duration and voice model, and human approval of the video."
+  "The rendered video, its 42-second duration, narration, subtitles and chart attribution were not supplied.",
+  "The source does not establish that Phonon was used or that this particular recording was approved by a human editor."
  ],
  "responses": {}
 }
