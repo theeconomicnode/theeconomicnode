@@ -1,0 +1,53 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "pt-BR",
+ "translation_sha256": "bde78f4ba1acbf22e8e1c7917dc36f477901fa926e9f55148d92722097424970",
+ "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 38624,
+ "tokens_in": 9436,
+ "tokens_out": 2788,
+ "cost_usd": 0.0234,
+ "usage": {
+  "prompt_tokens": 9436,
+  "completion_tokens": 2788,
+  "total_tokens": 12224,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2415,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicável como tradução identificada somente após as correções abaixo. A tradução precisa preservar a distinção entre o que o estudo não diz e o que ele não pode dizer, e evitar que o texto de um link indique uma unidade de arredondamento que o inglês não especifica.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«O que ele não nos diz» pode indicar apenas algo que o estudo não menciona. «What it can't tell us» indica um limite do que se pode saber com base no estudo.",
+   "fix": "o que ele não pode nos dizer"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«Arredondamento em bitcoin» sugere que o bitcoin é a unidade em que se mede o arredondamento. «The bitcoin rounding study» identifica o estudo sem especificar a unidade nessa referência.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Achado 1 do estudo sobre valores redondos no Bitcoin</a>"
+  }
+ ],
+ "could_not_verify": [
+  "Segmento 29: o inglês não deixa claro se «which cannot browse the web» se refere aos modelos executados localmente ou às ferramentas gratuitas. A tradução opta pelos modelos.",
+  "Segmentos 49–50: a resposta de exemplo mencionada não consta do material fornecido, portanto não foi possível conferir a referência à primeira e à segunda frase."
+ ],
+ "responses": {}
+}
