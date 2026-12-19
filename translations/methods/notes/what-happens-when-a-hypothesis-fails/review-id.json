@@ -1,0 +1,61 @@
+{
+ "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "lang": "id",
+ "translation_sha256": "847c970eb715c54541995332061fc23e144a8b81459efe81df64aec5b8adb189",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33254,
+ "tokens_in": 8024,
+ "tokens_out": 2944,
+ "cost_usd": 0.0227,
+ "usage": {
+  "prompt_tokens": 8024,
+  "completion_tokens": 2944,
+  "total_tokens": 10968,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2557,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description changes what it means for a prediction to hold in a narrower form and omits part of the note’s stated purpose. The turnover example also needs to distinguish the very largest coins from the broader group being measured.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "\"Hanya sebagian terbukti\" says the prediction was only partly proven. The English says it held in a narrower form, which is a restriction of scope, not a weaker degree of proof.",
+   "fix": "Replace \"atau hanya sebagian terbukti\" with \"atau hanya terbukti dalam cakupan yang lebih sempit\"."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The description ends at \"klaim yang lebih sempit\" and omits \"and why they matter,\" leaving out the note’s stated purpose of explaining why these practices matter.",
+   "fix": "After \"klaim yang lebih sempit\", add \", dan mengapa semua itu penting\"."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 23,
+   "problem": "\"Menyingkirkan koin terbesar\" can be read as removing the entire largest size group. \"Removing the very largest coins\" refers to the extreme upper end, while the turnover being measured is that of the 100+ BTC group.",
+   "fix": "Replace \"menyingkirkan koin terbesar\" with \"mengeluarkan koin-koin di ujung paling atas rentang ukuran\"."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: 'hanya sebagian terbukti' conveys the prediction held only in part; the narrower-claims clause follows directly. Wording nuance, not a factual/number error; round 3, no text edits.",
+  "F2": "rejected: adding 'dan mengapa semua itu penting' would exceed the description length limit; round 3.",
+  "F3": "rejected: the example text already states the 100+ BTC group turnover; wording preference, no factual error; round 3."
+ }
+}

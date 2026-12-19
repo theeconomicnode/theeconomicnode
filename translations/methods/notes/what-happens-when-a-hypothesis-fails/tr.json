@@ -1,0 +1,226 @@
+{
+ "lang": "tr",
+ "source": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "Bir tahmin yanlış çıktığında ne yapıyoruz"
+  },
+  {
+   "kind": "description",
+   "en": "How our Bitcoin studies handle predictions that fail or come out narrower: fixed decision rules, published nulls and narrower claims, and why they matter.",
+   "tr": "Bitcoin çalışmalarımız başarısız veya daha dar çıkan tahminleri nasıl ele alır: sabit karar kuralları, yayımlanan sıfır sonuçlar, daha dar iddialar ve önemi."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> <span class=\"muted\">14 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "Bir tahmin yanlış çıktığında ne yapıyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "Many of the patterns we expect to find in Bitcoin's data are not there, or not in the form we expected. That is normal in empirical work, and it is useful: a prediction that fails tells you something a confirmed one cannot. This note explains what we do when a test does not come out the way we predicted, using two of our published studies.",
+   "tr": "Bitcoin verilerinde bulmayı beklediğimiz örüntülerin birçoğu ya yoktur ya da beklediğimiz biçimde değildir. Ampirik çalışmada bu olağandır ve yararlıdır: başarısız olan bir tahmin, doğrulanmış bir tahminin söyleyemeyeceği bir şey söyler. Bu not, bir test öngördüğümüz gibi sonuçlanmadığında ne yaptığımızı, yayımlanmış iki çalışmamızdan yararlanarak açıklar."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Yayın türü"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Yöntem notu: yöntemsel bir açıklamadır, ampirik bir bulgu değildir.</b> Nasıl çalıştığımızı açıklar. Hiçbir sonuç bildirmez, sonuç türü taşımaz ve çalışma olarak sayılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "Every result type is decided in advance",
+   "tr": "Her sonuç türü önceden belirlenir"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's protocol fixes, before the confirming data is examined, what would count as each outcome. Every published study carries one of four result types:",
+   "tr": "Her çalışmanın protokolü, doğrulama verisi incelenmeden önce, hangi durumun hangi sonuç sayılacağını sabitler. Yayımlanan her çalışma dört sonuç türünden birini taşır:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed:</b> the result meets the pre-stated rule as written.",
+   "tr": "<b>Doğrulandı:</b> sonuç, önceden belirtilen kuralı yazıldığı gibi karşılar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed, narrower:</b> it holds, but only in a more limited form than the question asked.",
+   "tr": "<b>Doğrulandı, daha dar:</b> tahmin tutar, ancak yalnızca sorunun kapsamına göre daha sınırlı bir biçimde."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Null:</b> the expected effect is not there, and the test could have detected it if it were.",
+   "tr": "<b>Sıfır sonuç (null):</b> beklenen etki yoktur ve test, olsaydı onu saptayabilirdi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inconclusive:</b> the data cannot decide between the answers.",
+   "tr": "<b>Sonuçsuz:</b> veriler yanıtlar arasında karar veremez."
+  },
+  {
+   "kind": "text",
+   "en": "Within a study, each hypothesis is also classified separately, as supported, not supported or unresolved, against its own written rule. The study's headline has to carry the result type it earned; a study whose main test came out narrower says so in its first lines.",
+   "tr": "Bir çalışma içinde her hipotez ayrıca, kendi yazılı kuralına göre desteklendi, desteklenmedi veya belirsiz kaldı olarak sınıflandırılır. Çalışmanın başlığı hak ettiği sonuç türünü taşımak zorundadır; ana testi daha dar çıkan bir çalışma bunu ilk satırlarında belirtir."
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that came out the opposite way",
+   "tr": "Tam tersi çıkan bir tahmin"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, started from a familiar idea about cash: small banknotes change hands often and large ones sit in drawers. Its first frozen test predicted the same for bitcoin, that coins in smaller sizes would be spent more often than large ones.",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, nakitle ilgili tanıdık bir fikirden yola çıktı: düşük kupürlü banknotlar sık el değiştirir, yüksek kupürlü olanlar ise çekmecelerde durur. İlk dondurulmuş testi bitcoin için de aynısını öngörüyordu: BTC tutarı daha düşük olan coin'ler, tutarı daha yüksek olanlardan daha sık harcanacaktı."
+  },
+  {
+   "kind": "text",
+   "en": "The data said the reverse. Turnover rose with coin size in every one of eight size bands, from about 1.1 times a year for the smallest to about 45 times for the largest, and the age of coins when spent fell with size. Both hypotheses were reported as not supported, in the opposite direction.",
+   "tr": "Veriler bunun tersini söyledi. Devir hızı, sekiz boyut bandının hepsinde coin boyutuyla birlikte arttı; en küçüğünde yılda yaklaşık 1,1 kez, en büyüğünde yılda yaklaşık 45 kez oldu ve harcandığı andaki coin yaşı boyutla birlikte düştü. Her iki hipotez de desteklenmedi olarak bildirildi; sonuçlar öngörülenin ters yönündeydi."
+  },
+  {
+   "kind": "text",
+   "en": "The failed prediction became the study's starting point. It raised two new questions, each tested under its own rules, fixed and recorded before the test was run, with anything already seen in exploration stated in the protocol: does the size gap survive once the mix of transaction kinds is held constant (it does, though it shrinks), and has it changed over time (it has narrowed sharply since 2023)? The headline of the published study is the result of those follow-up tests, and the original failed prediction stays on the page, in the audit trail, with its numbers.",
+   "tr": "Başarısız tahmin çalışmanın başlangıç noktası oldu. İki yeni soru doğurdu; her biri, test çalıştırılmadan önce sabitlenip kaydedilen kendi kurallarıyla test edildi ve keşif sırasında zaten görülmüş olan her şey protokolde belirtildi: coin boyutu grupları arasında gözlenen fark, işlem türlerinin karışımı sabit tutulduğunda varlığını sürdürüyor mu (sürdürüyor, ancak küçülüyor) ve zaman içinde değişti mi (2023'ten beri keskin biçimde daraldı)? Yayımlanan çalışmanın başlığı bu izleyen testlerin sonucudur; özgün başarısız tahmin ise sayılarıyla birlikte, denetim izinde, sayfada kalır."
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that held, but narrower",
+   "tr": "Tutan ama daha dar çıkan bir tahmin"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, asked whether small on-chain amounts are now more often round in dollars than round in bitcoin. The answer depends on what \"round in bitcoin\" means. Against exact multiples of 10,000 sats, dollar rounding leads among small outputs in 2025. Against multiples of 1,000 sats, a finer bitcoin measure, bitcoin still leads.",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] adlı çalışmamız, zincir üzerindeki küçük tutarların artık dolar cinsinden yuvarlak bir değere denk gelme sıklığının bitcoin cinsinden yuvarlak bir değere denk gelme sıklığını aşıp aşmadığını sordu. Yanıt, \"bitcoin cinsinden yuvarlak\"ın ne anlama geldiğine bağlıdır. Bitcoin cinsinden yuvarlaklık ölçütü olarak 10.000 sats'ın tam katları alındığında, 2025'te küçük çıktılar arasında dolar cinsinden yuvarlak tutarlar daha sık görülür. Daha küçük adımlı bir ölçüt olan 1.000 sats'ın katları kullanıldığında ise bitcoin cinsinden yuvarlak tutarlar hâlâ daha sık görülür."
+  },
+  {
+   "kind": "text",
+   "en": "The study could have led with the first comparison alone, which makes the cleaner headline. Instead its result type is \"confirmed, narrower\", and the qualification sits in the one-sentence finding: \"by a finer bitcoin measure, bitcoin still leads.\" The narrower claim is the one the evidence supports, so it is the one we publish.",
+   "tr": "Çalışma yalnızca ilk karşılaştırmayı öne çıkarabilirdi; bu daha temiz bir başlık yapar. Bunun yerine sonuç türü \"doğrulandı, daha dar\"dır ve kapsamı sınırlayan ifade tek cümlelik bulguda yer alır: \"bitcoin cinsinden yuvarlaklık için daha küçük adımlı bir ölçüt kullanıldığında bitcoin hâlâ öndedir.\" Kanıtın desteklediği, daha dar iddiadır; bu yüzden yayımladığımız da odur."
+  },
+  {
+   "kind": "text",
+   "en": "What we never do",
+   "tr": "Asla yapmadıklarımız"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change the rule after seeing the result.</b> Thresholds, groups, years and measures are not swapped after the confirming data is examined. In the coin-size study, removing the very largest coins cut the turnover of 100+ BTC coins in 2020–22 by at most 47.2%, against a pre-stated bar of 50%. The test is reported as not supported, not rounded up.",
+   "tr": "<b>Sonucu gördükten sonra kuralı değiştirmek.</b> Doğrulama verisi incelendikten sonra eşikler, gruplar, yıllar ve ölçüler değiştirilmez. Coin boyutu çalışmasında, en büyük coin'lerin çıkarılması, 2020–22'de 100+ BTC'lik coin'lerin devir hızını en fazla %47,2 azalttı; önceden belirtilen eşik ise %50 idi. Testin sonucu \"desteklenmedi\" olarak bildirilir; azalma oranı yukarı yuvarlanmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Let code overrule the written rule.</b> In the same test, a labeling error in the analysis script printed \"supported\". The written decision rule decides, so the verdict is \"not supported\". The original output is published unchanged, beside a separate correction file that explains the error and is not a rerun.",
+   "tr": "<b>Kodun yazılı kuralı geçersiz kılmasına izin vermek.</b> Aynı testte, analiz betiğindeki bir etiketleme hatası \"supported\" (desteklendi) yazdırdı. Yazılı karar kuralı belirleyicidir, dolayısıyla hüküm \"desteklenmedi\"dir. Özgün çıktı değiştirilmeden yayımlanır. Yanındaki ayrı düzeltme dosyası hatayı açıklar; testin yeniden çalıştırılmasından elde edilmiş bir çıktı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slice the data until something works.</b> A failed test is not followed by a search through other years, sizes or subsets until one passes. A new question gets its own protocol, frozen before it is run and saying what was already seen in exploration, and is reported as a follow-up, not as the original test.",
+   "tr": "<b>Bir şey işe yarayana kadar veriyi dilimlemek.</b> Başarısız bir testin ardından, karar kuralını karşılayan bir sonuç bulunana kadar başka yıllara, boyutlara veya alt kümelere ait veriler taranmaz. Yeni bir soru kendi protokolünü alır; bu protokol test çalıştırılmadan önce dondurulur ve keşifte nelerin zaten görüldüğünü belirtir. Yeni soruya ilişkin test, özgün test olarak değil, izleyen bir test olarak bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Call a weak test a null.</b> If the test could not have detected an effect large enough to matter, the result is \"could not tell\", not \"no effect\" (<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">how we decide whether a result is economically meaningful</a>).",
+   "tr": "<b>Zayıf bir testi sıfır sonuç saymak.</b> Test, önemli olacak büyüklükte bir etkiyi saptayamayacak durumdaysa sonuç \"etki olup olmadığı belirlenemedi\"dir, \"etki yok\" değil (<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">bir sonucun ekonomik olarak anlamlı olup olmadığına nasıl karar veriyoruz</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Why publish what didn't work",
+   "tr": "İşe yaramayanı neden yayımlıyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "A literature that only reports successes overstates how often its ideas are right. Readers cannot tell a finding that survived many attempts from one that was the only attempt shown. Publishing failed and narrower results, with the predictions they tested, lets readers see how strong each finding really is, stops others from repeating a test that has already failed, and keeps the record honest when a later study revisits the question.",
+   "tr": "Yalnızca başarıları bildiren bir literatür, fikirlerinin ne sıklıkla doğru olduğunu olduğundan fazla gösterir. Okurlar, çok sayıda denemeden sağ çıkan bir bulguyu, kendisi için yalnızca tek bir denemenin gösterildiği bir bulgudan ayıramaz. Başarısız ve daha dar çıkan sonuçları, sınadıkları tahminlerle birlikte yayımlamak, okurların her bulgunun gerçekte ne kadar güçlü olduğunu görmesini sağlar, başkalarının zaten başarısız olmuş bir testi yinelemesini önler ve sonraki bir çalışma soruyu yeniden ele aldığında kaydı dürüst tutar."
+  },
+  {
+   "kind": "text",
+   "en": "A failed hypothesis is not a failed study. The coin-size study's opening prediction was wrong, and the study is better for showing it.",
+   "tr": "Başarısız bir hipotez, başarısız bir çalışma değildir. Coin boyutu çalışmasının açılıştaki tahmini yanlıştı ve çalışma bunu göstererek daha iyi hâle geldi."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Bu notun kapsamadıkları"
+  },
+  {
+   "kind": "text",
+   "en": "It describes how a hypothesis that fails is reported inside a study. It does not cover studies that are stopped before publication because the data cannot answer the question; those decisions are made case by case and are not part of the public record unless a study is published.",
+   "tr": "Bu not, başarısız olan bir hipotezin bir çalışma içinde nasıl bildirildiğini anlatır. Veriler soruyu yanıtlayamadığı için yayımlanmadan durdurulan çalışmaları kapsamaz; bu kararlar olay bazında verilir ve çalışma yayımlanmadıkça kamuya açık kaydın parçası değildir."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Bu not hakkında"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tür"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> Yöntemsel açıklama, ampirik bir bulgu değil"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Yayımlanma"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Yayımlayan"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisans"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Metin <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; nottaki kod MIT. <a href=\"/licence/\">Ayrıntılar</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Dizin"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Şu şekilde atıf yapın"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What we do when a prediction turns out wrong. Methods note. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/",
+   "tr": "The Economic Node (2026). What we do when a prediction turns out wrong [Bir tahmin yanlış çıktığında ne yapıyoruz]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+  }
+ ]
+}
