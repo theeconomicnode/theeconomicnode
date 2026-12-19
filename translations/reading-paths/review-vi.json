@@ -1,87 +1,143 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "e07435fe8803d979107e0cfc5cdbc2966f7de0cac52a320257148a105a00a3cf",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "79aefc79d97ad0da4b32c44ea4d179cb7e2a9c79c9684a8683a80b81f618752c",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38343,
- "tokens_in": 9410,
- "tokens_out": 4966,
- "cost_usd": 0.0342,
+ "bytes_sent": 42505,
+ "tokens_in": 10451,
+ "tokens_out": 5962,
+ "cost_usd": 0.0403,
  "usage": {
-  "prompt_tokens": 9410,
-  "completion_tokens": 4966,
-  "total_tokens": 14376,
+  "prompt_tokens": 10451,
+  "completion_tokens": 5962,
+  "total_tokens": 16413,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4239,
+   "reasoning_tokens": 4114,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits whose studies the paths list, narrows the scope of an unresolved finding, and changes how the mining rules and the relationship between two studies are described.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the limits of what the studies can show and make clear what was compared or measured in several findings.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“các nghiên cứu liên quan” omits “our,” so the description no longer says that the paths list The Economic Node’s own studies.",
-   "fix": "Mỗi lộ trình là một danh sách ngắn các nghiên cứu của chúng tôi liên quan đến câu hỏi đó, nêu rõ từng nghiên cứu phát hiện được gì và không cho thấy điều gì."
+   "problem": "“Các nghiên cứu tìm thấy gì, không cho thấy gì” drops “our” and changes what the studies cannot show into what they do not show. The English states a limit on what can be learned from the studies.",
+   "fix": "Bạn mới tìm hiểu kinh tế học Bitcoin? Hãy bắt đầu với một câu hỏi đơn giản, chẳng hạn bitcoin được chi tiêu hay cất giữ, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 18,
-   "problem": "“trong mức giảm đó” makes the unresolved explanation apply specifically to the overall drop in spending. The English “how much of that” leaves the reference implicit.",
-   "fix": "vẫn chưa rõ chỉ riêng việc các coin có tuổi đời cao hơn có thể giải thích được bao nhiêu phần của kết quả này."
+   "segment": 6,
+   "problem": "“Bản ghi đó không cho biết điều gì” loses the distinction between information the public record does not provide and information it cannot provide. It can also be read as saying the record tells us nothing at all.",
+   "fix": "và chúng tôi nói rõ những điều mà bản ghi đó không thể cho chúng tôi biết."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“trong mức giảm đó” makes the unresolved explanation apply specifically to the overall drop in spending. The English “how much of that” leaves the reference implicit.",
-   "fix": "vẫn chưa rõ chỉ riêng việc các coin có tuổi đời cao hơn có thể giải thích được bao nhiêu phần của kết quả này."
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Các đơn vị tròn chính của bitcoin” makes the units themselves sound round. The English refers to the main bitcoin units against which the amounts are checked for roundness.",
+   "fix": "Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 48,
-   "problem": "“đòi hỏi … phải cư xử đúng mực” makes good behavior sound like a formal requirement. The English “ask … to behave” describes an expectation, which matters because the next sentence asks whether miners bend the rules.",
-   "fix": "Các quy tắc của Bitcoin đặt ra kỳ vọng rằng các thợ đào ẩn danh đang cạnh tranh với nhau sẽ hành xử đúng mực."
+   "segment": 19,
+   "problem": "“Mỗi nghiên cứu tự đứng vững” can be read as a claim about the strength of each study’s evidence. Here, “stands on its own” means that the reader need not treat the preceding studies as steps in an argument.",
+   "fix": "Có thể đọc từng nghiên cứu độc lập với các nghiên cứu khác."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Đợt đặt lại độ khó” reads as one reset event, whereas the English title refers to Bitcoin’s recurring reset mechanism.",
-   "fix": "[Cơ chế đặt lại độ khó của Bitcoin tạo cám dỗ cho thợ đào. Không có dấu hiệu họ tận dụng cơ hội đó]"
+   "segment": 22,
+   "problem": "“Có kích cỡ nào” can refer to physical or data size. Here, coin size is the amount of bitcoin the coin contains.",
+   "fix": "Chúng tôi không thấy được con người, chỉ thấy các đồng coin: chúng di chuyển thường xuyên đến đâu và mỗi coin chứa bao nhiêu bitcoin."
   },
   {
    "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“So với các đồng cùng tuổi trước đây” attaches “previously” to the coins rather than clearly locating their spending frequency in the past. This obscures the comparison at the same coin age. “Bitcoin được chi tiêu ít hơn” can also be read as a lower total amount spent rather than a lower overall frequency.",
+   "fix": "Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn so với mức ghi nhận trước đây ở các coin có cùng tuổi đời. Trong khi đó, xét chung, bitcoin được chi tiêu ít thường xuyên hơn, và vẫn chưa rõ riêng việc các coin có tuổi đời cao hơn giải thích được bao nhiêu phần của mức giảm này."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Các đơn vị tròn chính của bitcoin” makes the units themselves sound round, obscuring the basis for deciding whether an amount is round in bitcoin.",
+   "fix": "Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Việc làm tròn” suggests that someone rounded the amounts. The English refers to an observed property of the recorded amounts and expressly says it tells us nothing about what anyone was thinking.",
+   "fix": "Số tiền có tròn hay không chỉ cho thấy số tiền đó được ghi thế nào trên chuỗi khối, chứ không cho biết ai đã nghĩ gì hay thứ gì có giá bao nhiêu."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Các đơn vị tròn chính của bitcoin” makes the units themselves sound round, obscuring the basis for deciding whether an amount is round in bitcoin.",
+   "fix": "Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Đo mức độ thường xuyên các số tiền tròn theo đô la và tròn theo bitcoin” can be read as measuring how often amounts are round in both currencies at once. The English names two separate frequencies.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu đo tần suất xuất hiện của số tiền tròn theo đô la và tần suất xuất hiện của số tiền tròn theo bitcoin."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Người dùng nhỏ có cuối cùng phải trả nhiều hơn phần của mình không?” leaves “their share” sounding like an assigned portion. In context, the question is whether small users bear more than a fair share of fees.",
+   "fix": "Rốt cuộc, người dùng quy mô nhỏ có phải chịu phần phí lớn hơn mức công bằng đối với họ không?"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“So với các đồng cùng tuổi trước đây” does not clearly say that the comparison is with past spending frequency at the same coin age. “Bitcoin được chi tiêu ít hơn” can also be read as a lower total amount spent rather than a lower overall frequency.",
+   "fix": "Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn so với mức ghi nhận trước đây ở các coin có cùng tuổi đời. Trong khi đó, xét chung, bitcoin được chi tiêu ít thường xuyên hơn, và vẫn chưa rõ riêng việc các coin có tuổi đời cao hơn giải thích được bao nhiêu phần của mức giảm này."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Đòi hỏi … phải cư xử đúng mực” turns the English expectation that miners behave into a categorical requirement. The distinction matters because the next question is whether miners bend the rules when doing so pays.",
+   "fix": "Các quy tắc của Bitcoin đặt ra một kỳ vọng: những thợ đào ẩn danh, vốn cạnh tranh với nhau, sẽ hành xử đúng mực. Khi việc lách quy tắc đem lại lợi ích, liệu họ có làm vậy không?"
+  },
+  {
+   "id": "F14",
    "severity": "major",
    "segment": 55,
-   "problem": "“không phải phần tiếp theo” says this is not another installment. “Not a follow-up” specifically says it is not a study undertaken to follow up on the preceding study.",
-   "fix": "Đây là một nghiên cứu riêng với phương pháp riêng, không phải là nghiên cứu tiếp nối nghiên cứu trước đó."
+   "problem": "“Đợt đặt lại độ khó” points to one specific reset event, while the title refers to Bitcoin’s recurring difficulty-reset mechanism.",
+   "fix": "Replace “Đợt đặt lại độ khó của Bitcoin” in the bracketed translation with “Cơ chế đặt lại độ khó đào của Bitcoin”."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 71,
+   "problem": "“Kèm thông báo về mọi đính chính” can make correction notices sound like attachments to the weekly email and therefore subject to the new-publication condition. The English promises a notice of any correction in addition to that email schedule.",
+   "fix": "Mỗi tuần một email, chỉ trong những tuần có ấn phẩm mới. Ngoài ra, chúng tôi gửi thông báo mỗi khi có đính chính."
   }
  ],
  "could_not_verify": [
-  "The supplied English does not specify whether “that” in segments 18 and 43 refers only to the overall decline in spending."
+  "The supplied segments do not identify which units count as “bitcoin’s main round units” in segments 9, 32 and 38."
  ],
- "responses": {
-  "F1": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F2": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F3": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F4": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F5": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F6": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds"
- }
+ "responses": {}
 }

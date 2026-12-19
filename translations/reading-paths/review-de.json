@@ -1,117 +1,99 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "6def0ce2bcb9546bbae0743b573d58c72290813b7b6e61c933f4790f2fafc3c0",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "642d3068e64f48f40013c3179f9826cdb99f8f0e96f2a8ac3e7b3f4c4a8d735a",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35917,
- "tokens_in": 8977,
- "tokens_out": 4483,
- "cost_usd": 0.0314,
+ "bytes_sent": 39772,
+ "tokens_in": 9943,
+ "tokens_out": 4378,
+ "cost_usd": 0.0318,
  "usage": {
-  "prompt_tokens": 8977,
-  "completion_tokens": 4483,
-  "total_tokens": 13460,
+  "prompt_tokens": 9943,
+  "completion_tokens": 4378,
+  "total_tokens": 14321,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3383,
+   "reasoning_tokens": 3449,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German blurs a spending-frequency finding, changes how the comparison of round amounts is defined, and leaves one of the mining study’s limitations incomplete.",
+ "verdict": "Only after the fixes below. The translation omits a limitation in the page description, leaves another limitation incomplete, and risks misrepresenting what the studies measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“mit ihren Befunden und dem, was sie nicht zeigen” does not make clear that each study is presented with its own findings and limits. The second “sie” can also refer to the findings rather than the studies.",
-   "fix": "Beginnen Sie mit einer Frage zu Bitcoin als Geld. Jeder Lesepfad enthält eine kurze Liste unserer Studien zu dieser Frage. Zu jeder Studie erfahren Sie, welche Befunde sie erbracht hat und was sie nicht zeigt."
+   "problem": "«lesen Sie, was unsere Studien fanden» omits “and what they can't show,” dropping the description's explicit limitation.",
+   "fix": "Neu in der Bitcoin-Ökonomie? Beginnen Sie mit einer einfachen Frage, etwa ob Bitcoin ausgegeben oder gespart wird, und lesen Sie, was unsere Studien ergeben haben und was sie nicht zeigen können."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 5,
-   "problem": "“die einschlägigen Studien zu erkunden, was sie gefunden haben und was sie nicht zeigen können” does not clearly connect the studies, their findings, and their limits: the clauses are tacked onto “die Studien zu erkunden” without a grammatical link.",
-   "fix": "Wählen Sie unten eine Frage aus, um sich über die einschlägigen Studien, ihre Befunde und die Grenzen ihrer Aussagekraft zu informieren."
+   "problem": "«sie zu umgehen» suggests bypassing the rules, whereas “bending them” asks about stretching the rules to gain an advantage.",
+   "fix": "Halten sich Miner an die Regeln, wenn es sich lohnen würde, sie zu ihren Gunsten zurechtzubiegen?"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 18,
-   "problem": "“in geringerem Umfang ausgegeben” reads as a decrease in the volume spent. The finding is about how often bitcoin is spent overall, as segment 19 makes clear.",
+   "segment": 24,
+   "problem": "«in geringerem Umfang ausgegeben» suggests a lower total volume. The comparison concerns how often existing bitcoin is spent overall, as segment 25 makes clear.",
    "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” reads as matching specific Bitcoin amount levels. The English compares whether amounts are round in dollars with whether they are round when expressed in Bitcoin’s main round units.",
-   "fix": "Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind."
+   "severity": "major",
+   "segment": 36,
+   "problem": "«Die Rundung» suggests that a rounding operation was performed. The passage is about whether the recorded amounts are round, not whether someone rounded them.",
+   "fix": "Ob die Beträge rund sind, zeigt, in welcher Form sie auf der Blockchain erfasst sind, nicht aber, was jemand dachte oder was etwas kostete."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 30,
-   "problem": "“ob und in welcher Währung die erfassten Beträge rund sind” narrows “how amounts are rounded” and can suggest that the blockchain identifies a particular currency for each amount. The English describes observable rounding patterns.",
-   "fix": "Die Blockchain zeigt, welche Rundungsmuster die Beträge aufweisen."
+   "segment": 38,
+   "problem": "«in den wichtigsten runden Einheiten von Bitcoin» can be read as referring to different units of account, such as BTC and sats, rather than to round amount levels. The same comparison is clearer in segments 9 and 32.",
+   "fix": "Kleine Beträge, die im Netzwerk von Bitcoin erfasst werden, entsprechen inzwischen häufiger runden Dollarbeträgen als den wichtigsten runden Betragsstufen in Bitcoin. Das liegt vor allem daran, dass runde Bitcoin-Beträge deutlich seltener geworden sind."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 32,
-   "problem": "“entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” makes the Bitcoin side of the comparison sound like a match to specific amount levels, rather than a test of roundness in Bitcoin’s main round units.",
-   "fix": "Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind."
+   "segment": 49,
+   "problem": "«in geringerem Umfang ausgegeben» suggests a lower total volume rather than less frequent spending of existing bitcoin overall. This repeats the change in segment 24.",
+   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“in geringerem Umfang ausgegeben” reads as a decrease in the volume spent rather than in how often bitcoin is spent overall.",
-   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
+   "severity": "major",
+   "segment": 54,
+   "problem": "«ihren Spielraum auszunutzen» makes “bending the rules” sound like ordinary use of discretion the rules explicitly allow.",
+   "fix": "Wenn es sich nach diesen Regeln auszahlt, sie zu ihren Gunsten zurechtzubiegen, tun Miner das dann?"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 48,
-   "problem": "“ihren Spielraum auszunutzen” suggests using discretion the rules allow. “Bending them” asks whether miners bend the rules themselves.",
-   "fix": "Wenn es sich nach diesen Regeln auszahlt, sie zurechtzubiegen, tun Miner das dann?"
+   "segment": 56,
+   "problem": "«Die Blöcke wurden nicht nennenswert langsamer» leaves it unclear what slowed and can suggest slower processing or propagation of individual blocks. The observation is about the time between blocks.",
+   "fix": "Die Blöcke folgten nicht in nennenswert größeren Abständen aufeinander"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“verlockt Miner zur Manipulation” explicitly names manipulation as the action in the translated title. The English title leaves the action implicit.",
-   "fix": "[Die Anpassung der Mining-Schwierigkeit bei Bitcoin ist für Miner eine Versuchung. Es gibt keinen Hinweis darauf, dass sie ihr nachgeben]"
-  },
-  {
-   "id": "F10",
    "severity": "critical",
-   "segment": 52,
-   "problem": "“Ebenso wenig kann sie Effekte unterhalb der Schwellen, die wir vorab festgelegt haben” is missing “ausschließen,” leaving the second limitation incomplete. “Allein” also describes who acted without explicitly preserving the isolated nature of the manipulation.",
-   "fix": "<b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben."
+   "segment": 58,
+   "problem": "«ein einzelner Miner oder Pool allein» identifies a lone actor but does not preserve the qualification “isolated manipulation.” The sentence beginning «Ebenso wenig kann sie Effekte» also lacks «ausschließen», leaving the limitation about effects below the pre-set thresholds incomplete.",
+   "fix": "<b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der von uns vorab festgelegten Schwellen ausschließen."
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F2": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F3": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F4": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F5": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F6": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F7": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F8": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F9": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F10": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds"
- }
+ "responses": {}
 }

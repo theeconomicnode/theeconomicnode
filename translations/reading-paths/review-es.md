@@ -1,23 +1,25 @@
 # Translation review: /es/reading-paths/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `90f1bef6143a737b12683a1c9a8f0129c47695b0d060f60b48dc6c5c2e04ce74`; 8977 tokens in, 4261 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `26c7588b53d38c7fd3a4c7739a474a967926603d210271137910fcda07a62ad8`; 9997 tokens in, 4587 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The main issues are ambiguity about what was measured in the mining study and wording that changes what the study tested.
+Only after the fixes below. The translation needs to tie the opening limitation to the studies, make the limits of the rounding evidence clear, and clarify what the studies say about block space and the mining difficulty adjustment.
 
 ## Findings
 
-- **F1** (major, segment 2): “Y sus límites” describes each study’s limits in general, rather than telling readers that each entry explains what the study does not show.  
-  Proposed fix: Cada ruta es una lista breve de nuestros estudios pertinentes para esa pregunta, con lo que halló cada uno y lo que no muestra.
-- **F2** (major, segment 37): In “¿Cuesta esa puja más de lo debido a los remitentes pequeños?”, “a los remitentes pequeños” can attach to “lo debido,” making it sound as if something is owed to the senders. “Remitentes pequeños” also reads like a literal rendering rather than a description of people who send bitcoin on a small scale.  
-  Proposed fix: ¿Les cuesta esa puja más de lo debido a quienes hacen envíos a pequeña escala?
-- **F3** (major, segment 48): “Premian forzarlas” and “¿las fuerzan los mineros?” do not clearly convey bending the rules to gain an advantage. “Forzar las reglas” can instead suggest imposing or enforcing them.  
-  Proposed fix: Cuando las propias reglas recompensan a quienes se aprovechan de su flexibilidad, ¿lo hacen los mineros?
-- **F4** (critical, segment 50): “Los tiempos registrados apenas se alteraron” can be read as saying that measured durations barely changed. The second observation is about how little the times recorded in the blocks were shifted, not how little the intervals between blocks changed.  
-  Proposed fix: En 235 períodos de dos semanas desde 2009, no encontramos señales de que los mineros lo hicieran en conjunto: los bloques no llegaron a un ritmo apreciablemente más lento antes de los reajustes y las horas consignadas en los bloques apenas se desplazaron.
-- **F5** (major, segment 51): “Forzar el reajuste” suggests making the reset happen. The study tested whether miners acted together to manipulate the reset, not whether they acted together to trigger it.  
-  Proposed fix: <b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para manipular el reajuste de dificultad que se realiza cada dos semanas.
+- **F1** (critical, segment 2): “Qué hallamos y qué no puede mostrarse” drops the studies as the source of the findings and turns what these studies cannot show into an unqualified statement about what cannot be shown. “Como si” can also be read as “as if” rather than as the introduction to an example.  
+  Proposed fix: ¿Es la economía de Bitcoin un tema nuevo para usted? Empiece por una pregunta sencilla, por ejemplo, «¿Se gasta o se ahorra el bitcoin?», y vea qué hallaron nuestros estudios y qué no pueden mostrar.
+- **F2** (major, segment 36): “Resulta incómodo” does not make clear that the amount looks awkward when expressed in the other currency. “Ni lo que costaba nada” obscures the limitation that roundness does not tell us what anything cost.  
+  Proposed fix: Un número redondo como 50 dólares da una cifra poco redonda en bitcoin, y 0.001 BTC da una cifra poco redonda en dólares. Que un importe sea redondo muestra cómo está escrito en la cadena, no qué pensaba alguien ni cuánto costaba algo.
+- **F3** (major, segment 47): “Retengan espacio” can sound like pools reserve space rather than deliberately leave available block space unused. That distinction matters to what the study cannot show.  
+  Proposed fix: <b>Lo que no muestra:</b> El estudio no puede mostrar que los pools nunca dejen deliberadamente sin usar parte del espacio de los bloques. Si un solo pool lo hiciera, eso no se reflejaría necesariamente en estos totales.
+- **F4** (major, segment 55): “El reajuste de la minería” suggests a reset of mining itself rather than the adjustment of mining difficulty identified in segment 57.  
+  Proposed fix: [El reajuste de la dificultad de la minería de Bitcoin tienta a los mineros. No hay señales de que actúen en consecuencia]
+- **F5** (major, segment 57): “Forzar el reajuste” suggests making the adjustment happen. The study tests whether miners worked together to manipulate the adjustment, not whether they caused it to occur.  
+  Proposed fix: <b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron de forma coordinada para manipular el reajuste de dificultad del ciclo de dos semanas.
+- **F6** (major, segment 62): “Retengan espacio” can sound like pools reserve space rather than deliberately leave available block space unused. That distinction matters to what the study cannot show.  
+  Proposed fix: <b>Lo que no muestra:</b> El estudio no puede mostrar que los pools nunca dejen deliberadamente sin usar parte del espacio de los bloques. Si un solo pool lo hiciera, eso no se reflejaría necesariamente en estos totales.
 
 ## Could not verify
 

@@ -1,19 +1,27 @@
 # Translation review: /pt/reading-paths/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `67157dfe35a0b3559f70391e5e4b5e53a4c0ee5b6a9d26c3ebf5c4f2005722d7`; 8903 tokens in, 3265 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `019ef4c3a4d80d74fd13a81cd7f766f71dbbd371fe53b3ffbc701a9a3cfa11ae`; 9900 tokens in, 3671 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description should explicitly distinguish what each study found from what it does not show, and both summaries of the fee study should identify where fee rates rose most.
+Only after the fixes below. The translation needs to restore the scope of the studies’ limitations and clarify several questions whose current wording could mislead readers.
 
 ## Findings
 
-- **F1** (major, segment 2): “O que cada um achou e seus limites” replaces the specific distinction between what each study found and what it does not show with a generic reference to study limitations.  
-  Proposed fix: Cada roteiro traz uma lista breve dos nossos estudos sobre a pergunta, com os achados de cada estudo e o que ele não mostra.
-- **F2** (critical, segment 39): “Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. Segment 40 makes clear that the cheapest transactions saw the largest increase.  
-  Proposed fix: De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram.
-- **F3** (critical, segment 54): “Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. The same study is described in segment 40 as finding the largest increase for the cheapest transactions.  
-  Proposed fix: De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram.
+- **F1** (major, segment 2): “como se o bitcoin é gasto ou guardado” reads as a malformed “as if” construction rather than introducing an example question.  
+  Proposed fix: Comece por uma pergunta simples, como “O bitcoin é gasto ou guardado?”,
+- **F2** (critical, segment 2): “o que achamos e o que não dá para mostrar” can sound like the authors’ opinion followed by a general claim about what cannot be shown. The English attributes both the findings and the limitation to the studies.  
+  Proposed fix: e veja o que nossos estudos encontraram e o que eles não conseguem mostrar.
+- **F3** (major, segment 5): “forçá-las” can suggest enforcing the rules, whereas “bending them” means working around them for an advantage.  
+  Proposed fix: Os mineradores seguem as regras quando seria vantajoso contorná-las?
+- **F4** (major, segment 17): “se aproveitar das regras” can mean simply benefiting from the rules as intended. “Game” asks whether miners can exploit how the rules work.  
+  Proposed fix: <a href="#miners">Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?</a>
+- **F5** (major, segment 36): “Ser redondo mostra como os valores são escritos na cadeia” leaves the subject unclear and uses “cadeia” alone for the blockchain, obscuring where the amounts are recorded.  
+  Proposed fix: O arredondamento mostra como os valores são registrados na blockchain, não o que alguém estava pensando nem quanto algo custou.
+- **F6** (major, segment 43): “Os usuários pequenos” is a misleading calque for users who operate on a small scale, and “mais do que a sua parte” sounds like a literal division rather than a question about a fair share of fees.  
+  Proposed fix: Quem usa bitcoin em pequena escala acaba arcando com uma parcela maior das taxas do que seria justo?
+- **F7** (major, segment 53): “se aproveitar das regras” can mean simply benefiting from the rules as intended. The heading asks whether miners can exploit how the rules work.  
+  Proposed fix: Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?
 
 ## Could not verify
 

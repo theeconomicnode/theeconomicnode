@@ -1,103 +1,64 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "61955c5f9f2fd9cbb5bf4032e5311e065df3fe27069d791ec68ab4557ac2117e",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "d5e415ed6e44b3f5d499756586dbea038afd7047a2aed4845351038e1224409e",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36150,
- "tokens_in": 9264,
- "tokens_out": 6932,
- "cost_usd": 0.0439,
+ "bytes_sent": 40076,
+ "tokens_in": 10315,
+ "tokens_out": 3295,
+ "cost_usd": 0.0268,
  "usage": {
-  "prompt_tokens": 9264,
-  "completion_tokens": 6932,
-  "total_tokens": 16196,
+  "prompt_tokens": 10315,
+  "completion_tokens": 3295,
+  "total_tokens": 13610,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5942,
+   "reasoning_tokens": 2815,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that the mining study observed very little shift in recorded times, not that it established that someone altered them. The fee questions and the comparisons involving coin age and round amounts also need clarification.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the hypothetical payoff in the opening question, clarify that each study can be assessed independently, and state the scope and perspective of the two study summaries accurately.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.",
-   "fix": "<a href=\"#fees\">Ücretler küçük ölçekli kullanıcılar için adil mi?</a>"
+   "segment": 5,
+   "problem": "“Kuralları esnetmek kazandırdığında” can be read as referring to a payoff that actually occurred. “Would pay” asks whether miners follow the rules in situations where bending them would be profitable, without assuming they did so.",
+   "fix": "Kuralları esnetmenin kazanç sağlayacağı durumlarda madenciler kurallara uyuyor mu?"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 19,
-   "problem": "“Coin'lerin yalnızca yaşlanıp yaşlanmadığını sorar” can read as asking only whether the coins aged. The question is whether aging alone accounts for the change in spending frequency.",
-   "fix": "<b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığına bakar ve bu sıklıktaki değişimin yalnızca coin'lerin yaşlanmasıyla açıklanıp açıklanamayacağını sorgular."
+   "problem": "“Her çalışma kendi başına durur” is a literal rendering that does not clearly convey that each study can be assessed independently of the others in the suggested sequence.",
+   "fix": "Her çalışma diğerlerinden bağımsız olarak değerlendirilebilir."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Bitcoin'in ana yuvarlak birimleri cinsinden” reads as expressing amounts in a different unit and then checking whether they are round. The comparison is between amounts that match round dollar values and amounts that match the main round values in bitcoin.",
-   "fix": "Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi."
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“235 iki haftalık dönem boyunca” can imply a single continuous span of 235 consecutive periods. The English reports results from 235 two-week periods since 2009 without saying those periods were consecutive.",
+   "fix": "Replace “2009'dan bu yana 235 iki haftalık dönem boyunca,” with “2009'dan bu yana incelenen 235 iki haftalık dönemde”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 32,
-   "problem": "“Bitcoin'in ana yuvarlak birimleri cinsinden” obscures the comparison by making the round bitcoin values sound like units into which the amounts are converted.",
-   "fix": "Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.",
-   "fix": "Ücretler küçük ölçekli kullanıcılar için adil mi?"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Küçük gönderenlere” describes the senders as small without making clear that the question concerns people sending bitcoin on a small scale.",
-   "fix": "Bu teklif, küçük ölçekli gönderim yapanlara olması gerekenden daha pahalıya mı mal oluyor?"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“Kaydedilen zamanlar çok az kaydırıldı” reads as a finding that someone altered the recorded times. The English reports very little displacement without establishing that anyone deliberately changed the records.",
-   "fix": "ve kaydedilen zamanlarda çok az kayma görüldü."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 59,
-   "problem": "“Bir çalışmayı soruya uydurmaya çalışmak” suggests changing the study to fit the question. The English is about not presenting a study as answering more than its evidence supports.",
-   "fix": "Bir soru daha fazla kanıt gerektirdiğinde, bir çalışmayı kapsamını aşan bir soruya yanıt olarak sunmak yerine bunu söyleriz."
+   "segment": 61,
+   "problem": "“Kullanıcı tarafından” can be read as saying the user performs the analysis. “From the user's side” identifies the perspective the study takes.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Blokların ne zaman geldiğine kullanıcı açısından bakar: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti."
   }
  ],
- "could_not_verify": [
-  "The English does not specify whether “small users” and “small senders” are defined by the amount sent, overall activity, or another measure of scale."
- ],
- "responses": {
-  "F1": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F2": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F3": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F4": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F5": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F6": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F7": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F8": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds"
- }
+ "could_not_verify": [],
+ "responses": {}
 }

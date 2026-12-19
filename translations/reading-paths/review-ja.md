@@ -1,38 +1,32 @@
 # Translation review: /ja/reading-paths/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ac99de63c4955469be978bf747b9a9bea8750f60eeaf75ae195ed0431c528fa1`; 9900 tokens in, 6790 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `684306c20aef3f520571307d1321091b4358e2be17f0dab0715f628e63abdda8`; 11085 tokens in, 6072 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. Several passages change what the studies measured or what the blockchain can show. In particular, the translation blurs the distinction between round amounts visible on-chain and how people choose or calculate those amounts.
+Only after the fixes below. The translation blurs a limit on what the research can show, adds an unspecified historical comparison to two copies of a study title, and turns a comparison about block timing and fee rates into a graded claim.
 
 ## Findings
 
-- **F1** (major, segment 6): 「証明された手順の連なり」 reads as a series of validated procedures. The English says the reading order is not a chain of established results that build on one another.  
-  Proposed fix: 実証されたことを一つずつ積み上げていく順序ではありません。
-- **F2** (major, segment 13): 「金額を考えるとき」 recasts the question about which unit people count in as a question specifically about how they think.  
-  Proposed fix: <a href="#dollars">人々はビットコインとドルのどちらを金額の単位として使っているのか？</a>
-- **F3** (critical, segment 18): 「使われる頻度が下がっており」 specifies a drop in spending frequency for bitcoin overall. The English says that bitcoin overall is spent less, without specifying a count or frequency of spending events in this clause.  
-  Proposed fix: 少額のコインは、過去の同じ年齢のコインよりも頻繁に使われています。一方、ビットコイン全体では以前ほど使われておらず、その減少が、単にコインが古くなったことだけでどこまで説明できるかは、まだ分かっていません。
-- **F4** (critical, segment 22): 「2014–19年以降」 can be read as saying the gap narrowed after 2019. The English uses the 2014–19 period as the reference for how much the gap has narrowed.  
-  Proposed fix: その差は、2014–19年の水準から大きく縮まりました。
-- **F5** (critical, segment 26): 「ビットコインの主な切りのよい単位に当てはまるもの」 can mean amounts that match the units themselves, rather than amounts that are round when expressed in those units. The finding compares roundness under two denominations.  
-  Proposed fix: 現在、ビットコインのネットワークに記録された少額の金額では、ビットコインの主な切りのよい単位で表した場合よりも、ドルに換算した場合のほうが、切りのよい値になる割合が高いです。主な理由は、ビットコインで切りのよい金額が以前よりはるかにまれになったことです。
-- **F6** (major, segment 29): 「金額を考えるとき」 recasts the question about which unit people count in as a question specifically about how they think. The next segment presents thinking in dollars as a possibility, not as the question's definition.  
-  Proposed fix: 人々はビットコインとドルのどちらを金額の単位として使っているのか？
-- **F7** (critical, segment 30): 「金額がどう丸められているか」 can imply that the blockchain reveals the procedure by which amounts were rounded. In context, the observation is which recorded amounts are round, not how anyone arrived at them.  
-  Proposed fix: チェーンから分かるのは、記録された金額がドルやビットコインで見たときに切りのよい値になっているかどうかです。
-- **F8** (critical, segment 32): 「ビットコインの主な切りのよい単位に当てはまるもの」 can mean amounts that match the units themselves, rather than amounts that are round when expressed in those units. The finding compares roundness under two denominations.  
-  Proposed fix: 現在、ビットコインのネットワークに記録された少額の金額では、ビットコインの主な切りのよい単位で表した場合よりも、ドルに換算した場合のほうが、切りのよい値になる割合が高いです。主な理由は、ビットコインで切りのよい金額が以前よりはるかにまれになったことです。
-- **F9** (major, segment 41): 「これらの合計」 reads as the sum of the preceding figures, rather than the aggregate results in which one pool's actions might not be detectable.  
-  Proposed fix: また、一つのプールがそうしても、その影響が集計結果に表れるとは限りません。
-- **F10** (critical, segment 43): 「使われる頻度が下がっており」 specifies a drop in spending frequency for bitcoin overall. The English says that bitcoin overall is spent less, without specifying a count or frequency of spending events in this clause.  
-  Proposed fix: 少額のコインは、過去の同じ年齢のコインよりも頻繁に使われています。一方、ビットコイン全体では以前ほど使われておらず、その減少が、単にコインが古くなったことだけでどこまで説明できるかは、まだ分かっていません。
-- **F11** (critical, segment 50): 「記録された時刻のずれ」 describes a generic discrepancy in recorded times. The English describes how little the recorded times were shifted in a test for manipulation, without finding signs that miners acted together.  
-  Proposed fix: 記録された時刻をずらす動きもごくわずかでした。
-- **F12** (major, segment 56): 「これらの合計」 reads as the sum of the preceding figures, rather than the aggregate results in which one pool's actions might not be detectable.  
-  Proposed fix: また、一つのプールがそうしても、その影響が集計結果に表れるとは限りません。
+- **F1** (critical, segment 2): 「分からないこと」can mean what is not currently known. “What they can't show” specifically concerns what the studies cannot establish.  
+  Proposed fix: 私たちの研究で分かったことと、その研究では示せないことを見てみましょう。
+- **F2** (major, segment 19): 「それぞれの研究は単独で読めます」says that each study can be read separately. “Each study stands on its own” says that the studies do not depend on one another to support their findings.  
+  Proposed fix: 各研究はそれぞれ独立して成り立っています。
+- **F3** (major, segment 22): 「どのくらいの大きさか」can be read as the physical size of a coin. Here “what size they are” refers to how much bitcoin each coin contains.  
+  Proposed fix: 私たちに見えるのは人ではなくコインだけです。分かるのは、コインがどのくらいの頻度で動くかと、それぞれにいくらのビットコインが含まれているかです。
+- **F4** (critical, segment 23): 「以前より頻繁に」makes the headline sound like a direct comparison between small coins now and small coins in the past. The English title leaves the baseline unstated; the following summary specifies a comparison with historical coins of the same age.  
+  Proposed fix: ［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］
+- **F5** (major, segment 43): 「自分の取り分以上」suggests paying more than an allocation one is entitled to receive. “More than their share” means bearing more than a fair share of the fee burden.  
+  Proposed fix: 小口の利用者は、公平といえる負担分を超えて手数料を支払うことになっていないでしょうか。
+- **F6** (critical, segment 48): 「以前より頻繁に」adds a general past-versus-present comparison for small coins that the English title does not specify. The study summary gives the more specific comparison with historical coins of the same age.  
+  Proposed fix: ［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］
+- **F7** (major, segment 50): 「小さなコイン」does not make clear that “small coins” are defined by their bitcoin amount. In a section about block space and fees, readers could take “small” to refer to data size instead.  
+  Proposed fix: 少額のコインがどのくらいの頻度で使われるかを示しています。
+- **F8** (critical, segment 56): 「記録された時刻のずれ」reports small discrepancies in recorded times. “Recorded times were barely pushed” reports that there was very little shifting of the recorded times, not simply that the timestamps differed little from actual times.  
+  Proposed fix: 記録された時刻がずらされた程度もごくわずかでした。
+- **F9** (critical, segment 61): 「遅いときほど」implies that fee rates rose progressively as blocks came more slowly. The English only reports that fee rates were higher when blocks came more slowly.  
+  Proposed fix: ブロックの生成ペースがより遅かったときには、手数料率はより高い水準にありました。
 
 ## Could not verify
 
-- The supplied excerpts do not specify whether “the cheapest transactions” in segments 39, 40 and 54 are ranked by total fee or by fee rate.
+- Segments 45 and 60 do not specify whether “10% slower” is calculated from the block arrival rate or the interval between blocks. Segments 45, 46 and 60 also do not specify whether “cheapest” is ranked by total fee or fee rate.

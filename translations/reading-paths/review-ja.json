@@ -1,135 +1,101 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "ac99de63c4955469be978bf747b9a9bea8750f60eeaf75ae195ed0431c528fa1",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "684306c20aef3f520571307d1321091b4358e2be17f0dab0715f628e63abdda8",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38448,
- "tokens_in": 9900,
- "tokens_out": 6790,
- "cost_usd": 0.0439,
+ "bytes_sent": 42935,
+ "tokens_in": 11085,
+ "tokens_out": 6072,
+ "cost_usd": 0.0414,
  "usage": {
-  "prompt_tokens": 9900,
-  "completion_tokens": 6790,
-  "total_tokens": 16690,
+  "prompt_tokens": 11085,
+  "completion_tokens": 6072,
+  "total_tokens": 17157,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5208,
+   "reasoning_tokens": 4983,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several passages change what the studies measured or what the blockchain can show. In particular, the translation blurs the distinction between round amounts visible on-chain and how people choose or calculate those amounts.",
+ "verdict": "Only after the fixes below. The translation blurs a limit on what the research can show, adds an unspecified historical comparison to two copies of a study title, and turns a comparison about block timing and fee rates into a graded claim.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 6,
-   "problem": "「証明された手順の連なり」 reads as a series of validated procedures. The English says the reading order is not a chain of established results that build on one another.",
-   "fix": "実証されたことを一つずつ積み上げていく順序ではありません。"
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「分からないこと」can mean what is not currently known. “What they can't show” specifically concerns what the studies cannot establish.",
+   "fix": "私たちの研究で分かったことと、その研究では示せないことを見てみましょう。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 13,
-   "problem": "「金額を考えるとき」 recasts the question about which unit people count in as a question specifically about how they think.",
-   "fix": "<a href=\"#dollars\">人々はビットコインとドルのどちらを金額の単位として使っているのか？</a>"
+   "segment": 19,
+   "problem": "「それぞれの研究は単独で読めます」says that each study can be read separately. “Each study stands on its own” says that the studies do not depend on one another to support their findings.",
+   "fix": "各研究はそれぞれ独立して成り立っています。"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "「使われる頻度が下がっており」 specifies a drop in spending frequency for bitcoin overall. The English says that bitcoin overall is spent less, without specifying a count or frequency of spending events in this clause.",
-   "fix": "少額のコインは、過去の同じ年齢のコインよりも頻繁に使われています。一方、ビットコイン全体では以前ほど使われておらず、その減少が、単にコインが古くなったことだけでどこまで説明できるかは、まだ分かっていません。"
+   "severity": "major",
+   "segment": 22,
+   "problem": "「どのくらいの大きさか」can be read as the physical size of a coin. Here “what size they are” refers to how much bitcoin each coin contains.",
+   "fix": "私たちに見えるのは人ではなくコインだけです。分かるのは、コインがどのくらいの頻度で動くかと、それぞれにいくらのビットコインが含まれているかです。"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 22,
-   "problem": "「2014–19年以降」 can be read as saying the gap narrowed after 2019. The English uses the 2014–19 period as the reference for how much the gap has narrowed.",
-   "fix": "その差は、2014–19年の水準から大きく縮まりました。"
+   "segment": 23,
+   "problem": "「以前より頻繁に」makes the headline sound like a direct comparison between small coins now and small coins in the past. The English title leaves the baseline unstated; the following summary specifies a comparison with historical coins of the same age.",
+   "fix": "［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "「ビットコインの主な切りのよい単位に当てはまるもの」 can mean amounts that match the units themselves, rather than amounts that are round when expressed in those units. The finding compares roundness under two denominations.",
-   "fix": "現在、ビットコインのネットワークに記録された少額の金額では、ビットコインの主な切りのよい単位で表した場合よりも、ドルに換算した場合のほうが、切りのよい値になる割合が高いです。主な理由は、ビットコインで切りのよい金額が以前よりはるかにまれになったことです。"
+   "severity": "major",
+   "segment": 43,
+   "problem": "「自分の取り分以上」suggests paying more than an allocation one is entitled to receive. “More than their share” means bearing more than a fair share of the fee burden.",
+   "fix": "小口の利用者は、公平といえる負担分を超えて手数料を支払うことになっていないでしょうか。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 29,
-   "problem": "「金額を考えるとき」 recasts the question about which unit people count in as a question specifically about how they think. The next segment presents thinking in dollars as a possibility, not as the question's definition.",
-   "fix": "人々はビットコインとドルのどちらを金額の単位として使っているのか？"
+   "severity": "critical",
+   "segment": 48,
+   "problem": "「以前より頻繁に」adds a general past-versus-present comparison for small coins that the English title does not specify. The study summary gives the more specific comparison with historical coins of the same age.",
+   "fix": "［少額のコインはより頻繁に動くが、ビットコイン全体では動く頻度が下がっている］"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "「金額がどう丸められているか」 can imply that the blockchain reveals the procedure by which amounts were rounded. In context, the observation is which recorded amounts are round, not how anyone arrived at them.",
-   "fix": "チェーンから分かるのは、記録された金額がドルやビットコインで見たときに切りのよい値になっているかどうかです。"
+   "severity": "major",
+   "segment": 50,
+   "problem": "「小さなコイン」does not make clear that “small coins” are defined by their bitcoin amount. In a section about block space and fees, readers could take “small” to refer to data size instead.",
+   "fix": "少額のコインがどのくらいの頻度で使われるかを示しています。"
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 32,
-   "problem": "「ビットコインの主な切りのよい単位に当てはまるもの」 can mean amounts that match the units themselves, rather than amounts that are round when expressed in those units. The finding compares roundness under two denominations.",
-   "fix": "現在、ビットコインのネットワークに記録された少額の金額では、ビットコインの主な切りのよい単位で表した場合よりも、ドルに換算した場合のほうが、切りのよい値になる割合が高いです。主な理由は、ビットコインで切りのよい金額が以前よりはるかにまれになったことです。"
+   "segment": 56,
+   "problem": "「記録された時刻のずれ」reports small discrepancies in recorded times. “Recorded times were barely pushed” reports that there was very little shifting of the recorded times, not simply that the timestamps differed little from actual times.",
+   "fix": "記録された時刻がずらされた程度もごくわずかでした。"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 41,
-   "problem": "「これらの合計」 reads as the sum of the preceding figures, rather than the aggregate results in which one pool's actions might not be detectable.",
-   "fix": "また、一つのプールがそうしても、その影響が集計結果に表れるとは限りません。"
-  },
-  {
-   "id": "F10",
    "severity": "critical",
-   "segment": 43,
-   "problem": "「使われる頻度が下がっており」 specifies a drop in spending frequency for bitcoin overall. The English says that bitcoin overall is spent less, without specifying a count or frequency of spending events in this clause.",
-   "fix": "少額のコインは、過去の同じ年齢のコインよりも頻繁に使われています。一方、ビットコイン全体では以前ほど使われておらず、その減少が、単にコインが古くなったことだけでどこまで説明できるかは、まだ分かっていません。"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "「記録された時刻のずれ」 describes a generic discrepancy in recorded times. The English describes how little the recorded times were shifted in a test for manipulation, without finding signs that miners acted together.",
-   "fix": "記録された時刻をずらす動きもごくわずかでした。"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 56,
-   "problem": "「これらの合計」 reads as the sum of the preceding figures, rather than the aggregate results in which one pool's actions might not be detectable.",
-   "fix": "また、一つのプールがそうしても、その影響が集計結果に表れるとは限りません。"
+   "segment": 61,
+   "problem": "「遅いときほど」implies that fee rates rose progressively as blocks came more slowly. The English only reports that fee rates were higher when blocks came more slowly.",
+   "fix": "ブロックの生成ペースがより遅かったときには、手数料率はより高い水準にありました。"
   }
  ],
  "could_not_verify": [
-  "The supplied excerpts do not specify whether “the cheapest transactions” in segments 39, 40 and 54 are ranked by total fee or by fee rate."
+  "Segments 45 and 60 do not specify whether “10% slower” is calculated from the block arrival rate or the interval between blocks. Segments 45, 46 and 60 also do not specify whether “cheapest” is ranked by total fee or fee rate."
  ],
- "responses": {
-  "F1": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F2": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F3": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F4": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F5": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F6": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F7": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F8": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F9": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F10": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F11": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error",
-  "F12": "rejected: round 3, nuance only; the translation follows the English scope and wording, the fix rewrites it with more specific claims than the source; no clear factual or number error"
- }
+ "responses": {}
 }

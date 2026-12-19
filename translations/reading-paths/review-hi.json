@@ -1,77 +1,113 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "66d7b2075aecec1ea418dff6537e08766877f2c88f98c41b855bf83bd9e4ddf3",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "0984842fe455861981e0430188bd96ab9bc2fe2d1f4ed9995e24dd327fe081d1",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 45817,
- "tokens_in": 9437,
- "tokens_out": 4276,
- "cost_usd": 0.0308,
+ "bytes_sent": 51056,
+ "tokens_in": 10462,
+ "tokens_out": 6808,
+ "cost_usd": 0.0445,
  "usage": {
-  "prompt_tokens": 9437,
-  "completion_tokens": 4276,
-  "total_tokens": 13713,
+  "prompt_tokens": 10462,
+  "completion_tokens": 6808,
+  "total_tokens": 17270,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3521,
+   "reasoning_tokens": 5440,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish rounding patterns from how amounts are displayed, make clear what the aggregate figures may miss, and avoid adding time bounds or exact timing that the English does not state.",
+ "verdict": "Only after the fixes below. The Hindi needs to preserve the distinction between bending and breaking rules, state the scope and limits of the findings clearly, and make clear that correction notices are not tied to weeks with a new publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 30,
-   "problem": "“राशियाँ किस तरह गोल संख्याओं में दिखती हैं” makes the observation sound like a matter of how amounts are displayed. The English says the blockchain shows the rounding patterns in the amounts themselves.",
-   "fix": "ब्लॉकचेन दिखाता है कि दर्ज राशियों में राउंडिंग का क्या पैटर्न है।"
+   "segment": 2,
+   "problem": "“अध्ययनों ने क्या पाया और क्या नहीं दिखा सकते” drops “our” and uses the subject marked with “ने” for two verbs that require different constructions. This obscures the contrast between what the studies found and what they cannot show.",
+   "fix": "Bitcoin के अर्थशास्त्र से अभी परिचित नहीं हैं? “क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है?” जैसे सीधे सवाल से शुरू करें और देखें कि हमारे अध्ययनों में क्या पता चला और वे क्या नहीं दिखा सकते।"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "In “वह इन कुल आँकड़ों में ज़रूरी नहीं कि दिखे,” “वह” reads as referring to the pool. The limitation is that a single pool’s act of holding back space might not be detectable in the aggregate figures.",
-   "fix": "<b>यह क्या नहीं दिखाता:</b> यह नहीं दिखा सकता कि पूल कभी जगह रोककर नहीं रखते। अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि उसका ऐसा करना इन कुल आँकड़ों में दिखे।"
+   "severity": "major",
+   "segment": 5,
+   "problem": "“उन्हें तोड़ना” means breaking the rules outright. The English asks whether miners bend the rules for gain, which need not involve an outright violation.",
+   "fix": "क्या माइनर तब भी नियमों का पालन करते हैं जब नियमों को अपने पक्ष में मोड़ना फ़ायदेमंद हो?"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“2009 से अब तक के 235 दो-सप्ताह के दौरों” implies that the 235 periods cover the span from 2009 through the present. The English says the study examined 235 two-week periods since 2009 without specifying coverage through the present.",
-   "fix": "2009 से आगे की दो-दो हफ़्ते की 235 अवधियों में हमें इस बात का कोई संकेत नहीं मिला कि माइनरों ने ऐसा मिलकर किया: रीसेट से पहले ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं आई, और दर्ज किए गए समय में बस नाममात्र का खिसकाव दिखा।"
+   "severity": "major",
+   "segment": 19,
+   "problem": "“हर अध्ययन अपने आप में पूरा है” can imply that each study gives a complete answer. The English says that the studies stand independently, rather than forming a chain of proven steps.",
+   "fix": "हर अध्ययन को बाकी अध्ययनों से अलग पढ़ा जा सकता है।"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“हर दो हफ़्ते पर होने वाले” states that the reset occurs on an exact two-week calendar schedule. The English calls it the “two-week difficulty reset” without making that stronger timing claim.",
-   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह परखता है कि क्या माइनरों ने दो हफ़्ते के चक्र वाले कठिनाई रीसेट में हेराफेरी करने के लिए मिलकर काम किया।"
+   "severity": "major",
+   "segment": 22,
+   "problem": "“वे कितनी बार हिलते हैं और कितने बड़े हैं” sounds like physical motion and size. The observable quantities are how often coins are transferred and how much bitcoin they contain.",
+   "fix": "हम लोगों को नहीं देख सकते, सिर्फ़ कॉइन को देख सकते हैं: वे कितनी बार स्थानांतरित होते हैं और हर कॉइन में कितनी राशि है।"
   },
   {
    "id": "F5",
    "severity": "critical",
+   "segment": 38,
+   "problem": "“बिटकॉइन में गोल राशियाँ बहुत कम हो गई हैं” can mean that the amounts themselves have shrunk. The finding is that amounts that are round in bitcoin occur much less often than before.",
+   "fix": "मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“शुल्क देना पड़ता है” turns the English description that every transaction pays a fee into an explicit requirement for block inclusion. The English does not state a protocol requirement.",
+   "fix": "ब्लॉक में जगह पाने के लिए हर Bitcoin लेनदेन पर शुल्क दिया जाता है, और हर ब्लॉक में जगह सीमित है।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 47,
+   "problem": "In “कोई एक पूल ऐसा करे तो वह … दिखे,” “वह” can refer to the pool. The limitation is that a single pool's act of holding back space might not be detectable in the totals, not that the pool itself might not appear.",
+   "fix": "और अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि जगह रोकने का उसका काम इन कुल आँकड़ों में दिखे।"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
    "segment": 56,
-   "problem": "In “वह इन कुल आँकड़ों में ज़रूरी नहीं कि दिखे,” “वह” reads as referring to the pool. The English says that the pool’s act of holding back space, not the pool itself, might go undetected in the aggregate figures.",
-   "fix": "<b>यह क्या नहीं दिखाता:</b> यह नहीं दिखा सकता कि पूल कभी जगह रोककर नहीं रखते। अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि उसका ऐसा करना इन कुल आँकड़ों में दिखे।"
+   "problem": "“2009 से अब तक के 235 दो-सप्ताह के दौरों में” can read as if 235 were the total number of two-week periods from 2009 to the present. The English gives the number of periods examined, without saying that they exhaust the interval.",
+   "fix": "हमने 2009 से शुरू होने वाली अवधि के 235 दो-सप्ताह के दौरों की जाँच की। इनमें हमें इस बात का कोई संकेत नहीं मिला कि माइनरों ने मिलकर अगले दौर की माइनिंग को आसान बनाया: ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं आई, और दर्ज किए गए समय में बस नाममात्र का खिसकाव दिखा।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“ब्लॉक के समय” can mean a block's recorded timestamp, and “उपयोगकर्ता की तरफ़ से” can mean on the user's behalf. The English is about the time between block arrivals from the user's perspective.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह उपयोगकर्ता के नज़रिए से देखता है कि ब्लॉक कितने अंतराल पर आते हैं: जब ब्लॉक आने में ज़्यादा समय लगा, तब शुल्क दरें ज़्यादा थीं।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 62,
+   "problem": "In “कोई एक पूल ऐसा करे तो वह … दिखे,” “वह” can refer to the pool rather than its act of holding back space. The English says that the aggregate figures may not reveal the act.",
+   "fix": "और अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि जगह रोकने का उसका काम इन कुल आँकड़ों में दिखे।"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 71,
+   "problem": "“साथ में किसी भी सुधार की सूचना” can read as saying that correction notices accompany the weekly publication email and therefore go out only in publication weeks. The English promises notice of any correction in addition to those emails.",
+   "fix": "जिन हफ़्तों में कोई नया प्रकाशन होता है, सिर्फ़ उन्हीं हफ़्तों में एक ईमेल भेजते हैं। किसी भी सुधार की सूचना भी भेजते हैं।"
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F2": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F3": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F4": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds",
-  "F5": "rejected: round 3 (final); the translation keeps the English meaning and register, the point is a wording preference or a stricter reading than the English supports, not a clear factual/number/meaning error, so no text edit; the reviewer cannot see earlier rounds"
- }
+ "responses": {}
 }

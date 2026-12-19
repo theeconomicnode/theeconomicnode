@@ -1,33 +1,31 @@
 # Translation review: /de/reading-paths/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6def0ce2bcb9546bbae0743b573d58c72290813b7b6e61c933f4790f2fafc3c0`; 8977 tokens in, 4483 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `642d3068e64f48f40013c3179f9826cdb99f8f0e96f2a8ac3e7b3f4c4a8d735a`; 9943 tokens in, 4378 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The German blurs a spending-frequency finding, changes how the comparison of round amounts is defined, and leaves one of the mining study’s limitations incomplete.
+Only after the fixes below. The translation omits a limitation in the page description, leaves another limitation incomplete, and risks misrepresenting what the studies measured.
 
 ## Findings
 
-- **F1** (major, segment 2): “mit ihren Befunden und dem, was sie nicht zeigen” does not make clear that each study is presented with its own findings and limits. The second “sie” can also refer to the findings rather than the studies.  
-  Proposed fix: Beginnen Sie mit einer Frage zu Bitcoin als Geld. Jeder Lesepfad enthält eine kurze Liste unserer Studien zu dieser Frage. Zu jeder Studie erfahren Sie, welche Befunde sie erbracht hat und was sie nicht zeigt.
-- **F2** (major, segment 5): “die einschlägigen Studien zu erkunden, was sie gefunden haben und was sie nicht zeigen können” does not clearly connect the studies, their findings, and their limits: the clauses are tacked onto “die Studien zu erkunden” without a grammatical link.  
-  Proposed fix: Wählen Sie unten eine Frage aus, um sich über die einschlägigen Studien, ihre Befunde und die Grenzen ihrer Aussagekraft zu informieren.
-- **F3** (critical, segment 18): “in geringerem Umfang ausgegeben” reads as a decrease in the volume spent. The finding is about how often bitcoin is spent overall, as segment 19 makes clear.  
+- **F1** (critical, segment 2): «lesen Sie, was unsere Studien fanden» omits “and what they can't show,” dropping the description's explicit limitation.  
+  Proposed fix: Neu in der Bitcoin-Ökonomie? Beginnen Sie mit einer einfachen Frage, etwa ob Bitcoin ausgegeben oder gespart wird, und lesen Sie, was unsere Studien ergeben haben und was sie nicht zeigen können.
+- **F2** (major, segment 5): «sie zu umgehen» suggests bypassing the rules, whereas “bending them” asks about stretching the rules to gain an advantage.  
+  Proposed fix: Halten sich Miner an die Regeln, wenn es sich lohnen würde, sie zu ihren Gunsten zurechtzubiegen?
+- **F3** (critical, segment 24): «in geringerem Umfang ausgegeben» suggests a lower total volume. The comparison concerns how often existing bitcoin is spent overall, as segment 25 makes clear.  
   Proposed fix: während Bitcoin insgesamt seltener ausgegeben wird
-- **F4** (critical, segment 26): “entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” reads as matching specific Bitcoin amount levels. The English compares whether amounts are round in dollars with whether they are round when expressed in Bitcoin’s main round units.  
-  Proposed fix: Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind.
-- **F5** (major, segment 30): “ob und in welcher Währung die erfassten Beträge rund sind” narrows “how amounts are rounded” and can suggest that the blockchain identifies a particular currency for each amount. The English describes observable rounding patterns.  
-  Proposed fix: Die Blockchain zeigt, welche Rundungsmuster die Beträge aufweisen.
-- **F6** (critical, segment 32): “entsprechen … den wichtigsten runden Betragsstufen in Bitcoin” makes the Bitcoin side of the comparison sound like a match to specific amount levels, rather than a test of roundness in Bitcoin’s main round units.  
-  Proposed fix: Kleine Beträge, die im Bitcoin-Netzwerk erfasst werden, sind inzwischen häufiger in Dollar rund als in den wichtigsten runden Bitcoin-Einheiten. Das liegt vor allem daran, dass in Bitcoin runde Beträge viel seltener geworden sind.
-- **F7** (critical, segment 43): “in geringerem Umfang ausgegeben” reads as a decrease in the volume spent rather than in how often bitcoin is spent overall.  
+- **F4** (major, segment 36): «Die Rundung» suggests that a rounding operation was performed. The passage is about whether the recorded amounts are round, not whether someone rounded them.  
+  Proposed fix: Ob die Beträge rund sind, zeigt, in welcher Form sie auf der Blockchain erfasst sind, nicht aber, was jemand dachte oder was etwas kostete.
+- **F5** (major, segment 38): «in den wichtigsten runden Einheiten von Bitcoin» can be read as referring to different units of account, such as BTC and sats, rather than to round amount levels. The same comparison is clearer in segments 9 and 32.  
+  Proposed fix: Kleine Beträge, die im Netzwerk von Bitcoin erfasst werden, entsprechen inzwischen häufiger runden Dollarbeträgen als den wichtigsten runden Betragsstufen in Bitcoin. Das liegt vor allem daran, dass runde Bitcoin-Beträge deutlich seltener geworden sind.
+- **F6** (critical, segment 49): «in geringerem Umfang ausgegeben» suggests a lower total volume rather than less frequent spending of existing bitcoin overall. This repeats the change in segment 24.  
   Proposed fix: während Bitcoin insgesamt seltener ausgegeben wird
-- **F8** (major, segment 48): “ihren Spielraum auszunutzen” suggests using discretion the rules allow. “Bending them” asks whether miners bend the rules themselves.  
-  Proposed fix: Wenn es sich nach diesen Regeln auszahlt, sie zurechtzubiegen, tun Miner das dann?
-- **F9** (major, segment 49): “verlockt Miner zur Manipulation” explicitly names manipulation as the action in the translated title. The English title leaves the action implicit.  
-  Proposed fix: [Die Anpassung der Mining-Schwierigkeit bei Bitcoin ist für Miner eine Versuchung. Es gibt keinen Hinweis darauf, dass sie ihr nachgeben]
-- **F10** (critical, segment 52): “Ebenso wenig kann sie Effekte unterhalb der Schwellen, die wir vorab festgelegt haben” is missing “ausschließen,” leaving the second limitation incomplete. “Allein” also describes who acted without explicitly preserving the isolated nature of the manipulation.  
-  Proposed fix: <b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der Schwellen ausschließen, die wir vorab festgelegt haben.
+- **F7** (major, segment 54): «ihren Spielraum auszunutzen» makes “bending the rules” sound like ordinary use of discretion the rules explicitly allow.  
+  Proposed fix: Wenn es sich nach diesen Regeln auszahlt, sie zu ihren Gunsten zurechtzubiegen, tun Miner das dann?
+- **F8** (major, segment 56): «Die Blöcke wurden nicht nennenswert langsamer» leaves it unclear what slowed and can suggest slower processing or propagation of individual blocks. The observation is about the time between blocks.  
+  Proposed fix: Die Blöcke folgten nicht in nennenswert größeren Abständen aufeinander
+- **F9** (critical, segment 58): «ein einzelner Miner oder Pool allein» identifies a lone actor but does not preserve the qualification “isolated manipulation.” The sentence beginning «Ebenso wenig kann sie Effekte» also lacks «ausschließen», leaving the limitation about effects below the pre-set thresholds incomplete.  
+  Proposed fix: <b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der von uns vorab festgelegten Schwellen ausschließen.
 
 ## Could not verify
 

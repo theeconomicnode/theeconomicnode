@@ -1,30 +1,22 @@
 # Translation review: /tr/reading-paths/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `61955c5f9f2fd9cbb5bf4032e5311e065df3fe27069d791ec68ab4557ac2117e`; 9264 tokens in, 6932 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d5e415ed6e44b3f5d499756586dbea038afd7047a2aed4845351038e1224409e`; 10315 tokens in, 3295 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should make clear that the mining study observed very little shift in recorded times, not that it established that someone altered them. The fee questions and the comparisons involving coin age and round amounts also need clarification.
+Only after the fixes below. The translation needs to preserve the hypothetical payoff in the opening question, clarify that each study can be assessed independently, and state the scope and perspective of the two study summaries accurately.
 
 ## Findings
 
-- **F1** (major, segment 10): “Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.  
-  Proposed fix: <a href="#fees">Ücretler küçük ölçekli kullanıcılar için adil mi?</a>
-- **F2** (major, segment 19): “Coin'lerin yalnızca yaşlanıp yaşlanmadığını sorar” can read as asking only whether the coins aged. The question is whether aging alone accounts for the change in spending frequency.  
-  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığına bakar ve bu sıklıktaki değişimin yalnızca coin'lerin yaşlanmasıyla açıklanıp açıklanamayacağını sorgular.
-- **F3** (major, segment 26): “Bitcoin'in ana yuvarlak birimleri cinsinden” reads as expressing amounts in a different unit and then checking whether they are round. The comparison is between amounts that match round dollar values and amounts that match the main round values in bitcoin.  
-  Proposed fix: Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi.
-- **F4** (major, segment 32): “Bitcoin'in ana yuvarlak birimleri cinsinden” obscures the comparison by making the round bitcoin values sound like units into which the amounts are converted.  
-  Proposed fix: Bitcoin ağında kaydedilen küçük tutarlarda artık dolar cinsinden yuvarlak değerlere, bitcoin cinsinden başlıca yuvarlak değerlere kıyasla daha sık rastlanıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi.
-- **F5** (major, segment 36): “Küçük kullanıcılar” can be read as referring to the users themselves rather than to the scale of their Bitcoin use.  
-  Proposed fix: Ücretler küçük ölçekli kullanıcılar için adil mi?
-- **F6** (major, segment 37): “Küçük gönderenlere” describes the senders as small without making clear that the question concerns people sending bitcoin on a small scale.  
-  Proposed fix: Bu teklif, küçük ölçekli gönderim yapanlara olması gerekenden daha pahalıya mı mal oluyor?
-- **F7** (critical, segment 50): “Kaydedilen zamanlar çok az kaydırıldı” reads as a finding that someone altered the recorded times. The English reports very little displacement without establishing that anyone deliberately changed the records.  
-  Proposed fix: ve kaydedilen zamanlarda çok az kayma görüldü.
-- **F8** (major, segment 59): “Bir çalışmayı soruya uydurmaya çalışmak” suggests changing the study to fit the question. The English is about not presenting a study as answering more than its evidence supports.  
-  Proposed fix: Bir soru daha fazla kanıt gerektirdiğinde, bir çalışmayı kapsamını aşan bir soruya yanıt olarak sunmak yerine bunu söyleriz.
+- **F1** (major, segment 5): “Kuralları esnetmek kazandırdığında” can be read as referring to a payoff that actually occurred. “Would pay” asks whether miners follow the rules in situations where bending them would be profitable, without assuming they did so.  
+  Proposed fix: Kuralları esnetmenin kazanç sağlayacağı durumlarda madenciler kurallara uyuyor mu?
+- **F2** (major, segment 19): “Her çalışma kendi başına durur” is a literal rendering that does not clearly convey that each study can be assessed independently of the others in the suggested sequence.  
+  Proposed fix: Her çalışma diğerlerinden bağımsız olarak değerlendirilebilir.
+- **F3** (critical, segment 56): “235 iki haftalık dönem boyunca” can imply a single continuous span of 235 consecutive periods. The English reports results from 235 two-week periods since 2009 without saying those periods were consecutive.  
+  Proposed fix: Replace “2009'dan bu yana 235 iki haftalık dönem boyunca,” with “2009'dan bu yana incelenen 235 iki haftalık dönemde”.
+- **F4** (major, segment 61): “Kullanıcı tarafından” can be read as saying the user performs the analysis. “From the user's side” identifies the perspective the study takes.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Blokların ne zaman geldiğine kullanıcı açısından bakar: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti.
 
 ## Could not verify
 
-- The English does not specify whether “small users” and “small senders” are defined by the amount sent, overall activity, or another measure of scale.
+Nothing listed.

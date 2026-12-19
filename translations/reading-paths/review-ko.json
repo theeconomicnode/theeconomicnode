@@ -1,69 +1,85 @@
 {
  "page": "/reading-paths/",
  "lang": "ko",
- "translation_sha256": "b0436b7ed8216fe8b49c5afa7d5364add0666ec633658994249afa88f84cc1a8",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "896138e60d17c307d67c9fba10af385e2fd47ca9e351b1c24778c1fffdd9a239",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37234,
- "tokens_in": 9481,
- "tokens_out": 4676,
- "cost_usd": 0.0329,
+ "bytes_sent": 41525,
+ "tokens_in": 10595,
+ "tokens_out": 4586,
+ "cost_usd": 0.0335,
  "usage": {
-  "prompt_tokens": 9481,
-  "completion_tokens": 4676,
-  "total_tokens": 14157,
+  "prompt_tokens": 10595,
+  "completion_tokens": 4586,
+  "total_tokens": 15181,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4096,
+   "reasoning_tokens": 3651,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation narrows what the fee study cannot rule out and can make the mining result sound as though it was established separately for every period.",
+ "verdict": "Only after the fixes below. The translation turns rule-bending into outright rule-breaking, obscures the comparison used in the round-amount finding, and can overstate the coverage of the mining study.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "“블록 공간을 일부러 비워 두는” specifies deliberately leaving block space empty. “Hold back space” does not specify how space is withheld, so the Korean narrows the study’s limitation.",
-   "fix": "<b>보여 주지 않는 것:</b> 채굴 풀이 블록 공간의 공급을 의도적으로 제한하는 일이 전혀 없음을 보여 줄 수는 없습니다. 채굴 풀 하나만 그렇게 한다고 해서 그 사실이 이 합계에 반드시 드러나는 것은 아닙니다."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“결제 네트워크” departs from the fixed term “지불” for “payment” and can suggest a checkout or settlement network rather than a network for making payments.",
+   "fix": "지불 네트워크"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 48,
-   "problem": "“규칙의 허점을 이용하는 편이 이득이 될 때” restricts rule-bending to exploiting a loophole and leaves implicit that the incentive comes from the rules themselves.",
-   "fix": "규칙을 편법으로 적용하는 쪽이 그 규칙 아래에서 이득을 본다면, 채굴자들은 그렇게 할까요?"
+   "segment": 5,
+   "problem": "“규칙을 어기는 편이 이득일 때” asks about outright rule-breaking. “Bending them” also covers using the rules to one's advantage without formally breaking them.",
+   "fix": "규칙의 취지를 벗어나는 편법이 이득이 될 때에도 채굴자는 규칙을 따를까요?"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 50,
-   "problem": "“235개 전체에서” can read as saying that no sign was found in each of the 235 periods. “Across 235 two-week periods” states the scope of the evidence without claiming a separate result for every period.",
-   "fix": "2009년 이후 두 주 단위 기간 235개를 살펴본 결과, 채굴자들이 함께 그렇게 했다는 징후는 찾지 못했습니다."
+   "segment": 9,
+   "problem": "“비트코인에서 딱 떨어지는 주요 단위에 맞는 경우” can mean amounts that match particular denominations. The finding compares how often amounts are round when expressed in dollars with how often they are round in bitcoin's main round units.",
+   "fix": "비트코인 네트워크에 기록된 소액은 이제 비트코인의 주요 ‘딱 떨어지는 단위’를 기준으로 볼 때보다 달러로 환산해 볼 때 딱 떨어지는 경우가 더 많습니다. 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다."
   },
   {
    "id": "F4",
    "severity": "critical",
+   "segment": 32,
+   "problem": "“비트코인에서 딱 떨어지는 주요 단위에 맞는 경우” can mean amounts that match particular denominations, rather than amounts that are round when expressed in those units.",
+   "fix": "비트코인 네트워크에 기록된 소액은 이제 비트코인의 주요 ‘딱 떨어지는 단위’를 기준으로 볼 때보다 달러로 환산해 볼 때 딱 떨어지는 경우가 더 많습니다. 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“비트코인에서 딱 떨어지는 주요 단위에 맞는 경우” can mean amounts that match particular denominations, rather than amounts that are round when expressed in those units.",
+   "fix": "비트코인 네트워크에 기록된 소액은 이제 비트코인의 주요 ‘딱 떨어지는 단위’를 기준으로 볼 때보다 달러로 환산해 볼 때 딱 떨어지는 경우가 더 많습니다. 주된 이유는 비트코인으로 딱 떨어지는 금액이 훨씬 드물어졌기 때문입니다."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
    "segment": 56,
-   "problem": "“블록 공간을 일부러 비워 두는” specifies deliberately leaving block space empty. “Hold back space” does not specify how space is withheld, so the Korean narrows the study’s limitation.",
-   "fix": "<b>보여 주지 않는 것:</b> 채굴 풀이 블록 공간의 공급을 의도적으로 제한하는 일이 전혀 없음을 보여 줄 수는 없습니다. 채굴 풀 하나만 그렇게 한다고 해서 그 사실이 이 합계에 반드시 드러나는 것은 아닙니다."
+   "problem": "“2009년 이후 두 주 단위 기간 235개 전체에서” can imply exhaustive coverage since 2009 or a separate no-sign finding for every period. The English reports one finding from an analysis covering 235 periods.",
+   "fix": "2009년 이후의 두 주 단위 기간 235개를 분석한 결과, 채굴자들이 함께 다음 기간의 채굴을 더 쉽게 만들었다는 징후는 찾지 못했습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“비트코인 경제를 발견 하나씩 이해합니다” leaves the role of “발견” unclear and invites a reading in which the Bitcoin economy is itself being discovered. The English says that each finding helps readers understand the economy.",
+   "fix": "발견을 하나씩 살펴보며 비트코인 경제를 이해합니다."
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3, nuance only; Korean follows the English wording and scope (hold back space / 235 periods stated as scope, not per-period result); the fix rewrites the sentence or restates it more narrowly than the source",
-  "F2": "rejected: round 3, nuance only; Korean follows the English wording and scope (hold back space / 235 periods stated as scope, not per-period result); the fix rewrites the sentence or restates it more narrowly than the source",
-  "F3": "rejected: round 3, nuance only; Korean follows the English wording and scope (hold back space / 235 periods stated as scope, not per-period result); the fix rewrites the sentence or restates it more narrowly than the source",
-  "F4": "rejected: round 3, nuance only; Korean follows the English wording and scope (hold back space / 235 periods stated as scope, not per-period result); the fix rewrites the sentence or restates it more narrowly than the source"
- }
+ "responses": {}
 }

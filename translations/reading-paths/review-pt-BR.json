@@ -1,61 +1,85 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "67157dfe35a0b3559f70391e5e4b5e53a4c0ee5b6a9d26c3ebf5c4f2005722d7",
- "source_sha256": "30221d837326b93dec9a20cc9001dec08aabf9e9f281899c3b1e53aa2f02d65d",
- "round": 3,
+ "translation_sha256": "019ef4c3a4d80d74fd13a81cd7f766f71dbbd371fe53b3ffbc701a9a3cfa11ae",
+ "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35574,
- "tokens_in": 8903,
- "tokens_out": 3265,
- "cost_usd": 0.0252,
+ "bytes_sent": 39566,
+ "tokens_in": 9900,
+ "tokens_out": 3671,
+ "cost_usd": 0.0283,
  "usage": {
-  "prompt_tokens": 8903,
-  "completion_tokens": 3265,
-  "total_tokens": 12168,
+  "prompt_tokens": 9900,
+  "completion_tokens": 3671,
+  "total_tokens": 13571,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2825,
+   "reasoning_tokens": 3014,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should explicitly distinguish what each study found from what it does not show, and both summaries of the fee study should identify where fee rates rose most.",
+ "verdict": "Only after the fixes below. The translation needs to restore the scope of the studies’ limitations and clarify several questions whose current wording could mislead readers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“O que cada um achou e seus limites” replaces the specific distinction between what each study found and what it does not show with a generic reference to study limitations.",
-   "fix": "Cada roteiro traz uma lista breve dos nossos estudos sobre a pergunta, com os achados de cada estudo e o que ele não mostra."
+   "problem": "“como se o bitcoin é gasto ou guardado” reads as a malformed “as if” construction rather than introducing an example question.",
+   "fix": "Comece por uma pergunta simples, como “O bitcoin é gasto ou guardado?”,"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 39,
-   "problem": "“Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. Segment 40 makes clear that the cheapest transactions saw the largest increase.",
-   "fix": "De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
+   "segment": 2,
+   "problem": "“o que achamos e o que não dá para mostrar” can sound like the authors’ opinion followed by a general claim about what cannot be shown. The English attributes both the findings and the limitation to the studies.",
+   "fix": "e veja o que nossos estudos encontraram e o que eles não conseguem mostrar."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Foram as que mais variaram” can describe greater fluctuation rather than the largest increase in fee rates. The same study is described in segment 40 as finding the largest increase for the cheapest transactions.",
-   "fix": "De 2016 a 2024, quando os blocos vinham 10% mais devagar, a taxa típica por unidade de tamanho foi cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“forçá-las” can suggest enforcing the rules, whereas “bending them” means working around them for an advantage.",
+   "fix": "Os mineradores seguem as regras quando seria vantajoso contorná-las?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“se aproveitar das regras” can mean simply benefiting from the rules as intended. “Game” asks whether miners can exploit how the rules work.",
+   "fix": "<a href=\"#miners\">Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Ser redondo mostra como os valores são escritos na cadeia” leaves the subject unclear and uses “cadeia” alone for the blockchain, obscuring where the amounts are recorded.",
+   "fix": "O arredondamento mostra como os valores são registrados na blockchain, não o que alguém estava pensando nem quanto algo custou."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Os usuários pequenos” is a misleading calque for users who operate on a small scale, and “mais do que a sua parte” sounds like a literal division rather than a question about a fair share of fees.",
+   "fix": "Quem usa bitcoin em pequena escala acaba arcando com uma parcela maior das taxas do que seria justo?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“se aproveitar das regras” can mean simply benefiting from the rules as intended. The heading asks whether miners can exploit how the rules work.",
+   "fix": "Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?"
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3; 'moved most' is the English wording and the preceding segment already states the rise was largest for the cheapest transactions; description limit 62/160 also rules out the longer fix",
-  "F2": "rejected: round 3; 'moved most' is the English wording and the preceding segment already states the rise was largest for the cheapest transactions; description limit 62/160 also rules out the longer fix",
-  "F3": "rejected: round 3; 'moved most' is the English wording and the preceding segment already states the rise was largest for the cheapest transactions; description limit 62/160 also rules out the longer fix"
- }
+ "responses": {}
 }
