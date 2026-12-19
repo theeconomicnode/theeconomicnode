@@ -14,8 +14,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
-   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月12日</span>"
+   "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-guide\">指南</span> <span class=\"muted\">2026年12月12日</span>"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "想亲自查看一项研究背后的数字，或者用这些数据探究自己提出的问题吗？我们发布的每项研究都附带其背后的数据，可免费用于任何目的。本说明以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，展示如何加载数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中展示的所有工具都是免费、开源的（Python、DuckDB 和 R），每个示例都已在发布的文件上运行过。"
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "想亲自查看一项研究背后的数字，或者试着回答自己的问题？我们发布的每项研究都附有其所依据的数据，可免费用于任何目的，无需注册。本说明以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 为例，介绍如何加载这些数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中所示的所有工具都是免费的开源工具（Python、DuckDB 和 R），每个示例都在已发布的文件上运行过。"
   },
   {
    "kind": "attr",
@@ -34,8 +34,33 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：重复使用我们研究成果的指南，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>指南：如何使用我们的研究，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href=\"/methods/notes/asking-an-ai-about-a-study/\">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.",
+   "tr": "<b>你不必是研究人员。</b>下文的代码部分是为想直接处理这些数字的人准备的。如果你只想知道某项研究发现了什么，请阅读该研究，或<a href=\"/methods/notes/asking-an-ai-about-a-study/\">请 AI 助手为你解释</a>。想看看探索数据是什么样子，可以不写代码先试试这个。在任意电子表格（Excel、Google Sheets 或 LibreOffice）中打开 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>。每一行是一天。"
+  },
+  {
+   "kind": "text",
+   "en": "Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.",
+   "tr": "只保留 <code>shape</code> 为 <code>simple</code>、<code>size</code> 为 <code>small</code>、且 <code>day</code> 以 2025 开头的行。"
+  },
+  {
+   "kind": "text",
+   "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
+   "tr": "将 <code>n</code>、<code>usd_near</code> 和 <code>usd_bg</code> 这几列分别求和。"
+  },
+  {
+   "kind": "text",
+   "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
+   "tr": "计算（<code>usd_near</code> 减去 <code>usd_bg</code> 的一半）除以 <code>n</code>。你应该得到 3.9%：这些输出中按美元计为整额的比例，已校正偶然因素，这就是研究中的数字。"
+  },
+  {
+   "kind": "text",
+   "en": "Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI guide</a> shows how to have a study's data explained in conversation.",
+   "tr": "对写一点代码很有把握，或者想请 AI 代劳？下面的部分涵盖 Python、DuckDB 和 R，<a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI 指南</a>则介绍如何在对话中让 AI 解释某项研究的数据。"
   },
   {
    "kind": "text",
@@ -109,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "该研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%按美元计为整额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
+   "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "该研究的第一项发现写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%按美元计为整额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"另一项发现补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
   },
   {
    "kind": "text",
@@ -169,8 +194,8 @@
   },
   {
    "kind": "text",
-   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "一旦与已发布的数字吻合，就每次只改变一处。把 <code>year(day) = 2025</code> 换成 <code>GROUP BY year(day)</code>，即可得到逐年序列。把 <code>size</code> 的筛选值改为 <code>large</code>，可以看到大额输出中相反的模式（发现 F4）。把 <code>shape</code> 的筛选值改为 <code>batch</code>，可以看到批量交易有何不同（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [当一笔交易不是一次支付]解释了这为什么重要）。"
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "一旦与已发布的数字吻合，就每次只改变一处。把 <code>year(day) = 2025</code> 换成 <code>GROUP BY year(day)</code>，即可得到逐年序列。把 <code>size</code> 的筛选值改为 <code>large</code>，可以看到大额输出中相反的模式（见关于大额输出的发现）。把 <code>shape</code> 的筛选值改为 <code>batch</code>，可以看到批量交易有何不同（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [当一笔交易不是一次支付]解释了这为什么重要）。"
   },
   {
    "kind": "text",
@@ -209,8 +234,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
-   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 重复使用我们研究成果的指南，而非实证发现"
+   "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-guide\">指南</span> 重复使用我们研究成果的指南，而非实证发现"
   },
   {
    "kind": "text",
@@ -259,8 +284,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [用免费工具亲自探索我们的数据]. 方法说明. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [用免费工具亲自探索我们的数据]. 指南. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }

@@ -260,3 +260,8 @@ with open(os.path.join(OUT, 'calm.svg'), 'w') as f:
     f.write(calm_svg())
 with open(os.path.join(OUT, 'gap.svg'), 'w') as f:
     f.write(gap_svg())
+
+# The charts say what they show inside the image (December 19, 2026): title, subtitle, scope and definitions.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import standalone  # noqa: E402
+standalone.apply(OUT)
