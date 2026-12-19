@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
+ "post_sha256": "b3d6a979d75913de95920ab821a0729dcc131dadd437dcecc3fa89a46a0e052c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "48443f60949efb032ee7dc760c62574a503a5a1e97849ca890022b15a24cffc9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0393,
+ "usage": {
+  "prompt_tokens": 19117,
+  "completion_tokens": 4030,
+  "total_tokens": 23147,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3374,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Do not publish yet. The opening can be read as reporting a percentage of bitcoin value rather than a percentage of identified change amounts, and it uses “address” before explaining it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“94.7% of it went back” refers to the leftover change and can imply a share of its bitcoin value. The study counts identified change amounts, not their value.",
+   "fix": "Say the guessed change “went back to the same original kind of address 94.7% of the time.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Original kind of address” uses the study’s address terminology before explaining it. The explanation appears only in part 3.",
+   "fix": "At first use, say “Bitcoin’s original kind of address (where bitcoin is received; these addresses start with a 1).”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, parts 1 and 2 image descriptions",
+   "problem": "The descriptions show figures for “2017” without saying that it covers only January to September. The second also gives “2026*” without explaining the asterisk. These are partial-year observations.",
+   "fix": "Add adjacent chart text stating that 2017 covers January to September and 2026 covers January to November."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports persistence and decline without the context that a cheaper address format had arrived, leaving the economic interest less clear.",
+   "fix": "Add: “In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2",
+   "problem": "The supplied X version includes image alt text for charts, but X posts are text only under the house rule.",
+   "fix": "Remove the images from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "The chart artwork was not supplied, so its displayed source, units, date ranges and captions cannot be checked."
+ ],
+ "responses": {}
+}
