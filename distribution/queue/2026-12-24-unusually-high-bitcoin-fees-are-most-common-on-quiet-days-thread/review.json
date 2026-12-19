@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "0bd8ae4dc65d283e455098aaaff848e859a8542cd25923a67bb5a29f1405e9f1",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0419,
+ "usage": {
+  "prompt_tokens": 22387,
+  "completion_tokens": 3904,
+  "total_tokens": 26291,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2956,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication. The thread omits material limits on both comparisons and uses an unexplained study term.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The 2.3-times figure is presented for Bitcoin “transactions” without saying that transactions identified as recording inscriptions were excluded. That widens the population beyond the study.",
+   "fix": "Say the comparison excludes transactions identified by an approximate rule as recording data such as images on Bitcoin, as well as the 1-in-100 exploration sample."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Quiet means fees were low compared with the month before” can imply that the day's typical fee was below the prior-month average. The study also classified days as quiet when the typical rate was above that average but less than 1.5 times it.",
+   "fix": "Say: “Quiet means the day's typical fee rate was less than 1.5 times its average over the previous 30 days.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2 and its image alt",
+   "problem": "“Transactions spending one coin” omits the requirement that they also create one or two outputs. The address-type ratio does not cover all one-coin transactions.",
+   "fix": "Specify transactions that spend one coin and create one or two separately spendable pieces of bitcoin."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“Such fees” implies that both comparisons use the same definition of far-above-typical fees. The study uses different yardsticks for the day comparison and the address comparison.",
+   "fix": "Say that the day comparison allows for how spread out each day's fees were, while the address comparison uses a ten-times rule and a minimum gap above the typical rate."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“One coin” uses a study term without explaining its special meaning. A reader could take it to mean one whole bitcoin.",
+   "fix": "At first use, explain that a coin is one separately spendable piece of bitcoin and can be any amount."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“From 2022 to December 2026” leaves the partial-month endpoint imprecise.",
+   "fix": "Say “from 2022 to December 6, 2026.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Fees are often set by software” does not explain the economic tension behind the finding.",
+   "fix": "Add that a setting chosen once can be ordinary on a busy day but many times the going rate on a quiet one, as a possible explanation."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1–2 images",
+   "problem": "The X version includes image alt text, indicating images, but the house rule makes X posts text only.",
+   "fix": "Remove the images from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart images themselves retain the source, units, full date range and meaningful captions; only their alt text and study metadata were supplied."
+ ],
+ "responses": {}
+}
