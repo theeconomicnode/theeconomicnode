@@ -1,0 +1,52 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "de",
+ "translation_sha256": "374a44627cb0d8c80d8bcd1af74fa6c2524a2812606b0ee3bfebd7c139798850",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35121,
+ "tokens_in": 8341,
+ "tokens_out": 2457,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 8341,
+  "completion_tokens": 2457,
+  "total_tokens": 10798,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2116,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description should make clear which materials readers use and what they compare their results with, and the citation in segment 8 should retain the English title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“aus veröffentlichten Daten und Code” omits that the published data and code belong to the study. “und vergleichen sie” can also be read as comparing the tables and charts with one another rather than with the published versions.",
+   "fix": "Sie müssen unsere Zahlen nicht ungeprüft übernehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie anhand der veröffentlichten Daten und des veröffentlichten Codes dieser Studie neu und vergleichen sie mit den veröffentlichten Fassungen."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Mit einer KI über eine Studie sprechen” replaces the English title of the cited page instead of retaining it and adding the German translation in square brackets.",
+   "fix": "(siehe <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [Mit einer KI über eine Studie sprechen])."
+  }
+ ],
+ "could_not_verify": [
+  "The script introduced in segment 18 and the sample output introduced in segment 19 are not included in the supplied segments."
+ ],
+ "responses": {}
+}

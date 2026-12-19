@@ -1,0 +1,73 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "id",
+ "translation_sha256": "de012627d6368e7bf44c51b39f628b24a1208e762b8cb3eaecceeb85f2b69973",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34456,
+ "tokens_in": 8309,
+ "tokens_out": 3606,
+ "cost_usd": 0.0263,
+ "usage": {
+  "prompt_tokens": 8309,
+  "completion_tokens": 3606,
+  "total_tokens": 11915,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2928,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits the full scope of reproduction, several passages change what the checks establish or detect, and one citation drops the English title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“membangun ulang tabel dan grafik studi Bitcoin” omits “every,” so the description no longer says that every table and chart can be rebuilt. “Dari data dan kode terpublikasi” also leaves implicit that the materials are from that study.",
+   "fix": "Anda tidak perlu percaya begitu saja pada angka kami: cara membangun ulang setiap tabel dan grafik dalam sebuah studi Bitcoin dari data dan kode yang dipublikasikan untuk studi tersebut, lalu membandingkan hasilnya."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "The citation gives only “mengobrol dengan AI tentang sebuah studi.” For a citation to one of the project's own pages, the glossary requires the English title followed by its translation in square brackets.",
+   "fix": "(lihat <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [mengobrol dengan AI tentang sebuah studi])."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Masing-masing menunjukkan hal yang berbeda” says that each check shows something different, which is weaker than saying that each establishes something different.",
+   "fix": "Ada tiga pemeriksaan yang berbeda, dan masing-masing memastikan hal yang berbeda:"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Tidak lagi dapat dibangun ulang” says the chart can no longer be rebuilt, rather than that it has stopped rebuilding in the automatic check. The one-week detection claim concerns a failure in that workflow, not whether reproduction is possible by other means.",
+   "fix": "Kegagalan mencegah situs diperbarui, dan audit harian kami menandai kegagalan pemeriksaan mingguan. Dengan demikian, jika pemeriksaan otomatis tidak lagi berhasil membangun ulang grafik yang telah dipublikasikan, kegagalan itu akan terdeteksi dalam waktu satu minggu."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Hasil yang dipublikasikan berasal dari data dan kode yang dipublikasikan” reads as a claim about how the original results were produced. The English says what reproduction establishes: that the published results can be obtained from the published data and code.",
+   "fix": "Mereproduksi sebuah studi menunjukkan bahwa hasil yang dipublikasikan dapat diperoleh dari data dan kode yang dipublikasikan."
+  }
+ ],
+ "could_not_verify": [
+  "The script and example output introduced in segments 18–19 were not included in the supplied segments, so they could not be compared."
+ ],
+ "responses": {}
+}

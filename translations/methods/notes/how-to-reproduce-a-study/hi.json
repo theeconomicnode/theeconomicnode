@@ -1,0 +1,226 @@
+{
+  "lang": "hi",
+  "source": "/methods/notes/how-to-reproduce-a-study/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "हमारे नतीजे अपने कंप्यूटर पर खुद जाँचें"
+    },
+    {
+      "kind": "description",
+      "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+      "tr": "हमारे आँकड़े सिर्फ़ हमारे कहने पर मानना ज़रूरी नहीं: Bitcoin अध्ययन की हर तालिका और चार्ट को प्रकाशित डेटा और कोड से दोबारा बनाने और मिलान करने का तरीका।"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+      "tr": "<span class=\"badge b-guide\">मार्गदर्शिका</span> <span class=\"muted\">12 दिसंबर 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "हमारे नतीजे अपने कंप्यूटर पर खुद जाँचें"
+    },
+    {
+      "kind": "text",
+      "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+      "tr": "हमारे आँकड़े सिर्फ़ हमारे कहने पर मानना ज़रूरी नहीं है। हमारे अध्ययनों की हर तालिका और हर चार्ट प्रकाशित डेटा से प्रकाशित कोड द्वारा बनता है, इसलिए आप उन्हें अपने कंप्यूटर पर दोबारा बना सकते हैं और जाँच सकते हैं कि आपकी प्रति हमारी प्रति से बाइट-दर-बाइट बिल्कुल मेल खाती है। यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई बिटकॉइन में कीमत तय करता है?] को उदाहरण बनाकर चरण-दर-चरण दिखाता है कि यह कैसे किया जाए।"
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "प्रकाशन का प्रकार"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>मार्गदर्शिका: हमारे शोध का उपयोग कैसे करें, कोई अनुभवजन्य निष्कर्ष नहीं।</b> यह दिखाती है कि हम जो प्रकाशित करते हैं उसका उपयोग कैसे करें। यह कोई परिणाम नहीं बताती, इसका कोई परिणाम प्रकार नहीं है और इसे अध्ययन के रूप में गिना नहीं जाता।"
+    },
+    {
+      "kind": "text",
+      "en": "<b>This guide is for readers comfortable running a few computer commands.</b> You don't need to do this to understand our research. It is here for anyone who wants to check how our published results were produced. <b>Try it now.</b> Open a study's materials page and look at its published code, data and outputs: that is everything another reader would need to reproduce the results. No command line? You can still check. You don't have to run anything to see how a study was built: each study's materials page links its code, data and published outputs, and the section \"We run the same check\" below says how we rerun every study automatically. If you do want to run it yourself, you can ask an AI assistant to walk you through the steps below (see <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a>).",
+      "tr": "<b>यह मार्गदर्शिका उन पाठकों के लिए है जो कुछ कंप्यूटर कमांड चलाने में सहज हैं।</b> हमारे शोध को समझने के लिए आपको यह करने की ज़रूरत नहीं है। यह उन लोगों के लिए है जो जाँचना चाहते हैं कि हमारे प्रकाशित परिणाम कैसे बने। <b>अभी आज़माएँ।</b> किसी अध्ययन का सामग्री पेज खोलें और उसका प्रकाशित कोड, डेटा और आउटपुट देखें: किसी दूसरे पाठक को परिणाम दोबारा बनाने के लिए इतना ही चाहिए। कमांड लाइन नहीं है? फिर भी आप जाँच सकते हैं। यह देखने के लिए कि कोई अध्ययन कैसे बना, कुछ भी चलाना ज़रूरी नहीं है: हर अध्ययन के सामग्री पेज पर उसका कोड, डेटा और प्रकाशित आउटपुट लिंक रहते हैं, और नीचे \"हम भी वही जाँच चलाते हैं\" वाला हिस्सा बताता है कि हम हर अध्ययन को अपने-आप दोबारा कैसे चलाते हैं। अगर आप खुद चलाना चाहें, तो नीचे के चरणों में AI सहायक से अपना मार्गदर्शन करने को कह सकते हैं (देखें <a href=\"/methods/notes/asking-an-ai-about-a-study/\">किसी अध्ययन के बारे में AI से बातचीत</a>)।"
+    },
+    {
+      "kind": "text",
+      "en": "What reproduction means here",
+      "tr": "यहाँ पुनरुत्पादन का अर्थ"
+    },
+    {
+      "kind": "text",
+      "en": "There are three different checks, and they establish different things:",
+      "tr": "तीन अलग-अलग जाँचें हैं, और वे अलग-अलग बातें स्थापित करती हैं:"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+      "tr": "<b>पुनरुत्पादन:</b> प्रकाशित कोड को प्रकाशित डेटा पर चलाने से प्रकाशित तालिकाएँ और चार्ट मिलते हैं। यह नोट इसी के बारे में है। यह दिखाता है कि पेज पर कुछ भी हाथ से संपादित नहीं किया गया है और कुछ भी ऐसे चरण पर निर्भर नहीं है जिसे हमने प्रकाशित नहीं किया।"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+      "tr": "<b>डेटा सत्यापन:</b> आपने जो डेटा डाउनलोड किया है, वही वह डेटा है जिस पर परीक्षण चलाए गए थे। उसका फ़िंगरप्रिंट अध्ययन में दर्ज है।"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+      "tr": "<b>स्वतंत्र पुनरावृत्ति (replication):</b> कोई और व्यक्ति अपने कोड से ब्लॉकचेन से डेटा दोबारा बनाता है और वही उत्तर पाता है। यह सबसे मज़बूत जाँच है, और इसे केवल कोई बाहरी शोधकर्ता ही कर सकता है। हमारा <a href=\"/challenge/\">आपत्ति पेज</a> बताता है कि ऐसी स्वतंत्र पुनरावृत्ति का विवरण हमें कैसे भेजें।"
+    },
+    {
+      "kind": "text",
+      "en": "What you need",
+      "tr": "आपको क्या चाहिए"
+    },
+    {
+      "kind": "text",
+      "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+      "tr": "Python 3 और एक कमांड लाइन। अध्ययन का कोड केवल Python की मानक लाइब्रेरी का उपयोग करता है, इसलिए कुछ इंस्टॉल करने की ज़रूरत नहीं। जिस अध्ययन को अतिरिक्त पैकेज चाहिए, वह उन्हें सटीक संस्करणों के साथ अपनी <code>code/requirements.txt</code> में सूचीबद्ध करता है।"
+    },
+    {
+      "kind": "text",
+      "en": "Each study's materials are published with it, linked from the research materials part of its page: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "हर अध्ययन की सामग्री उसके साथ प्रकाशित होती है और उसके पेज के शोध सामग्री वाले हिस्से से लिंक रहती है: कोड <code>code/</code> में, डेटा <code>data/</code> में, प्रकाशित आउटपुट <code>outputs/</code> में, और प्रोटोकॉल अपने टाइमस्टैम्प प्रमाण के साथ <code>protocol/</code> में।"
+    },
+    {
+      "kind": "text",
+      "en": "Step by step",
+      "tr": "चरण-दर-चरण"
+    },
+    {
+      "kind": "text",
+      "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+      "tr": "यह स्क्रिप्ट अध्ययन का कोड, डेटा और उसके सामग्री पेज पर सूचीबद्ध बारह प्रकाशित आउटपुट डाउनलोड करती है, डेटा का फ़िंगरप्रिंट प्रिंट करती है, हर आउटपुट को दोबारा बनाती है और दोनों फ़ोल्डरों की तुलना करती है। जैसे ही कोई डाउनलोड विफल होता है, यह रुक जाती है, इसलिए कोई गुम या पहुँच से बाहर फ़ाइल कभी मेल खाती हुई नहीं मानी जा सकती:"
+    },
+    {
+      "kind": "text",
+      "en": "Run against the published files, it prints:",
+      "tr": "प्रकाशित फ़ाइलों का इस्तेमाल करके चलाने पर यह प्रिंट करती है:"
+    },
+    {
+      "kind": "text",
+      "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+      "tr": "तुलना दोनों दिशाओं में चलती है। जो प्रकाशित आउटपुट दोबारा बनाने में नहीं बना, उसे \"Only in published\" बताया जाता है; जो फ़ाइल दोबारा बनाने में लिखी गई पर हमने प्रकाशित नहीं की, उसे \"Only in rebuilt\"; और किसी भी बदलाव को \"Files … differ\"। बारह फ़ाइलों का बाइट-दर-बाइट मेल खाना यानी परीक्षण के नतीजे, हर तालिका और हर चार्ट, हर SVG के आख़िरी बाइट तक, एक जैसे हैं। (macOS पर <code>sha256sum</code> की जगह <code>shasum -a 256</code> का उपयोग करें।)"
+    },
+    {
+      "kind": "text",
+      "en": "Check the fingerprint",
+      "tr": "फ़िंगरप्रिंट जाँचें"
+    },
+    {
+      "kind": "text",
+      "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+      "tr": "पहली पंक्ति की लंबी संख्या दैनिक तालिका का SHA-256 फ़िंगरप्रिंट है। अध्ययन यही मान अपनी <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> में <code>provenance.data_sha256</code> के अंतर्गत दर्ज करता है, साथ में परीक्षण कोड और उपयोग की गई बाहरी कीमत फ़ाइलों के फ़िंगरप्रिंट और स्कैन की गई ब्लॉक सीमा (0 से 979,414) भी। यदि आपका फ़िंगरप्रिंट मेल खाता है, तो SHA-256 जितना व्यावहारिक भरोसा देता है, उस हद तक आपके पास वही तालिका है जो परीक्षणों में इस्तेमाल हुई। यदि उसमें एक भी गिनती बदली होती, तो फ़िंगरप्रिंट पूरी तरह अलग होता।"
+    },
+    {
+      "kind": "text",
+      "en": "What rebuild.py does",
+      "tr": "rebuild.py क्या करती है"
+    },
+    {
+      "kind": "text",
+      "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+      "tr": "पुनर्निर्माण स्क्रिप्ट अध्ययन की परीक्षण स्क्रिप्ट को, यानी वही कोड जिसे प्रोटोकॉल ने पुष्टि वाले रन से पहले तय किया था, दैनिक तालिका पर चलाती है, फिर नतीजों से पेज की तालिकाएँ और चार्ट बनाती है। यह एक अस्थायी फ़ोल्डर में चलती है और इसे नेटवर्क की ज़रूरत नहीं होती। पेज की हर संख्या ठीक-ठीक कैसे निकाली गई है, यह देखने का सबसे तेज़ तरीका इसे पढ़ना है। जो प्रोटोकॉल यह लागू करती है, और यह प्रमाण कि प्रोटोकॉल कब तय हुआ था, उसी सामग्री में हैं (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं])।"
+    },
+    {
+      "kind": "text",
+      "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+      "tr": "उस अध्ययन की एक जाँच अकेले प्रकाशित फ़ाइलों से दोबारा नहीं चलाई जा सकती। शांत-दिन वाली जाँच को दैनिक उच्चतम और न्यूनतम कीमत की ऐसी श्रृंखला चाहिए जिसे दोबारा वितरित करने का अधिकार हमारे पास नहीं है। उसका फ़्रीज़ किया गया आउटपुट बिना बदले प्रकाशित है (<code>data/calm_day_results.json</code>), उसका कोड प्रकाशित है (<code>code/study01_a2.py</code>), और उसमें इस्तेमाल हुई कीमत फ़ाइल का फ़िंगरप्रिंट दर्ज है, इसलिए यह श्रृंखला रखने वाला कोई भी इसे दोबारा चला सकता है।"
+    },
+    {
+      "kind": "text",
+      "en": "We run the same check",
+      "tr": "हम भी वही जाँच चलाते हैं"
+    },
+    {
+      "kind": "text",
+      "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+      "tr": "यह केवल पाठक का विकल्प नहीं है। एक स्वचालित जाँच हर उस अध्ययन को दोबारा बनाती है जिसके पास पुनर्निर्माण स्क्रिप्ट है, और प्रकाशित होने से पहले हर अध्ययन के पास ऐसी स्क्रिप्ट होनी ज़रूरी है। यह बिना नेटवर्क के एक नए फ़ोल्डर में चलती है: किसी अध्ययन या उसे बनाने वाले टूल में प्रस्तावित हर बदलाव पर, साइट के हर अपडेट से पहले, और हर सोमवार को, भले ही कुछ न बदला हो। यह पूरे आउटपुट फ़ोल्डर की दोनों दिशाओं में तुलना करती है: कोई भी गुम, अतिरिक्त या बदली हुई फ़ाइल इसे विफल कर देती है। विफलता साइट का अपडेट रोक देती है, और विफल साप्ताहिक रन को हमारा दैनिक ऑडिट चिह्नित करता है, इसलिए जो प्रकाशित चार्ट दोबारा बनना बंद हो जाए, वह एक सप्ताह के भीतर पकड़ में आ जाएगा। स्वचालित जाँच डेटा का फ़िंगरप्रिंट दोबारा नहीं निकालती; उसी के लिए ऊपर का चरण है।"
+    },
+    {
+      "kind": "text",
+      "en": "If your result differs",
+      "tr": "यदि आपका नतीजा अलग हो"
+    },
+    {
+      "kind": "text",
+      "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+      "tr": "पहले अपना Python संस्करण जाँचें। यदि अध्ययन में पैकेजों के संस्करण दिए गए हैं, तो <code>requirements.txt</code> में दिए उन संस्करणों को भी जाँचें: लाइब्रेरी का अलग संस्करण किसी एक भी संख्या को बदले बिना चार्ट फ़ाइल के लिखे जाने का तरीका बदल सकता है। यदि कोई संख्या अलग है, तो <a href=\"/challenge/\">हमें बताएँ</a> कि आपने क्या चलाया और क्या पाया। पुष्ट की गई त्रुटि को तारीख़ वाले नए संस्करण में सुधारा जाता है, और पुराना संस्करण उपलब्ध रहता है।"
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "यह नोट क्या कवर नहीं करता"
+    },
+    {
+      "kind": "text",
+      "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+      "tr": "किसी अध्ययन को पुनरुत्पादित करने से पता चलता है कि उसके प्रकाशित नतीजे उसके प्रकाशित डेटा और कोड से निकलते हैं। इससे यह नहीं दिखता कि ब्लॉकचेन से डेटा निकालना सही था, या अध्ययन की व्याख्या सही है। इनके लिए स्वतंत्र पुनरावृत्ति और तर्क चाहिए, और दोनों का स्वागत है।"
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "इस नोट के बारे में"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "प्रकार"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+      "tr": "<span class=\"badge b-guide\">मार्गदर्शिका</span> हमारे शोध को दोबारा इस्तेमाल करने की मार्गदर्शिका, कोई अनुभवजन्य निष्कर्ष नहीं"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "प्रकाशित"
+    },
+    {
+      "kind": "text",
+      "en": "December 12, 2026",
+      "tr": "12 दिसंबर 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "प्रकाशक"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "लाइसेंस"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "पाठ <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; नोट में दिया कोड MIT। <a href=\"/licence/\">विवरण</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "सूचकांक"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "हर प्रकाशन के साथ <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "इस तरह संदर्भ दें"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check our results yourself, on your own computer. Guide. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer [हमारे नतीजे अपने कंप्यूटर पर खुद जाँचें]। मार्गदर्शिका। https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "lang": "tr",
+  "source": "/methods/notes/how-to-reproduce-a-study/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Sonuçlarımızı kendi bilgisayarınızda kendiniz kontrol edin"
+    },
+    {
+      "kind": "description",
+      "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+      "tr": "Rakamlarımızı doğrulamadan kabul etmeniz gerekmez: Bitcoin çalışmasının tablo ve grafiklerini yayımlanmış veri ve koddan yeniden oluşturup karşılaştırma yolu."
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+      "tr": "<span class=\"badge b-guide\">Rehber</span> <span class=\"muted\">12 Aralık 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Sonuçlarımızı kendi bilgisayarınızda kendiniz kontrol edin"
+    },
+    {
+      "kind": "text",
+      "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+      "tr": "Rakamlarımızı doğrulamadan kabul etmeniz gerekmez. Çalışmalarımızdaki her tablo ve grafik, yayımlanmış veriden yayımlanmış kodla üretilir; böylece bunları kendi bilgisayarınızda yeniden oluşturabilir ve kopyanızın bizimkiyle bayt bayt aynı olduğunu kontrol edebilirsiniz. Bu not, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyatlama yapan var mı?] çalışmamızı örnek alarak bunun nasıl yapılacağını adım adım gösterir."
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "Yayın türü"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>Rehber: araştırmamızı nasıl kullanacağınızı anlatır, ampirik bir bulgu değildir.</b> Yayımladıklarımızı nasıl kullanacağınızı gösterir. Hiçbir sonuç bildirmez, bir sonuç türü taşımaz ve çalışma olarak sayılmaz."
+    },
+    {
+      "kind": "text",
+      "en": "<b>This guide is for readers comfortable running a few computer commands.</b> You don't need to do this to understand our research. It is here for anyone who wants to check how our published results were produced. <b>Try it now.</b> Open a study's materials page and look at its published code, data and outputs: that is everything another reader would need to reproduce the results. No command line? You can still check. You don't have to run anything to see how a study was built: each study's materials page links its code, data and published outputs, and the section \"We run the same check\" below says how we rerun every study automatically. If you do want to run it yourself, you can ask an AI assistant to walk you through the steps below (see <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a>).",
+      "tr": "<b>Bu rehber, birkaç bilgisayar komutunu çalıştırmaktan çekinmeyen okurlar içindir.</b> Araştırmamızı anlamak için bunu yapmanız gerekmez. Yayımlanmış sonuçlarımızın nasıl üretildiğini kontrol etmek isteyenler için burada. <b>Hemen deneyin.</b> Bir çalışmanın materyaller sayfasını açın ve yayımlanmış kodına, verisine ve çıktılarına bakın: başka bir okurun sonuçları yeniden üretmek için ihtiyaç duyacağı her şey bunlardır. Komut satırı yok mu? Yine de kontrol edebilirsiniz. Bir çalışmanın nasıl kurulduğunu görmek için hiçbir şey çalıştırmanız gerekmez: her çalışmanın materyaller sayfası kodunu, verisini ve yayımlanmış çıktılarını bağlar; aşağıdaki \"Aynı kontrolü biz de çalıştırıyoruz\" bölümü ise her çalışmayı otomatik olarak nasıl yeniden çalıştırdığımızı anlatır. Kendiniz çalıştırmak isterseniz bir yapay zekâ asistanından aşağıdaki adımlarda size eşlik etmesini isteyebilirsiniz (bkz. <a href=\"/methods/notes/asking-an-ai-about-a-study/\">bir çalışma hakkında yapay zekâyla sohbet etmek</a>)."
+    },
+    {
+      "kind": "text",
+      "en": "What reproduction means here",
+      "tr": "Burada yeniden üretim ne demek"
+    },
+    {
+      "kind": "text",
+      "en": "There are three different checks, and they establish different things:",
+      "tr": "Birbirinden farklı üç kontrol vardır ve her biri başka bir şeyi ortaya koyar:"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+      "tr": "<b>Yeniden üretim:</b> yayımlanmış kod, yayımlanmış veri üzerinde çalıştırıldığında yayımlanmış tabloları ve grafikleri verir. Bu not bunu ele alır. Sayfadaki hiçbir şeyin elle düzenlenmediğini ve yayımlamadığımız bir adıma bağlı olmadığını gösterir."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+      "tr": "<b>Veri doğrulama:</b> indirdiğiniz veri, testlerin üzerinde çalıştırıldığı verinin aynısıdır. Verinin parmak izi çalışmada kayıtlıdır."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+      "tr": "<b>Replikasyon:</b> başka biri veriyi kendi koduyla blokzincirden yeniden oluşturur ve aynı sonuca ulaşır. Bu en güçlü kontroldür ve yalnızca dışarıdaki bir araştırmacının yapabileceği bir kontroldür. <a href=\"/challenge/\">İtiraz sayfamız</a> bir replikasyonu bize nasıl gönderebileceğinizi anlatır."
+    },
+    {
+      "kind": "text",
+      "en": "What you need",
+      "tr": "Neye ihtiyacınız var"
+    },
+    {
+      "kind": "text",
+      "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+      "tr": "Python 3 ve bir komut satırı. Çalışmanın kodu yalnızca Python'ın standart kütüphanesini kullanır, bu yüzden kurulacak bir şey yoktur. Ek paket gerektiren bir çalışma, bunları kesin sürümleriyle <code>code/requirements.txt</code> dosyasında listeler."
+    },
+    {
+      "kind": "text",
+      "en": "Each study's materials are published with it, linked from the research materials part of its page: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Her çalışmanın materyalleri çalışmayla birlikte yayımlanır ve sayfasındaki araştırma materyalleri bölümünden bağlantılıdır: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içindedir."
+    },
+    {
+      "kind": "text",
+      "en": "Step by step",
+      "tr": "Adım adım"
+    },
+    {
+      "kind": "text",
+      "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+      "tr": "Bu betik, çalışmanın kodunu, verisini ve materyal sayfasında listelenen on iki yayımlanmış çıktıyı indirir, verinin parmak izini yazdırır, her çıktıyı yeniden oluşturur ve iki klasörü karşılaştırır. Başarısız olan ilk indirmede durur; böylece eksik ya da erişilemeyen bir dosya hiçbir zaman eşleşme olarak geçemez:"
+    },
+    {
+      "kind": "text",
+      "en": "Run against the published files, it prints:",
+      "tr": "Yayımlanmış dosyalarla çalıştırıldığında şunu yazdırır:"
+    },
+    {
+      "kind": "text",
+      "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+      "tr": "Karşılaştırma iki yönde de çalışır. Yeniden oluşturmanın üretmediği yayımlanmış bir çıktı \"Only in published\", yeniden oluşturmanın yazdığı ama bizim yayımlamadığımız bir dosya \"Only in rebuilt\", herhangi bir değişiklik ise \"Files … differ\" olarak bildirilir. On iki dosyanın bayt bayt eşleşmesi; test sonuçlarının, her tablonun ve her grafiğin, her SVG'nin son baytına kadar aynı olduğu anlamına gelir. (macOS'ta <code>sha256sum</code> yerine <code>shasum -a 256</code> kullanın.)"
+    },
+    {
+      "kind": "text",
+      "en": "Check the fingerprint",
+      "tr": "Parmak izini kontrol edin"
+    },
+    {
+      "kind": "text",
+      "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+      "tr": "İlk satırdaki uzun sayı, günlük tablonun SHA-256 parmak izidir. Çalışma aynı değeri <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> dosyasında, <code>provenance.data_sha256</code> altında kaydeder; yanında test kodunun ve dış kaynaklardan alınıp kullanılan fiyat dosyalarının parmak izlerini ve taranan blok aralığını (0 ile 979.414 arası) da verir. Parmak iziniz eşleşiyorsa, SHA-256'nın sağladığı pratik güvence ölçüsünde, testlerde kullanılan tablonun aynısına sahipsiniz demektir. Tablodaki tek bir sayım değeri değişmiş olsaydı parmak izi tamamen farklı olurdu."
+    },
+    {
+      "kind": "text",
+      "en": "What rebuild.py does",
+      "tr": "rebuild.py ne yapar"
+    },
+    {
+      "kind": "text",
+      "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+      "tr": "Yeniden oluşturma betiği, çalışmanın test betiğini (protokolün doğrulama çalıştırmasından önce sabitlediği kodun aynısını) günlük tablo üzerinde çalıştırır, ardından sayfadaki tabloları ve grafikleri sonuçlardan çizer. Geçici bir klasörde çalışır ve ağa ihtiyaç duymaz. Sayfadaki her rakamın tam olarak nasıl hesaplandığını görmenin en hızlı yolu betiği okumaktır. Uyguladığı protokol ve protokolün ne zaman sabitlendiğinin kanıtı aynı materyallerdedir (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [testlerimize neden zaman damgası vuruyoruz])."
+    },
+    {
+      "kind": "text",
+      "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+      "tr": "Bu çalışmadaki bir kontrol, yalnızca yayımlanmış dosyalardan yeniden çalıştırılamaz. Sakin gün kontrolü, yeniden dağıtma hakkımızın bulunmadığı, her günün en yüksek ve en düşük fiyatlarını içeren bir seriye ihtiyaç duyar. Dondurulmuş çıktısı değiştirilmeden yayımlanmıştır (<code>data/calm_day_results.json</code>), kodu yayımlanmıştır (<code>code/study01_a2.py</code>) ve kullandığı fiyat dosyasının parmak izi kayıtlıdır; dolayısıyla bu seriye sahip olan herkes kontrolü yeniden çalıştırabilir."
+    },
+    {
+      "kind": "text",
+      "en": "We run the same check",
+      "tr": "Aynı kontrolü biz de çalıştırıyoruz"
+    },
+    {
+      "kind": "text",
+      "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+      "tr": "Bu yalnızca okurun seçebileceği bir şey değildir. Otomatik bir kontrol, yeniden oluşturma betiği olan her çalışmayı yeniden oluşturur; yayımlanabilmesi için her çalışmanın böyle bir betiği olmalıdır. Kontrol, boş bir klasörde ve ağ olmadan çalışır; bir çalışmada ya da onu oluşturan araçlarda önerilen her değişiklikte, sitenin her güncellemesinden önce ve hiçbir şey değişmemiş olsa bile her Pazartesi çalışır. Tam çıktılar klasörünü iki yönde karşılaştırır: eksik, fazla ya da değişmiş herhangi bir dosya kontrolü başarısız kılar. Başarısızlık sitenin güncellenmesini durdurur ve başarısız olan haftalık çalıştırma günlük denetimimiz tarafından işaretlenir; böylece yeniden oluşturulması durmuş yayımlanmış bir grafik en geç bir hafta içinde yakalanır. Otomatik kontrol verinin parmak izini yeniden hesaplamaz; yukarıdaki adım bunun içindir."
+    },
+    {
+      "kind": "text",
+      "en": "If your result differs",
+      "tr": "Sonucunuz farklıysa"
+    },
+    {
+      "kind": "text",
+      "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+      "tr": "Önce Python sürümünüzü ve çalışma listeliyorsa <code>requirements.txt</code> içindeki paket sürümlerini kontrol edin: farklı bir kütüphane sürümü, tek bir sayıyı değiştirmeden bir grafik dosyasının yazılış biçimini değiştirebilir. Bir sayı farklıysa, neyi çalıştırdığınızı ve ne elde ettiğinizi <a href=\"/challenge/\">bize bildirin</a>. Doğrulanmış bir hata, tarihli yeni bir sürümde düzeltilir; eski sürüm erişilebilir kalır."
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "Bu notun kapsamadığı şeyler"
+    },
+    {
+      "kind": "text",
+      "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+      "tr": "Bir çalışmayı yeniden üretmek, yayımlanmış sonuçlarının yayımlanmış veri ve koddan çıktığını gösterir. Verinin blokzincirden çıkarılmasının doğru olduğunu ya da çalışmanın yorumunun isabetli olduğunu göstermez. Bunlar için replikasyon ve gerekçeli bir tartışma gerekir; ikisini de memnuniyetle karşılarız."
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "Bu not hakkında"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "Tür"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+      "tr": "<span class=\"badge b-guide\">Rehber</span> Araştırmamızı yeniden kullanmaya yönelik rehber, ampirik bir bulgu değil"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "Yayım tarihi"
+    },
+    {
+      "kind": "text",
+      "en": "December 12, 2026",
+      "tr": "12 Aralık 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "Yayımlayan"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "Lisans"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "Metin <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; nottaki kod MIT. <a href=\"/licence/\">Ayrıntılar</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "Dizin"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "Atıf için"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check our results yourself, on your own computer. Guide. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer [Sonuçlarımızı kendi bilgisayarınızda kendiniz kontrol edin]. Rehber. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+    }
+  ]
+}
