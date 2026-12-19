@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
+ "post_sha256": "e5c31a192703905d5743b4ec20d0b2b440d415aa69826d197e21ab1fb683e9a1",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "caa99759e3f77e41ec6646942e2924ad5ae2a88f648eb4c0786cd9b654d6a76a",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.039,
+ "usage": {
+  "prompt_tokens": 18582,
+  "completion_tokens": 4090,
+  "total_tokens": 22672,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3525,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The main finding is supported, but the post would benefit from clearer measurement context and an important alternative explanation. The X version also includes image alt text despite the text-only house rule.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins (pieces of bitcoin)” omits that the study counts separately spendable pieces.",
+   "fix": "Change to “coins (separately spendable pieces of bitcoin).”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“By 2022 to 2025 that extra shrank to about a seventh” summarizes the years together. It does not show that 2022 remained above the study’s bar for no longer standing out.",
+   "fix": "Clarify that the comparison takes 2022 to 2025 together, and add: “In 2022 it still stood more than 5 points above the expected level.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, parts 1 and 3",
+   "problem": "The post says the pattern is “consistent with waiting for six confirmations” and cautions that it cannot show decisions, but omits that one busy automated spender could create bunching.",
+   "fix": "Add: “One busy automated spender can create bunching of its own. The comparison ages and value bands guard against that, not perfectly.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "The X version includes image alt text, although X posts are text only by house rule.",
+   "fix": "Remove the X image and its alt text."
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its visible source, units, date range and caption cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
