@@ -38,16 +38,31 @@ WEAK_BELOW = 2                  # fewer than this many empirical results in the 
 STOP = set('a an and are as at be by can do does for from has have how i in is it its of on or the to was what when where '
            'which who why will with you your vs not no there their than that this these those more most much many into '
            'about over under'.split())
-GENERIC = {'bitcoin', 'btc', 'bitcoins', 'crypto', 'cryptocurrency', 'blockchain', 'economic', 'economics', 'node', 'price',
-           'data', 'study', 'research'}
 
 
 def stem(w):
-    return re.sub(r'(ing|ed|es|s)$', '', w) if len(w) > 4 else w
+    """One light stemmer for searches and study profiles: plural, -ing, -ed and a trailing silent e, so 'rise', 'rises' and
+    'rising' (and 'time', 'times') meet at the same stem."""
+    if len(w) > 4:
+        w = re.sub(r'(ing|ed|es|s)$', '', w)
+    return w[:-1] if len(w) > 3 and w.endswith('e') else w
+
+
+_GENERIC_WORDS = ('bitcoin', 'btc', 'crypto', 'cryptocurrency', 'cryptocurrencies', 'blockchain', 'economic', 'economics', 'node',
+                  'price', 'prices', 'data', 'study', 'studies', 'research')
 
 
 def words(text):
     return {stem(w) for w in re.findall(r'[a-z0-9]+', text.lower()) if w not in STOP and len(w) > 1}
+
+
+GENERIC = {stem(w) for w in _GENERIC_WORDS}
+
+
+def is_brand(query):
+    """A search for the site itself ('economic node', 'theeconomicnode'), not a question."""
+    q = re.sub(r'[^a-z]', '', query.lower())
+    return 'theeconomicnode' in q or 'economicnode' in q
 
 
 def profile_text(rec, ai_questions=()):
@@ -59,11 +74,14 @@ def profile_text(rec, ai_questions=()):
 
 def load_profiles(root=ROOT):
     """{slug: {'title', 'url', 'words'}} for every published study, with the AI-check questions that name it."""
-    reg = json.load(open(os.path.join(root, 'studies.json')))
+    with open(os.path.join(root, 'studies.json')) as f:
+        reg = json.load(f)
     qpath = os.path.join(root, 'tools', 'monitor', 'ai_questions.json')
     aiq = collections.defaultdict(list)
     if os.path.isfile(qpath):
-        for q in json.load(open(qpath)).get('questions', []):
+        with open(qpath) as f:
+            qs = json.load(f).get('questions', [])
+        for q in qs:
             if q.get('study') and not q.get('retired'):
                 aiq[q['study']].append(q['text'])
     out = {}
@@ -71,7 +89,10 @@ def load_profiles(root=ROOT):
         if not s.get('published'):
             continue
         p = os.path.join(root, 'studies', s['slug'], 'study.json')
-        rec = json.load(open(p)) if os.path.isfile(p) else {}
+        rec = {}
+        if os.path.isfile(p):
+            with open(p) as f:
+                rec = json.load(f)
         rec.setdefault('title', s.get('title', ''))
         out[s['slug']] = {'title': s.get('title', rec.get('title', s['slug'])), 'words': words(profile_text(rec, aiq[s['slug']])),
                           'url': f'https://theeconomicnode.com/research/{s["slug"]}/'}
@@ -102,7 +123,7 @@ def classify(rows, profiles):
         a['impr'] += impr; a['clicks'] += clicks; a['pos'] += pos * impr; a['pages'][page] += impr
     out = {}
     for qy, a in agg.items():
-        if a['impr'] < MIN_QUERY_IMPRESSIONS:
+        if a['impr'] < MIN_QUERY_IMPRESSIONS or is_brand(qy):
             continue
         slug, score, specific = match(qy, profiles)
         kind = 'mapped' if slug and score >= MAP_SCORE and specific >= MIN_SPECIFIC else \
@@ -116,23 +137,27 @@ def classify(rows, profiles):
 EMPIRICAL = re.compile(r'\b(dataset|data set|we (find|found|measure|measured|estimate|analy[sz]e)|regression|statistical(ly)?|'
                        r'sample of|n ?= ?\d|per ?cent of (transactions|outputs|blocks|addresses)|on-chain data|empirical|'
                        r'working paper|peer-reviewed|replication|confidence interval|p ?< ?0\.)', re.I)
-EMPIRICAL_HOSTS = ('arxiv.org', 'ssrn.com', 'nber.org', 'bis.org', 'imf.org', 'federalreserve.gov', 'ecb.europa.eu', 'ssrn',
-                   'sciencedirect.com', 'repec.org', 'dune.com', 'glassnode.com', 'coinmetrics.io', 'mempool.space', 'bitview.space')
+# Hosts that mostly publish papers or open data: a hint for a human to confirm, matched on the whole domain.
+EMPIRICAL_HOSTS = ('arxiv.org', 'ssrn.com', 'nber.org', 'bis.org', 'imf.org', 'federalreserve.gov', 'ecb.europa.eu',
+                   'sciencedirect.com', 'repec.org', 'dune.com', 'coinmetrics.io', 'mempool.space', 'bitview.space')
 NOT_EMPIRICAL_HOSTS = ('coinbase.com', 'binance.com', 'kraken.com', 'investopedia.com', 'forbes.com', 'quora.com', 'reddit.com',
                        'medium.com', 'youtube.com', 'cnbc.com', 'bitcoin.org')
 
 
 def empirical(result):
     host = re.sub(r'^https?://(www\.)?', '', result.get('url', '')).split('/')[0].lower()
-    if any(host.endswith(h) or h in host for h in NOT_EMPIRICAL_HOSTS):
+    on = lambda hosts: any(host == h or host.endswith('.' + h) for h in hosts)
+    if on(NOT_EMPIRICAL_HOSTS):
         return False
-    return any(h in host for h in EMPIRICAL_HOSTS) or bool(EMPIRICAL.search(result.get('title', '') + ' ' + result.get('snippet', '')))
+    return on(EMPIRICAL_HOSTS) or bool(EMPIRICAL.search(result.get('title', '') + ' ' + result.get('snippet', '')))
 
 
 def assess(results):
     """('weak' | 'covered', empirical count, total) for the top five results recorded for a search."""
     top = results[:5]
     n = sum(1 for r in top if empirical(r))
+    if len(top) < 5:
+        return 'incomplete', n, len(top)         # fewer than five results read: never call it weak
     return ('weak' if n < WEAK_BELOW else 'covered'), n, len(top)
 
 
@@ -187,7 +212,7 @@ def section(rows, profiles, serp=None):
           'economic question must remain with the Bitcoin metric removed, and the data must exist to answer it.', '']
     for i in R['none'][:20]:
         s = i['serp']
-        mark = 'not yet checked' if s == 'unchecked' else f'{s} results ({i["serp_empirical"]} of {i["serp_total"]} show data or analysis, checked {i["serp_checked"]})'
+        mark = 'not yet checked' if s == 'unchecked' else f'incomplete check, {i["serp_total"]} of 5 results read (checked {i["serp_checked"]})' if s == 'incomplete' else f'{s} results ({i["serp_empirical"]} of {i["serp_total"]} show data or analysis, checked {i["serp_checked"]})'
         L.append(f'- {i["search"]!r}: {i["impr"]:,} impressions, position {i["pos"]}; {mark}')
     if not R['none']:
         L.append('None.')
@@ -201,14 +226,19 @@ def run_section(rows, root=ROOT, state=None, month=None):
     if state:
         p = os.path.join(state, 'monitor', 'search-demand', 'serp-checks.json')
         if os.path.isfile(p):
-            with open(p) as f:
-                serp = json.load(f)
+            try:
+                with open(p) as f:
+                    serp = json.load(f)
+            except ValueError:
+                serp = {}                       # a hand edit broke the file: treat as no checks, never lose the month's map
     text, R = section(rows, load_profiles(root), serp)
     if state and month:
         d = os.path.join(state, 'monitor', 'search-demand')
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, f'{month}.json'), 'w') as f:
+        tmp = os.path.join(d, f'{month}.json.tmp')
+        with open(tmp, 'w') as f:
             json.dump(R, f, indent=1, sort_keys=True)
+        os.replace(tmp, os.path.join(d, f'{month}.json'))
     return text
 
 
@@ -217,8 +247,13 @@ def main(argv):
     ap.add_argument('--rows', required=True, help='JSON list of [search, page, clicks, impressions, position]')
     ap.add_argument('--serp')
     a = ap.parse_args(argv)
-    serp = json.load(open(a.serp)) if a.serp else {}
-    print(section([tuple(r) for r in json.load(open(a.rows))], load_profiles(), serp)[0])
+    serp, rows = {}, []
+    if a.serp:
+        with open(a.serp) as f:
+            serp = json.load(f)
+    with open(a.rows) as f:
+        rows = [tuple(r) for r in json.load(f)]
+    print(section(rows, load_profiles(), serp)[0])
     return 0
 
 
