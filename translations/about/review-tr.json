@@ -1,60 +1,67 @@
 {
  "page": "/about/",
  "lang": "tr",
- "translation_sha256": "28a8e847d36c5410eed220b6fec57dc215b86dfc6c7fe93f413ef96664dda3a3",
+ "translation_sha256": "454fbe6630536d8e84bd60f6d2dd71f5f84b8aa781c2a26aaf202d5813ed1ccd",
  "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33592,
- "tokens_in": 7987,
- "tokens_out": 4366,
- "cost_usd": 0.0298,
+ "bytes_sent": 33613,
+ "tokens_in": 7995,
+ "tokens_out": 3783,
+ "cost_usd": 0.0269,
  "usage": {
-  "prompt_tokens": 7987,
-  "completion_tokens": 4366,
-  "total_tokens": 12353,
+  "prompt_tokens": 7995,
+  "completion_tokens": 3783,
+  "total_tokens": 11778,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3831,
+   "reasoning_tokens": 3215,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish observing transactions from obtaining them and state unambiguously who is accountable for publication and who performs the additional AI reviews.",
+ "verdict": "Only after the fixes below. The translation needs to clarify the scope of the data-sales disclosure, what the methods page explains how to verify, the distinction between null and inconclusive results, and the founder’s credit underwriting experience.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Gözlemle elde edildiği” says the transactions themselves are obtained through observation. The English says they are observed in the public record rather than reported by the people involved.",
-   "fix": "Bu nedenle Bitcoin, onaylanmış işlemlerinin her biri bir örneklemde değil, eksiksiz ve herkese açık bir kayıtta yer alan az sayıdaki parasal sistemden biridir. Bu işlemlere ilişkin bilgiler kişilerin kendi beyanlarından değil, gözlemden gelir."
+   "segment": 21,
+   "problem": "“Bireylere ait veri” can mean data belonging to individuals. The English says the project does not sell data about individuals, regardless of who owns it.",
+   "fix": "Gösterge paneli, alım satım sinyali veya bireyler hakkında veri satmıyoruz."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Kurucumuz ve Araştırma Direktörümüz” can read as two people sharing responsibility. The singular verbs in the English establish that one person holds both roles and is accountable for publication.",
-   "fix": "Araştırma Direktörü olarak da görev yapan kurucumuz araştırma sorularını seçer, her yayını yayımlanmadan önce onaylar ve yayımladıklarımızdan sorumludur."
+   "segment": 27,
+   "problem": "“Bu doğrulamanın nasıl yapılacağını” leaves the object of verification unstated and can be read as referring back to the study’s confirming run. In context, “verify one” most naturally refers to verifying a timestamp.",
+   "fix": "<a href=\"/methods/\">Yöntemlerimiz</a>, bir protokole ait zaman damgasının nasıl doğrulanacağını açıklar."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“İncelemelerde … görev alır” says the second developer's AI systems take part in reviews. The English explicitly says that those systems perform reviews.",
-   "fix": "Araştırma çalışmasının çoğunu (analiz, kod yazımı, taslak hazırlama, yeniden üretim ve incelemeler) yapay zekâ sistemleri yapar; buna, ikinci ve ayrı bir geliştiricinin yapay zekâ sistemlerinin yaptığı incelemeler de dahildir."
+   "segment": 29,
+   "problem": "“Sonuçsuz kalanlar” can mean work that produced no result. The English refers to results classified as inconclusive, separately from null results.",
+   "fix": "<a href=\"/research/\">Araştırma kaydı</a>, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılanlar da dahil olmak üzere her sonucu listeler."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Kredi değerlendirme (underwriting)” names credit assessment, which is only part of credit underwriting. The English describes experience in the broader credit approval function.",
+   "fix": "büyük finans kuruluşlarında satış, operasyon ve kredi tahsisi alanlarında deneyim sahibi"
   }
  ],
  "could_not_verify": [
-  "The official titles of the linked pages are not supplied, so I could not verify whether any link text is a formal title subject to the bilingual-title rule.",
-  "In segment 33, the English does not settle whether “Bitcoin and technology companies” means Bitcoin itself plus technology companies, or Bitcoin companies plus technology companies."
+  "Segment 27: The linked methods page was not supplied, so the intended referent of “verify one” could not be confirmed beyond the sentence context.",
+  "Segment 33: “Bitcoin and technology companies” can mean Bitcoin itself and technology companies, or Bitcoin companies and technology companies. The supplied text does not settle which reading is intended."
  ],
  "responses": {}
 }

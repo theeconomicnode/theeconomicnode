@@ -1,94 +1,53 @@
 {
  "page": "/about/",
  "lang": "hi",
- "translation_sha256": "e2e8d2243838c4155b0533e0cd39b7aaac5584561f9ad409b0883919f3fbc9d1",
+ "translation_sha256": "7d2ec8d6929c33a8820c0bb879dedafdeca4c7f018ecc6e78a94772cd1b31432",
  "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 43389,
- "tokens_in": 8101,
- "tokens_out": 3973,
- "cost_usd": 0.028,
+ "bytes_sent": 43615,
+ "tokens_in": 8126,
+ "tokens_out": 2175,
+ "cost_usd": 0.019,
  "usage": {
-  "prompt_tokens": 8101,
-  "completion_tokens": 3973,
-  "total_tokens": 12074,
+  "prompt_tokens": 8126,
+  "completion_tokens": 2175,
+  "total_tokens": 10301,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3044,
+   "reasoning_tokens": 1675,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to clarify what is directly observed, which model information is disclosed, and what outside work the project takes on.",
+ "verdict": "Only after the fixes below. Segment 7 obscures the distinction between what the Bitcoin evidence establishes and what it might suggest for economics more broadly. Segment 36 needs to distinguish commissioned work from requests and clarify what is supplied as a one-off extract.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 7,
-   "problem": "“वे अर्थशास्त्र के लिए अधिक व्यापक रूप से क्या सुझा सकते हैं” can read as recommendations for economics rather than as tentative implications of the evidence for economics more broadly.",
-   "fix": "अर्थशास्त्र के व्यापक संदर्भ में उनसे क्या संकेत मिल सकते हैं"
+   "problem": "“वे अर्थशास्त्र के लिए व्यापक संदर्भ में उनसे क्या संकेत मिल सकते हैं” combines “वे” and “उनसे” in a broken clause, obscuring that the Bitcoin evidence is the source of the possible broader implications.",
+   "fix": "हर अध्ययन तीन बातों को अलग रखता है: Bitcoin के प्रमाण क्या स्थापित करते हैं, उन प्रमाणों से व्यापक अर्थशास्त्र के लिए क्या संकेत मिल सकते हैं, और किन बातों को कहने से पहले हमें दूसरी मौद्रिक व्यवस्थाओं से प्रमाण चाहिए होंगे।"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 10,
-   "problem": "In “और जिसे … अवलोकन से देखा गया है,” the singular “जिसे” can attach to the monetary system or to the record. The English contrasts observed transaction information with self-reported information.",
-   "fix": "इससे Bitcoin उन गिने-चुने मौद्रिक तंत्रों में से एक बन जाता है जिनके सभी पुष्ट लेनदेन किसी नमूने के बजाय एक संपूर्ण सार्वजनिक रिकॉर्ड में दर्ज हैं। इन लेनदेनों की जानकारी अवलोकन से मिलती है, न कि लोगों की अपनी रिपोर्टों से।"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“लोग या उनके कारण नहीं” does not clearly say that the record reveals neither the people behind the transactions nor their reasons for making them.",
-   "fix": "रिकॉर्ड में सिक्के, राशियाँ, शुल्क और समय दिखते हैं, लेकिन यह नहीं दिखता कि लेनदेन किसने किए या क्यों किए।"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“सटीक मॉडलों के नाम” can mean the names of accurate models. The English says the materials identify precisely which models were used, not that the models themselves were accurate.",
-   "fix": "हर अध्ययन की शोध सामग्री में इस्तेमाल किए गए मॉडलों के ठीक-ठीक नाम दिए जाते हैं।"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“इसे कैसे सत्यापित करें” points to a specific item or to the record just mentioned. The English “verify one” says the methods explain how to verify an individual instance, most likely a timestamp.",
-   "fix": "If “one” means a timestamp: <a href=\"/methods/\">हमारे तरीके</a> बताते हैं कि किसी टाइमस्टैम्प को कैसे सत्यापित करें।"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
    "segment": 36,
-   "problem": "“कुछ सीमित काम भी करता है” can describe work that is limited in scope. The English limits the number of engagements, not the scope of each engagement.",
-   "fix": "The Economic Node अपने शोध पर आधारित पेशेवर काम भी लेता है, लेकिन कम संख्या में:"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“औपचारिक रूप से सौंपी गई जाँचें” adds a formality requirement and can sound like internally assigned investigations. The English refers to investigations commissioned by clients.",
-   "fix": "ग्राहकों के अनुरोध पर उनके लिए की जाने वाली जाँचें"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 36,
-   "problem": "In “किसी संगठन के अपने उपयोग के लिए अपने प्रकाशित मापों के एकबारगी एक्सट्रैक्ट,” the second “अपने” can make the published measures sound like the client organization's. The English refers to The Economic Node's measures and offers extracts on a one-off basis.",
-   "fix": "साथ ही किसी संगठन के अपने उपयोग के लिए परियोजना के प्रकाशित मापों से एक बार उपलब्ध कराए जाने वाले डेटा के अंश।"
+   "problem": "“ग्राहकों के अनुरोध पर की जाने वाली जाँचें” does not distinguish investigations commissioned by clients from investigations they merely request. “प्रकाशित मापों के एकबारगी एक्सट्रैक्ट” also leaves unclear that the offering is a one-time provision of selected data from measures already published.",
+   "fix": "The Economic Node अपने शोध का उपयोग करने वाले कुछ ही काम लेता है: ग्राहकों द्वारा कराई जाने वाली जाँचें, ब्रीफ़िंग, स्वतंत्र आकलन और शोध सलाह। इसके अलावा, वह किसी संगठन के अपने उपयोग के लिए अपने प्रकाशित मापों से चुने हुए डेटा-अंश एक बार उपलब्ध कराता है। वह अपने काम से जुड़े अन्य प्रस्तावों का भी स्वागत करता है। ये सेवाएँ स्वतंत्र सार्वजनिक शोध कार्यक्रम से अलग हैं।"
   }
  ],
  "could_not_verify": [
-  "Segment 27: “one” most likely refers to a timestamp, but the supplied text does not establish whether the intended referent is a timestamp or a protocol."
+  "Segment 27: The English “verify one” does not explicitly identify what is verified. The Hindi takes it to mean a timestamp; the linked methods page was not supplied.",
+  "Segment 33: The English does not unambiguously say whether “Bitcoin and technology companies” means Bitcoin itself and technology companies, or Bitcoin companies and technology companies."
  ],
  "responses": {}
 }

@@ -1,21 +1,23 @@
 # Translation review: /tr/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `28a8e847d36c5410eed220b6fec57dc215b86dfc6c7fe93f413ef96664dda3a3`; 7987 tokens in, 4366 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `454fbe6630536d8e84bd60f6d2dd71f5f84b8aa781c2a26aaf202d5813ed1ccd`; 7995 tokens in, 3783 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish observing transactions from obtaining them and state unambiguously who is accountable for publication and who performs the additional AI reviews.
+Only after the fixes below. The translation needs to clarify the scope of the data-sales disclosure, what the methods page explains how to verify, the distinction between null and inconclusive results, and the founder’s credit underwriting experience.
 
 ## Findings
 
-- **F1** (major, segment 10): “Gözlemle elde edildiği” says the transactions themselves are obtained through observation. The English says they are observed in the public record rather than reported by the people involved.  
-  Proposed fix: Bu nedenle Bitcoin, onaylanmış işlemlerinin her biri bir örneklemde değil, eksiksiz ve herkese açık bir kayıtta yer alan az sayıdaki parasal sistemden biridir. Bu işlemlere ilişkin bilgiler kişilerin kendi beyanlarından değil, gözlemden gelir.
-- **F2** (major, segment 24): “Kurucumuz ve Araştırma Direktörümüz” can read as two people sharing responsibility. The singular verbs in the English establish that one person holds both roles and is accountable for publication.  
-  Proposed fix: Araştırma Direktörü olarak da görev yapan kurucumuz araştırma sorularını seçer, her yayını yayımlanmadan önce onaylar ve yayımladıklarımızdan sorumludur.
-- **F3** (critical, segment 24): “İncelemelerde … görev alır” says the second developer's AI systems take part in reviews. The English explicitly says that those systems perform reviews.  
-  Proposed fix: Araştırma çalışmasının çoğunu (analiz, kod yazımı, taslak hazırlama, yeniden üretim ve incelemeler) yapay zekâ sistemleri yapar; buna, ikinci ve ayrı bir geliştiricinin yapay zekâ sistemlerinin yaptığı incelemeler de dahildir.
+- **F1** (major, segment 21): “Bireylere ait veri” can mean data belonging to individuals. The English says the project does not sell data about individuals, regardless of who owns it.  
+  Proposed fix: Gösterge paneli, alım satım sinyali veya bireyler hakkında veri satmıyoruz.
+- **F2** (major, segment 27): “Bu doğrulamanın nasıl yapılacağını” leaves the object of verification unstated and can be read as referring back to the study’s confirming run. In context, “verify one” most naturally refers to verifying a timestamp.  
+  Proposed fix: <a href="/methods/">Yöntemlerimiz</a>, bir protokole ait zaman damgasının nasıl doğrulanacağını açıklar.
+- **F3** (critical, segment 29): “Sonuçsuz kalanlar” can mean work that produced no result. The English refers to results classified as inconclusive, separately from null results.  
+  Proposed fix: <a href="/research/">Araştırma kaydı</a>, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılanlar da dahil olmak üzere her sonucu listeler.
+- **F4** (major, segment 33): “Kredi değerlendirme (underwriting)” names credit assessment, which is only part of credit underwriting. The English describes experience in the broader credit approval function.  
+  Proposed fix: büyük finans kuruluşlarında satış, operasyon ve kredi tahsisi alanlarında deneyim sahibi
 
 ## Could not verify
 
-- The official titles of the linked pages are not supplied, so I could not verify whether any link text is a formal title subject to the bilingual-title rule.
-- In segment 33, the English does not settle whether “Bitcoin and technology companies” means Bitcoin itself plus technology companies, or Bitcoin companies plus technology companies.
+- Segment 27: The linked methods page was not supplied, so the intended referent of “verify one” could not be confirmed beyond the sentence context.
+- Segment 33: “Bitcoin and technology companies” can mean Bitcoin itself and technology companies, or Bitcoin companies and technology companies. The supplied text does not settle which reading is intended.
