@@ -2,13 +2,11 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.02 (one call shared by 2 posts on the same source).
 
-The figures are supported, but the description does not clearly limit them to amounts recorded on the blockchain. Clarify the measured population before publication.
+Blocked pending a plain-language explanation of the chance comparison.
 
 ## Findings
 
-- **F1** (critical, rule 2, YouTube description, first two paragraphs): “Bitcoin amounts under $10,000” does not say that the study measured amounts created by on-chain transactions. It can be read as covering Bitcoin amounts generally, including off-chain activity.  
-  Fix: Identify them as amounts created by Bitcoin transactions on the blockchain, of at least 1,000 sats, including change.
-- **F2** (major, rule 10, YouTube description, first paragraph): “Round in dollars far more often than in the euro, yuan, yen or pound” omits that the other currencies were measured after setting aside amounts round in dollars or bitcoin. That choice can move their estimates either way.  
-  Fix: Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”
-- **F3** (minor, rule 0, YouTube description): The description gives the pattern and its limit but does not explain what the round amounts are a clue to.  
-  Fix: Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”
+- **F1** (critical, rule 0, YouTube, part 1): The opening uses the statistical shorthand “beyond chance” without explaining it. “Beyond what chance alone would give” later in the description does not explain how chance was estimated.  
+  Fix: At first use, add: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report.”
+- **F2** (major, rule 10, YouTube, part 1): “Result: Confirmed” follows a comparison with four individual currencies. The confirmed test compared the dollar with their signed sum; the individual currency ordering is descriptive.  
+  Fix: Use: “Result: Confirmed: dollar-led, concentrated in small amounts.” Add that the ordering of the five currencies is descriptive, not four separate pairwise tests.
