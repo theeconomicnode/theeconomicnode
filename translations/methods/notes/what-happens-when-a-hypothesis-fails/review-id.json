@@ -1,83 +1,55 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "id",
- "translation_sha256": "5fdafb299452e36006515207ae22ce949110875b2401402a2f196c74f1ae49e9",
+ "translation_sha256": "847c970eb715c54541995332061fc23e144a8b81459efe81df64aec5b8adb189",
  "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33222,
- "tokens_in": 8019,
- "tokens_out": 4234,
- "cost_usd": 0.0292,
+ "bytes_sent": 33254,
+ "tokens_in": 8024,
+ "tokens_out": 2944,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 8019,
-  "completion_tokens": 4234,
-  "total_tokens": 12253,
+  "prompt_tokens": 8024,
+  "completion_tokens": 2944,
+  "total_tokens": 10968,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3226,
+   "reasoning_tokens": 2557,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear that both null results and narrower claims are published, that the rounding comparisons use the same outputs, and that MIT applies to the code in the note.",
+ "verdict": "Only after the fixes below. The description changes what it means for a prediction to hold in a narrower form and omits part of the note’s stated purpose. The turnover example also needs to distinguish the very largest coins from the broader group being measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“Prediksi yang gagal atau menyempit” says that the prediction itself narrows. The English says that the prediction holds only in a more limited form.",
-   "fix": "prediksi yang gagal atau hanya terbukti dalam cakupan yang lebih sempit"
+   "problem": "\"Hanya sebagian terbukti\" says the prediction was only partly proven. The English says it held in a narrower form, which is a restriction of scope, not a weaker degree of proof.",
+   "fix": "Replace \"atau hanya sebagian terbukti\" with \"atau hanya terbukti dalam cakupan yang lebih sempit\"."
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "In “aturan tetap, hasil nihil, klaim lebih sempit yang dipublikasikan,” “yang dipublikasikan” applies only to the narrower claims. The English says that null results are published too. “Aturan tetap” also omits that these are rules for deciding outcomes.",
-   "fix": "aturan pengambilan keputusan yang sudah ditetapkan, publikasi hasil nihil dan klaim yang lebih sempit, serta alasan mengapa semua itu penting."
+   "problem": "The description ends at \"klaim yang lebih sempit\" and omits \"and why they matter,\" leaving out the note’s stated purpose of explaining why these practices matter.",
+   "fix": "After \"klaim yang lebih sempit\", add \", dan mengapa semua itu penting\"."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Dalam pengujian pertamanya, yang aturannya telah dibekukan” identifies the test as the study’s first test overall and then says its rules were frozen. The English identifies it only as the first frozen test.",
-   "fix": "Pengujian pertama dalam studi itu yang aturannya dibekukan memprediksi hal yang sama untuk bitcoin: koin berukuran lebih kecil akan lebih sering dibelanjakan daripada koin berukuran besar."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“Jumlah kecil on-chain” can refer to a small count rather than small monetary amounts. In the 1.000 sats comparison, “nilai dalam bitcoin ... daripada nilai dalam dolar” can also be read as comparing two sets of amounts rather than checking the same outputs for roundness in both currencies.",
-   "fix": "Studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang menetapkan harga dalam bitcoin?] menanyakan apakah jumlah bernilai kecil yang tercatat on-chain kini lebih sering bulat dalam dolar daripada dalam bitcoin. Jawabannya bergantung pada apa arti \"bulat dalam bitcoin\". Jika kelipatan tepat 10.000 sats dijadikan tolok ukur kebulatan dalam bitcoin, di antara output bernilai kecil pada 2025 lebih banyak yang bernilai bulat dalam dolar daripada dalam bitcoin. Dengan tolok ukur bitcoin yang lebih halus, yaitu kelipatan 1.000 sats, output tersebut masih lebih sering bernilai bulat dalam bitcoin daripada dalam dolar."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 21,
-   "problem": "The quoted finding “nilai dalam bitcoin masih lebih sering bulat daripada nilai dalam dolar” repeats the ambiguity between two sets of values and two roundness checks on the same values.",
-   "fix": "\"dengan tolok ukur bitcoin yang lebih halus, kebulatan dalam bitcoin masih lebih sering dijumpai daripada kebulatan dalam dolar.\""
-  },
-  {
-   "id": "F6",
-   "severity": "major",
    "segment": 23,
-   "problem": "“Paling banyak 47,2%, terhadap batas ... sebesar 50%” can make 50% sound like the reference used to calculate the reduction. The reduction was at most 47.2%; 50% was the separate decision threshold.",
-   "fix": "Dalam studi ukuran koin, mengeluarkan koin yang paling besar dari analisis menurunkan perputaran koin 100+ BTC pada 2020–22 paling banyak 47,2%, sedangkan ambang yang telah dinyatakan sebelumnya adalah 50%."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“Kode dalam catatan MIT” can be read as code in an MIT note rather than code in this note licensed under MIT.",
-   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+   "problem": "\"Menyingkirkan koin terbesar\" can be read as removing the entire largest size group. \"Removing the very largest coins\" refers to the extreme upper end, while the turnover being measured is that of the 100+ BTC group.",
+   "fix": "Replace \"menyingkirkan koin terbesar\" with \"mengeluarkan koin-koin di ujung paling atas rentang ukuran\"."
   }
  ],
  "could_not_verify": [],
