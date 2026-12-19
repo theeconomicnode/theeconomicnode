@@ -1,44 +1,49 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "d0cabb0eea1ec13a576cb780548bd94cc9f46e6d36b21ca93549fe3b3a093a19",
+ "post_sha256": "5137b2e7b217b487298554c48783e433aa56859318b1b0c1d2dc9b602d2a69c1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "baa07e5b43143004405692240793bb6770e16f1582657510e0eead37b7ed1ec3",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0196,
+ "reviewed_with": 1,
+ "cost_usd": 0.0463,
  "usage": {
-  "prompt_tokens": 26053,
-  "completion_tokens": 6563,
-  "total_tokens": 32616,
+  "prompt_tokens": 24462,
+  "completion_tokens": 4374,
+  "total_tokens": 28836,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6056,
+   "reasoning_tokens": 4023,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The Bluesky and X versions broaden the population studied and should be corrected before publication.",
+ "verdict": "The post is broadly faithful to the study. The short social versions could explain the narrow result and its significance more clearly.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "major",
+   "rule": 10,
    "where": "Bluesky and X, part 1",
-   "problem": "“Small pieces of bitcoin ... are spent more often” omits that the finding concerns pieces already present at the start of each three-month period. It also leaves out the 2023–25 comparison period, implying a general current finding.",
-   "fix": "In 2023–25, small pieces of bitcoin (1,000 sats to under 0.01 BTC) already there at the start of each three-month period were spent more often than pieces of the same age in 2013–16. The result only just holds up. Moves between one owner's own wallets count."
+   "problem": "“It only just holds up” signals uncertainty but does not explain that the test bar was set after rough estimates were seen, or that another way of calculating the range would leave the result unsettled.",
+   "fix": "Replace with: “The test was set after rough estimates; another way of working out the range would leave the result unsettled.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 1",
+   "problem": "The versions give the finding but omit the study’s contrast: less bitcoin moved from existing pieces across all sizes, even as small pieces moved more often at a given age.",
+   "fix": "Add the contrast that bitcoin spent from existing coins across sizes fell from 2016–17 to 2023–25."
   }
  ],
- "could_not_verify": [
-  "Whether the video itself includes the narrow-support caveat, study link and sign-off; its full script was not supplied."
- ],
- "responses": {},
- "reused_from": "2549f92bbc48"
+ "could_not_verify": [],
+ "responses": {}
 }
