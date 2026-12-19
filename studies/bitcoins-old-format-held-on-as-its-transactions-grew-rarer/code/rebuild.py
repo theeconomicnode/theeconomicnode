@@ -231,6 +231,9 @@ def main(out):
         desc='Mean weekly identifiable old-format transactions by year: ' + '; '.join(f'{lab} {txt}' for lab, _, _, txt in pr) + '.'))
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(ratio_svg(*RATIO_T, rr, desc='; '.join(f'{lab} x{v:.3f}' for lab, v, _ in rr) + '.'))
+    sys.path.insert(0, HERE)
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('outcomes:', r['H1']['outcome'], r['H2']['outcome'], r['H3']['outcome'])
 
 

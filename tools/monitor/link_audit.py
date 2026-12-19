@@ -162,6 +162,10 @@ def run(base):
             # The site sends an incomplete certificate chain (no intermediate). Browsers fetch the missing piece and
             # open the page normally; Python cannot. An expired, wrong-name or self-signed certificate still fails.
             warns.append(f'external {u} (on {where}): certificate chain incomplete; browsers usually open it (unverified)')
+        elif st == 0 and 'Errno 101' in (errname or ''):
+            # "Network is unreachable": the checking machine has no route to that host (for example an IPv6-only
+            # site). That says nothing about the link, so it is listed as unverified instead of failing the run.
+            warns.append(f'external {u} (on {where}): not reachable from the checking machine (unverified)')
         elif st in (404, 410) or st == 0:
             fails.append(f'external {u} (on {where}): {"HTTP " + str(st) if st else errname or "no answer"}')
         elif st in BOT_WALL:
