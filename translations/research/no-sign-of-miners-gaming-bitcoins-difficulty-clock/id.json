@@ -1,0 +1,1531 @@
+{
+ "lang": "id",
+ "source": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin&#x27;s mining reset tempts miners. No sign they act on it",
+   "tr": "Reset kesulitan menggoda penambang; tak ada tanda dimanfaatkan"
+  },
+  {
+   "kind": "description",
+   "en": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+   "tr": "Tak ada bukti penambang memperlambat atau menggeser jam agar kesulitan berikutnya turun, 2009–2026; efek kecil atau terisolasi tak dapat disingkirkan."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · Published December 17, 2026 · Last revised December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Studi</span> <span class=\"muted\">Versi 1.0 · Diterbitkan 17 Desember 2026 · Terakhir direvisi 19 Desember 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's mining reset tempts miners. No sign they act on it",
+   "tr": "Reset kesulitan Bitcoin menggoda penambang. Tak ada tanda mereka memanfaatkannya"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.",
+   "tr": "Penambang Bitcoin bersaing menambahkan setiap blok dan mengambil hadiahnya. Kira-kira setiap dua minggu, Bitcoin membuat pekerjaan itu lebih mudah atau lebih sulit, berdasarkan berapa lama blok-blok periode sebelumnya dibuat. Jadi jika blok datang lambat sebelum reset, penambangan akan menjadi lebih mudah bagi semua orang sesudahnya. Penambang dapat menyebabkan hal itu dengan mematikan mesin, atau dengan mencantumkan waktu yang lebih akhir pada blok terakhir. Mematikan mesin ada konsekuensinya: penambang yang melakukannya melepaskan peluangnya mendapat hadiah, sementara semua penambang ikut menikmati penambangan yang lebih mudah sesudahnya."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Ringkasan"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "Temuan dalam satu kalimat"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.</b>",
+   "tr": "<b>Dalam 235 periode dua minggu sejak 2009, kami tidak menemukan tanda bahwa para penambang bersama-sama membuat penambangan periode berikutnya lebih mudah: blok tidak melambat secara berarti, dan waktu yang tercatat nyaris tidak didorong.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Temuan utama"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "Dalam 30 detik"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>Tidak ada perlambatan berarti sebelum reset:</b> dalam 235 periode dua mingguan (satu dari setiap dua periode, dari Desember 2009 hingga akhir November 2026), blok pada hari terakhir datang sekitar 1,6% lebih lambat daripada tren. Kami telah menetapkan 5% di muka sebagai perlambatan terkecil yang akan berarti."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.",
+   "tr": "<b>Tidak ada pergeseran maju jam yang berarti:</b> cap waktu terakhir suatu periode rata-rata 74 detik lebih akhir daripada perkiraan kami tentang posisinya tanpa pergeseran, sekitar seperdelapan dari 600 detik yang akan berarti. Pergeseran kecil itu dapat diukur, tetapi bukan bukti manipulasi yang terkoordinasi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.",
+   "tr": "<b>Aturan ditetapkan lebih dulu:</b> kami mengeksplorasi separuh periode yang lain, lalu menetapkan aturan dan mencatatnya di Bitcoin sebelum menjalankan uji itu satu kali."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.",
+   "tr": "<b>Yang tidak dapat dilihatnya:</b> apa yang dilakukan masing-masing penambang atau pool, manipulasi yang terisolasi, atau efek yang lebih kecil daripada ambang yang kami tetapkan."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Lapisan studi ini"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Studi ini memiliki tiga bagian:</span><a href=\"#article\">1 · Artikel</a><a href=\"#evidence\">2 · Metode dan hasil lengkap</a><a href=\"#materials\">3 · Bahan riset, kode, dan data</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Why miners might be tempted",
+   "tr": "Mengapa penambang bisa tergoda"
+  },
+  {
+   "kind": "text",
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "Penambangan adalah perlombaan. Penambang menjalankan komputer yang bersaing menambahkan blok berikutnya ke rantai Bitcoin, dan pemenangnya mengambil hadiah blok itu. Banyak penambang bekerja bersama dalam pool penambangan, yang berbagi pekerjaan dan hadiah."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "Bitcoin menginginkan satu blok kira-kira setiap sepuluh menit, berapa pun daya komputasi yang bergabung. Jadi setiap 2.016 blok, kira-kira setiap dua minggu, Bitcoin memeriksa berapa lama pembuatan blok-blok itu memakan waktu dan mengatur ulang tingkat kesulitan pekerjaan. Jika blok-blok itu memakan waktu kurang dari dua minggu, pekerjaan menjadi lebih sulit. Jika lebih lama, menjadi lebih mudah. Aturan ini, <dfn>jam kesulitan</dfn>, membaca waktu yang ditulis penambang ke dalam blok mereka sendiri, bukan waktu jaringan benar-benar melihat blok itu tiba."
+  },
+  {
+   "kind": "text",
+   "en": "That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "Hal itu menimbulkan godaan. Misalkan penambang mematikan sebagian mesin menjelang akhir suatu periode. Periode itu akan berjalan lebih lama, dan selama dua minggu berikutnya setiap satuan kerja komputasi menemukan sedikit lebih banyak blok."
+  },
+  {
+   "kind": "text",
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.",
+   "tr": "Masalahnya adalah siapa yang menanggung biayanya. Penambang yang mematikan mesin kehilangan kesempatan menambang blok selama mesinnya menganggur. Penambangan yang lebih mudah sesudahnya jatuh ke semua penambang, termasuk yang tetap bekerja. Para ekonom menyebutnya masalah tindakan kolektif: semua orang menginginkan manfaat bersama, dan tak seorang pun mau menanggung biayanya. Dalam satu model, penambang yang cukup besar tetap dapat memperoleh keuntungan bersih jika bertindak sendiri."
+  },
+  {
+   "kind": "text",
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "Teka-teki yang sama muncul di mana pun para pesaing sama-sama bisa untung jika bersama-sama menahan diri, tetapi masing-masing menanggung biaya jika menahan diri sendirian. Penambang Bitcoin adalah bisnis yang bersaing, tidak ada apa pun dalam sistem yang mengorganisasi mereka, dan setiap blok beserta waktu yang tercatat bersifat publik. Itu menjadikannya tempat yang luar biasa jelas untuk diamati. Apakah mereka tetap berkoordinasi?"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "Dua cara memengaruhi jam"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "Penambang punya dua tuas. Yang pertama adalah yang di atas: melambat sebelum reset. Jika banyak penambang mengurangi kecepatan, hari terakhir suatu periode akan berlangsung lebih lama daripada hari-hari sebelumnya."
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "Yang kedua lebih murah. Reset membaca waktu blok terakhir, dan aturan Bitcoin memperbolehkan penambang mencantumkan cap waktu suatu blok hingga dua jam lebih maju daripada jam jaringan. Mencantumkan cap waktu lebih maju pada blok terakhir periode membuat periode tampak lebih panjang tanpa mematikan apa pun."
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "Jika didorong ke ekstrem oleh penambang yang menguasai sebagian besar daya komputasi, tuas kedua ini menjadi serangan \"time-warp\": menjaga cap waktu tetap rendah sepanjang suatu periode, hanya mencantumkan cap waktu jauh ke depan pada blok terakhirnya, dan menekan kesulitan turun periode demi periode. Usulan perubahan aturan, <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, akan menutup serangan itu dengan tidak membolehkan blok pertama suatu periode memiliki cap waktu lebih dari dua jam lebih awal daripada blok sebelumnya. Pergeseran maju biasa sebesar dua jam pada satu blok tetap diizinkan. Studi ini mengukur bagaimana jaringan sebenarnya berperilaku. Studi ini tidak menguji apakah serangan time-warp oleh mayoritas daya komputasi mungkin dilakukan."
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "Sebelum melihat data uji, kami menetapkan ambang untuk setiap tuas: efek terkecil yang akan berarti. Untuk perlambatan, hari terakhir yang 5% lebih lambat daripada tren, yang, dengan hal lain tetap sama, akan menurunkan kesulitan berikutnya sekitar 0,36% (5% dari satu hari di antara empat belas). Untuk jam, cap waktu yang didorong maju 600 detik rata-rata, yaitu selang normal antara dua blok. Lalu kami menjalankan setiap uji satu kali."
+  },
+  {
+   "kind": "text",
+   "en": "Both tests land well short of the bar",
+   "tr": "Kedua uji jauh di bawah ambang"
+  },
+  {
+   "kind": "text",
+   "en": "Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters",
+   "tr": "Setiap estimasi sebagai bagian dari efek terkecil yang kami tetapkan di muka sebagai layak dilaporkan; 100% berarti efek yang berarti"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Reset kesulitan Bitcoin: bagan titik dan interval, setiap estimasi sebagai bagian dari efek terkecil yang berarti. Konfirmasi: hari terakhir lebih lambat +1,6% (−0,7% hingga +3,9%); cap waktu terakhir didorong +74 s (+18 hingga +132 s). Paruh eksplorasi: −0,8% dan −48 s. Garis putus-putus menandai 100%."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100% = efek bermakna terkecil"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Hari terakhir lebih lambat, konfirmasi:</tspan> +1,6% (−0,7% hingga +3,9%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Pergeseran maju cap waktu terakhir, konfirmasi:</tspan> +74 s (+18 hingga +132 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Hari terakhir lebih lambat, paruh eksplorasi:</tspan> −0,8% (−3,0% hingga +1,5%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Pergeseran maju cap waktu terakhir, paruh eksplorasi:</tspan> −48 s (−103 hingga +5 s)"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Reset kesulitan Bitcoin: bagan titik dan interval, setiap estimasi sebagai bagian dari efek terkecil yang berarti. Konfirmasi: hari terakhir lebih lambat +1,6% (−0,7% hingga +3,9%); cap waktu terakhir didorong +74 s (+18 hingga +132 s). Paruh eksplorasi: −0,8% dan −48 s. Garis putus-putus menandai 100%."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100% = efek bermakna terkecil"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Hari terakhir lebih lambat, konfirmasi:</tspan> +1,6% (−0,7% hingga +3,9%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Pergeseran maju cap waktu terakhir, konfirmasi:</tspan> +74 s (+18 hingga +132 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Hari terakhir lebih lambat, paruh eksplorasi:</tspan> −0,8% (−3,0% hingga +1,5%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Pergeseran maju cap waktu terakhir, paruh eksplorasi:</tspan> −48 s (−103 hingga +5 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is \"ruled out\" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.",
+   "tr": "<b>Cara membaca ini:</b> setiap titik adalah rata-rata dari 235 periode dua mingguan; garisnya adalah interval 95%, yaitu rentang nilai yang konsisten dengan data. Garis putus-putus pada 100% adalah efek terkecil yang kami putuskan di muka akan berarti. Suatu uji \"dikesampingkan\" jika seluruh garis tetap berada di kirinya. Baris oranye adalah ujinya; baris biru adalah separuh periode yang lain, yang kami eksplorasi lebih dulu. Kedua uji diukur secara berbeda (perlambatan dalam logaritma, cap waktu dalam detik), jadi bandingkan setiap titik hanya dengan ambangnya sendiri."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Tampilkan angkanya"
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "Uji"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Paruh"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Estimasi"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Interval 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the smallest meaningful effect",
+   "tr": "Bagian dari efek bermakna terkecil"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Hari terakhir lebih lambat"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "−0.7% to +3.9%",
+   "tr": "−0,7% hingga +3,9%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Pergeseran maju cap waktu terakhir (detik)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "+18 to +132",
+   "tr": "+18 hingga +132"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Hari terakhir lebih lambat"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "−3.0% to +1.5%",
+   "tr": "−3,0% hingga +1,5%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Pergeseran maju cap waktu terakhir (detik)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "−103 to +5",
+   "tr": "−103 hingga +5"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Sumber: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Tidak ada perlambatan yang berarti sebelum reset"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.",
+   "tr": "Blok tidak melambat sebelum reset sampai mendekati ambang. Pada hari terakhir suatu periode, blok datang rata-rata 1,6% lebih lambat daripada tren hari-hari sebelumnya, dibandingkan dengan ukuran yang sama di pertengahan periode (rentang −0,7% hingga +3,9%). Seluruh rentang itu tetap di bawah 5% yang akan berarti. Pada paruh yang kami eksplorasi lebih dulu, angkanya −0,8%."
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.",
+   "tr": "Jika dilihat hari demi hari, profil dua minggu itu hampir datar: pada setiap hari, penyimpangan dari tren periode tidak lebih dari sekitar 1,5%. Jika penambang bersama-sama mengurangi kecepatan, hari terakhir akan menonjol. Hari itu tetap berada dalam pita sempit yang sama dengan hari-hari lainnya."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Tidak ada perlambatan yang berarti sebelum reset"
+  },
+  {
+   "kind": "text",
+   "en": "How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)",
+   "tr": "Seberapa lebih lambat atau lebih cepat blok datang pada setiap hari dalam periode dua minggu dibandingkan tren periode itu sendiri, dirata-rata atas 235 periode yang diuji (satu dari setiap dua periode, Desember 2009 hingga November 2026)"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Reset kesulitan Bitcoin: bagan garis tentang seberapa lebih lambat atau lebih cepat blok datang pada masing-masing dari 14 hari dalam satu periode kesulitan dibandingkan tren periode, dirata-rata atas 235 periode: hari 1 +1,2%, hari 2 -0,3%, hari 3 -0,1%, hari 4 +1,0%, hari 5 -0,4%, hari 6 -0,7%, hari 7 -0,6%, hari 8 -0,4%, hari 9 -0,5%, hari 10 +0,0%, hari 11 -0,1%, hari 12 +0,1%, hari 13 -0,3%, hari 14 +1,4%. Garis putus-putus menandai 5% lebih lambat."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5% = ambang uji, ditampilkan sebagai skala"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "Hari 1"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "Hari 7"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "Hari 14"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "hari terakhir +1,4%"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Reset kesulitan Bitcoin: bagan garis tentang seberapa lebih lambat atau lebih cepat blok datang pada masing-masing dari 14 hari dalam satu periode kesulitan dibandingkan tren periode, dirata-rata atas 235 periode: hari 1 +1,2%, hari 2 -0,3%, hari 3 -0,1%, hari 4 +1,0%, hari 5 -0,4%, hari 6 -0,7%, hari 7 -0,6%, hari 8 -0,4%, hari 9 -0,5%, hari 10 +0,0%, hari 11 -0,1%, hari 12 +0,1%, hari 13 -0,3%, hari 14 +1,4%. Garis putus-putus menandai 5% lebih lambat."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5% = ambang uji, ditampilkan sebagai skala"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "Hari 1"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "Hari 7"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "Hari 14"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "hari terakhir +1,4%"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.",
+   "tr": "<b>Cara membaca ini:</b> setiap titik adalah satu hari dalam periode: waktu yang dibutuhkan 144 bloknya, dibandingkan dengan garis lurus yang melalui keempat belas hari (yang memperhitungkan kemungkinan pertumbuhan daya komputasi selama periode). Di atas 0 berarti lebih lambat daripada tren. Perlambatan kolektif sebelum reset akan mengangkat titik terakhir. Hari terakhir berlanjut ke blok pertama periode berikutnya. Profil ini bersifat deskriptif dan mengukur hal yang berbeda dari ujinya: di sini hari terakhir dibandingkan dengan garis yang melalui keempat belas hari, yang ikut ditarik naik oleh hari terakhir itu sendiri (+1,4%); dalam uji, hari terakhir dibandingkan dengan tren lima hari sebelumnya, dikurangi ukuran yang sama pada pertengahan periode (+1,6%). Garis putus-putus pada 5% adalah ambang uji, ditampilkan hanya sebagai skala."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Tampilkan angkanya"
+  },
+  {
+   "kind": "text",
+   "en": "Day of period",
+   "tr": "Hari dalam periode"
+  },
+  {
+   "kind": "text",
+   "en": "Against trend",
+   "tr": "Terhadap tren"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Sumber: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "A small push in the clock",
+   "tr": "Dorongan kecil pada jam"
+  },
+  {
+   "kind": "text",
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "Uji jam memang menemukan sesuatu, tetapi tidak banyak. Rata-rata, cap waktu blok terakhir periode tercatat 74 detik lebih akhir daripada yang diharapkan (kemungkinan besar antara 18 dan 132 detik). Itu terlalu konsisten untuk disebut kebetulan. Namun blok biasanya datang dengan selang 600 detik, dan 74 detik hanya sekitar seperdelapan (12,3%) dari 600 detik yang kami tetapkan di muka sebagai pergeseran terkecil yang akan berarti. Ini pengamatan sampingan yang kecil, bukan bukti manipulasi yang terkoordinasi."
+  },
+  {
+   "kind": "text",
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.",
+   "tr": "Menurut era, pergeseran rata-ratanya 35 detik sebelum 2013, 73 pada 2013 hingga 2017, 32 pada 2018 hingga 2021, dan sekitar 131 pada 2022 hingga 2026. Angka-angka ini menggambarkan data tetapi tidak diuji, dan era-era itu hanya kira-kira sesuai dengan tahun-tahun tersebut. Pada paruh yang kami eksplorasi lebih dulu, angka 2022 hingga 2026 adalah −12 detik. Jadi angka-angka itu tidak menunjukkan perubahan terkini dalam perilaku penambang."
+  },
+  {
+   "kind": "text",
+   "en": "The timestamp shift by era, against the bar",
+   "tr": "Pergeseran cap waktu menurut era, dibandingkan dengan ambang"
+  },
+  {
+   "kind": "text",
+   "en": "Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter",
+   "tr": "Rata-rata pergeseran maju cap waktu terakhir setiap periode, dalam detik, menurut era, dibandingkan dengan 600 detik yang kami tetapkan di muka sebagai dorongan terkecil yang akan berarti"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Reset kesulitan Bitcoin: bagan kolom rata-rata pergeseran maju cap waktu terakhir menurut era: hingga 2012 35 detik (48 periode); 2013–17 73 detik (69 periode); 2018–21 32 detik (49 periode); 2022–26 131 detik (69 periode). Garis putus-putus menandai 600 detik."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 detik = dorongan bermakna terkecil"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 s"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Sampai 2012"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 periode"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 periode"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 s"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 periode"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 periode"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Reset kesulitan Bitcoin: bagan kolom rata-rata pergeseran maju cap waktu terakhir menurut era: hingga 2012 35 detik (48 periode); 2013–17 73 detik (69 periode); 2018–21 32 detik (49 periode); 2022–26 131 detik (69 periode). Garis putus-putus menandai 600 detik."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 detik = dorongan bermakna terkecil"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 s"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Sampai 2012"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 periode"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 periode"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 s"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 periode"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 periode"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.",
+   "tr": "<b>Cara membaca ini:</b> setiap kolom merata-ratakan pergeseran cap waktu atas periode-periode dalam satu era pada paruh yang diuji. Garis putus-putus adalah 600 detik. Setiap era berada jauh di bawahnya. Era-era itu dijelaskan di muka tetapi tidak diuji sendiri-sendiri, dan paruh yang kami eksplorasi lebih dulu memberikan angka era yang berbeda."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Tampilkan angkanya"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Era"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Periode"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (s)",
+   "tr": "Pergeseran cap waktu (s)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration half (s)",
+   "tr": "Paruh eksplorasi (s)"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Sampai 2012"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Sumber: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Bagian yang mengejutkan"
+  },
+  {
+   "kind": "text",
+   "en": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "Godaan itu berlaku bagi semua penambang dan kembali setiap dua minggu. Namun dalam 470 periode sejak Desember 2009, hari terakhir sebelum reset rata-rata menyimpang tidak lebih dari 2% dari trennya pada masing-masing paruh data (−0,8% pada satu paruh, +1,6% pada paruh lainnya)."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "Bantahan terkuat"
+  },
+  {
+   "kind": "text",
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "Rata-rata bisa menyembunyikan banyak hal. Misalkan sebagian penambang melambat sementara yang lain, melihat penambangan akan lebih mudah, justru mempercepat. Atau misalkan beberapa pool mendorong cap waktu sementara sebagian besar tidak. Bagaimanapun, angka di tingkat seluruh jaringan akan tetap kecil. Jadi \"tidak ada tanda secara rata-rata\" tidak sama dengan \"tidak ada yang melakukannya\"."
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "Pergeseran cap waktu yang kecil itu juga belum tentu berarti ada yang mengubah jam. Jeda yang lebih panjang menuju blok terakhir, atau jeda yang lebih pendek dari blok terakhir ke blok berikutnya, menaikkan ukuran tersebut, dan perangkat lunak penambangan atau konvensi pool di batas periode dapat menghasilkan salah satunya."
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.",
+   "tr": "Masalah tindakan kolektif adalah satu penjelasan mengapa kami tidak melihat efek yang lebih besar. Penjelasan ini bukan hasil pengukuran motif."
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "Yang dapat membedakan berbagai kemungkinan ini: jumlah blok dan cap waktu per pool di sekitar setiap reset, dibandingkan dengan waktu kedatangan blok yang dicatat secara independen oleh node lain. Itu dapat menemukan perilaku yang disembunyikan rata-rata, meskipun tidak dapat membuktikan niat."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Artinya"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+   "tr": "Aturan kesulitan Bitcoin menawarkan kepada setiap penambang manfaat bersama jika mereka melambat bersama-sama, dengan biaya pribadi bagi siapa pun yang melakukannya. Selama tujuh belas tahun penambang yang bersaing dan anonim, godaan itu tidak menghasilkan respons kolektif yang bermakna secara ekonomi secara rata-rata. Satu-satunya efek yang terukur, cap waktu terakhir yang 74 detik lebih akhir, sekitar seperdelapan dari ambang dan tidak memiliki sebab yang diketahui."
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "Hasil ini adalah bukti yang melemahkan dugaan adanya koordinasi sistematis yang bermakna di sekitar jam kesulitan. Hasil ini tidak mengesampingkan manipulasi yang terisolasi, atau efek di bawah ambang yang kami tetapkan di muka."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Yang tidak dapat kami ketahui"
+  },
+  {
+   "kind": "text",
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "Studi ini tidak dapat mengesampingkan manipulasi yang terisolasi oleh satu penambang atau pool, atau efek di bawah ambang yang kami tetapkan di muka."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.",
+   "tr": "<b>Apa yang dilakukan satu penambang atau pool.</b> Kami melihat jaringan secara keseluruhan. Satu pool yang bertindak sendiri, atau beberapa pool yang dampaknya saling meniadakan, tidak akan terlihat."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>Daya komputasi yang tepat.</b> Blok datang secara acak, sehingga kami menyimpulkan daya komputasi dari waktu blok, bukan mengamatinya. Anjloknya harga, gangguan, dan penghentian musiman menambah derau pada setiap hari dalam suatu periode, termasuk hari terakhir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>Waktu yang tepat.</b> Cap waktu bisa meleset hingga sekitar dua jam, dan galat di kedua ujung suatu hari tidak harus saling meniadakan."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "<b>Periode yang saling terkait.</b> Rentang-rentang itu memperlakukan setiap periode sebagai independen. Jika periode yang berdekatan bergerak bersama, ketidakpastian sebenarnya sedikit lebih lebar."
+  },
+  {
+   "kind": "text",
+   "en": "Where this came from, and what comes next",
+   "tr": "Dari mana ini berasal, dan apa selanjutnya"
+  },
+  {
+   "kind": "text",
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.",
+   "tr": "Studi ini memakai ulang catatan waktu setiap blok yang kami kumpulkan untuk studi kami tentang bagaimana biaya bereaksi ketika blok datang lebih lambat daripada biasanya. Di sana waktu kemunculan blok adalah penyebabnya. Di sini pertanyaannya adalah apakah penambang sendiri memengaruhi laju kemunculan blok atau waktu yang tercatat pada blok. Secara rata-rata, kami tidak menemukan tanda berarti bahwa mereka melakukannya."
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "Itu menyisakan pertanyaan yang lebih menarik: siapa yang mungkin bertindak ketika rata-rata menyembunyikannya?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed <a href=\"/research/\">our list of future studies</a>):",
+   "tr": "<b>Pertanyaan berikutnya</b> (ini masuk ke <a href=\"/research/\">daftar studi mendatang kami</a>):"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "Apakah masing-masing mining pool mengatur waktu blok atau cap waktu mereka secara berbeda di sekitar reset dua mingguan, dengan cara yang disembunyikan oleh rata-rata tingkat jaringan?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "Apa yang menghasilkan pergeseran maju yang kecil pada cap waktu terakhir suatu periode: perangkat lunak penambangan, jam pool, atau hal lain?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Apa artinya bagi Anda"
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+   "tr": "Jika Anda memegang atau memakai bitcoin, reset kesulitan adalah salah satu aturan yang menjaga blok datang kira-kira setiap sepuluh menit. Studi ini tidak menemukan tanda, secara rata-rata, bahwa penambang telah membengkokkannya demi keuntungan mereka dalam cara yang bermakna secara ekonomi. Studi ini tidak mengatakan bahwa serangan terhadap aturan itu mustahil. Untuk itulah perbaikan untuk serangan time-warp yang diusulkan."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Pertanyaan"
+  },
+  {
+   "kind": "text",
+   "en": "Would slowing down actually pay?",
+   "tr": "Apakah melambat benar-benar menguntungkan?"
+  },
+  {
+   "kind": "text",
+   "en": "Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
+   "tr": "Belum jelas. Hari terakhir yang 5% lebih lambat akan, dengan hal lain tetap sama, menurunkan kesulitan berikutnya sekitar 0,36%, sehingga setiap satuan kerja komputasi menemukan sedikit lebih banyak blok selama dua minggu. Penambang yang mematikan mesin kehilangan kesempatan menambang blok selama mesin mati, dan sebagian besar manfaat dari penurunan kesulitan itu dinikmati penambang lain. Dalam satu model, penambang yang cukup besar tetap dapat memperoleh keuntungan bersih jika bertindak sendiri. Studi ini mengukur apa yang terjadi secara rata-rata, bukan apakah hal itu menguntungkan."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean the time-warp fix isn't needed?",
+   "tr": "Apakah ini berarti perbaikan untuk serangan time-warp tidak diperlukan?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.",
+   "tr": "Tidak. Perbaikan itu ditujukan pada serangan time-warp oleh penambang yang menguasai sebagian besar daya komputasi, yang dapat menekan kesulitan turun selama banyak periode; studi ini tidak menguji hal itu. Kami melihat perilaku biasa sepanjang sejarah Bitcoin dan tidak menemukan dorongan rata-rata yang berarti."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Apakah angka-angka ini akan berubah?"
+  },
+  {
+   "kind": "text",
+   "en": "The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
+   "tr": "Hasil hingga 12 Desember 2026 tidak akan diubah. Pengulangan di kemudian hari dengan blok yang lebih baru akan dilaporkan terpisah sebagai pembaruan bertanggal, dan hasil yang berubah akan menjadi versi baru, dengan versi ini tetap disimpan."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "Kemungkinan keterkaitan"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "Kemungkinan keterkaitan (belum diuji)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "Kaitan yang belum diuji oleh studi mana pun antara hasil ini dan studi-studi kami sebelumnya. Masing-masing adalah pertanyaan, bukan temuan; semuanya masuk ke daftar studi mendatang kami."
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a>.</span>",
+   "tr": "Ketika blok datang lebih lambat menjelang akhir periode karena sebab yang tidak dikendalikan penambang, apakah biaya naik seperti setelah perlambatan lain? <span class=\"muted\">Terkait: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a> [Ketika blok bitcoin datang lebih lambat, biaya lebih tinggi].</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Ke mana selanjutnya"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Ke mana selanjutnya"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Jelajahi riset.</b> <a href=\"/research/\">Telusuri studi dan temuan lain di daftar riset.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>Baru mengenal cara kerja kami?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Mengapa kami menetapkan uji sebelum melihat hasilnya.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>Lihat bagaimana riset dilakukan.</b> <a href=\"/methods/\">Metode kami: bagaimana setiap temuan diuji, bagaimana analisisnya dijalankan ulang, dan bagaimana temuan itu ditinjau.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Dapatkan temuan berikutnya"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Dapatkan temuan berikutnya"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Memahami ekonomi Bitcoin, satu temuan demi satu. Studi baru lewat email, atau lewat <a href=\"/feed.xml\">RSS</a> dan <a href=\"/subscribe/\">saluran kami yang lain</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Alamat email</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Berlangganan</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "Satu email seminggu, hanya pada minggu ada publikasi baru, ditambah pemberitahuan atas setiap koreksi. Tanpa iklan, berhenti berlangganan dengan satu klik. Kami tidak pernah menjual alamat. Buttondown memprosesnya semata-mata atas nama kami untuk mengirim pembaruan."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Metode dan hasil lengkap</span><span class=\"ld\">Hasil riset, definisi, dua uji yang ditetapkan di muka, hasil lengkap, dan apa yang kami periksa. Untuk para spesialis; artikel di atas dapat dipahami sendiri.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Metode dan hasil lengkap"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Metode dan hasil lengkap"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "Ringkasan teknis"
+  },
+  {
+   "kind": "text",
+   "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2. S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio was not checked against the difficulty targets in block headers; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
+   "tr": "Data: waktu header setiap blok 1 hingga 979.892 dari node kami sendiri. Periode kesulitan e = tinggi blok ÷ 2.016, periode 16 hingga 485 (blok 32.256 hingga 979.775, 30 Desember 2009 hingga 12 Desember 2026; blok 979.776 menutup periode terakhir); periode 0 hingga 15 memiliki kesulitan pada batas bawahnya dan periode 486 belum lengkap. Pembagian sebelum melihat apa pun: periode ganjil 17 hingga 485 untuk eksplorasi (235), periode genap 16 hingga 484 untuk konfirmasi (235; blok hingga 977.759, 27 November 2026, ditutup oleh blok 977.760). Ukuran setiap periode juga memakai blok pertama periode berikutnya, yang termasuk paruh yang lain, sehingga kedua paruh berbagi cap waktu batasnya: tidak ada hasil periode genap yang dihitung sebelum pembekuan, tetapi data periode genap tidak disisihkan secara fisik. H1: per periode, 14 jendela masing-masing 144 selang blok; kelebihan akhir = ln durasi jendela terakhir dikurangi nilai pada jendela 14 dari garis lurus yang dicocokkan pada jendela 9 hingga 13; plasebo = hal yang sama untuk jendela 7 dari jendela 2 hingga 6; D1 = kelebihan akhir − plasebo. (Jendela di sini diberi nomor 1 hingga 14. Protokol dan kode yang dibekukan memberinya nomor 0 hingga 13, sehingga \"jendela 6 dari jendela 1 hingga 5\" mereka adalah jendela 7 dari jendela 2 hingga 6 di halaman ini, dan jendela terakhir mereka, 13, adalah jendela 14. Definisinya identik.) Protokol yang dibekukan juga memberi tanggal 2024 pada <a href=\"https://arxiv.org/abs/2606.03153\">Kim dan Seo</a>; makalah itu terbit pada 2026 (<i>Quantitative Finance</i> 26(2), 213–233). Kekeliruan kutipan itu tidak mengubah uji apa pun. H2: blok h, yaitu blok terakhir periode, rasio retarget dari aturan konsensus (1.209.600 s ÷ rentang periode, dibatasi pada ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ rasio) ÷ 2, pergeseran maju t<sub>h</sub>; D2 = S dikurangi besaran yang sama (tanpa penskalaan) yang dirata-ratakan atas blok 1 hingga h−2 periode itu. S adalah proksi dalam detik, bukan perubahan jam yang terukur: pada rasio tetap r, satu detik yang ditambahkan ke t<sub>h</sub> menggeser S sebesar (1 + 1/r) ÷ 2 detik, dan r sendiri dihitung dari t<sub>h</sub>. Rasio itu tidak diverifikasi terhadap target kesulitan dalam header blok; tidak ada periode konfirmasi yang mencapai batas ¼–4 (satu periode eksplorasi mencapainya). Kode menetapkan durasi jendela yang tidak positif ke batas bawah satu detik; tidak ada jendela di kedua paruh yang memerlukannya. Estimasi adalah rata-rata atas periode; interval 95% dengan bootstrap persentil atas periode (10.000 resampel, seed 19). Ambang: H1 ln 1,05, H2 600 s. Hasil (konfirmasi): H1 D1 = 0,0155 (interval 95% −0,0074 hingga 0,0386), 1,6% lebih lambat, dikesampingkan; H2 D2 = 74 s (18 hingga 132 s), dikesampingkan. Eksplorasi: H1 −0,0080, H2 −48 s, keduanya akan terbaca dikesampingkan."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Arti hasil riset"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation data were opened. The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
+   "tr": "<span class=\"label\">Hasil riset</span> <b>H1 dikesampingkan; H2 dikesampingkan.</b> Untuk setiap uji, seluruh interval 95% berada di bawah efek bermakna secara ekonomi yang terkecil, yang ditetapkan dan dicap waktu sebelum data konfirmasi dibuka. Protokol membacanya sebagai bukti yang melemahkan dugaan adanya efek rata-rata yang ditentukan, bukan sekadar \"tidak ada efek yang terdeteksi\", karena setiap uji dapat mendeteksi efek yang jauh di bawah ukuran itu."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods",
+   "tr": "Wilayah: Kemunculan dan koordinasi · Studi · Periode kesulitan 16 hingga 485 (30 Desember 2009 hingga 12 Desember 2026) · Paruh konfirmasi: periode genap"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.",
+   "tr": "<b>Aturan:</b> didukung jika estimasinya setidaknya sebesar ambang dan batas bawah 95% di atas 0; dikesampingkan jika batas atas di bawah ambang; tidak konklusif jika selain itu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Detection capability</b> (2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
+   "tr": "<b>Kemampuan deteksi</b> (2,8 galat baku, patokan perkiraan untuk daya 80%, bukan angka daya yang tepat untuk aturan keputusan): protokol yang dibekukan menyatakan 3,2% (0,032 dalam logaritma; 3,3% bila dikonversi secara tepat) untuk H1 dan 78 s untuk H2, dihitung dari sebaran paruh eksplorasi sebelum pembekuan. Analisis yang dibekukan juga melaporkan ukuran yang sama dari sebaran paruh konfirmasi sendiri: 3,4% (0,033 dalam logaritma) dan 80 s. Kedua pasangan angka itu jauh di bawah ambang; perbedaannya berasal dari perbedaan sebaran kedua paruh, bukan perubahan metode."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.",
+   "tr": "<b>Dua uji,</b> diputuskan secara terpisah; tidak ada koreksi untuk uji berganda yang dinyatakan atau diterapkan."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modelled.",
+   "tr": "<b>Inferensi:</b> bootstrap mengambil sampel ulang periode sebagai unit independen; ketergantungan serial antarperiode tidak dimodelkan."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.",
+   "tr": "<b>Satuan:</b> H1 adalah logaritma suatu rasio (halaman ini mengubahnya menjadi persentase perubahan durasi: batas atas 0,0386 adalah 3,94%); H2 dalam detik. Grafik ambang menampilkan masing-masing sebagai bagian dari ambangnya sendiri (H1 dalam logaritma), sehingga bagian yang sama tidak berarti efek ekonomi yang sama."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Temuan dan statusnya"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Setiap kesimpulan utama memiliki id permanen, sehingga dapat dikutip dan dilacak. Jenisnya menunjukkan macam klaimnya: observasi menghitung apa yang tercatat pada blockchain, klasifikasi menyortir hasil menurut aturan yang ditetapkan di muka, inferensi menjangkau melampaui data yang dihitung dengan pemeriksaan statistik, dan interpretasi membaca arti pola itu. Statusnya berubah hanya ketika bukti kemudian mereplikasi suatu temuan, memberi batasan pada cakupannya, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Temuan 1</a> · Observasi · <b>Didukung</b></span><br>Kelebihan hari terakhir dikurangi plasebo 0,0155 (1,56% lebih lambat; interval 95% -0,0074 hingga 0,0386) pada 235 periode genap; batas atas di bawah ln 1,05."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Temuan 2</a> · Observasi · <b>Didukung</b></span><br>Pergeseran cap waktu terakhir 73,7 s (interval 95% 18,3 hingga 131,9); batas atas di bawah 600 s; batas bawah di atas 0."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Supported</b></span><br>Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Temuan 3</a> · Klasifikasi · <b>Didukung</b></span><br>Hasil riset: H1 dikesampingkan; H2 dikesampingkan (bukti yang bertentangan dengan efek rata-rata yang berarti secara ekonomi yang ditetapkan)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 4</a> · Interpretation · <b>Unresolved</b></span><br>No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">Temuan 4</a> · Interpretasi · <b>Belum terselesaikan</b></span><br>Tidak ada koordinasi sistematis yang berarti secara ekonomi di sekitar jam kesulitan; apakah perilaku saling mengimbangi oleh pool individual menyembunyikan efek yang lebih kecil atau terisolasi belum terselesaikan."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Definisi"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.",
+   "tr": "<b>Periode kesulitan:</b> 2.016 blok berurutan yang dimulai pada tinggi blok yang habis dibagi 2.016; kesulitan diatur ulang pada blok pertama periode berikutnya dari selang waktu antara blok pertama dan terakhir periode itu. <b>Jendela:</b> 144 selang blok berurutan menurut waktu header (bukan waktu kedatangan yang diamati), sekitar satu hari; jendela 14 berakhir pada blok pertama periode berikutnya, sehingga mencakup jeda menuju blok pertama yang ditambang pada kesulitan baru. <b>Kelebihan akhir:</b> seberapa lebih lama (dalam logaritma) jendela terakhir memakan waktu dibandingkan tren lima jendela sebelumnya. <b>Plasebo:</b> ukuran yang sama di pertengahan periode, ketika tidak ada reset yang dekat. <b>Pergeseran cap waktu:</b> setengah dari selisih antara jeda menuju blok terakhir dan jeda dari blok terakhir ke blok berikutnya (jeda kedua diskalakan ke kesulitan lama), sehingga cap waktu yang mencantumkan waktu lebih akhir daripada waktu sebenarnya menaikkannya."
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "Apa yang kami uji, sebelum melihat"
+  },
+  {
+   "kind": "text",
+   "en": "The question was filed on December 14, 2026 and fast-tracked. In order (all times UTC):",
+   "tr": "Pertanyaan ini diajukan pada 14 Desember 2026 dan dipercepat. Berurutan (semua waktu dalam UTC):"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:21:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.",
+   "tr": "<b>14 Desember, 21:21:</b> periode dibagi menjadi paruh ganjil (eksplorasi) dan genap (konfirmasi) dalam berkas bertanggal, sebelum analisis apa pun."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, by 21:29:</b> exploration on the odd half only, with the draft analysis script (reported below).",
+   "tr": "<b>14 Desember, paling lambat 21:29:</b> eksplorasi pada paruh ganjil saja, dengan draf skrip analisis (dilaporkan di bawah)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:37:</b> after the exploration, the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file.",
+   "tr": "<b>14 Desember, 21:37:</b> setelah eksplorasi, protokol, skrip analisis, dan ujinya disetujui dan dibekukan, dalam manifes yang juga mencantumkan tabel blok dan berkas pembagian."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:38:</b> the manifest's timestamp was submitted; <b>22:13:</b> attested in Bitcoin block 980,194.",
+   "tr": "<b>14 Desember, 21:38:</b> cap waktu manifes diajukan; <b>22:13:</b> bukti cap waktu tercatat di blok Bitcoin 980.194."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:28:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped before writing output (missing output folder).",
+   "tr": "<b>15 Desember, 00:24:28:</b> percobaan menjalankan pertama pada paruh genap, melalui gerbang yang lebih dulu memeriksa bukti cap waktu; berhenti sebelum menulis keluaran (folder keluaran tidak ada)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:38:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.",
+   "tr": "<b>15 Desember, 00:24:38:</b> percobaan kedua yang identik; hasilnya ditulis dan dibaca. Ini satu-satunya keluaran konfirmasi yang tercatat."
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "Hasil lengkap"
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "Uji (ditetapkan di muka)"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Paruh"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Estimasi"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Interval 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Threshold",
+   "tr": "Ambang"
+  },
+  {
+   "kind": "text",
+   "en": "Detectable (80% power)",
+   "tr": "Dapat dideteksi (daya 80%)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Hasil"
+  },
+  {
+   "kind": "text",
+   "en": "H1 last-day excess minus placebo (log)",
+   "tr": "Kelebihan hari terakhir H1 dikurangi plasebo (logaritma)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Konfirmasi (genap)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0074 to 0.0386",
+   "tr": "−0,0074 hingga 0,0386"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1,05 = 0,0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "dikesampingkan"
+  },
+  {
+   "kind": "text",
+   "en": "H2 last-timestamp shift (s)",
+   "tr": "Pergeseran cap waktu terakhir H2 (s)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Konfirmasi (genap)"
+  },
+  {
+   "kind": "text",
+   "en": "18.3 to 131.9",
+   "tr": "18,3 hingga 131,9"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "dikesampingkan"
+  },
+  {
+   "kind": "text",
+   "en": "H1",
+   "tr": "H1"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Eksplorasi (ganjil)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0305 to 0.0147",
+   "tr": "−0,0305 hingga 0,0147"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1,05 = 0,0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "dikesampingkan (bukan uji)"
+  },
+  {
+   "kind": "text",
+   "en": "H2",
+   "tr": "H2"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Eksplorasi (ganjil)"
+  },
+  {
+   "kind": "text",
+   "en": "−103.3 to 5.3",
+   "tr": "−103,3 hingga 5,3"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "dikesampingkan (bukan uji)"
+  },
+  {
+   "kind": "text",
+   "en": "By era (descriptive)",
+   "tr": "Menurut era (deskriptif)"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Era"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Paruh"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Periode"
+  },
+  {
+   "kind": "text",
+   "en": "Last day vs trend (H1 mean)",
+   "tr": "Hari terakhir vs tren (rata-rata H1)"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (H2 mean, s)",
+   "tr": "Pergeseran cap waktu (rata-rata H2, s)"
+  },
+  {
+   "kind": "text",
+   "en": "Last 12 blocks",
+   "tr": "12 blok terakhir"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "Sebelum 2013 (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Konfirmasi"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "Sebelum 2013 (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Eksplorasi"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "Apa yang kami periksa setelah dijalankan"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration against confirmation:</b> both halves read \"ruled out\" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a frozen decision rule, so we report it as a small, sub-threshold shift, not replicated.",
+   "tr": "<b>Eksplorasi terhadap konfirmasi:</b> kedua paruh terbaca \"dikesampingkan\" pada kedua uji; paruh eksplorasi bukan uji kedua. H1 bergerak dari −0,8% ke 1,6%; H2 dari −48 s ke 74 s. Interval H2 tidak mencakup nol pada paruh konfirmasi tetapi mencakupnya pada paruh eksplorasi; tidak mencakup nol bukan aturan keputusan yang dibekukan, sehingga kami melaporkannya sebagai pergeseran kecil di bawah ambang yang tidak terulang pada paruh eksplorasi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result.",
+   "tr": "<b>Satu era di atas 5% pada ukuran H1:</b> pada 2018 hingga 2021 (blok 500.000 hingga 699.999; batas antarera ditetapkan pada tinggi blok 225.000, 500.000, dan 700.000) rata-rata kelebihan hari terakhir pada paruh yang diuji adalah 5,1% lebih lambat (49 periode). Ini rata-rata subkelompok yang deskriptif, tanpa interval dan tanpa uji, bukan hasil konfirmatori: protokol hanya menguji estimasi gabungan. Pada paruh yang dieksplorasi, angka untuk era yang sama adalah 0,8%. Estimasi untuk masing-masing era berderau; uji gabunganlah hasil konfirmatorinya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last two hours:</b> the last 12 blocks of a period came 0.6% faster than the rest of the last day, against the same measure mid-period (range −5.7% to +4.8%; descriptive). Like the last window, this includes the gap into the next period's first block.",
+   "tr": "<b>Dua jam terakhir:</b> 12 blok terakhir suatu periode datang 0,6% lebih cepat daripada sisa hari terakhir, dibandingkan dengan ukuran yang sama di pertengahan periode (rentang −5,7% hingga +4,8%; deskriptif). Seperti jendela terakhir, ini mencakup jeda menuju blok pertama periode berikutnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighbouring timestamp.",
+   "tr": "<b>Apa lagi yang menggerakkan H2:</b> jeda yang lebih panjang menuju blok terakhir atau jeda yang lebih pendek dari blok terakhir ke blok berikutnya menaikkan ukuran itu tanpa perubahan jam apa pun, seperti halnya perubahan daya komputasi di batas, konvensi waktu pool atau template, atau galat pada salah satu cap waktu tetangganya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.",
+   "tr": "<b>Arah pergeseran</b> (hitungan deskriptif tambahan, bukan uji atau hitungan manipulasi): D2 positif pada 129 dari 235 periode dan negatif pada sisanya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.",
+   "tr": "<b>Pelaksanaan:</b> percobaan menjalankan pertama (00:24:28 UTC, 15 Desember 2026, setelah bukti cap waktu tercatat pada 22:13 UTC tanggal 14 Desember) berhenti sebelum menulis keluaran apa pun karena folder keluaran tidak ada; tidak ada keluaran yang ditampilkan atau dilihat. Percobaan kedua yang identik, dengan kode, data, dan perintah beku yang sama, dimulai sepuluh detik kemudian dan menulis hasilnya. Kedua percobaan ada dalam log eksekusi. Kodenya deterministik: menjalankannya ulang pada tabel blok yang diterbitkan menghasilkan keluaran yang persis sama."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.",
+   "tr": "<b>Tabel blok yang diterbitkan:</b> analisis yang dibekukan membaca tabel blok dengan lebih banyak kolom dari studi pasokan blok kami; kami menerbitkan kolom tinggi blok dan waktunya, yang merupakan satu-satunya yang dibaca analisis, dan menjalankan ulang pada kolom itu memberikan hasil yang identik untuk kedua paruh."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Yang ditambahkan studi ini pada karya sebelumnya"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modelled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren dan Spiegelman</a> menunjukkan dalam sebuah model bahwa penambang yang cukup besar dapat memperoleh keuntungan dengan mematikan mesin selama sebagian setiap periode untuk menurunkan kesulitan berikutnya, dan berargumen bahwa strategi itu membuat koin terpapar serangan; mereka tidak menelaah data blockchain. <a href=\"https://arxiv.org/abs/2606.03153\">Kim dan Seo</a> memodelkan penambang yang menunda mulai (\"mining gaps\") dan, dengan melihat waktu blok Bitcoin pada 2022 dan 2023, tidak menemukan jeda strategis; mereka tidak menguji batas periode atau cap waktu. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç dan Akar</a> memodelkan kapan mining gap yang bergantung pada biaya akan muncul, tidak menemukannya pada kondisi 2026 dan hanya menemukan jeda setelah beberapa halving lagi. <a href=\"https://bips.dev/54\">Usulan Consensus Cleanup (BIP 54)</a> membatasi seberapa jauh blok pertama suatu periode dapat memiliki cap waktu lebih awal daripada blok terakhir periode sebelumnya, menutup serangan time-warp oleh mayoritas daya komputasi. Kami menguji batas periode secara langsung, pada kedua tuas, atas setiap reset yang memenuhi syarat dari 30 Desember 2009 hingga 12 Desember 2026 (setiap paruh dipakai sesuai perannya yang dinyatakan), dengan ambang yang ditetapkan di muka. Pencarian kami tidak menyeluruh, jadi kami tidak mengklaim sebagai yang pertama."
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+   "tr": "Di antara karya yang kami tinjau, kami tidak menemukan uji berbasis data blockchain tentang perlambatan atau pendorongan cap waktu pada reset kesulitan Bitcoin; studi ini menambahkannya untuk setiap reset yang memenuhi syarat dari 30 Desember 2009 hingga 12 Desember 2026, dengan efek bermakna terkecil yang ditetapkan di muka."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Bahan riset, kode, dan data</span><span class=\"ld\">Keluaran eksekusi analisis, kode, protokol bercap waktu, dan setiap tinjauan beserta tanggapan kami, serta cara mengutip studi ini.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Bahan riset, kode, dan data"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Bahan riset, kode, dan data"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "Jejak audit: bagaimana ini diperiksa"
+  },
+  {
+   "kind": "text",
+   "en": "Halves split before any look (odd periods explore, even periods confirm)",
+   "tr": "Periode dibagi menjadi dua paruh sebelum melihat data (periode ganjil untuk eksplorasi, genap untuk konfirmasi)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Selesai (14 Desember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on the odd half",
+   "tr": "Eksplorasi pada paruh ganjil"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Selesai (14 Desember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation half was opened",
+   "tr": "Protokol, skrip analisis, dan uji dibekukan dalam manifes yang dicap waktu di Bitcoin sebelum paruh konfirmasi dibuka"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026; attested in block 980,194)",
+   "tr": "Selesai (14 Desember 2026; bukti cap waktu tercatat di blok 980.194)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the even half, once, unchanged",
+   "tr": "Analisis konfirmasi dijalankan satu kali pada paruh genap, tanpa perubahan"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): H1 ruled out, H2 ruled out",
+   "tr": "Selesai (15 Desember 2026): H1 dikesampingkan, H2 dikesampingkan"
+  },
+  {
+   "kind": "text",
+   "en": "Rerun of the analysis from the published block table",
+   "tr": "Menjalankan ulang analisis dari tabel blok yang diterbitkan"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, both halves",
+   "tr": "Selesai (15 Desember 2026): persis sama, kedua paruh"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of every table and chart from the published run output",
+   "tr": "Membangun ulang setiap tabel dan grafik dari keluaran eksekusi analisis yang diterbitkan"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, from the run output",
+   "tr": "Selesai (15 Desember 2026): persis sama, dari keluaran eksekusi analisis"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "Karya sebelumnya dibaca dan dibandingkan"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Selesai (15 Desember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial",
+   "tr": "Tinjauan AI eksternal, metode dan editorial"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): methods and editorial, with our responses",
+   "tr": "Selesai (15 Desember 2026): metode dan editorial, dengan tanggapan kami"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "Persetujuan pendiri untuk menerbitkan"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Selesai (15 Desember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).",
+   "tr": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">berkasnya</a>: tabel blok (tinggi blok dan waktu header setiap blok, data blockchain publik), keluaran eksekusi analisis konfirmasi (resultsf19.json) persis seperti yang ditulis analisis yang dibekukan, dengan nilai setiap periode, dan keluaran eksplorasi (exploration-odd.json)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> the frozen analysis script <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.",
+   "tr": "<b>Kode (MIT):</b> skrip analisis yang dibekukan <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, hanya pustaka standar) dan skrip pembangunan ulang untuk setiap tabel dan grafik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps proof</a>, the synthetic tests and the split file.",
+   "tr": "<b>Protokol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), dibekukan dalam manifes <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) beserta <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">bukti OpenTimestamps</a>-nya, uji sintetis, dan berkas pembagian."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Tinjauan:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">setiap tinjauan, tanpa diedit, beserta tanggapan kami</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>Cara mengutip</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Ukuran yang dipakai"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Definisi bersama, dicantumkan bersama setiap studi yang memakainya di <a href=\"/methods/measures/\">halaman ukuran</a> kami."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Last-day slowdown before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Perlambatan hari terakhir sebelum reset kesulitan</a> <span class=\"muted\">(versi 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Forward shift of the last timestamp before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Pergeseran maju cap waktu terakhir sebelum reset kesulitan</a> <span class=\"muted\">(versi 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Log revisi"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Setiap perubahan pada studi ini setelah penerbitan, beserta alasannya dan apakah memengaruhi kesimpulan. Semua koreksi di seluruh riset kami dicantumkan di <a href=\"/corrections/\">halaman koreksi</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "Tanggal"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Versi"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Jenis"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "Apa yang berubah"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "Memengaruhi kesimpulan?"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revisi"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: First release, after the outside AI reviews.</span>",
+   "tr": "Pertama kali diterbitkan. <span class=\"muted\">Alasan: Rilis pertama, setelah tinjauan AI eksternal.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "Tidak. Tidak ada yang sebelumnya: versi pertama."
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "Artikel ditulis ulang dengan gaya penulisan kami: pembukaan baru yang menjelaskan insentifnya, judul yang lebih lugas, bagian-bagian yang diawali dengan poin utamanya, dan keterbatasan yang dijelaskan beserta artinya bagi pembaca. <span class=\"muted\">Alasan: Gaya penulisan dan panduan menulis (17 Desember 2026): pertanyaan lebih dulu, lalu jawabannya, lalu bagaimana kami mengetahuinya.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "Tidak. Hanya redaksi artikel; tidak ada angka, uji, temuan, atau kesimpulan yang berubah."
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "19 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "The one-sentence finding now names what miners were tested on (making the next period&#x27;s mining easier), so it reads correctly on the homepage and in search results. <span class=\"muted\">Why: Writing standard (December 19, 2026): every reused text must make sense on its own, away from the headline.</span>",
+   "tr": "Temuan satu kalimat kini menyebutkan hal yang diuji pada penambang (membuat penambangan periode berikutnya lebih mudah), sehingga terbaca benar di beranda dan hasil pencarian. <span class=\"muted\">Alasan: Standar penulisan (19 Desember 2026): setiap teks yang dipakai ulang harus bisa dipahami sendiri, terlepas dari judulnya.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, test, finding or conclusion changed.",
+   "tr": "Tidak. Hanya redaksi; tidak ada angka, uji, temuan, atau kesimpulan yang berubah."
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "19 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone. <span class=\"muted\">Why: Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.</span>",
+   "tr": "Kini setiap bagan menyatakan di dalam gambarnya apa yang ditemukan, apa yang diukur (dan bahwa ini tentang Bitcoin), untuk periode dan sampel mana, serta arti istilah-istilahnya, sehingga dapat dipahami saat disematkan atau dibagikan sendiri. <span class=\"muted\">Alasan: Standar penulisan (19 Desember 2026): bagan dipakai ulang di luar artikelnya dan harus bisa berdiri sendiri.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte.",
+   "tr": "Tidak. Hanya judul, subjudul, catatan, dan teks alternatif bagan; tidak ada angka, penanda, atau temuan yang berubah, dan setiap keluaran dibangun ulang byte demi byte."
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Salinan independen"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Pada saat penerbitan, halaman ini, datanya, dan kodenya disimpan ke arsip publik independen, sehingga tetap tersedia meskipun situs ini tidak lagi dapat diakses."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Halaman ini, di Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">Unduhan data, di Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">Repositori kode dan data, di Software Heritage</a>"
+  }
+ ]
+}

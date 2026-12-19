@@ -1,0 +1,137 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "es",
+ "translation_sha256": "4f2036a4ad0f4acbc65bb5c023d4f068a39bbdfb7e3a72ebdd7a28b2585e7be4",
+ "source_sha256": "a3190e561e7ab3fc73ea404a1a72862cc7735307708066f8f30e198f3b9cbb6e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 105938,
+ "tokens_in": 27761,
+ "tokens_out": 8070,
+ "cost_usd": 0.0681,
+ "usage": {
+  "prompt_tokens": 27761,
+  "completion_tokens": 8070,
+  "total_tokens": 35831,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6332,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Spanish description changes the scope of the finding, and the technical summary blurs the distinction between applying the retarget rule and reaching its limits. Several other passages need clarification before publication as a labelled translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“El reajuste” omits both Bitcoin and mining difficulty. As a standalone title, it does not identify what is being reset.",
+   "fix": "El reajuste de dificultad de Bitcoin tienta a los mineros. No hay señal de que actúen en consecuencia"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Los mineros” omits Bitcoin, “adelanten el reloj” narrows the direction-neutral “move the clock,” and “para facilitar el reajuste de dificultad” suggests making the reset itself easier. The English refers to making mining easier through the next reset. “No se descartan” also omits the explicit inability to rule out small or isolated effects.",
+   "fix": "En los datos de 2009 a 2026 no hay evidencia de que los mineros de Bitcoin redujeran su ritmo o alteraran el reloj para que el siguiente reajuste de dificultad hiciera más fácil minar; no se pueden descartar efectos pequeños o aislados."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Nuestra estimación de dónde habría estado de otro modo” obscures the reference for the 74 seconds: the estimated time the final timestamp would otherwise have shown.",
+   "fix": "el último sello de tiempo del período fue, en promedio, 74 segundos posterior a la hora que estimamos que habría marcado sin ese desplazamiento"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Fechar el último bloque del período por delante” is an unclear calque. It is the time recorded in the block that is set ahead of the network clock.",
+   "fix": "Registrar en el último bloque del período una hora posterior a la que marca el reloj de la red hace que el período parezca más largo sin apagar nada."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Mantener las fechas bajas” and “fechar solo su último bloque muy por delante” do not clearly describe earlier and later recorded times. “Fechas bajas” is not an idiomatic way to refer to timestamps in Spanish.",
+   "fix": "usar sellos de tiempo más tempranos durante un período, registrar solo en el último bloque una hora muy adelantada y hacer bajar la dificultad período tras período"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Cuánto más lento o más rápido llegó cada uno de los 14 días” makes the days themselves the things that arrive. The standalone chart description should identify block arrival timing on each day as the measurement.",
+   "fix": "Reajustes de dificultad de Bitcoin: gráfico de líneas que muestra, para cada uno de los 14 días de un período de dificultad, cuánto más o menos tardaron en llegar los bloques respecto de la tendencia del período, en promedio para 235 períodos:"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 73,
+   "problem": "The repeated chart description says “llegó cada uno de los 14 días,” leaving out that the chart compares how long blocks took to arrive on each day.",
+   "fix": "Reajustes de dificultad de Bitcoin: gráfico de líneas que muestra, para cada uno de los 14 días de un período de dificultad, cuánto más o menos tardaron en llegar los bloques respecto de la tendencia del período, en promedio para 235 períodos:"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“Tenía una fecha 74 segundos posterior” can be read as a difference between calendar dates rather than a comparison of timestamps. “Observación lateral pequeña” also obscures that this is a secondary observation of small magnitude.",
+   "fix": "En promedio, el sello de tiempo del último bloque del período marcaba una hora 74 segundos posterior a la esperada (lo más probable, entre 18 y 132 segundos). […] Es una observación secundaria de pequeña magnitud, no evidencia de manipulación coordinada."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Lo que permitiría distinguirlas” has no clear antecedent in Spanish. The proposed data would distinguish among the explanations raised above.",
+   "fix": "Lo que permitiría distinguir entre estas explicaciones:"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“La acotación a ¼–4 no se aplicó en ningún período de confirmación” can mean that the analysis did not apply the clamp rule to those periods. The English says that no confirmation period hit either limit, not that the rule was omitted.",
+   "fix": "En ningún período de confirmación la razón alcanzó los límites de acotación del intervalo ¼–4 (en uno de exploración sí)."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Un comportamiento compensatorio de pools individuales” can imply that pools acted to compensate. The English leaves intent open: different pools’ behavior may have offset each other in the aggregate.",
+   "fix": "queda sin resolver si las conductas de distintos pools se contrarrestan entre sí y ocultan efectos más pequeños o aislados."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 246,
+   "problem": "“Este estudio aporta una, para cada reajuste elegible” reads as one separate test per reset. The English can be read either way in isolation, but the methods describe tests on pooled estimates, not separate tests for individual resets.",
+   "fix": "este estudio aporta una prueba que abarca todos los reajustes elegibles del 30 de diciembre de 2009 al 12 de diciembre de 2026, con los efectos mínimos de relevancia práctica fijados de antemano."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“La conclusión en una frase” replaces the glossary term “hallazgo.” “En qué se puso a prueba a los mineros” also suggests that the miners themselves were subjected to a test, rather than that the study tested for a behavior in the aggregate data.",
+   "fix": "El hallazgo en una frase ahora explicita qué conducta se buscó detectar en los mineros (hacer más fácil la minería del período siguiente), de modo que se entienda correctamente en la página de inicio y en los resultados de búsqueda."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 302,
+   "problem": "“Se guardan en archivos públicos independientes” can be read as saving separate public files. The disclosure is that independent public archives preserve copies outside the project’s own site.",
+   "fix": "En el momento de la publicación, se guardan copias de la página, sus datos y su código en repositorios públicos independientes, para que sigan disponibles aunque este sitio deje de estarlo."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the linked wording in segment 157 is the official title of the methods note or navigation copy. If it is the title, the glossary requires the English title followed by the Spanish translation in square brackets.",
+  "Whether the translated chart labels and alternative text match the rendered figures; only the text segments were supplied."
+ ],
+ "responses": {}
+}

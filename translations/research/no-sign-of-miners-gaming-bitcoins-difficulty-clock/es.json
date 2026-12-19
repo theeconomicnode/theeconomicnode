@@ -1,0 +1,1531 @@
+{
+ "lang": "es",
+ "source": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin&#x27;s mining reset tempts miners. No sign they act on it",
+   "tr": "El reajuste tienta a los mineros; sin señal de que actúen"
+  },
+  {
+   "kind": "description",
+   "en": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+   "tr": "Sin evidencia de que los mineros frenen o adelanten el reloj para facilitar el reajuste de dificultad, 2009-2026; no se descartan efectos pequeños o aislados."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · Published December 17, 2026 · Last revised December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Estudio</span> <span class=\"muted\">Versión 1.0 · Publicado el 17 de diciembre de 2026 · Última revisión: 19 de diciembre de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's mining reset tempts miners. No sign they act on it",
+   "tr": "El reajuste de dificultad de Bitcoin tienta a los mineros. No hay señal de que actúen en consecuencia"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.",
+   "tr": "Los mineros de Bitcoin compiten por agregar cada bloque y cobrar su recompensa. Más o menos cada dos semanas, Bitcoin hace ese trabajo más fácil o más difícil, según cuánto tardaron las dos semanas anteriores. Así, si los bloques llegaron lentos antes de un reajuste, minar se volvería más fácil para todos después. Los mineros podrían provocarlo apagando máquinas, o escribiendo una hora posterior en el último bloque. Apagar tiene un inconveniente: quien lo hace renuncia a sus posibilidades de ganar una recompensa, mientras que todos los mineros comparten la minería más fácil que viene después."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Resumen"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "El hallazgo en una frase"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.</b>",
+   "tr": "<b>En 235 períodos de dos semanas desde 2009, no encontramos señal de que los mineros, en conjunto, hicieran más fácil la minería del período siguiente: los bloques no se frenaron de forma apreciable y las horas registradas apenas se adelantaron.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Hallazgos clave"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "En 30 segundos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>Sin desaceleración de magnitud relevante antes del reajuste:</b> en 235 períodos de dos semanas (uno de cada dos, de diciembre de 2009 a fines de noviembre de 2026), los bloques del último día llegaron alrededor de un 1.6 % más lentos que la tendencia. Habíamos fijado de antemano un 5 % como la desaceleración mínima que importaría."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.",
+   "tr": "<b>Sin adelanto del reloj de magnitud relevante:</b> el último sello de tiempo del período fue, en promedio, 74 segundos posterior a nuestra estimación de dónde habría estado de otro modo, cerca de una octava parte de los 600 segundos que importarían. Ese pequeño desplazamiento es medible, pero no es evidencia de manipulación coordinada."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.",
+   "tr": "<b>Reglas fijadas primero:</b> exploramos la otra mitad de los períodos, luego fijamos las reglas y las registramos en Bitcoin antes de ejecutar la prueba una sola vez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.",
+   "tr": "<b>Lo que no puede ver:</b> lo que hicieron mineros o pools individuales, la manipulación aislada ni los efectos menores que los umbrales que fijamos."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Capas de este estudio"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Este estudio tiene tres partes:</span><a href=\"#article\">1 · El artículo</a><a href=\"#evidence\">2 · Métodos y resultados completos</a><a href=\"#materials\">3 · Materiales de investigación, código y datos</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Why miners might be tempted",
+   "tr": "Por qué los mineros podrían sentirse tentados"
+  },
+  {
+   "kind": "text",
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "Minar es una carrera. Los mineros usan computadoras que compiten por agregar el siguiente bloque a la cadena de Bitcoin, y el ganador cobra la recompensa de ese bloque. Muchos mineros trabajan juntos en pools de minería, que reparten el trabajo y las recompensas."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "Bitcoin quiere un bloque más o menos cada diez minutos, sin importar cuánta potencia de cálculo se sume. Por eso, cada 2016 bloques, más o menos cada dos semanas, comprueba cuánto tardaron esos bloques y reajusta lo difícil que es el trabajo. Si tardaron menos de dos semanas, el trabajo se vuelve más difícil. Si tardaron más, se vuelve más fácil. Esta regla, el <dfn>reloj de dificultad</dfn>, lee las horas que los mineros escriben en sus propios bloques, no el momento en que la red los vio llegar realmente."
+  },
+  {
+   "kind": "text",
+   "en": "That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "Eso crea una tentación. Supongamos que los mineros apagaran algunas máquinas cerca del final de un período. El período se alargaría y, durante las dos semanas siguientes, cada unidad de trabajo encontraría algo más de bloques."
+  },
+  {
+   "kind": "text",
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.",
+   "tr": "El inconveniente es quién paga. Un minero que apaga sus máquinas renuncia a sus propios bloques mientras estas permanecen inactivas. La minería más fácil que sigue beneficia a todos los mineros, incluidos los que siguieron trabajando. Los economistas lo llaman un problema de acción colectiva: todos querrían el beneficio compartido y nadie quiere pagar por él. En un modelo, un minero lo bastante grande aun así puede salir ganando si actúa solo."
+  },
+  {
+   "kind": "text",
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "El mismo dilema aparece dondequiera que los competidores podrían ganar todos si se contuvieran a la vez, pero cada uno paga el costo de contenerse por su cuenta. Los mineros de Bitcoin son empresas que compiten, nada en el sistema los organiza, y cada bloque y su hora registrada son públicos. Eso lo vuelve un lugar inusualmente claro para mirar. ¿Se coordinan de todos modos?"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "Dos maneras de presionar el reloj"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "Los mineros tienen dos palancas. La primera es la de arriba: frenar antes del reajuste. Si muchos mineros aflojaran, los bloques del último día de un período tardarían más en llegar que los de los días anteriores."
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "La segunda es más barata. El reajuste lee la hora del último bloque, y las reglas de Bitcoin permiten que un minero feche un bloque hasta dos horas por delante del reloj de la red. Fechar el último bloque del período por delante hace que el período parezca más largo sin apagar nada."
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "Llevada al extremo por mineros con la mayor parte de la potencia de cálculo, esta segunda palanca se convierte en el ataque de «time-warp»: mantener las fechas bajas durante un período, fechar solo su último bloque muy por delante y hacer bajar la dificultad período tras período. Un cambio de reglas propuesto, el <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, cerraría ese ataque al no permitir que el primer bloque de un período lleve una fecha más de dos horas anterior a la del bloque que lo precede. Un adelanto ordinario de dos horas en un solo bloque seguiría permitido. Este estudio mide cómo se ha comportado realmente la red. No evalúa si un ataque de time-warp por parte de una mayoría de la potencia de cálculo es posible."
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "Antes de mirar los datos de prueba, fijamos un umbral para cada palanca: el efecto mínimo que importaría. Para el frenado, un último día un 5 % más lento que la tendencia, lo que, en igualdad de condiciones, reduciría la siguiente dificultad en cerca de un 0.36 % (el 5 % de un día de catorce). Para el reloj, un sello de tiempo adelantado 600 segundos en promedio, el tiempo normal entre dos bloques. Luego ejecutamos cada prueba una sola vez."
+  },
+  {
+   "kind": "text",
+   "en": "Both tests land well short of the bar",
+   "tr": "Ambas pruebas quedan muy por debajo del umbral"
+  },
+  {
+   "kind": "text",
+   "en": "Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters",
+   "tr": "Cada estimación como proporción del efecto mínimo que fijamos de antemano como digno de informarse; el 100 % sería un efecto que importa"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de puntos e intervalos, con cada estimación como proporción del efecto mínimo relevante. Confirmación: último día más lento +1.6 % (−0.7 % a +3.9 %); último sello de tiempo adelantado +74 s (+18 a +132 s). Mitad de exploración: −0.8 % y −48 s. Una línea discontinua marca el 100 %."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100 % = efecto mínimo de relevancia práctica"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Último día más lento, confirmación:</tspan> +1.6 % (−0.7 % a +3.9 %)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Último sello de tiempo adelantado, confirmación:</tspan> +74 s (+18 a +132 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Último día más lento, mitad de exploración:</tspan> −0.8 % (−3.0 % a +1.5 %)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Último sello de tiempo adelantado, mitad de exploración:</tspan> −48 s (−103 a +5 s)"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de puntos e intervalos, con cada estimación como proporción del efecto mínimo relevante. Confirmación: último día más lento +1.6 % (−0.7 % a +3.9 %); último sello de tiempo adelantado +74 s (+18 a +132 s). Mitad de exploración: −0.8 % y −48 s. Una línea discontinua marca el 100 %."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100 % = efecto mínimo de relevancia práctica"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Último día más lento, confirmación:</tspan> +1.6 % (−0.7 % a +3.9 %)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Último sello de tiempo adelantado, confirmación:</tspan> +74 s (+18 a +132 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Último día más lento, mitad de exploración:</tspan> −0.8 % (−3.0 % a +1.5 %)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Último sello de tiempo adelantado, mitad de exploración:</tspan> −48 s (−103 a +5 s)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is \"ruled out\" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.",
+   "tr": "<b>Cómo leerlo:</b> cada punto es un promedio de 235 períodos de dos semanas; la línea es su intervalo del 95 %, el rango de valores compatibles con los datos. La línea discontinua en el 100 % es el efecto mínimo que decidimos de antemano que importaría. Una prueba queda «descartada» cuando toda la línea se mantiene a la izquierda de ese valor. Las filas naranjas son la prueba; las azules son la otra mitad de los períodos, que exploramos primero. Las dos pruebas se miden de forma distinta (la desaceleración en logaritmos, el sello de tiempo en segundos), de modo que cada punto solo debe compararse con su propio umbral."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar los números"
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "Prueba"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Mitad"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Estimación"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Intervalo del 95 %"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the smallest meaningful effect",
+   "tr": "Proporción del efecto mínimo de relevancia práctica"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Último día más lento"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "−0.7% to +3.9%",
+   "tr": "−0.7 % a +3.9 %"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Último sello de tiempo adelantado (segundos)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "+18 to +132",
+   "tr": "+18 a +132"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Último día más lento"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "−3.0% to +1.5%",
+   "tr": "−3.0 % a +1.5 %"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Último sello de tiempo adelantado (segundos)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "−103 to +5",
+   "tr": "−103 a +5"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Fuente: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Sin desaceleración de magnitud relevante antes del reajuste"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.",
+   "tr": "Los bloques no se desaceleraron antes de los reajustes ni cerca del umbral. En el último día de un período, los bloques llegaron en promedio un 1.6 % más lentos que la tendencia de los días anteriores, en comparación con la misma medida tomada a mitad del período (rango de −0.7 % a +3.9 %). Todo el rango queda por debajo del 5 % que importaría. En la mitad que exploramos primero, la cifra fue de −0.8 %."
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.",
+   "tr": "Día por día, el perfil de las dos semanas es casi plano: todos los días quedan a no más de aproximadamente un 1.5 % de la tendencia del período. Si los mineros aflojaran en conjunto, el último día destacaría. Se mantiene dentro de la misma banda estrecha que el resto."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Sin desaceleración de magnitud relevante antes del reajuste"
+  },
+  {
+   "kind": "text",
+   "en": "How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)",
+   "tr": "Cuánto más lentos o más rápidos llegaron los bloques cada día del período de dos semanas respecto de la tendencia del propio período, promediado sobre los 235 períodos probados (uno de cada dos, de diciembre de 2009 a noviembre de 2026)"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de líneas de cuánto más lento o más rápido llegó cada uno de los 14 días de un período de dificultad respecto de la tendencia del período, promediado sobre 235 períodos: día 1 +1.2 %, día 2 -0.3 %, día 3 -0.1 %, día 4 +1.0 %, día 5 -0.4 %, día 6 -0.7 %, día 7 -0.6 %, día 8 -0.4 %, día 9 -0.5 %, día 10 +0.0 %, día 11 -0.1 %, día 12 +0.1 %, día 13 -0.3 %, día 14 +1.4 %. Una línea discontinua marca un 5 % más lento."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5 % = el umbral de la prueba, mostrado como escala"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "Día 1"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "Día 7"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "Día 14"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "último día +1.4 %"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de líneas de cuánto más lento o más rápido llegó cada uno de los 14 días de un período de dificultad respecto de la tendencia del período, promediado sobre 235 períodos: día 1 +1.2 %, día 2 -0.3 %, día 3 -0.1 %, día 4 +1.0 %, día 5 -0.4 %, día 6 -0.7 %, día 7 -0.6 %, día 8 -0.4 %, día 9 -0.5 %, día 10 +0.0 %, día 11 -0.1 %, día 12 +0.1 %, día 13 -0.3 %, día 14 +1.4 %. Una línea discontinua marca un 5 % más lento."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5 % = el umbral de la prueba, mostrado como escala"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "Día 1"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "Día 7"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "Día 14"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "último día +1.4 %"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.",
+   "tr": "<b>Cómo leerlo:</b> cada punto es un día del período: el tiempo que tardaron sus 144 bloques, frente a una línea recta que pasa por los catorce días (lo que permite tener en cuenta un posible aumento de la potencia de cálculo durante el período). Por encima de 0 significa más lento que la tendencia. Una desaceleración colectiva antes del reajuste elevaría el último punto. El último día llega hasta el primer bloque del período siguiente. Este perfil es descriptivo y mide algo distinto de la prueba: aquí el último día se compara con una línea que pasa por los catorce días, que el propio último día eleva (+1.4 %); en la prueba, primero se calcula cuánto más tardó el último día respecto de la tendencia de los cinco días anteriores y luego se resta la misma medida tomada a mitad del período (+1.6 %). La línea discontinua en el 5 % es el umbral de la prueba, mostrado solo como escala."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar los números"
+  },
+  {
+   "kind": "text",
+   "en": "Day of period",
+   "tr": "Día del período"
+  },
+  {
+   "kind": "text",
+   "en": "Against trend",
+   "tr": "Frente a la tendencia"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Fuente: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "A small push in the clock",
+   "tr": "Un pequeño empujón en el reloj"
+  },
+  {
+   "kind": "text",
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "La prueba del reloj sí encontró algo, aunque poco. En promedio, el último bloque del período tenía una fecha 74 segundos posterior a la esperada (lo más probable, entre 18 y 132 segundos). Eso es demasiado consistente para atribuirlo al azar. Pero los bloques normalmente llegan con 600 segundos de diferencia, y 74 segundos es solo alrededor de un octavo (12.3 %) de los 600 segundos que fijamos de antemano como el desplazamiento mínimo que importaría. Es una observación lateral pequeña, no evidencia de manipulación coordinada."
+  },
+  {
+   "kind": "text",
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.",
+   "tr": "Por era, el desplazamiento promedió 35 segundos antes de 2013, 73 en 2013 a 2017, 32 en 2018 a 2021 y cerca de 131 en 2022 a 2026. Estas cifras describen los datos, pero no se sometieron a prueba, y las eras solo coinciden de forma aproximada con esos años. En la mitad que exploramos primero, la cifra de 2022 a 2026 fue de −12 segundos. Por eso no muestran un cambio reciente en el comportamiento de los mineros."
+  },
+  {
+   "kind": "text",
+   "en": "The timestamp shift by era, against the bar",
+   "tr": "El desplazamiento del sello de tiempo por era, frente al umbral"
+  },
+  {
+   "kind": "text",
+   "en": "Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter",
+   "tr": "Desplazamiento promedio hacia adelante del último sello de tiempo de cada período, en segundos, por era, frente a los 600 segundos que fijamos de antemano como el adelanto mínimo que importaría"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de columnas del desplazamiento promedio hacia adelante del último sello de tiempo por era: hasta 2012, 35 segundos (48 períodos); 2013–17, 73 segundos (69 períodos); 2018–21, 32 segundos (49 períodos); 2022–26, 131 segundos (69 períodos). Una línea discontinua marca 600 segundos."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 segundos = adelanto mínimo de relevancia práctica"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 s"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Hasta 2012"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 s"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 períodos"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Reajustes de dificultad de Bitcoin: gráfico de columnas del desplazamiento promedio hacia adelante del último sello de tiempo por era: hasta 2012, 35 segundos (48 períodos); 2013–17, 73 segundos (69 períodos); 2018–21, 32 segundos (49 períodos); 2022–26, 131 segundos (69 períodos). Una línea discontinua marca 600 segundos."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 segundos = adelanto mínimo de relevancia práctica"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 s"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Hasta 2012"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 s"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 s"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 períodos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.",
+   "tr": "<b>Cómo leerlo:</b> cada columna promedia el desplazamiento del sello de tiempo sobre los períodos de una era de la mitad probada. La línea discontinua marca 600 segundos. Todas las eras quedan muy por debajo. Las eras se describieron de antemano pero no se probaron por separado, y la mitad explorada primero dio cifras por era distintas."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar los números"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Era"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Períodos"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (s)",
+   "tr": "Desplazamiento del sello de tiempo (s)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration half (s)",
+   "tr": "Mitad de exploración (s)"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "Hasta 2012"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Fuente: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Lo sorprendente"
+  },
+  {
+   "kind": "text",
+   "en": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "La tentación es compartida y vuelve cada dos semanas. Sin embargo, en 470 períodos desde diciembre de 2009, el último día antes del reajuste estuvo, en promedio, a no más de un 2 % de su tendencia en ambas mitades de los datos (−0.8 % en una, +1.6 % en la otra)."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "El contraargumento más sólido"
+  },
+  {
+   "kind": "text",
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "Un promedio puede ocultar mucho. Supongamos que algunos mineros frenaron mientras otros, al ver venir una minería más fácil, aceleraron. O que unos pocos pools adelantaron los sellos de tiempo y la mayoría no. En cualquiera de los dos casos, las cifras de toda la red seguirían siendo pequeñas. Así que «ninguna señal en promedio» no es lo mismo que «nadie lo hizo»."
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "Tampoco hace falta que el pequeño desplazamiento del sello de tiempo se deba a que alguien cambie un reloj. Un intervalo más largo hasta el último bloque, o uno más corto entre el último bloque y el primero del período siguiente, eleva la medida, y el software de minería o las convenciones de los pools en el límite podrían producir cualquiera de los dos."
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.",
+   "tr": "Un problema de acción colectiva es una explicación de por qué no vemos un efecto mayor. No es un motivo medido."
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "Lo que permitiría distinguirlas: conteos de bloques y sellos de tiempo por pool en torno a cada reajuste, comparados con los tiempos de llegada de los bloques registrados de forma independiente por otros nodos. Eso podría encontrar comportamientos que el promedio oculta, aunque no probar la intención."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Qué significa"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+   "tr": "La regla de dificultad de Bitcoin ofrece a cada minero una recompensa compartida por frenar en conjunto, a un costo privado para quien lo hace. En diecisiete años de mineros anónimos que compiten, esa tentación no ha producido, en promedio, una respuesta colectiva económicamente significativa. El único efecto medible, un último sello de tiempo 74 segundos posterior, equivale a cerca de un octavo del umbral y no tiene causa conocida."
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "Los resultados son evidencia en contra de una coordinación sistemática de magnitud relevante en torno al reloj de dificultad. No descartan manipulaciones aisladas ni efectos por debajo de los umbrales que fijamos de antemano."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Lo que no podemos saber"
+  },
+  {
+   "kind": "text",
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "No puede descartar manipulaciones aisladas de un minero o pool, ni efectos por debajo de los umbrales que fijamos de antemano."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.",
+   "tr": "<b>Lo que hizo un minero o pool.</b> Vemos la red en su conjunto. Un pool actuando solo, o varios que se anulan entre sí, no aparecerían."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>Potencia de cálculo exacta.</b> Los bloques llegan al azar, así que inferimos la potencia de cálculo a partir de los tiempos de los bloques en lugar de observarla. Las caídas de precio, las interrupciones y las paradas estacionales de la actividad minera añaden ruido a todos los días de un período, incluido el último."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>Horas exactas.</b> Los sellos de tiempo pueden desviarse hasta unas dos horas, y los errores en los dos extremos de un día no tienen por qué compensarse."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "<b>Períodos vinculados.</b> Los rangos tratan cada período como independiente. Si períodos vecinos se mueven juntos, la incertidumbre real es algo mayor."
+  },
+  {
+   "kind": "text",
+   "en": "Where this came from, and what comes next",
+   "tr": "De dónde viene esto y qué sigue"
+  },
+  {
+   "kind": "text",
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.",
+   "tr": "Este estudio reutiliza el registro de la hora de cada bloque que recopilamos para nuestro estudio sobre cómo responden las comisiones cuando los bloques llegan más lentos de lo habitual. Allí, los tiempos de los bloques eran la causa. Aquí, la pregunta era si los propios mineros influyen en esos tiempos. En promedio, no encontramos ninguna señal relevante de que lo hagan."
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "Eso deja la pregunta más interesante: ¿quién podría actuar cuando el promedio lo oculta?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed <a href=\"/research/\">our list of future studies</a>):",
+   "tr": "<b>Próximas preguntas</b> (alimentan <a href=\"/research/\">nuestra lista de estudios futuros</a>):"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "¿Los pools de minería individuales manejan de otra forma los tiempos de sus bloques o de sus sellos de tiempo en torno al reajuste que ocurre cada dos semanas, de maneras que el promedio de toda la red oculta?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "¿Qué produce el pequeño desplazamiento hacia adelante en el último sello de tiempo de un período: el software de minería, los relojes de los pools u otra cosa?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Qué significa para ti"
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+   "tr": "Si tienes o usas bitcoin, el reajuste de dificultad es una de las reglas que mantiene los bloques llegando más o menos cada diez minutos. Este estudio no encontró señal, en promedio, de que los mineros la hayan torcido a su favor de forma económicamente significativa. No dice que un ataque a esa regla sea imposible. Para eso está la corrección propuesta de time-warp."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Preguntas"
+  },
+  {
+   "kind": "text",
+   "en": "Would slowing down actually pay?",
+   "tr": "¿Compensaría realmente ir más despacio?"
+  },
+  {
+   "kind": "text",
+   "en": "Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
+   "tr": "No es evidente que compense. Un último día un 5 % más lento reduciría, en igualdad de condiciones, la siguiente dificultad en cerca de un 0.36 %, de modo que cada unidad de trabajo encontraría algo más de bloques durante dos semanas. Los mineros que apagan sus máquinas renuncian a sus propios bloques mientras estas permanecen apagadas, y la mayor parte de la ganancia va a todos los demás. En un modelo, un minero lo bastante grande aún puede salir ganando actuando solo. Este estudio midió lo que ocurrió en promedio, no si compensaría."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean the time-warp fix isn't needed?",
+   "tr": "¿Significa esto que la corrección de time-warp no hace falta?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.",
+   "tr": "No. La corrección apunta al ataque de time-warp por parte de mineros con la mayor parte de la potencia de cálculo, que podría hacer bajar la dificultad a lo largo de muchos períodos; este estudio no pone a prueba ese ataque. Observamos el comportamiento ordinario a lo largo de la historia de Bitcoin y no encontramos ningún adelanto promedio de magnitud relevante."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "¿Cambiarán estas cifras?"
+  },
+  {
+   "kind": "text",
+   "en": "The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
+   "tr": "Los resultados hasta el 12 de diciembre de 2026 están fijados. Una nueva ejecución posterior con bloques más recientes se informaría por separado como una actualización fechada, y un resultado distinto sería una versión nueva, conservando esta."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "Posibles conexiones"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "Posibles conexiones (sin probar)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "Vínculos entre este resultado y nuestros estudios anteriores que ningún estudio ha puesto a prueba todavía. Cada uno es una pregunta, no un hallazgo; alimentan nuestra lista de estudios futuros."
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a>.</span>",
+   "tr": "Cuando los bloques llegan más lentos hacia el final de un período por razones que los mineros no controlan, ¿suben las comisiones como después de otras ralentizaciones? <span class=\"muted\">Con <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a> [Cuando los bloques de bitcoin llegaron más lentos, las comisiones fueron más altas].</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Adónde ir ahora"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Adónde ir ahora"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Explora la investigación.</b> <a href=\"/research/\">Consulta otros estudios y hallazgos en el registro de investigaciones.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>¿Eres nuevo en cómo trabajamos?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Por qué fijamos nuestras pruebas antes de ver los resultados.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>Mira cómo se hace la investigación.</b> <a href=\"/methods/\">Nuestros métodos: cómo se prueba, se vuelve a ejecutar y se revisa cada hallazgo.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Recibe el próximo hallazgo"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Recibe el próximo hallazgo"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Entender la economía de Bitcoin, un hallazgo a la vez. Nuevos estudios por correo electrónico, o por <a href=\"/feed.xml\">RSS</a> y <a href=\"/subscribe/\">nuestros otros canales</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Correo electrónico</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Suscribirse</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "Un correo a la semana, solo en las semanas con una publicación nueva, más un aviso de cualquier corrección. Sin anuncios; puedes darte de baja con un clic. Nunca vendemos direcciones. Buttondown las procesa únicamente en nuestro nombre para enviar las novedades."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Métodos y resultados completos</span><span class=\"ld\">El resultado de la investigación, las definiciones, las dos pruebas fijadas de antemano, los resultados completos y lo que comprobamos. Para especialistas; el artículo anterior se sostiene por sí solo.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Métodos y resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Métodos y resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "Resumen técnico"
+  },
+  {
+   "kind": "text",
+   "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2. S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio was not checked against the difficulty targets in block headers; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
+   "tr": "Datos: hora del encabezado de cada bloque, del 1 al 979 892, de nuestro propio nodo. Períodos de dificultad e = altura ÷ 2016, períodos 16 a 485 (bloques 32 256 a 979 775, del 30 de diciembre de 2009 al 12 de diciembre de 2026; el bloque 979 776 cierra el último); los períodos 0 a 15 tenían la dificultad en su mínimo y el 486 estaba incompleto. División hecha antes de mirar: períodos impares 17 a 485 para exploración (235), períodos pares 16 a 484 para confirmación (235; hasta el bloque 977 759, del 27 de noviembre de 2026; el bloque 977 760 cierra el último período de confirmación). Las medidas de cada período usan además el primer bloque del período siguiente, que pertenece a la otra mitad, de modo que las dos mitades comparten los sellos de tiempo de su frontera: no se calculó ningún resultado de períodos pares antes de la congelación, pero los datos de períodos pares no se mantuvieron físicamente apartados. H1: por período, 14 ventanas de 144 intervalos de bloque; exceso final = ln de la duración de la última ventana menos el valor, en la ventana 14, de la recta ajustada a las ventanas 9 a 13; placebo = lo mismo para la ventana 7 a partir de las ventanas 2 a 6; D1 = exceso final − placebo. (Aquí las ventanas se numeran de 1 a 14. El protocolo congelado y el código las numeran de 0 a 13, de modo que su «ventana 6 a partir de las ventanas 1 a 5» es la ventana 7 a partir de las ventanas 2 a 6 de esta página, y su última ventana 13 es la ventana 14. Las definiciones son idénticas.) El protocolo congelado también da 2024 como año del trabajo de <a href=\"https://arxiv.org/abs/2606.03153\">Kim y Seo</a>; el artículo apareció en 2026 (<i>Quantitative Finance</i> 26(2), 213–233). Ese error de cita no cambia ninguna prueba. H2: último bloque h del período, razón de reajuste según la regla de consenso (1 209 600 s ÷ duración del período, acotada a ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ razón) ÷ 2, el desplazamiento hacia adelante de t<sub>h</sub>; D2 = S menos la misma cantidad (sin escalar) promediada sobre los bloques 1 a h−2 del período. S es un indicador aproximado en segundos, no un cambio medido del reloj: con una razón fija r, un segundo añadido a t<sub>h</sub> mueve S en (1 + 1/r) ÷ 2 segundos, y la propia r se calcula a partir de t<sub>h</sub>. La razón no se comparó con los objetivos de dificultad de los encabezados de bloque; la acotación a ¼–4 no se aplicó en ningún período de confirmación (sí en uno de exploración). El código fija en un segundo cualquier duración de ventana no positiva; ninguna ventana de ninguna de las mitades lo necesitó. Las estimaciones son medias sobre períodos; intervalos del 95 % por bootstrap de percentiles sobre períodos (10 000 remuestreos, semilla 19). Umbrales: H1 ln 1.05, H2 600 s. Resultados (confirmación): H1 D1 = 0.0155 (intervalo del 95 % −0.0074 a 0.0386), 1.6 % más lento, descartado; H2 D2 = 74 s (18 a 132 s), descartado. Exploración: H1 −0.0080, H2 −48 s, ambos se leerían como descartados."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Qué significa el resultado de la investigación"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation data were opened. The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
+   "tr": "<span class=\"label\">Resultado de la investigación</span> <b>H1 descartada; H2 descartada.</b> En cada prueba, todo el intervalo del 95 % queda por debajo del efecto mínimo económicamente significativo, fijado y sellado en el tiempo antes de abrir los datos de confirmación. El protocolo lo lee como evidencia en contra del efecto promedio especificado, y no solo como «no se detectó ningún efecto», porque cada prueba podía detectar efectos muy inferiores a ese tamaño."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods",
+   "tr": "Ámbito: fenómenos emergentes y coordinación · Estudio · Períodos de dificultad 16 a 485 (30 de diciembre de 2009 a 12 de diciembre de 2026) · Mitad de confirmación: períodos pares"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.",
+   "tr": "<b>Reglas:</b> respaldada si la estimación es al menos el umbral y el límite inferior del 95 % queda por encima de 0; descartada si el límite superior queda por debajo del umbral; no concluyente en los demás casos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Detection capability</b> (2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
+   "tr": "<b>Capacidad de detección</b> (2.8 errores estándar, una referencia aproximada para una potencia del 80 %, no una cifra exacta de potencia para las reglas de decisión): el protocolo congelado indica 3.2 % (0.032 en logaritmos; 3.3 % al convertir exactamente) para H1 y 78 s para H2, calculados a partir de la dispersión de la mitad de exploración antes de la congelación. El análisis congelado informa también la misma medida de capacidad de detección a partir de la dispersión de la propia mitad de confirmación: 3.4 % (0.033 en logaritmos) y 80 s. Ambos pares están muy por debajo de los umbrales; la diferencia es la dispersión de las dos mitades, no un cambio de método."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.",
+   "tr": "<b>Dos pruebas,</b> con una decisión por separado para cada una; no se declaró ni se aplicó ninguna corrección por pruebas múltiples."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modelled.",
+   "tr": "<b>Inferencia:</b> el bootstrap remuestrea los períodos como unidades independientes; no se modela la dependencia serial entre períodos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.",
+   "tr": "<b>Unidades:</b> H1 es el logaritmo de una razón (la página lo convierte en una diferencia porcentual de duración: el límite superior 0.0386 equivale a un 3.94 %); H2 está en segundos. El gráfico de umbrales muestra cada una como proporción de su propio umbral (H1 en logaritmos), de modo que proporciones iguales no significan efectos económicos iguales."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Hallazgos y su estado"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Cada conclusión principal tiene un identificador permanente, para poder citarla y seguirla. El tipo indica qué clase de afirmación es: una observación cuenta lo que muestra la cadena, una clasificación asigna los resultados a categorías según reglas fijadas de antemano, una inferencia va más allá de los datos contados con una comprobación estadística y una interpretación lee lo que significa el patrón. El estado cambia solo cuando evidencia posterior replica, matiza o contradice un hallazgo; este informe nunca se reescribe."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Hallazgo 1</a> · Observación · <b>Respaldado</b></span><br>Exceso del último día menos placebo 0.0155 (1.56 % más lento; intervalo del 95 % -0.0074 a 0.0386) en 235 períodos pares; el límite superior queda por debajo de ln 1.05."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Hallazgo 2</a> · Observación · <b>Respaldado</b></span><br>Desplazamiento del último sello de tiempo 73.7 s (intervalo del 95 % 18.3 a 131.9); el límite superior queda por debajo de 600 s; el límite inferior, por encima de 0."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Supported</b></span><br>Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Hallazgo 3</a> · Clasificación · <b>Respaldado</b></span><br>Resultado de la investigación: H1 descartada; H2 descartada (evidencia contra los efectos promedio económicamente significativos especificados)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 4</a> · Interpretation · <b>Unresolved</b></span><br>No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">Hallazgo 4</a> · Interpretación · <b>Sin resolver</b></span><br>Ninguna coordinación sistemática económicamente significativa en torno al reloj de dificultad; queda sin resolver si un comportamiento compensatorio de pools individuales oculta efectos más pequeños o aislados."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Definiciones"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.",
+   "tr": "<b>Período de dificultad:</b> 2016 bloques consecutivos que empiezan en una altura divisible por 2016; la dificultad se reajusta en el primer bloque del período siguiente a partir del tiempo entre el primer y el último bloque del período. <b>Ventana:</b> 144 intervalos de bloque consecutivos según la hora del encabezado (no la hora de llegada observada), aproximadamente un día; la ventana 14 termina en el primer bloque del período siguiente, de modo que incluye el intervalo hasta el primer bloque minado con la nueva dificultad. <b>Exceso final:</b> cuánto más tardó (en logaritmos) la última ventana que la tendencia de las cinco ventanas anteriores. <b>Placebo:</b> la misma medida a mitad del período, donde no hay ningún reajuste cerca. <b>Desplazamiento del sello de tiempo:</b> la mitad de la diferencia entre el intervalo hasta el último bloque y el intervalo posterior (este último escalado a la dificultad anterior), de modo que un sello de tiempo escrito con una hora posterior a la real lo eleva."
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "Lo que probamos, antes de mirar"
+  },
+  {
+   "kind": "text",
+   "en": "The question was filed on December 14, 2026 and fast-tracked. In order (all times UTC):",
+   "tr": "La pregunta se registró el 14 de diciembre de 2026 y se tramitó con prioridad. En orden (todas las horas en UTC):"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:21:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.",
+   "tr": "<b>14 de diciembre, 21:21:</b> los períodos se dividieron en mitades impar (exploración) y par (confirmación) en un archivo fechado, antes de cualquier análisis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, by 21:29:</b> exploration on the odd half only, with the draft analysis script (reported below).",
+   "tr": "<b>14 de diciembre, a más tardar a las 21:29:</b> exploración solo sobre la mitad impar, con el borrador del script de análisis (se informa más abajo)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:37:</b> after the exploration, the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file.",
+   "tr": "<b>14 de diciembre, 21:37:</b> tras la exploración, se aprobaron y congelaron el protocolo, el script de análisis y sus pruebas, en un manifiesto que también enumera la tabla de bloques y el archivo de división."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:38:</b> the manifest's timestamp was submitted; <b>22:13:</b> attested in Bitcoin block 980,194.",
+   "tr": "<b>14 de diciembre, 21:38:</b> se envió el sello de tiempo del manifiesto; <b>22:13:</b> atestiguado en el bloque 980 194 de Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:28:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped before writing output (missing output folder).",
+   "tr": "<b>15 de diciembre, 00:24:28:</b> primer intento de ejecución sobre la mitad par, a través de un control previo que comprueba primero la atestación; se detuvo antes de escribir ninguna salida (faltaba la carpeta de salida)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:38:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.",
+   "tr": "<b>15 de diciembre, 00:24:38:</b> segundo intento idéntico; los resultados se escribieron y se leyeron. Esta es la única salida registrada de la ejecución de confirmación."
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "Resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "Prueba (fijada de antemano)"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Mitad"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Estimación"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Intervalo del 95 %"
+  },
+  {
+   "kind": "text",
+   "en": "Threshold",
+   "tr": "Umbral"
+  },
+  {
+   "kind": "text",
+   "en": "Detectable (80% power)",
+   "tr": "Detectable (potencia del 80 %)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Resultado"
+  },
+  {
+   "kind": "text",
+   "en": "H1 last-day excess minus placebo (log)",
+   "tr": "H1 exceso del último día menos placebo (logaritmo)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Confirmación (pares)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0074 to 0.0386",
+   "tr": "−0.0074 a 0.0386"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "descartada"
+  },
+  {
+   "kind": "text",
+   "en": "H2 last-timestamp shift (s)",
+   "tr": "H2 desplazamiento del último sello de tiempo (s)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Confirmación (pares)"
+  },
+  {
+   "kind": "text",
+   "en": "18.3 to 131.9",
+   "tr": "18.3 a 131.9"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "descartada"
+  },
+  {
+   "kind": "text",
+   "en": "H1",
+   "tr": "H1"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Exploración (impares)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0305 to 0.0147",
+   "tr": "−0.0305 a 0.0147"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "descartada (no es una prueba)"
+  },
+  {
+   "kind": "text",
+   "en": "H2",
+   "tr": "H2"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Exploración (impares)"
+  },
+  {
+   "kind": "text",
+   "en": "−103.3 to 5.3",
+   "tr": "−103.3 a 5.3"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "descartada (no es una prueba)"
+  },
+  {
+   "kind": "text",
+   "en": "By era (descriptive)",
+   "tr": "Por era (descriptivo)"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Era"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Mitad"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Períodos"
+  },
+  {
+   "kind": "text",
+   "en": "Last day vs trend (H1 mean)",
+   "tr": "Último día frente a la tendencia (media H1)"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (H2 mean, s)",
+   "tr": "Desplazamiento del sello de tiempo (media H2, s)"
+  },
+  {
+   "kind": "text",
+   "en": "Last 12 blocks",
+   "tr": "Últimos 12 bloques"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "Antes de 2013 (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "Antes de 2013 (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Exploración"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "Lo que comprobamos después de la ejecución"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration against confirmation:</b> both halves read \"ruled out\" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a frozen decision rule, so we report it as a small, sub-threshold shift, not replicated.",
+   "tr": "<b>Exploración frente a confirmación:</b> ambas mitades se leen como «descartada» en ambas pruebas; la mitad de exploración no es una segunda prueba. H1 pasó de −0.8 % a 1.6 %; H2, de −48 s a 74 s. El intervalo de H2 excluye el cero en la mitad de confirmación pero no en la de exploración; excluir el cero no era una regla de decisión congelada, así que lo informamos como un desplazamiento pequeño, por debajo del umbral y no replicado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result.",
+   "tr": "<b>Una era por encima del 5 % en la medida H1:</b> en 2018 a 2021 (bloques 500 000 a 699 999; las eras son rangos de altura delimitados en 225 000, 500 000 y 700 000) el exceso promedio del último día en la mitad probada correspondió a una desaceleración del 5.1 % (49 períodos). Es un promedio descriptivo de un subgrupo, sin intervalo ni prueba, no un resultado confirmatorio: el protocolo prueba solo la estimación agrupada. En la mitad explorada la misma era fue 0.8 %. Las eras individuales son ruidosas; la prueba agrupada es el resultado confirmatorio."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last two hours:</b> the last 12 blocks of a period came 0.6% faster than the rest of the last day, against the same measure mid-period (range −5.7% to +4.8%; descriptive). Like the last window, this includes the gap into the next period's first block.",
+   "tr": "<b>Últimas dos horas:</b> los últimos 12 bloques de un período llegaron un 0.6 % más rápido que el resto del último día, frente a la misma medida a mitad del período (rango de −5.7 % a +4.8 %; descriptivo). Igual que la última ventana, esto incluye el intervalo hasta el primer bloque del período siguiente."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighbouring timestamp.",
+   "tr": "<b>Qué más mueve H2:</b> un intervalo más largo hasta el último bloque o uno más corto entre el último bloque y el primero del período siguiente eleva la medida sin ningún cambio del reloj, como lo harían los cambios de potencia de cálculo en el paso de un período al siguiente, las convenciones de temporización de los pools o de las plantillas de bloque, o los errores en cualquiera de los dos sellos de tiempo vecinos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.",
+   "tr": "<b>Dirección del desplazamiento</b> (recuento descriptivo añadido, no una prueba ni un recuento de manipulaciones): D2 fue positivo en 129 de 235 períodos y negativo en el resto."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.",
+   "tr": "<b>Ejecución:</b> el primer intento (00:24:28 UTC del 15 de diciembre de 2026, tras la atestación de las 22:13 UTC del 14 de diciembre) se detuvo antes de escribir cualquier salida porque la carpeta de salida no existía; no se imprimió ni se vio nada. El segundo intento, idéntico, con el mismo código congelado, los mismos datos y el mismo comando, empezó diez segundos después y escribió los resultados. Ambos intentos constan en el registro de ejecución. El código es determinista: volver a ejecutarlo sobre la tabla de bloques publicada reproduce exactamente la salida."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.",
+   "tr": "<b>Tabla de bloques publicada:</b> el análisis congelado leyó una tabla de bloques más amplia de nuestro estudio sobre la oferta de bloques; publicamos sus columnas de altura y de hora, que son todo lo que lee el análisis, y volver a ejecutarlo con ellas da resultados idénticos en ambas mitades."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Qué aporta a trabajos anteriores"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modelled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren y Spiegelman</a> mostraron en un modelo que un minero lo bastante grande podría obtener beneficio apagando sus máquinas durante parte de cada período para reducir la siguiente dificultad, y sostuvieron que la estrategia expone las monedas a ataques; no examinaron datos de la cadena. <a href=\"https://arxiv.org/abs/2606.03153\">Kim y Seo</a> modelaron mineros que retrasan el inicio («huecos de minería») y, al observar los tiempos de bloque de Bitcoin en 2022 y 2023, no encontraron huecos estratégicos; no probaron la frontera del período ni los sellos de tiempo. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç y Akar</a> modelan cuándo aparecerían huecos de minería dependientes de las comisiones; su modelo no muestra ninguno en las condiciones de 2026, y solo los muestra después de varios halvings más. La <a href=\"https://bips.dev/54\">propuesta Consensus Cleanup (BIP 54)</a> limita cuánto puede fecharse el primer bloque de un período antes del último del anterior, y cierra así el ataque de time-warp por una mayoría de la potencia de cálculo. Probamos directamente la frontera del período, en ambas palancas, en cada reajuste elegible del 30 de diciembre de 2009 al 12 de diciembre de 2026 (cada mitad usada para su función indicada), con umbrales fijados de antemano. Nuestra búsqueda no fue exhaustiva, por lo que no afirmamos ser los primeros."
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+   "tr": "Entre los trabajos que revisamos, no encontramos ninguna prueba, con datos de la cadena, de ralentización ni de adelanto de sellos de tiempo en los reajustes de dificultad de Bitcoin; este estudio aporta una, para cada reajuste elegible del 30 de diciembre de 2009 al 12 de diciembre de 2026, con los efectos mínimos de relevancia práctica fijados de antemano."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Materiales de investigación, código y datos</span><span class=\"ld\">Los resultados de la ejecución, el código, el protocolo con sello de tiempo y cada revisión con nuestras respuestas, y cómo citar este estudio.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Materiales de investigación, código y datos"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Materiales de investigación, código y datos"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "Registro de auditoría: cómo se comprobó"
+  },
+  {
+   "kind": "text",
+   "en": "Halves split before any look (odd periods explore, even periods confirm)",
+   "tr": "División en mitades hecha antes de mirar (los períodos impares se destinan a explorar y los pares a confirmar)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Hecho (14 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on the odd half",
+   "tr": "Exploración en la mitad impar"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Hecho (14 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation half was opened",
+   "tr": "Protocolo, script de análisis y pruebas congelados en un manifiesto con sello de tiempo en Bitcoin antes de abrir la mitad de confirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026; attested in block 980,194)",
+   "tr": "Hecho (14 de diciembre de 2026; atestiguado en el bloque 980 194)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the even half, once, unchanged",
+   "tr": "Ejecución de confirmación en la mitad par, una sola vez, sin cambios"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): H1 ruled out, H2 ruled out",
+   "tr": "Hecho (15 de diciembre de 2026): H1 descartada, H2 descartada"
+  },
+  {
+   "kind": "text",
+   "en": "Rerun of the analysis from the published block table",
+   "tr": "Nueva ejecución del análisis a partir de la tabla de bloques publicada"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, both halves",
+   "tr": "Hecho (15 de diciembre de 2026): exacta, ambas mitades"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of every table and chart from the published run output",
+   "tr": "Reconstrucción de cada tabla y gráfico a partir de los resultados publicados de la ejecución"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, from the run output",
+   "tr": "Hecho (15 de diciembre de 2026): exacta, a partir de los resultados de la ejecución"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "Trabajos previos leídos y comparados"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Hecho (15 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial",
+   "tr": "Revisión externa por IA, de métodos y editorial"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): methods and editorial, with our responses",
+   "tr": "Hecho (15 de diciembre de 2026): métodos y editorial, con nuestras respuestas"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "Aprobación del fundador para publicar"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Hecho (15 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).",
+   "tr": "<b>Datos (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">los archivos</a>: la tabla de bloques (altura y hora del encabezado de cada bloque, datos públicos de la cadena), los resultados de la ejecución de confirmación (resultsf19.json) tal como los escribió el análisis congelado, con los valores de cada período, y los resultados de la exploración (exploration-odd.json)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> the frozen analysis script <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.",
+   "tr": "<b>Código (MIT):</b> el script de análisis congelado <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, solo biblioteca estándar) y el script de reconstrucción de cada tabla y gráfico."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps proof</a>, the synthetic tests and the split file.",
+   "tr": "<b>Protocolo:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), congelado en el manifiesto <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) con su <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">prueba de OpenTimestamps</a>, las pruebas sintéticas y el archivo de división."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Revisiones:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">todas las revisiones, sin editar, con nuestras respuestas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>Cómo citar</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Medidas utilizadas"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Definiciones compartidas, enumeradas con cada estudio que las usa en nuestra <a href=\"/methods/measures/\">página de medidas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Last-day slowdown before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Desaceleración del último día antes de un reajuste de dificultad</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Forward shift of the last timestamp before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Desplazamiento hacia adelante del último sello de tiempo antes de un reajuste de dificultad</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Registro de revisiones"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Cada cambio a este estudio después de su publicación, con el motivo y si afecta a la conclusión. Todas las correcciones de nuestra investigación figuran en la <a href=\"/corrections/\">página de correcciones</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "Fecha"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Versión"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "Qué cambió"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "¿Afecta a la conclusión?"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revisión"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: First release, after the outside AI reviews.</span>",
+   "tr": "Primera publicación. <span class=\"muted\">Motivo: primera versión, tras las revisiones externas por IA.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "No. No hay nada anterior: es la primera versión."
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "El artículo se reescribió con la voz de la casa: una apertura nueva que explica el incentivo, un titular más sencillo, secciones que empiezan por su punto principal y límites explicados con lo que significa cada uno para el lector. <span class=\"muted\">Motivo: guía de voz y redacción de la casa (17 de diciembre de 2026): primero la pregunta, luego la respuesta y después cómo lo sabemos.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "No. Solo cambió la redacción del artículo; no cambió ningún número, prueba, hallazgo ni conclusión."
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "19 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "The one-sentence finding now names what miners were tested on (making the next period&#x27;s mining easier), so it reads correctly on the homepage and in search results. <span class=\"muted\">Why: Writing standard (December 19, 2026): every reused text must make sense on its own, away from the headline.</span>",
+   "tr": "La conclusión en una frase ahora indica en qué se puso a prueba a los mineros (hacer más fácil la minería del período siguiente), de modo que se lea bien en la página de inicio y en los resultados de búsqueda. <span class=\"muted\">Motivo: norma de redacción (19 de diciembre de 2026): todo texto que se reutiliza debe tener sentido por sí solo, lejos del titular.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, test, finding or conclusion changed.",
+   "tr": "No. Solo cambió la redacción; no cambió ningún número, prueba, hallazgo ni conclusión."
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "19 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "kind": "text",
+   "en": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone. <span class=\"muted\">Why: Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.</span>",
+   "tr": "Ahora cada gráfico dice dentro de la propia imagen qué encuentra, qué mide (y que trata de Bitcoin), para qué período y muestra, y qué significan sus términos, de modo que se entienda al incrustarlo o compartirlo solo. <span class=\"muted\">Motivo: norma de redacción (19 de diciembre de 2026): un gráfico se reutiliza lejos de su artículo y debe valerse por sí mismo.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte.",
+   "tr": "No. Solo títulos, subtítulos, notas y texto alternativo de los gráficos; no cambió ningún número, marca ni hallazgo, y cada salida se reconstruye byte por byte."
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Copias independientes"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "En el momento de la publicación, la página, sus datos y su código se guardan en archivos públicos independientes, de modo que siguen disponibles aunque este sitio no lo esté."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Esta página, en el Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">La descarga de datos, en el Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">El repositorio de código y datos, en Software Heritage</a>"
+  }
+ ]
+}

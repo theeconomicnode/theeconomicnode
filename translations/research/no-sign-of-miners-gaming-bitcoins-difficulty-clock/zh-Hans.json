@@ -1,0 +1,1531 @@
+{
+ "lang": "zh-Hans",
+ "source": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin&#x27;s mining reset tempts miners. No sign they act on it",
+   "tr": "比特币的挖矿难度重置诱惑矿工，但没有迹象显示他们付诸行动"
+  },
+  {
+   "kind": "description",
+   "en": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+   "tr": "没有证据表明比特币矿工为让下一次难度重置后的挖矿更容易而放慢出块或调整区块记录的时间，时间范围 2009 年至 2026 年；无法排除小幅或孤立的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · Published December 17, 2026 · Last revised December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.0 · 发布于2026年12月17日 · 最近修订：2026年12月19日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's mining reset tempts miners. No sign they act on it",
+   "tr": "比特币的挖矿难度重置诱惑着矿工，但没有迹象显示他们付诸行动"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.",
+   "tr": "比特币矿工竞相添加每一个区块，赢得该区块的奖励。大约每两周，比特币会根据上一个周期实际用了多长时间，让这项工作变得更容易或更难。所以，如果重置之前出块缓慢，之后所有人的挖矿都会变容易。矿工可以通过关机，或者在最后一个区块里写入一个更晚的时间来造成这种结果。关机有一个代价：关机的矿工放弃了自己获得奖励的机会，而随后变容易的挖矿，所有矿工都能受益。"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "摘要"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "一句话概括发现"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.</b>",
+   "tr": "<b>在2009年以来的 235 个两周周期中，我们没有发现矿工共同让下一个周期的挖矿变得更容易的迹象：出块没有明显变慢，记录的时间也几乎没有被推后。</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "主要发现"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 秒了解"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>重置之前没有有意义的变慢：</b>在 235 个两周周期中（从 2009 年 12 月到 2026 年 11 月下旬，每隔一个周期取一个），最后一天的出块平均比趋势慢约 1.6%。我们事先把 5% 定为有意义的最小变慢幅度。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.",
+   "tr": "<b>没有有意义的时钟推后：</b>周期最后一个时间戳平均比我们估计它在没有这一偏移时会出现的时间晚 74 秒，约为有意义门槛 600 秒的八分之一。这一小幅偏移可以测得，但并不是协同操纵的证据。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.",
+   "tr": "<b>先定规则：</b>我们先用另一半周期做探索，然后确定规则并记录到比特币上，再把检验只运行一次。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.",
+   "tr": "<b>它看不到什么：</b>个别矿工或矿池的行为、孤立的操纵，以及小于我们所设门槛的影响。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "本研究的层次"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>本研究分为三个部分：</span><a href=\"#article\">1 · 文章</a><a href=\"#evidence\">2 · 方法与完整结果</a><a href=\"#materials\">3 · 研究材料、代码和数据</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Why miners might be tempted",
+   "tr": "矿工为什么可能受到诱惑"
+  },
+  {
+   "kind": "text",
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "挖矿是一场竞赛。矿工运行计算机，竞争把下一个区块添加到比特币的链上，赢家领取该区块的奖励。许多矿工在矿池里合作，矿池分担工作，也分享奖励。"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "不管加入多少算力，比特币都希望大约每十分钟出一个区块。所以每 2,016 个区块，也就是大约每两周，它会检查这些区块用了多长时间，并重新设定工作的难度。如果用时不到两周，工作就会变难；如果超过两周，就会变容易。这条规则，即<dfn>难度时钟</dfn>，读取的是矿工写进自己区块的时间，而不是网络实际看到区块到达的时间。"
+  },
+  {
+   "kind": "text",
+   "en": "That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "这就产生了一种诱惑。假设矿工在一个周期快结束时关掉一部分机器。这个周期就会拉长，而在接下来的两周里，同样的工作量能找到的区块会略多一些。"
+  },
+  {
+   "kind": "text",
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.",
+   "tr": "代价在于谁来承担。关机的矿工在机器闲置期间放弃了自己本可挖到的区块，而随后变容易的挖矿，每一位矿工都能受益，包括一直在工作的那些。经济学家把这叫作集体行动问题：每个人都想要共享的好处，却没有人愿意为它付出代价。在一个模型里，足够大的矿工单独行动仍然可能获利。"
+  },
+  {
+   "kind": "text",
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "只要竞争者一起收手都能获益、但每个人单独收手都要付出代价，同样的难题就会出现。比特币矿工是相互竞争的企业，系统里没有任何东西在组织他们，而且每个区块及其记录的时间都是公开的。这让它成为一个格外清晰的观察对象。他们究竟会不会协调行动？"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "影响时钟的两种方式"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "矿工有两个杠杆。第一个就是上面说的：在重置之前放慢。如果许多矿工减少挖矿，一个周期的最后一天的出块用时就会比之前的日子更长。"
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "第二个更便宜。重置读取的是最后一个区块的时间，而比特币的规则允许矿工把区块的时间定在比网络时钟最多晚两小时。把周期最后一个区块的时间往后写，就能让这个周期看起来更长，而不必关掉任何东西。"
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "如果由掌握大部分算力的矿工推到极端，这第二个杠杆就成了“时间扭曲”攻击：在一个周期内把时间压低，只把最后一个区块的时间定得很靠后，一个周期接一个周期地把难度压下去。一项拟议的规则变更，即 <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>，若得以实施，将通过不允许一个周期的第一个区块的时间比它前一个区块早两小时以上来堵住这种攻击。对单个区块的普通两小时推后，仍会被允许。本研究衡量的是网络实际的表现，不检验掌握多数算力的矿工是否有可能发动时间扭曲攻击。"
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "在查看检验数据之前，我们为每个杠杆设定了一道门槛：有意义的最小影响。对放慢来说，是最后一天比趋势慢 5%，在其他条件不变时，这会使下一次难度降低约 0.36%（十四天中一天的 5%）。对时钟来说，是时间戳平均被标晚 600 秒，也就是两个区块之间的正常间隔。然后我们把每项检验只运行了一次。"
+  },
+  {
+   "kind": "text",
+   "en": "Both tests land well short of the bar",
+   "tr": "两项检验的结果都远低于门槛"
+  },
+  {
+   "kind": "text",
+   "en": "Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters",
+   "tr": "每项估计值占我们事先设定的“值得报告的最小影响”的比例；100% 表示一个有意义的影响"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "比特币难度重置：点与区间图，每项估计值表示为最小有意义影响的占比。确认数据：最后一天变慢 +1.6%（−0.7% 至 +3.9%）；最后一个时间戳被推后 +74 秒（+18 至 +132 秒）。探索那一半：−0.8% 和 −48 秒。虚线标出 100%。"
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100% = 最小有意义的影响"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">最后一天变慢（确认数据）：</tspan> +1.6%（−0.7% 至 +3.9%）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">最后一个时间戳偏晚（确认数据）：</tspan> +74 秒（+18 至 +132 秒）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">最后一天变慢（探索那一半）：</tspan> −0.8%（−3.0% 至 +1.5%）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">最后一个时间戳偏晚（探索那一半）：</tspan> −48 秒（−103 至 +5 秒）"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "比特币难度重置：点与区间图，每项估计值表示为最小有意义影响的占比。确认数据：最后一天变慢 +1.6%（−0.7% 至 +3.9%）；最后一个时间戳被推后 +74 秒（+18 至 +132 秒）。探索那一半：−0.8% 和 −48 秒。虚线标出 100%。"
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "100% = 最小有意义的影响"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">最后一天变慢（确认数据）：</tspan> +1.6%（−0.7% 至 +3.9%）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">最后一个时间戳偏晚（确认数据）：</tspan> +74 秒（+18 至 +132 秒）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">最后一天变慢（探索那一半）：</tspan> −0.8%（−3.0% 至 +1.5%）"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">最后一个时间戳偏晚（探索那一半）：</tspan> −48 秒（−103 至 +5 秒）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is \"ruled out\" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.",
+   "tr": "<b>如何阅读：</b>每个点是 235 个两周周期的平均值；线是它的 95% 区间，即与数据相符的取值范围。100% 处的虚线是我们事先决定“有意义”的最小影响。当整条线都在它的左侧时，检验结果为“已排除”。橙色行是检验；蓝色行是我们先探索的另一半周期。两项检验的度量方式不同（放慢用对数，时间戳用秒），所以每个点只应与它自己的门槛比较。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "检验"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "数据分组"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "估计值"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the smallest meaningful effect",
+   "tr": "占最小有意义影响的比例"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "最后一天变慢"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "−0.7% to +3.9%",
+   "tr": "−0.7% 至 +3.9%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "最后一个时间戳偏晚（秒）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "+18 to +132",
+   "tr": "+18 至 +132"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "最后一天变慢"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "−3.0% to +1.5%",
+   "tr": "−3.0% 至 +1.5%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "最后一个时间戳偏晚（秒）"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "−103 to +5",
+   "tr": "−103 至 +5"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "来源：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "重置之前没有有意义的变慢"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.",
+   "tr": "重置之前，出块并没有放慢到接近门槛的程度。在一个周期的最后一天，在扣除周期中段所取的同一度量之后，出块平均比之前几天的趋势慢 1.6%（范围为 −0.7% 到 +3.9%）。整个范围都低于有意义的 5%。在我们先探索的那一半中，这个数字是 −0.8%。"
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.",
+   "tr": "逐日来看，两周的曲线几乎是平的：每一天都在该周期趋势的约 1.5% 以内。如果矿工一起放松挖矿力度，最后一天就会突出，但它与其余日子处在同样狭窄的范围之内。"
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "重置之前没有有意义的变慢"
+  },
+  {
+   "kind": "text",
+   "en": "How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)",
+   "tr": "两周周期中每一天的出块比该周期自身趋势慢或快多少，在 235 个受检周期（每隔一个周期取一个，2009 年 12 月至 2026 年 11 月）上取平均"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "比特币难度重置：折线图，显示难度周期 14 天中每一天的出块比该周期趋势慢或快多少，取 235 个周期的平均：第 1 天 +1.2%，第 2 天 -0.3%，第 3 天 -0.1%，第 4 天 +1.0%，第 5 天 -0.4%，第 6 天 -0.7%，第 7 天 -0.6%，第 8 天 -0.4%，第 9 天 -0.5%，第 10 天 +0.0%，第 11 天 -0.1%，第 12 天 +0.1%，第 13 天 -0.3%，第 14 天 +1.4%。虚线标出慢 5%。"
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5% = 检验的门槛，仅作比例参照"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "第 1 天"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "第 7 天"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "第 14 天"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "最后一天 +1.4%"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "比特币难度重置：折线图，显示难度周期 14 天中每一天的出块比该周期趋势慢或快多少，取 235 个周期的平均：第 1 天 +1.2%，第 2 天 -0.3%，第 3 天 -0.1%，第 4 天 +1.0%，第 5 天 -0.4%，第 6 天 -0.7%，第 7 天 -0.6%，第 8 天 -0.4%，第 9 天 -0.5%，第 10 天 +0.0%，第 11 天 -0.1%，第 12 天 +0.1%，第 13 天 -0.3%，第 14 天 +1.4%。虚线标出慢 5%。"
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "5% = 检验的门槛，仅作比例参照"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "第 1 天"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "第 7 天"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "第 14 天"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "最后一天 +1.4%"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.",
+   "tr": "<b>如何阅读：</b>每个点是该周期的一天：它的 144 个区块所用的时间，对照穿过全部十四天的一条直线（这样可以把周期内算力的增长考虑在内）。高于 0 表示比趋势慢。重置之前的集体放慢会抬高最后一个点。最后一天会延伸到下一个周期的第一个区块。这条曲线只是描述性的，衡量的东西也与检验不同：这里把最后一天与穿过全部十四天的直线相比，相差 +1.4%，而最后一天本身会把这条线拉高；在检验中，则是把它与它之前五天的趋势相比，再减去在周期中段所取的同一度量（+1.6%）。5% 处的虚线是检验的门槛，仅作比例参照。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Day of period",
+   "tr": "周期中的第几天"
+  },
+  {
+   "kind": "text",
+   "en": "Against trend",
+   "tr": "相对趋势"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "来源：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "A small push in the clock",
+   "tr": "时间记录上的一点小推后"
+  },
+  {
+   "kind": "text",
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "时钟检验确实发现了一点东西，只是不多。平均而言，周期的最后一个区块的时间戳比预期晚 74 秒（最可能在 18 到 132 秒之间）。这太稳定，不能用偶然来解释。但区块通常相隔 600 秒，而 74 秒只有我们事先定为有意义的最小偏移 600 秒的大约八分之一（12.3%）。这是一个小的附带观察，不是协同操纵的证据。"
+  },
+  {
+   "kind": "text",
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.",
+   "tr": "按时代看，这一偏移平均为：2013 年之前 35 秒，2013 年至 2017 年 73 秒，2018 年至 2021 年 32 秒，2022 年至 2026 年约 131 秒。这些数字描述了数据，但没有经过检验，而且这些时代只是大致对应这些年份。在我们先探索的那一半中，2022 年至 2026 年的数字是 −12 秒。所以它们并不表明矿工的行为最近发生了变化。"
+  },
+  {
+   "kind": "text",
+   "en": "The timestamp shift by era, against the bar",
+   "tr": "各时代的时间戳偏移，与门槛对照"
+  },
+  {
+   "kind": "text",
+   "en": "Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter",
+   "tr": "按时代对各周期最后一个时间戳偏晚幅度取的平均值（秒），与我们事先定为有意义的最小推后幅度 600 秒对照"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "比特币难度重置：柱状图，显示各时代最后一个时间戳平均向前推后的幅度：2012 年以前 35 秒（48 个周期）；2013–17 年 73 秒（69 个周期）；2018–21 年 32 秒（49 个周期）；2022–26 年 131 秒（69 个周期）。虚线标出 600 秒。"
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 秒 = 最小有意义的推后幅度"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 秒"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "截至 2012 年"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 秒"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 秒"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 秒"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 个周期"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "比特币难度重置：柱状图，显示各时代最后一个时间戳平均向前推后的幅度：2012 年以前 35 秒（48 个周期）；2013–17 年 73 秒（69 个周期）；2018–21 年 32 秒（49 个周期）；2022–26 年 131 秒（69 个周期）。虚线标出 600 秒。"
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 秒 = 最小有意义的推后幅度"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 秒"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "截至 2012 年"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 秒"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 秒"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 秒"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 个周期"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.",
+   "tr": "<b>如何阅读：</b>每根柱子是受检那一半中某个时代各周期的时间戳偏移的平均值。虚线是 600 秒。每个时代都远低于它。这些时代是事先描述的，但没有分别检验，而且先探索的那一半给出的各时代数字不同。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "时代"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "周期数"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (s)",
+   "tr": "时间戳偏移（秒）"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration half (s)",
+   "tr": "探索那一半（秒）"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "截至 2012 年"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "来源：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "令人意外之处"
+  },
+  {
+   "kind": "text",
+   "en": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "这种诱惑是共同的，而且每两周就会回来。然而，在 2009 年 12 月以来的 470 个周期里，重置前最后一天的出块用时，在数据的两半中，平均都在其趋势的 2% 以内（一半为 −0.8%，另一半为 +1.6%）。"
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "最有力的反驳"
+  },
+  {
+   "kind": "text",
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "平均值可以掩盖很多东西。假设一些矿工放慢了，而另一些矿工看到后面挖矿会变容易，反而加快了；或者少数矿池推后了时间戳，而大多数没有。无论哪种情况，全网的数字都会很小。所以，“平均而言没有迹象”不等于“没有人这样做”。"
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "这一小幅时间戳偏移，也不一定是有人改了时钟。最后一个区块与前一个区块的间隔变长，或它与后一个区块的间隔变短，都会抬高该度量，而在边界处，挖矿软件或矿池的惯例都可能造成这两种情况。"
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.",
+   "tr": "集体行动问题是我们没有看到更大影响的一种解释，而不是一个被测量到的动机。"
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "能把这些解释区分开的是：每个矿池在每次重置前后的区块数量和时间戳，与其他节点独立记录的区块到达时间相比较。这可能发现平均值所掩盖的行为，但无法证明意图。"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "这意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+   "tr": "比特币的难度规则为大家一起放慢提供了一份所有矿工共享的回报，而放慢者自己要付出私人成本。纵观这十七年相互竞争、身份匿名的矿工，这种诱惑平均而言没有产生具有经济意义的集体反应。唯一可测的影响，即最后一个时间戳晚了 74 秒，大约是门槛的八分之一，而且原因未知。"
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "这些结果构成了不利于“围绕难度时钟存在有意义的系统性协调”这一说法的证据。它们并不排除孤立的操纵，也不排除小于我们事先所设门槛的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "我们无法判断的事情"
+  },
+  {
+   "kind": "text",
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "它无法排除某一位矿工或矿池的孤立操纵，也无法排除小于我们事先所设门槛的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.",
+   "tr": "<b>某一位矿工或矿池做了什么。</b>我们看到的是整个网络。单独行动的一个矿池，或行动相互抵消的几个矿池，在全网数据中是看不出来的。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>精确的算力。</b>区块是随机到达的，所以我们是根据区块时间推断算力，而不是直接观察它。价格暴跌、故障和季节性停机，会给周期中的每一天增加噪声，最后一天也不例外。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>精确的时间。</b>时间戳可能有最多约两小时的误差，而且一天两端的误差不一定能相互抵消。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "<b>相互关联的周期。</b>这些范围把每个周期当作独立的。如果相邻周期一起变动，真实的不确定性会稍大一些。"
+  },
+  {
+   "kind": "text",
+   "en": "Where this came from, and what comes next",
+   "tr": "这项研究从何而来，下一步是什么"
+  },
+  {
+   "kind": "text",
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.",
+   "tr": "本研究重复使用了我们为另一项研究收集的每个区块的时间记录，那项研究考察的是区块比平常来得更慢时手续费如何反应。在那里，出块的快慢是原因；在这里，问题是矿工自己是否在塑造出块时间。平均而言，我们没有发现他们这样做的有意义迹象。"
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "这就留下了更有意思的问题：当平均值把它掩盖起来时，谁可能会采取行动？"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed <a href=\"/research/\">our list of future studies</a>):",
+   "tr": "<b>下一步的问题</b>（这些问题会进入<a href=\"/research/\">我们的未来研究清单</a>）："
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "各个矿池在每两周一次的重置前后，是否以全网平均值所掩盖的方式，对自己的出块或时间戳作了不同的安排？"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "是什么造成了周期最后一个时间戳的小幅偏晚：挖矿软件、矿池时钟，还是别的原因？"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "这对你意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+   "tr": "如果你持有或使用比特币，难度重置是让区块大约每十分钟出一个的规则之一。本研究没有发现，平均而言，矿工以任何具有经济意义的方式操纵这条规则使之对自己有利。它并没有说针对这条规则的攻击不可能发生，拟议中针对时间扭曲攻击的修复正是为此而设。"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "问答"
+  },
+  {
+   "kind": "text",
+   "en": "Would slowing down actually pay?",
+   "tr": "放慢真的划算吗？"
+  },
+  {
+   "kind": "text",
+   "en": "Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
+   "tr": "并不显而易见。在其他条件相同的情况下，最后一天慢 5% 会使下一次难度降低约 0.36%，于是在两周内每单位工作能找到的区块略多一些。关机的矿工在关机期间失去了本可挖到的区块，而大部分收益归于其他所有人。在一个模型中，足够大的矿工单独行动仍可能获利。本研究衡量的是平均而言发生了什么，而不是划不划算。"
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean the time-warp fix isn't needed?",
+   "tr": "这是否意味着时间扭曲的修复没有必要？"
+  },
+  {
+   "kind": "text",
+   "en": "No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.",
+   "tr": "不是。该修复针对的是掌握大部分算力的矿工发动的时间扭曲攻击，这种攻击可能在许多周期里持续压低难度；本研究并未检验它。我们考察的是比特币历史上的普通行为，没有发现有意义的平均推后。"
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "这些数字会变吗？"
+  },
+  {
+   "kind": "text",
+   "en": "The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
+   "tr": "截至 2026 年 12 月 12 日的结果是固定的。以后用更新的区块重新运行，会作为带日期的更新另行报告；若结果改变，则会作为新版本发布，本版本予以保留。"
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "可能的联系"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "可能的联系（未经检验）"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "本结果与我们早先研究之间尚无研究检验过的联系。每一条都是问题，不是发现；它们会进入我们的未来研究清单。"
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a>.</span>",
+   "tr": "当出块在周期末尾因矿工无法控制的原因变慢时，手续费会像其他减速之后那样上升吗？<span class=\"muted\">参见 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a> [比特币出块变慢时，手续费更高]。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>浏览研究。</b><a href=\"/research/\">在研究登记册中浏览其他研究和发现。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>初次了解我们的工作方式？</b><a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么在查看结果之前固定检验。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>了解研究是如何进行的。</b><a href=\"/methods/\">我们的方法：每项发现如何经过检验、重跑和审查。</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "理解比特币经济，一次一项发现。通过电子邮件接收新研究，或通过 <a href=\"/feed.xml\">RSS</a> 和<a href=\"/subscribe/\">我们的其他渠道</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">电子邮件地址</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">订阅</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "每周一封邮件，只在有新发布的那一周发送；如有任何更正，还会另行通知。没有广告，一键退订。我们从不出售邮箱地址。Buttondown 仅代表我们处理这些地址，用于发送更新。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法与完整结果</span><span class=\"ld\">研究结果、定义、事先设定的两项检验、完整结果，以及我们核查了什么。面向专业读者；上面的文章本身即可独立阅读。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "技术摘要"
+  },
+  {
+   "kind": "text",
+   "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2. S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio was not checked against the difficulty targets in block headers; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
+   "tr": "数据：来自我们自己节点的区块 1 至 979,892 的每个区块头时间。难度周期 e = 高度 ÷ 2,016，周期 16 至 485（区块 32,256 至 979,775，2009 年 12 月 30 日至 2026 年 12 月 12 日；区块 979,776 结束最后一个周期）；周期 0 至 15 的难度处于下限，486 不完整。在任何查看之前先行划分：奇数周期 17 至 485 用于探索（235 个），偶数周期 16 至 484 用于确认（235 个；区块至 977,759，2026 年 11 月 27 日，由区块 977,760 结束）。每个周期的度量还会用到下一个周期的第一个区块，它属于另一半，因此两半共用边界处的时间戳：冻结前没有计算任何偶数周期的结果，但偶数周期的数据并没有被实际隔离。H1：每个周期分为 14 个窗口，每个窗口 144 个区块间隔；末期超额 = 最后一个窗口时长的自然对数，减去用窗口 9 至 13 拟合的直线在窗口 14 处的值；安慰剂 = 对窗口 7 做同样的计算，用窗口 2 至 6 拟合；D1 = 末期超额 − 安慰剂。（这里窗口编号为 1 至 14。冻结的方案和代码编号为 0 至 13，所以它们的“用窗口 1 至 5 拟合的直线在窗口 6 处的值”就是本页的“用窗口 2 至 6 拟合的直线在窗口 7 处的值”，它们的最后一个窗口 13 就是窗口 14。定义完全相同。）冻结的方案还把 <a href=\"https://arxiv.org/abs/2606.03153\">Kim 和 Seo</a> 的论文标注为 2024 年；该论文实际发表于 2026 年（<i>Quantitative Finance</i> 26(2)，213–233）。这一引用笔误不影响任何检验。H2：周期的最后一个区块 h，按共识规则计算的重定标比率（1,209,600 秒 ÷ 周期跨度，限制在 ¼–4 之间）；S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ 比率) ÷ 2，即 t<sub>h</sub> 的偏晚幅度；D2 = S 减去同一量（不缩放）在该周期第 1 个区块至区块 h−2 上取的平均值。S 是以秒计的代理量，不是测得的时钟变化：在固定比率 r 下，给 t<sub>h</sub> 增加一秒会使 S 变动 (1 + 1/r) ÷ 2 秒，而计算 r 本身也要用到 t<sub>h</sub>。我们没有用区块头中的难度目标核对该比率；没有任何确认周期触及 ¼–4 的限幅（有一个探索周期触及）。代码会把任何非正的窗口时长按一秒计；两半中都没有窗口需要这样处理。估计值是各周期的均值；95% 区间由对周期做百分位自助法得到（10,000 次重抽样，种子 19）。门槛：H1 为 ln 1.05，H2 为 600 秒。结果（确认）：H1 D1 = 0.0155（95% 区间 −0.0074 至 0.0386），慢 1.6%，已排除；H2 D2 = 74 秒（18 至 132 秒），已排除。探索：H1 −0.0080，H2 −48 秒，两者都会判为已排除。"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "研究结果的含义"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation data were opened. The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
+   "tr": "<span class=\"label\">研究结果</span> <b>H1 已排除；H2 已排除。</b>对每项检验，整个 95% 区间都低于在确认数据打开之前就已确定并加盖时间戳的最小具有经济意义的影响。方案把这解读为不利于所设定的平均影响成立的证据，而不只是“没有检测到影响”，因为每项检验都能检测到远小于该幅度的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods",
+   "tr": "领域：涌现与协调 · 研究 · 难度周期 16 至 485（2009 年 12 月 30 日至 2026 年 12 月 12 日）· 确认半：偶数周期"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.",
+   "tr": "<b>规则：</b>估计值不低于门槛且 95% 区间下限大于 0，则为得到支持；上限低于门槛，则为已排除；否则为无定论。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Detection capability</b> (2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
+   "tr": "<b>检测能力</b>（2.8 个标准误，是 80% 检验功效的近似基准，不是决策规则的精确功效数字）：冻结方案给出 H1 为 3.2%（对数 0.032；精确换算为 3.3%），H2 为 78 秒，这两个数值是在冻结之前依据探索半的离散程度计算得出的。冻结的分析还报告了依据确认半自身离散程度得到的同一指标：3.4%（对数 0.033）和 80 秒。两组数字都远低于门槛；差别来自两半的离散程度，而不是方法有变化。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.",
+   "tr": "<b>两项检验，</b>分别判定；没有声明也没有采用多重检验校正。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modelled.",
+   "tr": "<b>推断：</b>自助法把各周期当作相互独立的单位重抽样；没有对周期之间的序列相关建模。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.",
+   "tr": "<b>单位：</b>H1 是比值的对数（本页将它换算为用时的百分比变化：上限 0.0386 即 3.94%）；H2 以秒计。门槛图把每一项显示为其自身门槛的比例（H1 用对数），所以比例相等并不意味着经济影响相等。"
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "发现及其状态"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察是对链上显示的情况进行计数，分类按事先确定的规则对结果归类，推断借助统计检验得出超出直接计数所及的结论，解读则说明这一模式意味着什么。只有当后来的证据复现、限定或反驳某项发现时，状态才会改变；本报告不会被重写。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">发现 1</a> · 观察 · <b>得到支持</b></span><br>最后一天超额减去安慰剂 0.0155（慢 1.56%；95% 区间 -0.0074 至 0.0386），基于 235 个偶数周期；上限低于 ln 1.05。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">发现 2</a> · 观察 · <b>得到支持</b></span><br>最后一个时间戳推后 73.7 秒（95% 区间 18.3 至 131.9）；上限低于 600 秒；下限高于 0。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Supported</b></span><br>Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">发现 3</a> · 分类 · <b>得到支持</b></span><br>研究结果：H1 已排除；H2 已排除（这是对所设定的具有经济意义的平均影响不成立的证据）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 4</a> · Interpretation · <b>Unresolved</b></span><br>No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">发现 4</a> · 解读 · <b>未解决</b></span><br>围绕难度时钟不存在具有经济意义的系统性协调；各矿池各自的抵消行为是否掩盖了更小或孤立的影响，尚未解决。"
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "定义"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.",
+   "tr": "<b>难度周期：</b>从高度可被 2,016 整除的区块开始的 2,016 个连续区块；下一个周期的第一个区块采用重置后的难度，重置依据是刚结束的周期第一个与最后一个区块之间的时间差。<b>窗口：</b>按区块头时间（不是观察到的到达时间）计的 144 个连续区块间隔，约一天；窗口 14 结束于下一个周期的第一个区块，所以它包含进入以新难度挖出的第一个区块的间隔。<b>末期超额：</b>最后一个窗口比它之前五个窗口的趋势长多少（以对数计）。<b>安慰剂：</b>在周期中段、附近没有重置的地方取的同一度量。<b>时间戳偏移：</b>最后一个区块与前一个区块的间隔，减去它与后一个区块的间隔（后者先换算到旧难度），所得之差的一半，因此写得比真实时间更晚的时间戳会使它升高。"
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "查看结果之前，我们定下了哪些检验"
+  },
+  {
+   "kind": "text",
+   "en": "The question was filed on December 14, 2026 and fast-tracked. In order (all times UTC):",
+   "tr": "这个问题于 2026 年 12 月 14 日提交登记并加急处理。按顺序（所有时间均为 UTC）："
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:21:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.",
+   "tr": "<b>12 月 14 日 21:21：</b>在任何分析之前，把周期划分为奇数（探索）和偶数（确认）两半，记录在一个带日期的文件中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, by 21:29:</b> exploration on the odd half only, with the draft analysis script (reported below).",
+   "tr": "<b>12 月 14 日 截至 21:29：</b>仅在奇数半上用分析脚本草稿做探索（下文报告）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:37:</b> after the exploration, the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file.",
+   "tr": "<b>12 月 14 日 21:37：</b>探索之后，方案、分析脚本及其测试获得批准并被冻结，记录在一份清单中，清单中还列出区块表和划分文件。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:38:</b> the manifest's timestamp was submitted; <b>22:13:</b> attested in Bitcoin block 980,194.",
+   "tr": "<b>12 月 14 日 21:38：</b>提交了该清单的时间戳；<b>22:13：</b>在比特币区块 980,194 中得到证明。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:28:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped before writing output (missing output folder).",
+   "tr": "<b>12 月 15 日 00:24:28：</b>在偶数半上首次尝试运行，经过一道先检查证明的关卡；它在写出输出之前就停止了（缺少输出文件夹）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:38:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.",
+   "tr": "<b>12 月 15 日 00:24:38：</b>完全相同的第二次尝试；结果已写出并读取。这是唯一有记录的确认输出。"
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "检验（事先设定）"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "数据分组"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "估计值"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Threshold",
+   "tr": "门槛"
+  },
+  {
+   "kind": "text",
+   "en": "Detectable (80% power)",
+   "tr": "可检测（80% 功效）"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "结果"
+  },
+  {
+   "kind": "text",
+   "en": "H1 last-day excess minus placebo (log)",
+   "tr": "H1 最后一天超额减去安慰剂（对数）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "确认（偶数）"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0074 to 0.0386",
+   "tr": "−0.0074 至 0.0386"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "已排除"
+  },
+  {
+   "kind": "text",
+   "en": "H2 last-timestamp shift (s)",
+   "tr": "H2 最后一个时间戳偏移（秒）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "确认（偶数）"
+  },
+  {
+   "kind": "text",
+   "en": "18.3 to 131.9",
+   "tr": "18.3 至 131.9"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "已排除"
+  },
+  {
+   "kind": "text",
+   "en": "H1",
+   "tr": "H1"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "探索（奇数）"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0305 to 0.0147",
+   "tr": "−0.0305 至 0.0147"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "已排除（不是检验）"
+  },
+  {
+   "kind": "text",
+   "en": "H2",
+   "tr": "H2"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "探索（奇数）"
+  },
+  {
+   "kind": "text",
+   "en": "−103.3 to 5.3",
+   "tr": "−103.3 至 5.3"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "已排除（不是检验）"
+  },
+  {
+   "kind": "text",
+   "en": "By era (descriptive)",
+   "tr": "分时代（描述性）"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "时代"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "数据分组"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "周期数"
+  },
+  {
+   "kind": "text",
+   "en": "Last day vs trend (H1 mean)",
+   "tr": "最后一天相对趋势（H1 均值）"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (H2 mean, s)",
+   "tr": "时间戳偏移（H2 均值，秒）"
+  },
+  {
+   "kind": "text",
+   "en": "Last 12 blocks",
+   "tr": "最后 12 个区块"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013 年之前（CPU/GPU）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "确认"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013 年之前（CPU/GPU）"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "探索"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "运行后我们检查了什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration against confirmation:</b> both halves read \"ruled out\" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a frozen decision rule, so we report it as a small, sub-threshold shift, not replicated.",
+   "tr": "<b>探索与确认对照：</b>两半在两项检验上都判为“已排除”；探索半不是第二次检验。H1 从 −0.8% 变为 1.6%；H2 从 −48 秒变为 74 秒。H2 的区间在确认半中不含零，在探索半中则含零；排除零并不是冻结的决策规则，所以我们把它报告为低于门槛的小幅偏移，且未在另一半数据中复现。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result.",
+   "tr": "<b>有一个时代在 H1 度量上高于 5%：</b>在 2018 年至 2021 年（区块 500,000 至 699,999；各时代是以 225,000、500,000 和 700,000 为界的高度范围），受检那一半中最后一天的平均超额为慢 5.1%（49 个周期）。这是描述性的分组平均值，没有区间也没有检验，不是确认性结果：方案只检验合并后的估计值。在探索的那一半中，同一时代为 0.8%。单个时代噪声较大；合并检验才是确认性结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last two hours:</b> the last 12 blocks of a period came 0.6% faster than the rest of the last day, against the same measure mid-period (range −5.7% to +4.8%; descriptive). Like the last window, this includes the gap into the next period's first block.",
+   "tr": "<b>最后两小时：</b>周期的最后 12 个区块，比最后一天的其余部分快 0.6%，这是与周期中段同一度量相比的结果（范围 −5.7% 至 +4.8%；描述性）。与最后一个窗口一样，这也包含本周期最后一个区块与下一个周期第一个区块之间的间隔。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighbouring timestamp.",
+   "tr": "<b>还有什么会使 H2 变动：</b>最后一个区块与前一个区块的间隔变长，或它与后一个区块的间隔变短，即使时钟没有任何变化，也会抬高该度量；边界处算力的变化、矿池或区块模板的时间惯例，或相邻任一时间戳的误差，同样如此。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.",
+   "tr": "<b>偏移的方向</b>（补充的描述性计数，不是检验，也不是操纵次数的计数）：D2 在 235 个周期中有 129 个为正，其余为负。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.",
+   "tr": "<b>执行：</b>首次尝试运行（2026 年 12 月 15 日 00:24:28 UTC，在 12 月 14 日 22:13 UTC 的证明之后）因输出文件夹不存在而在写出任何输出之前停止；没有打印或看到任何内容。完全相同的第二次尝试，使用相同的冻结代码、数据和命令，十秒后开始并写出了结果。两次尝试都在运行日志中。代码是确定性的：在已发布的区块表上重新运行，会精确复现输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.",
+   "tr": "<b>已发布的区块表：</b>冻结的分析读取的是来自我们区块供应研究的列更多的区块表；我们发布其中的高度和时间两列，这是分析读取的全部内容，在它们上重新运行，两半各自得到与原来完全相同的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "对已有研究的补充"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modelled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren 和 Spiegelman</a> 在一个模型中表明，足够大的矿工可以通过在每个周期的一部分时间里关机来降低下一次难度而获利，并论证这种策略会使币面临被攻击的风险；他们没有查看链上数据。<a href=\"https://arxiv.org/abs/2606.03153\">Kim 和 Seo</a> 对矿工延迟开始挖矿所产生的“挖矿空档”建模，并查看了比特币在 2022 年和 2023 年的出块时间，没有发现策略性的空档；他们没有检验周期边界或时间戳。<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç 和 Akar</a> 对依赖手续费的挖矿空档何时会出现建模，发现在 2026 年的条件下不会出现，只有在再经历数次减半之后才会出现空档。<a href=\"https://bips.dev/54\">Consensus Cleanup 提案（BIP 54）</a>若实施，将限制一个周期的第一个区块的时间可以比上一周期最后一个区块早多少，从而堵住掌握多数算力的矿工可发动的时间扭曲攻击。我们直接检验了周期边界，两种杠杆都检验，涵盖 2009 年 12 月 30 日至 2026 年 12 月 12 日之间每一次符合条件的重置（两半各用于其既定的用途），门槛事先固定。我们的检索并不详尽，所以不声称是第一个。"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+   "tr": "在我们查阅过的研究中，没有发现基于链上数据对比特币难度重置时的放慢或时间戳推后所做的检验；本研究补上了这样一项检验，涵盖 2009 年 12 月 30 日至 2026 年 12 月 12 日之间每一次符合条件的重置，并事先固定了最小有意义的影响。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究材料、代码和数据</span><span class=\"ld\">运行输出、代码、加盖时间戳的方案、每一份审查及我们的回应，以及如何引用本研究。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "审计记录：核查方式"
+  },
+  {
+   "kind": "text",
+   "en": "Halves split before any look (odd periods explore, even periods confirm)",
+   "tr": "在任何查看之前先划分两半（奇数周期用于探索，偶数周期用于确认）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "已完成（2026年12月14日）"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on the odd half",
+   "tr": "在奇数半上探索"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "已完成（2026年12月14日）"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation half was opened",
+   "tr": "在打开确认半之前，方案、分析脚本和测试冻结在一份清单中，并在比特币上为该清单加盖时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026; attested in block 980,194)",
+   "tr": "已完成（2026年12月14日；在区块 980,194 中得到证明）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the even half, once, unchanged",
+   "tr": "在偶数半上运行一次确认，未作改动"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): H1 ruled out, H2 ruled out",
+   "tr": "已完成（2026年12月15日）：H1 已排除，H2 已排除"
+  },
+  {
+   "kind": "text",
+   "en": "Rerun of the analysis from the published block table",
+   "tr": "用已发布的区块表重新运行分析"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, both halves",
+   "tr": "已完成（2026年12月15日）：两半各自的原结果均已精确复现"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of every table and chart from the published run output",
+   "tr": "用已发布的运行输出重建每一张表和图"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, from the run output",
+   "tr": "已完成（2026年12月15日）：用运行输出精确重建"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "已阅读并比较已有研究"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "已完成（2026年12月15日）"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial",
+   "tr": "外部 AI 审查，方法与编辑"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): methods and editorial, with our responses",
+   "tr": "已完成（2026年12月15日）：方法与编辑，附我们的回应"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "创始人批准发布"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "已完成（2026年12月15日）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).",
+   "tr": "<b>数据（CC0）：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">这些文件</a>：区块表（每个区块的高度和区块头时间，公开的链上数据）、确认运行输出（resultsf19.json）（与冻结的分析写出的内容完全一致，含每个周期的数值），以及探索输出（exploration-odd.json）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> the frozen analysis script <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.",
+   "tr": "<b>代码（MIT）：</b>冻结的分析脚本 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a>（SHA-256 <code>5b80d023…32ad5</code>，仅用标准库），以及重建每张表和图的脚本。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps proof</a>, the synthetic tests and the split file.",
+   "tr": "<b>方案：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a>（SHA-256 <code>6e1fee56…1956</code>），冻结在清单 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a>（SHA-256 <code>4826cc57…d59d</code>）中，附有该清单的 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps 证明</a>、合成测试和划分文件。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>审查：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">每一份审查，未经编辑，附我们的回应</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>如何引用</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "使用的指标"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "共享定义，在我们的<a href=\"/methods/measures/\">指标页面</a>上与使用它们的每项研究一同列出。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Last-day slowdown before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">难度重置前最后一天的放慢</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Forward shift of the last timestamp before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">难度重置前最后一个时间戳的偏晚幅度</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "修订记录"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "本研究发布后的每一处改动，附原因及是否影响结论。我们所有研究的更正都列在<a href=\"/corrections/\">更正页面</a>上。"
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "日期"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "版本"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "改动内容"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "是否影响结论？"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "2026年12月17日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "修订"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: First release, after the outside AI reviews.</span>",
+   "tr": "首次发布。<span class=\"muted\">原因：首次发布，在外部 AI 审查之后。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "否。此前没有版本：这是第一版。"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "2026年12月17日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "文章按本站的写作风格重写：新的开头先解释激励，标题更平实，各节先给出要点，局限则连同每一项对读者意味着什么一并说明。<span class=\"muted\">原因：本站写作风格与写作指南（2026年12月17日）：先提问题，再给答案，最后说明我们是怎么知道的。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "否。仅文章措辞有变，没有任何数字、检验、发现或结论改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "2026年12月19日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑"
+  },
+  {
+   "kind": "text",
+   "en": "The one-sentence finding now names what miners were tested on (making the next period&#x27;s mining easier), so it reads correctly on the homepage and in search results. <span class=\"muted\">Why: Writing standard (December 19, 2026): every reused text must make sense on its own, away from the headline.</span>",
+   "tr": "一句话结论现在写明了对矿工检验的是什么（让下一个周期的挖矿变得更容易），因此在首页和搜索结果中也能被正确理解。<span class=\"muted\">原因：写作规范（2026年12月19日）：每一段被复用的文字都必须脱离标题也能独立成立。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, test, finding or conclusion changed.",
+   "tr": "否。仅措辞有变；没有任何数字、检验、发现或结论改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "2026年12月19日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑"
+  },
+  {
+   "kind": "text",
+   "en": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone. <span class=\"muted\">Why: Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.</span>",
+   "tr": "现在每张图表都在图像内部写明它发现了什么、衡量什么（并说明它与比特币有关）、针对哪个时期和样本，以及其中术语的含义，因此嵌入或单独分享时也能看懂。<span class=\"muted\">原因：写作规范（2026年12月19日）：图表会脱离文章被复用，必须能独立成立。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte.",
+   "tr": "否。仅图表标题、副标题、注释和替代文本；没有任何数字、标记或发现改变，且每个输出都能逐字节重建。"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "独立副本"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "发布时，页面、数据和代码会保存到独立的公共存档中，即使本站不可用，它们也仍可获取。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">本页，在 Internet Archive 上</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">数据下载，在 Internet Archive 上</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">代码和数据仓库，存于 Software Heritage</a>"
+  }
+ ]
+}

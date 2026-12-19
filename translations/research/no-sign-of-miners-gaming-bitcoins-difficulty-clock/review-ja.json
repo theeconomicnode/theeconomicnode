@@ -1,0 +1,199 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "ja",
+ "translation_sha256": "4c9f342036e5ca0897d707a388e26a986895d054b5211befc868eccab9b2879a",
+ "source_sha256": "a3190e561e7ab3fc73ea404a1a72862cc7735307708066f8f30e198f3b9cbb6e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 112055,
+ "tokens_in": 31097,
+ "tokens_out": 11028,
+ "cost_usd": 0.0862,
+ "usage": {
+  "prompt_tokens": 31097,
+  "completion_tokens": 11028,
+  "total_tokens": 42125,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8029,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to state the subgroup result’s direction, preserve the limits on what the aggregate data establish, and clarify several descriptions of the measures and data split before it is published as a labelled translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「マイナーを誘う」「利用した兆しはない」 leave it unclear what miners are tempted to do. 「利用した」 can also be read as ordinary use of the reset rather than acting on the incentive to influence it.",
+   "fix": "ビットコインの難易度調整には、マイナーが自分たちに有利に働きかける誘因があります。実際にそうした兆しはありません"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「ブロック生成を遅らせたり」 can suggest delaying particular blocks. The first behavior under study is miners slowing their mining activity, as distinct from changing recorded times.",
+   "fix": "マイニングのペースを落としたり、ブロックに記録する時刻をずらしたり"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「マイナーを誘惑します」「それを利用した」 do not make clear that the headline is about acting on an incentive to influence the reset, rather than simply making use of it.",
+   "fix": "ビットコインの難易度調整には、マイナーが自分たちに有利に働きかける誘因があります。実際にそうした兆しはありません"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「直前の二週間にかかった時間」 reads as the time taken by a fixed span of two weeks. The reset uses the actual time taken to produce the preceding period’s blocks.",
+   "fix": "約二週間ごとに、ビットコインは、直前の期間のブロック生成にかかった時間に応じて、この作業を楽にしたり難しくしたりします。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「ブロックは意味のあるほど遅くならず、記録された時刻もほとんど押し上げられていませんでした」 blurs the two measurements in the standalone summary. The first concerns the pace of block production; the second concerns a small shift toward later recorded times.",
+   "fix": "<b>2009年以降の 235 回の約二週間の期間では、マイナーが集団で次の期間のマイニングを楽にした兆しは見つかりませんでした。ブロックの生成ペースに意味のある低下はなく、記録された時刻の、より後の時刻へのずれもごくわずかでした。</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "「ここは見るのに格別にわかりやすい場所です」 is a literal rendering that obscures the point: the preceding features make Bitcoin an unusually clear setting for investigating coordination.",
+   "fix": "こうした事情から、ビットコインではマイナーの協調の有無をとりわけ調べやすくなっています。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 26,
+   "problem": "「一つのブロックを通常の二時間分だけ押し上げる」 makes the block itself the object of the shift and can make two hours sound like the usual amount of adjustment rather than an adjustment that ordinary rules still allow.",
+   "fix": "通常のルールの範囲内で、一つのブロックの記録時刻を二時間先にずらすことは、引き続き認められます。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 79,
+   "problem": "「最終日は次の期間の最初のブロックまでつながっています」 does not clearly identify the endpoint of the measurement window. The measured time includes the interval leading into that next block.",
+   "fix": "最終日の計測区間は、次の期間の最初のブロックで終わります。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 89,
+   "problem": "「後ろへずれた平均の幅」 can be read as an average size of offsets. The chart reports a signed mean, with a shift toward a later timestamp as the positive direction.",
+   "fix": "ビットコインの難易度リセット：各期間の最後のタイムスタンプが、より後の時刻へどれだけずれたかを時代別に平均した棒グラフ：2012年まで 35 秒（48 期間）、2013–17年 73 秒（69 期間）、2018–21年 32 秒（49 期間）、2022–26年 131 秒（69 期間）。破線は 600 秒を示します。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 100,
+   "problem": "「後ろへずれた平均の幅」 can be read as an average size of offsets. The chart reports a signed mean, with a shift toward a later timestamp as the positive direction.",
+   "fix": "ビットコインの難易度リセット：各期間の最後のタイムスタンプが、より後の時刻へどれだけずれたかを時代別に平均した棒グラフ：2012年まで 35 秒（48 期間）、2013–17年 73 秒（69 期間）、2018–21年 32 秒（49 期間）、2022–26年 131 秒（69 期間）。破線は 600 秒を示します。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 123,
+   "problem": "「誰かが時計を動かした結果である必要もありません」 reads as a statement about what is required. The English makes an evidentiary point: the measured shift need not have been caused by anyone changing a clock.",
+   "fix": "また、タイムスタンプの小さなずれが、誰かが時計を動かした結果だとは限りません。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 158,
+   "problem": "「各知見をどう検定し」 implies that every finding undergoes a statistical test. The link describes how findings are checked generally, including findings that the page classifies separately from statistical inference.",
+   "fix": "各知見をどう検証し、その分析をどう再実行し、知見をどうレビューするか"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "「期間のブロック 1〜h−2」 can be read as starting at blockchain block height 1, particularly because 「ブロック 1〜979,892」 earlier in the same segment uses absolute heights. The H2 baseline averages only over blocks within the period.",
+   "fix": "D2 = S から、その期間の先頭（1 番目）のブロックからブロック h−2 までについて、同じ量（リターゲット比による補正なし）を平均した値を引いたもの。"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "「協調はありません」 makes the English’s terse interpretation read as an unconditional statement that coordination did not occur. In context, it is an interpretation of what the aggregate results show; the possibility of smaller or isolated effects remains unresolved.",
+   "fix": "難易度の時計をめぐる経済的に意味のある系統的な協調は、データからは認められません。個々のプールの行動が互いに打ち消し合い、より小さな効果や個別の事例に限られる効果が見えなくなっているかどうかは、未解決です。"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 184,
+   "problem": "「リセットが近くない期間の中ほど」 can make the absence of a nearby reset a criterion for selecting a period. It describes where the placebo is measured within each period: in the middle, away from that period’s reset.",
+   "fix": "<b>プラシーボ：</b>リセットが間近にない、期間の中ほどで求めた同じ指標。"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 185,
+   "problem": "「結果を見る前に」 allows the reading that the authors could inspect the confirmation data as long as they had not yet seen test results. The relevant timing is before looking at the confirmation data, not before looking at results generally.",
+   "fix": "確認データを見る前に定めた検定"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 188,
+   "problem": "「奇数の半分だけで」 can mean using only half of the odd-numbered periods. The odd-numbered periods themselves constitute the exploration half.",
+   "fix": "<b>12月14日 21:29 まで：</b>奇数番号の期間だけを対象に、分析スクリプトの草稿を使って探索しました（以下に報告）。"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 191,
+   "problem": "「偶数の半分での最初の実行の試み」 can mean that the first attempt used only half of the even-numbered periods, rather than the confirmation half made up of even-numbered periods.",
+   "fix": "偶数番号の期間を対象とした最初の実行試行。"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 238,
+   "problem": "「最終日の超過の平均は 5.1% でした」 omits what the percentage means: the subgroup result corresponds to slower block production, not just an unspecified 5.1% difference.",
+   "fix": "検定に使ったデータでは、最終日の超過の平均は 5.1% の減速に相当しました（49 期間）。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 253,
+   "problem": "「奇数の半分での探索」 can read as exploration on half of the odd-numbered periods. This audit entry refers to the entire odd-numbered half of the data.",
+   "fix": "奇数番号の期間を対象とした探索"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 255,
+   "problem": "「ビットコイン上でタイムスタンプを付けたマニフェストに凍結」 can read as freezing the materials in a manifest that had already been timestamped. The audit point is that the manifest recorded the frozen materials and was timestamped before the confirmation data were opened.",
+   "fix": "プロトコル、分析スクリプト、テストをマニフェストに記録して凍結し、確認用データを開く前に、そのマニフェストにビットコイン上でタイムスタンプを付与"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 257,
+   "problem": "「偶数の半分での確認」 can read as confirmation on half of the even-numbered periods. The confirmation run used the half consisting of even-numbered periods.",
+   "fix": "偶数番号の期間を対象に、変更を加えず確認を一度だけ実行"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 295,
+   "problem": "「マイナーを何について検定したか」 sounds as though the miners themselves were tested. The revision instead clarifies which behavior the study looked for in the aggregate data.",
+   "fix": "一文の知見に、検定の対象（マイナーが次の期間のマイニングを楽にしたかどうか）を明記し、ホームページや検索結果でも趣旨が正しく伝わるようにしました。<span class=\"muted\">理由：執筆基準（2026年12月19日）：再利用されるすべての文は、見出しから離れても単独で意味が通らなければなりません。</span>"
+  }
+ ],
+ "could_not_verify": [
+  "The excerpts do not establish whether the descriptive link text in segments 157 and 158 is an official page title or navigation copy, so the glossary’s rule for citing the project’s own page titles could not be checked for those links."
+ ],
+ "responses": {}
+}
