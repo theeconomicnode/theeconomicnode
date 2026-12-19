@@ -1,71 +1,66 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "vi",
- "translation_sha256": "0959ec4273bb8d5cfec85c80674f3a68bf97395f4dc5ce7393ee8a7030a3327b",
- "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 3,
+ "translation_sha256": "d734878affeb95d1300ec43955598cdbf85d2129479fa9d38c118cab466ac76a",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40709,
- "tokens_in": 9582,
- "tokens_out": 3846,
- "cost_usd": 0.0288,
+ "bytes_sent": 39764,
+ "tokens_in": 9377,
+ "tokens_out": 2660,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 9582,
-  "completion_tokens": 3846,
-  "total_tokens": 13428,
+  "prompt_tokens": 9377,
+  "completion_tokens": 2660,
+  "total_tokens": 12037,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3291,
+   "reasoning_tokens": 2150,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description need to identify what is timestamped, the verification instructions need to specify the client, and the disclosure about selective publication needs to retain the scope of the English.",
+ "verdict": "Only after the fixes below. The title and description should state clearly that the authors timestamp the tests themselves, the verification instructions should specify the OpenTimestamps client, and the disclosure about selective publication should not add a formal pass condition.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Đóng dấu thời gian kiểm định” can be read as timestamping the time when testing occurred, rather than timestamping the tests themselves. The title also drops “we.”",
+   "problem": "“đóng dấu thời gian kiểm định” can be read as stamping the time of the test rather than timestamping the tests themselves. It also leaves out who does this.",
    "fix": "Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "“Ghi lại kiểm định từng nghiên cứu” can mean recording the testing of each study rather than writing down each study’s tests. “Đóng dấu thời gian trên Bitcoin” then leaves it unclear what is timestamped, and “chúng tôi thiếu sót ở đâu” does not clearly refer to shortcomings that have already occurred.",
-   "fix": "Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc này chứng minh được gì và chúng tôi đã có những thiếu sót nào."
+   "problem": "“ghi lại kiểm định từng nghiên cứu” can be read as recording the testing of each study rather than writing down each study’s tests. “đóng dấu thời gian trên Bitcoin” then leaves unclear what is timestamped.",
+   "fix": "Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc đó chứng minh được gì và chúng tôi đã có những thiếu sót nào."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 24,
-   "problem": "“Phần mềm OpenTimestamps” does not specify that the two commands are run with the client, as distinct from the calendar-server software discussed above.",
-   "fix": "Để kiểm tra một bằng chứng, cần chạy hai lệnh bằng trình khách OpenTimestamps:"
+   "problem": "“phần mềm OpenTimestamps” refers to OpenTimestamps software generally, rather than specifying the client used to run the two commands.",
+   "fix": "Để kiểm tra một bằng chứng, cần chạy hai lệnh bằng phần mềm máy khách OpenTimestamps:"
   },
   {
    "id": "F4",
-   "severity": "critical",
+   "severity": "major",
    "segment": 30,
-   "problem": "“Chỉ công bố giao thức cho kết quả đạt tiêu chí kiểm định” adds a requirement that the result meet test criteria. “Release only the one that worked” describes the broader risk of publishing only the protocol that produced a desired result.",
-   "fix": "Ai đó có thể đóng dấu thời gian cho nhiều giao thức rồi chỉ công bố giao thức cho ra kết quả mong muốn."
+   "problem": "“giao thức cho kết quả đạt tiêu chí kiểm định” narrows “the one that worked” to a protocol whose results formally met the test criteria. The English does not specify that condition.",
+   "fix": "Ai đó có thể đóng dấu thời gian cho nhiều giao thức rồi chỉ công bố giao thức nào thành công."
   }
  ],
  "could_not_verify": [
-  "The two commands referred to in segments 24–25 were not supplied, so their presence and exact wording in the translation could not be checked."
+  "The two OpenTimestamps command lines described in segments 24–25 were not included, so their preservation in the translation could not be checked."
  ],
- "responses": {
-  "F1": "rejected: title 'Đóng dấu thời gian kiểm định' follows the glossary and the title length limit; nuance only",
-  "F2": "rejected: wording is understandable and a rewrite would break the description limit; nuance only",
-  "F3": "rejected: the context makes clear the commands are run with the OpenTimestamps software; nuance only",
-  "F4": "rejected: 'kết quả đạt tiêu chí kiểm định' paraphrases 'the one that worked'; not a critical error, and the round-3 rule bars wording edits"
- }
+ "responses": {}
 }

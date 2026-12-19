@@ -1,55 +1,52 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "id",
- "translation_sha256": "c9303ee01d447eb3e2dc0e1b27cea718f971fca99e219fd9f7bc25a01740b435",
- "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 3,
+ "translation_sha256": "a15bd8f36f0f257d3e892fce10816ffedf38ed8fad6fe0cbfde7494bee642964",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37892,
- "tokens_in": 9271,
- "tokens_out": 2493,
- "cost_usd": 0.0217,
+ "bytes_sent": 37075,
+ "tokens_in": 9075,
+ "tokens_out": 2621,
+ "cost_usd": 0.0222,
  "usage": {
-  "prompt_tokens": 9271,
-  "completion_tokens": 2493,
-  "total_tokens": 11764,
+  "prompt_tokens": 9075,
+  "completion_tokens": 2621,
+  "total_tokens": 11696,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2160,
+   "reasoning_tokens": 2299,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should acknowledge where the project fell short, and the amendment policy should distinguish results being seen from results merely being visible.",
+ "verdict": "Only after the fixes below. The description should state where the authors fell short of their standard, and the verification paragraph should make clear that readers can check the evidence against records on Bitcoin.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“di mana kami kurang menerapkannya” frames the shortcoming as incomplete implementation, rather than acknowledging where the project failed to meet the standard it describes. The preceding “memberi cap waktu di Bitcoin” also leaves implicit what is timestamped.",
-   "fix": "Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh proses itu, dan dalam hal apa kami tidak memenuhi standar tersebut."
+   "problem": "“di mana kami kurang menerapkannya” recasts “where we have fallen short” as a matter of applying the procedure insufficiently, rather than acknowledging where the work did not meet the stated standard.",
+   "fix": "Mengapa kami mencatat uji setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, dan dalam hal apa kami tidak memenuhi standar tersebut."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“setelah hasil terlihat” can mean after the results become visible. The English makes actual viewing the cutoff for logging a change and relabelling the affected analysis as exploratory.",
-   "fix": "Setiap perubahan yang dibuat setelah hasil dilihat dicatat, dan analisis yang terdampak diberi label ulang sebagai eksploratif."
+   "severity": "major",
+   "segment": 36,
+   "problem": "“memeriksanya terhadap Bitcoin” is a literal rendering that obscures what readers check against: the records on the Bitcoin blockchain, not Bitcoin in the abstract.",
+   "fix": "sehingga siapa pun dapat memeriksanya dengan mencocokkannya dengan catatan di blockchain Bitcoin."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their preservation could not be checked."
  ],
- "responses": {
-  "F1": "rejected: 'kurang menerapkannya' is an acceptable rendering of 'fallen short'; nuance only",
-  "F2": "rejected: 'terlihat' is the natural Indonesian for 'seen' in 'results are seen'; no meaning error"
- }
+ "responses": {}
 }

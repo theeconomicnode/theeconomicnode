@@ -1,79 +1,73 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "de",
- "translation_sha256": "fb63dd2757ed8b50ef84bc26a81a891eb6bbef22247133d17cbf2ec4fba443cc",
- "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 3,
+ "translation_sha256": "0e50189e3f6588ffa981f167b81aeb9b6472ad7ae4252087ccca80fbf3ce2227",
+ "source_sha256": "38a56da54a0ead948edcc08864ca93659f4bd8dcc749842a66bcf966654946f7",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38366,
- "tokens_in": 9219,
- "tokens_out": 3607,
- "cost_usd": 0.0273,
+ "bytes_sent": 37587,
+ "tokens_in": 9044,
+ "tokens_out": 3099,
+ "cost_usd": 0.0245,
  "usage": {
-  "prompt_tokens": 9219,
-  "completion_tokens": 3607,
-  "total_tokens": 12826,
+  "prompt_tokens": 9044,
+  "completion_tokens": 3099,
+  "total_tokens": 12143,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2987,
+   "reasoning_tokens": 2491,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits that the timestamping is done on Bitcoin, and several passages need to distinguish more clearly between the timing of a test, what a block proves, and what evidence a study provides.",
+ "verdict": "Only after the fixes below. The translation omits Bitcoin from the description of the timestamping process, can misstate the scope of the statistical correction and the timing of protocol freezes, and mistranslates a cited study title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Warum Zeitstempel für unsere Tests, bevor wir Ergebnisse sehen” leaves out the action the title explains: the authors timestamp their tests before they look at the results. “Ergebnisse sehen” also shifts the emphasis from deliberately examining the results to simply seeing them.",
-   "fix": "Warum wir unsere Tests mit einem Zeitstempel versehen, bevor wir uns die Ergebnisse ansehen"
+   "problem": "«Warum Zeitstempel für unsere Tests» drops the explicit statement that the authors timestamp the tests. «Bevor wir Ergebnisse sehen» also loses the deliberate act of looking at the results.",
+   "fix": "Warum wir unsere Tests mit einem Zeitstempel versehen, bevor wir die Ergebnisse ansehen"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Mit Zeitstempel versehen” omits “on Bitcoin,” removing the description’s distinction between a Bitcoin timestamp and a generic timestamp. “Unseren Standard verfehlten” also introduces a specific standard where the English says more generally “where we have fallen short.”",
-   "fix": "Warum wir die Tests jeder Studie vor dem Bestätigungslauf schriftlich festhalten und über die Bitcoin-Blockchain mit einem Zeitstempel versehen, was das beweist und wo es bei der Umsetzung Mängel gab."
+   "problem": "«Mit Zeitstempel versehen» omits «on Bitcoin», leaving out where the tests are timestamped. «Unseren Standard verfehlten» also makes the English's broader acknowledgment of shortcomings refer to a specific standard.",
+   "fix": "Warum wir die Tests jeder Studie vor dem Bestätigungslauf schriftlich festhalten und sie auf der Bitcoin-Blockchain mit einem Zeitstempel versehen, was das beweist und wo es bei unserer Umsetzung Defizite gab."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 15,
-   "problem": "“Die Korrektur dafür, dass mehrere Tests zugleich durchgeführt werden” can make the correction sound necessary only when tests run simultaneously. The correction is for conducting multiple tests, regardless of whether they run in parallel.",
+   "problem": "«Mehrere Tests zugleich durchgeführt werden» can suggest that the correction depends on the tests being run simultaneously. The correction is for conducting multiple tests, regardless of whether they run in parallel.",
    "fix": "die Tests, die Schwellenwerte und die Korrektur für Mehrfachtests;"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Spätestens zu diesem Block” does not clearly express the temporal cutoff. The proof establishes that the file existed no later than the creation of the referenced block.",
-   "fix": "dass die Datei spätestens bei der Erstellung dieses Blocks existierte"
+   "segment": 36,
+   "problem": "«Preist irgendjemand in Bitcoin?» uses «preisen», which ordinarily means to praise, not to set prices in a currency.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Setzt irgendjemand Preise in Bitcoin fest?]"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“Welche Art von Nachweis sie hat” reuses the term for the Bitcoin proof where the English switches to the broader “evidence.” That obscures the distinction between a Bitcoin proof and other evidence, such as the dated commit in the internal record.",
-   "fix": "Jede Studie gibt an, welche Art von Belegen vorliegt."
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Seit dem 10. Dezember eingefrorene Protokolle» can mean protocols that have been in a frozen state since December 10. The date instead marks the start of the period in which the protocols were frozen.",
+   "fix": "Auch mehrere andere Protokolle, die ab dem 10. Dezember eingefroren wurden, erhielten ihren Zeitstempel erst nach dem jeweiligen Lauf."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments."
  ],
- "responses": {
-  "F1": "rejected: title is a natural German heading for the English; nuance only",
-  "F2": "rejected: 'unseren Standard verfehlten' is a fair rendering of 'fallen short' and 'mit Zeitstempel' sits with the Bitcoin context; limit-sensitive description; not a critical error",
-  "F3": "rejected: reading is acceptable; nuance only",
-  "F4": "rejected: 'spätestens zu diesem Block' correctly conveys 'no later than'",
-  "F5": "rejected: 'Nachweis' is fine for the English 'evidence'; nuance only"
- }
+ "responses": {}
 }

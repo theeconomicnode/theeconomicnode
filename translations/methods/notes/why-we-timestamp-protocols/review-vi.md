@@ -1,22 +1,22 @@
 # Translation review: /vi/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0959ec4273bb8d5cfec85c80674f3a68bf97395f4dc5ce7393ee8a7030a3327b`; 9582 tokens in, 3846 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `d734878affeb95d1300ec43955598cdbf85d2129479fa9d38c118cab466ac76a`; 9377 tokens in, 2660 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The title and description need to identify what is timestamped, the verification instructions need to specify the client, and the disclosure about selective publication needs to retain the scope of the English.
+Only after the fixes below. The title and description should state clearly that the authors timestamp the tests themselves, the verification instructions should specify the OpenTimestamps client, and the disclosure about selective publication should not add a formal pass condition.
 
 ## Findings
 
-- **F1** (major, segment 1): “Đóng dấu thời gian kiểm định” can be read as timestamping the time when testing occurred, rather than timestamping the tests themselves. The title also drops “we.”  
+- **F1** (major, segment 1): “đóng dấu thời gian kiểm định” can be read as stamping the time of the test rather than timestamping the tests themselves. It also leaves out who does this.  
   Proposed fix: Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả
-- **F2** (major, segment 2): “Ghi lại kiểm định từng nghiên cứu” can mean recording the testing of each study rather than writing down each study’s tests. “Đóng dấu thời gian trên Bitcoin” then leaves it unclear what is timestamped, and “chúng tôi thiếu sót ở đâu” does not clearly refer to shortcomings that have already occurred.  
-  Proposed fix: Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc này chứng minh được gì và chúng tôi đã có những thiếu sót nào.
-- **F3** (major, segment 24): “Phần mềm OpenTimestamps” does not specify that the two commands are run with the client, as distinct from the calendar-server software discussed above.  
-  Proposed fix: Để kiểm tra một bằng chứng, cần chạy hai lệnh bằng trình khách OpenTimestamps:
-- **F4** (critical, segment 30): “Chỉ công bố giao thức cho kết quả đạt tiêu chí kiểm định” adds a requirement that the result meet test criteria. “Release only the one that worked” describes the broader risk of publishing only the protocol that produced a desired result.  
-  Proposed fix: Ai đó có thể đóng dấu thời gian cho nhiều giao thức rồi chỉ công bố giao thức cho ra kết quả mong muốn.
+- **F2** (major, segment 2): “ghi lại kiểm định từng nghiên cứu” can be read as recording the testing of each study rather than writing down each study’s tests. “đóng dấu thời gian trên Bitcoin” then leaves unclear what is timestamped.  
+  Proposed fix: Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc đó chứng minh được gì và chúng tôi đã có những thiếu sót nào.
+- **F3** (major, segment 24): “phần mềm OpenTimestamps” refers to OpenTimestamps software generally, rather than specifying the client used to run the two commands.  
+  Proposed fix: Để kiểm tra một bằng chứng, cần chạy hai lệnh bằng phần mềm máy khách OpenTimestamps:
+- **F4** (major, segment 30): “giao thức cho kết quả đạt tiêu chí kiểm định” narrows “the one that worked” to a protocol whose results formally met the test criteria. The English does not specify that condition.  
+  Proposed fix: Ai đó có thể đóng dấu thời gian cho nhiều giao thức rồi chỉ công bố giao thức nào thành công.
 
 ## Could not verify
 
-- The two commands referred to in segments 24–25 were not supplied, so their presence and exact wording in the translation could not be checked.
+- The two OpenTimestamps command lines described in segments 24–25 were not included, so their preservation in the translation could not be checked.
