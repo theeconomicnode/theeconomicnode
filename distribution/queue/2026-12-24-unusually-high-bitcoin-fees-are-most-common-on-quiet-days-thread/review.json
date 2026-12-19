@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "d87e167d5916d49decce33c2ed09f7c5fd127c651dbec975a1c7a5798fac53e3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0439,
+ "usage": {
+  "prompt_tokens": 22184,
+  "completion_tokens": 4341,
+  "total_tokens": 26525,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3660,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Critical revision needed: the thread does not clearly distinguish the two yardsticks used for unusually high fees. The chart’s retained details also need checking.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "Part 1 describes a bar that “rises when fees are more spread out,” while part 2 uses “at least ten times the typical rate.” It does not say these are different yardsticks, making the two ratios look directly comparable as measures of the same fees.",
+   "fix": "Say: “The two comparisons use different yardsticks for ‘far above’: the quiet-versus-spike comparison allows for how spread out each day’s fees were, and the address comparison uses a fixed ten-times rule and a minimum gap.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The bar rises when fees are more spread out” does not explain that a higher cutoff can itself lower the measured share. The study did not run a common-cutoff sensitivity check.",
+   "fix": "For human review, add: “A higher or wider range raises the cutoff and can lower the measured share. A common-cutoff sensitivity was not run.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“2022 to 2026” does not show that the final year ends on December 6.",
+   "fix": "Change it to “2022 to December 6, 2026.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the comparisons but gives no interpretation or economic tension.",
+   "fix": "Add: “Fees are often set by software. The chain does not record why a fee was chosen.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image",
+   "problem": "An image is indicated by the X image alt text, but X posts are text only by house rule.",
+   "fix": "Remove the image from X and keep the text-only thread."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached charts retain their source, units, exact date range and meaningful caption: the supplied post includes alt text but not the rendered images."
+ ],
+ "responses": {}
+}
