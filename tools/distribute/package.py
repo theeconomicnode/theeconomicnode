@@ -546,7 +546,7 @@ def main(argv):
     if use_bank:
         import bank as B
         b = B.load(bank_file)
-        if (errs := B.check(b)):
+        if (errs := B.check(b) + B.check_rules(b)[0]):
             sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
         for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
             made.append(os.path.join(a.queue, pid_)); promised.add(d)

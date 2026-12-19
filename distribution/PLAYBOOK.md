@@ -246,7 +246,9 @@ Applies to every social channel (Bluesky, X, Nostr and any added later). The aim
 - every figure in a post or card must appear on the published page;
 - every post has a claim table pointing at the page;
 - no post may overlap the announcement or another post of the bank by more than half its words;
-- the counts must be 6–7 candidates and 3–4 initial.
+- the counts must be 6–7 candidates and 3–4 initial;
+- every post the bank can queue, and every announcement part, passes the same text rules as a queued post (`check.py`: plain words, standalone parts, no present-tense rule, banned and evidence-boundary wording). Until the study's launch is packaged these block; after it they warn, and `check.py` blocks the post when it is queued (founder, December 19, 2026, release-process audit);
+- until the launch is packaged, the bank carries `standard = "<hash>"`, the writing rules it was last read against (WRITING-STANDARD.md, VOICE.md, EVIDENCE-WORDS.md and this playbook's sections 3 to 7). When any of them changes, re-read every post against the new rules, fix the bank (never the generated queue files), and restamp it: `python3 tools/distribute/bank.py stamp distribution/bank/<slug>.toml`.
 
 Each queued post then gets the outside AI review (section 7b, `review_posts.py`) and `check.py`. The merge of the pull request that adds the bank, or releases from it, is the approval, as for any post: the agent merges it once no critical review finding is open (section 2). Never a new finding that hasn't passed the research process; never imply that outputs identify people, payments, intentions or motives; never turn a correlation into a cause.
 

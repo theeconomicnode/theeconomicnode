@@ -66,5 +66,49 @@ class BankTests(unittest.TestCase):
         self.assertEqual(B.numbers('3 checks found 10.9% in 2025'), ['10.9%', '2025'])
 
 
+    # Release-process audit, item 1 (founder, Dec 19, 2026): post text rules and the standards stamp on the bank itself.
+    def upcoming_bank(self):
+        import datetime as dt
+        b = copy.deepcopy(self.b)
+        b['standard'] = B.standard_hash()
+        return b, dt.date(2020, 1, 1)   # "today" before the study's date: the launch is still ahead
+
+    def test_rules_block_before_launch(self):
+        b, before = self.upcoming_bank()
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        mine = lambda: [e for e in B.check_rules(b, today=before)[0] if e.startswith(f'{b["slug"]}/{p["id"]}:')]
+        self.assertFalse(any('pointing back' in e for e in mine()))
+        p['text'] = 'But the share fell. ' + p['text']
+        self.assertTrue(any('pointing back' in e for e in mine()))
+
+    def test_rules_only_warn_after_launch(self):
+        import datetime as dt
+        b = copy.deepcopy(self.b)
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        p['text'] = 'But this proves it. ' + p['text']
+        E, W = B.check_rules(b, today=dt.date(2099, 1, 1))
+        self.assertEqual(E, [])
+        self.assertTrue(any('not blocking' in w for w in W))
+
+    def test_stamp_required_and_must_be_current(self):
+        b, before = self.upcoming_bank()
+        del b['standard']
+        self.assertTrue(any('no standards stamp' in e for e in B.check_rules(b, today=before)[0]))
+        b['standard'] = '000000000000'
+        self.assertTrue(any('writing rules changed' in e for e in B.check_rules(b, today=before)[0]))
+
+    def test_stamp_writes_current_hash(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile('w', suffix='.toml', delete=False) as f:
+            f.write('slug = "x"\n\n[[post]]\nid = "a"\n')
+        try:
+            B.stamp(f.name)
+            self.assertEqual(B.load(f.name)['standard'], B.standard_hash())
+            B.stamp(f.name)   # restamping replaces, never adds a second line
+            self.assertEqual(open(f.name).read().count('standard ='), 1)
+        finally:
+            os.unlink(f.name)
+
+
 if __name__ == '__main__':
     unittest.main()
