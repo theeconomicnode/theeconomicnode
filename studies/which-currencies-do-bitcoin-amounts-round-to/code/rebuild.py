@@ -250,6 +250,8 @@ def main(out):
         desc='Under $10,000, 2023 to November 2026, each currency against the range of its 16 made-up exchange rates: '
         + '; '.join(f'{lab} {v:.2f}%' + (f' (made-up rates {min(n):.2f} to {max(n):.2f})' if n else '') for lab, v, n in prows) + '.',
         note='The US dollar, 2.57% in the same years, is far off this scale. Source: The Economic Node.'))
+    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
+    standalone.apply(out)
     print('outcome:', res['outcome'])
 
 

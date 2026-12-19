@@ -86,10 +86,10 @@ def chart_texts(svg):
     els = [(m.group(1), _h.unescape(m.group(2)).strip()) for m in re.finditer(r'<text([^>]*)>([^<]+)</text>', svg)]
     els = [(a, t) for a, t in els if t]
     ts = [t for a, t in els]
-    # A wrapped title or subtitle is several elements in a row at the same size (22 and 14 px).
+    # A wrapped title or subtitle is several elements in a row at the same size (22 and 14 to 16 px).
     title = ' '.join(t for a, t in els[:4] if 'font-size="22"' in a) or (ts[0] if ts else '')
     rest = [t for a, t in els if 'font-size="22"' not in a]
-    sub = ' '.join(t for a, t in els[:8] if re.search(r'font-size="1[46]"', a) and 'text-anchor' not in a)[:400]
+    sub = ' '.join(t for a, t in els[:8] if re.search(r'font-size="1[456]"', a) and 'text-anchor' not in a)[:400]
     return title, sub, ts
 
 
