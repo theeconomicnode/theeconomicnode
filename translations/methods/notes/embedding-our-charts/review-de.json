@@ -1,60 +1,59 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "de",
- "translation_sha256": "53d40333c2b4c18645a62fd99f1efb83ff231176e0d6d30747d082b0509b8881",
+ "translation_sha256": "2bf3aae36017b50fd90aec5596554112f1c5e4de4a7c706b82e0851ed86d5504",
  "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32686,
- "tokens_in": 8057,
- "tokens_out": 1916,
- "cost_usd": 0.0176,
+ "bytes_sent": 32738,
+ "tokens_in": 8066,
+ "tokens_out": 1971,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 8057,
-  "completion_tokens": 1916,
-  "total_tokens": 9973,
+  "prompt_tokens": 8066,
+  "completion_tokens": 1971,
+  "total_tokens": 10037,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1481,
+   "reasoning_tokens": 1624,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes what the number three counts, makes the chart’s reported decline more specific than the English does, and replaces the original title in the recommended citation.",
+ "verdict": "Only after the fixes below. The main issues are a narrowed use case and wording that could mislead readers about how the image is captured or what the Markdown example shows.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 8,
-   "problem": "“In drei Schritten” means “in three steps.” The English counts three taps, not three steps that could each involve several actions.",
-   "fix": "<b>Probieren Sie es jetzt aus – mit drei Fingertipps.</b>"
+   "severity": "major",
+   "segment": 5,
+   "problem": "„eine Vorlesung“ narrows “lecture” to an academic lecture; the English also covers lectures outside a university setting.",
+   "fix": "Replace „eine Vorlesung“ with „einen Vortrag“."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“Seltener werden” interprets “falling” as a decline in how often bitcoin-round amounts occur. The English reports a decline without specifying the measure in this sentence.",
-   "fix": "Ihr Hauptdiagramm zeigt einen Rückgang bei Beträgen, die in Bitcoin ausgedrückt rund sind, doch „kein Ergebnis hier zeigt, dass Waren oder Dienstleistungen in Dollar oder in Bitcoin bepreist werden.“"
+   "severity": "major",
+   "segment": 17,
+   "problem": "„von einer Webseite ausgeschnitten“ can be read as cutting the image itself. “Cropped from a web page” refers to capturing the chart as part of a page excerpt, not trimming the chart.",
+   "fix": "Replace „von einer Webseite ausgeschnitten“ with „als Ausschnitt einer Webseite übernommen“."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 48,
-   "problem": "The recommended citation replaces the original title with “Unsere Diagramme auf Ihrer Website oder in Ihren Folien verwenden.” The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "The Economic Node (2026). Put our charts on your website or in your slides [Unsere Diagramme auf Ihrer Website oder in Ihren Folien verwenden]. Leitfaden. https://theeconomicnode.com/methods/notes/embedding-our-charts/"
+   "segment": 24,
+   "problem": "„Sein erster Block“ can be read as the first block of the Python script itself. The example is the first Markdown block the script outputs.",
+   "fix": "Der erste ausgegebene Markdown-Block, bei „…“ gekürzt:"
   }
  ],
  "could_not_verify": [
-  "Which measure of bitcoin-round amounts declines in the chart referenced in segment 33; the chart and its data are not included.",
-  "Whether the live German interface uses the English control labels shown in segments 8 and 10–14."
+  "Segment 33: The supplied English does not specify which quantity falls in “bitcoin-round amounts falling.” The German likewise leaves that unspecified."
  ],
  "responses": {}
 }

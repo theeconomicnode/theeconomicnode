@@ -1,73 +1,59 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "tr",
- "translation_sha256": "e0a8f2972e56aeefdbe545ea2f722dfd78036195b0fbb18b50cd6997908f23f9",
+ "translation_sha256": "cb76054aa093eaebcb59f7d257637a7973e830b71f87022523f3d9559078512d",
  "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32627,
- "tokens_in": 8274,
- "tokens_out": 3486,
- "cost_usd": 0.0257,
+ "bytes_sent": 32700,
+ "tokens_in": 8287,
+ "tokens_out": 3029,
+ "cost_usd": 0.0234,
  "usage": {
-  "prompt_tokens": 8274,
-  "completion_tokens": 3486,
-  "total_tokens": 11760,
+  "prompt_tokens": 8287,
+  "completion_tokens": 3029,
+  "total_tokens": 11316,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2771,
+   "reasoning_tokens": 2559,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Turkish text should distinguish clipping a chart from a web page from cropping the chart itself, make clear how a linked image is loaded, describe the observed decline without adding a claim about its progression, and retain the English title in the citation.",
+ "verdict": "Only after the fixes below. The translation should make clear where the attribution appears, distinguish linking to an image from copying the image itself, and avoid implying that the chart shows a decline in the size of bitcoin-round amounts.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Bir web sayfasından kırpılsa” can be read as saying that the credit survives cropping the image itself. The English refers to clipping the chart out of a web page, not trimming the chart or its credit band.",
-   "fix": "Kaynak belirtimi, görselin yanındaki ayrı bir açıklama değil, görselin parçasıdır. Bu nedenle görsel kopyalandığında, bir web sayfasından kırpılarak alındığında, bir belgeye yapıştırıldığında veya ekran görüntüsü alındığında kaynak belirtimi korunur."
+   "segment": 27,
+   "problem": "“altında üç kaynak satırının tamamı bulunan … bir görsel” can put the three attribution lines below the image rather than inside it at the bottom.",
+   "fix": "Bu, o çalışmanın ana grafiğini gösteren 1.200 × 1.376 piksellik bir görsel verir. Üç kaynak satırının tamamı görselin en alt kısmında yer alır; görsel altı inç genişliğinde basıldığında bu satırlar yaklaşık normal gövde metni boyutunda olur."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 30,
-   "problem": "“Bağlamak” does not clearly mean using a web link. The heading contrasts linking to the hosted image with copying the image.",
-   "fix": "Görselin bağlantısını kullanmak veya görseli kopyalamak"
+   "problem": "“Görselin bağlantısını kullanmak veya kopyalamak” reads as using or copying the link. The English contrasts linking to the image with making a copy of the image itself.",
+   "fix": "Görseli bağlantıyla kullanmak veya kopyasını almak"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 31,
-   "problem": "“Adresiyle bağlanan bir görsel” obscures the distinction between displaying an image from its URL and merely providing a clickable link to it. The point is that the displayed image is loaded from the publisher’s site.",
-   "fix": "Görseli kendi sayfanıza adresini kullanarak eklerseniz, görsel bizim sitemizden yüklenir ve yayımladığımız hâliyle görünür."
-  },
-  {
-   "id": "F4",
    "severity": "critical",
    "segment": 33,
-   "problem": "“Giderek daha az rastlandığını” adds the idea of a progressive decline. “Falling” states the direction of change without specifying how the decline unfolded.",
-   "fix": "Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarların daha az görüldüğünü gösterir, ancak \"buradaki hiçbir sonuç, mal veya hizmetlerin dolar ya da bitcoin cinsinden fiyatlandığını göstermez.\""
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 48,
-   "problem": "The citation replaces “Put our charts on your website or in your slides” with a Turkish title. For citations to the publisher’s own pages, the glossary requires the English title followed by the Turkish translation in square brackets.",
-   "fix": "The Economic Node (2026). Put our charts on your website or in your slides [Grafiklerimizi web sitenizde veya sunumlarınızda kullanın]. Rehber. https://theeconomicnode.com/methods/notes/embedding-our-charts/"
+   "problem": "“bitcoin cinsinden yuvarlak tutarlarda düşüş” naturally reads as a decline in the size of the amounts. The finding concerns a decline in the occurrence of outputs with bitcoin-round amounts, not in the amounts themselves.",
+   "fix": "Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarlı çıktılarda azalma olduğunu gösterir"
   }
  ],
  "could_not_verify": [
-  "The chart and its data were not supplied, so the exact measure behind “bitcoin-round amounts falling” could not be verified."
+  "Segment 33 does not specify whether the decline is measured as a count or a share of outputs, and the chart is not included in the supplied material. The proposed wording does not choose between them."
  ],
  "responses": {}
 }
