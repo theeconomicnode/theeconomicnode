@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "9f92710e3bf24bec1d7868a70941e3d4a576f39d004e55cf75ce0eb5e08ba269",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.047,
+ "usage": {
+  "prompt_tokens": 22450,
+  "completion_tokens": 4901,
+  "total_tokens": 27351,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3961,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Do not publish yet. The opening broadens the measured population and misstates the quiet-day definition; the first chart’s address comparisons also need their transaction scope.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Among confirmed Bitcoin transactions” presents the 2.3-times result as applying to all confirmed transactions. The study excludes transactions identified by an approximate inscription rule, mining-reward transactions and the discovery sample. Part 2 gives exclusions, but the opening makes the broader claim on its own.",
+   "fix": "Identify the measured population in part 1: confirmed transactions excluding mining-reward transactions, transactions identified by an approximate rule as recording data, and the 1-in-100 discovery sample."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Quiet: typical fee rate low against the previous month” implies the rate was below the previous month’s average. Quiet days also include rates above that average, up to less than 1.5 times it.",
+   "fix": "Define quiet as less than 1.5 times the average of the previous 30 daily typical rates, and spike as at least 3 times that average."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Older vs newer address type” gives both the 1.99 and 0.87 ratios without saying they cover transactions spending one coin and creating one or two outputs. The address-type result differs by transaction shape; for transactions combining several coins into one, the direction reverses. Part 3 qualifies the quiet-day result but not the rising-day figure.",
+   "fix": "Add the one-coin-in, one-or-two-out scope to the first chart’s caption and alt text."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The rising-day point estimate, “0.87 times (0.68 to 1.16),” is presented without explaining that its range includes no difference. Readers may take the point estimate as an established difference.",
+   "fix": "Add: “On rising-fee days the data cannot tell them apart.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“The oldest address kind” is broader than the source’s “oldest common kind.” The source does not establish that it is the oldest address kind of all.",
+   "fix": "Use “the oldest common kind of address.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, parts 1 and 3",
+   "problem": "The X version includes image alt text for two charts, although the house rule makes X posts text only.",
+   "fix": "Remove the chart attachments and their alt text from X."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the comparisons but does not explain their economic interest or what the chain cannot tell about a high fee.",
+   "fix": "Add: “Fees are often set by software. The chain does not record why a fee was chosen.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached charts visibly retain their source, units, date range and meaningful caption; only their alt text is supplied."
+ ],
+ "responses": {}
+}
