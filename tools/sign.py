@@ -112,8 +112,11 @@ def rotate(keyfile, root):
     vp = os.path.join(root, 'content', 'verify.html')
     if os.path.exists(vp):
         t = open(vp, encoding='utf-8').read()
-        n = re.sub(r'SHA256:[A-Za-z0-9+/]{43}', fp, t)
-        open(vp, 'w', encoding='utf-8').write(n)
+        # Only the current fingerprint changes: dated rotation notes on the page keep naming the keys they retired.
+        if old_fp and old_fp in t:
+            open(vp, 'w', encoding='utf-8').write(t.replace(old_fp, fp))
+        else:
+            print(f'sign.py: {vp} does not show the old fingerprint; put {fp} on it by hand', file=sys.stderr)
     return old_fp, fp
 
 

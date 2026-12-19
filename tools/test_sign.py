@@ -61,7 +61,7 @@ class SignTest(unittest.TestCase):
         root = os.path.join(self.tmp, 'root'); os.makedirs(os.path.join(root, 'static')); os.makedirs(os.path.join(root, 'content'))
         shutil.copy(sign.ALLOWED, os.path.join(root, 'static', 'allowed_signers'))
         _, _, old_fp = sign.public_line(self.key)
-        open(os.path.join(root, 'content', 'verify.html'), 'w').write(f'<code>{old_fp}</code>')
+        open(os.path.join(root, 'content', 'verify.html'), 'w').write(f'<code>{old_fp}</code><p>Retired SHA256:{"A" * 43}</p>')
         new = os.path.join(self.tmp, 'new')
         from contextlib import redirect_stdout
         import io
@@ -69,7 +69,9 @@ class SignTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()): sign.main()
         self.assertEqual(sign.rotate(new, root), (old_fp, sign.public_line(new)[2]))
         self.assertIsNone(sign.rotate(new, root))  # already published
-        self.assertNotIn(old_fp, open(os.path.join(root, 'content', 'verify.html')).read())
+        page = open(os.path.join(root, 'content', 'verify.html')).read()
+        self.assertNotIn(old_fp, page)
+        self.assertIn('SHA256:' + 'A' * 43, page)  # an older note keeps its fingerprint
         self.assertIn(sign.public_line(new)[2], open(os.path.join(root, 'content', 'verify.html')).read())
         retired = open(os.path.join(root, 'static', 'retired_signers')).read()
         self.assertIn(old_fp, retired)

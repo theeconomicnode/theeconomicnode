@@ -87,18 +87,22 @@ jobs:
       - name: Sign
         env:
           STUDIES: ${{ inputs.rotate && 'all' || inputs.studies }}
+          ROTATE: ${{ inputs.rotate }}
         run: |
+          # The published key to check against: the rotation branch's new one, otherwise main's (a branch opened before
+          # a rotation still lists the old key; merge main into it before its release check).
+          if [ "$ROTATE" = "true" ]; then allowed="$RUNNER_TEMP/t/static/allowed_signers"; else allowed="$GITHUB_WORKSPACE/static/allowed_signers"; fi
           cd "$RUNNER_TEMP/t"
           if [ "$STUDIES" = all ]; then
-            list=$(for d in studies/*/; do [ -f "$d/SHA256SUMS" ] && basename "$d"; done)
+            list=$(for d in studies/*/; do if [ -f "$d/SHA256SUMS" ]; then basename "$d"; fi; done)
           else
             list="$STUDIES"
           fi
           [ -n "$list" ] || { echo "::error::no study to sign"; exit 1; }
           for s in $list; do
             [ -f "studies/$s/study.json" ] || { echo "::error::no study at studies/$s on this branch"; exit 1; }
-            python3 "$GITHUB_WORKSPACE/tools/sign.py" sign "studies/$s" --key "$RUNNER_TEMP/k" --allowed static/allowed_signers
-            python3 "$GITHUB_WORKSPACE/tools/sign.py" verify "studies/$s" --allowed static/allowed_signers
+            python3 "$GITHUB_WORKSPACE/tools/sign.py" sign "studies/$s" --key "$RUNNER_TEMP/k" --allowed "$allowed"
+            python3 "$GITHUB_WORKSPACE/tools/sign.py" verify "studies/$s" --allowed "$allowed"
           done
       - name: Forget the key
         if: always()
@@ -111,7 +115,7 @@ jobs:
           cd "$RUNNER_TEMP/t"
           git add -A studies static content
           if git diff --cached --quiet; then echo "Already signed: nothing to commit."; exit 0; fi
-          if [ "$ROTATE" = "true" ]; then msg="Rotate the release signing key and sign every study again"; else msg="Sign study packages (sign-release run ${{ github.run_id }})"; fi
+          if [ "$ROTATE" = "true" ]; then msg="Rotate the release signing key and sign every study again"; else msg="Sign study packages (sign-release run ${{ github.run_id }}, dispatched by ${{ github.actor }})"; fi
           git commit -q -m "$msg"
           for i in 1 2 3 4; do git push -q origin "HEAD:$TARGET" && break; sleep $((i * 5)); [ $i -lt 4 ] || exit 1; done
           if [ "$ROTATE" = "true" ]; then
