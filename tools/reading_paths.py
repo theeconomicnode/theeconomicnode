@@ -222,7 +222,9 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
 SCRIPT = r'''<script>(function(){var R=document.querySelector('.rp');if(!R)return;
 var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(R.querySelectorAll('.chips button')),
 paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
-F.hidden=false;if(paths.length>8)R.querySelector('.qs').hidden=true;
+function clr(i){var w=document.createElement('span');w.className='sbox';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='sclear';b.setAttribute('aria-label','Clear search');b.textContent='\u00d7';b.hidden=!i.value;w.appendChild(b);
+ i.addEventListener('input',function(){b.hidden=!i.value});b.addEventListener('click',function(){i.value='';b.hidden=true;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()})}
+F.hidden=false;clr(q);if(paths.length>8)R.querySelector('.qs').hidden=true;
 paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
  li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
  b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');
@@ -236,7 +238,7 @@ function run(){var t=q.value.trim().toLowerCase(),n=0;
  groups.forEach(function(s){var ps=paths.filter(function(p){return p.closest('.pgroup')===s}),shown=0,lim=(t||g!==''||open[s.dataset.g])?1e9:P,m=0;
   ps.forEach(function(p){var ok=hit(p);if(ok)m++;p.hidden=!ok||shown>=lim;if(ok&&shown<lim)shown++});
   s.hidden=m===0;n+=m;var b=s.querySelector('.more-p');b.hidden=m<=shown;b.textContent='Show all '+m+' paths'});
- R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
+ var sc=R.querySelector('.sclear');if(sc)sc.hidden=!q.value;R.querySelector('#rp-count').textContent=n+(n==1?' reading path':' reading paths');R.querySelector('#rp-empty').classList.toggle('none',n>0)}
 q.addEventListener('input',run);q.addEventListener('search',run);q.addEventListener('change',run);chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;run()})});
 function reveal(){var h=decodeURIComponent(location.hash.slice(1)),p=h&&document.getElementById(h);
  if(p&&p.classList.contains('path')&&p.hidden){q.value='';g='';open[p.closest('.pgroup').dataset.g]=1;run();p.scrollIntoView()}}

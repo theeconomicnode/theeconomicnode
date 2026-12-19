@@ -14,8 +14,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
-   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">12 de dezembro de 2026</span>"
+   "en": "<span class=\"badge b-guide\">Guide</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-guide\">Guia</span> <span class=\"muted\">12 de dezembro de 2026</span>"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "Quer ver você mesmo os números por trás de um estudo, ou usar os dados para investigar uma pergunta sua? Todo estudo que publicamos vem com os dados que o sustentam, de uso gratuito para qualquer finalidade. Esta nota mostra como carregá-los, como reconstruir um achado publicado em poucas linhas e como ir além, usando como exemplo o nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]. Todas as ferramentas mostradas são gratuitas e de código aberto (Python, DuckDB e R), e cada exemplo foi executado sobre o arquivo publicado."
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "Quer ver você mesmo os números por trás de um estudo, ou testar uma pergunta sua? Cada estudo que publicamos vem com os dados em que se baseia, de uso livre para qualquer finalidade e sem cadastro. Esta nota mostra como carregá-los, como reconstruir um achado publicado em poucas linhas e como ir além, usando como exemplo o nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]. Todas as ferramentas mostradas são gratuitas e de código aberto (Python, DuckDB e R), e cada exemplo foi executado no arquivo publicado."
   },
   {
    "kind": "attr",
@@ -34,8 +34,33 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Nota metodológica: um guia para reutilizar nossa pesquisa, não um achado empírico.</b> Mostra como usar o que publicamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Guia: como usar nossa pesquisa, não um achado empírico.</b> Mostra como usar o que publicamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href=\"/methods/notes/asking-an-ai-about-a-study/\">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.",
+   "tr": "<b>Você não precisa ser pesquisador.</b> As seções de código mais abaixo são para quem quer trabalhar diretamente com os números. Se você só quer saber o que um estudo encontrou, leia o estudo ou <a href=\"/methods/notes/asking-an-ai-about-a-study/\">peça a um assistente de IA que o explique</a>. Para ver como é explorar os dados, experimente isto sem código. Abra <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> em qualquer planilha (Excel, Google Sheets ou LibreOffice). Cada linha é um dia."
+  },
+  {
+   "kind": "text",
+   "en": "Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.",
+   "tr": "Mantenha apenas as linhas em que <code>shape</code> seja <code>simple</code>, <code>size</code> seja <code>small</code> e <code>day</code> comece com 2025."
+  },
+  {
+   "kind": "text",
+   "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
+   "tr": "Some as colunas <code>n</code>, <code>usd_near</code> e <code>usd_bg</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
+   "tr": "Calcule (<code>usd_near</code> menos metade de <code>usd_bg</code>) dividido por <code>n</code>. Você deve obter 3,9%: a parcela dessas saídas que eram redondas em dólares, depois de corrigir pelo acaso, que é o número do estudo."
+  },
+  {
+   "kind": "text",
+   "en": "Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI guide</a> shows how to have a study's data explained in conversation.",
+   "tr": "Se sente à vontade com um pouco de código, ou prefere pedir a uma IA que faça isso por você? As seções abaixo cobrem Python, DuckDB e R, e o <a href=\"/methods/notes/asking-an-ai-about-a-study/\">guia de IA</a> mostra como pedir, em uma conversa, que os dados de um estudo sejam explicados."
   },
   {
    "kind": "text",
@@ -109,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "O achado F1 do estudo diz: \"Entre as saídas pequenas (abaixo de 100 dólares) em transações simples em 2025, 3,9% tinham valores redondos em dólares (descontado o efeito do acaso) e 2,0% eram múltiplos de 10.000 sats.\" O achado N1 acrescenta que 5,6% eram múltiplos de 1.000 sats. Cada um dos exemplos abaixo reproduz os três números."
+   "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "O primeiro achado do estudo diz: \"Entre as saídas pequenas (abaixo de 100 dólares) em transações simples em 2025, 3,9% tinham valores redondos em dólares (descontado o efeito do acaso) e 2,0% eram múltiplos de 10.000 sats.\" Outro achado acrescenta que 5,6% eram múltiplos de 1.000 sats. Cada um dos exemplos abaixo reproduz os três números."
   },
   {
    "kind": "text",
@@ -169,8 +194,8 @@
   },
   {
    "kind": "text",
-   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Quando o número publicado bater, mude uma coisa de cada vez. Troque <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obter uma série anual. Mude <code>size</code> para <code>large</code> para ver o padrão oposto nas saídas grandes (achado F4). Mude <code>shape</code> para <code>batch</code> para ver como as transações em lote diferem (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [quando uma transação não é um pagamento] explica por que isso importa)."
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "Quando o número publicado bater, mude uma coisa de cada vez. Troque <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obter uma série anual. Mude <code>size</code> para <code>large</code> para ver o padrão oposto nas saídas grandes (veja o achado sobre as saídas grandes). Mude <code>shape</code> para <code>batch</code> para ver como as transações em lote diferem (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [quando uma transação não é um pagamento] explica por que isso importa)."
   },
   {
    "kind": "text",
@@ -209,8 +234,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
-   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Guia para reutilizar nossa pesquisa, não um achado empírico"
+   "en": "<span class=\"badge b-guide\">Guide</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-guide\">Guia</span> Guia para reutilizar nossa pesquisa, não um achado empírico"
   },
   {
    "kind": "text",
@@ -259,8 +284,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Explore você mesmo os nossos dados, com ferramentas gratuitas]. Nota metodológica. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Explore você mesmo os nossos dados, com ferramentas gratuitas]. Guia. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }
