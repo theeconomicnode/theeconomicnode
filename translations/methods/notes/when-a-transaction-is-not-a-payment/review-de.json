@@ -1,0 +1,55 @@
+{
+ "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "lang": "de",
+ "translation_sha256": "0dda4c5354abc3214bf513fe0a1ad02629506f0e049f75fde0621e911cad4749",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35490,
+ "tokens_in": 8517,
+ "tokens_out": 3248,
+ "cost_usd": 0.0248,
+ "usage": {
+  "prompt_tokens": 8517,
+  "completion_tokens": 3248,
+  "total_tokens": 11765,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2922,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description should specify that it covers how the studies handle these patterns, and the note should preserve the stated cost in precision without recasting it as difficulty interpreting the measure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "„unser Umgang damit“ leaves out „our studies“ and can read as referring to the project's handling of these patterns in general rather than their treatment in the studies.",
+   "fix": "Replace „wie sie Bitcoin-Messgrößen verzerren und unser Umgang damit“ with „wie sie Bitcoin-Messgrößen verzerren und wie unsere Studien damit umgehen“."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "„schränkt die Präzision ein, mit der sich die Messgröße deuten lässt“ recasts the loss of precision as a problem interpreting the measure. The English states the trade-off without that qualification, then explains that the share describes outputs rather than intended payment amounts.",
+   "fix": "Diese Entscheidung geht zulasten der Präzision."
+  }
+ ],
+ "could_not_verify": [
+  "The annual table rows and the Python script body were not supplied, so their correspondence between the English and German pages could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: description is at the length limit; 'unser Umgang damit' is faithful enough; round 3.",
+  "F2": "rejected: the translation keeps the stated trade-off (precision lost) and the following sentence says the share describes outputs; no factual or number error, so not critical; round 3."
+ }
+}

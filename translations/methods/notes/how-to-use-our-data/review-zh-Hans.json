@@ -1,0 +1,47 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "zh-Hans",
+ "translation_sha256": "765f6a99d14fc6f0d4ca02245b0c15031c5f1073cd7889d73b78227414906573",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32552,
+ "tokens_in": 8318,
+ "tokens_out": 1379,
+ "cost_usd": 0.0152,
+ "usage": {
+  "prompt_tokens": 8318,
+  "completion_tokens": 1379,
+  "total_tokens": 9697,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1158,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation of F1 makes the 3.9% figure sound like a share of outputs with exactly round dollar amounts, rather than a chance-adjusted share of outputs near round dollar amounts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“有3.9%按美元计为整额（扣除偶然因素后）” reads as exact dollar roundness. The English uses “round in dollars (net of chance)” for the near-round measure defined in segment 19.",
+   "fix": "按美元计，金额接近整额的输出在扣除偶然因素后的净份额为3.9%"
+  }
+ ],
+ "could_not_verify": [
+  "The runnable code examples are not included in the supplied segments, so their preservation could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: 按美元计为整额 is the site-wide glossary term for 'round in dollars'; segment 19 defines the (net of chance) measure and the sentence keeps 扣除偶然因素后; replacing the term would break consistency with the other pages and the round-3 text is not re-reviewable."
+ }
+}

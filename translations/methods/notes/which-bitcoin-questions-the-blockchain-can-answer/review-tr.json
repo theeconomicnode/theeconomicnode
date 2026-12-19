@@ -1,0 +1,87 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "tr",
+ "translation_sha256": "c40c0a8cb23377df791a3979a7ec5b65aac3797a5728677e69d3b34af530ccee",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41589,
+ "tokens_in": 10316,
+ "tokens_out": 6274,
+ "cost_usd": 0.0417,
+ "usage": {
+  "prompt_tokens": 10316,
+  "completion_tokens": 6274,
+  "total_tokens": 16590,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5317,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve when the framework is used, identify which studies performed the analyses, and state the measurement and evidence limits as precisely as the English does.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Neyi yanıtlayıp yanıtlayamadığının” reads like a question of whether the record can answer something, rather than a map of which questions it can and cannot answer. “Çalışma öncesi” also loses the specific timing: before the study is designed.",
+   "fix": "Bitcoin'in herkese açık kaydının hangi soruları yanıtlayabildiğini ve hangilerini yanıtlayamadığını dört kategoride gösteren bir çerçeve. Bu çerçeveyi bir çalışmayı tasarlamadan önce nasıl kullandığımızı ve sizin de herhangi bir zincir üstü iddiaya nasıl uygulayabileceğinizi açıklıyoruz."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Bu çalışma %1'lik bir örneklemle keşif yaptı” can attribute the sampling and chain reconstruction to the current methods note. “That study” refers back to the study on how often small coins are spent.",
+   "fix": "Daha önce anılan çalışma %1'lik bir örneklem üzerinde keşif yaptı"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Bu çalışma” at the start of this section can make the methods note sound like the study that valued the outputs and ran the calm-day check. “That study” refers to the pricing study cited in the preceding section.",
+   "fix": "Bir önceki bölümde son anılan çalışma, tutarların dolar cinsinden yuvarlak olup olmadığını sorar"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Ayrılabilir hale gelebilir” does not carry forward “tam olarak.” The English says finer-grained prices could fully separate missed detection from differences in activity, not merely make some separation possible.",
+   "fix": "Günlük fiyatlarla bu iki etki tam olarak birbirinden ayrılamaz; saatlik ya da her blok için ayrı fiyatlar, bu etkileri tam olarak ayırmayı sağlayabilir."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "In “Diğerlerinden yalnızca verinin nasıl üretildiğine bakılarak şüphelenilir,” “yalnızca” limits the basis for the suspicion rather than the status of the limit. “Diğerlerinden ... şüphelenilir” can also mean that the limits are doubted, whereas the English says their existence is suspected but not demonstrated.",
+   "fix": "Diğer sınırların varlığı gösterilmiş değildir; verinin nasıl üretildiği, yalnızca böyle sınırlar olabileceğini düşündürür. Bir sınırın olası görülmesi, soruyu bir kenara bırakmak için değil, ölçüte güvenmeden önce sınama yapmak için bir nedendir. Karşılaştığımız her sınırı, türü ve kanıt durumu (varlığı gösterilmiş veya yalnızca olası görülmüş) ile birlikte sürekli güncellediğimiz bir iç kayda işleriz. Her yeni çalışmayı tasarlamadan önce bu kaydı okuruz."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Fiyatın o anda ne kadar iyi bilindiğine” places “o anda” with the act of knowing. This can make the limitation sound like a question of what was known at the time, rather than how precisely the price for that moment can be established.",
+   "fix": "tespit, o andaki fiyatın ne kadar kesin bilindiğine bağlıdır (dördüncü tür)."
+  }
+ ],
+ "could_not_verify": [
+  "Whether “Neyi göstermiyor” in segment 30 matches the heading used on the Turkish study pages; those pages were not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, title/description are fixed by the tr limits; 'çalışma öncesi' is the closest fit within them.",
+  "F2": "rejected: round 3, 'Bu çalışma' directly follows the sentence introducing the small-coins study, so the reference is clear in context.",
+  "F3": "rejected: round 3, same as F2: 'Bu çalışma' continues the pricing-study paragraph; no change.",
+  "F4": "rejected: round 3, 'ayrılabilir hale gelebilir' keeps the conditional ('could'); the linked study states the limit. Not a clear number/meaning error.",
+  "F5": "rejected: round 3, the Turkish keeps that some limits are only suspected from how the data is made; 'yalnızca' attaches to the basis of suspicion as in the English.",
+  "F6": "rejected: round 3, 'o anda' is natural Turkish for 'at that moment' and the sentence is about price precision for that moment; no meaning change."
+ }
+}

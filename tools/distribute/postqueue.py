@@ -4,7 +4,7 @@ postqueue.py: loads and checks the distribution post queue (distribution/queue/<
 Standard library only, so the pull-request check needs no installs. See distribution/queue/README.md for the format
 and distribution/PLAYBOOK.md for the rules these checks enforce.
 """
-import datetime as dt, json, os, re, struct, tomllib, unicodedata
+import datetime as dt, json, os, re, struct, sys, tomllib, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
@@ -41,6 +41,16 @@ RELEASE_WINDOW_UTC = (13, 16)
 # Launches the founder moved outside the usual rules by name (post id -> reason). Exempt from the release window and the
 # one-slot-post-a-day rule only; everything else still applies.
 FOUNDER_EXCEPTIONS = {
+    '2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-20-does-anyone-price-in-bitcoin-thread-plain':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts':
+        'founder, Dec 18 2026 20:02Z: rewritten queue starts Dec 18 at 4 PM New York, then one post every day, release days included',
     '2026-12-12-bitcoins-big-coins-move-its-small-coins-sit-thread':
         'founder, Dec 12 2026 20:33Z: release #9 today at 4 PM New York, posts aligned with the page going live',
     '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
@@ -105,6 +115,12 @@ CAUTION = [
     (r'(?<![!=])!(?![=\[(])', 'no exclamation marks (VOICE.md)'),
     (r'\bdebunk(?:s|ed|ing)?\b', 'we describe what the evidence shows; we do not debunk (VOICE.md)'),
 ]
+try:   # the evidence-boundary list (distribution/EVIDENCE-WORDS.md, founder, December 18, 2026), shared with build.py --check
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    from evidence_words import RULES as _EVIDENCE_RULES
+    CAUTION += [(p, f'evidence boundary (EVIDENCE-WORDS.md): say {w}') for p, w in _EVIDENCE_RULES]
+except ImportError:
+    pass
 ADDRESS_RE = re.compile(r'\b(?:bc1|tb1)[02-9ac-hj-np-z]{8,87}\b|\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b', re.I)
 HEX64_RE = re.compile(r'\b[0-9a-fA-F]{64}\b')
 IPV4_RE = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}\b')
