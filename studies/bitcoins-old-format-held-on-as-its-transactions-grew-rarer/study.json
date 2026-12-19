@@ -1,0 +1,360 @@
+{
+ "id": "F23",
+ "slug": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
+ "kind": "study",
+ "title": "Bitcoin's old format held on as its transactions grew rarer",
+ "version": "1.0",
+ "date": "2026-12-22",
+ "reader_question": "When a cheaper Bitcoin format arrived, did old-format transactions switch, or just become fewer?",
+ "question": "In Bitcoin's legacy single-key two-output transaction population, does the old change format persist (2019-20 and 2023-26), does the change format move distinguishably at the Bitcoin Core 0.20.0 default change, and does the identifiable population contract?",
+ "short_answer": "Pooled over 2019-20 and 2023-26, 94.7% of identified change in these transactions was old-format (94.5% to 94.9%); no distinct step at Core 0.20.0 (-0.15 points); identifiable transactions per week in 2023-25 were 0.13 of the 2019-20 rate.",
+ "finding_sentence": "Transactions paying from Bitcoin's original kind of address almost always sent their leftover change back to that same kind, 19 times in 20, but such transactions became eight times rarer.",
+ "does_not_show": "It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept.",
+ "why_it_matters": "An old standard can show up far less often even while it remains the norm in the transactions that still use it. An ordinary adoption chart cannot show that difference. It cannot tell whether existing activity changed format or the mix of activity shifted. Here the two come apart. Among the transactions that still paid from old-style addresses, the old change format stayed the norm, and a major wallet default change brought no detectable short-run step. Meanwhile the number of such transactions per week fell by about seven-eighths. That pattern fits an old format fading through fewer transactions using it rather than through switching inside them. No wallet is followed over time. So the study cannot measure how much of the decline came from each route, or who sat behind it.",
+ "for_you": "If your wallet still gives you addresses starting with 1, it uses the old format. Coins in that format take more room in a block when spent, so at a given fee rate they cost more to move. This study does not estimate anyone's fees or say which wallet to use. It shows that, on the chain, the transactions still paying from the old format kept making old-format change, while there were far fewer of them.",
+ "discovery": {
+  "number": "0.13",
+  "sentence": "In 2019 to 2020 we identified about 69,400 such transactions a week. In 2023 to 2025 it was about 8,800, about an eighth as many. That is well past the quarter we had set in advance as a large fall."
+ },
+ "surprise": {
+  "text": "When Bitcoin Core, the reference wallet, switched its default in 2020, these transactions showed no detectable jump, although an early look at 2018 had suggested a jump after a similar release. The 2020 test did not repeat it.",
+  "chart": "weekly.svg"
+ },
+ "counterargument": "The old format may have lasted in a few machines rather than among many people. The transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated. Then the persistence would describe a handful of back-office systems, not a broad population. The shrinking would reflect those systems retiring. Nothing in this study counts operators, so it cannot rule this out.",
+ "finding_type": "confirmed",
+ "outcome": "H1 supported; H2 contradicted; H3 supported; H4 not episodic (reported)",
+ "unit": "two-output transactions spending only legacy single-key inputs, with change identified by a round-amount rule",
+ "population": "Non-coinbase transactions outside the 1-in-100 discovery sample in three ISO-week windows (2016-W01 to 2017-W39, 2019-W02 to 2020-W52, 2023-W01 to 2026-W48)",
+ "period": "2016-01 to 2026-11",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   391300,
+   978450
+  ],
+  "test_code_sha256": "872b19b2f1297d9847223d4a6ec65506346566a94e54aa09a2baeb18659737b6",
+  "scan_code_sha256": "fc3cc19ff1b62cd26e4ea2cb85263e6c880156d7157d07057d0d04394278f61d",
+  "results_sha256": "327c4942e72e853ccde88867a68d64014aba20f956ff7a7efc00da3a6cf5cafa",
+  "run_utc": "2026-12-16T09:05Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "2d090aa8d1b8e6ef07b9134d3e1c8882770109a55c9aa015d40cd4c6f4a1aad4",
+  "manifest": "protocol/MANIFEST-PF23.txt",
+  "manifest_sha256": "fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8",
+  "attested_block": 980300
+ },
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-16",
+   "brief_sha256": null,
+   "cost_usd": 0.1703,
+   "file": "reviews/outside-methods-openai-2026-12-16.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-16",
+   "brief_sha256": null,
+   "cost_usd": 0.0688,
+   "file": "reviews/outside-editorial-openai-2026-12-16.md"
+  }
+ ],
+ "limitations": [
+  "Formats, not people: no claim about habit, inertia, custody or inattention.",
+  "Entity-blind: cannot say whether the shrinking population switched wallets, left the chain or moved to custodians.",
+  "Change identified only when exactly one output is a round amount (about a quarter of such transactions in 2016-17, a tenth to a twentieth from 2019).",
+  "H2 tests one release week; a release is not adoption, and a gradual uptake would not show as a step.",
+  "Repeated cross-sections: no wallet is followed, so the study cannot split the decline between switching and fewer transactions.",
+  "The 0.19.0 secondary comparison and its placebo exclusion use 2019-W48; the release fell in 2019-W47 (disclosed, not rerun).",
+  "The run output's composition and concentration descriptives were aggregated by calendar year and month and include scan margins outside the windows; they are not used on the page.",
+  "The fee comparison is a counterfactual under an assumed construction (a fixed 79 vB per input), a share of aggregate fees, never money lost; 2016 and most of 2017 compare with a format not yet available.",
+  "Held-out confirmation on the same chain and periods as the exploration, not an independent replication."
+ ],
+ "references": [
+  {
+   "citation": "Bitcoin Core 0.20.0 release notes (June 3, 2020)",
+   "url": "https://bitcoincore.org/en/releases/0.20.0/"
+  },
+  {
+   "citation": "Bitcoin Core 0.16.0 release notes (February 26, 2018)",
+   "url": "https://bitcoincore.org/en/releases/0.16.0/"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Pérez-Solà, Delgado-Segura, Herrera-Joancomartí and Navarro-Arribas (2018), Analysis of the SegWit adoption in Bitcoin (RECSI 2018)",
+   "status": "read",
+   "how": "full text, read December 16, 2026",
+   "url": "https://deic.uab.cat/~gnavarro/files/papers/2018.recsi.segwit.pdf",
+   "data": "BlockSci; blocks about 480,000 to 510,000 (August 2017 to February 2018)",
+   "period": "2017-2018",
+   "finding": "Nested SegWit reached up to about 11% of inputs and native SegWit under 0.5% of outputs in the first months, both rising.",
+   "comparison": "Measures early adoption of the new formats across all transactions; we measure how long the old change format persisted inside the legacy-input population over ten years, and that population's contraction.",
+   "note": "Different object and period; no overlap in result.",
+   "relation": "context"
+  },
+  {
+   "citation": "Möser and Narayanan (2022), Resurrecting Address Clustering in Bitcoin (Financial Cryptography and Data Security 2022; arXiv 2107.05749)",
+   "status": "read",
+   "how": "full text (arXiv version), read December 16, 2026",
+   "url": "https://arxiv.org/abs/2107.05749",
+   "data": "35.26 million two-output transactions with revealed change, to June 2021",
+   "period": "2009-2021",
+   "finding": "Change-identification heuristics are individually weak; the same-address-type heuristic has a true-positive rate of 0.24, the round-value heuristic is the strongest universal one (0.47); fingerprints shift from late 2017 as wallets adopt SegWit.",
+   "comparison": "Closest methodological neighbour: same-type change is a known, partial heuristic. We identify change type-blind with a round-value rule and measure how often old-format change stays old-format; we do not cluster addresses.",
+   "note": "Supports the round-value rule as a change identifier, not its coverage; coverage is a stated limitation.",
+   "relation": "method"
+  },
+  {
+   "citation": "Hofmann (Glassnode, 2022), Exchanges on the Road to SegWit Adoption: on Pioneers, Stragglers and Holdouts",
+   "status": "read",
+   "how": "full text, read December 16, 2026",
+   "url": "https://research.glassnode.com/segwit-adoption/",
+   "data": "Glassnode entity clustering; SegWit share of spent outputs by exchange",
+   "period": "2017-2022",
+   "finding": "Of 18 exchanges, 6 above 90% SegWit utilisation and 6 below 20%; large exchanges adopted late.",
+   "comparison": "Entity-level adoption among exchanges with proprietary clustering; we are population-level and entity-blind, so the two are complementary and we cannot say who persists.",
+   "note": "Consistent with persistence concentrated in back-office systems, which we cannot test.",
+   "relation": "context"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-16",
+  "where": [
+   "web search across academic indexes, working papers and research blogs (December 15, 2026, prior research check, stage A)",
+   "final literature check after the run (December 16, 2026); stage B was not recorded before the freeze"
+  ],
+  "terms": [
+   "SegWit adoption Bitcoin analysis",
+   "change address heuristic address type",
+   "legacy P2PKH usage decline native segwit change wallet default",
+   "script type adoption longitudinal Bitcoin"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Change identified by a 10,000-sat round amount instead of 100,000 (R10)",
+   "result": "holds",
+   "note": "Pooled 94.8% (94.5% to 95.0%)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Each year separately instead of pooled",
+   "result": "holds",
+   "note": "Every tested year at or above 89.1%, far above 80%."
+  },
+  {
+   "finding": "F2",
+   "alternative": "R10 change identification",
+   "result": "holds",
+   "note": "Event rise -0.27 points, contradicted."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Non-overlapping placebo subset instead of all overlapping placebo weeks",
+   "result": "holds",
+   "note": "83% of 6 non-overlapping placebos at or above the event."
+  },
+  {
+   "finding": "F2",
+   "alternative": "The earlier Bitcoin Core 0.19.0 release as the event",
+   "result": "holds",
+   "note": "Rise -0.01 points."
+  },
+  {
+   "finding": "F3",
+   "alternative": "All old-format two-output transactions instead of only those with identified change",
+   "result": "holds",
+   "note": "Weekly-rate ratio 0.13; any old-format input 0.15."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Change labels misclassified by the round-amount rule (wallet conventions, round change, fee subtraction, batching)",
+   "result": "not tested",
+   "note": "No validation of the rule by period and script type; the direction of any bias is unknown and the interval does not cover it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2019-20 and 2023-26 together (pooled), 94.7% of identified change in old-format two-output transactions was old-format (94.5% to 94.9%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF23 H1",
+    "note": "held-out confirmation (99 in 100 transactions not used in exploration)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "contradicted",
+   "text": "No distinct short-run step at the Bitcoin Core 0.20.0 default change: the non-legacy share changed -0.15 points; 34 of 46 overlapping placebo windows were at or above it.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF23 H2",
+    "note": "release-linked adaptation hypothesis contradicted"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Identifiable old-format transactions per week in 2023-25 were 0.126 of their 2019-20 weekly rate.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF23 H3",
+    "note": "population contraction; not proof of turnover or replacement"
+   }
+  }
+ ],
+ "keywords": [
+  "SegWit",
+  "address formats",
+  "change outputs",
+  "software defaults",
+  "technology adoption",
+  "conventions"
+ ],
+ "charts": [
+  {
+   "file": "annual.svg",
+   "figure": "chart-annual",
+   "caption": "About 9 in 10 or more identifiable change outputs in old-format transactions went to the old format in every tested year from 2019 to 2026.",
+   "alt": "Bitcoin old-format transactions: dot chart by year of the old-format share of identified change: 2016 99.8%; 2017 99.8%; 2019 95.6%; 2020 95.2%; 2023 92.8%; 2024 90.5%; 2025 91.3%; 2026 89.1%; 80% and 70% lines marked."
+  },
+  {
+   "file": "weekly.svg",
+   "figure": "chart-weekly",
+   "caption": "The weekly share of non-legacy change in 2019 and 2020 shows no distinct short-run step at the Bitcoin Core 0.20.0 release.",
+   "alt": "Weekly line of the non-legacy share of identified change, between about 3% and 7% in 2019 and 2020, with Bitcoin Core 0.19.0 and 0.20.0 marked; the 0.20.0 rise was -0.15 points."
+  },
+  {
+   "file": "population.svg",
+   "figure": "chart-population",
+   "caption": "The number of identifiable old-format transactions per week in 2023 to 2025 was about an eighth of its 2019 to 2020 level.",
+   "alt": "Bitcoin old-format transactions: columns of mean weekly identifiable old-format transactions by year: 2016 257k; 2017 314k; 2019 77k; 2020 62k; 2023 12k; 2024 7.6k; 2025 6.6k; 2026* 3.9k."
+  },
+  {
+   "file": "ratios.svg",
+   "figure": "chart-ratios",
+   "caption": "Per week, old-format two-output transactions in 2023 to 2025 were about an eighth of their 2019 to 2020 number, while two-output transactions spending native SegWit single-key inputs were about four times as many.",
+   "alt": "Bitcoin old-format transactions: dot plot, log scale, 2023 to 2025 weekly counts as a multiple of 2019 to 2020: Old format, change identified (tested) x0.13; Old format, all two-output x0.13; Any old-format input x0.15; Native SegWit, two-output x3.96."
+  }
+ ],
+ "key_chart": {
+  "file": "annual.svg",
+  "figure": "chart-annual",
+  "caption": "About 9 in 10 or more identifiable change outputs in old-format transactions went to the old format in every tested year from 2019 to 2026.",
+  "alt": "Bitcoin old-format transactions: dot chart by year of the old-format share of identified change: 2016 99.8%; 2017 99.8%; 2019 95.6%; 2020 95.2%; 2023 92.8%; 2024 90.5%; 2025 91.3%; 2026 89.1%; 80% and 70% lines marked."
+ },
+ "measures": [
+  "old-format-change-share",
+  "old-format-population-ratio"
+ ],
+ "open_questions": [
+  {
+   "id": "old-format-who-stays",
+   "text": "Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "PF23 is entity-blind; its first-input-script concentration descriptive is out of window scope and is not evidence about operators."
+   }
+  },
+  {
+   "id": "defaults-that-moved",
+   "text": "Did any software default change in Bitcoin ever move its users’ on-chain behaviour by a visible step, or do formats change only as the mix of activity shifts?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H2 contradicted: Core 0.20.0 event rise -0.15 points; the exploratory 2018 step at 0.16.0 did not generalise."
+   }
+  }
+ ],
+ "what_it_adds": "Earlier work measured how fast the SegWit formats spread across all transactions and among exchanges. Among the work we read, we found none that sets side by side the two things an old format's fading can involve: how often the transactions that still use it keep it, and how many such transactions there are. This study measures both over ten years, with its tests fixed in advance and checked on 99 in 100 transactions not used to design them; it does not split the decline between them.",
+ "changelog": [
+  {
+   "date": "2026-12-22",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "Did old Bitcoin addresses switch format, or just grow rarer?",
+ "search_description": "Old-style Bitcoin transactions kept making old-style change about 19 times in 20, while such transactions became an eighth as common per week.",
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "persistence of conventions",
+   "software defaults",
+   "technology adoption"
+  ],
+  "measurement": [
+   "format of inferred change outputs",
+   "weekly count of identifiable legacy-input transactions"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Bitcoin Core 0.20.0 release notes",
+   "text": [
+    "creates native segwit change outputs"
+   ],
+   "url": "https://bitcoincore.org/en/releases/0.20.0/"
+  },
+  {
+   "name": "Bitcoin Core 0.16.0 release notes",
+   "text": [
+    "0.16.0"
+   ],
+   "url": "https://bitcoincore.org/en/releases/0.16.0/"
+  },
+  {
+   "name": "Segregated Witness benefits (Bitcoin Core)",
+   "text": [
+    "Segregated Witness (SegWit)"
+   ],
+   "url": "https://bitcoincore.org/en/2016/01/26/segwit-benefits/"
+  },
+  {
+   "name": "Kraken",
+   "text": [
+    "Kraken"
+   ],
+   "url": "https://www.kraken.com/"
+  },
+  {
+   "name": "Pérez-Solà, Delgado-Segura, Herrera-Joancomartí and Navarro-Arribas (2018)",
+   "text": [
+    "Pérez-Solà and co-authors (2018)"
+   ],
+   "url": "https://deic.uab.cat/~gnavarro/files/papers/2018.recsi.segwit.pdf"
+  },
+  {
+   "name": "Möser and Narayanan (2022)",
+   "text": [
+    "Möser and Narayanan (2022)"
+   ],
+   "url": "https://arxiv.org/abs/2107.05749"
+  },
+  {
+   "name": "Glassnode (2022)",
+   "text": [
+    "Glassnode (2022)"
+   ],
+   "url": "https://research.glassnode.com/segwit-adoption/"
+  }
+ ]
+}

@@ -415,6 +415,53 @@
    "limitations": "Header timestamps can differ from true time by up to about two hours; network-wide average.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "old-format-change-share",
+   "name": "Old-format change share",
+   "unit": "percent",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-31",
+     "definition": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+     "sha256": "b89ae8883a15943f50ab810da6c0b3ac7b7d3af3f356351c14bc1cdaeaa337b1",
+     "formula": "share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+     "denominator": "Inferred change outputs in R-identified leg2 transactions",
+     "spec_sha256": "17ee4ad500451c57e1470e50e1ab49ceaf43419459650b40dd6602f449b204d5"
+    }
+   ],
+   "introduced_by": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
+   "coverage": "Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "sensitivities": [
+    "R10: 10,000-sat round rule"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "old-format-population-ratio",
+   "name": "Old-format population ratio",
+   "unit": "ratio",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-31",
+     "definition": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+     "sha256": "ae742cd6c037cecd2e6316c9d1be5ca1fad1b2edc2e59e2738b375cb3bbcc14b",
+     "formula": "ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+     "denominator": "Mean weekly count in 2019-W02 to 2020-W52",
+     "spec_sha256": "c76210634e751b9400edf41f05e3119d08800199c77d1b0f68b0918597f8e625"
+    }
+   ],
+   "introduced_by": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
+   "coverage": "2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "sensitivities": [],
+   "alternatives": [
+    "all leg2 transactions",
+    "transactions with any legacy input"
+   ]
   }
  ]
 }
