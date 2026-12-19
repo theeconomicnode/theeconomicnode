@@ -62,7 +62,7 @@ def toml_str(s):
 
 def load(study_dir):
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         reg = {s['slug']: s for s in json.load(f)['studies']}
     entry = reg.get(st['slug'])
@@ -255,7 +255,7 @@ def reschedule_for_launch(posts, launch, keep_ids, now):
 
 
 def video_slides(st, study_dir, page):
-    """study.json "video": {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
+    """distribution/media/<slug>.toml [video] (study.json "video" in older packages): {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
     Founder rule, December 12, 2026: a clip carries the finding, the qualification that materially changes how it should
     be read, and why it matters, in published sentences that stay accurate heard on their own."""
     by_file = {c.get('file'): c for c in shared(st)}
@@ -264,15 +264,15 @@ def video_slides(st, study_dir, page):
     for i, sl in enumerate(st['video'].get('slides') or []):
         c = by_file.get(sl.get('chart'))
         if not c or not os.path.isfile(os.path.join(study_dir, 'outputs', c['file'])):
-            sys.exit(f'study.json video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
+            sys.exit(f'video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
         for sent in re.split(r'(?<=[.?!])\s+', sl.get('caption', '').strip()):
             if sent and sent not in flat:
-                sys.exit(f'study.json video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
+                sys.exit(f'video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
         charts.append({**c, 'caption': sl['caption']})
         slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption'],
                        'optional': bool(sl.get('optional'))})   # only an optional slide may be dropped to fit the cap
     if not slides:
-        sys.exit('study.json video: no slides')
+        sys.exit('video (distribution/media/<slug>.toml): no slides')
     return charts, slides
 
 
@@ -470,7 +470,7 @@ def preflight(study_dir):
         return None
 
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     slug = st['slug']
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         entry = next((s for s in json.load(f)['studies'] if s['slug'] == slug), None)
@@ -522,7 +522,7 @@ def preflight(study_dir):
         if est > V.EST_MAX_NARRATED:
             words = sum(len(w) for w in V.frame_words(spec))
             errs.append(f'narrated social video: about {est:.0f} s estimated ({words} words read aloud), over the '
-                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a study.json "video" block '
+                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a [video] block to distribution/media/<slug>.toml '
                         'with fewer or shorter published sentences, or mark a non-essential slide "optional": true')
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     try:
@@ -586,6 +586,8 @@ def main(argv):
     ap.add_argument('--no-video', action='store_true')
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
     ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
+    ap.add_argument('--move-media', action='store_true', help='move study.json video/shorts into distribution/media/<slug>.toml, '
+                    'then re-sign the study (founder, Dec 19, 2026)')
     ap.add_argument('--no-upload', action='store_true', help='ignored since Dec 19, 2026: CI makes the narration')
     ap.add_argument('--force', action='store_true', help='overwrite generated posts even if they were edited by hand')
     ap.add_argument('--reason', default='', help='why assets are skipped (--no-video, --no-media, --no-shorts); '
@@ -593,6 +595,11 @@ def main(argv):
     a = ap.parse_args(argv)
     global FORCE
     FORCE = a.force
+    if a.move_media:
+        done = q.move_media(a.study_dir)
+        print('\n'.join(done) + f'\nNow re-sign: python3 tools/sign.py sign {a.study_dir} --key <key>' if done
+              else 'study.json has no video or shorts block: nothing to move')
+        return
     if (a.no_video or a.no_media or a.no_shorts) and not a.reason.strip():
         sys.exit('Give --reason "<why>" with --no-video, --no-media or --no-shorts: a skipped asset is recorded with its '
                  'reason in the package manifest, so it is never confused with a forgotten one (founder, Dec 19, 2026).')

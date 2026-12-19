@@ -708,3 +708,39 @@ class RewriteMapTests(unittest.TestCase):
     def test_no_map(self):
         with tempfile.TemporaryDirectory() as root:
             self.assertIsNone(self.publish.rewrite_pr('abc123', root))
+
+
+class MediaDataTests(unittest.TestCase):
+    """Founder, Dec 19, 2026 (audit item 6): video slides and Shorts scripts live outside the signed package."""
+    def test_move_round_trips_and_readers_see_the_same_data(self):
+        st = {'id': 'T', 'slug': 'media-test', 'date': '2026-12-21',
+              'video': {'slides': [{'chart': 'a.svg', 'caption': 'A "quoted" line, with $50.', 'optional': True}]},
+              'shorts': [{'angle': 'finding', 'lines': ['One.', 'Two: "three".']}]}
+        with tempfile.TemporaryDirectory() as d:
+            saved = q.MEDIA_DIR; q.MEDIA_DIR = os.path.join(d, 'media')
+            try:
+                sd = os.path.join(d, 'studies', 'media-test'); os.makedirs(sd)
+                open(os.path.join(sd, 'study.json'), 'w').write(json.dumps(st, indent=1, ensure_ascii=False) + '\n')
+                self.assertEqual(len(q.move_media(sd)), 2)
+                left = json.load(open(os.path.join(sd, 'study.json')))
+                self.assertNotIn('video', left); self.assertNotIn('shorts', left)
+                self.assertEqual(q.with_media(left), st)
+                self.assertEqual(q.move_media(sd), [])   # nothing left to move
+            finally:
+                q.MEDIA_DIR = saved
+
+    def test_a_block_in_both_places_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            saved = q.MEDIA_DIR; q.MEDIA_DIR = d
+            try:
+                open(os.path.join(d, 'both.toml'), 'w').write('[[shorts]]\nangle = "finding"\nlines = ["One."]\n')
+                with self.assertRaises(SystemExit): q.with_media({'slug': 'both', 'shorts': []})
+                self.assertEqual(q.with_media({'slug': 'both', 'video': {'slides': []}})['video'], {'slides': []})
+                open(os.path.join(d, 'bad.toml'), 'w').write('[video\n')
+                with self.assertRaises(SystemExit): q.with_media({'slug': 'bad'})
+            finally:
+                q.MEDIA_DIR = saved
+
+    def test_without_a_media_file_study_json_is_read(self):
+        st = {'slug': 'no-such-study-media', 'video': {'slides': []}}
+        self.assertIs(q.with_media(st), st)
