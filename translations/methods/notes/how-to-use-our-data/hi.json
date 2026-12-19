@@ -50,12 +50,12 @@
   {
    "kind": "text",
    "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
-   "tr": "कॉलम <code>n</code>, <code>usd_near</code> और <code>usd_bg</code> का योग निकालें।"
+   "tr": "कॉलम <code>n</code>, <code>usd_near</code> और <code>usd_bg</code> में से हर एक का योग अलग-अलग निकालें।"
   },
   {
    "kind": "text",
    "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these outputs that were round in dollars, after correcting for chance, which is the figure in the study.",
-   "tr": "(<code>usd_near</code> घटा <code>usd_bg</code> का आधा) को <code>n</code> से भाग दें। आपको 3.9% मिलना चाहिए: संयोग को घटाने के बाद, इन आउटपुट में से डॉलर में गोल आउटपुट का हिस्सा, जो अध्ययन में दी गई संख्या है।"
+   "tr": "(<code>usd_near</code> घटा <code>usd_bg</code> का आधा) को <code>n</code> से भाग दें। आपको 3.9% मिलना चाहिए: संयोग के लिए समायोजन के बाद, इन आउटपुट में से डॉलर में गोल राशि वाले आउटपुट का हिस्सा, जो अध्ययन में दी गई संख्या है।"
   },
   {
    "kind": "text",
@@ -115,7 +115,7 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "<code>btc_round_*</code> कॉलम परस्पर अपवर्जी हैं: हर आउटपुट केवल एक बार गिना जाता है, उस सबसे बड़ी गोल इकाई वाले कॉलम में जिससे उसकी राशि बिना शेष के विभाजित होती है। \"10,000 sats का गुणज\" 10,000 और उससे ऊपर के कॉलमों का योग है; \"1,000 sats का गुणज\" उसमें <code>btc_round_1000</code> जोड़ता है।"
+   "tr": "<code>btc_round_*</code> कॉलम परस्पर अपवर्जी हैं: जो आउटपुट गोल होता है, उसे केवल एक बार गिना जाता है, उस सबसे बड़ी गोल इकाई वाले कॉलम में जिससे उसकी राशि बिना शेष के विभाजित होती है। \"10,000 sats का गुणज\" 10,000 और उससे ऊपर के कॉलमों का योग है; \"1,000 sats का गुणज\" उसमें <code>btc_round_1000</code> जोड़ता है।"
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "अध्ययन का पहला निष्कर्ष इस प्रकार है: \"2025 में सरल लेनदेन के छोटे आउटपुट (100 डॉलर से कम) में से 3.9% डॉलर में गोल थे (संयोग को घटाने के बाद) और 2.0% 10,000 sats पर गोल थे।\" एक और निष्कर्ष जोड़ता है कि 5.6% 1,000 sats के गुणज थे। नीचे का हर उदाहरण तीनों संख्याओं को दोबारा बनाता है।"
+   "tr": "अध्ययन का पहला निष्कर्ष इस प्रकार है: \"2025 में सरल लेनदेन के छोटे आउटपुट (100 डॉलर से कम) में से 3.9% की राशि डॉलर में गोल थी (संयोग के लिए समायोजन के बाद) और 2.0% की राशि 10,000 sats का गुणज थी।\" एक और निष्कर्ष जोड़ता है कि 5.6% 1,000 sats के गुणज थे। नीचे का हर उदाहरण तीनों संख्याओं को दोबारा बनाता है।"
   },
   {
    "kind": "text",
@@ -205,7 +205,7 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>डेटा को नए तरीके से बाँटकर किया गया विश्लेषण अन्वेषणात्मक होता है।</b> अध्ययन के परीक्षण पुष्टि वाले रन से पहले तय किए गए थे। डेटा देखने के बाद आप जो तुलना चुनते हैं, वह एक नया अवलोकन है, पुष्ट निष्कर्ष नहीं, और उसे वैसा ही बताया जाना चाहिए। अध्ययन के अपने निर्णय-नियम, जैसे उस पहले वर्ष की पहचान करने का नियम जिसमें डॉलर में गोल आउटपुट की हिस्सेदारी पहली बार आगे रहती है, उसके प्रोटोकॉल में हैं।"
+   "tr": "<b>डेटा को नए तरीके से बाँटकर किया गया विश्लेषण अन्वेषणात्मक होता है।</b> अध्ययन के परीक्षण पुष्टि वाले रन से पहले तय किए गए थे। डेटा देखने के बाद आप जो तुलना चुनते हैं, वह एक नया अवलोकन है, पुष्ट निष्कर्ष नहीं, और उसे वैसा ही बताया जाना चाहिए। अध्ययन के अपने निर्णय-नियम, जैसे उस पहले वर्ष की पहचान करने का नियम जिसमें डॉलर पहली बार आगे रहते हैं, उसके प्रोटोकॉल में हैं।"
   },
   {
    "kind": "text",
