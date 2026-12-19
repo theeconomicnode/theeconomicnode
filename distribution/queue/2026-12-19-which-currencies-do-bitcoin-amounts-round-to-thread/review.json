@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
+ "post_sha256": "7031eabbb191cc0456f63e59a421002a3531a7b3a2bc9d8f181ff8cf9bf35e39",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0426,
+ "usage": {
+  "prompt_tokens": 21527,
+  "completion_tokens": 4213,
+  "total_tokens": 25740,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3552,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The main figures match the study. Add context to the currency comparison and clarify the population behind the 97% figure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1–2 and part 1 image alt",
+   "problem": "The comparison and the yuan's “0.15%” are given without saying that the yuan result cannot be distinguished from chance. No yen or pound pattern was detected either; small patterns can be missed.",
+   "fix": "Add: “The euro shows a faint pattern. No yen, pound or yuan pattern was detected, though small ones can be missed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“For other currencies we first set aside amounts round in dollars or bitcoin” leaves out that this adjustment can move their estimates either way, which matters to the comparison.",
+   "fix": "Add: “This can move their figures up or down.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "After parts 1 and 2 discuss amounts under $10,000, “97% of the extra round-dollar amounts were under $3,000” does not explicitly reset the population. The 97% refers to extra amounts across the size ranges, including those above $10,000.",
+   "fix": "Write: “Across the size ranges, 97% of the extra round-dollar amounts were under $3,000.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the rounding pattern but does not plainly explain what it is a clue to.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, parts 1 and 3",
+   "problem": "The X version lists image alt text for two charts, but X posts are text only under the house rule.",
+   "fix": "Remove the chart attachments and their alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "The chart artwork was not supplied, so its visible source credits and captions cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
