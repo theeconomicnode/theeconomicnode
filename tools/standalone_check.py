@@ -86,10 +86,19 @@ def chart_texts(svg):
     els = [(m.group(1), _h.unescape(m.group(2)).strip()) for m in re.finditer(r'<text([^>]*)>([^<]+)</text>', svg)]
     els = [(a, t) for a, t in els if t]
     ts = [t for a, t in els]
-    # A wrapped title or subtitle is several elements in a row at the same size (22 and 14 px).
+    # A wrapped title or subtitle is several elements in a row at the same size (22 px, then 14 to 16 px). The
+    # subtitle is only the run directly under the title: legend and row labels of the same size are the plot.
     title = ' '.join(t for a, t in els[:4] if 'font-size="22"' in a) or (ts[0] if ts else '')
-    rest = [t for a, t in els if 'font-size="22"' not in a]
-    sub = ' '.join(t for a, t in els[:8] if re.search(r'font-size="1[46]"', a) and 'text-anchor' not in a)[:400]
+    rest = [(a, t) for a, t in els if 'font-size="22"' not in a]
+    size = lambda a: (re.search(r'font-size="(\d+)"', a) or [None, ''])[1]
+    yof = lambda a: float((re.search(r'\by="([\d.]+)"', a) or [None, '0'])[1])
+    xof = lambda a: (re.search(r'\bx="([\d.]+)"', a) or [None, ''])[1]
+    run = []
+    for a, t in rest[:8]:
+        if size(a) not in ('14', '15', '16') or 'text-anchor' in a: break
+        if run and (size(a) != size(run[0][0]) or xof(a) != xof(run[0][0]) or not 0 < yof(a) - yof(run[-1][0]) <= 24): break
+        run.append((a, t))
+    sub = ' '.join(t for a, t in run)[:400]
     return title, sub, ts
 
 
