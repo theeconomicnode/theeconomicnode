@@ -1,59 +1,73 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "id",
- "translation_sha256": "f55c59b324019c8df1a08425e58507701739ef5b2b7e472a557ea99b51a03716",
- "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
- "round": 2,
+ "translation_sha256": "de012627d6368e7bf44c51b39f628b24a1208e762b8cb3eaecceeb85f2b69973",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32569,
- "tokens_in": 7888,
- "tokens_out": 3553,
- "cost_usd": 0.0257,
+ "bytes_sent": 34456,
+ "tokens_in": 8309,
+ "tokens_out": 3606,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 7888,
-  "completion_tokens": 3553,
-  "total_tokens": 11441,
+  "prompt_tokens": 8309,
+  "completion_tokens": 3606,
+  "total_tokens": 11915,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 2928,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should identify the page as a guide rather than issue a command, and the wording should make clear what the automatic check compares and when readers should check package versions.",
+ "verdict": "Only after the fixes below. The description omits the full scope of reproduction, several passages change what the checks establish or detect, and one citation drops the English title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“bangun ulang … lalu bandingkan” gives a direct instruction. The English description says that the page explains how to rebuild and compare the tables and charts.",
-   "fix": "Anda tidak perlu percaya begitu saja pada angka kami: catatan ini menjelaskan cara membuat ulang setiap tabel dan grafik dari sebuah studi Bitcoin dengan menggunakan data dan kode yang dipublikasikan, lalu membandingkan hasilnya."
+   "problem": "“membangun ulang tabel dan grafik studi Bitcoin” omits “every,” so the description no longer says that every table and chart can be rebuilt. “Dari data dan kode terpublikasi” also leaves implicit that the materials are from that study.",
+   "fix": "Anda tidak perlu percaya begitu saja pada angka kami: cara membangun ulang setiap tabel dan grafik dalam sebuah studi Bitcoin dari data dan kode yang dipublikasikan untuk studi tersebut, lalu membandingkan hasilnya."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 26,
-   "problem": "“seluruh folder keluaran dua arah” can be read as referring to all output folders. The English says that the comparison covers the complete contents of the outputs folder and checks in both directions.",
-   "fix": "Pemeriksaan ini membandingkan seluruh isi folder keluaran dalam kedua arah: pemeriksaan gagal jika ada berkas yang hilang, berkas tambahan, atau berkas yang berubah."
+   "segment": 8,
+   "problem": "The citation gives only “mengobrol dengan AI tentang sebuah studi.” For a citation to one of the project's own pages, the glossary requires the English title followed by its translation in square brackets.",
+   "fix": "(lihat <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [mengobrol dengan AI tentang sebuah studi])."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 28,
-   "problem": "In “versi Python Anda dan, jika studi mencantumkannya, versi paket,” the suffix “-nya” can refer back to the Python version. The condition applies only to checking package versions: check them if the study lists any.",
-   "fix": "Pertama, periksa versi Python yang Anda gunakan. Jika studi mencantumkan versi paket di <code>requirements.txt</code>, periksa juga versi paket tersebut: versi pustaka yang berbeda dapat mengubah cara berkas grafik ditulis tanpa mengubah satu angka pun."
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Masing-masing menunjukkan hal yang berbeda” says that each check shows something different, which is weaker than saying that each establishes something different.",
+   "fix": "Ada tiga pemeriksaan yang berbeda, dan masing-masing memastikan hal yang berbeda:"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Tidak lagi dapat dibangun ulang” says the chart can no longer be rebuilt, rather than that it has stopped rebuilding in the automatic check. The one-week detection claim concerns a failure in that workflow, not whether reproduction is possible by other means.",
+   "fix": "Kegagalan mencegah situs diperbarui, dan audit harian kami menandai kegagalan pemeriksaan mingguan. Dengan demikian, jika pemeriksaan otomatis tidak lagi berhasil membangun ulang grafik yang telah dipublikasikan, kegagalan itu akan terdeteksi dalam waktu satu minggu."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Hasil yang dipublikasikan berasal dari data dan kode yang dipublikasikan” reads as a claim about how the original results were produced. The English says what reproduction establishes: that the published results can be obtained from the published data and code.",
+   "fix": "Mereproduksi sebuah studi menunjukkan bahwa hasil yang dipublikasikan dapat diperoleh dari data dan kode yang dipublikasikan."
   }
  ],
  "could_not_verify": [
-  "The script and sample terminal output introduced in segments 17 and 18 were not included, so I could not check whether they were preserved unchanged."
+  "The script and example output introduced in segments 18–19 were not included in the supplied segments, so they could not be compared."
  ],
  "responses": {}
 }

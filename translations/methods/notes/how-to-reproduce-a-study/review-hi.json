@@ -1,59 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "hi",
- "translation_sha256": "ac90b89a418d2af8a65b2251588aed3324bd196069152e45290c66f59fc54687",
- "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
- "round": 2,
+ "translation_sha256": "a41d43f28102627d6527fd159049a9f0f1b1038b2f394dd48bd99ca152a9ac4c",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 41149,
- "tokens_in": 8202,
- "tokens_out": 1859,
- "cost_usd": 0.0175,
+ "bytes_sent": 44232,
+ "tokens_in": 8661,
+ "tokens_out": 2657,
+ "cost_usd": 0.0219,
  "usage": {
-  "prompt_tokens": 8202,
-  "completion_tokens": 1859,
-  "total_tokens": 10061,
+  "prompt_tokens": 8661,
+  "completion_tokens": 2657,
+  "total_tokens": 11318,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1380,
+   "reasoning_tokens": 2418,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to make clear that the script stops at the first failed download, wherever it occurs, and clarify what readers should submit or check.",
+ "verdict": "Only after the fix below. The citation to the related guide must retain the English title alongside its Hindi translation, as required by the glossary.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 12,
-   "problem": "“स्वतंत्र पुनरावृत्ति के नतीजे हमें कैसे भेजें” narrows the submission to the results. In English, “send us one” refers to the independent replication itself.",
-   "fix": "हमारा <a href=\"/challenge/\">आपत्ति पेज</a> बताता है कि ऐसी स्वतंत्र पुनरावृत्ति का विवरण हमें कैसे भेजें।"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“पहला डाउनलोड विफल होते ही” reads as “if the first download fails.” The script stops at the first failure, even if earlier downloads succeeded. That distinction matters to the guarantee that a missing file cannot pass as a match.",
-   "fix": "जैसे ही कोई डाउनलोड विफल होता है, स्क्रिप्ट रुक जाती है। इसलिए कोई फ़ाइल गायब हो या उस तक पहुँच न हो, तो उसे कभी भी मेल खाती हुई नहीं माना जा सकता:"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“यदि अध्ययन कोई सूचीबद्ध करता है” leaves “कोई” without a clear referent. The instruction is to check the package versions if the study lists them.",
-   "fix": "पहले अपना Python संस्करण जाँचें। अगर अध्ययन में पैकेजों के संस्करण दिए गए हैं, तो <code>requirements.txt</code> में दर्ज उन संस्करणों को भी जाँचें: लाइब्रेरी का अलग संस्करण एक भी संख्या बदले बिना चार्ट फ़ाइल लिखने का तरीका बदल सकता है।"
+   "segment": 8,
+   "problem": "The citation replaces “chatting with an AI about a study” with “किसी अध्ययन के बारे में AI से बातचीत”. The glossary requires citations to the project's own pages to retain the English title and add the translation in square brackets.",
+   "fix": "(देखें <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [किसी अध्ययन के बारे में AI से बातचीत])।"
   }
  ],
  "could_not_verify": [
-  "The script introduced in segment 17 and the printed output introduced in segment 18 were not included in the supplied segments, so their preservation could not be checked."
+  "The script introduced in segment 18 and the sample output introduced in segment 19 were not supplied, so their preservation could not be checked."
  ],
  "responses": {}
 }

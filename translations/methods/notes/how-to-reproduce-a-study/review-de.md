@@ -1,16 +1,18 @@
 # Translation review: /de/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `966007594cdf26a2b3fdd7bbcd5b2f781258bcca77a6c7432e04b220e142254e`; 7901 tokens in, 1161 out; about $0.01.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `374a44627cb0d8c80d8bcd1af74fa6c2524a2812606b0ee3bfebd7c139798850`; 8341 tokens in, 2457 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. The description should tell readers that the guide covers both rebuilding the tables and charts and comparing them with the published versions.
+Only after the fixes below. The description should make clear which materials readers use and what they compare their results with, and the citation in segment 8 should retain the English title.
 
 ## Findings
 
-- **F1** (major, segment 2): “So bauen Sie jede Tabelle und Grafik einer Bitcoin-Studie aus veröffentlichten Daten und Code nach” omits “and compare” and does not explicitly say that both the data and the code are published materials from the study.  
-  Proposed fix: Sie müssen unseren Zahlen nicht blind vertrauen: So bauen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie aus den veröffentlichten Daten und dem veröffentlichten Code der Studie nach und vergleichen sie mit den veröffentlichten Fassungen.
+- **F1** (major, segment 2): “aus veröffentlichten Daten und Code” omits that the published data and code belong to the study. “und vergleichen sie” can also be read as comparing the tables and charts with one another rather than with the published versions.  
+  Proposed fix: Sie müssen unsere Zahlen nicht ungeprüft übernehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie anhand der veröffentlichten Daten und des veröffentlichten Codes dieser Studie neu und vergleichen sie mit den veröffentlichten Fassungen.
+- **F2** (major, segment 8): “Mit einer KI über eine Studie sprechen” replaces the English title of the cited page instead of retaining it and adding the German translation in square brackets.  
+  Proposed fix: (siehe <a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [Mit einer KI über eine Studie sprechen]).
 
 ## Could not verify
 
-- The script and sample output introduced in segments 17–18 were not supplied, so their presentation in the translation could not be checked.
+- The script introduced in segment 18 and the sample output introduced in segment 19 are not included in the supplied segments.

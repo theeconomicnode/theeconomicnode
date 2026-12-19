@@ -1,20 +1,21 @@
 # Translation review: /vi/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `4a865e048185b982a416ed9f74721cea1356f072d3813fee0db72be7b46a5de0`; 8090 tokens in, 3808 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c2d9979f5c730283ddc2fa7cd47f51cb2b4b10024fed304376baac82a247f650`; 8537 tokens in, 2858 out; about $0.02.
 
 ## Verdict
 
-Publish as a labelled translation only after the fixes below. The wording should make clear who can perform a replication, what the calm-day check refers to, and what is needed to support a study’s interpretation.
+Publish as a labelled translation only after the fixes below. The main issue is that segment 8 uses the term for independent replication where the English refers to reproducing results from the published code and data.
 
 ## Findings
 
-- **F1** (major, segment 12): “Chỉ một nhà nghiên cứu bên ngoài mới làm được” can be read as saying that only one outside researcher can do the check. The English restricts who can do it to outside researchers, not how many can do it. The preceding sentence also leaves “blockchain” in English instead of using the fixed Vietnamese term.  
-  Proposed fix: <b>Tái lập (replication):</b> một người khác dựng lại dữ liệu từ chuỗi khối (blockchain) bằng mã của riêng họ và thu được cùng kết quả. Đó là cách kiểm tra mạnh nhất, và chỉ nhà nghiên cứu bên ngoài mới thực hiện được.
-- **F2** (major, segment 24): “Kiểm tra ngày yên tĩnh” reads as a check about quiet days in the everyday sense. In the context of daily high and low prices, “calm-day” refers to days with low price volatility.  
-  Proposed fix: Phép kiểm tra đối với những ngày ít biến động về giá cần một chuỗi giá cao nhất và thấp nhất theo ngày mà chúng tôi không có quyền phân phối lại.
-- **F3** (major, segment 30): “Cần đến tái lập và tranh luận” says that replication and debate are needed. Here “argument” means reasoned support for the study’s interpretation, not simply discussion or disagreement. “Blockchain” also needs the fixed Vietnamese term.  
-  Proposed fix: Việc tái tạo không cho thấy dữ liệu đã được trích xuất đúng từ chuỗi khối (blockchain), cũng không cho thấy cách diễn giải của nghiên cứu là đúng. Để xác lập những điều đó, cần tái lập và đưa ra lập luận; chúng tôi hoan nghênh cả hai.
+- **F1** (critical, segment 8): “Tái lập kết quả” uses the term assigned to independent replication in segments 13 and 31. The English here says that the published materials suffice for reproduction, not for independently rebuilding the data.  
+  Proposed fix: đó là tất cả những gì một độc giả khác cần để tái tạo kết quả.
+- **F2** (major, segment 25): “Kiểm tra ngày yên tĩnh” reads as a check for quiet days in the ordinary sense, rather than for days with low price volatility.  
+  Proposed fix: Phép kiểm tra đối với những ngày giá ít biến động cần một chuỗi giá cao nhất và thấp nhất theo ngày mà chúng tôi không có quyền phân phối lại.
+- **F3** (major, segment 37): “Nhà xuất bản” normally denotes a publishing house in Vietnamese. The English label identifies who published the note without implying that The Economic Node is a publishing house.  
+  Proposed fix: Đơn vị công bố
 
 ## Could not verify
 
-- The standalone script and sample output introduced in segments 17 and 18 were not supplied, so their preservation could not be checked.
+- In segment 8, the supplied material does not establish whether “chatting with an AI about a study” is the linked page's title or descriptive link text. The glossary requires retaining the English only if it is a title.
+- In segment 13, “send us one” could refer to an independent replication or a challenge. “Gửi một bản tái lập” chooses the former; the English does not make the reference explicit.
