@@ -95,6 +95,7 @@ def annual_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=F
     for gv in (0, 20, 40, 60, 100):
         s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.6 if gv == 0 else 0.22}" stroke-width="1"/>')
         s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv}%</text>')
+    s.append(f'<text x="{L - 6}" y="{y(80) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">80%</text>')   # the 80% tick has a dashed line, not a gridline
     for gv, lab in ((80, '80%: still the old format for four in five'), (70, '70%: clear erosion')):
         s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["ink"]}" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/>')
         s.append(f'<text x="{W - R - 2}" y="{y(gv) + z(14):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}" paint-order="stroke" stroke="{th["bg"] or "Canvas"}" stroke-width="4">{lab}</text>')
