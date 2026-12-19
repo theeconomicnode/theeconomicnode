@@ -1,0 +1,77 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
+ "post_sha256": "7ba03627df6ac013be40c261015ac31896795826b8ccdf18fb06ff8a41ed06ed",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "76025d2a3e38638f71dffa4bdf9b73ee662d94899ceaf0fd2a8beef668e57250",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0241,
+ "usage": {
+  "prompt_tokens": 22239,
+  "completion_tokens": 5192,
+  "total_tokens": 27431,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3717,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked by an overbroad currency comparison and unexplained research terminology.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1, opening",
+   "problem": "“Far more than in any other currency” extends the comparison beyond the five currencies studied. The comparison also needs the measured amount range.",
+   "fix": "Replace the opening with: “Under $10,000, about 2.7 in every 100 amounts were round in dollars beyond chance, far more than in the euro, yuan, yen or pound.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, finding",
+   "problem": "“Beyond chance” is a statistical finding without an explanation of how chance was estimated.",
+   "fix": "Add: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report.” Give a round-number example such as $50 or $100."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, study link",
+   "problem": "“Frozen protocol” is unexplained research jargon.",
+   "fix": "Replace “The study, its frozen protocol, data, code and reviews” with “The study, its data, code and reviews.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, finding",
+   "problem": "The figures have no study period. The dollar figure covers 2020 to November 2026; the readable euro comparison is for 2023 to 2026.",
+   "fix": "Add “from 2020 to November 2026” to the dollar figure and “in 2023 to 2026” to the euro comparison."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, finding",
+   "problem": "“The euro, yuan, yen and pound leave little or no trace” omits that the checks could miss small patterns.",
+   "fix": "Add: “No yen, pound or yuan pattern was detected, though small ones can be missed.”"
+  }
+ ],
+ "could_not_verify": [
+  "That the narration uses Phonon, that Phonon is open-source, or that the narration otherwise matches the description.",
+  "That the video is 2:59 long, displays the described chart and subtitles, and retains the chart’s source, units, date range and caption.",
+  "That the full study is available in the podcast."
+ ],
+ "responses": {}
+}

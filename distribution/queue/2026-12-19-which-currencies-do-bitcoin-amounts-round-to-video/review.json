@@ -1,0 +1,84 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
+ "post_sha256": "01f468b88ab3c1ae93557572d0a6e32ebaf470a25a0bde8e8644a9b054afea09",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "76025d2a3e38638f71dffa4bdf9b73ee662d94899ceaf0fd2a8beef668e57250",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0241,
+ "usage": {
+  "prompt_tokens": 22239,
+  "completion_tokens": 5192,
+  "total_tokens": 27431,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3717,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked by unexplained research terminology. The truncated video alt text also needs repair.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky part 1; X part 1; YouTube part 1 and video",
+   "problem": "“Beyond chance” is a statistical finding without an explanation of how chance was estimated.",
+   "fix": "Add: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report.” Give a round-number example such as $50 or $100."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, study link",
+   "problem": "“Frozen protocol” is unexplained research jargon.",
+   "fix": "Replace “The full study, with its frozen protocol, data, code and reviews” with “The full study, with its data, code and reviews.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1; X part 1; YouTube part 1",
+   "problem": "The figures have no study period. The dollar figure covers 2020 to November 2026; the readable euro comparison is for 2023 to 2026.",
+   "fix": "Add “from 2020 to November 2026” to the dollar figure and “in 2023 to 2026” to the euro comparison."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1; X part 1; YouTube part 1",
+   "problem": "“The euro, yuan, yen and pound leave little or no trace” omits that the checks could miss small patterns.",
+   "fix": "Add: “No yen, pound or yuan pattern was detected, though small ones can be missed.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, third chart",
+   "problem": "The description cuts off at “Euro 0.19% against placebos -0.11 to”, leaving the comparison and the other currencies inaccessible.",
+   "fix": "Complete the description with the published chart alt text: “Euro 0.19% against placebos -0.11 to 0.06; yuan 0.15% against -0.26 to 0.39; yen -0.01% against -0.12 to 0.14; pound -0.09% against -0.08 to 0.18.” Include the under-$10,000 scope and 2023 to November 2026 period."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; X part 1",
+   "problem": "The finding does not explain why round amounts are informative.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
+  }
+ ],
+ "could_not_verify": [
+  "That the video uses an AI-generated voice and reads the words on screen.",
+  "That the video displays all three charts with their published captions, sources, units and date ranges."
+ ],
+ "responses": {}
+}
