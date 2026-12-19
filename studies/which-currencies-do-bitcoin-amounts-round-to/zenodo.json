@@ -1,0 +1,92 @@
+{
+  "title": "Which currencies do Bitcoin amounts round to? (v1.0)",
+  "creators": [
+    {
+      "name": "The Economic Node"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-19",
+  "version": "1.0",
+  "description": "<p><b>Study 6, version 1.0.</b> Which national currencies leave round-number signatures in Bitcoin output amounts, 2020 to November 2026, measured against chance and against placebo currencies, and how does the dollar's signature vary with the size of the amount?</p><p>Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts were round in dollars beyond chance, far more than in the euro, yuan, yen or pound, and almost all were under $3,000. The euro shows a faint pattern in 2023 to 2026; no yen, pound or yuan pattern was found.</p><p>What this evidence cannot tell us:</p><ul><li>These are outputs, not payments or people: change and transfers between one owner's wallets count, and small outputs are not necessarily spending.</li><li>Round in a currency is a clue to the unit an amount was set in, not where the sender lives or what they think in; wallet and service defaults may set the unit.</li><li>Chance is estimated from amounts 3–5% from each round number, which assumes amounts are spread smoothly at that scale.</li><li>Conversion at the daily close and stale rates can move amounts into or out of the bands; the error need not be equal across currencies.</li><li>For currencies other than the dollar, outputs near round dollar amounts and multiples of 0.001 BTC are set aside, which can move their estimates either way, most of all when a rate sits near a round ratio to the dollar.</li><li>Detection power differs by currency and period (about 0.2 to 0.3 percentage points in exploration); non-detection is not proof of absence. Only five currencies and on-chain amounts are covered.</li><li>H2 compares the dollar with the signed sum of four currencies, not each pairwise; H3 compares the extreme size bins only. The euro result for 2023–26 is a descriptive secondary; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.</li><li>Exchange rates are ECB reference rates, carried over weekends and holidays; the protocol's limits line said \"no weekend days\". A weekdays-only check gives H1 2.54 points and all three tests still pass.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Bitcoin",
+    "empirical economics",
+    "Human economic behavior",
+    "descriptive claim",
+    "unit of account",
+    "round numbers",
+    "US dollar",
+    "euro",
+    "exchange rates",
+    "Bitcoin transactions",
+    "price clustering"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/",
+      "relation": "isVariantFormOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25299986",
+      "relation": "references",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arXiv.2107.05749",
+      "relation": "cites"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arXiv.2403.00523",
+      "relation": "cites"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/13504851.2026.2770819",
+      "relation": "cites"
+    },
+    {
+      "identifier": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.bis.org/statistics/rpfx25_fx.htm",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://bitview.space",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/which-currencies-do-bitcoin-amounts-round-to/code",
+      "relation": "isCompiledBy",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "references": [
+    "BitMEX Research (2020). Growth in the level of precision of Bitcoin spending. 27 January 2020. https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+    "Möser, M. and Narayanan, A. (2022). Resurrecting address clustering in Bitcoin. Financial Cryptography 2022. arXiv:2107.05749. https://doi.org/10.48550/arXiv.2107.05749",
+    "Kappos, G. et al. (2024). Assessing the efficacy of heuristic-based address clustering for Bitcoin. arXiv:2403.00523. https://doi.org/10.48550/arXiv.2403.00523",
+    "The round-dollar signature: round-number clustering in stablecoin transfer amounts. Applied Economics Letters (2026). https://doi.org/10.1080/13504851.2026.2770819",
+    "Nershi, K. (2025). How strong are international standards in practice? Evidence from cryptocurrency transactions. Political Science Research and Methods. https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE",
+    "Bank for International Settlements (2025). OTC foreign exchange turnover in April 2025, Triennial Central Bank Survey. https://www.bis.org/statistics/rpfx25_fx.htm"
+  ]
+}

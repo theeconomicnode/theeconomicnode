@@ -159,7 +159,7 @@ def frames(src, marks, blocks, total, key_chart=False):
     charts = []
     if src.get('study_dir'):
         sj = json.load(open(os.path.join(ROOT, src['study_dir'], 'study.json'), encoding='utf-8'))
-        charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption')]
+        charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption') and not c.get('page_only')]
     title = next(t for _, k, t in marks if k == 'title')
 
     def chart_card(img, caption='', small=''):

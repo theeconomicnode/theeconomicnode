@@ -247,21 +247,20 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.</p>
 <p>The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.</p>
 <figure class="fig" id="chart-scatter">
-<p class="ctitle">Faster blocks, cheaper fees</p>
+<p class="ctitle">Slower blocks, higher fees</p>
 <p class="csub">Change from one two-week period to the next, 241 pairs, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
-<line x1="156.1" y1="24" x2="156.1" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="156.1" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-20%</text>
-<line x1="246.2" y1="24" x2="246.2" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="246.2" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-10%</text>
-<line x1="326.7" y1="24" x2="326.7" y2="340" stroke="var(--line)" stroke-width="2"/>
-<text x="326.7" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="399.6" y1="24" x2="399.6" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="399.6" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+10%</text>
-<line x1="466.1" y1="24" x2="466.1" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="466.1" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
-<line x1="527.3" y1="24" x2="527.3" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="527.3" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+30%</text>
+<line x1="481.9" y1="24" x2="481.9" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="481.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−20%</text>
+<line x1="391.8" y1="24" x2="391.8" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="391.8" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−10%</text>
+<line x1="311.3" y1="24" x2="311.3" y2="340" stroke="var(--line)" stroke-width="2"/>
+<text x="311.3" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="238.4" y1="24" x2="238.4" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="238.4" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+10%</text>
+<line x1="171.9" y1="24" x2="171.9" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="171.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
+<line x1="110.7" y1="24" x2="110.7" y2="340" stroke="var(--line)" stroke-width="1"/>
 <line x1="54" y1="318.1" x2="584" y2="318.1" stroke="var(--line)" stroke-width="1"/>
 <text x="48" y="322.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷4</text>
 <line x1="54" y1="250.0" x2="584" y2="250.0" stroke="var(--line)" stroke-width="1"/>
@@ -272,260 +271,260 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="48" y="118.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×2</text>
 <line x1="54" y1="45.9" x2="584" y2="45.9" stroke="var(--line)" stroke-width="1"/>
 <text x="48" y="49.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×4</text>
-<circle cx="303.8" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="422.8" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.4" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.2" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="384.2" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="299.6" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="372.9" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="274.3" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="390.8" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.4" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.5" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="389.8" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.5" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="312.8" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.7" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="425.9" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.0" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="332.3" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="359.8" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="329.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="344.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="401.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="262.5" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="373.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="285.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.3" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="399.5" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.8" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="304.9" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="327.7" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="317.2" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="339.9" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="320.9" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="296.7" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.7" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="320.6" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.7" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.4" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.2" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="427.0" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="280.9" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="329.6" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.1" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="385.5" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="434.3" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.0" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="360.7" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="426.9" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="130.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="364.9" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="463.8" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="324.3" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="225.2" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="412.7" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="336.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.6" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="285.3" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="361.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="296.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="384.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="293.9" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="314.0" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="333.4" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="402.2" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="347.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="258.0" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="459.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="275.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="311.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="319.8" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="308.6" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="344.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.6" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="355.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.8" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="260.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="375.3" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="476.7" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.4" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="367.6" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="296.2" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="325.1" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="365.2" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.2" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="320.3" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="372.4" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.1" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="408.0" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.0" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="384.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="376.1" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.7" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="409.3" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.5" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.7" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="359.3" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.1" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.5" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="351.1" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="231.3" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="398.1" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.9" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="336.7" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="371.1" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="330.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="309.3" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="295.8" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="319.8" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="380.6" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="143.0" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="502.5" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="345.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="271.7" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.4" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="299.5" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="507.7" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.2" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="398.9" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="232.3" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.6" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="349.2" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.4" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="418.2" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.9" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.6" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="165.7" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="496.5" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="355.7" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.1" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="343.5" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="408.0" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.3" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="340.9" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="314.9" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="306.7" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="351.2" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="355.2" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.0" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="209.1" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="578.9" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="54.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="418.1" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="117.8" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="539.6" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="409.1" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="335.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="367.8" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="316.6" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="338.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.8" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="377.3" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="303.9" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="280.2" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="399.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="327.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="391.7" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.9" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="361.1" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="279.5" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="335.5" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="360.4" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="377.8" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="321.9" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.4" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="370.4" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.7" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="334.1" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.3" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="379.2" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="318.3" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="389.7" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.9" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.3" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="440.4" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="255.4" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="299.3" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="332.2" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.7" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="409.5" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="274.1" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="429.4" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.1" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.9" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="403.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="373.6" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="322.9" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="302.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="362.1" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="328.1" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="317.6" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.9" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="399.8" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.2" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.4" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="371.6" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="260.5" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="388.0" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.6" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="372.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="296.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="335.6" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="337.9" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="281.5" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="385.7" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.7" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.8" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="411.3" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="333.2" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.6" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="392.3" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="276.1" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="363.7" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="312.3" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.4" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="382.2" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="309.4" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="332.4" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.9" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="390.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="217.7" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="382.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="331.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="393.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="325.3" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="343.5" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="285.2" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="334.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="347.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="302.4" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="322.6" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<line x1="156.1" y1="119.5" x2="527.3" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
-<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Slower blocks</text>
-<text x="580.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Faster blocks</text>
-<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: change in blocks per day. Up: change in the median fee rate.</text>
+<circle cx="334.2" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="215.2" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="354.6" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="431.8" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.8" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="338.4" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.1" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="363.7" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="247.2" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="355.6" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="343.5" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="248.2" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="347.5" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="325.2" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="354.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="212.1" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="356.0" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="305.7" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="278.2" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="308.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="378.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="293.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="236.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="375.5" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="264.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="352.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="284.7" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.5" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="374.2" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="333.1" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="310.3" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="320.8" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="298.1" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="317.1" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="341.3" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="259.3" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="317.4" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="259.3" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="374.6" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.8" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="211.0" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="357.1" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="308.4" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="394.9" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.5" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="203.7" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="434.0" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="277.3" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="211.1" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="507.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="273.1" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="174.2" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="313.7" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="412.8" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="225.3" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="301.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="354.4" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="352.7" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="277.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="341.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="339.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="344.1" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="324.0" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="304.6" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="235.8" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="395.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="290.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="380.0" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="178.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="362.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="326.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="318.2" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="329.4" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="294.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="371.4" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="282.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="370.2" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="378.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="262.7" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="161.3" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="349.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="355.6" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="270.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="341.8" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="312.9" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="272.8" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="347.8" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="317.7" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.6" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="351.9" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="230.0" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="398.0" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="261.9" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="417.3" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.7" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="374.5" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="283.3" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="278.7" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="332.9" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.5" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="286.9" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="406.7" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="239.9" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="332.1" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="301.3" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="266.9" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="307.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="328.7" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="342.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="318.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="257.4" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="495.0" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="135.5" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="292.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="366.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="365.6" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="338.5" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="130.3" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="417.8" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="239.1" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="405.7" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="284.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="288.8" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="347.6" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.8" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="394.1" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="283.4" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="472.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="141.5" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="282.3" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="395.9" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="294.5" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="230.0" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="381.7" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="297.1" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="323.1" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="331.3" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="286.8" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="282.8" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="340.0" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="428.9" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="59.1" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="584.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.9" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="520.2" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="98.4" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.9" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="302.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="270.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="372.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="321.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="299.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="339.2" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="260.7" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="334.1" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="357.8" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="370.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="310.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="246.3" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="378.1" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="276.9" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="358.5" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="302.5" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="277.6" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="352.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="260.2" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="316.1" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="381.6" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="267.6" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="339.3" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="303.9" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="339.7" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="258.8" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="319.7" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="248.3" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="353.1" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="353.7" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="197.6" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="382.6" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="338.7" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="305.8" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="373.3" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.5" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="363.9" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="208.6" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.9" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.1" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="234.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="375.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="264.4" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="315.1" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="335.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="275.9" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="309.9" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="320.4" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="353.1" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.2" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="381.8" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="287.6" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="266.4" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="377.5" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="250.0" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="349.4" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="266.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="341.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="302.4" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="300.1" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="356.5" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.3" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.3" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="354.2" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="226.7" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="304.8" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="394.4" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="245.7" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="361.9" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="274.3" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="325.7" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="370.6" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="255.8" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="328.6" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="305.6" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="350.1" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="247.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="259.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="420.3" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="256.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="307.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="374.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="244.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="312.7" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="294.5" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="352.8" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="304.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="290.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="335.6" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="315.4" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<line x1="481.9" y1="119.5" x2="110.7" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
+<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">← Faster blocks</text>
+<text x="580.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Slower blocks →</text>
+<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: change in blocks per day, fewer to the right. Up: change in the median fee rate.</text>
 <text x="16" y="400" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge.</text>
 </svg>
 <svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img">
-<line x1="121.4" y1="24" x2="121.4" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="121.4" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-20%</text>
-<line x1="234.1" y1="24" x2="234.1" y2="340" stroke="var(--line)" stroke-width="2"/>
-<text x="234.1" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="326.2" y1="24" x2="326.2" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="326.2" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
+<line x1="336.6" y1="24" x2="336.6" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="336.6" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−20%</text>
+<line x1="223.9" y1="24" x2="223.9" y2="340" stroke="var(--line)" stroke-width="2"/>
+<text x="223.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="131.8" y1="24" x2="131.8" y2="340" stroke="var(--line)" stroke-width="1"/>
+<text x="131.8" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
 <line x1="54" y1="318.1" x2="404" y2="318.1" stroke="var(--line)" stroke-width="1"/>
 <text x="48" y="322.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷4</text>
 <line x1="54" y1="250.0" x2="404" y2="250.0" stroke="var(--line)" stroke-width="1"/>
@@ -536,255 +535,255 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="48" y="118.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×2</text>
 <line x1="54" y1="45.9" x2="404" y2="45.9" stroke="var(--line)" stroke-width="1"/>
 <text x="48" y="49.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×4</text>
-<circle cx="218.9" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="297.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.5" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="154.5" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.0" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="216.2" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.6" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="199.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="276.4" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.8" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.8" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="275.8" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="210.2" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="224.9" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.7" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="299.6" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.6" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.8" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="255.9" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="189.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="191.7" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.6" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.2" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.6" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.7" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="234.7" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="227.8" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.8" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.3" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="214.3" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.5" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.0" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.4" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.3" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.0" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="300.3" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="203.8" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="236.0" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="178.9" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.9" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.1" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="153.1" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.6" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="300.3" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="104.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.3" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="324.6" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="232.5" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="167.1" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.9" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.6" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.8" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.8" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="214.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.5" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="225.7" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.9" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="178.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="188.7" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="321.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="200.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="224.1" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="229.5" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="222.2" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="194.4" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="195.2" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="190.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.2" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="333.1" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="209.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.8" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="261.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="214.0" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="233.0" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.5" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="210.0" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="229.8" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.3" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="207.3" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.8" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="176.8" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.7" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="164.1" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.6" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.3" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.5" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="255.6" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.8" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.2" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.2" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="171.1" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="281.2" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.4" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.7" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.4" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="236.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="222.6" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="213.7" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="229.5" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="269.7" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="112.7" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.2" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="246.7" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="197.7" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="198.2" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="216.2" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.6" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="163.8" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="281.8" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="171.7" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.8" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.0" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="210.1" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.5" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="179.4" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.5" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="127.8" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="346.2" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.2" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="178.2" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.2" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.8" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.6" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.4" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="226.3" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.9" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.3" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.9" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.2" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="156.4" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="400.6" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="54.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.4" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="96.1" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="374.7" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.5" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="261.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="193.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="227.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="241.6" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.6" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.5" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.1" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="203.4" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="195.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="234.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="277.0" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="190.0" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.8" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="202.9" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="239.9" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.3" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="207.2" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.8" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.9" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.6" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="262.9" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.6" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="239.0" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.3" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.8" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="275.7" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.5" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.1" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="309.2" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="216.0" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.7" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="193.1" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.8" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="199.4" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="301.9" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="207.9" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.1" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="231.6" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="218.1" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="257.5" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.0" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.1" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.5" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.4" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.8" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.7" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="190.4" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="274.6" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.9" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="214.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.0" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="241.5" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.3" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="273.1" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.3" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.7" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="289.9" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.4" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="179.2" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="277.4" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="200.7" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="258.5" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="224.6" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="194.9" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.8" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="222.7" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.8" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.5" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="275.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.6" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="162.1" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="278.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="233.2" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.2" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.7" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.9" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="218.0" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="231.3" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<line x1="121.4" y1="119.5" x2="366.6" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
-<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">Slower blocks</text>
-<text x="400.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Faster blocks</text>
-<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: blocks per day. Up: median fee rate.</text>
+<circle cx="239.1" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="160.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.5" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="303.5" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="186.0" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="241.8" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="193.4" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="258.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="181.6" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.2" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="245.2" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="182.2" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="247.8" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="233.1" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="158.4" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.4" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="220.2" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="202.1" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="222.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="268.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="212.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="174.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="266.3" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="193.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="206.4" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="175.8" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.4" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.3" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="223.3" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="230.2" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="215.2" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="227.7" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="243.7" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="189.5" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.0" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="189.6" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.7" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="250.0" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="157.7" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="254.2" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="222.0" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="279.1" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="185.1" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="152.9" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="304.9" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="201.4" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="157.7" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="353.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="198.7" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="133.4" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="225.5" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="290.9" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="167.1" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="217.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.4" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.2" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="201.2" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="243.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="185.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="245.5" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="232.3" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="174.1" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="279.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="210.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="269.3" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="136.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="257.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="233.9" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.5" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="235.8" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="212.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="263.6" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="205.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="262.8" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="268.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="191.8" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="124.9" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="248.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.2" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="196.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="244.0" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="225.0" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="198.5" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="248.0" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.2" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="193.7" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="250.7" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="170.2" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="281.2" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="185.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="191.3" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="293.9" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="169.4" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.7" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="205.5" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="202.4" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.2" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.8" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="207.8" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="286.9" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="176.8" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="237.6" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="217.3" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="194.6" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="221.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="235.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="244.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="228.5" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="188.3" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="345.3" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="107.8" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="211.3" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="260.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="259.8" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="241.8" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="104.4" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="294.2" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="176.2" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="286.3" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="206.2" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="209.0" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="247.9" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="163.5" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="278.6" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="205.5" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="330.2" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="111.8" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="204.8" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="279.8" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="212.8" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="170.2" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="270.4" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="214.6" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="231.7" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="237.1" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="207.7" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="205.1" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.8" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="301.6" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="57.4" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="404.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="163.6" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="361.9" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="83.3" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="169.5" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="217.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="196.8" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="264.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="230.6" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="216.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.4" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="190.5" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="238.9" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="254.6" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="175.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="262.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="223.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="181.0" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="268.0" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="201.2" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="255.1" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="218.1" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="201.7" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="250.8" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="190.2" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="227.1" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="270.4" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="195.1" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.4" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.0" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.7" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="189.2" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="229.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="182.3" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.5" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.9" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="148.8" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="271.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="242.0" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="220.3" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="264.9" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="169.2" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="258.6" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="156.1" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="250.1" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="173.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="266.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="192.9" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="226.4" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="239.9" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="200.5" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="223.0" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="229.9" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.5" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="175.6" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="270.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="208.2" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="194.3" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="267.6" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="183.4" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.1" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="194.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="243.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="218.0" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="216.5" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="253.7" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="184.9" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.7" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="252.3" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="168.1" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.6" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="278.8" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="180.6" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="257.3" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="199.5" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="233.4" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="263.1" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="187.2" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="235.3" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="220.2" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="249.5" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="182.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="189.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="295.9" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="187.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="221.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="265.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="179.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="224.8" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="212.8" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="251.3" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="219.1" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="210.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="240.0" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<circle cx="226.7" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
+<line x1="336.6" y1="119.5" x2="91.4" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
+<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">← Faster blocks</text>
+<text x="400.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Slower blocks →</text>
+<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: blocks per day, fewer to the right. Up: median fee rate.</text>
 <text x="16" y="400" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came faster than in the period before; up, the median fee rate rose. Dots lean from top left to bottom right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
+<p class="read"><b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -794,66 +793,63 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).</p>
 <p>The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.</p>
 <figure class="fig" id="chart-ends">
-<p class="ctitle">The cheap end of the fee market moves most</p>
-<p class="csub">Change in fee rate for each 1% more blocks per day, at three points of the fee market, 2016–2024</p>
+<p class="ctitle">The cheap end of the fee market rose most</p>
+<p class="csub">How much higher the fee rate was when blocks came 10% slower, at three points of the fee market, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
-<line x1="190.0" y1="26" x2="190.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="190.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-7%</text>
-<line x1="241.4" y1="26" x2="241.4" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="241.4" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-6%</text>
-<line x1="292.9" y1="26" x2="292.9" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="292.9" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-5%</text>
-<line x1="344.3" y1="26" x2="344.3" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="344.3" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-4%</text>
-<line x1="395.7" y1="26" x2="395.7" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="395.7" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-3%</text>
-<line x1="447.1" y1="26" x2="447.1" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="447.1" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-2%</text>
-<line x1="498.6" y1="26" x2="498.6" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="498.6" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-1%</text>
-<line x1="550.0" y1="26" x2="550.0" y2="184" stroke="var(--line)" stroke-width="2"/>
-<text x="550.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="190.0" y1="26" x2="190.0" y2="184" stroke="var(--line)" stroke-width="2"/>
+<text x="190.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="249.0" y1="26" x2="249.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="249.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
+<line x1="308.0" y1="26" x2="308.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="308.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+40%</text>
+<line x1="367.0" y1="26" x2="367.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="367.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+60%</text>
+<line x1="426.0" y1="26" x2="426.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="426.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+80%</text>
+<line x1="485.0" y1="26" x2="485.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="485.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
+<line x1="544.0" y1="26" x2="544.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="544.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+120%</text>
 <text x="16" y="45" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest tenth</text>
-<line x1="202.3" y1="40" x2="365.1" y2="40" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="265.3" cy="40" r="6" fill="var(--btc)"/>
-<text x="375.1" y="45" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-5.5</text>
+<line x1="325.9" y1="40" x2="496.4" y2="40" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="423.6" cy="40" r="6" fill="var(--btc)"/>
+<text x="506.4" y="45" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+79%</text>
 <text x="16" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle (median)</text>
-<line x1="364.0" y1="96" x2="456.6" y2="96" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="401.4" cy="96" r="6" fill="var(--usd)"/>
-<text x="466.6" y="101" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-2.9</text>
+<line x1="252.2" y1="96" x2="326.9" y2="96" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="295.0" cy="96" r="6" fill="var(--usd)"/>
+<text x="336.9" y="101" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+36%</text>
 <text x="16" y="157" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest tenth</text>
-<line x1="445.9" y1="152" x2="513.0" y2="152" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="476.1" cy="152" r="6" fill="var(--ink)"/>
-<text x="523.0" y="157" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-1.4</text>
+<line x1="213.3" y1="152" x2="260.1" y2="152" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="238.2" cy="152" r="6" fill="var(--ink)"/>
+<text x="270.1" y="157" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+16%</text>
 </svg>
 <svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250" role="img">
-<line x1="16.0" y1="26" x2="16.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="66.6" y1="26" x2="66.6" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="66.6" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-6%</text>
-<line x1="117.1" y1="26" x2="117.1" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="167.7" y1="26" x2="167.7" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="167.7" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-4%</text>
-<line x1="218.3" y1="26" x2="218.3" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="268.9" y1="26" x2="268.9" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="268.9" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-2%</text>
-<line x1="319.4" y1="26" x2="319.4" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="370.0" y1="26" x2="370.0" y2="184" stroke="var(--line)" stroke-width="2"/>
-<text x="370.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="16.0" y1="26" x2="16.0" y2="184" stroke="var(--line)" stroke-width="2"/>
+<text x="16.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
+<line x1="74.0" y1="26" x2="74.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<line x1="132.0" y1="26" x2="132.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="132.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+40%</text>
+<line x1="190.0" y1="26" x2="190.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<line x1="248.0" y1="26" x2="248.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="248.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+80%</text>
+<line x1="306.0" y1="26" x2="306.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<line x1="364.0" y1="26" x2="364.0" y2="184" stroke="var(--line)" stroke-width="1"/>
+<text x="364.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+120%</text>
 <text x="16" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Cheapest tenth</text>
-<line x1="28.1" y1="56" x2="188.1" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="90.1" cy="56" r="6" fill="var(--btc)"/>
-<text x="198.1" y="61" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-5.5</text>
+<line x1="149.6" y1="56" x2="317.2" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="245.6" cy="56" r="6" fill="var(--btc)"/>
+<text x="327.2" y="61" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+79%</text>
 <text x="16" y="100" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Middle (median)</text>
-<line x1="187.1" y1="112" x2="278.1" y2="112" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="223.8" cy="112" r="6" fill="var(--usd)"/>
-<text x="288.1" y="117" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-2.9</text>
+<line x1="77.2" y1="112" x2="150.5" y2="112" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="119.2" cy="112" r="6" fill="var(--usd)"/>
+<text x="160.5" y="117" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+36%</text>
 <text x="16" y="156" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Dearest tenth</text>
-<line x1="267.6" y1="168" x2="333.6" y2="168" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="297.4" cy="168" r="6" fill="var(--ink)"/>
-<text x="343.6" y="173" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">-1.4</text>
+<line x1="38.9" y1="168" x2="85.0" y2="168" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="63.4" cy="168" r="6" fill="var(--ink)"/>
+<text x="95.0" y="173" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+16%</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each dot is the estimated change in the fee rate when blocks come 1% faster, with its range. Further left means a stronger response. The cheapest tenth of fee rates responds most; the dearest tenth least.</p>
+<p class="read"><b>How to read this:</b> each dot is how much higher the fee rate was when blocks came 10% slower (10% fewer a day), with its range. Further right means a stronger response. The cheapest tenth of fee rates rose most, about 79%; the dearest tenth least, about 16%.</p>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -867,59 +863,59 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="ctitle">Fullness and concentration: neither question is settled</p>
 <p class="csub">Change in the fee response, as a share of the usual response, with the range of each estimate</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
-<rect x="335.7" y="30" width="54.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
-<text x="362.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
+<rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
+<text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
 <line x1="200.0" y1="30" x2="200.0" y2="200" stroke="var(--line)" stroke-width="1"/>
 <text x="200.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-150%</text>
-<line x1="254.3" y1="30" x2="254.3" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="254.3" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-100%</text>
-<line x1="308.6" y1="30" x2="308.6" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="308.6" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-50%</text>
-<line x1="362.9" y1="30" x2="362.9" y2="200" stroke="var(--line)" stroke-width="2"/>
-<text x="362.9" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0%</text>
-<line x1="417.1" y1="30" x2="417.1" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="417.1" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+50%</text>
-<line x1="471.4" y1="30" x2="471.4" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="471.4" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
-<line x1="525.7" y1="30" x2="525.7" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="525.7" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+150%</text>
-<line x1="580.0" y1="30" x2="580.0" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="580.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
+<line x1="252.3" y1="30" x2="252.3" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="252.3" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-100%</text>
+<line x1="304.6" y1="30" x2="304.6" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="304.6" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-50%</text>
+<line x1="356.9" y1="30" x2="356.9" y2="200" stroke="var(--line)" stroke-width="2"/>
+<text x="356.9" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0%</text>
+<line x1="409.1" y1="30" x2="409.1" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="409.1" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+50%</text>
+<line x1="461.4" y1="30" x2="461.4" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="461.4" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
+<line x1="513.7" y1="30" x2="513.7" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="513.7" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+150%</text>
+<line x1="566.0" y1="30" x2="566.0" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="566.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
 <text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Fuller blocks</text>
-<line x1="206.8" y1="56" x2="378.4" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="310.1" cy="56" r="6" fill="var(--btc)"/>
+<line x1="206.5" y1="56" x2="371.8" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="306.0" cy="56" r="6" fill="var(--btc)"/>
 <text x="16" y="121" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (low)</text>
-<line x1="349.2" y1="116" x2="523.0" y2="116" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="410.2" cy="116" r="6" fill="var(--usd)"/>
+<line x1="343.7" y1="116" x2="511.1" y2="116" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="402.5" cy="116" r="6" fill="var(--usd)"/>
 <text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (high)</text>
-<line x1="376.0" y1="176" x2="578.4" y2="176" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="393.0" cy="176" r="6" fill="var(--usd)"/>
+<line x1="369.5" y1="176" x2="564.5" y2="176" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="385.8" cy="176" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
 </svg>
 <svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290" role="img">
-<rect x="153.1" y="30" width="54.9" height="170" fill="var(--line)" fill-opacity="0.45"/>
-<text x="180.6" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
+<rect x="148.1" y="30" width="52.9" height="170" fill="var(--line)" fill-opacity="0.45"/>
+<text x="174.6" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
 <line x1="16.0" y1="30" x2="16.0" y2="200" stroke="var(--line)" stroke-width="1"/>
-<line x1="70.9" y1="30" x2="70.9" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="70.9" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-100%</text>
-<line x1="125.7" y1="30" x2="125.7" y2="200" stroke="var(--line)" stroke-width="1"/>
-<line x1="180.6" y1="30" x2="180.6" y2="200" stroke="var(--line)" stroke-width="2"/>
-<text x="180.6" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0%</text>
-<line x1="235.4" y1="30" x2="235.4" y2="200" stroke="var(--line)" stroke-width="1"/>
-<line x1="290.3" y1="30" x2="290.3" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="290.3" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
-<line x1="345.1" y1="30" x2="345.1" y2="200" stroke="var(--line)" stroke-width="1"/>
-<line x1="400.0" y1="30" x2="400.0" y2="200" stroke="var(--line)" stroke-width="1"/>
-<text x="400.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
+<line x1="68.9" y1="30" x2="68.9" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="68.9" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">-100%</text>
+<line x1="121.7" y1="30" x2="121.7" y2="200" stroke="var(--line)" stroke-width="1"/>
+<line x1="174.6" y1="30" x2="174.6" y2="200" stroke="var(--line)" stroke-width="2"/>
+<text x="174.6" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0%</text>
+<line x1="227.4" y1="30" x2="227.4" y2="200" stroke="var(--line)" stroke-width="1"/>
+<line x1="280.3" y1="30" x2="280.3" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="280.3" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
+<line x1="333.1" y1="30" x2="333.1" y2="200" stroke="var(--line)" stroke-width="1"/>
+<line x1="386.0" y1="30" x2="386.0" y2="200" stroke="var(--line)" stroke-width="1"/>
+<text x="386.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
 <text x="16" y="60" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fuller blocks</text>
-<line x1="22.9" y1="72" x2="196.2" y2="72" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="127.2" cy="72" r="6" fill="var(--btc)"/>
+<line x1="22.6" y1="72" x2="189.7" y2="72" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="123.2" cy="72" r="6" fill="var(--btc)"/>
 <text x="16" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (low)</text>
-<line x1="166.8" y1="132" x2="342.4" y2="132" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="228.4" cy="132" r="6" fill="var(--usd)"/>
+<line x1="161.3" y1="132" x2="330.5" y2="132" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="220.7" cy="132" r="6" fill="var(--usd)"/>
 <text x="16" y="180" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (high)</text>
-<line x1="193.8" y1="192" x2="398.4" y2="192" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="211.0" cy="192" r="6" fill="var(--usd)"/>
+<line x1="187.3" y1="192" x2="384.4" y2="192" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
+<circle cx="203.9" cy="192" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
 </svg>
 </div>

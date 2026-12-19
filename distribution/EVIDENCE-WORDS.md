@@ -8,6 +8,11 @@ the reviewer eval passes (`tools/review_models.py`); the mechanical checks below
 The blockchain records outputs, coins, blocks, fees and times. It does not record people, payments, prices, holding
 periods or reasons.
 
+**The rule behind the table** (December 19, 2026): a word for a person (people, users, holders, savers, buyers) or a
+decision (pay, buy, save, price, choose, tidy up) needs evidence about people or decisions. Otherwise name what the chain
+records: the coin, amount, address or transaction. The table lists phrasings that broke this rule on the site; it is not
+the whole rule. Where this file and VOICE.md section 5 differ, this file is binding (WRITING-STANDARD.md section 3c).
+
 | Say | Don't say (unless the study shows it) |
 |---|---|
 | amounts recorded on Bitcoin's network, on-chain amounts, outputs | bitcoin payments, amounts sent, when people send (outside the methods notes that explain the difference) |

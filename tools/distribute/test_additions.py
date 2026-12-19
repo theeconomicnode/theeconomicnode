@@ -140,7 +140,7 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra=self.ED, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'next-question', 'surprise'])
@@ -157,7 +157,7 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**self.ED, 'finding_sentence': 'Outputs soared.'}, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
 
 
 class CaveatTests(unittest.TestCase):
@@ -169,7 +169,7 @@ class CaveatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**FormatTests.ED, 'does_not_show': self.DNS}, page=page)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 for p in posts:
@@ -181,7 +181,7 @@ class CaveatTests(unittest.TestCase):
                 self.assertIn('What it does not show: ' + self.DNS, raw)        # Nostr article summary
             sd2 = study_root(root, slug='t', extra={'does_not_show': 'Not on the page.'}, page='<p>Other text.</p>')
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media'])
+                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media', '--reason', 'test without media'])
 
     def test_press_package(self):
         sys.path.insert(0, os.path.join(HERE, '..'))
