@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
- "post_sha256": "0df44b2750a517b9118b1b7b79413d4410408cb7890d478ddd873f5331caf4a8",
+ "post_sha256": "11aff92f99c788ef9b18f9800ef90cd73291758e04e9b8f00a643aa65f9724b4",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-19",
@@ -8,52 +8,52 @@
  "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0234,
+ "cost_usd": 0.0222,
  "usage": {
-  "prompt_tokens": 22197,
-  "completion_tokens": 4925,
-  "total_tokens": 27122,
+  "prompt_tokens": 22242,
+  "completion_tokens": 4451,
+  "total_tokens": 26693,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4096,
+   "reasoning_tokens": 3584,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocked pending a plain-language explanation of the chance comparison. The X images also conflict with the text-only house rule.",
+ "verdict": "The opening presents a chance-adjusted comparison as raw rounding frequency, which blocks publication. The X version also includes images despite the text-only house rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "Each opening uses “beyond chance” without explaining the statistical comparison. Part 2’s “beyond what chance alone would give” does not explain how chance was estimated.",
-   "fix": "At first use in each version, add: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Amounts … were round in dollars far more often than in the euro, yuan, yen or pound” presents the comparison as raw rounding frequency. The study compares the extra share beyond chance and sets aside dollar- or bitcoin-round amounts for the other currencies.",
+   "fix": "Replace with: “From 2023 to November 2026, the extra share of Bitcoin transaction amounts under $10,000 on round dollar figures, beyond chance, was far greater than for the euro, yuan, yen or pound. For the other currencies we first set aside amounts that are round in dollars or bitcoin.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1 image alt text",
-   "problem": "The alt text lists the yuan’s 0.15% and the euro’s 0.19% as an “extra share” without distinguishing the yuan estimate from the faint euro pattern. The study says the yuan figure cannot be told apart from chance.",
-   "fix": "Add: “The yuan’s 0.15% can’t be told apart from chance; the euro’s 0.19% is the only one that stands out, and only a little, in a side check.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 3 images",
+   "problem": "The X version includes images, but X posts are text only under the house rule.",
+   "fix": "Remove the images and their alt text from the X version."
   },
   {
    "id": "F3",
    "severity": "minor",
-   "rule": 9,
-   "where": "X, parts 1 and 3",
-   "problem": "Both parts include image alt text, indicating attached charts, but X posts are text only by house rule.",
-   "fix": "Remove the images from the X version."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "The thread reports the rounding pattern but does not explain what it can tell a reader about the currency an amount was set in.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
   }
  ],
  "could_not_verify": [
-  "The supplied alt text does not establish whether the attached charts visibly retain their source, units, date range and meaningful captions."
+  "Whether the displayed charts retain their source, units, date range and meaningful captions; only their alt text is supplied."
  ],
  "responses": {}
 }
