@@ -60,10 +60,69 @@ class BankTests(unittest.TestCase):
         import datetime as dt
         utc = dt.timezone.utc
         self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 9, 50, tzinfo=utc)), dt.date(2026, 12, 12))
-        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 13, 0, tzinfo=utc)), dt.date(2026, 12, 13))
+        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 19, 0, tzinfo=utc)), dt.date(2026, 12, 13))   # 2 PM New York
+
+    def test_post_times_follow_new_york_across_daylight_saving(self):
+        import datetime as dt, postqueue as q
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 13), q.LAUNCH_TIME), '2027-03-13T14:45:00Z')   # EST
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 15), q.LAUNCH_TIME), '2027-03-15T13:45:00Z')   # EDT from Mar 14
+        self.assertEqual(q.ny_stamp(dt.date(2027, 3, 15), q.DAILY_POST_TIME), '2027-03-15T20:00:00Z')
 
     def test_numbers_ignores_small_counting_digits(self):
         self.assertEqual(B.numbers('3 checks found 10.9% in 2025'), ['10.9%', '2025'])
+
+
+    # Release-process audit, item 1 (founder, Dec 19, 2026): post text rules and the standards stamp on the bank itself.
+    def upcoming_bank(self):
+        import datetime as dt
+        b = copy.deepcopy(self.b)
+        b['standard'] = B.standard_hash()
+        return b, dt.date(2020, 1, 1)   # "today" before the study's date: the launch is still ahead
+
+    def test_rules_block_before_launch(self):
+        b, before = self.upcoming_bank()
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        mine = lambda: [e for e in B.check_rules(b, today=before)[0] if e.startswith(f'{b["slug"]}/{p["id"]}:')]
+        self.assertFalse(any('pointing back' in e for e in mine()))
+        p['text'] = 'But the share fell. ' + p['text']
+        self.assertTrue(any('pointing back' in e for e in mine()))
+
+    def test_rules_only_warn_after_launch(self):
+        import datetime as dt
+        b = copy.deepcopy(self.b)
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        p['text'] = 'But this proves it. ' + p['text']
+        E, W = B.check_rules(b, today=dt.date(2099, 1, 1))
+        self.assertEqual(E, [])
+        self.assertTrue(any('not blocking' in w for w in W))
+
+    def test_stamp_required_and_must_be_current(self):
+        b, before = self.upcoming_bank()
+        del b['standard']
+        self.assertTrue(any('no standards stamp' in e for e in B.check_rules(b, today=before)[0]))
+        b['standard'] = '000000000000'
+        self.assertTrue(any('writing rules changed' in e for e in B.check_rules(b, today=before)[0]))
+
+    def test_no_date_counts_as_ahead_and_force(self):
+        import datetime as dt
+        self.assertTrue(B.check_rules({**copy.deepcopy(self.b), 'standard': 'x'}, today=dt.date(2099, 1, 1), force_ahead=True)[0])
+        b = copy.deepcopy(self.b)
+        p = next(x for x in b['post'] if x.get('text') and x.get('type') not in B.NOT_STANDALONE and x.get('use') not in B.CARRIED)
+        p['alt'] = 'A chart that proves it, and a guarantee'
+        b['standard'] = B.standard_hash()
+        self.assertTrue(any('"guarantee"' in e for e in B.check_rules(b, force_ahead=True)[0]))
+
+    def test_stamp_writes_current_hash(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile('w', suffix='.toml', delete=False) as f:
+            f.write('slug = "x"\n\n[[post]]\nid = "a"\n')
+        try:
+            B.stamp(f.name)
+            self.assertEqual(B.load(f.name)['standard'], B.standard_hash())
+            B.stamp(f.name)   # restamping replaces, never adds a second line
+            self.assertEqual(open(f.name).read().count('standard ='), 1)
+        finally:
+            os.unlink(f.name)
 
 
 if __name__ == '__main__':

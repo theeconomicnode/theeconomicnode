@@ -435,7 +435,7 @@ class PackageTests(unittest.TestCase):
                                    'alt': 'Blank synthetic test image standing in for a published chart card.'}]},
                       open(os.path.join(sd, 'study.json'), 'w'))
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-discovery', '2027-01-14-s-thread'])
@@ -445,6 +445,48 @@ class PackageTests(unittest.TestCase):
                 thread = [p for p in posts if p.id.endswith('thread')][0]
                 self.assertNotIn('email', thread.platforms)    # the weekly digest emails subscribers instead
                 self.assertNotIn('https://', ''.join(x['text'] for x in thread.parts('x')))
+                # Package manifest (founder, Dec 19, 2026): every expected asset, skipped ones with the reason
+                import check as C, tomllib
+                man = tomllib.load(open(os.path.join(root, 'queue', '2027-01-14-s-thread', 'package.toml'), 'rb'))
+                got = {x['name']: (x['status'], x['note']) for x in man['asset']}
+                self.assertEqual(got['thread'][0], 'completed')
+                self.assertEqual(got['video'], ('skipped', 'test without media'))
+                self.assertEqual(got['narrated'], ('skipped', 'test without media'))
+                self.assertEqual(C.check_manifests(os.path.join(root, 'queue')), ([], []))
+                # A hand edit of a generated post is never overwritten silently (founder, Dec 19, 2026)
+                tp = os.path.join(root, 'queue', '2027-01-14-s-thread', 'post.toml')
+                self.assertFalse(package.hand_edited(tp))
+                open(tp, 'a').write('# a note\n')
+                self.assertTrue(package.hand_edited(tp))
+                with self.assertRaises(SystemExit):
+                    package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'x'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'x', '--force'])
+                self.assertFalse(package.hand_edited(tp))
+                # a skip without its reason is refused
+                with self.assertRaises(SystemExit):
+                    package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--force'])
+
+    def test_manifest_lists_missing_and_refuses_unexplained_skips(self):
+        import check as C
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, '2027-01-14-s-thread'); os.makedirs(d)
+            open(os.path.join(d, 'package.toml'), 'w').write(
+                'slug = "s"\n[[asset]]\nname = "video"\nstatus = "missing"\nnote = "over cap"\n'
+                '[[asset]]\nname = "narrated"\nstatus = "skipped"\nnote = ""\n')
+            E, N = C.check_manifests(root)
+            self.assertTrue(any('without a reason' in e for e in E))
+            self.assertTrue(any('video is MISSING' in n for n in N))
+
+    def test_narrated_video_estimate_and_optional_trim(self):
+        import video as V
+        spec = {'title': 'x ' * 20, 'summary': 'y ' * 16, 'slides': [{'caption': 'w ' * 39}, {'caption': 'w ' * 40},
+                                                                     {'caption': 'w ' * 37}]}
+        self.assertGreater(V.estimate_narrated(spec), V.EST_MAX_NARRATED)   # #6 before PR 595: 173 words, 91 s
+        self.assertIsNone(V.without_optional(spec))                           # nothing optional: never trimmed
+        spec['slides'][1]['optional'] = True
+        short = V.without_optional(spec)
+        self.assertEqual(len(short['slides']), 2)
+        self.assertLessEqual(V.estimate_narrated(short), V.EST_MAX_NARRATED)
 
     def test_refuses_unpublished(self):
         import package
