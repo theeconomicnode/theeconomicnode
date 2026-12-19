@@ -1,37 +1,43 @@
 # Translation review: /hi/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `21c6a759af3d224fd7e49f76060b1fa0391247783450892ddcaa0970e5e3bff1`; 28417 tokens in, 7641 out; about $0.07.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8fb9386bc833263b3b6abae5e614af2c2c5492496ff38d08c44998a52c6f1652`; 29484 tokens in, 7514 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The Hindi needs to preserve what the two concentration scenarios actually do, how the pre-set rule limits the reported conclusion, and what the fee-floor analysis and timestamp caveat do and do not say.
+Only after the fixes below. The Hindi preserves the main historical finding, but some passages change how the study qualifies its conclusions, describes its tests, or states what the data cannot establish.
 
 ## Findings
 
-- **F1** (major, segment 2): “भरावट और पूल संकेंद्रण का असर” can be read as an unresolved question about their direct effect on fees. The shorthand in the English refers to whether they change the fee response to slower blocks.  
-  Proposed fix: ब्लॉक की भरावट और पूल संकेंद्रण से यह प्रतिक्रिया बदलती है या नहीं: अनसुलझा।
-- **F2** (critical, segment 87): “(यह विश्लेषण इसे बिल्कुल स्थापित नहीं करता)” adds an emphatic judgment that is not in the English. The source limits what the estimate shows without adding a separate, absolute-sounding assessment of the analysis.  
-  Proposed fix: इससे यह नहीं पता चलता कि शुल्क प्रतिक्रिया नहीं दे सकते थे या कि शुल्क के उस न्यूनतम स्तर पर टिके रहने की वजह से प्रतिक्रिया लगभग शून्य रही।
-- **F3** (major, segment 101): “उन ब्लॉकों को पूलों से जोड़ने के दो परिदृश्यों” says unidentified blocks are assigned to pools. The scenarios instead count those blocks as coming from separate miners or from one miner; they do not match those blocks to identified pools.  
-  Proposed fix: और क्षमता सीमित करने के एक परखने योग्य पूर्वानुमान की जाँच करता है: पूल संकेंद्रण अधिक होने पर प्रतिक्रिया ज़्यादा मज़बूत होगी। जिन ब्लॉकों का पूल पता नहीं चला, उन्हें माइनरों को आवंटित करने के दो परिदृश्यों में यह जाँच की गई। सवाल अनसुलझा रहा।
-- **F4** (major, segment 135): “अंतराल वृत्ताकार मूविंग-ब्लॉक बूटस्ट्रैप हैं” identifies the intervals as the bootstrap itself rather than saying how the intervals were calculated.  
-  Proposed fix: अंतराल वृत्ताकार मूविंग-ब्लॉक बूटस्ट्रैप की पर्सेंटाइल विधि से निकाले गए हैं (हर खंड में 8 जोड़े; 2,000 पुनर्नमूने)।
-- **F5** (critical, segment 137): “H2 और H1b उसे स्पष्ट करते हैं” makes qualification sound like clarification, and “साथ ... भी बताया गया है” makes H1b sound like a separate result merely listed alongside the conclusion. The English says the pre-set rule limits what can be concluded and that H1b qualifies the relationship that is reported.  
-  Proposed fix: नतीजों की व्याख्या के लिए पहले से तय नियम के तहत (H3 अनसुलझा: निष्कर्ष को संबंध और भरावट तक सीमित रखें; H2 और H1b तय करते हैं कि इनके बारे में क्या कहा जा सकता है), भरावट वाला वाक्य हटा दिया गया है क्योंकि H2 समर्थित नहीं है। निष्कर्ष ब्लॉक आपूर्ति और शुल्क दरों के बीच के संबंध तक सीमित है, इस विशिष्टता के साथ कि पहले से तय तुलना में सस्ते छोर पर प्रतिक्रिया अधिक मज़बूत पाई गई (समर्थित परिणाम H1b)। भरावट को निष्कर्ष के रूप में रिपोर्ट नहीं किया गया है।
-- **F6** (major, segment 140): “पहले ही जाँचे जा चुके डेटा” can suggest that the data had already undergone a formal check. The source distinguishes earlier exploration from the later pre-specified checks and uses the glossary term for that distinction.  
-  Proposed fix: ये पहले से खोजे गए डेटा पर पूर्व-निर्धारित जाँचें हैं, अलग रखे गए डेटा से पुष्टि नहीं।
-- **F7** (critical, segment 143): “पुष्ट ब्लॉकों से बाहर होने पर” can suggest that transactions are removed after confirmation. The selection mechanism in the English is that low-fee transactions fail to make it into the blocks being measured, which can raise p10 even if bids do not change.  
-  Proposed fix: अगर कम शुल्क वाले लेनदेन पुष्ट ब्लॉकों में शामिल नहीं हो पाते, तो ब्लॉक का p10 बढ़ सकता है, भले ही किसी ने अपनी बोली न बदली हो। इसलिए बोली और चयन, दोनों संभावित तंत्र हैं।
-- **F8** (critical, segment 178): “लगभग दो घंटे तक क्रम से बाहर हो सकते हैं” can mean the timestamps remain out of order for about two hours. The two hours refer to the size of the discrepancy between timestamps, not how long the condition lasts.  
-  Proposed fix: ब्लॉक के टाइमस्टैम्प माइनर तय करते हैं। ब्लॉकों के क्रम में बाद के किसी ब्लॉक का टाइमस्टैम्प पहले के किसी ब्लॉक के टाइमस्टैम्प से लगभग दो घंटे तक पीछे हो सकता है। यह अंतर दो सप्ताह की अवधि के मुकाबले छोटा है।
-- **F9** (major, segment 185): “भीड़, कीमत और SegWit अपनाने के मुकाबले दैनिक शुल्क दरों का अनुमान” reads as a direct comparison of fee rates with those quantities. The English describes estimating fee rates in relation to those explanatory variables.  
-  Proposed fix: 2016–2021 के लिए आँकते हैं कि दैनिक शुल्क दरों का नेटवर्क की भीड़, बिटकॉइन की कीमत और SegWit अपनाए जाने से क्या संबंध है
-- **F10** (major, segment 186): “उन ब्लॉकों को पूलों से जोड़ने के दो परिदृश्यों” incorrectly describes the two scenarios as matching unidentified blocks to pools rather than counting them under alternative miner assignments.  
-  Proposed fix: और क्षमता सीमित करने के एक परखने योग्य पूर्वानुमान की जाँच करता है: पूल संकेंद्रण अधिक होने पर प्रतिक्रिया ज़्यादा मज़बूत होगी। जिन ब्लॉकों का पूल पता नहीं चला, उन्हें माइनरों को आवंटित करने के दो परिदृश्यों में यह जाँच की गई। सवाल अनसुलझा रहा।
-- **F11** (major, segment 193): “पूर्व शोध जाँचें” can mean earlier checks of this study. The audit entry is about checks of prior research.  
-  Proposed fix: पहले के शोध की जाँच: शुरुआत में चरण A, फ़्रीज़ करने से पहले क्षमता सीमित करने पर चरण B
+- **F1** (major, segment 2): “भरावट और पूल संकेंद्रण का असर: अनसुलझा” frames the question as what effect fullness and concentration have. The English leaves open whether either changes the fee response at all.  
+  Proposed fix: ब्लॉकों की भरावट और माइनिंग पूलों का संकेंद्रण: दोनों सवाल अनसुलझे हैं।
+- **F2** (critical, segment 85): “ऐसा करने वाला कोई एक पूल … दिखे” makes the limitation sound like an inability to identify a pool. The English says the aggregate figures might not show that an individual pool withheld space at all.  
+  Proposed fix: यह नहीं दिखा सकता कि पूल कभी जगह नहीं रोकते, और अगर कोई एक पूल जगह रोकता भी हो, तो ज़रूरी नहीं कि उसका असर इन कुल आँकड़ों में दिखे।
+- **F3** (critical, segment 87): “(यह विश्लेषण इसे बिल्कुल स्थापित नहीं करता)” adds an emphatic disclaimer absent from the English. The source says the estimate does not show either that fees could not respond or that the floor caused the flat result.  
+  Proposed fix: इससे न तो यह पता चलता है कि शुल्क प्रतिक्रिया नहीं दे सकते थे, न यह कि न्यूनतम शुल्क सीमा के कारण प्रतिक्रिया सपाट रही।
+- **F4** (critical, segment 101): “उन ब्लॉकों को पूलों से जोड़ने के दो परिदृश्यों” describes matching unidentified blocks to pools. The two scenarios instead count those blocks as coming from separate miners or from one separate miner.  
+  Proposed fix: यह अध्ययन 2016 से 2024 तक की हर दो सप्ताह की अवधि में शुल्क बाज़ार के तीन बिंदुओं पर आपूर्ति–शुल्क संबंध मापता है। जिन ब्लॉकों की पूल पहचान तय नहीं हो सकी, उनके आवंटन के दो परिदृश्यों में यह क्षमता सीमित करने से जुड़े एक मापने योग्य पूर्वानुमान को परखता है: पूल संकेंद्रण अधिक होने पर प्रतिक्रिया ज़्यादा मज़बूत होगी। सवाल अनसुलझा रहा।
+- **F5** (critical, segment 116): “बहुत कम गुंजाइश” strengthens “little room” to “very little room.” The possibility marker is preserved, but the degree of constraint is overstated.  
+  Proposed fix: बाज़ार के बीच के शुल्क ज़्यादातर न्यूनतम सीमा पर रहे, जहाँ आपूर्ति में बदलाव के प्रति उनकी प्रतिक्रिया की गुंजाइश कम रही हो सकती है।
+- **F6** (critical, segment 137): “H2 और H1b उसे स्पष्ट करते हैं” makes the two tests explanations rather than conditions on the conclusion. “जिसके साथ … भी बताया गया है” then presents the cheap-end result as an additional item, rather than as a qualification of the supported relationship.  
+  Proposed fix: पहले से तय व्याख्या-नियम के तहत, अगर H3 अनसुलझा रहे तो निष्कर्ष को संबंध और ब्लॉकों की भरावट तक सीमित रखना है, और H2 तथा H1b के नतीजों के अनुसार उसे सीमित या विशिष्ट करना है। H2 समर्थित नहीं है, इसलिए भरावट वाला वाक्य हटा दिया गया है। निष्कर्ष ब्लॉक आपूर्ति और शुल्क दरों के बीच का संबंध है, इस विशेषता के साथ कि सस्ते छोर पर प्रतिक्रिया अधिक मज़बूत थी। सस्ते छोर का यह परिणाम (H1b) पहले से निर्दिष्ट था और परीक्षण में समर्थित रहा। भरावट को निष्कर्ष के रूप में रिपोर्ट नहीं किया गया है।
+- **F7** (major, segment 140): “खोजबीन में पहले ही जाँचे जा चुके डेटा पर पहले से तय जाँचें” blurs the distinction between exploring the data and running the pre-specified checks. It also departs from the fixed term for this type of check.  
+  Proposed fix: ये पूर्व-निर्धारित जाँचें हैं (पहले से खोजे गए डेटा पर), अलग रखे गए डेटा से पुष्टि नहीं।
+- **F8** (critical, segment 146): “मॉडल और सीमाएँ चुनने” can be read, in a paragraph about intervals, as choosing the interval bounds. The English says that resampling does not correct for choosing the model and the decision thresholds after exploration.  
+  Proposed fix: उसी ऐतिहासिक डेटा की खोजबीन करने के बाद मॉडल और निर्णय के सीमा-मान चुनने के असर की भरपाई पुनर्नमूनाकरण भी नहीं करता।
+- **F9** (critical, segment 150): “प्रतिदिन ब्लॉक के हर लॉग पॉइंट पर” does not clearly identify the denominator as a change in the log of the daily block count between consecutive periods. It can read as a coefficient on the level of block production.  
+  Proposed fix: 2016–2024 में, कीमत के प्रतिफल को ध्यान में रखते हुए, लगातार कठिनाई अवधियों के बीच प्रतिदिन आने वाले ब्लॉकों की संख्या में हर लॉग पॉइंट के बदलाव पर ब्लॉक की माध्यिका शुल्क दर में -2.89 लॉग पॉइंट का बदलाव था (-3.62 से -1.82)।
+- **F10** (major, segment 152): The status label “अनिर्णीत” differs from “अनसुलझा” in the test table for the same H2 result, making the two displays look as though they use different classifications.  
+  Proposed fix: Replace <b>अनिर्णीत</b> with <b>अनसुलझा</b>.
+- **F11** (major, segment 153): “अनिर्णीत” in the label and final clause differs from “अनसुलझा” in the test table for the same overall H3 decision.  
+  Proposed fix: Use <b>अनसुलझा</b> in the label and “पहले से तय नियम के अनुसार कुल मिलाकर अनसुलझा।” in the final clause.
+- **F12** (critical, segment 167): “दोनों मापों पर … विपरीत दिशा … या दोनों पर …” explicitly requires the two bounds to fall in the same category for a “not supported” decision. The English does not explicitly impose that requirement and can also be read as allowing one bound in each of the two listed categories. This affects how a mixed result would be classified.  
+  Proposed fix: कुल मिलाकर “संगत” केवल तब जब दोनों सीमाओं के परिणाम जगह सीमित करने के पूर्वानुमान की दिशा में हों और इतने बड़े हों कि मायने रखें; “समर्थित नहीं” केवल तब जब दोनों परिणाम विपरीत दिशा या मायने रखने वाली अंतःक्रिया न होने की श्रेणी में हों; अन्यथा अनसुलझा।
+- **F13** (major, segment 182): “एक ही नियंत्रण में आने वाले अलग-अलग पूलों को अलग गिने जाने” adds a specific counting outcome and narrows the limitation. The English says neither scenario accounts for pools under common control, without specifying how those pools were counted.  
+  Proposed fix: इन दोनों परिदृश्यों में से कोई भी गलत लेबल वाले टैग या साझा नियंत्रण वाले पूलों का हिसाब नहीं रखता।
+- **F14** (critical, segment 186): As in segment 101, “उन ब्लॉकों को पूलों से जोड़ने के दो परिदृश्यों” misstates the assignment scenarios as matching unidentified blocks to pools.  
+  Proposed fix: यह अध्ययन 2016 से 2024 तक की हर दो सप्ताह की अवधि में शुल्क बाज़ार के तीन बिंदुओं पर आपूर्ति–शुल्क संबंध मापता है। जिन ब्लॉकों की पूल पहचान तय नहीं हो सकी, उनके आवंटन के दो परिदृश्यों में यह क्षमता सीमित करने से जुड़े एक मापने योग्य पूर्वानुमान को परखता है: पूल संकेंद्रण अधिक होने पर प्रतिक्रिया ज़्यादा मज़बूत होगी। सवाल अनसुलझा रहा।
 
 ## Could not verify
 
-- Segment 167: The English does not unambiguously say how to classify a mixed case in which one concentration bound is opposite to the prediction and the other shows no material interaction. The Hindi chooses the reading that both bounds must fall in the same class; the P020 protocol text was not supplied to verify that choice.
-- The destination pages were not supplied, so I could not verify whether internal link text such as segment 124 is an official page title subject to the English-title-plus-bracketed-translation rule or descriptive navigation text.
+- Segment 167: the supplied wording does not establish whether one opposite-direction result and one no-material-interaction result together qualify as “not supported.” The authors should confirm this against the protocol.
+- The rendered chart images and linked materials were not supplied. The review covers the provided chart text, alt text and link markup, not the rendered images or the contents of the link destinations.

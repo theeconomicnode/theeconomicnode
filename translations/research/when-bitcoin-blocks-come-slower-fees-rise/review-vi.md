@@ -1,58 +1,58 @@
 # Translation review: /vi/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `76ff7208739b5276b00f209f0d48c88d2cb71a90a51282d75a10839fe53fecf3`; 28576 tokens in, 10162 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `b3f716fec72a878343d7cd514169c2eb7be91b60fff10a75ec524e25cba73d9f`; 29617 tokens in, 8511 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The Vietnamese needs to distinguish more clearly between what the study could not establish and what it merely did not find, and to state several statistical comparisons and decision rules more precisely.
+Only after the fixes below. The translation needs to preserve the historical scope of the headline, distinguish fee rates from total fees, and describe the uncertainty intervals and their reference quantities without adding statistical claims.
 
 ## Findings
 
-- **F1** (major, segment 2): “Mức đầy, độ tập trung pool: chưa rõ” can be read as saying that fullness and pool concentration themselves are unknown. What remains unresolved is whether either makes the fee response stronger.  
-  Proposed fix: Vẫn chưa xác định được liệu mức độ đầy của khối hay độ tập trung của các pool khai thác có làm phản ứng của phí mạnh hơn hay không.
-- **F2** (major, segment 19): “Mỗi khối chứa một lượng giới hạn” does not identify what is limited. After “Để gửi bitcoin,” a reader could take it to mean that each block can carry only a limited amount of bitcoin, rather than that it has limited room for transactions.  
-  Proposed fix: Mỗi khối chỉ có một lượng không gian nhất định dành cho giao dịch
-- **F3** (major, segment 64): “Phải trả giá cao hơn” can mean having to pay more. “Have to bid up” refers specifically to raising the fee offered to get included, not to a payment already made.  
-  Proposed fix: nên muốn được đưa vào khối, các giao dịch này phải đưa ra mức phí cao hơn.
-- **F4** (critical, segment 85): “Nó không cho thấy rằng” says the analysis does not show this. “It cannot show” states a limit on what the analysis can establish.  
-  Proposed fix: Phân tích này không thể chứng minh rằng các pool không bao giờ giữ lại không gian khối; nếu một pool riêng lẻ làm vậy, hành vi đó cũng không nhất thiết thể hiện trong các số liệu tổng hợp này.
-- **F5** (critical, segment 96): “Cho kết quả đi ngược chiều” states the opposite-direction result more firmly than “pointed the other way,” which describes what the additional check indicated without treating it as conclusive.  
-  Proposed fix: một phép kiểm tra bổ sung có tính đến yếu tố thời gian gợi ý chiều ngược với dự đoán của giả thuyết hạn chế không gian khối.
-- **F6** (major, segment 98): “Mức độ chặt của thị trường” is a literal rendering of “how tight the market was” that can suggest strict market rules. Here, tightness is about how scarce block space was relative to demand.  
-  Proposed fix: Với những ai đang xem xét năng lực xử lý giao dịch của Bitcoin, đây là thước đo cho thấy nguồn cung không gian khối eo hẹp đến mức nào so với nhu cầu trong những năm này: những thay đổi nhỏ về nguồn cung có tác động lớn.
-- **F7** (critical, segment 104): “Không thể giảm thêm” turns an effective fee floor into an absolute claim that fees cannot go any lower. The English asks about times when the floor constrains fees.  
-  Proposed fix: Khi mức sàn giới hạn mức phí trên thị trường, bao nhiêu không gian khối không được sử dụng, và ai trả phí cao hơn mức sàn?
-- **F8** (critical, segment 120): In “với trình chạy riêng và các quy tắc đặt ra trước khi thấy các chu kỳ đó,” the timing condition reads as applying only to the rules. The commitment, made explicit in segment 140, also covers the runner.  
-  Proposed fix: Phép kiểm định trên dữ liệu các chu kỳ của năm 2027 sẽ có trình chạy riêng và bộ quy tắc riêng, cả hai đều được ấn định trước khi xem dữ liệu của các chu kỳ đó. Phép kiểm định này sẽ được công bố dưới dạng một phiên bản mới có ghi ngày; phiên bản hiện tại vẫn được lưu lại.
-- **F9** (major, segment 135): “Trung vị trên các khối của chu kỳ của phân vị thứ q” obscures the two aggregation steps: first calculate the fee-rate percentile within each block, then take the median across blocks in the period.  
-  Proposed fix: tỷ lệ phí q của chu kỳ là trung vị, tính trên các khối trong chu kỳ, của các giá trị phân vị thứ q về tỷ lệ phí tính riêng cho từng khối (q = 10, 50, 90).
-- **F10** (major, segment 137): “Thu hẹp kết luận về mối quan hệ và mức đầy” reads as narrowing a conclusion already about those topics. The rule narrows the scope to those two topics when H3 is unresolved, before H2 and H1b further qualify the conclusion.  
-  Proposed fix: nếu H3 chưa giải quyết được thì thu hẹp phạm vi kết luận, chỉ còn xét mối quan hệ giữa nguồn cung khối và tỷ lệ phí cùng với mức độ đầy của khối; kết quả H2 và H1b tiếp tục giới hạn hoặc bổ sung kết luận
-- **F11** (critical, segment 140): “Không thể chạy cửa sổ một năm như đã viết” leaves “như đã viết” dangling: it can read as “as stated,” rather than limiting the claim to what the script can do in its current form.  
-  Proposed fix: ở dạng hiện tại, tập lệnh đã đóng băng không thể chạy phép kiểm định trên một cửa sổ dữ liệu dài một năm.
-- **F12** (critical, segment 145): “Không kiểm soát được” suggests an inability to control for these influences. The English states what the model's price-return adjustment does not control for, without claiming that control is impossible.  
-  Proposed fix: Mô hình tính đến lợi suất giá bitcoin của chu kỳ thứ hai, nhưng không kiểm soát nhu cầu giao dịch, độ biến động hay những thay đổi về chế độ thị trường.
-- **F13** (critical, segment 146): “Không phải khoảng lấy mẫu tổng thể” can be read as a statement about the overall sample. The limitation is that the intervals do not represent uncertainty from sampling a population.  
-  Proposed fix: mọi chu kỳ đủ điều kiện đều được đưa vào, nên các khoảng này không phản ánh sự bất định do lấy mẫu từ một tổng thể.
-- **F14** (major, segment 146): “Các biến thể về độ dài khối” can be mistaken for variations in Bitcoin block length. The audit varied the length of the blocks used in the bootstrap resampling.  
-  Proposed fix: Một cuộc kiểm toán chạy lại 2.000 lượt lấy mẫu lại và kiểm tra cả các biến thể về độ dài khối bootstrap lẫn các biến thể về mức đầy
-- **F15** (critical, segment 152): “Chênh lệch giữa … và …” does not specify the subtraction order. “Fuller minus slacker” defines that order, which determines the sign of the reported estimate.  
-  Proposed fix: Độ dốc của nhóm chu kỳ có tỷ lệ khối đầy cao hơn trừ độ dốc của nhóm có tỷ lệ khối đầy thấp hơn, tính theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị: -49% (-144% đến +14%).
-- **F16** (major, segment 153): “Thay đổi của độ dốc trên khoảng tứ phân vị” can be read as variation somewhere within the range. The estimate is the change in slope for an increase in concentration of one interquartile range, expressed relative to the slope.  
-  Proposed fix: Mức thay đổi của độ dốc khi độ tập trung tăng thêm một khoảng tứ phân vị, tính theo tỷ lệ so với độ dốc:
-- **F17** (major, segment 161): “Bị mâu thuẫn” does not clearly identify the decision: the result contradicts the hypothesis, rather than the hypothesis being internally inconsistent.  
-  Proposed fix: kết quả trái với giả thuyết nếu cận dưới &gt; 0
-- **F18** (major, segment 174): “Năm đã căn giữa” reads like a formatting instruction. “Centered year” is a transformed year variable used in the interaction term.  
-  Proposed fix: thêm tích tương tác giữa nguồn cung và biến năm đã được định tâm, vì độ tập trung tăng theo thời gian
-- **F19** (critical, segment 182): “Không cách nào xử lý được” can be read as saying that no method can handle these cases. “Neither handles” limits that statement to the two assignment scenarios.  
-  Proposed fix: và cả hai kịch bản đều không xử lý trường hợp thẻ bị gắn sai hoặc nhiều pool cùng chịu sự kiểm soát của một bên.
-- **F20** (major, segment 185): “Đặt độ co giãn … ở khoảng” can sound as though Buterin set an assumed value. The English refers to an estimate obtained from the two natural experiments.  
-  Proposed fix: và ước tính độ co giãn của nhu cầu giao dịch Bitcoin vào khoảng 0,4–0,7
-- **F21** (major, segment 185): “Phản ứng giữa nguồn cung và phí” describes an unspecified relationship between two variables. The prediction is directional: fees respond more strongly to changes in supply at higher concentration.  
-  Proposed fix: Chúng tôi kiểm định một dự đoán từ cơ chế của họ: phí phản ứng mạnh hơn trước thay đổi của nguồn cung khối khi độ tập trung cao hơn. Phép kiểm định chưa cho phép kết luận về dự đoán này.
-- **F22** (major, segment 232): “Không có … kiểm tra … nào thay đổi” refers to checks in general. In this revision disclosure, “test” means the formal statistical test, which the page otherwise calls “phép kiểm định.”  
-  Proposed fix: Không. Chỉ là cách diễn đạt của bài viết; không có con số, phép kiểm định, phát hiện hay kết luận nào thay đổi.
+- **F1** (critical, segment 1): “Khi khối bitcoin đến chậm hơn, phí cao hơn” reads as a general rule. The English headline reports what happened in the period studied.  
+  Proposed fix: Trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn
+- **F2** (critical, segment 4): “Khi khối bitcoin đến chậm hơn, phí cao hơn” again loses the historical scope of “came” and “were.”  
+  Proposed fix: Trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn
+- **F3** (critical, segment 54): “Khoảng tin cậy 95%” labels the ranges as confidence intervals. The English says only “95% intervals” and explains these ranges in terms of resampling the observed history.  
+  Proposed fix: Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”.
+- **F4** (critical, segment 58): “Khoảng tin cậy 95%” adds the confidence-interval label that the English leaves unstated.  
+  Proposed fix: Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”.
+- **F5** (critical, segment 71): “Khoảng tin cậy 95%” labels the plotted ranges as confidence intervals, whereas the English calls them “95% intervals.”  
+  Proposed fix: Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”.
+- **F6** (critical, segment 77): “Khoảng tin cậy 95%” again adds a statistical label absent from the English.  
+  Proposed fix: Replace “khoảng tin cậy 95%” with “các khoảng ước lượng 95%”.
+- **F7** (critical, segment 83): “Phản ứng của phí thông thường” can mean the response of ordinary fees. “Usual” modifies the response, which is the benchmark for the plotted changes.  
+  Proposed fix: <b>Cách đọc:</b> mỗi chấm cho biết mức thay đổi so với phản ứng thường thấy của phí, kèm khoảng ước lượng tương ứng.
+- **F8** (critical, segment 85): “Nó không cho thấy” says the analysis did not show that pools never hold back space. “It cannot show” states a limit on what the analysis can establish.  
+  Proposed fix: Phân tích này không thể cho thấy rằng các pool không bao giờ giữ lại không gian khối; nếu chỉ một pool làm vậy, điều đó cũng không nhất thiết thể hiện trong các số liệu tổng hợp này.
+- **F9** (major, segment 91): “Để mô tả phần bất định đó” says the scenarios describe the uncertainty. “We bound that uncertainty” says what the two scenarios are used to delimit, without claiming they bound true concentration.  
+  Proposed fix: Thay vì đoán, chúng tôi dùng hai kịch bản gán khối, cận dưới và cận trên, để xác định phạm vi bất định do thiếu nhãn.
+- **F10** (major, segment 95): “Thợ đào hoặc pool ... đánh vào các giao dịch rẻ nhất trước” can read as miners or pools targeting those transactions. The English describes which transactions would be affected first as a consequence of withholding space.  
+  Proposed fix: Việc thợ đào hoặc pool giữ lại không gian khối cũng có thể làm phí tăng và ảnh hưởng trước tiên đến các giao dịch có tỷ lệ phí thấp nhất.
+- **F11** (major, segment 98): “Mức độ chặt của thị trường” can suggest strict rules rather than scarce block space relative to demand. The English refers to the latter.  
+  Proposed fix: Với những ai đang xem xét khả năng xử lý giao dịch của Bitcoin, đây là một thước đo mức độ eo hẹp của nguồn cung không gian khối so với nhu cầu trong những năm này: ngay cả những thay đổi nhỏ về nguồn cung cũng có tác động lớn.
+- **F12** (critical, segment 104): “Không thể giảm thêm” makes further fee reductions sound impossible. The English asks about periods when the fee floor is binding; the study describes that floor as the lowest level wallets commonly pay, not an absolute minimum.  
+  Proposed fix: Khi phí chạm mức sàn và mức sàn hạn chế khả năng giảm thêm, bao nhiêu không gian khối không được sử dụng, và ai trả cao hơn mức sàn?
+- **F13** (critical, segment 107): “Mức phí” can mean the total fee rather than the fee rate. “Gần đây” can also refer to the present, whereas “had been coming slowly” refers to the preceding pace at the time of the historical observations.  
+  Proposed fix: Trong những năm được nghiên cứu, tỷ lệ phí cao hơn khi nhịp tạo khối trước đó chậm, với mức tăng lớn nhất ở nhóm giao dịch có tỷ lệ phí thấp nhất.
+- **F14** (critical, segment 146): “Không phải khoảng lấy mẫu tổng thể” can read as a statement about sampling intervals or sampling the entire population. The limitation is that the reported ranges do not represent uncertainty from sampling a population.  
+  Proposed fix: Mọi chu kỳ đủ điều kiện đều được đưa vào, nên các khoảng này không phản ánh độ bất định do lấy mẫu từ một tổng thể.
+- **F15** (critical, segment 152): “Độ dốc trung vị” can mean the median of several slope estimates. Here the denominator is the slope for the median fee rate, as specified in the methods.  
+  Proposed fix: Độ dốc của nhóm chu kỳ đầy hơn trừ độ dốc của nhóm chu kỳ ít đầy hơn, tính theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị: -49% (-144% đến +14%).
+- **F16** (critical, segment 153): “Cận dưới +44%” and “cận trên +28%” can be read as the endpoints of one interval. The numbers are estimates from two different concentration assignment scenarios, each with its own interval.  
+  Proposed fix: Thay đổi của độ dốc khi độ tập trung tăng một khoảng tứ phân vị, tính theo tỷ lệ so với độ dốc: theo kịch bản cận dưới, +44% (-13% đến +148%); theo kịch bản cận trên, +28% (+12% đến +199%, ngược chiều với dự đoán của giả thuyết hạn chế không gian khối). Kết quả chung vẫn chưa phân định theo quy tắc đã định trước.
+- **F17** (major, segment 161): “Bị mâu thuẫn” leaves it unclear what is contradicted. The threshold specifies when the result contradicts the hypothesis, not when the result is internally inconsistent.  
+  Proposed fix: Giả thuyết được ủng hộ nếu cận trên &lt; 0; kết quả mâu thuẫn với giả thuyết nếu cận dưới &gt; 0.
+- **F18** (critical, segment 172): “Các khoảng độ tập trung” can be read as intervals for concentration itself. The fixed-denominator caveat applies to the intervals for the estimated interaction with concentration.  
+  Proposed fix: Các khoảng ước lượng cho tương tác với độ tập trung được tính với giả định độ dốc ở mẫu số là cố định.
+- **F19** (critical, segment 182): “Các thẻ bị gắn nhầm” suggests accidental mislabelling only. “Mislabelled tags” includes incorrect labels whether accidental or deliberate. “Dưới cùng một quyền kiểm soát” also obscures that the same party may control multiple pools.  
+  Proposed fix: Không kịch bản nào xử lý được trường hợp nhãn bị gán sai hoặc nhiều pool do cùng một bên kiểm soát.
+- **F20** (major, segment 235): “Mức phí dự kiến sẽ cao hơn” turns the quoted advice to the reader into an impersonal forecast. “Đánh giá bên ngoài” also drops the distinction between an audit and a general assessment.  
+  Proposed fix: &quot;Điều này có ý nghĩa gì với bạn&quot; nay mô tả mối liên hệ quan sát được trong những năm nghiên cứu, chứ không đưa ra dự báo: &quot;hãy dự tính mình sẽ trả nhiều hơn&quot; là cách nói quá mạnh về một mối liên hệ trong quá khứ. <span class="muted">Lý do: Cách diễn đạt dựa trên bằng chứng: mọi đoạn văn ngắn trích từ một nghiên cứu đều giữ nguyên các giới hạn của nghiên cứu đó (một cuộc kiểm toán bên ngoài đối với trang web, ngày 18 tháng 12 năm 2026).</span>
+- **F21** (critical, segment 239): The quoted wording “khối đến chậm hơn, phí cao hơn” still reads as a general rule, obscuring the very change this revision-log entry documents.  
+  Proposed fix: Tiêu đề nay nói điều đã xảy ra trong những năm được nghiên cứu (&quot;trong giai đoạn nghiên cứu, phí cao hơn khi các khối bitcoin đến chậm hơn&quot;) thay vì nêu một quy tắc chung.
+- **F22** (major, segment 244): “Không ... dấu hiệu ... nào thay đổi” can refer to signals or indicators in the findings. “Mark” here means a plotted mark in the chart; the log is saying the graphics representing the data did not change.  
+  Proposed fix: Không có con số, dấu biểu diễn dữ liệu hay phát hiện nào thay đổi, và mọi đầu ra đều được dựng lại giống hệt từng byte.
 
 ## Could not verify
 
-- The actual scatterplot axes were not supplied. Segment 38 describes changes, whereas segment 44 names levels. Both translations follow their respective English segments; the intended labels cannot be verified from the text alone.
+- The chart images were not supplied, so I could not check text embedded in the images or verify the rendered axes and plotted marks against the supplied captions and alt text.
