@@ -2466,6 +2466,13 @@ def media_kit_body():
             '<p>We can explain our findings and methods. We don\'t give investment advice, price views or trading signals.</p>']
     return '\n'.join(out)
 
+def _open_csv(path):
+    """A published CSV opened as text, gzip-compressed (.csv.gz) or not."""
+    if path.endswith('.gz'):
+        import gzip
+        return gzip.open(path, 'rt', encoding='utf-8')
+    return open(path, encoding='utf-8')
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2474,7 +2481,7 @@ def iso_coverage(slug, csvs, period=''):
     for f in csvs:
         path = os.path.join(ROOT, 'studies', slug, f)
         if not os.path.isfile(path): continue
-        with open(path, encoding='utf-8') as fh:
+        with _open_csv(path) as fh:
             head = fh.readline().strip().split(',')
             col = next((i for i, c in enumerate(head) if c in ('day', 'date')), None)
             ycol = next((i for i, c in enumerate(head) if c in ('year', 'y')), None)
@@ -2505,7 +2512,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = open(path, encoding='utf-8').readline().strip().split(',') if os.path.isfile(path) else []
+        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
@@ -2525,14 +2532,14 @@ def study_head(entry, sj, files, head_doc=''):
             ('citation_public_url', url), ('citation_abstract_html_url', url), ('citation_language', 'en'), ('DC.rights', LICENCE_URL)]
     if doi: tags.append(('citation_doi', doi))
     if sj.get('version'): tags.append(('citation_technical_report_number', f'{kind}, version {sj["version"]}'))
-    csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
+    csvs = sorted(f for f in files if f.startswith('data/') and f.endswith(('.csv', '.csv.gz')))  # gzipped CSVs for large daily tables (#6)
     dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
                'url': url + 'materials/#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
                'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
                'subjectOf': {'@id': url + '#article'},
-               'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
+               'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/gzip' if f.endswith('.gz') else 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
     # ISO 8601 interval from the data itself (Dataset Search reads only that form); the period wording stays in the description.
     if (cov := iso_coverage(entry['slug'], csvs, sj.get('period'))) or sj.get('period'): dataset['temporalCoverage'] = cov or sj['period']
     if (mv := measured_variables(entry['slug'], csvs)) or sj.get('unit'): dataset['variableMeasured'] = mv or sj['unit']
@@ -3160,6 +3167,7 @@ def build():
     compact_top_translated()
     localize_release_notes()
     serve_versions()
+    standardize_footers()
     add_language_menu()
     add_lang_support()
     add_image_sizes()
@@ -3277,7 +3285,17 @@ def focusable_tables():
             open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
 
 FLANG_CSS = ('.flang{flex-basis:100%;margin:0;color:var(--ink3);line-height:1.9}.flang a{margin:0 2px;white-space:nowrap}'
-             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}')
+             '.flang [aria-current]{color:var(--ink);font-weight:600;margin:0 2px;white-space:nowrap}.flang-note{display:block;font-size:.85em}')
+
+def standardize_footers():
+    """One footer on every page (founder, Dec 19, 2026: "footer should be standardized all pages"). Kept study versions and
+    other pages built earlier carry an older footer; each is replaced by the current site footer, so the language menu
+    and the legal line are the same everywhere."""
+    cur = footer()
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<footer>' not in doc or 'class="flinks"' in doc.split('<footer>', 1)[1].split('</footer>')[0]: continue
+        open(f, 'w', encoding='utf-8').write(re.sub(r'<footer>.*?</footer>', lambda m: cur, doc, count=1, flags=re.S))
 
 def add_language_menu():
     """Footer language menu (founder, Dec 18, 2026: "do it footer", reversing his Dec 12 no-visible-switch rule). Every page that
@@ -3285,23 +3303,34 @@ def add_language_menu():
     languages the page is live in, each in its own name. The list is read from the page's own hreflang block, so it can
     never offer a page that is not built, and it appears on the translated pages too (language names are never translated).
     Choosing English records that choice (tools/translate/lang.js) so a reader is not sent back."""
-    from translation import LANGS as TL
-    by_html = {v['html_lang']: v for v in TL.values()}
+    from translation import LANGS as TL, NOTICE
+    by_html = {v['html_lang']: {**v, 'gt': NOTICE[k]['gt']} for k, v in TL.items()}
     for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
         doc = open(f, encoding='utf-8').read()
         if 'class="flegal"' not in doc or 'class="flang"' in doc: continue
         alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', doc.split('</head>')[0])
-        if not any(h in by_html for h, _ in alts): continue
         canon = (re.search(r'<link rel="canonical" href="([^"]+)"', doc) or [None, None])[1]
-        items = []
-        for h, u in alts:
-            if h == 'en': items.append(('English', 'en', u))
-            elif h in by_html: items.append((by_html[h]['name'], h, u))
-        links = []
-        for name, h, u in items:
-            if u == canon: links.append(f'<span aria-current="true" lang="{h}">{name}</span>')
-            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{name}</a>')
-        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}</p>'
+        if not canon or f.endswith(os.sep + '404.html'): continue   # the 404 page has no page of its own to translate
+        live = {h: u for h, u in alts if h in by_html}
+        en_url = dict(alts).get('en', canon)
+        en_path = en_url.replace(S['base_url'], '')
+        host = re.sub(r'^https?://', '', S['base_url']).split('/')[0].replace('-', '--').replace('.', '-')
+        links, machine = [], False
+        for h, v in by_html.items():
+            u = live.get(h)
+            if u is None:
+                # Not reviewed in this language yet: Google machine translation of the English page, marked as such
+                # (the same offer lang.js makes in the reader notice; the English page stays the official one).
+                mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                machine = True
+            elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
+            else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
+        en = (f'<span aria-current="true" lang="en">English</span>' if en_url == canon
+              else f'<a href="{en_path}" hreflang="en" lang="en">English</a>')
+        links.insert(0, en)
+        note = ' <span class="flang-note">* Machine translation by Google, not reviewed by The Economic Node. The English page is the official one.</span>' if machine else ''
+        menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}{note}</p>'
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
         open(f, 'w', encoding='utf-8').write(doc)
@@ -3661,10 +3690,18 @@ def check():
     # Evidence-boundary wording (founder, December 18, 2026; distribution/EVIDENCE-WORDS.md; tools/evidence_words.py).
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import evidence_words
-    for rel, hit, why in evidence_words.scan(DIST):
+    # Hard failures since December 19, 2026 (founder: standard enforced, not advisory); TEN_STRICT_EVIDENCE=0 downgrades.
+    for rel, hit, why in evidence_words.scan(DIST) + evidence_words.scan_studies(os.path.join(ROOT, 'studies')):
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
-        if os.environ.get('TEN_STRICT_EVIDENCE') == '1': bad.append(msg)
+        if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
+    import standalone_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in standalone_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
+            else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

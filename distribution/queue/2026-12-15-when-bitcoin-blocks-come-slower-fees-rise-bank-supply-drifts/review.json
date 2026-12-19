@@ -1,43 +1,44 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "18835cd9d22b47c3752ba7de6a780bc908ec8aaa7a88bdc20aee3299e951a769",
+ "post_sha256": "5d572882bb1c96d8adcfb113dd8bfe12a333b0f7deb9088bdd7325d20008ada8",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
+ "source_sha256": "1200a296d26c75e6f4aeff533888bf15632e488e6554f8b5bb205f4784e4c5e5",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0293,
+ "reviewed_with": 2,
+ "cost_usd": 0.0218,
  "usage": {
-  "prompt_tokens": 17097,
-  "completion_tokens": 2432,
-  "total_tokens": 19529,
+  "prompt_tokens": 18242,
+  "completion_tokens": 5066,
+  "total_tokens": 23308,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2177,
+   "reasoning_tokens": 4444,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "One minor voice issue: the post introduces the fee question without giving the study’s answer.",
+ "verdict": "The block-pace figures are supported. The post could give the fee comparison’s result rather than leaving it open.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The post describes “a natural test of how fees respond” but does not say what the study found about fees.",
-   "fix": "Add: “From 2016 to 2024, when blocks came 10% slower, the typical fee rate—the fee per unit of block space—was about 36% higher.”"
+   "problem": "The post says researchers “can compare fees” but does not give the result of that comparison.",
+   "fix": "Add: “When blocks came 10% slower, the typical fee rate was about 36% higher, allowing for bitcoin price moves.”"
   }
  ],
  "could_not_verify": [
-  "Whether the chart itself visibly retains its source, units, date range and meaningful caption; only its alt text was supplied."
+  "Whether the line-chart image itself retains the source credit; only its alt text is supplied."
  ],
- "responses": {}
+ "responses": {},
+ "reused_from": "2549f92bbc48"
 }

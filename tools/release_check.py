@@ -805,6 +805,13 @@ def main(d):
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     pt_e, pt_w = plain_top(page)
     out('FAIL' if pt_e else ('WARN' if pt_w else 'PASS'), 'plain top' + (': ' + '; '.join(pt_e + pt_w) if pt_e or pt_w else ': title, one-sentence finding and summary in plain language'))
+    # Standalone ("cold reader") and evidence-word checks on every reused text (distribution/WRITING-STANDARD.md, Dec 19, 2026)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import standalone_check, evidence_words
+    sa = standalone_check.check_study(d)
+    sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
+    ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
+    out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
     import digest
     de = digest.study_email_errors(meta)

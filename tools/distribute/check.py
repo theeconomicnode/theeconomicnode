@@ -68,6 +68,28 @@ def _numbers(line):
     return len(_FIGURE.findall(line))
 
 
+def check_context_free(post):
+    """Writing standard (founder, Dec 19, 2026; distribution/WRITING-STANDARD.md): a post part must not say "did it" for an
+    action it never names, and its first line must not state a present-tense rise, fall or cause as a general rule.
+    Same demonstrable checks as tools/standalone_check.py for a study's reused texts; posts scheduled from Dec 19."""
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < STANDARD_FROM:
+        return []
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    import standalone_check as sc
+    out = []
+    for platform in post.platforms:
+        for i, part in enumerate(post.parts(platform), 1):
+            t = part.get('text', '')
+            m = sc.dangling_action(t)
+            if m:
+                out.append(f'standalone: {platform} part {i} says "{m.group(0)}" without naming the action; it must stand alone')
+            first = t.strip().splitlines()[0] if t.strip() else ''
+            if i == 1 and sc.RULE.match(first):
+                out.append(f'standalone: the {platform} opening states a present-tense rule ("{first[:50]}"); say what happened in the period studied')
+    return out
+
+
 def check_parts_standalone(post):
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
     if when is None or when < STANDARD_FROM:
@@ -205,7 +227,7 @@ def main(argv):
     for post in posts:
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
-        E += check_plain(post) + check_standalone(post) + E2
+        E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
         W += warn_grade(post) + warn_repeat_chart(post, posts) + W2
         if post.id in ids:
             E.append('duplicate id')

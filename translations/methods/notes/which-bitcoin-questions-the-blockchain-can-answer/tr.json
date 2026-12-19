@@ -1,0 +1,331 @@
+{
+ "lang": "tr",
+ "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin"
+  },
+  {
+   "kind": "description",
+   "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+   "tr": "Bitcoin'in herkese açık kaydının neyi yanıtlayıp yanıtlayamadığının dörtlü haritası; çalışma öncesi kullanımımız ve herhangi bir zincir üstü iddiaya uygulanışı."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> <span class=\"muted\">13 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"Zincir üstü veriler gösteriyor ki\", Bitcoin yazılarında en sık kullanılan ifadelerden biridir ve en az denetlenenlerden biridir. Bazı sorular gerçekten Bitcoin'in herkese açık kaydından yanıtlanabilir. Bazıları ise yalnızca yanıtlanabilirmiş gibi görünür. Bir çalışma tasarlamadan önce sorusunu dört sınır türünden birine yerleştiririz; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz. Bu not, yayımlanmış çalışmalarımızdan örneklerle bu dört türü ortaya koyar; böylece herhangi bir iddiayı siz de aynı şekilde sınıflandırabilirsiniz."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Yayın türü"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Yöntem notu: yöntemsel bir açıklamadır, ampirik bir bulgu değildir.</b> Nasıl çalıştığımızı anlatır. Hiçbir sonuç bildirmez, bir sonuç türü taşımaz ve çalışma olarak sayılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "The four kinds of limit",
+   "tr": "Dört sınır türü"
+  },
+  {
+   "kind": "text",
+   "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+   "tr": "Blokzincir, onaylanmış her Bitcoin işleminin eksiksiz ve herkese açık listesidir. Tam düğüm (full node), Bitcoin'in işlemlerini ve bloklarını ağın kurallarına göre denetleyen bir bilgisayardır; bizimki dahil bazı tam düğümler blokzincirin eksiksiz bir kopyasını da tutar. Her işlem <b>çıktılar</b> oluşturur: her biri bir harcama koşuluna kilitlenmiş, sonraki işlemlerin harcayabileceği bitcoin tutarlarıdır (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">bir çıktı, ödeme ile aynı şey değildir</a>). Bir soru bu kaydın ötesine geçtiğinde, nedeni dört gruptan birine girer:"
+  },
+  {
+   "kind": "text",
+   "en": "Kind of limit",
+   "tr": "Sınır türü"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Ne anlama gelir"
+  },
+  {
+   "kind": "text",
+   "en": "Can it change?",
+   "tr": "Değişebilir mi?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>1. Not on the chain at all</b>",
+   "tr": "<b>1. Zincirde hiç yok</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+   "tr": "Bilgi blokzincire hiç yazılmamıştır; bu yüzden yalnızca blokzincir verisinden geri kazanılamaz."
+  },
+  {
+   "kind": "text",
+   "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+   "tr": "Zincirden değil. Dış kaynaklar kanıt ekleyebilir, ancak bunu belirli zincir üstü faaliyetle ilişkilendirmek bağımsız destek gerektirir ve mümkün olmayabilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>2. On the chain, but not in our data yet</b>",
+   "tr": "<b>2. Zincirde var, ama henüz verimizde yok</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+   "tr": "Yanıt tam kayıttan yeniden kurulabilir, ancak çıkardığımız veri onu içermez."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with a new scan of the chain.",
+   "tr": "Evet, zincirin yeni bir taramasıyla."
+  },
+  {
+   "kind": "text",
+   "en": "<b>3. Needs data from outside the chain</b>",
+   "tr": "<b>3. Zincir dışından veri gerekir</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+   "tr": "Zincir yanıtın yarısını içerir; diğer yarısı, örneğin bir fiyat, başka yerdedir."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, if a reliable outside source exists and its license allows the use.",
+   "tr": "Evet, güvenilir bir dış kaynak varsa ve lisansı bu kullanıma izin veriyorsa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+   "tr": "<b>4. Prensipte gözlemlenebilir, şimdilik güvenilir biçimde ölçülemez</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+   "tr": "Yanıt verinin içindedir, ancak eldeki araçlar onu ölçüm hatasından ayıramaz."
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with better measurement.",
+   "tr": "Evet, daha iyi ölçümle."
+  },
+  {
+   "kind": "text",
+   "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+   "tr": "Birinci tür, zincir verisi için bir duvardır. Diğer üçü kapanabilecek boşluklardır. Bu dört tür birbirini dışlamaz: bir soru aynı anda birkaçıyla karşılaşabilir; sondaki örnekler bunu gösterir. Bir sorunun hangileriyle karşılaştığını bilmek, onu incelemeye, yeniden tasarlamaya ya da bir kenara bırakmaya karar vermemizi belirler."
+  },
+  {
+   "kind": "text",
+   "en": "1. Not on the chain at all",
+   "tr": "1. Zincirde hiç yok"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+   "tr": "Bir işlem tutarları ve harcama koşullarını kaydeder. Kimin gönderdiğini, nedenini, nereden gönderildiğini ya da neyin el değiştirdiğini kaydetmez. Bu yüzden insanlar, ülkeler ve niyetler hakkındaki sorular kaydın dışında kalır. Kaç kişinin Bitcoin kullandığı, bir ödemenin hangi ülkeden geldiği ve bir coin'in neden hareket ettiği bu türdendir."
+  },
+  {
+   "kind": "text",
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "Bu sınırların bir kısmı kolay gözden kaçar, çünkü zincirden elde edilen bir ölçüt, bu sınırların geçerli olduğu soruları yanıtlıyor gibi görünür. Bir coin'in harcandığı andaki yaşı kesindir, ama kimsenin bitcoin'i ne kadar süre elinde tuttuğu anlamına gelmez: coin'leri kişinin kendi cüzdanları arasında taşımak yaşı yeniden sıfırlar. <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Küçük bitcoin coin'leri daha sık harcanır] adlı çalışmamız mevcut coin'lerin ne sıklıkla harcandığını ölçer ve insanlar hakkında hiçbir şey söylemediğini açıkça belirtir. Aynı türden ikinci bir sınır ekler: kayıp coin'ler sayımda kalır ve hiç harcanmayan çok eski coin'lerle aynı görünür; zincir bunları birbirinden ayırmanın bir yolunu sunmaz."
+  },
+  {
+   "kind": "text",
+   "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+   "tr": "Dış kanıt bazen buna katkı yapabilir. Örneğin halka açık bir şirketin kendi açıklamaları, neye sahip olduğunu bize söyleyebilir. Ancak bu tür kanıtı zincirdeki belirli faaliyetle ilişkilendirmek bağımsız destek gerektirir, mümkün olmayabilir ve özel kişiler ya da halka açık olmayan şirketler için asla yapılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+   "tr": "Ne yapıyoruz: sınırı çalışmanın \"Neyi göstermiyor\" bölümünde belirtiriz ve sınırı aşmak için asla tahmine başvurmayız. Yalnızca bu duvarın öbür yanında anlam taşıyan bir soru, herhangi bir veri incelenmeden önce yeniden tasarlanır ya da bir kenara bırakılır."
+  },
+  {
+   "kind": "text",
+   "en": "2. On the chain, but not in our data yet",
+   "tr": "2. Zincirde var, ama henüz verimizde yok"
+  },
+  {
+   "kind": "text",
+   "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+   "tr": "Bir tam düğümden veri çıkarmak zaman alır; bu yüzden çoğu zaman daha küçük bir veri kümesiyle başlarız: günlük toplamlar ya da işlemlerden bir örneklem. Bazı yanıtlar bu küçültmeden sağ çıkar, bazıları çıkmaz. Örneklem, belirli bir yaştaki coin'lerin ne sıklıkla harcandığı gibi bir oranı tahmin etmek için yeterlidir. Ancak geçmiş bir tarihteki coin stokunun tamamını yaşa ve tutara göre sıralı biçimde yeniden kurmak için yeterli değildir; çünkü oluşturulan coin'ler ile harcanan coin'ler ayrı ayrı örneklenir ve aralarındaki fark güvenilmeyecek kadar gürültülüdür."
+  },
+  {
+   "kind": "text",
+   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "Bu çalışma %1'lik bir örneklemle keşif yaptı, sonra tüm zinciri yeniden kurup her çeyreğin başında mevcut olan, 1.000 sats veya daha büyük her coin'i ölçtü. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] adlı çalışmamız kapatamadığı bir boşluğu kaydeder: tutarın büyüklüğüyle ölçeklenen bir yuvarlak bitcoin tutarları testi, çalışma için çıkarılan veri kümesinde yer almayan verilere ihtiyaç duyar; bu yüzden sorunun bu kısmı sonraki bir taramaya kadar sınanmamış kalır."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+   "tr": "Ne yapıyoruz: bir sonucun hangi çıkarılan veri kümesine dayandığını belirtiriz; bir soru daha fazlasını gerektirdiğinde elimizdeki veriyi zorlamak yerine taramayı planlarız."
+  },
+  {
+   "kind": "text",
+   "en": "3. Needs data from outside the chain",
+   "tr": "3. Zincir dışından veri gerekir"
+  },
+  {
+   "kind": "text",
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "Zincirde fiyat yoktur. Dolarla ilgili her soru için dış bir fiyat serisi gerekir. Bu çalışma tutarların dolar cinsinden yuvarlak olup olmadığını sorar; bu yüzden her çıktıyı dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler ve sakin gün kontrolünde bir borsanın her güne ait en yüksek ve en düşük fiyatını kullanır. İkisi de sayfada sınırlarıyla birlikte dış veri olarak etiketlenmiştir."
+  },
+  {
+   "kind": "text",
+   "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+   "tr": "Ücret teklifi verme süreci başka bir örnektir. Onay bekleyen işlemler her düğümün <b>mempool</b>'unda (onaylanmamış işlemlerin bellek havuzu) durur. Bir düğümün mempool'u geçici, yerel bir görünümdür; eksiksiz bir tarihsel kayıt değildir. Daha yükseğiyle değiştirilen teklifler ve hiç onaylanmayan işlemler blokzincirde yer almaz; bu yüzden onları sonradan incelemek, geçmişte bekleyen işlemlere dair ayrıca arşivlenmiş veri gerektirir."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
+   "tr": "Ne yapıyoruz: dış veriyi yalnızca Bitcoin hakkındaki bir sorunun yanıtlanmasına kayda değer katkı yaptığı yerde kullanırız, kaynağını ve lisansını belgeleriz ve ona dayanan her iddiayı <b>harici veri seti</b> (external dataset) olarak etiketleriz; bu etiket, <b>düğüm verisi</b> (node data) ve <b>proxy</b> (davranışı çıkarsamak için kullanılan dolaylı bir ölçüt) etiketleriyle yan yana kullanılır."
+  },
+  {
+   "kind": "text",
+   "en": "4. Observable in principle, not measurable reliably now",
+   "tr": "4. Prensipte gözlemlenebilir, şimdilik güvenilir biçimde ölçülemez"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "Bazen yanıt verinin içindedir, ama ölçüm aracı fazla kabadır. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] her çıktıyı günün kapanış fiyatıyla eşleştirir; bu yüzden yuvarlak bir dolar tutarı olarak girilmiş bir ödeme, fiyat gün içinde çok hareket ettiğinde gözden kaçabilir. 2025'te en sakin günlerde küçük çıktıların %5,5'i dolar cinsinden yuvarlaktı (rastlantıyla beklenen pay çıkarıldıktan sonra); en oynak günlerde %1,2. Bu farkın bir kısmı tespitin kaçırılmasından, bir kısmı farklı faaliyetten kaynaklanır; çünkü bitcoin cinsinden yuvarlak tutarlı çıktıların payı da oynak günlerde arttı. Günlük fiyatlarla ikisi tam olarak ayrılamaz; saatlik ya da blok başına fiyatlarla ayrılabilir hale gelebilir."
+  },
+  {
+   "kind": "text",
+   "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+   "tr": "Ne yapıyoruz: sonucu belirsizliğiyle birlikte bildiririz, hangi daha iyi ölçümün soruyu çözeceğini söyleriz ve verinin desteklemediği bir yanıtı ilan etmek yerine soruyu açık tutarız."
+  },
+  {
+   "kind": "text",
+   "en": "Shown, or only suspected",
+   "tr": "Gösterilmiş ya da yalnızca şüphelenilmiş"
+  },
+  {
+   "kind": "text",
+   "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+   "tr": "Bir sınırın varlığı gerekçelerle ileri sürülebilir ya da gösterilebilir. Aradaki farkı koruruz. Bazı sınırlar veriyle gösterilir; örneğin ölçütü gerçek yanıtın bilindiği sentetik veride çalıştırarak ya da bir örneklemi tam zincirle karşılaştırarak. Diğerlerinden yalnızca verinin nasıl üretildiğine bakılarak şüphelenilir. Şüphelenilen bir sınır, bir ölçüte güvenmeden önce test etmek için bir nedendir; bir soruyu bırakmak için bir neden değildir. Karşılaştığımız her sınırın, türünün ve gösterilmiş mi yoksa şüphelenilmiş mi olduğunun sürekli güncellenen dahili bir kaydını tutarız ve her yeni çalışmayı tasarlamadan önce onu okuruz."
+  },
+  {
+   "kind": "text",
+   "en": "Try it on a claim",
+   "tr": "Bir iddia üzerinde deneyin"
+  },
+  {
+   "kind": "text",
+   "en": "The same four questions work on anything that says \"on-chain data shows\":",
+   "tr": "Aynı dört soru, \"zincir üstü veriler gösteriyor ki\" diyen her şey için işe yarar:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+   "tr": "<b>\"Uzun süredir elinde bitcoin tutanlar satıyor.\"</b> Zincir, eski coin'lerin harcandığını gösterir (gözlemlenebilir). Sahiplerinin satıp satmadığı ya da onları uzun süre tutup tutmadığı birinci tür sınırdır: eski bir coin kimse satmadan bir kişinin kendi cüzdanları arasında hareket edebilir ve yaşı, kimsenin ona ne kadar süre sahip olduğu hakkında hiçbir şey söylemez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+   "tr": "<b>\"Bitcoin kullanımı belirli bir ülkede büyüyor.\"</b> Zincirde ülke yoktur. Bu birinci türdür; anketler ya da alım satım hacimleri gibi dış kaynaklar kanıt ekleyebilir, ancak bunları belirli zincir kayıtlarına bağlamak bağımsız destek gerektirir ve çoğu zaman mümkün değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+   "tr": "<b>\"Kullanıcılar paniğe kapılıp bir sonraki bloğa girmek için gereğinden fazla ödedi.\"</b> Ödenen ücretler zincirdedir. Öncesindeki teklif verme sürecinin incelenmesi arşivlenmiş mempool verisi gerektirir (üçüncü tür); panik ise niyettir (birinci tür)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+   "tr": "<b>\"Küçük ödemelerin çoğu artık dolar cinsinden fiyatlanıyor.\"</b> Dolar cinsinden yuvarlak çıktılar zincir dışından alınan fiyatlarla ölçülebilir (üçüncü tür), ancak çıktılar ödeme değildir (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [Bir işlem ne zaman ödeme değildir]) ve tespit, fiyatın o anda ne kadar iyi bilindiğine bağlıdır (dördüncü tür)."
+  },
+  {
+   "kind": "text",
+   "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+   "tr": "Bir iddia bu çizgilerden birini aştığında da yararlı olabilir; yeter ki hangi çizgiyi aştığını ve oraya varmak için neyi varsaydığını söylesin."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Bu notun kapsamadığı şeyler"
+  },
+  {
+   "kind": "text",
+   "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+   "tr": "Sınır türlerini ve onları nasıl kullandığımızı anlatır. Her sınırın eksiksiz bir listesi değildir, hiçbir sonuç bildirmez ve verileri işlemek için kullandığımız sistemleri anlatmaz."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Bu not hakkında"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tür"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> Yöntemsel açıklama, ampirik bir bulgu değil"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Yayın tarihi"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "13 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Yayımcı"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisans"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Metin <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; nottaki kod MIT. <a href=\"/licence/\">Ayrıntılar</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Dizin"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Şu şekilde atıf yapın"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin]. Yöntem notu. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  }
+ ]
+}
