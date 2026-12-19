@@ -1,47 +1,47 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "b9e7e877c7ed60d78fb51e70c873c768b4d6b4de414baa314d3b92ea5db148cf",
+ "post_sha256": "e86754a9119a4128268bfde536b5a7a0f9de29fdd3b3aa06c89d343b40096b83",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8cdbc7c663af80734555373ecc41979125c6021f5e0b56a06b27016a9c644946",
+ "source_sha256": "85056e2e785c5164d74ee3f710bc109c8cac376c1e31e4f68568740b406cc1fe",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0383,
+ "cost_usd": 0.0364,
  "usage": {
-  "prompt_tokens": 17407,
-  "completion_tokens": 4170,
-  "total_tokens": 21577,
+  "prompt_tokens": 17250,
+  "completion_tokens": 3823,
+  "total_tokens": 21073,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3836,
+   "reasoning_tokens": 3454,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by an overbroad opening claim. The later caveats help, but the opening should state the finding’s scope.",
+ "verdict": "The post needs a correction before publication. Its wording implies that recorded times were deliberately changed, which the study did not establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
+   "rule": 3,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin miners show no sign of slowing blocks to game the mining reset” omits that the finding concerns a meaningful slowdown on average. The study cannot rule out smaller effects or behavior hidden in the network-wide average.",
-   "fix": "Change the opening to: “On average, we found no meaningful sign that miners slowed blocks to game the mining reset.”"
+   "problem": "“Recorded times were barely pushed” implies actual clock-pushing and does not identify the period’s final recorded time as the measure. The study’s small shift is a proxy, not a measured clock change, and its cause is unknown.",
+   "fix": "Replace the phrase with: “the period’s final recorded time was, on average, 74 seconds later than our estimate of where it would otherwise have been. That small shift has no known cause.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and Nostr, part 2 image and alt text",
-   "problem": "“offsetting behaviour” uses British rather than house US spelling.",
-   "fix": "Change “behaviour” to “behavior” on the card and in its alt text."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Compared with the same measure taken in the middle of the period” makes the comparison difficult to follow.",
+   "fix": "Say: “The last day took 1.6% longer than expected from the previous five days, after subtracting the equivalent difference in the middle of the period.”"
   }
  ],
  "could_not_verify": [],

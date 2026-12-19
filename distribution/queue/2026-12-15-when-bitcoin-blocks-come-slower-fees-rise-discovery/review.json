@@ -1,55 +1,47 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "35fa9c4f028d05ae67bb3974bfed9ec7daf7fa624249b15b4f1b92f32f02cba9",
+ "post_sha256": "50c378f0d6a70e8292e1a94a19fb2f24908fc30811e10bcb8c4b83b37dddfa34",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "440918d784b672d8faa24fc73f73a3c60c45b93d5625cade539980d677348132",
+ "source_sha256": "93bfae88efea74e96f11f730a5a54a1128d425c25fd3f74c6c6516051268ad03",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0226,
+ "cost_usd": 0.0174,
  "usage": {
-  "prompt_tokens": 17923,
-  "completion_tokens": 5460,
-  "total_tokens": 23383,
+  "prompt_tokens": 17643,
+  "completion_tokens": 3449,
+  "total_tokens": 21092,
   "prompt_tokens_details": {
    "cached_tokens": 4230,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4609,
+   "reasoning_tokens": 3044,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported. Two points of context would make the comparison and its limits clearer.",
+ "verdict": "The finding is supported, but the comparison and its limits need clearer framing.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 10,
+   "rule": 3,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“10% fewer blocks a day” does not say what the periods were compared with or that the estimate allowed for bitcoin price moves.",
-   "fix": "Say: “When blocks came 10% slower from one two-week period to the next, the typical fee rate was about 36% higher, allowing for bitcoin price moves.”"
+   "problem": "“In periods with 10% fewer blocks a day” does not say what the periods are compared with. The 36% is an estimated relationship between consecutive two-week periods, allowing for bitcoin price moves.",
+   "fix": "Say: “Comparing each two-week period with the one before it, 10% fewer blocks a day went with an estimated 36% higher typical fee per unit of block space, allowing for bitcoin price moves.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 10,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The pool caveat addresses possible deliberate restriction, but the post does not mention that other influences on both mining and demand were not ruled out.",
-   "fix": "Add: “Changes in mining power are not guaranteed to be independent of everything that affects demand for block space.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The present-tense opening, “fee rates tend to be higher,” sounds more general than the dated finding in the next sentence.",
-   "fix": "Say: “From 2016 to 2024, when fewer Bitcoin blocks arrived, fee rates tended to be higher.”"
+   "problem": "The caveat addresses only a pool leaving space unused. Other things affecting both mining and demand could also influence the observed relationship.",
+   "fix": "Add: “Other things could move mining and demand together; the study cannot rule out every other influence.”"
   }
  ],
  "could_not_verify": [],

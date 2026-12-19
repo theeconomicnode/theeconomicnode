@@ -1,12 +1,12 @@
 # Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-18, about $0.04.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.04.
 
-Publication is blocked by an overbroad opening claim. The later caveats help, but the opening should state the finding’s scope.
+The post needs a correction before publication. Its wording implies that recorded times were deliberately changed, which the study did not establish.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “Bitcoin miners show no sign of slowing blocks to game the mining reset” omits that the finding concerns a meaningful slowdown on average. The study cannot rule out smaller effects or behavior hidden in the network-wide average.  
-  Fix: Change the opening to: “On average, we found no meaningful sign that miners slowed blocks to game the mining reset.”
-- **F2** (minor, rule 0, Bluesky and Nostr, part 2 image and alt text): “offsetting behaviour” uses British rather than house US spelling.  
-  Fix: Change “behaviour” to “behavior” on the card and in its alt text.
+- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “Recorded times were barely pushed” implies actual clock-pushing and does not identify the period’s final recorded time as the measure. The study’s small shift is a proxy, not a measured clock change, and its cause is unknown.  
+  Fix: Replace the phrase with: “the period’s final recorded time was, on average, 74 seconds later than our estimate of where it would otherwise have been. That small shift has no known cause.”
+- **F2** (minor, rule 0, Bluesky, Nostr and X, part 2): “Compared with the same measure taken in the middle of the period” makes the comparison difficult to follow.  
+  Fix: Say: “The last day took 1.6% longer than expected from the previous five days, after subtracting the equivalent difference in the middle of the period.”

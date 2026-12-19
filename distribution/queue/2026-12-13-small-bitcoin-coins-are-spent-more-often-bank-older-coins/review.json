@@ -1,59 +1,49 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "f67cbc0fddd6d20c497cfe8fd0b058e1647a880d9fc0e8f201d6ba179ce1ccee",
+ "post_sha256": "91a86e94fb9dd93a2040c8088b7cdce2f71b54d84f7bf0150ad7e273a9fe0017",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0243,
+ "cost_usd": 0.0223,
  "usage": {
-  "prompt_tokens": 24382,
-  "completion_tokens": 4840,
-  "total_tokens": 29222,
+  "prompt_tokens": 24206,
+  "completion_tokens": 4073,
+  "total_tokens": 28279,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3982,
+   "reasoning_tokens": 3509,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish as written. The counterfactual needs the study’s scope, and its key terms need explanation.",
+ "verdict": "Revise before publication: distinguish the share of bitcoin spent from the amount spent.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“An older mix alone means a smaller share of bitcoin spent each year” broadens the counterfactual to bitcoin generally. The study’s comparison covers coins of at least 1,000 sats existing at each three-month period’s start and uses an annualized rate.",
-   "fix": "Say that, for coins of 1,000 sats or more existing at each three-month period’s start, aging alone would have produced a lower yearly rate if coins of each age had kept being spent as often as in 2013–16."
+   "problem": "“Older coins mean less spending each year” omits the denominator. The study's comparison concerns the share of existing coins' value spent, not necessarily the total amount of bitcoin spent each year.",
+   "fix": "Say: “An older mix of coins can lower the share of their bitcoin spent each year, even if coins of each age are spent as often as before.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“Coins” has a special meaning here, and “spent” includes moves between one owner’s wallets. Neither is explained where used.",
-   "fix": "In part 1, explain that coins are separate pieces of bitcoin. In part 2, explain that spending includes moves between one owner’s own wallets."
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The 21% and 39% figures describe coins counted at each three-month period’s start; “existing coins” does not say when they were counted.",
-   "fix": "Add “counted at each three-month period’s start” to the description of the coins."
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "The post focuses on coins getting older but does not explain that a coin's age is not how long anyone held bitcoin. “Own-wallet moves count” does not say that such a move resets the coin's age.",
+   "fix": "Add: “A coin moved between one owner's wallets starts again at age zero; its age is not how long anyone held bitcoin.”"
   }
  ],
- "could_not_verify": [
-  "Whether the attached chart visibly retains its source, units, date range and caption; only its alt text is supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
