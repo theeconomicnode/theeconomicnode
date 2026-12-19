@@ -1,0 +1,66 @@
+{
+ "page": "/about/",
+ "lang": "zh-Hans",
+ "translation_sha256": "f36f50a1d05c62e70df55a5a7252f5366affc1952a3c6baa8634e00edf528316",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32050,
+ "tokens_in": 7600,
+ "tokens_out": 5506,
+ "cost_usd": 0.0351,
+ "usage": {
+  "prompt_tokens": 7600,
+  "completion_tokens": 5506,
+  "total_tokens": 13106,
+  "prompt_tokens_details": {
+   "cached_tokens": 4162,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4967,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation risks misreading the scale of the research operation, overstates what has been demonstrated, leaves the verification target unclear, and narrows the no-sales disclosure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“让雄心勃勃的实证研究以小得多的规模成为可能” reads as though the research itself would be scaled down. The English says AI may make ambitious research feasible with a much smaller operation.",
+   "fix": "我们认为，AI 可以让规模小得多的研究项目也能开展目标远大的实证研究，但前提是证据标准始终严格："
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“已经得到证实的” reads as claims that have been verified as true. In this progress report, “what has been demonstrated” refers to what has been shown to work in practice.",
+   "fix": "我们区分三个阶段：哪些已有设计，哪些已经建成，哪些已经展示了实际运作。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“说明如何验证” drops “one,” so the sentence no longer says that the methods explain how to verify an individual item.",
+   "fix": "<a href=\"/methods/\">我们的方法</a>说明如何核验其中一项。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“交易所类产品” narrows “exchange products” to exchange-platform products. The English does not limit the no-sales disclosure to that type of exchange product.",
+   "fix": "The Economic Node 不出售其所研究的金融产品、交易兑换类产品、托管产品或分析产品。"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 27: The English does not unambiguously identify whether “one” refers to a timestamp, a proof, or a protocol. The proposed wording retains the individual reference without choosing among them."
+ ],
+ "responses": {}
+}

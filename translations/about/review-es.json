@@ -1,0 +1,59 @@
+{
+ "page": "/about/",
+ "lang": "es",
+ "translation_sha256": "9d4612c26df765dd5189e99d2721aa54486655141d5801a35a7f4fb412ec73d7",
+ "source_sha256": "c6a388184a3293dc7cd97e85d5b7fac83cb95df0daa7d172d2918a0f89bd28d5",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33760,
+ "tokens_in": 7657,
+ "tokens_out": 3027,
+ "cost_usd": 0.0228,
+ "usage": {
+  "prompt_tokens": 7657,
+  "completion_tokens": 3027,
+  "total_tokens": 10684,
+  "prompt_tokens_details": {
+   "cached_tokens": 4162,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2516,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas y aclarar el alcance de la experiencia de inversión descrita en el segmento 33.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "En «no en una muestra, observada y no declarada por los propios participantes», «observada» puede referirse a «muestra». El inglés distingue dos cosas: el registro es completo, no una muestra, y las transacciones se observan en vez de depender de lo que declaren los participantes.",
+   "fix": "Eso hace de Bitcoin uno de los pocos sistemas monetarios en los que cada transacción confirmada se observa en un registro público completo, no en una muestra, sin depender de lo que declaren los propios participantes."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 20,
+   "problem": "«No son señales de mercado» introduce un sujeto plural sin referente claro y puede leerse como una aclaración sobre los resultados, en lugar de describir lo que el proyecto no ofrece.",
+   "fix": "<b>No ofrecemos señales de mercado.</b> No pronosticamos precios ni publicamos indicadores de trading."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 22,
+   "problem": "En «Nada de lo que aparece aquí es una recomendación de comprar, vender o mantener nada», el segundo «nada» puede leerse como parte de la recomendación que se niega. El inglés descarta toda recomendación de comprar, vender o mantener cualquier cosa.",
+   "fix": "<b>No es asesoramiento de inversión.</b> Aquí no se recomienda comprar, vender ni mantener nada."
+  }
+ ],
+ "could_not_verify": [
+  "Segmento 33: «an early-stage investor in Bitcoin and technology companies» puede referirse a inversiones tempranas en Bitcoin y en empresas tecnológicas, o a inversiones tempranas en empresas de Bitcoin y empresas tecnológicas. «En empresas de Bitcoin y de tecnología» adopta la segunda lectura. Si se quería decir la primera, debe decir «experiencia como inversor en etapas tempranas en Bitcoin y en empresas de tecnología»."
+ ],
+ "responses": {}
+}

@@ -36,6 +36,7 @@ Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), S
 | red team | equipo rojo | equipe vermelha (red team) | 红队 | レッドチーム | 레드팀 |
 | challenge (to our research) | impugnación | contestação | 质疑 | 異議申し立て | 이의 제기 |
 | percentage point | punto porcentual | ponto percentual | 百分点 | パーセントポイント | 퍼센트포인트 |
+| Founder and Research Director (the title of the person who leads The Economic Node; never a name) | Fundador y Director de Investigación | Fundador e Diretor de Pesquisa | 创始人兼研究总监 | 創設者兼研究ディレクター | 창립자 겸 연구 책임자 |
 
 Never translate "AI review" or "review" as peer review (revisión por pares, revisão por pares, 同行评审, 査読, 동료 심사). Use those words only where the English says "peer review".
 
