@@ -1,0 +1,1901 @@
+{
+ "lang": "zh-Hans",
+ "source": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "比特币中的大额币周转更快，但差距已缩小"
+  },
+  {
+   "kind": "description",
+   "en": "Does a bitcoin coin's size predict how often it moves? Large coins turned over far faster, 2014–2025, but the gap fell from about 54 times to 6.5 times in 2023–25.",
+   "tr": "比特币中，币的金额能预测其移动频率吗？2014–2025 年，大额币的周转快得多，但差距已从约 54 倍缩小到 2023–25 年的 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 14, 2026 · Last revised December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.1 · 发布于2026年12月14日 · 最近修订：2026年12月19日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "比特币中的大额币周转更快，但差距已缩小"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin is held in separate pieces, called coins, that can be any size. You might expect the very large ones to sit still while small change circulates. On the chain it has been the other way round, by a wide margin. What has changed is the size of that gap.",
+   "tr": "比特币以一个个独立的“币”持有，币的金额可大可小。你可能以为超大额的币会一动不动，而小额的零钱在流通。但在链上，情况恰恰相反，而且差距悬殊。变化的是这一差距的大小。"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "摘要"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "一句话概括发现"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply since 2014–19.</b>",
+   "tr": "<b>相对于持有量，大额币中的比特币被花费的频率远高于小额币中的比特币，但自 2014–19 年以来，这一差距已大幅缩小。</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "主要发现"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 秒了解"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bigger coins are spent more often:</b> over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, as bitcoin in coins of 1,000–10,000 sats, for the amount held. (A sat is a hundred-millionth of a bitcoin.)",
+   "tr": "<b>币越大，被花费得越频繁：</b>在 2014–2025 年，相对于持有量，100 BTC 及以上的币中的比特币被花费的频率约为 1,000–10,000 sats 币中比特币的 39 倍（一个 sat 是一个比特币的一亿分之一）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>But the gap has narrowed:</b> drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. That fell to 38 times in 2020–22 and 6.5 times in 2023–25.",
+   "tr": "<b>但差距已经缩小：</b>对全部八个大小档拟合一条直线来衡量，最大币中的比特币被花费的频率在 2014–19 年约为最小币的 54 倍。到 2020–22 年降至 38 倍，2023–25 年降至 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No return so far:</b> in 2026, to December 8, coins of 100 BTC or more were spent 18 times a year. That is close to 2023–25 (17) and far below 2020–22 (74).",
+   "tr": "<b>迄今未回到此前的高位：</b>2026 年截至12月8日，100 BTC 及以上一档的年周转率为 18 次，接近 2023–25 年（17），远低于 2020–22 年（74）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people:</b> This is about coins, not people, and coin movement includes transfers between one owner's own wallets. The chain cannot say who holds these coins or why they move.",
+   "tr": "<b>统计的是币，不是人：</b>本研究讨论的是币而不是人，币的移动包括同一所有者在自己钱包之间的转账。链无法告诉我们谁持有这些币，也无法告诉我们它们为什么移动。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "本研究的层次"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>本研究分为三个部分：</span><a href=\"#article\">1 · 文章</a><a href=\"#evidence\">2 · 方法与完整结果</a><a href=\"#materials\">3 · 研究材料、代码和数据</a>"
+  },
+  {
+   "kind": "text",
+   "en": "The apparent rule: bigger coins move more",
+   "tr": "表面上的规律：币的金额越大，移动越频繁"
+  },
+  {
+   "kind": "text",
+   "en": "A bitcoin balance is held as a set of <b>coins</b>. Each one is created by a transaction and used up whole by a later one, with any change returned to the sender as a new coin. Coin sizes aren't fixed like banknotes: they come out of whatever amounts are sent, plus change. So we grouped every coin of 1,000 sats or more into eight size bands, from 1,000–10,000 sats up to 100 BTC or more. A coin never changes band. So by adding up every coin created and spent since the first block, we know how much bitcoin each band held on every day.",
+   "tr": "比特币余额以一组<b>币</b>的形式持有。每枚币由一笔交易创建，并被后来的一笔交易整体用掉，找零作为一枚新币退回给发送者。币的大小不像钞票面额那样固定：它们来自所发送的任意金额，再加上找零。因此，我们按金额把所有 1,000 sats 及以上的币归入八个档位，从 1,000–10,000 sats 到 100 BTC 及以上。一枚币永远不会换档，所以，逐枚累计自第一个区块以来创建的币并扣除已花费的币，我们就知道每一档在每一天持有多少比特币。"
+  },
+  {
+   "kind": "text",
+   "en": "We measure how often each size is spent, for the amount it holds. That is the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day. Researchers call this <b><dfn>turnover</dfn></b>. A turnover of 10 means the band spent ten times its average holdings in a year. It does not mean each coin moved ten times: every coin is spent only once, and many never move.",
+   "tr": "我们测量每种大小相对于其持有量被花费的频率：用某个金额档一年中花费的比特币总量，除以该档的日均比特币持有量。研究者称之为<b><dfn>周转</dfn></b>。周转为 10，意味着该档一年中花费了其平均持有量的十倍。这并不意味着每枚币移动了十次：每枚币只会被花费一次，而且很多币从不移动。"
+  },
+  {
+   "kind": "text",
+   "en": "Cash suggests the big coins would be the quiet ones. On this measure, they are not. That was our prediction, written down before the data were opened, and it failed: the bigger the coin, the more often it was spent. Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year, for the amount held. Bitcoin in the smallest coins was spent about once a year. Over the whole period the eight bands lined up in size order, the largest spent about 39 times as often as the smallest. Age when spent fell broadly with size: coins of 10 BTC or more had existed about a week on average when spent, the smallest about three months. This describes each band as a whole, not how likely any single coin is to be spent.",
+   "tr": "参考现金的使用情况，我们预测大额币的周转会比小额币慢。这项预测是在查看数据之前写下的，但按这个指标并未成立：币的金额越大，被花费得越频繁。从 2014 年到 2025 年，相对于持有量，100 BTC 及以上的币中的比特币每年被花费约 45 次，而最小币中的比特币每年约一次。在整个时期内，八个档的周转率随金额档位逐档上升，最大一档的周转率约为最小一档的 39 倍。被花费时的币龄大体随大小下降：10 BTC 及以上的币被花费时平均已存在约一周，最小的币约三个月。这描述的是每一档的整体情况，而不是任何一枚币被花费的可能性。"
+  },
+  {
+   "kind": "text",
+   "en": "A strong size gap, year after year",
+   "tr": "各金额档的周转率年年都有明显差距"
+  },
+  {
+   "kind": "text",
+   "en": "The gap is not the result of a few unusual years. In every year from 2014 to 2025 the smallest coins were the quietest. Coins of 100 BTC or more were the busiest band in 8 of the 12 years and never lower than third. Part of the gap does come from how transactions are built. When a transaction sends a large amount and returns large change, or a service gathers many coins into one, big coins are created and spent quickly. A separate check looked at how old coins were when spent, not how often they were spent. Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5. That is still above the factor of 2 we set in advance as the smallest gap that matters. In 2023–25, within the simplest one-coin sends, small coins were no longer the older ones when spent.",
+   "tr": "这一差距并不是少数异常年份造成的。从 2014 年到 2025 年的每一年，最小的币都是最不活跃的。100 BTC 及以上的币在 12 年中有 8 年是最活跃的一档，从未低于第三。差距的一部分确实来自交易的构建方式。当一笔交易发送一大笔金额并退回大额找零，或者某项服务把许多币合并成一枚时，就会创建出很快又被花费的大额币。另一项检验考察的是币被花费时的币龄，而不是花费频率。按相同的交易类型构成对各金额档进行标准化后，币龄之比从约 14 倍降至约 5 倍，仍高于我们事先设定的最低有意义差距（2 倍）。在 2023–25 年，在最简单的、只使用一枚币作为输入的发送中，小额币被花费时的币龄已不再更高。"
+  },
+  {
+   "kind": "text",
+   "en": "Year by year: the middle slowed, the gap closed",
+   "tr": "逐年来看：中间档放缓，差距收窄"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, 2014 to 2025 and 2026 to December 8; darker cells are faster",
+   "tr": "每个币大小档每年被花费多少次（相对于持有量），2014 至 2025 年及 2026 年截至12月8日；颜色越深越快"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "比特币按币大小划分的支出：八个币大小档每年周转的热力图，2014 至 2025 年，另加 2026 年截至12月8日（年化）。颜色越深越快。100 BTC 及以上的币在 12 个完整年份中有 8 年是最活跃的一档，从未低于第三；从 2020 年起，中间大小（0.01 至 1 BTC）颜色变浅，而最小的几档略微变深；100+ BTC 在 2022 年达到峰值 106.8，2023 年起为 12.7 至 19.1。"
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 年截至12月8日，在检验前一直保留未看；已年化。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "比特币按币大小划分的支出：八个币大小档每年周转的热力图，2014 至 2025 年，另加 2026 年截至12月8日（年化）。颜色越深越快。100 BTC 及以上的币在 12 个完整年份中有 8 年是最活跃的一档，从未低于第三；从 2020 年起，中间大小（0.01 至 1 BTC）颜色变浅，而最小的几档略微变深；100+ BTC 在 2022 年达到峰值 106.8，2023 年起为 12.7 至 19.1。"
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 年截至12月8日，在检验前一直保留未看；已年化。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each cell is one coin size in one year. Read across a row to compare sizes in that year; read down a column to see one size over time. Each step darker means roughly the same multiple faster. The 2026 row runs to December 8 and is annualised.",
+   "tr": "<b>如何阅读：</b>每个单元格是某一年中的一个币大小档。横向读一行，比较该年各档；纵向读一列，看一个档随时间的变化。颜色每深一级，大致表示快了相同的倍数。2026 年一行截至12月8日，已年化。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "来源：The Economic Node。统计的是币，不是人；同一所有者钱包之间的转账也计算在内。"
+  },
+  {
+   "kind": "text",
+   "en": "Read down the columns and the picture changes. The darkest cells, the busiest years, sit in the largest sizes up to 2022. After that, the middle columns fade and the left-hand columns darken slightly.",
+   "tr": "纵向读各列，图景就变了。截至 2022 年，颜色最深的单元格，也就是周转最快的年份，集中在金额最大的几档。此后，中间几列变浅，左侧几列略微变深。"
+  },
+  {
+   "kind": "text",
+   "en": "The surprise: the gap has narrowed",
+   "tr": "意外之处：差距已经缩小"
+  },
+  {
+   "kind": "text",
+   "en": "Split the twelve years into three periods and the size gap shrinks sharply at the end. Measured across all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. It was about 38 times in 2020–22 and about 6.5 times in 2023–25. Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller. Even allowing for how much particular months can move these figures, the gap between the highest and lowest period stays at about 6 to 11 times. That is well above the factor of 2 we fixed in advance as meaningful.",
+   "tr": "把这十二年分成三个时期，大小差距在最后一个时期急剧缩小。在全部八个档上衡量，最大币中的比特币被花费的频率在 2014–19 年约为最小币的 54 倍，2020–22 年约 38 倍，2023–25 年约 6.5 倍。只比较最小和最大两档，则约为 66、115 和 9 倍：前两个时期的次序互换，但无论如何 2023–25 年都小得多。即使考虑到特定月份能使这些数字变动多少，各时期拟合得到的大小差距中，最大值仍约为最小值的 6 到 11 倍。这远高于我们事先确定为有意义的 2 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "The size gap narrowed after 2022",
+   "tr": "2022 年之后，各金额档之间的周转率差距缩小了"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "每个币大小档每年被花费多少次（相对于持有量），分三个时期"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "比特币按币大小划分的支出：三个时期中按币大小分档的每年周转点图；2023–25 年各大小档的点靠得近得多。"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "比特币按币大小划分的支出：三个时期中按币大小分档的每年周转点图；2023–25 年各大小档的点靠得近得多。"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each row is one coin size; each dot shows how often it was spent in one period. Dots far apart mean that size changed a lot. Each step on the scale multiplies: 1, 3, 10, 30, 100. In 2023–25 (dark dots) the sizes sit much closer together than before.",
+   "tr": "<b>如何阅读：</b>每一行是一个币大小档；每个点表示它在一个时期内被花费的频率。点相距越远，说明该档变化越大。刻度按倍数而不是按固定差值递进：1、3、10、30、100。在 2023–25 年（深色点），各档比以前靠得近得多。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "来源：The Economic Node。统计的是币，不是人；同一所有者钱包之间的转账也计算在内。"
+  },
+  {
+   "kind": "text",
+   "en": "Three things happened at once. Coins from 0.01 to 1 BTC were spent a fifth to a third as often in 2023–25 as in 2014–19. The smallest coins, 1,000 to 10,000 sats, sped up from less than once a year to about twice. And the largest, 100 BTC or more, fell from 44 a year in 2014–19, and 74 in 2020–22, to 17. This is the main finding. Over 2014–2025 larger coins were spent more often. But how much more often changed a great deal, so the size gap is not a fixed feature of the system.",
+   "tr": "三件事同时发生。0.01 至 1 BTC 的币在 2023–25 年被花费的频率只有 2014–19 年的五分之一到三分之一。最小的币，即 1,000 至 10,000 sats，从每年不到一次加快到约两次。而最大的币，即 100 BTC 及以上，从 2014–19 年的每年 44 次、2020–22 年的每年 74 次，降到每年 17 次。这是主要发现。在 2014–2025 年，较大的币被花费得更频繁，但多出多少，变化很大，所以大小差距并不是这个系统的固定特征。"
+  },
+  {
+   "kind": "text",
+   "en": "What happened in 2020–22",
+   "tr": "2020–22 年发生了什么"
+  },
+  {
+   "kind": "text",
+   "en": "Of the three periods, 2020–22 was the busiest for coins of 100 BTC or more (the single busiest years were 2022, 2016 and 2021). Very large coins being spent soon after they were created were a big part of it. Coins of 10,000 BTC or more made up 54% of all the bitcoin spent from coins of 100 BTC or more in those three years, against 5% in 2014–19. The ones that were spent had existed for 0.7 days on average, a simple average over coins, so it doesn't say how many were spent within a day. Very large coins moving quickly may resemble the internal shuffling that <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> and others describe in exchanges' and custodians' wallets. We did not test that, and the chain cannot show who moved them.",
+   "tr": "在三个时期中，2020–22 年是 100 BTC 及以上的币最活跃的时期（单个最活跃的年份是 2022、2016 和 2021 年）。其中很大一部分来自刚创建不久就被花费的超大额币。在这三年里，10,000 BTC 及以上的币占从 100 BTC 及以上的币中花费的全部比特币的 54%，而 2014–19 年为 5%。被花费的这些币平均只存在了 0.7 天，这是按币计算的简单平均，所以它并不说明有多少是在一天之内被花费的。超大额币快速移动，可能类似于 <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> 等机构所描述的交易所和托管机构钱包中的内部调拨。我们没有检验这一点，而且链无法显示是谁移动了它们。"
+  },
+  {
+   "kind": "text",
+   "en": "The very largest coins: a burst of quick re-spending",
+   "tr": "超大额币：一波快速再花费"
+  },
+  {
+   "kind": "text",
+   "en": "Share of spending from coins of 100 BTC or more that came from coins of 10,000 BTC or more, with their mean age when spent",
+   "tr": "从 100 BTC 及以上的币中花费的比特币总量里，来自 10,000 BTC 及以上的币的比特币占比，以及这些超大额币被花费时的平均币龄"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25. Their mean age when spent: 31 days, 0.7 days, 19 days.",
+   "tr": "比特币按币大小划分的支出：柱形：在从 100+ BTC 档花费的比特币总量中，从 10,000 BTC 及以上的币中花费的比特币所占比例：2014-19 年 5%，2020-22 年 54%，2023-25 年 14%。这些超大额币被花费时的平均币龄：31 天、0.7 天、19 天。"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0.7 天"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 天"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "第二行：这些币被花费时的平均币龄（按币计算的简单平均）。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25. Their mean age when spent: 31 days, 0.7 days, 19 days.",
+   "tr": "比特币按币大小划分的支出：柱形：在从 100+ BTC 档花费的比特币总量中，从 10,000 BTC 及以上的币中花费的比特币所占比例：2014-19 年 5%，2020-22 年 54%，2023-25 年 14%。这些超大额币被花费时的平均币龄：31 天、0.7 天、19 天。"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0.7 天"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 天"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "第二行：这些币被花费时的平均币龄（按币计算的简单平均）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column is the share of all bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more. Below each column is how old those very large coins were, on average over coins, when spent.",
+   "tr": "<b>如何阅读：</b>每根柱表示，在从 100 BTC 及以上的币中花费的比特币总量中，从 10,000 BTC 及以上的币中花费的比特币所占的比例。每根柱下方是这些超大额币被花费时的平均币龄（每枚币等权）。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "来源：The Economic Node。统计的是币，不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "Take them out, with both their spending and the bitcoin they held. Then the spending rate for coins of 100 BTC or more in 2020–22 falls by at most 47%, from 74 to no lower than 39. We had set a cut of half or more as the bar for saying the busy period rested on them. They fall short of it. Our records can't put a floor under the cut either. Coins re-spent within hours make their own holdings hard to pin down from records dated to the week and the month. So these coins carried more than half of the spending, but the data cannot establish that they account for at least half of that period's spending rate.",
+   "tr": "把它们连同其花费和所持有的比特币一起去掉，2020–22 年 100 BTC 及以上的币的花费率最多下降 47%，从 74 降到不低于 39。我们事先把下降一半或更多设定为门槛，用来判断这个活跃时期是否依赖于它们。它们没有达到。我们的记录也无法为降幅设定下限：在几个小时内被再次花费的币，使得用按周和按月定日期的记录难以确定它们自身的持有量。所以，这些币占了那一档所花费比特币的一半以上，但数据无法证实它们占该时期花费率的至少一半。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed afterwards",
+   "tr": "此后发生了什么变化"
+  },
+  {
+   "kind": "text",
+   "en": "After 2022 the coin sizes moved toward each other, and not only at the top.",
+   "tr": "2022 年之后，各金额档的周转率彼此更接近了，而且这种变化并不限于大额档。"
+  },
+  {
+   "kind": "text",
+   "en": "Big and small coins converged",
+   "tr": "大额币与小额币的周转差距缩小"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "每个币大小档每年被花费多少次（相对于持有量），分三个时期"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "比特币按币大小划分的支出：三个时代中按币大小划分的周转斜率图，对数刻度。100 BTC 及以上的币依次为 43.7、74.4、16.8；最小的币为 0.66、0.65、1.95。各条线在 2023-25 年彼此靠近：按金额档拟合后，最大金额档与最小金额档的周转率之比依次为 54 倍、38 倍和 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54× in 2014–19, 38× in 2020–22, 6.5× in 2023–25.",
+   "tr": "拟合后的最大金额档与最小金额档周转率之比：2014–19 年 54×，2020–22 年 38×，2023–25 年 6.5×。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "比特币按币大小划分的支出：三个时代中按币大小划分的周转斜率图，对数刻度。100 BTC 及以上的币依次为 43.7、74.4、16.8；最小的币为 0.66、0.65、1.95。各条线在 2023-25 年彼此靠近：按金额档拟合后，最大金额档与最小金额档的周转率之比依次为 54 倍、38 倍和 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54×, 38×, 6.5×.",
+   "tr": "拟合后的最大金额档与最小金额档周转率之比：54×、38×、6.5×。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one coin size; the orange line is 100 BTC or more and the blue line is 1,000–10,000 sats. Lines that come together mean the sizes behave more alike. Each step on the scale multiplies.",
+   "tr": "<b>如何阅读：</b>每条线是一个币大小档；橙色线是 100 BTC 及以上，蓝色线是 1,000–10,000 sats。线条靠拢表示各档的行为更相似。刻度按倍数而不是按固定差值递进。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "来源：The Economic Node。统计的是币，不是人；同一所有者钱包之间的转账也计算在内。"
+  },
+  {
+   "kind": "text",
+   "en": "Two different things slowed the middle and the top. We split each size's change between two single years, 2016 and 2025, into its two parts, the bitcoin spent and the bitcoin held. This is simple accounting between two chosen years, not one of our tests and not an explanation of why. For coins from 0.001 to 1 BTC, the amount held grew between about 2.7 and 4.6 times. That accounts for about half or more of their slowdown. Spending from coins of 0.01 to 1 BTC also fell. For coins of 1 BTC and up, the slowdown came mostly from less spending: 72% to 95% of the fall. The smallest coins sped up because spending from them grew faster than the amount they held. Coins were also older when spent: in 2023–25 the middle sizes were on average 39 to 45 days old when spent, against 10 to 25 days in 2014–19.",
+   "tr": "中间档和顶部档放缓，是两件不同的事造成的。我们把每个档在两个单独年份 2016 年和 2025 年之间的变化，拆成两部分：花费的比特币和持有的比特币。这只是两个选定年份之间的简单核算，不是我们的检验之一，也不是对原因的解释。对于 0.001 至 1 BTC 的币，持有量增至原来的约 2.7 到 4.6 倍，这约占其周转放缓的一半或更多；0.01 至 1 BTC 的币的花费也下降了。对于 1 BTC 及以上的币，放缓主要来自花费减少：占下降的 72% 到 95%。最小的币加快，是因为来自它们的花费增长快于它们的持有量。币被花费时也更老了：在 2023–25 年，中间档被花费时平均已有 39 到 45 天，而 2014–19 年为 10 到 25 天。"
+  },
+  {
+   "kind": "text",
+   "en": "What 2026 tells us",
+   "tr": "2026 年告诉我们什么"
+  },
+  {
+   "kind": "text",
+   "en": "We kept 2026 aside until the period test was fixed, and set one check in advance. Was the spending rate of coins of 100 BTC or more in 2026, to December 8, at most half its 2020–22 level? It was: about 18 times a year against 74, and close to the 2023–25 figure of 17. The check was easy to pass: 2023–25 was already far below the bar, so it shows no return to the busy period rather than testing the pattern afresh. The smallest coins stayed at about 2 a year, like 2023–25. This checks one band's level, not the whole pattern across sizes, and it cannot rule out a short burst within the year.",
+   "tr": "在分时期检验固定之前，我们一直把 2026 年搁置不看，并事先设定了一项检查：2026 年截至12月8日，100 BTC 及以上的币的花费率是否最多只有其 2020–22 年水平的一半？答案是肯定的：约每年 18 次，对比 74 次，接近 2023–25 年的 17 次。这项检查很容易通过：2023–25 年的周转率已远低于门槛。因此，它表明这一档没有回到此前的活跃水平，并不是对这一规律的重新检验。最小的币仍为每年约 2 次，与 2023–25 年差不多。这检查的是一个档的水平，而不是各大小档之间的整体规律，也无法排除年内出现短暂高峰的可能。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 looks like 2023–25, not 2020–22",
+   "tr": "2026 年更像 2023–25 年，而不是 2020–22 年"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year coins of 100 BTC or more were spent, for the amount held",
+   "tr": "100 BTC 及以上的币每年被花费多少次（相对于持有量）"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "比特币按币大小划分的支出：100 BTC 及以上的币每年周转的棒棒糖图：2014-19 年 43.7，2020-22 年 74.4，2023-25 年 16.8，2026 年截至12月8日 18.0（该年在检验前一直保留未看）。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 年（留出数据）"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 年截至12月8日，已年化；检验前未查看。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin coin spending by coin size: lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "比特币按币大小划分的支出：100 BTC 及以上的币每年周转的棒棒糖图：2014-19 年 43.7，2020-22 年 74.4，2023-25 年 16.8，2026 年截至12月8日 18.0（该年在检验前一直保留未看）。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 年（留出数据）"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 年截至12月8日，已年化；检验前未查看。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line ends at how many times a year coins of 100 BTC or more were spent in one period. The hollow dot is 2026 to December 8, annualised, a year we had not looked at when the test was fixed. The pre-set check was whether it fell to half the 2020–22 level or below.",
+   "tr": "<b>如何阅读：</b>每条线的终点表示 100 BTC 及以上的币在一个时期内每年被花费多少次。空心点是 2026 年截至12月8日的年化值，检验固定时我们还没有看过这一年。事先设定的检查是：它是否降到 2020–22 年水平的一半或以下。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "来源：The Economic Node。统计的是币，不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "It is consistent with the 2023–25 pattern continuing through December 8, 2026, but one incomplete year cannot establish that the pattern has persisted.",
+   "tr": "这与 2023–25 年的规律延续到2026年12月8日相一致，但一个不完整的年份无法确立这一规律已经持续。"
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "区块链无法告诉我们的"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people.</b> We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together. It is coin movement, not money changing hands between different people. A busy band can still hold many coins that never move.",
+   "tr": "<b>统计的是币，不是人。</b>我们无法判断谁持有各金额档里的币，也无法判断这些币为何移动，我们也不尝试识别任何人。这一测量计入币的每一次移动，包括同一所有者在自己钱包之间的转账、找零以及把币合并在一起。这是币的移动，而不是钱在不同的人之间易手。一个活跃的档仍可能包含许多从不移动的币。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bands in bitcoin, not dollars.</b> The bands are in bitcoin, so their dollar value changed a great deal over time. At each year's average daily closing price, 1,000–10,000 sats was worth about half a cent to five cents in 2014 and about $1 to $10 in 2025.",
+   "tr": "<b>各档以比特币计，不以美元计。</b>各档以比特币计，所以它们的美元价值随时间变化很大。按每年的平均每日收盘价，1,000–10,000 sats 在 2014 年约值半美分到五美分，在 2025 年约值 1 到 10 美元。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out.</b> Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all.",
+   "tr": "<b>排除在外的部分。</b>低于 1,000 sats 的币按事先设定的规则排除在外。闪电网络等第二层上的支付完全不出现。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two pulls in opposite directions.</b> Coins created and spent within the same day add to spending but never to the end-of-day holdings, which raises the rate for coins that are re-spent quickly. Lost or long-unmoved coins stay in holdings, which lowers it.",
+   "tr": "<b>两种方向相反的作用。</b>在同一天内创建并被花费的币计入花费，却从不计入日终持有量，这会抬高被快速再花费的币的周转率。丢失或长期不动的币留在持有量中，这会压低周转率。"
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "最有力的反驳"
+  },
+  {
+   "kind": "text",
+   "en": "The narrowing need not mean that holders changed their habits. It could come from a few large operators changing how they manage wallets. Fees could have made small coins costlier or cheaper to move in different years. Or more bitcoin could have settled into middle-sized coins that are held, without any change in how often anyone spends.",
+   "tr": "差距收窄并不一定意味着持有者改变了习惯。它可能来自少数大型运营方改变了管理钱包的方式。手续费可能在不同年份让小额币的移动变得更贵或更便宜。也可能是更多比特币沉淀到被持有的中等大小的币中，而没有任何人改变花费频率。"
+  },
+  {
+   "kind": "text",
+   "en": "So could wallets' coin-selection and change defaults, batching and consolidation (merging many small coins into one), and price moves that shift amounts across fixed bitcoin bands. Some of these change the spending, some the amount held, some both, and none is tested here.",
+   "tr": "钱包的选币和找零默认设置、批量发送、合并（把许多小额币合成一个），以及价格变化也可能起作用；价格变化可能使相关金额落入不同的档位，而这些档位以比特币计，边界不变。其中有些改变的是花费，有些改变的是持有量，有些两者都改变，而这里都没有检验。"
+  },
+  {
+   "kind": "text",
+   "en": "Our breakdown helps a little: the middle sizes slowed largely because more bitcoin sits in them, and the top sizes mostly because less was spent. It cannot say who did either, so whether the change reflects how individual holders behave stays open.",
+   "tr": "我们的拆解有一点帮助：中间档放缓主要是因为其中的比特币更多了，而顶部档主要是因为花费减少了。但它无法说明是谁造成了这两种变化，所以这一变化是否反映了单个持有者的行为，仍然未解。"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "这意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "Economists split money holdings into balances kept for paying and balances kept for saving. With cash the split is partly visible in denominations. The <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> estimated that about 80% of the value of euro banknotes in 2019 was not used for payments inside the euro area, with large notes widely held as savings. Bitcoin's coin sizes don't line up that way. Large coins are the busiest, and the strength of the link changes over time. So coin size alone can't be used to tell working balances from savings, and an analysis that assumes a fixed relationship would mislead. A related study on four other blockchains, <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a>, found that estimated entities holding more coins moved them faster. That is about holders, not coin sizes; ours is the coin-size view for Bitcoin, across its history.",
+   "tr": "经济学家把货币持有分为用于支付的余额和用于储蓄的余额。对于现金，这种划分部分地体现在面额上：<a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">欧洲中央银行</a>估计，2019 年欧元纸币价值的约 80% 并未用于欧元区内的支付，大面额纸币被广泛作为储蓄持有。比特币的币大小并没有这样的对应关系。大额币最活跃，而且这种关系的强弱随时间变化。所以，仅凭币的大小无法区分日常周转余额和储蓄，假定关系固定不变的分析会产生误导。一项针对另外四条区块链的相关研究（<a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico 和 Tessone</a>）发现，在根据数据推定的实体中，持币量较大的实体，其所持的币移动得更快。那项研究关注的是持有者，而不是币的大小；我们的研究是从币的大小这一角度，审视比特币的整个历史。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding, and what comes next",
+   "tr": "我们的认识有何改变，接下来做什么"
+  },
+  {
+   "kind": "text",
+   "en": "We first reported the size gap as one figure for 2014 to 2025. Looking by period showed that the gap itself moved. It was huge before 2023 and much smaller since. The busiest period for the largest coins included a burst of very large coins being spent soon after they were created.",
+   "tr": "我们最初把大小差距报告为 2014 至 2025 年的一个数字。按时期来看则发现，差距本身在变化：2023 年之前非常大，此后小得多；而最大币最活跃的时期，包括一阵超大额币在创建后不久就被花费的情况。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds:</b> Among the work we reviewed, we found no measurement of how often each coin size is spent, for the amount it holds, across Bitcoin's history. This study adds one for 2014–2025. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "<b>本研究的贡献：</b>在我们查阅的资料中，未发现有覆盖比特币历史、按各金额档的持有量衡量其花费频率的测量；本研究为 2014–2025 年提供了这样的测量，表明大小差距在 2023–25 年大幅缩小，并为超大额币对 2020–22 年周转率峰值的贡献给出了上限。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>下一步的问题</b>（这些问题将纳入我们未来研究的清单）："
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "为什么 2020 年之后有多得多的比特币沉淀到 0.001 至 1 BTC 的币中？"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "2022 年之后最小的币加快，是因为手续费条件让它们得以移动，还是因为它们的创建方式？"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "这对你意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "When you see on-chain activity described by coin size, remember two things. Big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.",
+   "tr": "当你看到按币大小描述的链上活动时，请记住两点：大额币的移动不等于大户在花费，而且一个时期的规律未必在下一个时期成立。这并不能说明任何特定持有者在做什么，也不是对比特币作为投资的看法。"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "问答"
+  },
+  {
+   "kind": "text",
+   "en": "What is a coin here?",
+   "tr": "这里的“币”是什么？"
+  },
+  {
+   "kind": "text",
+   "en": "A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. (Technically, an \"unspent transaction output\".) A wallet balance is usually several coins.",
+   "tr": "一份单独的比特币：由一笔交易创建、并被后来的一笔交易整体用掉的一个金额。（技术上称为“未花费交易输出”。）一个钱包的余额通常由好几枚币组成。"
+  },
+  {
+   "kind": "text",
+   "en": "Why do the periods end in 2019, 2022 and 2025?",
+   "tr": "为什么各时期分别结束于 2019、2022 和 2025 年？"
+  },
+  {
+   "kind": "text",
+   "en": "2014–19 is the earlier record, 2020–22 the peak for the largest coins and 2023–25 the years since. We chose them after a first look at yearly figures had shown the 2020–22 peak. We fixed them, with the rules for judging them, before running the period test. 2026 had not been looked at.",
+   "tr": "2014–19 年是较早的记录，2020–22 年是最大币的峰值期，2023–25 年是此后的几年。我们在初步查看年度数字、看到 2020–22 年的峰值之后选定了这些时期，并在运行分时期检验之前，把它们连同判断规则一起固定下来。2026 年当时还没有被查看过。"
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean big holders are spending?",
+   "tr": "这是否意味着大户在花费？"
+  },
+  {
+   "kind": "text",
+   "en": "Not necessarily. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We measure coins being used up, not people buying or selling.",
+   "tr": "不一定。只要一笔交易用掉了一枚币，它就算作被花费，即使比特币进入的是发送者自己的钱包，或者作为找零回来。我们测量的是币被用掉，而不是人在买卖。"
+  },
+  {
+   "kind": "text",
+   "en": "Were the 10,000 BTC coins unimportant then?",
+   "tr": "那么，10,000 BTC 及以上的币就不重要了吗？"
+  },
+  {
+   "kind": "text",
+   "en": "No. They made up more than half of the bitcoin spent from coins of 100 BTC or more in 2020–22. But taking them out would lower how often that group was spent by at most 47%, short of the half we set as the bar. So the data cannot establish that the busy period rested on them.",
+   "tr": "不是。在 2020–22 年，它们占从 100 BTC 及以上的币中花费的比特币的一半以上。但去掉它们，最多只会使该组币被花费的频率降低 47%，达不到我们设定为门槛的一半，所以数据无法确立那个活跃时期依赖于它们。"
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "你们会识别任何人吗？"
+  },
+  {
+   "kind": "text",
+   "en": "No. Only daily totals by size band are published. No address, transaction or holder is identified.",
+   "tr": "不会。我们只公布按大小档划分的每日总量。不指明任何具体地址、交易或持有者。"
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "这些数字会变吗？"
+  },
+  {
+   "kind": "text",
+   "en": "No. The published numbers come from runs of code fixed in advance. Any revision would be published as a new, dated version, with this one kept.",
+   "tr": "不会。公布的数字来自事先固定的代码运行。任何修订都会作为一个新的、注明日期的版本发布，并保留本版本。"
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "相关研究"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "相关研究"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Gives context to:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins move more; bitcoin overall moves less</a>.",
+   "tr": "<b>为以下研究提供背景：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins move more; bitcoin overall moves less [小额币移动更频繁，而比特币整体移动更少]</a>。"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>浏览研究。</b><a href=\"/research/\">在研究登记册中浏览其他研究和发现。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>初次了解我们的工作方式？</b><a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results [为什么要在查看结果之前确定检验规则]</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>了解研究是如何进行的。</b><a href=\"/methods/\">我们的方法：每项发现如何经过检验、重跑和审查。</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "理解比特币经济，一次一项发现。通过电子邮件接收新研究，或通过 <a href=\"/feed.xml\">RSS</a> 和<a href=\"/subscribe/\">我们的其他渠道</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">电子邮件地址</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">订阅</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "每周一封邮件，只在有新发布的那一周发送；如有任何更正，还会另行通知。没有广告，一键退订。我们从不出售邮箱地址。Buttondown 仅代表我们处理这些地址，用于发送更新。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the tests set in advance, every band, period and year, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法与完整结果</span><span class=\"ld\">研究结果、定义、事先设定的检验、每个档位、时期和年份，以及我们核查了什么。面向专业读者；上面的文章本身即可独立阅读。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "技术摘要 <span>方法与主要结果</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardizing each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.",
+   "tr": "基于第二次完整扫描（区块 0 至 979,414），按大小档（b1 1,000–9,999 sats … b8 100 BTC 及以上）汇总每日创建和花费的输出的数量与价值；每一档的存量是自创世区块以来累计创建减去累计花费。价值周转 = 365.25 × 一个时期内花费的 sats ÷ 该时期日终存量之和。事先固定了三项检验，各运行一次。P09（2026年12月）：在 2014–2025 年，周转随大小上升，从每年 1.14 到 44.7（Spearman ρ +1.00），被花费时的平均币龄下降，从 96 天到 7–8 天，与依据钞票面额规律对比特币作出的预测相反。P009b：把每一档标准化为相同的交易类型构成，使 b1/b8 被花费时币龄之比从 13.9 降到 4.78（95% 按月 bootstrap 区间 3.91–5.99）。P009c（时代 2014–19、2020–22、2023–25；2026 年截至12月8日的数据留出，检验前未查看）：H1 周转 b8/b1 为 39.1（27.0–56.5），ρ 1.00，得到支持；H2 根据拟合结果的最大金额档与最小金额档周转率之比（b1–b8 间 ln 周转率的拟合斜率乘以 7 后取 exp）为 53.9、38.5 和 6.5，max/min 8.3（5.9–11.3），得到支持（观察到的两端档之比 b8/b1：65.8、114.5、8.6）；H3 去掉创建时为 10,000 BTC 及以上的币（占 2020–22 年 b8 花费的 54%，平均币龄 0.7 天）最多使 2020–22 年 b8 周转降低 47%（从 74.4 降到至少 39.3），门槛为 50%，未得到支持（存量上界不给出有限的界限；运行后在每日网格上的检查得出 47.2%）；H4 2026 年 b8 周转为 18.0，而 2020–22 年为 74.4，2023–25 年为 16.8，得到支持（描述性）。这些区间反映估计值对特定月份的敏感程度，不反映从总体中抽样所产生的不确定性。周转统计的是币的移动，包括内部转账和找零。"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "研究结果的含义"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Size gradient supported; era dependence supported; extreme-coin sensitivity not supported; 2026 consistent with 2023–25.</b> Three tests, each fixed before it was run. P09 was frozen before the scan-2 output was opened. P009c's periods were chosen after exploration had shown the 2020–22 peak, so H1 and H2 are pre-specified checks on explored data, not held-out confirmation; only H4 (2026) used data held back until the test: P09 (banknote prediction, not supported, opposite signs), P009b (construction, gradient survives) and P009c (eras: H1, H2, H4 supported; H3 not supported).",
+   "tr": "<span class=\"label\">研究结果</span> <b>大小梯度得到支持；时代依赖性得到支持；对极端币的敏感性未得到支持；2026 年的结果与 2023–25 年相符。</b>三项检验，每一项都在运行前固定。P09 在打开 scan-2 的输出之前冻结。P009c 的时期是在探索显示出 2020–22 年峰值之后选定的，所以 H1 和 H2 是对已探索数据的预先设定检验，而不是使用留出数据的确认；只有 H4（2026 年）使用了留出且在检验前未查看的数据。三项检验的结果分别是：P09（依据钞票面额规律对比特币作出的预测未得到支持，观测结果的符号与预测相反）、P009b（交易构建检查，按交易类型构成调整后梯度依然存在）和 P009c（时代：H1、H2、H4 得到支持；H3 未得到支持）。"
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025, with 2026 to December 8 held out · Data from our own full node",
+   "tr": "领域：货币结构 · 研究 · 存量由区块 0 至 979,414（2026年12月9日）中创建和花费的每个输出重建；检验针对 1,000 sats 及以上的档位，2014–2025 年，2026 年截至12月8日的数据单独留出 · 数据来自我们自己的全节点"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> month-block bootstrap intervals (3-month blocks within each period, 1,000 resamples) describe how sensitive a figure is to particular months, not population sampling uncertainty. The periods are historical stretches, not independent samples, and are reported as observed differences.",
+   "tr": "<b>如何解读区间：</b>按月分块的 bootstrap 区间（每个时期内以 3 个月为一块，重抽样 1,000 次）描述的是一个数字对特定月份有多敏感，而不是总体抽样的不确定性。各时期是历史区段，不是独立样本，报告的是观察到的差异。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin movement, not economic transfers:</b> turnover includes transfers between one owner's wallets, change outputs and consolidation.",
+   "tr": "<b>是币的移动，不是经济转移：</b>周转包括同一所有者钱包之间的转账、找零输出和合并。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Discovery and test:</b> the 2020–22 activity of coins of 10,000 BTC or more was found while exploring, before P009c was written; P009c measures its size and robustness, it did not discover it. Yearly turnover by band (2014–2025) had been seen before P009c; turnover without coins of 10,000 BTC or more, and every 2026 figure, had not.",
+   "tr": "<b>发现与检验：</b>10,000 BTC 及以上的币在 2020–22 年的活动是在探索中发现的，早于 P009c 的撰写；P009c 测量的是它的规模和稳健性，并不是它发现了这一现象。按档位的年度周转（2014–2025 年）在 P009c 之前已经看过；去掉 10,000 BTC 及以上的币之后的周转，以及 2026 年的所有数字，则没有看过。"
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "发现及其状态"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察统计链上显示的情况，分类按事先确定的规则对结果归类，推断借助统计检验得出超出直接计数所能说明范围的结论，解读则说明这一模式意味着什么。只有当后来的证据重现、限定或反驳某项发现时，状态才会改变；本报告永不改写。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Value turnover 2014–2025 rose with output size, from 1.14 a year (1,000–9,999 sats) to 44.7 a year (100 BTC or more), Spearman ρ +1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">发现 1</a> · 观察 · <b>得到支持</b></span><br>2014–2025 年的价值周转随输出大小上升，从每年 1.14（1,000–9,999 sats）到每年 44.7（100 BTC 及以上），八个档位间 Spearman ρ +1.00。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Mean age at spending fell with size, from 96 days to 7–8 days for 10 BTC or more (ρ −0.98).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">发现 2</a> · 观察 · <b>得到支持</b></span><br>被花费时的平均币龄随大小下降，从 96 天降到 10 BTC 及以上的 7–8 天（ρ −0.98）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Supported</b></span><br>Both frozen predictions (turnover falls with size; age rises with size) are not supported.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">发现 3</a> · 分类 · <b>得到支持</b></span><br>两项冻结的预测（周转随大小下降；币龄随大小上升）都未得到支持。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">Finding 4</a> · Observation · <b>Qualified</b></span><br>In every year the smallest band had the lowest turnover and the largest band exceeded it; the order was strictly increasing only in 2016, 2017 and 2019 (exploratory).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">发现 4</a> · 观察 · <b>有限定</b></span><br>每一年中最小档的周转都最低，最大档都高于最小档；只有在 2016、2017 和 2019 年，周转率才随金额档位逐档严格上升（探索性）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">Finding 5</a> · Observation · <b>Supported</b></span><br>Holding the mix of transaction kinds fixed, coins of 1,000–9,999 sats were 4.78 times older when spent than coins of 100 BTC or more (95% interval 3.91–5.99; unadjusted 13.9), and 4.40 times within simple one-input sends (2.89–7.16), 2014–2025.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">发现 5</a> · 观察 · <b>得到支持</b></span><br>在交易类型构成固定的情况下，1,000–9,999 sats 的币被花费时的币龄是 100 BTC 及以上的币的 4.78 倍（95% 区间 3.91–5.99；未经调整的币龄之比为 13.9），在简单单输入发送中为 4.40 倍（2.89–7.16），2014–2025 年。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F5\">Finding 6</a> · Observation · <b>Supported</b></span><br>The construction-adjusted age gap narrowed from 9.63 times in 2014–2022 to 1.98 times in 2023–2025 (ratio 0.21, 95% interval 0.15–0.30).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F5\">发现 6</a> · 观察 · <b>得到支持</b></span><br>按统一的交易类型构成调整后的币龄差距，从 2014–2022 年的 9.63 倍缩小到 2023–2025 年的 1.98 倍（比值 0.21，95% 区间 0.15–0.30）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 7</a> · Interpretation · <b>Qualified</b></span><br>Service transfers, change, coin selection and fees are possible mechanisms. Transaction construction was tested (P009b): it explains part but not most of the age gap; holders cannot be identified.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">发现 7</a> · 解读 · <b>有限定</b></span><br>服务机构的转账、找零、选币和手续费都是可能的机制。交易构建方式经过了检验（P009b）：它解释了币龄差距的一部分，但不是大部分；无法识别持有者。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">Finding 8</a> · Observation · <b>Supported</b></span><br>Turnover b8 ÷ b1 over 2014–2025 was 39.1 (27.0–56.5, month bootstrap), Spearman ρ 1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">发现 8</a> · 观察 · <b>得到支持</b></span><br>2014–2025 年周转 b8 ÷ b1 为 39.1（27.0–56.5，按月 bootstrap），八个档位间 Spearman ρ 1.00。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F7\">Finding 9</a> · Observation · <b>Supported</b></span><br>The fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25); max ÷ min 8.3 (5.9–11.3).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F7\">发现 9</a> · 观察 · <b>得到支持</b></span><br>根据拟合结果，最大金额档与最小金额档的周转率之比分别为 53.9（2014–19）、38.5（2020–22）和 6.5（2023–25）；这三个比值中的最大值除以最小值为 8.3（5.9–11.3）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F8\">Finding 10</a> · Observation · <b>Supported</b></span><br>Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts 2020–22 100+ BTC turnover by at most 47% (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F8\">发现 10</a> · 观察 · <b>得到支持</b></span><br>创建时为 10,000 BTC 及以上的币占 2020–22 年从 100 BTC 及以上的币中花费的比特币总量的 54%（每枚币等权计算的平均币龄为 0.7 天）；去掉它们最多使 2020–22 年 100+ BTC 周转降低 47%（每日网格检查为 47.2%），低于 50% 的门槛，而且数据无法为降幅设定下限（H3 未得到支持）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F9\">Finding 11</a> · Observation · <b>Supported</b></span><br>100+ BTC turnover in 2026 to December 8 was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F9\">发现 11</a> · 观察 · <b>得到支持</b></span><br>2026 年截至12月8日，100+ BTC 的周转为 18.0，而 2020–22 年为 74.4，2023–25 年为 16.8。"
+  },
+  {
+   "kind": "text",
+   "en": "Turnover by period (P009c)",
+   "tr": "分时期周转（P009c）"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year; mean age at spending in days (coin-weighted).",
+   "tr": "每年价值周转；被花费时的平均币龄，以天计（每枚币等权）。"
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "币的大小"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 8)",
+   "tr": "2026（截至十二月8日）"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending 2014–19 / 2020–22 / 2023–25",
+   "tr": "被花费时的平均币龄 2014–19 / 2020–22 / 2023–25"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "181 / 136 / 60 days",
+   "tr": "181 / 136 / 60 天"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "101 / 55 / 44 days",
+   "tr": "101 / 55 / 44 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "25 / 28 / 39 days",
+   "tr": "25 / 28 / 39 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "16 / 23 / 42 days",
+   "tr": "16 / 23 / 42 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10 / 20 / 45 days",
+   "tr": "10 / 20 / 45 天"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 / 15 / 28 days",
+   "tr": "8 / 15 / 28 天"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "5 / 9 / 15 days",
+   "tr": "5 / 9 / 15 天"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "6 / 9 / 20 days",
+   "tr": "6 / 9 / 20 天"
+  },
+  {
+   "kind": "text",
+   "en": "The period test (P009c), fixed before it was run",
+   "tr": "分时期检验（P009c），运行前固定"
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "检验（事先固定）"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "结果"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "判定"
+  },
+  {
+   "kind": "text",
+   "en": "H1 size gradient 2014–2025: lower 95% bound of turnover b8 ÷ b1 ≥ 2 and Spearman ρ ≥ 0.7",
+   "tr": "H1 2014–2025 年大小梯度：周转 b8 ÷ b1 的 95% 下界 ≥ 2，且 Spearman ρ ≥ 0.7"
+  },
+  {
+   "kind": "text",
+   "en": "39.1 (27.0–56.5); ρ 1.00 (1.00–1.00)",
+   "tr": "39.1（27.0–56.5）；ρ 1.00（1.00–1.00）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "H2 era dependence: fitted top-to-bottom ratio (exp of 7 × slope of ln turnover across b1–b8) differs by ≥ 2 between periods (lower 95% bound of max ÷ min)",
+   "tr": "H2 时期依赖性：由 b1–b8 拟合得到的最大档与最小档周转率之比（b1–b8 间 ln 周转率的拟合斜率乘以 7 后取 exp），各时期之间最大值 ÷ 最小值的 95% 区间下界 ≥ 2"
+  },
+  {
+   "kind": "text",
+   "en": "53.9, 38.5, 6.5; max ÷ min 8.3 (5.9–11.3); adjacent-band inversions 1, 0, 1. Observed end-band ratios (not the tested statistic): 65.8, 114.5, 8.6",
+   "tr": "53.9、38.5、6.5；max ÷ min 8.3（5.9–11.3）；相邻档位倒置 1、0、1。观察到的两端档之比（不是所检验的统计量）：65.8、114.5、8.6"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "H3 extreme-coin sensitivity: removing coins created at 10,000 BTC or more cuts 2020–22 b8 turnover by ≥ 50% at the conservative stock bound; not supported if even the other bound gives &lt; 50%",
+   "tr": "H3 对极端币的敏感性：在保守的存量界限下，去掉创建时为 10,000 BTC 及以上的币使 2020–22 年 b8 周转降低 ≥ 50%；如果连另一个界限也给出 &lt; 50%，则未得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "At most 47.2% (74.4 to at least 39.3); no finite lower limit on the cut",
+   "tr": "最多 47.2%（从 74.4 降到至少 39.3）；降幅没有有限的下限"
+  },
+  {
+   "kind": "text",
+   "en": "Not supported",
+   "tr": "未得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "H4 2026 to December 8 (descriptive, out of exploration): b8 turnover ≤ half its 2020–22 level",
+   "tr": "H4 2026 年截至12月8日（描述性；这部分数据未纳入此前的探索分析）：b8 周转 ≤ 其 2020–22 年水平的一半"
+  },
+  {
+   "kind": "text",
+   "en": "18.0 vs 74.4 (0.24); 2023–25 16.8",
+   "tr": "18.0 对 74.4（0.24）；2023–25 年 16.8"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Stock of the largest coins:</b> spending by coins created at 10,000 BTC or more is exact by month; their stock is known only within bounds, because the full-chain records date creation to a 1,000-block bin and spending to a month. Share of b8 spent value from them: 5% (2014–19), 54% (2020–22), 14% (2023–25); coin-weighted mean age at spending 31, 0.7 and 19 days. The frozen output's 2026 values for these coins are not cutoff-aligned and are not used.",
+   "tr": "<b>最大币的存量：</b>创建时为 10,000 BTC 及以上的币的花费按月是精确的；它们的存量只能在界限之内确定，因为全链记录把创建时间定到一个 1,000 区块的区段，把花费时间定到月份。b8 花费价值中来自它们的份额：5%（2014–19）、54%（2020–22）、14%（2023–25）；按每枚币等权计算，被花费时的平均币龄分别为 31、0.7 和 19 天。冻结输出中这些币的 2026 年数值没有与截止日期对齐，不予使用。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A labeling error in our code, corrected in a separate file:</b> for coins re-spent within a day, the upper stock bound exceeds the whole stock of coins of 100 BTC or more, which gives an impossible negative turnover; the analysis script then wrote \"supported\" for H3 and \"true\" for the secondary check. The written decision rule decides: H3 not supported, secondary check unresolved. The frozen run's output is kept unchanged; data/p009c_correction.json records the corrected machine-readable values and states that a non-positive residual stock means no finite upper turnover, not a negative one.",
+   "tr": "<b>我们代码中的一个标签错误，在单独的文件中更正：</b>对于一天之内被再次花费的币，存量上界超过了 100 BTC 及以上的币的全部存量，从而得出不可能的负周转；分析脚本随后为 H3 写出了“supported”，为次要检查写出了“true”。由书面判定规则决定：H3 未得到支持，次要检查未决。冻结运行的输出保持不变；data/p009c_correction.json 记录了更正后的机器可读数值，并说明非正的剩余存量意味着周转没有有限的上界，而不是周转为负。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Post-run check of the bounds (outside review):</b> the original bounds count fractional days, while the 100+ BTC denominator counts end-of-day holdings. Rebuilt on the same end-of-day grid, the most favorable bound gives a cut of at most 47.2% (unchanged verdict); the other bound still gives no finite limit. For 2026, the 10,000+ BTC figures could only be aligned with the cutoff through November, so the page shows no 2026 share or age for them.",
+   "tr": "<b>运行后的界限检查（外部审查）：</b>原始界限计算的是带小数的天数，而 100+ BTC 的分母计算的是日终持有量。在同一个日终网格上重建后，最有利的界限给出的降幅最多为 47.2%（判定不变）；另一个界限仍然给不出有限的界限。对于 2026 年，10,000+ BTC 的数字只能对齐到十一月底，未能对齐到分析截止日，所以页面没有显示它们 2026 年的份额或币龄。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Turnover formulas:</b> P09 averages twelve yearly mean holdings equally; P009c weights holdings by calendar days. Both give 44.70 for 100+ BTC and 1.14 for the smallest band over 2014–2025. <b>Coverage:</b> daily table blocks 0–979,414 (to December 9, 2026; analysis cutoff December 8); construction check blocks 276,000–931,000 (2014–2025); 10,000+ BTC cohort records blocks 0–979,718, used through 2025 and, for the grid check, through November 2026.",
+   "tr": "<b>周转公式：</b>P09 对十二个年度平均持有量等权平均；P009c 按日历天数为持有量加权。在 2014–2025 年，两种算法得出的周转率相同：100+ BTC 档为 44.70，最小档为 1.14。<b>覆盖范围：</b>每日表格为区块 0–979,414（至2026年12月9日；分析截止日为12月8日）；交易构建检查为区块 276,000–931,000（2014–2025）；10,000+ BTC 队列记录为区块 0–979,718，使用到 2025 年，网格检查使用到2026年11月。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why an earlier full-chain figure was lower (31.9 vs 44.7):</b> an exploration session first computed 100+ BTC turnover for 2014–2025 from the full-chain cohort records and got 31.9 a year. Those records date each coin's creation to the start of its 1,000-block bin, so coins created and re-spent within a bin appear to sit in the stock for up to about a week, inflating the stock and lowering turnover most for the fastest-moving coins. The daily table, which dates creation to the day, reproduces 44.70. The study uses the daily table for turnover and the cohort records only for bounds on the largest coins.",
+   "tr": "<b>为什么早先一个全链数字更低（31.9 对 44.7）：</b>一次探索会话最初根据全链队列记录计算 2014–2025 年 100+ BTC 的周转，得到每年 31.9。这些记录把每枚币的创建时间定在其 1,000 区块区段的开头，所以在一个区段内创建并再次花费的币，看起来会在存量中停留最长约一周，从而虚增存量、压低周转，对移动最快的币影响最大。按天确定创建时间的每日表格得出 44.70。本研究用每日表格计算周转，队列记录只用于为最大的币设定界限。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Secondary check, unresolved:</b> whether 2020–22 is still exceptional without the largest coins (ratio to 2014–19 ≤ 1.25). Without them, 2020–22 turnover is at least 39.3 against 49.4–57.0 in 2014–19, but has no finite upper bound.",
+   "tr": "<b>次要检查，未决：</b>去掉最大的币之后，2020–22 年是否仍然异常（相对于 2014–19 年的比值 ≤ 1.25）。在两个时期都去掉这些币后，2020–22 年的周转率至少为 39.3（没有有限的上界），而 2014–19 年为 49.4–57.0。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Breakdown of the change, 2016 to 2025 (descriptive, not a test):</b> change in ln turnover split into change in spending and change in stock. 0.001–0.01 BTC: stock +357%; 0.01–0.1 BTC: spending −50%, stock +223%; 0.1–1 BTC: −68%, +173%; 1–10 BTC: −71%, +60% (72% of the fall from spending); 10–100 BTC: −66%, +5% (95%); 100+ BTC: −81%, +23% (89%).",
+   "tr": "<b>2016 至 2025 年变化的拆解（描述性，不是检验）：</b>把 ln 周转的变化拆成花费的变化和存量的变化。0.001–0.01 BTC：存量 +357%；0.01–0.1 BTC：花费 −50%，存量 +223%；0.1–1 BTC：−68%，+173%；1–10 BTC：−71%，+60%（下降的 72% 来自花费）；10–100 BTC：−66%，+5%（95%）；100+ BTC：−81%，+23%（89%）。"
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "定义"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin:</b> a spendable transaction output of 1,000 sats or more, from any transaction including coinbase. OP_RETURN data outputs (script type nulldata, whatever amount they carry) and zero-value outputs are not counted. Three early coinbase outputs that can never be spent, the genesis output and two duplicated 2010 coinbase outputs (150 BTC in all), stay in the 10–100 BTC band's stock, where they are 0.003% of it and change no result. <b>Band:</b> by amount in sats: b1 1,000–9,999; b2 10,000–99,999; b3 0.001–0.01 BTC; b4 0.01–0.1; b5 0.1–1; b6 1–10; b7 10–100; b8 100 BTC or more. <b>Stock:</b> for each band and UTC day, cumulative coins and sats created minus spent. <b>Value turnover V:</b> total sats spent from the band in 2014–2025 divided by 12, over the mean of the band's twelve yearly average daily stocks (a ratio of means, so not the simple average of the yearly ratios in the table below: for b8, 44.70 against 44.57; for b1, 1.14 against 1.03). <b>Mean age at spending A:</b> summed age in blocks of spent coins divided by coins spent, over 2014–2025, divided by 144 blocks per day. <b>Count turnover (exploratory):</b> the same ratio of means with numbers of coins instead of sats.",
+   "tr": "<b>币：</b>来自任何交易（包括 coinbase）的、1,000 sats 及以上的可花费交易输出。OP_RETURN 数据输出（script 类型为 nulldata，无论金额是多少）和零值输出不计入。三个永远无法花费的早期 coinbase 输出，即创世输出和两个重复的 2010 年 coinbase 输出（共 150 BTC），留在 10–100 BTC 档的存量中，占该存量的 0.003%，不改变任何结果。<b>档位：</b>按以 sats 计的金额：b1 1,000–9,999；b2 10,000–99,999；b3 0.001–0.01 BTC；b4 0.01–0.1；b5 0.1–1；b6 1–10；b7 10–100；b8 100 BTC 及以上。<b>存量：</b>对每个档位，截至每个 UTC 日的累计创建量减去累计花费量，以币数和 sats 计。<b>价值周转 V：</b>2014–2025 年从该档花费的 sats 总数除以 12，再除以该档十二个年度平均每日存量的平均值（这是均值之比，所以不等于下表各年度比值的简单平均：b8 为 44.70 对 44.57；b1 为 1.14 对 1.03）。<b>被花费时的平均币龄 A：</b>2014–2025 年被花费币的币龄（以区块计）之和除以被花费的币数，再除以每天 144 个区块。<b>计数周转（探索性）：</b>同样的均值之比，用币的数量代替 sats。"
+  },
+  {
+   "kind": "text",
+   "en": "The original test (P09), fixed before it was run",
+   "tr": "最初的检验（P09），运行前固定"
+  },
+  {
+   "kind": "text",
+   "en": "T0: reconstructed stock between 99.9% and 100% of issuance at block 979,414 and no negative band-day, else stop: passed (99.9996%). H1 (turnover falls with size; supported if Spearman ρ ≤ −0.8) and H2 (age at spending rises with size; supported if ρ ≥ 0.8) were each not supported: ρ = +1.00 for turnover (1.14 to 44.7 a year) and −0.98 for age (96 to 7–8 days), the opposite of the banknote prediction. With eight bands, ρ is descriptive; no p-value is claimed.",
+   "tr": "T0：在区块高度 979,414，重建存量须介于发行量的 99.9% 与 100% 之间，且任何档位在任何一天的存量都不得为负；否则停止。结果：通过（99.9996%）。H1（周转随大小下降；若 Spearman ρ ≤ −0.8 则得到支持）和 H2（被花费时的币龄随大小上升；若 ρ ≥ 0.8 则得到支持）均未得到支持：周转的 ρ = +1.00（每年 1.14 到 44.7），币龄的 ρ = −0.98（96 天到 7–8 天），与依据钞票面额规律对比特币作出的预测相反。只有八个档位，ρ 是描述性的；不声称任何 p 值。"
+  },
+  {
+   "kind": "text",
+   "en": "Full results by band",
+   "tr": "按档位的完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "币的大小"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year",
+   "tr": "每年价值周转"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover per year",
+   "tr": "每年计数周转"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "被花费时的平均币龄"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "96 days",
+   "tr": "96 天"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "59 days",
+   "tr": "59 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "24 days",
+   "tr": "24 天"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "18 days",
+   "tr": "18 天"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "13 days",
+   "tr": "13 天"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "7 days",
+   "tr": "7 天"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 days",
+   "tr": "8 天"
+  },
+  {
+   "kind": "text",
+   "en": "By year (value turnover)",
+   "tr": "按年份（价值周转）"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "年份"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check (P009b)",
+   "tr": "交易构建检查（P009b）"
+  },
+  {
+   "kind": "text",
+   "en": "Frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin on December 12, 2026 while the run was still collecting, before its output was opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardized to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.",
+   "tr": "在收集确认数据之前，通过一次版本控制提交（一项内部记录）冻结，并在运行仍在收集数据、尚未打开输出时，于2026年12月12日在比特币上加盖时间戳；于2026年12月12日（19:08 UTC）运行一次，覆盖每 100 笔抽 1 笔的探索样本之外的每一笔非 coinbase 交易，区块 276,000–931,000，月份 2014-01 至 2025-12（1,251,096,310 笔交易）。测量：按大小档计算的按价值加权的被花费时平均币龄（天），以 2014–2025 年合并数据的交易类型构成为共同基准进行标准化（简单单输入、简单、多输入、批量、合并、铭文、其他）。R = b1 档（1,000–9,999 sats）÷ b8 档（100 BTC 及以上）。不确定性：按月分块 bootstrap，重抽样 1,000 次。事先固定的有意义效应：2 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "检验（事先固定）"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "结果"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "判定"
+  },
+  {
+   "kind": "text",
+   "en": "H1: standardized R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8",
+   "tr": "H1：标准化 R 的 95% 下界 ≥ 2，且 b1–b8 间 Spearman ρ ≤ −0.7"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.78 (3.91–5.99); ρ = −1.00 (−1.00 to −0.93)",
+   "tr": "R = 4.78（3.91–5.99）；ρ = −1.00（−1.00 至 −0.93）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "H2: R within simple one-input sends, lower 95% bound ≥ 2",
+   "tr": "H2：简单单输入发送中的 R，95% 下界 ≥ 2"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.40 (2.89–7.16)",
+   "tr": "R = 4.40（2.89–7.16）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "H3: R(2023–25) ÷ R(2014–22), upper 95% bound &lt; 0.5",
+   "tr": "H3：R(2023–25) ÷ R(2014–22)，95% 上界 &lt; 0.5"
+  },
+  {
+   "kind": "text",
+   "en": "0.21 (0.15–0.30); R 9.63 in 2014–22, 1.98 in 2023–25",
+   "tr": "0.21（0.15–0.30）；R 在 2014–22 年为 9.63，2023–25 年为 1.98"
+  },
+  {
+   "kind": "text",
+   "en": "Supported (weakening)",
+   "tr": "得到支持（币龄差距缩小）"
+  },
+  {
+   "kind": "text",
+   "en": "Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardized mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the study's main measure, is not recomputed here. Transactions, not people.",
+   "tr": "事先固定的结果类别：<b>按交易类型构成调整后，梯度依然存在</b>。未调整的 R = 13.9。标准化的被花费时平均币龄，b1 到 b8：33.7、17.8、13.6、13.4、12.2、9.4、8.2、7.1 天。在 2023–2025 年的简单单输入发送中，R = 0.78。这里只分析被花费的币，不含存量；本研究的主要测量，即周转（流量 ÷ 存量），在这里没有重新计算。统计的是交易，不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "对已有研究的补充"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock across Bitcoin's history. This study adds one for 2014–2025. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "在我们查阅的资料中，未发现有覆盖比特币历史、以各金额档自身存量为基准衡量其周转率的测量；本研究为 2014–2025 年提供了这样的测量，表明大小差距在 2023–25 年大幅缩小，并为超大额币对 2020–22 年周转率峰值的贡献给出了上限。"
+  },
+  {
+   "kind": "text",
+   "en": "Raw on-chain spending includes operators' internal movement: <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> estimate that change outputs alone can overstate transfer value five to ten times, and treat coins re-sent within about an hour as self-churn. Commercial dashboards also show spending split by output size. This study does not claim to have discovered either. <a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura and co-authors</a> described the unspent coin set at one moment; <a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> measured Bitcoin's average dormancy and turnover without splitting by size; <a href=\"https://arxiv.org/abs/2103.00173\">Liu, Zhang and Zhao</a> studied lifespans by age cohort; <a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> published open full-node series of dormancy and coin age without size bands. <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a> found on four other blockchains that wealthier clustered agents have higher velocity. The banknote pattern comes from the <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> and the <a href=\"https://www.imf.org/en/publications/fandd/issues/2019/06/what-makes-the-us-100-bill-so-popular-currency\">IMF</a>'s account of the $100 bill. A search record is not proof that nothing comparable exists; paywalled dashboards were not searched.",
+   "tr": "原始的链上花费包括运营方的内部调拨：<a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> 估计，仅找零输出就可能使计算出的转移价值达到实际值的五到十倍，并把约一小时内被再次发送的币视为同一方内部的反复调拨。商业数据看板也会显示按输出大小划分的花费。本研究并不声称发现了其中任何一项。<a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura 等人</a>描述了某一时刻的未花费币集合；<a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> 测量了比特币的平均休眠时间和周转，但没有按大小划分；<a href=\"https://arxiv.org/abs/2103.00173\">Liu、Zhang 和 Zhao</a> 按币龄队列研究了寿命；<a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> 公布了基于全节点的公开休眠时间和币龄序列，没有大小档。<a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico 和 Tessone</a> 在另外四条区块链上发现，在通过聚类划分出的主体中，较富有的主体流通速度更高。钞票规律来自<a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">欧洲中央银行</a>，以及<a href=\"https://www.imf.org/en/publications/fandd/issues/2019/06/what-makes-the-us-100-bill-so-popular-currency\">国际货币基金组织</a>对 100 美元钞票的介绍。检索记录并不能证明不存在其他可比成果；我们没有检索付费数据看板。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究材料、代码和数据</span><span class=\"ld\">数据、代码、加盖时间戳的方案、每项审查及我们的回应，以及如何引用本研究。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "审计记录：核查方式"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P09 frozen with the scan-2 batch and timestamped on Bitcoin before the data were opened",
+   "tr": "方案 P09 随 scan-2 批次冻结，并在打开数据之前在比特币上加盖时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "Done (block 979,472, December 9, 2026, 21:51 UTC)",
+   "tr": "已完成（区块 979,472，2026年12月9日，21:51 UTC）"
+  },
+  {
+   "kind": "text",
+   "en": "P09 main run, once, unchanged",
+   "tr": "P09 主运行，一次，未改动"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): T0 passed; H1 and H2 not supported, opposite direction",
+   "tr": "已完成（2026年12月10日）：T0 通过；H1 和 H2 未得到支持，方向相反"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check P009b frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin while the run was still collecting, before its output was opened; run once",
+   "tr": "交易构建检查 P009b 在收集确认数据之前，通过一次版本控制提交（一项内部记录）冻结，并在运行仍在收集数据、尚未打开输出时在比特币上加盖时间戳；运行一次"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 19:08 UTC): gradient survives construction",
+   "tr": "已完成（2026年12月12日，19:08 UTC）：按交易类型构成调整后，梯度依然存在"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration sessions with the founder (full-chain turnover, reconciliation, stock vs spending, the 2020–22 episode)",
+   "tr": "与创始人一起的探索会话（全链周转、核对、存量与花费、2020–22 年的事件）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "已完成（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B before the period test, final contribution check",
+   "tr": "先前研究检查：开题时的阶段 A，分时期检验前的阶段 B，最终贡献检查"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "已完成（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "Period test P009c frozen by commit before running (Bitcoin timestamp to follow); run once",
+   "tr": "分时期检验 P009c 在运行前通过版本控制提交冻结（随后再在比特币上加盖时间戳）；仅运行一次"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 21:40 UTC): H1, H2, H4 supported; H3 not supported",
+   "tr": "已完成（2026年12月12日，21:40 UTC）：H1、H2、H4 得到支持；H3 未得到支持"
+  },
+  {
+   "kind": "text",
+   "en": "Correction record for P009c's machine-readable output (data/p009c_correction.json): a separate file, not a rerun and not a replacement confirmatory result. It sits alongside the untouched frozen output (data/p009c_results.json), which is published unchanged; the written decision rule decides H3",
+   "tr": "P009c 机器可读输出的更正记录（data/p009c_correction.json）：一个单独的文件，不是重新运行，也不是替代性的确认结果。它与原封未动的冻结输出（data/p009c_results.json）并列，后者原样公布；由书面判定规则决定 H3"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, after the run): H3 not supported, secondary check unresolved",
+   "tr": "已完成（2026年12月12日，运行之后）：H3 未得到支持，次要检查未决"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review, AI red team, outside AI review of version 1.0's methods",
+   "tr": "技术产物审查、AI 红队、对版本 1.0 方法的外部 AI 审查"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10–11, 2026); outside AI review of this version (December 12, 2026), every finding answered",
+   "tr": "已完成（2026年12月10–11日）；本版本的外部 AI 审查（2026年12月12日）中的每一项发现均已得到回应。"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "创始人批准发布"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "已完成（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">the daily table by size band</a> (coins and sats created and spent, summed age of spent coins, 2009-01-03 to 2026-12-09) the frozen P009c output exactly as the run wrote it, and, as a separate file, the correction record for its H3 labels (not a rerun).",
+   "tr": "<b>数据（CC0）：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">按大小档的每日表格</a>（创建和花费的币数与 sats、被花费币的币龄之和，2009-01-03 至 2026-12-09）、与运行写出时完全一致的 P009c 冻结输出，以及作为单独文件的、对其 H3 标签的更正记录（不是重新运行）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">the frozen analysis scripts</a> and the rebuild scripts for every table and chart in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>.",
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">冻结的分析脚本</a>，以及<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">输出</a>中每张表格和图表的重建脚本。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocols:</b> P09, P009b and P009c, with their manifests and timestamp proofs, in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">the protocol folder</a>.",
+   "tr": "<b>方案：</b>P09、P009b 和 P009c，连同其清单和时间戳证明，见<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">方案文件夹</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>审查：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">每一项审查，未经编辑，附我们的回应</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>如何引用</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "使用的指标"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "共享定义，在我们的<a href=\"/methods/measures/\">指标页面</a>上与使用它们的每项研究一同列出。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#value-turnover-by-band\">Value turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#value-turnover-by-band\">按输出大小档的价值周转</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#count-turnover-by-band\">Count turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#count-turnover-by-band\">按输出大小档的计数周转</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#age-at-spending\">Mean age at spending</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#age-at-spending\">被花费时的平均币龄</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "修订记录"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "本研究发布后的每一处改动，附原因及是否影响结论。我们所有研究的更正都列在<a href=\"/corrections/\">更正页面</a>上。"
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "日期"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "版本"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "改动内容"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "是否影响结论？"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "修订"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.</span>",
+   "tr": "首次发布。<span class=\"muted\">原因：完成事先冻结的 P09、P009b 和 P009c 检验，以及探索分析、既有研究核查和审查后，经创始人批准发布。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "否。此前没有版本：这是第一版。"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "修订"
+  },
+  {
+   "kind": "text",
+   "en": "Shorter &quot;In 30 seconds&quot;: four points instead of six; the details on the middle sizes, the 2020–22 peak and the 2026 check stay in the article. <span class=\"muted\">Why: Plain-language top standard (about 120 words, no sentence over 35 words where avoidable).</span>",
+   "tr": "缩短了“30 秒读懂”：从六点减为四点；关于中间档、2020–22 年峰值和 2026 年检查的细节仍保留在文章中。<span class=\"muted\">原因：页面顶部的通俗语言标准（约 120 个词，尽可能不出现超过 35 个词的句子）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording of the page top only; no number or finding changed.",
+   "tr": "否。仅修改页面顶部的措辞；没有任何数字或发现改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "2026年12月16日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "Citations corrected: arXiv 1712.10287 is by Reginald D. Smith, titled &quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot; (we had listed &quot;Smith, C.&quot; and a descriptive title); the IMF Finance &amp; Development piece is &quot;The Boom in Benjamins&quot; by Melinda Weir (June 2019), not &quot;What makes the US $100 bill so popular&quot;. Links and use unchanged. <span class=\"muted\">Why: Accuracy: author and title checked against arXiv and the IMF page.</span>",
+   "tr": "更正引文：arXiv 1712.10287 的作者是 Reginald D. Smith，标题为&quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot;（我们此前写作&quot;Smith, C.&quot;并使用了描述性标题）；国际货币基金组织《Finance &amp; Development》的文章是 Melinda Weir 所写的&quot;The Boom in Benjamins&quot;（2019年6月），而不是&quot;What makes the US $100 bill so popular&quot;。链接和用途不变。<span class=\"muted\">原因：准确性；作者和标题已与 arXiv 及国际货币基金组织页面核对。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Reference list wording only; no number, finding or chart changed.",
+   "tr": "否。仅修改参考文献列表的措辞；没有任何数字、发现或图表改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "2026年12月16日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "&quot;Consolidation&quot; is now explained where it appears in the article (merging many small coins into one). <span class=\"muted\">Why: Reading standard: every technical term in the article is explained where it first appears (founder, December 16, 2026).</span>",
+   "tr": "现在在文章中出现“合并”（consolidation）的地方解释了它的含义（把许多小额币合成一个）。<span class=\"muted\">原因：阅读标准：文章中的每个技术术语都在首次出现处解释（创始人，2026年12月16日）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, finding or chart changed.",
+   "tr": "否。仅修改文章措辞；没有任何数字、发现或图表改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "2026年12月16日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "Long sentences in the article split into shorter ones, aiming at about a US grade-8 reading level. <span class=\"muted\">Why: Reading level: grade 8 as a guide (founder, December 16, 2026).</span>",
+   "tr": "文章中的长句拆分为较短的句子，目标约为美国 8 年级的阅读水平。<span class=\"muted\">原因：以 8 年级阅读水平为参考（创始人，2026年12月16日）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, finding, caveat or chart changed.",
+   "tr": "否。仅修改文章措辞；没有任何数字、发现、注意事项或图表改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "2026年12月17日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening, the limits as a short list, and the counterargument as plain prose. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "文章按本站的行文风格重写：新的开头，局限改为简短列表，反驳改为平实的行文。<span class=\"muted\">原因：行文风格与写作指南（2026年12月17日）：先提出问题，再给出答案，最后说明我们如何知道。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "否。仅修改文章措辞；没有任何数字、检验、发现或结论改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 18, 2026",
+   "tr": "2026年12月18日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "&quot;When a large payment returns large change&quot; now reads &quot;When a transaction sends a large amount and returns large change&quot;: the chain does not show which transactions are payments. <span class=\"muted\">Why: Evidence wording: every short text drawn from a study keeps the study&#x27;s own limits (an outside audit of the site, December 18, 2026).</span>",
+   "tr": "“当一笔大额支付退回大额找零”现改为“当一笔交易发送一大笔金额并退回大额找零”：链上看不出哪些交易是支付。<span class=\"muted\">原因：证据措辞：取自研究的每一段简短文字都保留该研究自身的局限（对本站的一次外部审核，2026年12月18日）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, finding or chart changed.",
+   "tr": "否。仅修改措辞；没有任何数字、发现或图表改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 18, 2026",
+   "tr": "2026年12月18日"
+  },
+  {
+   "kind": "text",
+   "en": "Correction",
+   "tr": "更正"
+  },
+  {
+   "kind": "text",
+   "en": "The text description of the largest-coins chart (used by screen readers and the chart page) no longer gives a 2026 share (22%) and age (11 days) for coins of 10,000 BTC or more. The review response said these were removed; the drawn chart had dropped them, but its description had not. <span class=\"muted\">Why: Brings the chart description into line with the accepted review response on the 2026 cohort cut-off (an outside audit of the site, December 18, 2026).</span>",
+   "tr": "最大额币图表的文字说明（供屏幕阅读器和图表页面使用）不再给出 10,000 BTC 及以上的币在 2026 年的占比（22%）和币龄（11 天）。审阅回复中说这些已被删去；绘出的图表已经去掉，但其文字说明没有。<span class=\"muted\">原因：使图表说明与已接受的审阅回复（关于 2026 年这一批币的截止日期）保持一致（对本站的一次外部审核，2026年12月18日）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Chart description only; the chart, finding and every other number are unchanged.",
+   "tr": "否。仅修改图表说明；图表、发现和其他所有数字均未改变。"
+  },
+  {
+   "kind": "text",
+   "en": "December 19, 2026",
+   "tr": "2026年12月19日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "编辑性修改"
+  },
+  {
+   "kind": "text",
+   "en": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone. <span class=\"muted\">Why: Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.</span>",
+   "tr": "现在每张图表都在图像内部说明它的发现、它测量的内容（以及它讲的是比特币）、对应的时期和样本，以及其中术语的含义，因此单独嵌入或分享时也能看懂。 <span class=\"muted\">原因：写作标准（2026年12月19日）：图表会脱离文章被重复使用，必须能独立成立。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte.",
+   "tr": "否。仅修改图表的标题、副标题、注释和替代文本；没有任何数字、标记或发现改变，所有生成的输出文件都能逐字节重新生成。"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "独立副本"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "发布时，页面、数据和代码会保存到独立的公共存档中，即使本站不可用，它们也仍可获取。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">本页面，在 Internet Archive 上</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">数据下载，在 Internet Archive 上</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">代码和数据仓库，存于 Software Heritage</a>"
+  }
+ ]
+}

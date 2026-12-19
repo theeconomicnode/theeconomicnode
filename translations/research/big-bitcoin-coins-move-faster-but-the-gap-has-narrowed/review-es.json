@@ -1,0 +1,81 @@
+{
+ "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "lang": "es",
+ "translation_sha256": "f972c3f489c31e4e69a6820c55277c754caa3e369012fc4fdbb3adae25d60eff",
+ "source_sha256": "4fb9f7b1e90addf7fb1cf4caee8d787c34c680e01f143477ea2dc744ad474637",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 132527,
+ "tokens_in": 37325,
+ "tokens_out": 6375,
+ "cost_usd": 0.0692,
+ "usage": {
+  "prompt_tokens": 37325,
+  "completion_tokens": 6375,
+  "total_tokens": 43700,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5504,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone description drops the Bitcoin scope, and several passages need to distinguish more clearly between a turnover rate, an amount of bitcoin, and a count of coins.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Rotan más” does not clearly say that the larger coins move faster. The standalone title should preserve the rate comparison, as the article heading in segment 4 does.",
+   "fix": "Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“El tamaño de una moneda” omits “bitcoin,” so the standalone description no longer identifies what kind of coin the study measures. “Rotaron mucho más” also makes the rate comparison less explicit than “turned over far faster.”",
+   "fix": "¿El tamaño de una moneda de bitcoin permite predecir con qué frecuencia se mueve? En 2014–2025, las monedas grandes tuvieron una rotación mucho más rápida, pero la brecha se redujo de unas 54 veces a 6.5 veces en 2023–25."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Envía una cantidad grande” does not distinguish the monetary amount sent from a count of coins, which the same sentence discusses in the consolidation example. The glossary specifies “importe” or “monto” for “amount.”",
+   "fix": "Cuando una transacción envía un importe elevado y devuelve mucho cambio, o un servicio reúne muchas monedas en una, se crean monedas grandes que se gastan rápido."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 160,
+   "problem": "“Las monedas de 10 000 BTC” can be read as coins of exactly that size. The English uses shorthand for the previously defined cohort of coins of 10,000 BTC or more, whose contribution is discussed in the answer.",
+   "fix": "¿Entonces no importaban las monedas de 10 000 BTC o más?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Agentes identificados mediante agrupamiento” can imply that clustering established the agents’ identities. “Clustered agents” refers to agents inferred from clusters, not independently identified holders.",
+   "fix": "que los agentes inferidos mediante agrupamiento que tenían mayores tenencias presentaban una mayor velocidad de circulación"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 365,
+   "problem": "In the quoted correction, “una cantidad grande” leaves it unclear whether the transaction sends a large monetary amount or many coins. Use the glossary term “importe” and match the corrected wording in segment 22.",
+   "fix": "&quot;Cuando un pago grande devuelve un cambio grande&quot; ahora dice &quot;Cuando una transacción envía un importe elevado y devuelve mucho cambio&quot;: la cadena no muestra qué transacciones son pagos. <span class=\"muted\">Por qué: redacción de la evidencia: cada texto breve extraído de un estudio conserva los límites del propio estudio (una auditoría externa del sitio, 18 de diciembre de 2026).</span>"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered charts were not supplied, so text embedded in the images and its correspondence with the supplied captions and alt text could not be checked.",
+  "The destination page for segment 172 was not supplied, so it could not be determined whether the link text is an official page title subject to the bilingual citation rule or descriptive navigation text."
+ ],
+ "responses": {}
+}
