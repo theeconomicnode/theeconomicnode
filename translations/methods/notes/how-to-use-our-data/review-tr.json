@@ -1,66 +1,94 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "tr",
- "translation_sha256": "9d076f42b613806ca2068cce4063c4318f5980cfebc41b352c2a84295ab0874a",
+ "translation_sha256": "8e3595f7e65d9732addeafb1e38de316f626f699b23192d17b5a35d624c33acb",
  "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36271,
- "tokens_in": 9376,
- "tokens_out": 4389,
- "cost_usd": 0.0313,
+ "bytes_sent": 36326,
+ "tokens_in": 9385,
+ "tokens_out": 4183,
+ "cost_usd": 0.0303,
  "usage": {
-  "prompt_tokens": 9376,
-  "completion_tokens": 4389,
-  "total_tokens": 13765,
+  "prompt_tokens": 9385,
+  "completion_tokens": 4183,
+  "total_tokens": 13568,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3820,
+   "reasoning_tokens": 3142,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The spreadsheet instructions must clearly call for three separate totals, and the translation must preserve what the chance correction applies to and what the 10,000-sat figure measures.",
+ "verdict": "Only after the fixes below. The translation preserves the reported figures and the distinction between exploratory observations and confirmed findings, but several passages obscure what readers should do or how the data and the chance correction should be understood.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 10,
-   "problem": "“sütunlarını toplayın” can be read as adding the three columns together. The next step requires a separate total for each column.",
-   "fix": "<code>n</code>, <code>usd_near</code> ve <code>usd_bg</code> sütunlarının her biri için ayrı bir toplam hesaplayın."
+   "segment": 2,
+   "problem": "“kendi sorularınızı deneyin” sounds like testing the questions themselves rather than using the data to investigate questions of your own.",
+   "fix": "ve kendi sorularınızı bu verilerle araştırın."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 11,
-   "problem": "“tesadüfe göre düzeltildikten sonra dolar cinsinden yuvarlak olanlarının payı” makes the correction sound as though it is applied to the outputs before classifying them as round. The formula corrects the aggregate share, not individual outputs.",
-   "fix": "%3,9 bulmanız gerekir: bu, söz konusu çıktılar arasında dolar cinsinden yuvarlak tutarlı olanların rastlantı etkisine göre düzeltilmiş payıdır ve çalışmada verilen oran da budur."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“kendi sorunuzu denemek” does not clearly convey investigating a question of your own, and “her çalışmanın arkasındaki veri de birlikte gelir” is a broken construction that obscures what is published alongside each study.",
+   "fix": "Bir çalışmanın dayandığı sayılara kendiniz bakmak veya verilerden yararlanarak kendi sorunuzu araştırmak ister misiniz? Yayımladığımız her çalışmaya, çalışmanın dayandığı veriler de eşlik eder. Bu verileri kayıt olmadan, her amaçla ücretsiz kullanabilirsiniz."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 19,
-   "problem": "“dosyalara doğrudan erişilir” describes how the data is accessed but omits that the data is supplied as plain files.",
-   "fix": "Veriler <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a> kapsamında dosya olarak yayımlanır; API anahtarı veya kayıt gerekmez."
+   "segment": 12,
+   "problem": "“bunu sizin için bir yapay zekâdan yapmasını mı istiyorsunuz?” is grammatically broken and obscures the option of asking an AI to do the coding for you.",
+   "fix": "Biraz kod kullanmakta rahat mısınız ya da bu işi sizin yerinize bir yapay zekâya mı yaptırmak istersiniz?"
   },
   {
    "id": "F4",
-   "severity": "critical",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“düz dosyalardır” can be read as a claim about file format, such as flat files. The English means the data is available directly as files, without an API key or registration.",
+   "fix": "Veriler <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a> altında yayımlanır. Dosyalara doğrudan erişebilirsiniz; API anahtarı veya kayıt gerekmez."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“yeni veriler yeni bir yol alır” uses “yol almak,” which means to make progress or travel, rather than stating that the new version is published at a different URL path.",
+   "fix": "Bir çalışma düzeltilir veya genişletilirse yeni veriler için yeni bir URL yolu (<code>/v2/</code>) kullanılır;"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“UTC günü, işlem biçimi [...] ve dolar büyüklük sınıfı [...] başına” does not clearly say that the counts are grouped by all three fields or that the size class is based on the output amount in dollars.",
+   "fix": "Tablo, işlem çıktılarını UTC gününe, işlem biçimine (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) ve çıktı tutarının dolar cinsinden sınıfına (<code>small</code>: 100 $ altı, <code>mid</code>, <code>large</code>: 10.000 $ üzeri) göre gruplandırarak sayar."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Dolar yuvarlaklığı [...] düzeltilir” makes it sound as if dollar rounding itself is adjusted. The formula adjusts the measured share of round amounts to account for chance.",
+   "fix": "Dolar cinsinden yuvarlak tutarların payı rastlantı etkisine göre düzeltilir: net pay <code>(usd_near − usd_bg / 2) / n</code> değeridir, çünkü bazı tutarlar tesadüfen dolar cinsinden yuvarlak bir değere yakın olabilir."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
    "segment": 27,
-   "problem": "“%2,0'ı 10.000 sats'a yuvarlaktı” can be read as saying the outputs were rounded to 10,000 sats. The figure counts outputs whose amounts were multiples of 10,000 sats, as defined in segment 23.",
-   "fix": "ve %2,0'ının tutarı 10.000 sats'ın katıydı."
+   "problem": "“tesadüf düşüldükten sonra” does not clearly say that the reported dollar share is adjusted for the contribution of chance.",
+   "fix": "(rastlantı etkisine göre düzeltildikten sonra)"
   }
  ],
  "could_not_verify": [
-  "The standalone Python, DuckDB and R examples referenced in the text were not included in the supplied segments."
+  "The Python, DuckDB and R code blocks are not included in the supplied segments, so their contents and reported outputs could not be checked."
  ],
  "responses": {}
 }
