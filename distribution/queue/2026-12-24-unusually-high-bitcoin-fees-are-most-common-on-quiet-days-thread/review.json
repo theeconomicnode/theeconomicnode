@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-thread",
+ "post_sha256": "6e59683a625fe3e6727ad097693aa1ec6b81f3a7796d9ce4b0302bc185c32ec8",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-19",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7847088c5c8ae99562a337848f0e1119824c831b25c84e3c038cd7d523878110",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0399,
+ "usage": {
+  "prompt_tokens": 22175,
+  "completion_tokens": 3537,
+  "total_tokens": 25712,
+  "prompt_tokens_details": {
+   "cached_tokens": 4230,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2757,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the address comparison omits part of the study’s definition of an unusually high fee. The thread also needs a text-only X version.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Paid at least ten times the typical rate about twice as often” applies the 1.99 ratio to a broader group than the study measured. The study also required the rate to be at least 10 sats per unit of space above the typical rate.",
+   "fix": "Say “paid a rate at least ten times the typical rate and at least 10 sats per unit of space above it about twice as often.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Allowing for how spread out its fees were” does not explain that a wider spread raises the cutoff and can lower the measured share. This matters to interpreting the quiet-versus-spike comparison; the study did not run a common-cutoff sensitivity.",
+   "fix": "Add that busy days vary more, a wider spread raises the cutoff and can lower the measured share, and a common-cutoff sensitivity was not run."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X thread",
+   "problem": "The thread gives exclusions but omits the study’s central limit on interpretation: the chain cannot show why a fee was chosen or whether a high fee was a mistake.",
+   "fix": "Add: “The chain records fees, not reasons. Paying far above the typical rate is not necessarily a mistake.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X thread",
+   "problem": "The thread lists comparisons and exclusions without explaining why the finding is interesting.",
+   "fix": "Add the study’s possible mechanism: “A setting chosen once can be ordinary on a busy day but many times the going rate on a quiet one.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "The alt text gives the ratios but does not say they compare shares of transactions paying unusually high fees, or give the source and date range.",
+   "fix": "Add that the dots compare shares of transactions paying a fee far above the day’s typical rate, from 2022 to December 6, 2026; source: The Economic Node."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "An image is supplied for X, but the house rule says X posts are text only.",
+   "fix": "Remove the image from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart itself retains its source, units, date range and meaningful caption: only its alt text was supplied."
+ ],
+ "responses": {}
+}
