@@ -39,7 +39,7 @@ Cut the text out of its page. Every reusable text names its subject and makes se
 
 | Text | Where it travels | Must carry, at least |
 |---|---|---|
-| Headline, search title, chart title | homepage, search results, chart gallery, social cards | the subject and the finding, no stronger than the study and in the right tense |
+| Headline, search title, chart title | homepage, search results, chart gallery, social cards | the subject, and either the finding or the question the study answers (a question headline is fine; founder, December 19, 2026); a stated finding is no stronger than the study and in the right tense |
 | Finding sentence, short answer, search description, register summary | homepage, register, search snippets, Zenodo and RePEc abstracts, dataset cards, AI tools, posts | the subject, what was measured, the finding, the period or scope, and how strong the evidence is |
 | Chart caption and alt text | chart gallery, chartbook, embeds, videos | what the chart shows, its subject and period |
 | A post, or each part of a thread | feeds and search, one part at a time | PLAYBOOK section 7f |
@@ -71,7 +71,7 @@ Social posts already carry standalone and grade-6 rules (Dec 16-17). They are no
 - **VOICE.md section 3, "In 30 seconds"**: each bullet is a complete sentence that names its subject and leads with the result ("Small bitcoin coins were spent more often than..."), never a bare "Yes," "No," or "Partly:". The older line "each starting with its answer in a few words" is superseded.
 - **Reading grades** (VOICE.md section 4; PLAYBOOK 7c): grade 8 for pages and 6 for posts are rough guides only, never a target or a block. The test is the three-reader target and this standard. `tools/distribute/check.py` warns only when a post is well above its guide.
 - **Evidence words** (VOICE.md section 5 and EVIDENCE-WORDS.md overlap): EVIDENCE-WORDS.md is the binding list, and the rule above its table decides cases the table doesn't name.
-- **Question headlines** (VOICE.md section 3) are not yet settled for titles that travel alone; until the founder decides, follow VOICE.md.
+- **Question headlines** stay (founder, December 19, 2026): a headline or search title may be a question, as VOICE.md section 3 allows, wherever it travels. There is no rule that every headline must state the finding; the finding sentence and short answer carry it.
 
 ## 3b. Chart presentation (founder, December 19, 2026)
 
