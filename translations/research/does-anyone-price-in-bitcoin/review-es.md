@@ -1,18 +1,32 @@
 # Translation review: /es/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `1a271955ea2f287958621c25826a02707e8ad286568cb49f002efffd0ea63fb0`; 36135 tokens in, 6270 out; about $0.07.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `e164e7963b580218a8caf7efaa5c2e2f594b91e63fc96f1740f8556dbdea288d`; 38569 tokens in, 7067 out; about $0.07.
 
 ## Verdict
 
-Solo después de aplicar las correcciones indicadas. La descripción debe precisar qué importes se estudian y que las predicciones se pusieron a prueba. La frase inicial debe ajustarse al límite de 30 palabras que declara el propio registro de revisiones.
+Only after the fixes below. The translation needs corrections to the search description, the distinction between recorded amounts and payments, and the wording of several findings and chart descriptions before it can be published as a labelled translation.
 
 ## Findings
 
-- **F1** (major, segment 2): «Los importes pequeños» omite que se trata de importes en bitcoin, no de importes monetarios en general. «Usamos todos los bloques desde 2010 y predicciones congeladas» tampoco dice expresamente que las predicciones se pusieron a prueba.  
-  Proposed fix: Los importes pequeños en bitcoin, ¿son hoy redondos en dólares o en bitcoin? Usamos todos los bloques desde 2010 para poner a prueba predicciones congeladas antes de abrir los datos.
-- **F2** (major, segment 7): La frase que empieza con «Los pagos pequeños en bitcoin» tiene 35 palabras, aunque el segmento 345 afirma que se acortó a 30 palabras o menos.  
-  Proposed fix: <b>Hoy, los pagos pequeños en bitcoin son redondos más veces en dólares que en las principales unidades redondas de bitcoin, principalmente porque estos últimos importes son ahora mucho menos frecuentes.</b>
+- **F1** (major, segment 2): The standalone description says only «los importes pequeños», omitting that these are bitcoin amounts. «Usamos todos los bloques desde 2010 y predicciones» also leaves unstated that the block data were used to test those predictions.  
+  Proposed fix: ¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos.
+- **F2** (major, segment 5): «Cada cantidad que sus transacciones han pagado» suggests that every recorded amount is a payment. The English explicitly includes amounts that are not payments. In this context, «un cambio» can also be mistaken for a currency exchange rather than money returned to the sender.  
+  Proposed fix: El registro público de Bitcoin conserva cada importe que sale de una transacción, ya sea un pago, el vuelto o una transferencia entre billeteras de una misma persona.
+- **F3** (critical, segment 11): «Se desvanecieron» suggests the amounts vanished. The English says they became less frequent, and the figures show that they persisted.  
+  Proposed fix: <b>Los importes redondos en bitcoin se volvieron menos frecuentes:</b>
+- **F4** (major, segment 12): «Dónde están las cantidades pequeñas» reads as a question about where the amounts are located, not as a label for the 2025 comparison. «Contando también los múltiplos de 1000 sats» can also read as adding a separate group rather than applying a broader criterion that already includes multiples of 10 000 sats.  
+  Proposed fix: <b>Comparación de los importes pequeños en 2025:</b> el 3.9 % eran redondos en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats. Con el criterio más amplio de los múltiplos exactos de 1000 sats, el 5.6 % eran redondos en bitcoin.
+- **F5** (major, segment 18): In the standalone alt text, «Redondo en dólares se mantiene» reads like an unexplained chart label. It does not clearly identify the percentage as a share of outputs or make that share the subject of the comparison that follows.  
+  Proposed fix: Gráfico de líneas en escala logarítmica sobre los importes de las salidas pequeñas de Bitcoin. La proporción de salidas con importes que son múltiplos exactos de 1000 sats cae del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats cae del 31 % al 0.9 %. La proporción de salidas con importes redondos en dólares se mantiene entre el 1.7 % y el 5.1 %, sin una tendencia clara. Supera la proporción de múltiplos de 10 000 sats en 2021–22, queda por debajo en 2023–24 y vuelve a superarla en 2025 y 2026.
+- **F6** (major, segment 33): «La principal medida de bitcoin redondo» can read as a measure of bitcoin itself. The comparison is with the number of amounts that meet the main criterion for being round in bitcoin.  
+  Proposed fix: La evidencia sugiere que, entre las salidas pequeñas en la cadena, los importes redondos en bitcoin se han vuelto raros y que los importes redondos en dólares ya superan en número a los que cumplen el criterio principal para contar como redondos en bitcoin.
+- **F7** (critical, segment 70): «Los dólares se adelantaron antes, en 2020–22» makes the range sound like the date of an overtaking. The English says dollars were already ahead in those years, not that the range dates an earlier crossover.  
+  Proposed fix: En los días tranquilos, los dólares ya iban por delante en 2020–22, pero en 2023–24 las dos medidas estuvieron demasiado igualadas para determinar cuál iba por delante, así que la regla que fijamos de antemano sitúa el inicio de la ventaja duradera en 2025.
+- **F8** (major, segment 99): The citation gives only «¿En qué monedas son redondos los importes en bitcoin?», dropping the official English title. The glossary requires the English title followed by the translation in square brackets for citations of the project’s own pages.  
+  Proposed fix: <b>Estudios que se basan en este:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to? [¿En qué monedas son redondos los importes en bitcoin?]</a>.
+- **F9** (critical, segment 265): «Con precisión de un satoshi» can describe the precision available for any output amount. The percentages refer to amounts that actually used the full decimal precision down to the satoshi.  
+  Proposed fix: La proporción de salidas cuyos importes se escribían usando toda la precisión decimal, hasta el satoshi, pasó de alrededor del 40 % en 2012 a más del 70 % en los últimos años que analizó (60.1 % en el conjunto de todos los años)
 
 ## Could not verify
 
-- Segmento 127: «first lead in 2025» no puede leerse literalmente como la primera ventaja, porque la misma frase registra una ventaja en 2020–22 en los días tranquilos. «La ventaja sostenida» sigue la regla descrita en el segmento 241; no se pudo verificar si el original pretendía usar «first lead» como abreviatura de esa regla.
+- The rendered charts and any labels or other text not included in the numbered segments.
