@@ -1,0 +1,43 @@
+{
+ "page": "/subscribe/",
+ "lang": "tr",
+ "translation_sha256": "e391c56d3423614a24a5cd326ee7885b450cc16f9e5926f8df51320a7897ee68",
+ "source_sha256": "3a2f1fe3555e471c5b4c92fe55d3f86bfc812c8b21f19972aa30ef439fa2bbc2",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 22615,
+ "tokens_in": 5639,
+ "tokens_out": 1098,
+ "cost_usd": 0.0111,
+ "usage": {
+  "prompt_tokens": 5639,
+  "completion_tokens": 1098,
+  "total_tokens": 6737,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 953,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The release schedule should apply explicitly to new studies, as it does in the English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Çalışmalar” drops “new” from “New studies,” making the fixed-day release schedule read as applying to studies generally.",
+   "fix": "Yeni çalışmalar, her biri kendi kontrollerinden geçtikten sonra önceden belirlenmiş günlerde yayımlanır."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
