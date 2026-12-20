@@ -156,7 +156,7 @@ def discovery(st, text):
 
 def discovery_parts(st, url, ed, d, with_link=True):
     first = f'{d["number"]}\n\n{d["sentence"]}'
-    second = f'What this does not show: {caveat(st, ed)}' + (f'\n\n{url}' if with_link else '')
+    second = f"What it doesn't show: {caveat(st, ed)}" + (f'\n\n{url}' if with_link else '')
     return [first, second]
 
 
@@ -302,14 +302,14 @@ def claims(st, entry, ed=None, chart=None):
 def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
-            f'**What this does not show.** {caveat(st, ed)}\n\n'
+            f"**What it doesn't show.** {caveat(st, ed)}\n\n"
             f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
             f'responses: {url}\n\nText and charts: CC BY 4.0. Not financial advice.')
     summary = entry.get('summary') or st['short_answer']
-    return {'title': entry['title'], 'summary': f'{summary} What it does not show: {caveat(st, ed)}', 'body': body}
+    return {'title': entry['title'], 'summary': f"{summary} What it doesn't show: {caveat(st, ed)}", 'body': body}
 
 
 def discovery_card(st, entry, url, ed, d, out_dir):
@@ -423,7 +423,7 @@ def lead(st):
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
     out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
-        out.append(f'What it does not show: {st["does_not_show"]}')
+        out.append(f'What it doesn\'t show: {st["does_not_show"]}')
     return '\n\n'.join(out)
 
 
@@ -672,7 +672,7 @@ def main(argv):
         charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
-        p3 = f'What this does not show: {caveat(st, ed)}'
+        p3 = f"What it doesn't show: {caveat(st, ed)}"
         trip = [(standalone(st, ed), kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]
         rows = []
         for t in [x for x in trip if x]:

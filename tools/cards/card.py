@@ -321,7 +321,7 @@ def discovery_card(spec):
   <div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{72 if phone else 48}px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec['number'])}</div>
   <div data-fit="text" data-min="{sent_min}" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:{44 if phone else 30}px;font-size:{sent}px">
     <div style="font:500 1em/1.3 {SANS};color:{INK};text-wrap:balance">{esc(spec["sentence"])}</div>
-    <div class="caveat" style="margin-top:{28 if phone else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What this does not show: {esc(spec['caveat'])}</div>
+    <div class="caveat" style="margin-top:{28 if phone else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What it doesn't show: {esc(spec['caveat'])}</div>
   </div>
   <div style="flex:none;margin-top:14px;display:flex;{'flex-direction:column;gap:14px' if phone else 'justify-content:space-between;align-items:flex-end;gap:24px'};border-top:1px solid {LINE};padding-top:14px">
     <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:400 {foot}px/1.35 {SANS};color:{INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">Source: {html.escape(src)}</div>
@@ -329,7 +329,7 @@ def discovery_card(spec):
   </div>
 </div>'''
     alt = (f'Data discovery card from The Economic Node. In large type: {spec["number"]}. {spec["sentence"]} '
-           f'What this does not show: {spec["caveat"]} Source: {src}.')[:1000]
+           f'What it doesn\'t show: {spec["caveat"]} Source: {src}.')[:1000]
     return shell(w, h, body, MIN_TYPE[shape]), (w, h), alt
 
 

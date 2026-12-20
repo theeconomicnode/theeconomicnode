@@ -74,6 +74,16 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - No unit, code or statistical label on the chart itself: "sats", "beyond chance", "held out", "annualised", "tenth", "Fixed age mix" and "reset" were the labels readers stopped at. Use the words from the article, or say it in the title.
 - Every chart has its numbers in a "Show the numbers" table. How the chart was made belongs in "Methods and full results".
 
+A second test showed ten charts as shared pictures with no article around them, as a reader meets them in a feed, the chart gallery or a link preview (twelve readers each, published version against a redrawn one). It adds (`tools/STUDY-PACKAGE.md`, "Chart rules from the reader tests", has the full rules and the checks):
+
+- The chart that travels is the simplest honest picture: a few bars or one line, with the number in the title. Bars with the number in the title stopped 12 of 12 readers and all restated it correctly; scatters, dot plots and several-line charts stopped 1 to 7, however they were relabelled.
+- A chart reads in the direction of its title, and its caption says it the same way round. No reversed axis.
+- One title per chart, the same on the page, in the image and in the gallery, and never stronger than the picture. A stronger verb in place of a qualifier ("net of chance") took wrong beliefs from 2 to 9 of 12.
+- Readers turn coins and amounts into people. A chart about coins says "This counts coins, not people or purchases." where it will be read, not only in small print.
+- An effect printed on a fitted line reads as a sure cause. Keep it in the note, with its scope.
+- The note under the main chart is at most 60 words, best about 40, and starts with what to look at.
+- Ordered periods or sizes are drawn in one colour from light to dark, not a different colour for each: that version stopped 4 of 12 readers against 1, with the same say-backs.
+
 **Social posts** (tested on 27 unsent posts and eight rewrites, then, in the social voice audit of December 20, 2026, on seven first-line forms, five kinds of picture, four lengths, three video openings and three hashtag forms: twelve readers each, as a feed, 1,332 reads). Most posts were scrolled past by nearly everyone. What made the difference:
 
 - An everyday comparison in the first line, or an expectation and its turn, with the finding by the second or third sentence. Of 48 reads per form, a comparison first line stopped 37 ("With cash, small notes get spent and big ones get saved. Bitcoin did not work that way."), an expectation and its turn 21, "We checked..." 19, a question answered at once 17, "If you..." 13, the number first 11 and a bare finding sentence 4. Rewrites that only swapped units for plain words did not help.
