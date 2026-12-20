@@ -283,6 +283,8 @@ Not adopted on December 18, 2026: translated social posts (revisit at the March 
 
 **Test before a batch is queued** (December 20, 2026): the reader simulation (`tools/reader_sim/`), with the new wording and the old or a plain-statement version mixed in the same feed. Stops are relative inside a feed (the same post stopped 12 of 12 readers in one feed and 2 of 12 in another), so only same-feed comparisons count. A new wording passes when it beats the plain statement in the same feed with no more wrong beliefs. Short videos use `brief_video.txt`; the Nostr wording uses `brief_post_savvy.txt`.
 
+**From when.** The December 20 rules (2 to 5 and 7 as now worded) apply to posts scheduled from December 22, 2026 and to the banks of studies released from December 24, 2026. The releases of December 21 and 22 ship as approved (the founder's applying order of December 20, 2026): their banks are restamped without a rewrite and join the rewrite of unsent posts afterwards. Nothing already sent is edited.
+
 **Measuring it.** Judge the standard by impressions, engagement rate, profile visits, link clicks and readers who reach the research (section 13), not by likes. We are trying to attract serious readers, not reactions.
 
 Worked before-and-after examples: the founder's audit of December 18, 2026, and the queue rewrite in the same pull request.
