@@ -42,13 +42,21 @@ class Citation(unittest.TestCase):
     def test_marker_becomes_the_cite_button_record(self):
         out = build.add_layer_citation(PAGE, ENTRY)
         rec = build.CORPUS.study_record(build.ROOT, build.S, build.REG, ENTRY)
-        self.assertNotIn(build.CITE_MARK, out)
+        self.assertIsNone(build.CITE_MARK.search(out))
+        self.assertIn('<!--tr-keep-->', out)
         self.assertIn(build.html.escape(rec['citation']), out)
         self.assertIn('id="how-to-cite"', out)
 
     def test_page_without_marker_is_untouched(self):
-        p = PAGE.replace(build.CITE_MARK, '')
+        p = PAGE.replace('<!-- how-to-cite -->', '')
         self.assertEqual(build.add_layer_citation(p, ENTRY), p)
+
+    def test_marker_spacing_does_not_matter(self):
+        self.assertIn('id="how-to-cite"', build.add_layer_citation(PAGE.replace('<!-- how-to-cite -->', '<!--how-to-cite-->'), ENTRY))
+
+    def test_kept_version_gets_its_own_citation(self):
+        out = build.add_kept_citation('<h1>Old title</h1>' + PAGE, ENTRY, '1.0', '2026')
+        self.assertIn('Old title (version 1.0). ' + build.S['base_url'] + '/research/' + ENTRY['slug'] + '/v1.0/', out)
 
 
 class Behind(unittest.TestCase):
@@ -72,6 +80,16 @@ class Check33(unittest.TestCase):
         w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
         self.assertIn('hand-written "How to cite"', w); self.assertIn('says version 2', w)
 
+    def test_no_citation_at_all(self):
+        w = ' | '.join(release_check.expert_layer_warnings(self.META, PAGE.replace('<!-- how-to-cite -->', '')))
+        self.assertIn('no citation in the materials layer', w)
+
+    def test_code_in_a_sentence_and_percentiles_are_fine(self):
+        p = PAGE.replace('<h3>Data source and extraction</h3><p>x</p>', '<h3>Data source and extraction</h3><p>In the research files this is protocol P016c.</p><table><tr><th>P95</th></tr></table>')
+        self.assertEqual(release_check.expert_layer_warnings(self.META, p), [])
+        w = ' | '.join(release_check.expert_layer_warnings(self.META, p.replace('<h3>Data source and extraction</h3>', '<h3>Data source and extraction</h3><h3>The test (P020)</h3>')))
+        self.assertIn('P020', w)
+
     def test_unfinished_and_founder_rows(self):
         p = PAGE.replace('<tr><td>Rerun</td><td>Done</td></tr>', '<tr><td>Outside AI review</td><td>Pending</td></tr>').replace("Editor's approval", 'Founder approval')
         w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
@@ -84,11 +102,31 @@ class Check33(unittest.TestCase):
         self.assertTrue(any('no study.json at_a_glance' in x for x in release_check.expert_layer_warnings({'version': '1'}, PAGE)))
 
     def test_order_sections_and_wording(self):
-        p = (PAGE.replace('<h3>Data and code</h3><p>files</p>', '').replace('<h3>Data source and extraction</h3><p>x</p>', '<p>Protocol P020 was fast-tracked at 13:30:39 UTC; 95% range.</p>')
+        p = (PAGE.replace('<h3>Data and code</h3><p>files</p>', '').replace('<h3>Data source and extraction</h3><p>x</p>', '<h3>Test P020</h3><p>It was fast-tracked at 13:30:39 UTC; 95% range.</p>')
              .replace('No correction for multiple tests.', ''))
         w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
         for part in ('not "Data and code"', 'no "Data source and extraction"', 'fast-tracked', 'clock time', '95% interval', 'P020', 'multiple tests'):
             self.assertIn(part, w)
+
+
+class Panel(unittest.TestCase):
+    def test_missing_read_and_string_false_block(self):
+        import tempfile, json
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reader_sim'))
+        import expert_panel
+        with tempfile.TemporaryDirectory() as d:
+            page = os.path.join(d, 'p.txt'); open(page, 'w').write('text')
+            self.assertEqual(len(expert_panel.briefs(page, d, 'S1')), 5)
+            ok = {'study': 'S1', 'hunt': [{'item': 'x', 'found': 'yes'}], 'number_checks': [{'figure': '1', 'reconciled': True}]}
+            for e in ('E1', 'E2', 'E3', 'E4'): json.dump({**ok, 'expert': e}, open(os.path.join(d, f'out_S1_{e}.json'), 'w'))
+            res = expert_panel.load(d)
+            self.assertEqual(expert_panel.missing(d, res), [('S1', 'E5')])
+            self.assertEqual(expert_panel.tabulate(d), 1)
+            json.dump({**ok, 'expert': 'E5', 'number_checks': [{'figure': '2', 'reconciled': 'false'}]}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
+            res = expert_panel.load(d)
+            self.assertEqual(expert_panel.missing(d, res), []); self.assertEqual(len(expert_panel.blockers(res)), 1)
+            json.dump({**ok, 'expert': 'E5'}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
+            self.assertEqual(expert_panel.tabulate(d), 0)
 
 
 if __name__ == '__main__':

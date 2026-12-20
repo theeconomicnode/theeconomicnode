@@ -45,15 +45,28 @@ def blockers(res):
     out = []
     for r in res:
         for n in r.get('number_checks') or []:
-            if n.get('reconciled') is False: out.append((r.get('study'), r.get('expert'), 'figure', f'{str(n.get("figure"))[:80]}: {n.get("note", "")}'))
+            if n.get('reconciled') is not True: out.append((r.get('study'), r.get('expert'), 'figure', f'{str(n.get("figure"))[:80]}: {n.get("note", "")}'))
         for h in r.get('hunt') or []:
             if h.get('found') == 'no': out.append((r.get('study'), r.get('expert'), 'not found', str(h.get('item'))))
     return out
 
 
+def missing(folder, res):
+    """Reads that are owed but not there: every brief in the folder needs a parsed result, and every study that has
+    one result needs all five experts."""
+    have = {(str(r.get('study')), str(r.get('expert'))) for r in res}
+    want = set()
+    for f in glob.glob(os.path.join(folder, 'brief_*_E?.txt')):
+        study, eid = os.path.basename(f)[len('brief_'):-len('.txt')].rsplit('_', 1)
+        want.add((study, eid))
+    want |= {(s, e) for s, _ in have for e in EXPERTS}
+    return sorted(want - have)
+
+
 def tabulate(folder):
     res = load(folder)
     if not res: print('no expert results (out_<study>_<E#>.json) in ' + folder); return 2
+    gone = missing(folder, res)
     print(f'{len(res)} expert read(s)')
     stay = sum(1 for r in res if (r.get('first_90_seconds') or {}).get('verdict') == 'stay')
     print(f'stayed after 90 seconds: {stay} of {len(res)}')
@@ -69,9 +82,10 @@ def tabulate(folder):
         lp = r.get('leave_point') or {}
         print(f'  {r.get("study")} {r.get("expert")}: {str(lp.get("last_read"))[:70]} ({lp.get("reason")})')
     bl = blockers(res)
-    print(f'\nBLOCKS THE PREVIEW: {len(bl)}' + ('' if bl else ' (every figure reconciled, every item found)'))
+    print(f'\nBLOCKS THE PREVIEW: {len(bl) + len(gone)}' + ('' if bl or gone else ' (five reads per study, every figure reconciled, every item found)'))
+    for s, e in gone: print(f'  {s} {e} read missing or unreadable: run that brief again')
     for s, e, kind, detail in bl: print(f'  {s} {e} {kind}: {detail}')
-    return 1 if bl else 0
+    return 1 if bl or gone else 0
 
 
 if __name__ == '__main__':

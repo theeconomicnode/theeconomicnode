@@ -2992,7 +2992,7 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            doc = compact_top(doc)
+            doc = add_kept_citation(compact_top(doc), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
 
 def finish_study_pages():
@@ -3153,18 +3153,30 @@ def add_glance(doc, entry, sj=None):
     m = re.search(r'<details class="layer" id="evidence">.*?</summary>.*?</h2>', doc, re.S)
     return doc[:m.end()] + block + doc[m.end():] if m else doc
 
-CITE_MARK = '<!-- how-to-cite -->'
+CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
+
+def _layer_citation(text):
+    # <!--tr-keep-->: shown in English on translated pages, and a DOI arriving later never takes a translation offline
+    return ('<!--tr-keep--><h3 id="how-to-cite">How to cite</h3><div class="cite note"><pre tabindex="0">' + html.escape(text)
+            + '</pre><p class="muted">Other formats and BibTeX: <a href="#cite">Cite</a>.</p></div><!--/tr-keep-->')
 
 def add_layer_citation(doc, entry):
     """One citation per study (expert-reader audit, founder approval Dec 20, 2026: every study carried a hand-written
     "How to cite" in the materials layer that disagreed with the "Cite" button on title, version or DOI). A page that
     carries the marker <!-- how-to-cite --> in its materials layer gets the same record the Cite button shows, so the
     DOI appears there when it is assigned and the version can never differ. Kept in English on translated pages."""
-    if CITE_MARK not in doc: return doc
+    if not CITE_MARK.search(doc): return doc
     rec = CORPUS.study_record(ROOT, S, REG, entry)
-    block = ('<!--en-only--><h3 id="how-to-cite">How to cite</h3><div class="cite note"><pre tabindex="0">' + html.escape(rec['citation'])
-             + '</pre><p class="muted">Other formats and BibTeX: <a href="#cite">Cite</a>.</p></div><!--/en-only-->')
-    return doc.replace(CITE_MARK, block)
+    return CITE_MARK.sub(lambda m: _layer_citation(rec['citation']), doc, count=1)
+
+def add_kept_citation(doc, entry, v, year):
+    """The same marker on a kept earlier version (/research/<slug>/v<N>/): that version's own citation, from the kept
+    page's title, its version number and its own address, so an archived page never loses "How to cite"."""
+    if not CITE_MARK.search(doc): return doc
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', doc, re.S)
+    title = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else entry.get('title', '')
+    text = f'{S.get("name", "The Economic Node")} ({year}). {title} (version {v}). {S["base_url"]}/research/{entry["slug"]}/v{v}/'
+    return CITE_MARK.sub(lambda m: _layer_citation(text).replace('<a href="#cite">Cite</a>', f'<a href="/research/{html.escape(entry["slug"])}/#cite">the current version</a>'), doc, count=1)
 
 def layer_contents(doc):
     """A short list of sections at the top of each deeper layer, and a link back to the article at its end (reading

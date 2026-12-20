@@ -116,11 +116,11 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  33. Expert layers (founder, Dec 20, 2026, after the simulated expert-reader audit; tools/STUDY-PACKAGE.md "Reading
      structure" and "Study at a glance"). One line, WARN only for now, listing what an expert reader would trip on:
      the version in the page's top line, in study.json and in any citation disagree; a hand-written "How to cite"
-     instead of the <!-- how-to-cite --> marker build.py fills; an audit-trail row that still says "Pending" or "to
+     instead of the <!-- how-to-cite --> marker build.py fills, or no citation at all; an audit-trail row that still says "Pending" or "to
      follow"; no study.json at_a_glance, or one without its required fields (the result names its interval or says
      there is none); "Research materials, code and data" not opening with "Data and code", or the approval row not
      worded "Editor's approval to publish" and last; no "Data source and extraction" section in "Methods and full
-     results"; clock times to the second, "fast-tracked", a bare protocol code or "95% range" in page text; no line
+     results"; clock times to the second, "fast-tracked" or "95% range" in page text, a protocol code in a heading; no line
      on multiple tests. It becomes FAIL for new studies by a separate founder decision.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
@@ -792,6 +792,8 @@ def expert_layer_warnings(meta, page):
         w.append('hand-written "How to cite" in the materials layer: replace the block with <!-- how-to-cite --> so build.py writes the one citation')
         for v in re.findall(r'[Vv]ersion (\d+(?:\.\d+)*)', _text(hand.group(0))):
             if meta.get('version') and _vnorm(v) != want: w.append(f'"How to cite" says version {v}, study.json says {meta["version"]}')
+    if ma and not hand and not re.search(r'<!--\s*how-to-cite\s*-->', ma):
+        w.append('no citation in the materials layer: put <!-- how-to-cite --> there so build.py writes it')
     for v in re.findall(r'this page is version (\d+(?:\.\d+)*)', _text(page)):
         if meta.get('version') and _vnorm(v) != want: w.append(f'the page text says "this page is version {v}", study.json says {meta["version"]}')
     # no unfinished rows in the audit trail
@@ -824,8 +826,9 @@ def expert_layer_warnings(meta, page):
     if re.search(r'fast-tracked', body, re.I): w.append('"fast-tracked" in page text (process detail stays in the materials)')
     if (m := re.search(r'\b\d{1,2}:\d{2}:\d{2}(?: UTC)?', body)): w.append(f'clock time to the second in page text ("{m.group(0)}"): give the order of events and the dates')
     if (m := re.search(r'\b95% range\b', body)): w.append('"95% range": say "95% interval" where an interval is meant')
-    codes = sorted(set(re.findall(r'\bP[F]?\d{2,3}[a-z]?\b', _text(ev))))
-    if codes: w.append('protocol code(s) in "Methods and full results": ' + ', '.join(codes[:5]) + ' (name the test in words; the code belongs in the materials)')
+    heads = ' '.join(_text(h) for h in re.findall(r'<(h[2-5]|summary|th)\b[^>]*>(.*?)</\1>', ev, re.S) for h in [h[1]])
+    codes = sorted(set(re.findall(r'\bPF?\d{2,3}[a-z]?\b(?! percentile)', heads)) - {'P10', 'P25', 'P50', 'P75', 'P90', 'P95', 'P99'})
+    if codes: w.append('protocol code(s) in a heading of "Methods and full results": ' + ', '.join(codes[:5]) + ' (name the test in words; give the code in the sentence below)')
     if ev and not re.search(r'multiple (?:tests|testing|comparisons)|multiplicity|no correction for|Holm|Bonferroni', _text(ev), re.I):
         w.append('no line on multiple tests in "Methods and full results" (say what was corrected for, or that nothing was)')
     return w
