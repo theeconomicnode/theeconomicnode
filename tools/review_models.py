@@ -11,16 +11,16 @@ repository, evals/reviewers/) scores at least as well as the current setup. The 
   python3 tools/review_models.py show     the routing and each job's prompt hash
   python3 tools/review_models.py check    CI: fails if a job's model, effort or prompt differs from its last passing eval
 
-Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md (the system
-prompt review_posts.py sends); translations = tools/translate/brief-translation.md. The translation glossary is left
+Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md + distribution/WRITING-STANDARD.md (the system
+prompt review_posts.py sends); translations = tools/translate/brief-translation.md + distribution/WRITING-STANDARD.md (both since Dec 19, 2026). The translation glossary is left
 out on purpose: it is reference data that translation runs extend daily, not reviewer instructions.
 """
 import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, 'tools', 'review_models.json')
-PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md'],
-           'translations': ['tools/translate/brief-translation.md']}
+PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md'],
+           'translations': ['tools/translate/brief-translation.md', 'distribution/WRITING-STANDARD.md']}
 # Batch API USD per 1M tokens (input, output); synchronous calls cost about twice. Check openai.com/api/pricing
 # (developers.openai.com/api/docs/pricing, read Dec 17, 2026).
 PRICES = {'gpt-6.2-sol': (1.00, 5.00), 'gpt-6.1-terra': (0.50, 2.50), 'gpt-6-luna': (0.05, 0.25),

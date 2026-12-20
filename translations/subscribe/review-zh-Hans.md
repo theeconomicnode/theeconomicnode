@@ -1,6 +1,6 @@
 # Translation review: /zh/subscribe/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6acb9ce1670d8d452d5f95a4082f91e30409167a8f2b3d8f9947c7f917fbbefe`; 5462 tokens in, 671 out; about $0.01.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `1a2b39d55905975fd4facbef7d0ffec38ca39beecf62f18c0a97c58efe7b0c18`; 9335 tokens in, 1253 out; about $0.02.
 
 ## Verdict
 

@@ -1,0 +1,63 @@
+{
+ "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "lang": "de",
+ "translation_sha256": "9dbaec8eaa56ea4bd0d533da5697045fee94381e70f58760e6808a7b44879b1e",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33773,
+ "tokens_in": 8093,
+ "tokens_out": 2668,
+ "cost_usd": 0.0214,
+ "usage": {
+  "prompt_tokens": 8093,
+  "completion_tokens": 2668,
+  "total_tokens": 10761,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2226,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to distinguish more clearly between creating and spending Outputs, and to describe data carriers by their function rather than by what fields they appear to contain.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "In „welche früheren Outputs sie ausgibt“, „ausgibt“ can read as issuing or passing on those Outputs. The English says the transaction spends them as inputs and creates separate new Outputs.",
+   "fix": "welche früheren Outputs sie als Inputs verbraucht und welche neuen Outputs sie erzeugt, jeweils mit ihren genauen Beträgen in satoshi;"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "„Daten statt eines Bitcoin-Betrags enthalten“ can be read as saying that data take the place of the amount field. The English classifies these Outputs by their function as data carriers.",
+   "fix": "Replace „welche Outputs Daten statt eines Bitcoin-Betrags enthalten“ with „welche Outputs als Datenträger dienen, statt einen Bitcoin-Betrag zu repräsentieren“."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "„alle bis dahin ausgegebenen“ uses the same word for spent Outputs that „vom Protokoll ausgegebenen Bitcoin“ uses for issued bitcoin. This obscures which Outputs are subtracted when reconstructing the stock.",
+   "fix": "Replace „alle bis dahin ausgegebenen“ with „alle bis dahin als Inputs verbrauchten Outputs“."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 35: In „the machine it runs on“, the English does not make clear whether „it“ refers to the data extraction or to the Full Node. The German takes it to mean the data extraction."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, 'ausgibt' is the normal German verb for spending Outputs and is paired with 'erzeugt' for the new ones in the same line.",
+  "F2": "rejected: round 3, 'Daten statt eines Bitcoin-Betrags enthalten' describes data carriers by function in context; wording preference.",
+  "F3": "rejected: round 3, the sentence contrasts 'erzeugten' with 'ausgegebenen' Outputs, so the subtraction is clear; no change."
+ }
+}
