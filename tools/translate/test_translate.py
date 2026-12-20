@@ -481,6 +481,9 @@ class TestAuditRules(unittest.TestCase):
         self.assertTrue(T.lint_pairs(self.seg('Old coins'), ['Alte Coins ohne Ausgabe'], 'de'))
         self.assertTrue(T.lint_pairs(self.seg('Small coins are spent more often'), ['小口のコインがよく使われる'], 'ja'))
         self.assertEqual(T.lint_pairs(self.seg('Small coins are spent more often'), ['少額のコインがよく使われる'], 'ja'), [])
+    def test_hindi_bitcoin_is_not_coin(self):
+        self.assertEqual(T.lint_pairs(self.seg('Bitcoin moves'), ['बिटकॉइन चलता है'], 'hi'), [])
+        self.assertTrue(T.lint_pairs(self.seg('Coins move'), ['कॉइन चलते हैं'], 'hi'))
     def test_proof_word_only_without_english_proof(self):
         self.assertTrue(T.lint_pairs(self.seg('This is not firmly established'), ['kesin olarak kanıtlanmış değil'], 'tr'))
         self.assertEqual(T.lint_pairs(self.seg('The test confirmed it'), ['test bunu kanıtladı'], 'tr'), [])

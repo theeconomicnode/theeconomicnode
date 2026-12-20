@@ -610,7 +610,7 @@ LINT = {
            (r'거래(?!소)', 'transaction is 트랜잭션, not 거래'), (r'모으기|물량', 'retail-trading wording: coins are not collected or "volume"')],
     'tr': [(r"\bcoin(?=[a-zçğıöşü])", "coin takes an apostrophe before a suffix (coin'ler)"), (r'el değiştir', 'el değiştirmek means changes hands (people): use hareket etmek for coins')],
     'vi': [(r'coin[^.]{0,40}nắm giữ', 'nắm giữ is for people; for coins use chiếm'), (r'tiền thối', 'change is tiền thừa')],
-    'hi': [(r'कॉइन(?!बेस)', 'coin is सिक्का (title and body alike)'), (r'जमा करना', 'जमा करना reads as depositing or saving')],
+    'hi': [(r'(?<!बिट)कॉइन(?!बेस)', 'coin is सिक्का (title and body alike)'), (r'जमा करना', 'जमा करना reads as depositing or saving')],
     'id': [(r'\b(?:hanyalah|benar-benar)\b', 'added intensifier or limiter'), (r'masa kepemilikan', 'holding period is lama dipegang')],
     'de': [(r'\b(?:eine|einer|keine) Coin\b', 'Coin is masculine: ein Coin, einen Coin'), (r'\bAusgaben?\b', 'spent is ausgeben / das Ausgeben, never the noun Ausgabe(n) (expense)'),
            (r'(?<![-\w])Chain\b', 'the chain is die Blockchain on every page')],
