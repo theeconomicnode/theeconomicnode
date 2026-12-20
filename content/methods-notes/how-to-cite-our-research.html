@@ -16,7 +16,7 @@
 <li><b>RIS</b> (<code>cite.ris</code>), which Zotero, Mendeley and EndNote import directly.</li>
 </ul>
 <p>Both files sit next to the study at a predictable address, <code>/research/&lt;study&gt;/cite.bib</code> and <code>/research/&lt;study&gt;/cite.ris</code>. This is the first entry of that study's <a href="/research/does-anyone-price-in-bitcoin/cite.bib">cite.bib</a>, shortened only by leaving out its abstract and keywords:</p>
-<pre><code>@techreport{economicnode1v10,
+<pre><code>@techreport{economicnode1v12,
   author = {{The Economic Node}},
   title = {{Is anything priced in bitcoin, or is it all dollars?}},
   institution = {The Economic Node},
@@ -24,21 +24,23 @@
   number = {1},
   year = {2026},
   month = {12},
-  version = {1.0},
+  version = {1.2},
   url = {https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/},
-  note = {Version 1.0. Data CC0 1.0, code MIT, text CC BY 4.0}
+  doi = {10.5281/zenodo.25299986},
+  note = {Version 1.2. Data CC0 1.0, code MIT, text CC BY 4.0}
 }</code></pre>
-<p>Add the file to your bibliography and cite it with <code>\cite{economicnode1v10}</code>. The key contains the study number and the version (1 and v10 for version 1.0), so a later version gets a different key and an old reference never quietly points to new numbers.</p>
+<p>Add the file to your bibliography and cite it with <code>\cite{economicnode1v12}</code>. The key contains the study number and the version (1 and v12 for version 1.2), so a later version gets a different key and an old reference never quietly points to new numbers.</p>
 <p>Each study page also carries standard citation tags in its HTML (the <code>citation_*</code> tags that Google Scholar reads), so reference tools that save from the browser, such as the <a href="https://www.zotero.org/download/connectors">Zotero Connector</a>, pick up the title, author, date, version and report number without any typing.</p>
 
 <h2>Cite the data on its own</h2>
 <p>The same <code>cite.bib</code> and <code>cite.ris</code> files hold a second entry, for the dataset:</p>
-<pre><code>@misc{economicnode1v10data,
+<pre><code>@misc{economicnode1v12data,
   author = {{The Economic Node}},
   title = {{Data for ``Is anything priced in bitcoin, or is it all dollars?''}},
   year = {2026},
-  howpublished = {Dataset, version 1.0},
+  howpublished = {Dataset, version 1.2},
   url = {https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/materials/#data},
+  doi = {10.5281/zenodo.25299986},
   note = {Aggregate data, CC0 1.0. Underlies study Is anything priced in bitcoin, or is it all dollars?}
 }</code></pre>
 <p>Use it when you work with the numbers themselves: a new chart, a regression, a comparison with another source. Our datasets are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, so no citation is legally required. We still ask for one, because it is the only way your readers can find the exact table you used. Dataset versions follow the study's: data at a <code>/v1/</code> address never changes, and a revised dataset gets a new path, so a citation to version 1 stays true.</p>
@@ -57,7 +59,7 @@ print(f["text"], f["evidence"], f["status"], f["cite"], facts["doesNotShow"], se
 <pre><code>The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.
 confirmatory
 supported
-The Economic Node (2026). Is anything priced in bitcoin, or is it all dollars?, finding F2 (version 1.0). https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/#finding-F2
+The Economic Node (2026). Is anything priced in bitcoin, or is it all dollars?, finding F2 (version 1.2). https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/#finding-F2
 No result here shows that goods or services are priced in dollars, or in bitcoin.</code></pre>
 <p>If you quote a number, quoting the "does not show" line with it is the simplest way to keep your reader from reading more into it than the study supports.</p>
 
