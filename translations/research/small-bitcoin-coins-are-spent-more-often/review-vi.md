@@ -1,86 +1,71 @@
 # Translation review: /vi/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `ff8df91593738def7aa1c63866af652d676ec289bae36035c0ef463a83adc8f2`; 39207 tokens in, 10940 out; about $0.09.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `0f836deae2fa4fed21fe3cc326696ab16823d03ce6ce02f30cd3b93ffbd95efc`; 39487 tokens in, 10277 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the distinction between how often individual pieces of bitcoin are spent and how much bitcoin is spent overall. Several standalone texts also need clearer Vietnamese wording so readers can identify what was measured without the article beside them.
+Only after the fixes below. The search title obscures the contrast between movement of small coins and movement of bitcoin overall, and the search description drops the main uncertainty. Two versions of a chart’s alt text also leave the spending measure’s numerator broader than the English specifies.
 
 ## Findings
 
-- **F1** (critical, segment 1): “bitcoin nói chung ít hơn” drops the second finding’s verb and can mean there is less bitcoin. “Coin bitcoin nhỏ” and “di chuyển nhiều hơn” also leave the standalone title unclear about what is small and what happens more often.  
-  Proposed fix: Các phần bitcoin có giá trị nhỏ được chuyển thường xuyên hơn; xét chung, bitcoin được chuyển ít hơn
-- **F2** (critical, segment 2): “được chi tiêu nhiều hơn” can mean that a greater amount was spent, rather than that coins were spent more often. The description must distinguish those two measures on its own.  
-  Proposed fix: Các phần bitcoin có giá trị nhỏ (dưới 0,01 BTC) được chi tiêu thường xuyên hơn các phần cùng độ tuổi trong giai đoạn 2013–16. Xét chung, tỷ lệ bitcoin được chi tiêu đã giảm; chưa rõ bao nhiêu phần của mức giảm là do các phần bitcoin hiện có có tuổi cao hơn.
-- **F3** (major, segment 4): In the repeated headline, “Coin bitcoin nhỏ di chuyển nhiều hơn” does not make clear that “nhỏ” refers to the value of each piece and “nhiều hơn” to how often it moves.  
-  Proposed fix: Các phần bitcoin có giá trị nhỏ được chuyển thường xuyên hơn; xét chung, bitcoin được chuyển ít hơn
-- **F4** (major, segment 5): “Chuỗi cho thấy” introduces an unexplained “chain” in the opening, so a general reader may not recognize that the evidence comes from Bitcoin’s public record.  
-  Proposed fix: Dữ liệu trên chuỗi khối (blockchain) của Bitcoin cho thấy hai xu hướng trái chiều.
-- **F5** (major, segment 8): The standalone finding uses “coin bitcoin nhỏ” without making clear that it concerns separate pieces of bitcoin, not different cryptocurrencies. “Bao nhiêu phần trong đó” also leaves the reader to infer which of the two findings the qualification applies to.  
-  Proposed fix: <b>Các phần bitcoin có giá trị nhỏ được chi tiêu thường xuyên hơn các phần cùng độ tuổi trước đây. Xét chung, tỷ lệ bitcoin được chi tiêu đã giảm, nhưng chưa rõ bao nhiêu phần của mức giảm là do các phần bitcoin hiện có có tuổi cao hơn.</b>
-- **F6** (major, segment 11): The reusable bullet opens with “Coin nhỏ,” which can suggest small cryptocurrencies rather than pieces of bitcoin in a specified value range.  
-  Proposed fix: <b>Các phần bitcoin có giá trị nhỏ được chi tiêu thường xuyên hơn:</b> trong giai đoạn 2023–25, các phần có giá trị từ 1.000 sats đến dưới 0,01 BTC được chi tiêu thường xuyên hơn các phần cùng độ tuổi trong giai đoạn 2013–16. Mức chênh lệch tương đương khoảng một lần chi tiêu thêm mỗi năm trên mỗi nhóm năm hoặc sáu phần bitcoin. Các phần có giá trị lớn hơn không cho thấy thay đổi rõ ràng. Kết quả này vượt qua phép kiểm tra chúng tôi đặt ra, nhưng chỉ vừa sát ngưỡng.
-- **F7** (major, segment 12): “giảm từ khoảng bằng toàn bộ giá trị của chúng … xuống còn khoảng hai phần ba” leaves “two thirds” open to being read as a share of the earlier spending level. It is a share of the bitcoin in the existing coins, as is the earlier figure.  
-  Proposed fix: <b>Xét chung, tỷ lệ bitcoin được chi tiêu đã giảm:</b> trong giai đoạn 2016–17, lượng bitcoin được chi tiêu mỗi năm từ các phần đã có sẵn xấp xỉ tổng lượng bitcoin trong các phần đó; đến giai đoạn 2023–25, tỷ lệ này còn khoảng hai phần ba.
-- **F8** (major, segment 13): Read on its own, “mức chậm lại” does not identify what slowed or what the interval of 39% to 96% is a share of. “Sẽ giải thích” also reads like a forecast unless the comparison is stated as conditional.  
-  Proposed fix: <b>Tuổi của các phần bitcoin hiện có tăng lên giải thích một phần mức giảm trong tỷ lệ chi tiêu, nhưng chưa rõ là bao nhiêu:</b> nếu chỉ xét sự thay đổi về độ tuổi, yếu tố này sẽ giải thích khoảng một nửa mức giảm, với khoảng ước lượng từ 39% đến 96%.
-- **F9** (major, segment 14): “Là coin, không phải con người” reads as an identity statement rather than specifying what the study measures. That distinction matters when this summary bullet is reused.  
-  Proposed fix: <b>Đối tượng được đo là các phần bitcoin, không phải con người:</b> bitcoin tồn tại dưới dạng những phần riêng biệt, ở đây gọi là coin; mỗi coin chỉ được chi tiêu một lần. Tuổi của coin không cho biết một người đã nắm giữ bitcoin trong bao lâu; việc chuyển giữa các ví của cùng một chủ sở hữu vẫn được tính là chi tiêu.
-- **F10** (major, segment 24): The standalone chart title “Coin nhỏ” does not name Bitcoin and can be read as referring to small cryptocurrencies.  
-  Proposed fix: Các phần bitcoin có giá trị nhỏ được chi tiêu thường xuyên hơn các phần cùng độ tuổi trước đây
-- **F11** (major, segment 25): “theo kích thước coin” does not tell a standalone reader that the chart groups pieces of bitcoin by their value, not by a physical or technical size.  
-  Proposed fix: Chênh lệch về số lần chi tiêu mỗi năm trên mỗi phần bitcoin so với các phần cùng độ tuổi trong giai đoạn 2013–16, phân theo giá trị của từng phần, từ 2014 đến 2026
-- **F12** (major, segment 26): The alt text’s “phần dư tần suất chi tiêu … so với mức dự đoán theo độ tuổi” leaves the baseline and the unit of +0,18 unclear. The comparison is with spending at the same age in 2013–16, and the unit is annual spends per piece of bitcoin.  
-  Proposed fix: Biểu đồ đường từ 2014 đến 2026, phân theo giá trị của từng phần bitcoin: số lần chi tiêu mỗi năm trên mỗi phần chênh lệch bao nhiêu so với các phần cùng độ tuổi trong giai đoạn 2013–16. Với các phần dưới 0,01 BTC, chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần mỗi năm trong giai đoạn 2023–25. Với các phần có giá trị lớn hơn, chênh lệch gần bằng hoặc dưới 0.
-- **F13** (major, segment 31): The repeated alt text leaves “phần dư tần suất chi tiêu” and +0,18 without a usable baseline or unit for a standalone reader.  
-  Proposed fix: Biểu đồ đường từ 2014 đến 2026, phân theo giá trị của từng phần bitcoin: số lần chi tiêu mỗi năm trên mỗi phần chênh lệch bao nhiêu so với các phần cùng độ tuổi trong giai đoạn 2013–16. Với các phần dưới 0,01 BTC, chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần mỗi năm trong giai đoạn 2023–25. Với các phần có giá trị lớn hơn, chênh lệch gần bằng hoặc dưới 0.
-- **F14** (major, segment 38): “các loại coin nhỏ khác nhau có thể đang được tạo ra hiện nay” can mean that there are several kinds of small coins today. The hypothesis is that the kinds being created now may differ from those created before.  
-  Proposed fix: Hoặc cũng có thể các loại coin nhỏ được tạo ra hiện nay khác với trước đây.
-- **F15** (major, segment 41): The standalone chart title “Các coin già đi” does not identify Bitcoin or make clear that the finding concerns a shift toward older pieces in the existing stock.  
-  Proposed fix: Bitcoin hiện có tập trung nhiều hơn ở các phần có tuổi cao
-- **F16** (critical, segment 43): “21% giá trị năm 2016 và 39% năm 2025” can be read as a share of monetary value in those years. The figures refer to the share of the bitcoin in existing eligible pieces, not to a market valuation.  
-  Proposed fix: Biểu đồ vùng xếp chồng từ 2012 đến 2026: tỷ trọng bitcoin theo nhóm tuổi của các phần hiện có, chỉ tính các phần từ 1.000 sats trở lên vào đầu mỗi quý. Các phần từ bốn năm tuổi trở lên chiếm 21% tổng lượng bitcoin trong các phần được tính vào năm 2016 và 39% vào năm 2025.
-- **F17** (critical, segment 51): The repeated alt text’s “21% giá trị năm 2016 và 39% năm 2025” does not clearly identify the denominator as the amount of bitcoin in existing eligible pieces.  
-  Proposed fix: Biểu đồ vùng xếp chồng từ 2012 đến 2026: tỷ trọng bitcoin theo nhóm tuổi của các phần hiện có, chỉ tính các phần từ 1.000 sats trở lên vào đầu mỗi quý. Các phần từ bốn năm tuổi trở lên chiếm 21% tổng lượng bitcoin trong các phần được tính vào năm 2016 và 39% vào năm 2025.
-- **F18** (major, segment 62): “Coin già đi giải thích một phần mức chậm lại” leaves a standalone reader without a clear subject or measure. The chart concerns the share of existing bitcoin spent each year, not a slowdown in transaction processing.  
-  Proposed fix: Tuổi cao hơn của các phần bitcoin hiện có giải thích một phần mức giảm của tỷ lệ chi tiêu
-- **F19** (major, segment 64): “vận tốc chi tiêu quan sát được, tính theo giá trị” makes the values look like speeds without specifying the ratio. “Dự đoán chỉ tính riêng việc già đi” also reads like a forecast rather than the chart’s hypothetical comparison.  
-  Proposed fix: Biểu đồ ba đường từ 2012 đến 2026. Tỷ lệ thực tế giữa lượng bitcoin được chi tiêu mỗi năm và tổng lượng bitcoin trong các phần hiện có giảm từ khoảng 0,99 (2016–17) xuống 0,63 (2023–25). Nếu chỉ tính ảnh hưởng của sự thay đổi về độ tuổi, tỷ lệ giảm từ 0,79 xuống 0,60; nếu giữ nguyên cơ cấu độ tuổi, tỷ lệ giảm ít hơn.
-- **F20** (major, segment 69): The repeated alt text does not explain what “vận tốc … tính theo giá trị” measures and can make the aging-only comparison sound like a forecast.  
-  Proposed fix: Biểu đồ ba đường từ 2012 đến 2026. Tỷ lệ thực tế giữa lượng bitcoin được chi tiêu mỗi năm và tổng lượng bitcoin trong các phần hiện có giảm từ khoảng 0,99 (2016–17) xuống 0,63 (2023–25). Nếu chỉ tính ảnh hưởng của sự thay đổi về độ tuổi, tỷ lệ giảm từ 0,79 xuống 0,60; nếu giữ nguyên cơ cấu độ tuổi, tỷ lệ giảm ít hơn.
-- **F21** (critical, segment 74): The explanation of the blue line says only that spending at each age is held at the 2013–16 rate. It drops what varies in that comparison: the age composition of the existing coins.  
-  Proposed fix: Đường nét đứt màu xanh là phép so sánh thứ nhất, chỉ tính ảnh hưởng của sự thay đổi về độ tuổi: đường này cho biết tỷ lệ chi tiêu chung sẽ là bao nhiêu với cơ cấu độ tuổi của từng quý nếu các coin ở mỗi độ tuổi vẫn được chi tiêu thường xuyên như trong giai đoạn 2013–16.
-- **F22** (major, segment 82): “tách riêng ba tháng đầu” and “tách riêng sáu tháng đầu” can refer to the first calendar months of a period. The rows instead separate groups of coins that are under those ages.  
-  Proposed fix: chia thành ba hàng theo cách nhóm độ tuổi: 53–60% khi xếp các coin dưới ba tháng tuổi vào một nhóm riêng, 47–51% khi xếp các coin dưới sáu tháng tuổi vào một nhóm riêng, 37–43% khi gộp tất cả coin dưới một năm tuổi vào cùng một nhóm; đường đánh dấu ngưỡng một nửa được vẽ bằng nét đứt.
-- **F23** (major, segment 84): “3 tháng đầu tách riêng” can be read as a calendar window rather than an age band.  
-  Proposed fix: Tách riêng nhóm coin dưới 3 tháng tuổi
-- **F24** (major, segment 85): “6 tháng đầu tách riêng” can be read as a calendar window rather than an age band.  
-  Proposed fix: Tách riêng nhóm coin dưới 6 tháng tuổi
-- **F25** (major, segment 88): The repeated alt text’s “ba tháng đầu” and “sáu tháng đầu” can be read as calendar windows rather than ages of the coins being grouped.  
-  Proposed fix: chia thành ba hàng theo cách nhóm độ tuổi: 53–60% khi xếp các coin dưới ba tháng tuổi vào một nhóm riêng, 47–51% khi xếp các coin dưới sáu tháng tuổi vào một nhóm riêng, 37–43% khi gộp tất cả coin dưới một năm tuổi vào cùng một nhóm; đường đánh dấu ngưỡng một nửa được vẽ bằng nét đứt.
-- **F26** (major, segment 90): “3 tháng đầu tách riêng” can be read as a calendar window rather than an age band.  
-  Proposed fix: Tách riêng nhóm coin dưới 3 tháng tuổi
-- **F27** (major, segment 91): “6 tháng đầu tách riêng” can be read as a calendar window rather than an age band.  
-  Proposed fix: Tách riêng nhóm coin dưới 6 tháng tuổi
-- **F28** (major, segment 96): “Khi sáu tháng đầu được gộp lại” switches from grouping coins by age to apparently grouping months. The 47% to 51% result refers to putting all coins under six months old into one age group.  
-  Proposed fix: Khi tất cả coin dưới sáu tháng tuổi được gộp vào một nhóm, con số là 47% đến 51%.
-- **F29** (major, segment 101): “Coin cũ được chi tiêu nhiều hơn” can suggest obsolete coins or a rise in how often individual coins are spent. The section is about the share of bitcoin spent from pieces of greater age.  
-  Proposed fix: Tỷ lệ bitcoin được chi tiêu từ các phần lâu năm đã tăng
-- **F30** (major, segment 103): The standalone chart title “Coin cũ được chi tiêu nhiều hơn” names neither Bitcoin nor the measured share and can be read as a finding about spending frequency.  
-  Proposed fix: Tỷ lệ bitcoin được chi tiêu từ các phần lâu năm đã tăng
-- **F31** (major, segment 104): “mỗi đường lưới gấp mười lần đường bên dưới” compares the gridlines themselves rather than the values they mark.  
-  Proposed fix: Tỷ lệ bitcoin được chi tiêu mỗi năm theo độ tuổi của từng phần bitcoin, trong ba giai đoạn (giá trị tại mỗi đường lưới gấp mười lần giá trị tại đường ngay bên dưới)
-- **F32** (major, segment 127): “trên các lớp thứ hai” is a literal rendering that does not clearly identify the omitted payments as payments on second-layer networks built on Bitcoin.  
-  Proposed fix: <b>Những gì không được tính:</b> các coin dưới 1.000 sats bị loại khỏi phân tích; các khoản thanh toán trên các mạng lớp hai của Bitcoin, như Lightning Network, không xuất hiện trong dữ liệu.
-- **F33** (critical, segment 144): “có được chi tiêu ít hơn không” can refer to a smaller amount spent. Here the English explicitly asks whether coins of a given age are spent less often.  
-  Proposed fix: các coin ở một độ tuổi nhất định có được chi tiêu ít thường xuyên hơn không, và cơ cấu độ tuổi của các coin hiện có có dịch chuyển về phía các nhóm lớn tuổi hơn không.
-- **F34** (critical, segment 160): “các coin nhỏ được chi tiêu thường xuyên hơn ở cùng độ tuổi” does not identify the historical comparator and can be read as a comparison with larger coins of the same age. The finding is that small coins were spent more often than coins of the same age used to be.  
-  Proposed fix: Nghiên cứu đó đo mức luân chuyển của từng nhóm giá trị so với lượng bitcoin hiện có trong nhóm đó; nghiên cứu này tách cơ cấu độ tuổi của các phần bitcoin hiện có khỏi mức chi tiêu ở từng độ tuổi, và nhận thấy các phần có giá trị nhỏ được chi tiêu thường xuyên hơn các phần cùng độ tuổi trước đây.
-- **F35** (major, segment 177): In “các tỷ lệ chi tiêu theo nhóm tuổi (hazard) H của giai đoạn cơ sở (2013–16) và cơ cấu độ tuổi,” the base-period qualifier is attached only to the rates. Both the rates and the reference age mix are taken from 2013–16.  
-  Proposed fix: Dùng các tỷ lệ chi tiêu theo nhóm tuổi (hazard) H và cơ cấu độ tuổi của cùng giai đoạn cơ sở (2013–16), vận tốc A của mỗi quý được so sánh với
-- **F36** (major, segment 229): “kết quả riêng về số lần” sounds like a result about the raw number of spends. The separate count result measures spending frequency per output, counting outputs individually rather than weighting them by value.  
-  Proposed fix: Điều nghiên cứu này bổ sung là việc áp dụng phương pháp đó, phân tích độ nhạy đối với cách nhóm tuổi và cách xác định thời điểm tạo đầu ra, cùng kết quả riêng về tần suất chi tiêu khi đếm từng đầu ra thay vì tính theo giá trị.
+- **F1** (major, segment 1): “Phần bitcoin nhỏ chi tiêu thường xuyên hơn, tổng thể ít hơn” makes the bitcoin pieces sound like they do the spending and leaves the subject of the second clause unstated. The English contrasts movement of small coins with movement of bitcoin overall.  
+  Proposed fix: Các phần bitcoin có giá trị nhỏ được chuyển thường xuyên hơn; xét chung, lượng bitcoin được chuyển đã giảm
+- **F2** (critical, segment 2): The description stops at “bitcoin được chi tiêu ít hơn” and omits that the study could not determine how much of the decline was due solely to the coins being older. “Các phần dưới 0,01 BTC” also does not explicitly name the subject for a reader seeing the description on its own.  
+  Proposed fix: Các phần bitcoin dưới 0,01 BTC được chi tiêu thường xuyên hơn so với các phần cùng độ tuổi trong giai đoạn 2013–16. Xét chung, bitcoin được chi tiêu ít hơn, nhưng chưa rõ bao nhiêu phần của mức giảm chỉ là do các phần bitcoin hiện có đã lâu năm hơn.
+- **F3** (major, segment 18): “Người ta đang giữ bitcoin của mình” states that people own or hold bitcoin, rather than that they are continuing to hold on to it. The latter is the interpretation being attributed to CryptoSlate.  
+  Proposed fix: Báo cáo diễn giải điều đó là dấu hiệu cho thấy người ta tiếp tục nắm giữ bitcoin của mình.
+- **F4** (major, segment 26): “Giai đoạn tham chiếu đầu tiên” adds an unexplained “first” and makes the comparison depend on surrounding chart text. The comparator is the spending rate for same-age coins in 2013–16, as identified in segments 25 and 36.  
+  Proposed fix: Biểu đồ đường từ 2014 đến 2026 cho thấy, theo từng nhóm giá trị, số lần chi tiêu mỗi năm trên mỗi phần bitcoin chênh lệch bao nhiêu so với các phần cùng độ tuổi trong giai đoạn 2013–16. Với các phần dưới 0,01 BTC, mức chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần mỗi năm trên mỗi phần trong giai đoạn 2023–25. Với các phần có giá trị lớn hơn, mức chênh lệch gần bằng 0 hoặc dưới 0.
+- **F5** (major, segment 31): “Giai đoạn tham chiếu đầu tiên” adds an unexplained “first” and leaves the standalone alt text without an identifiable baseline.  
+  Proposed fix: Biểu đồ đường từ 2014 đến 2026 cho thấy, theo từng nhóm giá trị, số lần chi tiêu mỗi năm trên mỗi phần bitcoin chênh lệch bao nhiêu so với các phần cùng độ tuổi trong giai đoạn 2013–16. Với các phần dưới 0,01 BTC, mức chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần mỗi năm trên mỗi phần trong giai đoạn 2023–25. Với các phần có giá trị lớn hơn, mức chênh lệch gần bằng 0 hoặc dưới 0.
+- **F6** (major, segment 36): “Mỗi đường là một kích thước coin” reads as though each line represents one exact coin value. Each line represents a value band, such as all coins under 0,01 BTC.  
+  Proposed fix: <b>Cách đọc biểu đồ:</b> mỗi đường biểu thị một nhóm theo giá trị của các phần bitcoin.
+- **F7** (major, segment 41): “Tập trung nhiều hơn ở” can read as a comparison between older and younger groups at one point in time. The English headline states a change over time.  
+  Proposed fix: Tỷ trọng bitcoin nằm trong các phần lâu năm đã tăng
+- **F8** (major, segment 42): In the standalone chart description, “bitcoin được nắm giữ trong các coin” can suggest that bitcoin is held in other cryptocurrencies. The age groups are groups of discrete pieces of bitcoin.  
+  Proposed fix: Tỷ trọng bitcoin nằm trong các phần bitcoin thuộc từng nhóm tuổi, từ 2012 đến 2026
+- **F9** (major, segment 63): “Lượng bitcoin được chi tiêu mỗi năm từ các coin hiện có” uses “coin” in the standalone chart text without identifying it as a piece of bitcoin rather than a type of cryptocurrency.  
+  Proposed fix: Lượng bitcoin được chi tiêu mỗi năm từ các phần bitcoin đã có sẵn, tính theo tỷ lệ trên tổng lượng bitcoin trong chính các phần đó, từ 2012 đến 2026
+- **F10** (critical, segment 64): In “giữa lượng bitcoin được chi tiêu mỗi năm và tổng lượng bitcoin trong các phần hiện có,” only the denominator is restricted to existing coins. The numerator also excludes spending from coins created after the quarter began.  
+  Proposed fix: Biểu đồ ba đường từ 2012 đến 2026. Tỷ lệ thực tế, tính bằng lượng bitcoin được chi tiêu mỗi năm từ các phần đã có sẵn chia cho tổng lượng bitcoin trong chính các phần đó, giảm từ khoảng 0,99 (2016–17) xuống 0,63 (2023–25). Nếu chỉ tính đến thay đổi về cơ cấu độ tuổi, tỷ lệ sẽ giảm từ 0,79 xuống 0,60; nếu giữ nguyên cơ cấu độ tuổi, tỷ lệ sẽ giảm ít hơn.
+- **F11** (critical, segment 69): “Lượng bitcoin được chi tiêu mỗi năm” leaves the numerator open to all spending; the English restricts both the spending measured and the denominator to existing coins.  
+  Proposed fix: Biểu đồ ba đường từ 2012 đến 2026. Tỷ lệ thực tế, tính bằng lượng bitcoin được chi tiêu mỗi năm từ các phần đã có sẵn chia cho tổng lượng bitcoin trong chính các phần đó, giảm từ khoảng 0,99 (2016–17) xuống 0,63 (2023–25). Nếu chỉ tính đến thay đổi về cơ cấu độ tuổi, tỷ lệ sẽ giảm từ 0,79 xuống 0,60; nếu giữ nguyên cơ cấu độ tuổi, tỷ lệ sẽ giảm ít hơn.
+- **F12** (major, segment 94): “Ba giai đoạn xuất phát” can be read as three versions of the early comparison window. The dots instead vary the reference period used to calculate the baseline rates, as specified in segment 216.  
+  Proposed fix: <b>Cách đọc biểu đồ:</b> mỗi hàng là một cách nhóm coin theo độ tuổi; mỗi chấm là một lần chạy với một trong ba giai đoạn cơ sở và một trong ba mức giá trị tối thiểu của coin. Thay đổi mức tối thiểu hầu như không làm thay đổi kết quả.
+- **F13** (major, segment 105): “Chi tiêu coin bitcoin” and “giá trị được chi tiêu mỗi năm chia cho giá trị nắm giữ” make the standalone alt text hard to parse. In particular, the denominator is the bitcoin in the same age group, not an unspecified holding or its price.  
+  Proposed fix: Biểu đồ đường trên thang logarit cho ba giai đoạn 2013–16, 2017–21 và 2022–25. Với mỗi nhóm tuổi, biểu đồ cho thấy lượng bitcoin được chi tiêu mỗi năm tính theo tỷ lệ trên tổng lượng bitcoin trong nhóm đó. Với các phần bitcoin từ bốn đến tám năm tuổi, tỷ lệ này là khoảng 2% mỗi năm trong giai đoạn 2013–16 và khoảng 22% trong giai đoạn 2022–25.
+- **F14** (major, segment 113): “Chi tiêu coin bitcoin” and “giá trị nắm giữ” do not clearly identify, in this standalone alt text, the stock of bitcoin against which annual spending is measured.  
+  Proposed fix: Biểu đồ đường trên thang logarit cho ba giai đoạn 2013–16, 2017–21 và 2022–25. Với mỗi nhóm tuổi, biểu đồ cho thấy lượng bitcoin được chi tiêu mỗi năm tính theo tỷ lệ trên tổng lượng bitcoin trong nhóm đó. Với các phần bitcoin từ bốn đến tám năm tuổi, tỷ lệ này là khoảng 2% mỗi năm trong giai đoạn 2013–16 và khoảng 22% trong giai đoạn 2022–25.
+- **F15** (major, segment 116): “1–2 n.” does not unambiguously identify years as the age unit.  
+  Proposed fix: 1–2 năm
+- **F16** (major, segment 117): “2–4 n.” does not unambiguously identify years as the age unit.  
+  Proposed fix: 2–4 năm
+- **F17** (major, segment 118): “4–8 n.” does not unambiguously identify years as the age unit.  
+  Proposed fix: 4–8 năm
+- **F18** (major, segment 119): “8+ n.” does not unambiguously identify years as the age unit.  
+  Proposed fix: 8+ năm
+- **F19** (critical, segment 177): In “bao gồm 352.633 BTC đã được chi tiêu và vượt quá lượng phát hành theo lịch,” the clause about exceeding issuance can attach to the 352.633 BTC. It is each published stock total that exceeded scheduled issuance.  
+  Proposed fix: Phiên bản 2.1: trình nạp đã đóng băng không trừ lượng bitcoin đã được chi tiêu trong năm 2009. Vì vậy, mọi tổng lượng bitcoin đã công bố từ năm 2010 đều tính cả 352.633 BTC đã được chi tiêu, khiến các tổng này vượt quá lượng phát hành theo lịch;
+- **F20** (major, segment 177): “Điểm bắt đầu của ngăn” introduces “ngăn” without connecting it to the creation groups of 1.000 blocks defined earlier in the paragraph. This obscures which boundary the first run used as a proxy.  
+  Proposed fix: Lần chạy đầu tiên lấy mốc đầu mỗi nhóm 1.000 khối làm mốc xấp xỉ cho thời điểm tạo các đầu ra trong nhóm.
+- **F21** (major, segment 179): “Đại lượng xấp xỉ theo điểm bắt đầu của ngăn” does not identify what was approximated or what the “ngăn” was. The choice to date outputs at the start of their block group is central to the correction.  
+  Proposed fix: Một bài kiểm tra đã đóng băng (P016c), không mù; lần chạy đầu tiên lấy mốc đầu mỗi nhóm 1.000 khối làm mốc xấp xỉ cho thời điểm tạo các đầu ra trong nhóm. Bản ghi hiệu chỉnh thay thế lần chạy đó bằng kết quả dựa trên dữ liệu xác định chính xác các đầu ra tồn tại vào đầu quý. Cả hai đều được công bố.
+- **F22** (major, segment 180): “Full node” is left in English without the glossary’s Vietnamese term, leaving the source of the data unexplained in the study’s metadata.  
+  Proposed fix: Dữ liệu từ nút đầy đủ (full node) của chính chúng tôi
+- **F23** (major, segment 196): “Xấp xỉ theo điểm bắt đầu của ngăn” does not tell the reader that this column uses the start of each block group as a proxy for output creation time.  
+  Proposed fix: Lần chạy đầu tiên (lấy mốc đầu nhóm khối làm mốc xấp xỉ cho thời điểm tạo đầu ra)
+- **F24** (major, segment 224): “Xấp xỉ theo điểm bắt đầu của ngăn” leaves the key difference between the preview and the corrected version unclear: the preview dated outputs using the start of their block group.  
+  Proposed fix: Phiên bản 1 là bản xem trước dựa trên lần chạy đầu tiên, trong đó mốc đầu mỗi nhóm 1.000 khối được dùng để xấp xỉ thời điểm tạo các đầu ra trong nhóm;
+- **F25** (major, segment 225): “Chạy một lần trên đại lượng xấp xỉ theo điểm bắt đầu của ngăn” does not identify the input used for the original test: outputs dated approximately using the start of their block group.  
+  Proposed fix: Ngày 12 tháng 12 năm 2026: P016c được đóng băng và chạy một lần trên dữ liệu lấy mốc đầu mỗi nhóm 1.000 khối làm mốc xấp xỉ cho thời điểm tạo các đầu ra trong nhóm: H1, H2, H3 được ủng hộ.
+- **F26** (critical, segment 227): “352.633 BTC (2.887 đầu ra) đã được chi tiêu và vượt quá lượng phát hành theo lịch” can make the already-spent amount, rather than each published stock total, appear to exceed scheduled issuance.  
+  Proposed fix: trình nạp đã đóng băng không trừ lượng bitcoin đã được chi tiêu trong năm 2009. Vì vậy, mọi tổng lượng bitcoin đã công bố từ năm 2010 đều tính cả 352.633 BTC (2.887 đầu ra) đã được chi tiêu, khiến các tổng này vượt quá lượng phát hành theo lịch.
+- **F27** (major, segment 241): “Chạy một lần trên đại lượng xấp xỉ theo điểm bắt đầu của ngăn” leaves the original run’s input unclear in the audit trail.  
+  Proposed fix: chạy một lần trên dữ liệu lấy mốc đầu mỗi nhóm 1.000 khối làm mốc xấp xỉ cho thời điểm tạo các đầu ra trong nhóm; kết quả được giữ nguyên
+- **F28** (major, segment 253): “Các bảng cấp ngăn” does not identify the granularity of the unpublished data. The disclosure distinguishes tables by creation-block group from the public quarterly totals.  
+  Proposed fix: các bảng số liệu theo từng nhóm khối dùng để xác định thời điểm tạo đầu ra không được công bố vì một số ô mô tả một đầu ra duy nhất
 
 ## Could not verify
 
-- Segment 192: The English wording “Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved … from 0.74 … to 0.54” can be read as assigning the decrease to the switch toward the bin-start proxy. Segments 197–199 and 224–226 assign 0.74 to the proxy and 0.54 to the exact quarter-start data. The Vietnamese follows segment 192’s sentence structure; confirm the intended direction before changing it.
+- The intended direction of the comparison in segment 192: its opening can be read as saying that replacing exact quarter-start data with the proxy lowered the estimate, whereas segments 195–199 associate 0.74 with the proxy and 0.54 with the exact data. The Vietnamese follows the local English wording.
+- Which chart variants are shared and which stay on the study page; the chart assets and page-only flags were not supplied.
