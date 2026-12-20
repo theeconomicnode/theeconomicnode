@@ -110,9 +110,9 @@ def body(S, root, reg_studies):
     data, shown = load(root), entries(root, reg_studies)
     topics = [t for t in data.get('topics', []) if any(x['topic'] == t['id'] for x in shown)]
     label = {t['id']: t['label'] for t in data.get('topics', [])}
-    out = ['<div class="gl">', '<p class="kicker-top">Glossary</p>', '<h1>TEN operational definitions</h1>',
-           '<p class="lede">What our measures and key words mean, in plain language, and exactly how we count them. Cite any '
-           'entry by its link.</p>',
+    out = ['<div class="gl">', '<h1>Glossary</h1>',
+           '<p class="lede">What the words in our studies mean, in plain language, and exactly how we count each measure. '
+           'These are TEN\'s operational definitions: cite any entry by its link.</p>',
            '<p class="muted small">A measure\'s wording never changes in place: a changed definition becomes a new, dated '
            'version in our <a href="/methods/measures/">measures registry</a>.</p>',
            '<div class="tools"><input type="search" id="gl-q" placeholder="Search terms, such as turnover or fee" '

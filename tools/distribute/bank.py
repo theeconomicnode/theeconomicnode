@@ -393,7 +393,7 @@ def render_graphic(b, p, url, folder):
     return None
 
 
-def write_post(b, p, when, slot, launch):
+def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
     url = f'{q.SITE}/research/{slug}/'
@@ -403,7 +403,7 @@ def write_post(b, p, when, slot, launch):
     platforms = ['bluesky', 'nostr'] + (['x'] if p.get('x_text') else [])
     img = render_graphic(b, p, url, folder)
     L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, POST_TIME)}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at or POST_TIME)}',
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
          f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
@@ -439,13 +439,14 @@ def queue_initial(b, after=None, extra_taken=()):
             and p.get('type') not in NOT_STANDALONE]
     todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
     posts, _ = q.load_all()
-    promised = set(extra_taken)
+    promised = list(extra_taken)
     nxt = after or dt.date.fromisoformat(launch) + dt.timedelta(days=3)
     out = []
     for p in todo:
         when = q.free_day(posts, nxt, occupied_extra=promised)
-        promised.add(when)
-        out.append((write_post(b, p, when, 'follow-up', launch), when))
+        at = q.slot_time(posts, when, promised)
+        promised.append(when)
+        out.append((write_post(b, p, when, 'follow-up', launch, at), when))
         nxt = when + dt.timedelta(days=GAP_DAYS)
     return out
 
@@ -465,11 +466,12 @@ def release(count=1, after=None, state=None, exclude=()):
     cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
     nxt = after or (dt.date.today() + dt.timedelta(days=1))
-    promised, out = set(), []
+    promised, out = [], []
     for _, launch, _, b, p in cands[:count]:
         when = q.free_day(posts, nxt, occupied_extra=promised)
-        promised.add(when)
-        out.append((write_post(b, p, when, 'update', launch), when))
+        at = q.slot_time(posts, when, promised)
+        promised.append(when)
+        out.append((write_post(b, p, when, 'update', launch, at), when))
         nxt = when + dt.timedelta(days=GAP_DAYS)
     return out
 
@@ -488,16 +490,23 @@ def fill(days=14, state=None, now=None):
     left empty."""
     now = now or dt.datetime.now(dt.timezone.utc)
     today, first = now.date(), first_fill_day(now)
-    horizon, out = today + dt.timedelta(days=days), []
+    horizon, out, recent = today + dt.timedelta(days=days), [], []
     while True:
         posts, _ = q.load_all()
         d = q.free_day(posts, first)
         if d > horizon:
             return out
-        got = release(1, after=d, state=state)
+        # three posts a day: do not put one study's posts back to back; try the other studies first (variety)
+        got = release(1, after=d, state=state, exclude=set(recent[-2:])) or release(1, after=d, state=state)
         if not got or got[0][1] != d:
             return out
         out += got
+        recent.append(study_of(got[0][0]))
+
+
+def study_of(pid):
+    """The study slug in a bank post id: <launch day>-<slug>-bank-<id>."""
+    return pid[11:].split('-bank-')[0]
 
 
 def plan(state=None):
