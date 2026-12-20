@@ -112,6 +112,15 @@ Four more instructions, from the return, sign-up and trust audit (61 sessions, 3
 
 Always run the current page in the same batch as the new one: the same page scored differently between batches.
 
+## Search and AI answers (December 20, 2026)
+
+Two more briefs test whether people and assistants can find a study and quote it with its limit.
+
+- `brief_search.txt`: simulated people (newcomer, journalist, economics student, bitcoiner, skeptic, a long-prompt assistant user) search the study's three `search_card` queries. Read: does the site appear, which outside source answers instead, what makes a result clickable. On December 20, 2026: 0 of about 55 searches showed the site, including exact titles; outside sources (BitMEX 2020, Glassnode, two 2026 arXiv papers, Zenodo) answered instead. Run at release, +14 and +60 days; record the top five in `monitor/search-demand/serp-checks.json`.
+- `brief_ai_quote.txt`: an assistant is sent to the page and asked a trap question. On December 20, 2026 all six studies kept their limits, with `ai-context.md` the most reliable route. Run at each release preview and after a change to a title, description, `quote_line` or `ai-context.md`.
+
+The search tool is one engine, not Google or Bing. Fill every persona placeholder before sending.
+
 ## Shorts, narrated video and podcast (December 20, 2026)
 
 The video and audio audit (35 sessions, 840 reads) used the same rule: mix old and new forms in the SAME feed, rotated so each form meets each finding once. Videos and episodes are written out as scripts (what is on screen, what the voice says, second by second; a podcast as its transcript with a time stamp on each paragraph).
