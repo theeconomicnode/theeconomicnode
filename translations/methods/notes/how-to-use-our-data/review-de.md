@@ -1,18 +1,20 @@
 # Translation review: /de/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1470458ab3a7a27d5c2c7bd18c8400850d288a2a19a0cdface50216401d37b83`; 9121 tokens in, 2946 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `baa1ceae370c5a8eab514a2ae4bf114960237bff9c3d350c6ce5e58871aceaad`; 12997 tokens in, 3086 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description should make clear that readers use the data to investigate their own questions, and the example on batched transactions should not suggest a comparison within that group.
+Nur nach den unten genannten Korrekturen als gekennzeichnete Übersetzung veröffentlichen. Die Kurzbeschreibung lässt den Veröffentlichungsstatus des Befunds weg, und zwei Formulierungen im Text können den Befund beziehungsweise die untersuchte Transaktionsform missverständlich wiedergeben.
 
 ## Findings
 
-- **F1** (major, segment 2): “eigene Fragen testen” suggests testing the questions themselves. “Try questions of your own” invites readers to use the data to investigate questions they choose.  
-  Proposed fix: Replace “, eigene Fragen testen” with “ und eigenen Fragen nachgehen”.
-- **F2** (major, segment 39): “wie sich gebündelte Transaktionen unterscheiden” can read as a comparison of batched transactions with one another. The example asks readers to see what changes when they switch to the batched category.  
-  Proposed fix: Setzen Sie <code>shape</code> auf <code>batch</code>, um zu sehen, was bei gebündelten Transaktionen anders ist (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> [wenn eine Transaktion keine Zahlung ist] erklärt, warum das wichtig ist).
+- **F1** (major, segment 2): „Daten laden“ sagt nicht ausdrücklich, dass die Daten heruntergeladen werden. „Einen Befund“ lässt in der eigenständig verwendeten Beschreibung aus, dass der Befund bereits veröffentlicht wurde.  
+  Proposed fix: Sehen Sie sich selbst die Zahlen an, auf denen eine Bitcoin-Studie beruht: Laden Sie die zugehörigen Daten herunter, reproduzieren Sie in wenigen Zeilen einen veröffentlichten Befund und gehen Sie eigenen Fragen nach.
+- **F2** (major, segment 27): „Nach Abzug des Zufalls“ kann so verstanden werden, als seien einzelne zufällige Treffer erkannt und herausgerechnet worden. Gemeint ist eine Korrektur um den Anteil, der allein durch Zufall zu erwarten war.  
+  Proposed fix: „nach Bereinigung um den durch Zufall zu erwartenden Anteil“
+- **F3** (major, segment 39): „Bei gebündelten Transaktionen“ legt nahe, dass mehrere Transaktionen zu einem Bündel zusammengefasst wurden. Gemeint ist die Form einzelner Transaktionen, die mehrere Outputs bündeln.  
+  Proposed fix: „um zu sehen, was bei Transaktionen anders ist, die mehrere Outputs bündeln“
 
 ## Could not verify
 
-- The standalone code examples were not included, so I could not check whether those code blocks were preserved.
+- Aus dem vorliegenden Material geht nicht hervor, wie der in Segment 42 zitierte Abschnitt „What it doesn't show“ in der deutschen Fassung der Studie überschrieben ist.

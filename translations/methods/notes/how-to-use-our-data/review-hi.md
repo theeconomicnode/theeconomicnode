@@ -1,28 +1,20 @@
 # Translation review: /hi/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `7ec522449cff554cef8fe08735fd026903f6332abcd0c6ec925ebf36afe82818`; 9485 tokens in, 4050 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `825b1dc95bff3ca4ac6b9c03970c87ba9c82046d722dda86fac7d347a21801fd`; 13368 tokens in, 3177 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The calculation needs to make clear that only usd_bg is halved, and the wording about reproducing findings should distinguish recalculating published results from writing conclusions anew.
+Only after the fixes below. The Hindi needs to preserve what the AI guide teaches, distinguish reading a file over the web from running a query on the web, and make clear that the exploratory caution also applies when readers select a different subset without regrouping the data.
 
 ## Findings
 
-- **F1** (major, segment 2): “प्रकाशित निष्कर्ष को कुछ पंक्तियों में दोबारा बनाएँ” reads as creating the conclusion again, rather than reproducing it by calculating from the data.  
-  Proposed fix: प्रकाशित निष्कर्ष की गणना कुछ पंक्तियों में दोहराएँ
-- **F2** (major, segment 5): “प्रकाशित निष्कर्ष को कुछ पंक्तियों में कैसे दोबारा बनाएँ” obscures that the guide shows how to reproduce the published finding from the data.  
-  Proposed fix: प्रकाशित निष्कर्ष की गणना कुछ पंक्तियों में कैसे दोहराएँ
-- **F3** (critical, segment 11): “(<code>usd_near</code> घटा <code>usd_bg</code> का आधा)” can be read as halving the difference. The English halves only <code>usd_bg</code> before subtracting it.  
-  Proposed fix: पहले <code>usd_near</code> में से <code>usd_bg</code> का आधा घटाएँ, फिर नतीजे को <code>n</code> से भाग दें।
-- **F4** (major, segment 25): “सबसे आसान तरीका” means the easiest way, but the English says the quickest way.  
-  Proposed fix: इन दो नियमों को छोड़ देना ऐसी संख्याएँ पाने का सबसे तेज़ तरीका है जो अध्ययन से मेल नहीं खातीं।
-- **F5** (major, segment 26): “प्रकाशित निष्कर्ष को दोबारा बनाएँ” frames the task as creating the conclusion again rather than reproducing a published finding.  
-  Proposed fix: प्रकाशित निष्कर्ष को पुनरुत्पादित करें
-- **F6** (major, segment 27): “तीनों संख्याओं को दोबारा बनाता है” says each example makes the numbers again rather than yielding the same three values.  
-  Proposed fix: नीचे दिए गए हर उदाहरण से वही तीनों संख्याएँ मिलती हैं।
-- **F7** (major, segment 44): “आप कोई परिणाम दोबारा बनाएँ” obscures that readers should report a discrepancy when they repeat the calculation and get a different answer.  
-  Proposed fix: यदि आपको डेटा में कोई समस्या मिले, या किसी परिणाम की गणना दोहराने पर आपको अलग उत्तर मिले, तो <a href="/challenge/">हमें बताएँ</a>: पुष्ट त्रुटि को तारीख़ वाले नए संस्करण में सुधारा जाता है।
+- **F1** (major, segment 12): “किसी अध्ययन का डेटा बातचीत में कैसे समझाया जाए” reads as instructions for explaining the data. The English says the guide shows readers how to get an AI assistant to explain the data to them.  
+  Proposed fix: <a href="/methods/notes/asking-an-ai-about-a-study/">AI मार्गदर्शिका</a> बताती है कि बातचीत में किसी AI सहायक से अध्ययन का डेटा समझाने के लिए कैसे कहें।
+- **F2** (major, segment 31): “वेब पर ही क्वेरी कर सकता है” makes the web sound like where the query runs. The English says that DuckDB runs on the laptop and can query a file hosted on the web without first downloading it.  
+  Proposed fix: यह वेब पर उपलब्ध Parquet फ़ाइल को पहले डाउनलोड किए बिना उस पर क्वेरी चला सकता है:
+- **F3** (major, segment 41): “डेटा को नए तरीके से बाँटकर” limits the heading to regrouping the data. “A new cut” also covers selecting a different subset within the existing groups, such as switching from small to large outputs.  
+  Proposed fix: <b>डेटा को नए आधार पर चुनकर या समूहों में बाँटकर किया गया विश्लेषण अन्वेषणात्मक है।</b>
 
 ## Could not verify
 
-Nothing listed.
+- Whether the reference to “What it doesn't show” in segment 42 matches the corresponding heading in the Hindi version of the linked study.
