@@ -1,75 +1,75 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
- "post_sha256": "ecb8b30cffbe8a980e903a3b91a53307bc8dab3e74219d80f7632214c3717e01",
+ "post_sha256": "83f6b92aff84f38b86cc05e32ce250f609c2b1d6ce43bfb820174d6d4ae78da0",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0278,
+ "reviewed_with": 1,
+ "cost_usd": 0.0528,
  "usage": {
-  "prompt_tokens": 27037,
-  "completion_tokens": 5711,
-  "total_tokens": 32748,
+  "prompt_tokens": 26212,
+  "completion_tokens": 5314,
+  "total_tokens": 31526,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 0,
+   "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4469,
+   "reasoning_tokens": 4589,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The Bluesky and X finding needs a population clarification before publication. The Bluesky link part and video chart accessibility text also need standalone context.",
+ "verdict": "Do not publish yet. Bluesky part 2 omits qualifications that change the measured population and the meaning of the finding.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "bluesky part 1; x part 1",
-   "problem": "“Bitcoin transaction amounts” can read as whole transaction values. The figure is for individual amounts created by transactions, including change, not transactions themselves.",
-   "fix": "Replace “Bitcoin transaction amounts” with “amounts created by Bitcoin transactions, including change back to the sender.”"
+   "where": "Bluesky part 2",
+   "problem": "“Bitcoin amounts under $10,000” omits the 1,000-sat minimum and does not identify the amounts as those created by transactions. This standalone part presents the figure as covering a wider population.",
+   "fix": "Replace with “amounts created by Bitcoin transactions (including change back to the sender) of at least 1,000 sats and under $10,000”."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "bluesky part 2",
-   "problem": "“The full study, with its data, methods and limitations” does not identify the study or offer a finding when the thread part appears alone.",
-   "fix": "Add: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, beyond what chance would give.” Keep the study link."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 2",
+   "problem": "“Landed on round dollar figures” omits that the study counted amounts within 1% of a round figure, not just amounts exactly on it.",
+   "fix": "Replace “landed on round dollar figures” with “landed within 1% of a round dollar figure such as $50 or $100”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 8,
-   "where": "youtube video alt",
-   "problem": "“Extra share of outputs,” “Extra share on round dollar amounts” and “Four currencies against 16 made-up-rate placebos” do not name Bitcoin or explain that the extra shares are beyond chance. The made-up-rate ranges also lack explicit units.",
-   "fix": "Identify the charts as Bitcoin amounts, say the extra shares are beyond chance, and give the made-up-rate ranges in percentage points."
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“For the other currencies we first set aside amounts that are round in dollars or in bitcoin” describes the different treatment but does not say that it can move those currencies’ estimates in either direction. That matters to the comparison shown immediately afterward.",
+   "fix": "Add: “This can move their figures up or down.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 2,
-   "where": "youtube part 1",
-   "problem": "“We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.",
-   "fix": "Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”"
+   "rule": 8,
+   "where": "Video alt, charts 1–3",
+   "problem": "The chart descriptions beginning “Extra share of outputs” and “Four currencies against 16 made-up-rate placebos” do not name Bitcoin. The third also does not say that the figures are round-amount excesses, so it is hard to understand on its own.",
+   "fix": "Name “Bitcoin amounts” in the chart descriptions. For chart 3, describe a “dot chart of four currencies’ round-amount excess, each with 16 made-up exchange rates”."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.",
-   "fix": "Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "The posts report the extra round-dollar amounts but do not explain why the finding is interesting or what it can suggest.",
+   "fix": "Add: “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
   }
  ],
  "could_not_verify": [
-  "The video itself was not supplied, so its narration, subtitles and displayed charts—including their source lines, units and captions—cannot be checked."
+  "The actual video’s spoken and on-screen text, and whether each displayed chart retains its source, labels, units, date range and published caption, are not supplied."
  ],
  "responses": {}
 }
