@@ -7,6 +7,11 @@ card.py: makes The Economic Node's branded image cards. Standard library only; P
   python3 tools/cards/card.py discovery SPEC.json OUT.png   a data discovery card: {number, sentence, caveat, title, version, url}
   python3 tools/cards/card.py site static/og/default.png    regenerate the site card after a tagline or brand change
   python3 tools/cards/card.py chart SPEC.json OUT.html      the same card as HTML only (no browser needed)
+  python3 tools/cards/card.py --shape phone chart|discovery SPEC.json OUT.png   the phone share shape (1080x1350)
+
+Shapes: "wide" (1200x675, the default) and "phone" (1080x1350, 4:5, for feeds read on a phone; no lettering under 32px).
+A card never cuts text off: the sentence and caveat shrink to a floor, and if the text still does not fit, or a chart
+label runs past the edge, or lettering is under the shape's minimum, the tool stops with the reason and writes no image.
 
 A chart spec is JSON (see tools/cards/README.md and example-chart.json). The tool refuses a spec that has no source,
 no alt text or an unknown kind, or whose text looks like a Bitcoin address, transaction id or "peer review" claim.
@@ -16,11 +21,19 @@ import glob, html, json, math, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(HERE, '..', '..', 'site.json')))
+sys.path.insert(0, os.path.join(HERE, '..'))
+import chart_palette as PALETTE
 
-# Brand: the site's own colours (static/style.css). Series colours validated for colour-vision deficiency
-# (orange/blue adjacent-pair CVD dE 26.6); orange is below 3:1 on white, so every line carries a direct end label.
-INK, INK2, INK3, LINE, SOFT, BTC_BRAND = '#191919', '#5f5f5f', '#757575', '#e3e1dc', '#f6f5f2', '#f7931a'
-SERIES = ['#f47230', '#257de0', '#2a9d6f', '#8a5cc2']   # fixed order, never cycled; at most four series
+# Brand: the site's own text colours (static/style.css). Series colours come from the one shared palette
+# (tools/chart_palette.py: fixed order, fixed meanings, all at least 3:1 on white); every line still carries a direct
+# end label, so identity never rests on colour alone.
+INK, INK2, INK3, LINE, SOFT, BTC_BRAND = '#191919', '#5f5f5f', '#757575', '#e3e1dc', '#f6f5f2', PALETTE.BRAND_ORANGE
+SERIES = PALETTE.SERIES   # fixed order, never cycled; at most four series
+
+# Shapes. "wide" is the link-preview and desktop shape. "phone" is the share shape for feeds read on a phone: 4:5, and
+# no lettering under MIN_TYPE px (about 11px once a feed shows it 360px wide). The wordmark is a mark, not lettering.
+SHAPES = {'wide': (1200, 675), 'phone': (1080, 1350)}
+MIN_TYPE = {'wide': 0, 'phone': 32}
 SERIF = "'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Liberation Serif','DejaVu Serif',serif"
 SANS = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
 
@@ -40,8 +53,13 @@ FORBIDDEN = [
     (r'\b(price target|will reach|buy signal|sell signal)\b', 'no price predictions or trading signals'),
 ]
 
+def esc(text):
+    """html.escape for card text, with year and number ranges kept on one line ("2013–16" never breaks at the dash)."""
+    return re.sub(r'(?<=\d)([–-])(?=\d)', '\\1\u2060', html.escape(str(text)))
+
+
 def wordmark(size):
-    return (f'<span style="font:650 {size}px/1 {SERIF};color:#4d4d4d;letter-spacing:-0.01em">'
+    return (f'<span data-brand="1" style="font:650 {size}px/1 {SERIF};color:#4d4d4d;letter-spacing:-0.01em">'
             f'The Economic <span style="color:{BTC_BRAND}">Node</span></span>')
 
 # The site's self-hosted fonts (static/fonts), so cards use the same type as the website on any machine.
@@ -49,12 +67,36 @@ FONTS = os.path.abspath(os.path.join(HERE, '..', '..', 'static', 'fonts'))
 FONT_FACES = (f"@font-face{{font-family:'Source Serif 4';font-weight:200 900;src:url('file://{FONTS}/source-serif-4-latin-wght-normal.woff2')}}"
               f"@font-face{{font-family:Inter;font-weight:100 900;src:url('file://{FONTS}/inter-latin-wght-normal.woff2')}}")
 
-def shell(w, h, body):
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+# Runs in the card page before it is photographed. (A line of serif type overhangs its own line box by a few pixels,
+# so height is judged with 0.3em of slack; a real extra line adds more than a whole em.)
+#  Text marked data-fit shrinks one pixel at a time to its data-min
+# floor until it fits its box; whatever still does not fit, any chart label past the picture's edge and any lettering
+# under the shape's minimum is written to <html data-card-problems>, which render() reads and refuses.
+FIT_JS = '''(function(){function run(){var bad=[],root=document.documentElement;
+function over(e){var slack=Math.max(1,0.3*parseFloat(getComputedStyle(e).fontSize));return (e.getAttribute('data-axis')!=='x'&&e.scrollHeight>e.clientHeight+slack)||e.scrollWidth>e.clientWidth+1}
+document.querySelectorAll('[data-fit]').forEach(function(e){var min=parseFloat(e.getAttribute('data-min')||0),fs=parseFloat(getComputedStyle(e).fontSize);
+while(over(e)&&fs>min){fs=Math.max(min,fs-1);e.style.fontSize=fs+'px'}
+if(over(e))bad.push(e.getAttribute('data-fit')+' does not fit, even at '+fs+'px: shorten it')});
+var c=document.getElementById('card').getBoundingClientRect(),W=c.width,H=c.height;
+var cr=document.getElementById('card').getBoundingClientRect();
+document.querySelectorAll('svg text').forEach(function(t){if(!t.textContent.trim())return;var r=t.getBoundingClientRect(),o=t.ownerSVGElement,
+b=(o&&getComputedStyle(o).overflow!=='visible')?o.getBoundingClientRect():cr;
+if(r.left<b.left-0.5||r.right>b.right+0.5||r.top<b.top-0.5||r.bottom>b.bottom+0.5)bad.push('chart label "'+t.textContent.trim().slice(0,40)+'" runs past the edge')});
+var min=parseFloat(root.getAttribute('data-min-type')||0);
+if(min){var seen={};document.querySelectorAll('body *').forEach(function(e){if(e.closest('[data-brand],script,style'))return;
+var own=Array.prototype.some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()});if(!own)return;
+var fs=parseFloat(getComputedStyle(e).fontSize);if(e.ownerSVGElement){var m=e.getScreenCTM();if(m)fs*=Math.abs(m.a)}
+if(fs<min-0.5){var k=Math.round(fs);if(!seen[k]){seen[k]=1;bad.push('lettering at '+k+'px is under the '+min+'px minimum ("'+e.textContent.trim().slice(0,30)+'")')}}})}
+root.setAttribute('data-card-problems',bad.join(' | '));root.setAttribute('data-card-checked','1')}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run()})();'''
+
+
+def shell(w, h, body, min_type=0):
+    return f'''<!DOCTYPE html><html lang="en" data-min-type="{min_type}"><head><meta charset="utf-8"><style>
 {FONT_FACES}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:#fff;color:{INK};font-family:{SANS}}}
 *{{box-sizing:border-box}}
-</style></head><body>{body}</body></html>'''
+</style></head><body><div id="card" style="position:relative;width:{w}px;height:{h}px;overflow:hidden">{body}</div><script>{FIT_JS}</script></body></html>'''
 
 # ---------- site card ----------
 
@@ -97,10 +139,11 @@ def fmt(v, unit=''):
     else: s = f'{v:.3g}'
     return s + unit
 
-def line_chart(spec, W, H):
+def line_chart(spec, W, H, k=1):
     series = spec['series']
     xs = spec['x']
-    pad_l, pad_r, pad_t, pad_b = 64, 190, 12, 40
+    pad_l, pad_r, pad_t, pad_b = round(64 * k), round(190 * k), round(12 * k), round(40 * k)
+    f18, f17, f20 = round(18 * k), max(round(17 * k), round(18 * k)), round(20 * k)
     pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
     vals = [v for s in series for v in s['values'] if v is not None]
     lo = min(0, min(vals)) if spec.get('zero', True) else min(vals)
@@ -112,13 +155,13 @@ def line_chart(spec, W, H):
     out = []
     for t in ticks:
         out.append(f'<line x1="{pad_l}" x2="{pad_l+pw}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{LINE}" stroke-width="1"/>'
-                   f'<text x="{pad_l-12}" y="{Y(t)+6:.1f}" text-anchor="end" font-size="18" fill="{INK3}">{fmt(t, unit)}</text>')
-    step = max(1, round(len(xs) / 6))
+                   f'<text x="{pad_l-12}" y="{Y(t)+f18/3:.1f}" text-anchor="end" font-size="{f18}" fill="{INK3}">{fmt(t, unit)}</text>')
+    step = max(1, round(len(xs) / (6 if k == 1 else 3)))
     for i in range(0, len(xs), step):
-        out.append(f'<text x="{X(i):.1f}" y="{H-8}" text-anchor="middle" font-size="18" fill="{INK3}">{html.escape(str(xs[i]))}</text>')
+        out.append(f'<text x="{X(i):.1f}" y="{H-8}" text-anchor="middle" font-size="{f18}" fill="{INK3}">{html.escape(str(xs[i]))}</text>')
     ends = []
-    for k, s in enumerate(series):
-        c = SERIES[k]
+    for j, s in enumerate(series):
+        c = SERIES[j]
         pts = [(X(i), Y(v)) for i, v in enumerate(s['values']) if v is not None]
         d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
         out.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
@@ -128,13 +171,13 @@ def line_chart(spec, W, H):
         ends.append([y, x, s['name'], fmt(last, unit)])
     ends.sort()
     for i in range(1, len(ends)):                      # keep end labels at least 46px apart
-        ends[i][0] = max(ends[i][0], ends[i-1][0] + 46)
+        ends[i][0] = max(ends[i][0], ends[i-1][0] + round(46 * k))
     for y, x, name, val in ends:
-        out.append(f'<text x="{pad_l+pw+18}" y="{y-2:.1f}" font-size="20" font-weight="600" fill="{INK}">{html.escape(val)}</text>'
-                   f'<text x="{pad_l+pw+18}" y="{y+20:.1f}" font-size="17" fill="{INK2}">{html.escape(name)}</text>')
+        out.append(f'<text x="{pad_l+pw+18}" y="{y-2:.1f}" font-size="{f20}" font-weight="600" fill="{INK}">{html.escape(val)}</text>'
+                   f'<text x="{pad_l+pw+18}" y="{y+f20:.1f}" font-size="{f17}" fill="{INK2}">{html.escape(name)}</text>')
     return ''.join(out)
 
-def bar_chart(spec, W, H):
+def bar_chart(spec, W, H, k=1):
     labels, vals = spec['x'], spec['series'][0]['values']
     unit = spec.get('unit', '')
     pad_l = 260
@@ -146,6 +189,16 @@ def bar_chart(spec, W, H):
     dec = max((len(f'{v}'.split('.')[1].rstrip('0')) if '.' in f'{v}' else 0) for v in vals)
     label = (lambda v: f'{v:,.{dec}f}{unit}') if 0 < dec <= 2 and max(abs(v) for v in vals) < 1e4 else (lambda v: fmt(v, unit))
     out = []
+    if k != 1:      # phone shape: the label sits above its bar, so long labels and big type both have room
+        fs = round(20 * k); bar = min(round(28 * k), band * 0.36); pw = W - round(150 * k)
+        for i, (lab, v) in enumerate(zip(labels, vals)):
+            top = band * i + (band - fs * 1.5 - bar) / 2
+            w = max(2, pw * v / vmax); r = min(4, w / 2); y0 = top + fs * 1.5
+            d = f'M0,{y0:.1f} H{w-r:.1f} Q{w:.1f},{y0:.1f} {w:.1f},{y0+r:.1f} V{y0+bar-r:.1f} Q{w:.1f},{y0+bar:.1f} {w-r:.1f},{y0+bar:.1f} H0 Z'
+            out.append(f'<text x="0" y="{top+fs:.1f}" font-size="{fs}" font-weight="600" fill="{INK}">{html.escape(str(lab))}</text>'
+                       f'<path d="{d}" fill="{SERIES[0]}"/>'
+                       f'<text x="{w+12:.1f}" y="{y0+bar/2+fs/3:.1f}" font-size="{fs}" font-weight="600" fill="{INK}">{label(v)}</text>')
+        return ''.join(out)
     for i, (lab, v) in enumerate(zip(labels, vals)):
         cy = band * i + band / 2
         w = max(2, pw * v / vmax)
@@ -165,6 +218,7 @@ def validate(spec):
         if not spec.get(f): errs.append(f'missing "{f}"')
     if spec.get('kind') and spec['kind'] not in KINDS: errs.append(f'kind must be one of {", ".join(KINDS)}')
     if spec.get('chart') not in (None, 'line', 'bar'): errs.append('chart must be "line" or "bar"')
+    if spec.get('shape', 'wide') not in SHAPES: errs.append(f'shape must be one of {", ".join(SHAPES)}')
     src = spec.get('source') or {}
     if spec.get('kind') in ('research', 'methods-note', 'statistics') and not (src.get('title') and src.get('url')):
         errs.append('source needs a title and url (a published study or statistics page)')
@@ -174,6 +228,8 @@ def validate(spec):
     series = spec.get('series') or []
     if len(series) > len(SERIES): errs.append(f'at most {len(SERIES)} series; fold the rest into "Other" or use separate cards')
     if spec.get('chart') == 'bar' and len(series) != 1: errs.append('bar cards take exactly one series')
+    if spec.get('chart') == 'bar' and spec.get('shape') == 'phone' and len(spec.get('x') or []) > 7:
+        errs.append('a phone bar card takes at most 7 bars; a share image shows a few bars, not a table')
     for s in series:
         if len(s.get('values', [])) != len(spec.get('x', [])): errs.append(f'series "{s.get("name")}" length does not match x')
     if len(spec.get('alt', '')) > 1000: errs.append('alt text over 1,000 characters (Bluesky and X limits)')
@@ -185,60 +241,111 @@ def validate(spec):
 def chart_card(spec):
     errs = validate(spec)
     if errs: sys.exit('Spec refused:\n  ' + '\n  '.join(errs))
-    w, h = 1200, 675
-    cw, ch = w - 2 * 72, 330
-    plot = line_chart(spec, cw, ch) if spec['chart'] == 'line' else bar_chart(spec, cw, ch)
+    shape = spec.get('shape', 'wide')
+    w, h = SHAPES[shape]
+    phone = shape == 'phone'
+    k = 1.9 if phone else 1                              # the smallest chart lettering (17px) clears the phone minimum
+    cw, ch = w - 2 * 72, 600 if phone else 330
+    drop = 42 if spec.get('boundary') and not phone else 0     # wide shape: the one-line boundary takes this much room
+    ch -= drop
+    plot = line_chart(spec, cw, ch, k) if spec['chart'] == 'line' else bar_chart(spec, cw, ch, k)
     src = spec['source']
     src_txt = 'Synthetic example data' if spec['kind'] == 'example' else (
         f'{src["title"]}' + (f', v{src["version"]}' if src.get('version') else '') + ' · ' + src['url'].replace('https://', ''))
     stamp = ''
     if spec['kind'] == 'example':
         stamp = (f'<div style="position:absolute;right:72px;top:46px;border:2px solid #b3261e;color:#b3261e;border-radius:6px;'
-                 f'padding:6px 12px;font:700 17px/1 {SANS};letter-spacing:.06em">EXAMPLE · NOT A FINDING</div>')
-    body = f'''
+                 f'padding:6px 12px;font:700 {32 if phone else 17}px/1 {SANS};letter-spacing:.06em">EXAMPLE · NOT A FINDING</div>')
+    # One optional line straight under the title, in body-size ink: what the chart counts and does not (for charts about
+    # coins or amounts, "This counts coins, not people or purchases."). The only text a share image adds to the chart.
+    kind_px, title_px, sub_px, foot_px = (32, 60, 34, 32) if phone else (20, 44, 21, 19)
+    boundary = (f'<div data-fit="boundary line" data-min="{max(MIN_TYPE[shape], sub_px - 2)}" style="margin-top:12px;font:500 {sub_px + 2}px/1.3 {SANS};'
+                f'color:{INK};max-height:{round((sub_px + 2) * (2.7 if phone else 1.4))}px;overflow:hidden">{esc(spec["boundary"])}</div>') if spec.get('boundary') else ''
+    head = f'''<div style="font:600 {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}{';margin-top:' + ('64px' if stamp and phone else '0')}">{html.escape(KINDS[spec['kind']])}</div>
+  <div data-fit="title" data-min="{title_px - (12 if phone else 8)}" style="margin-top:16px;font:600 {title_px}px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:{round(title_px * (1.12 * (3 if phone else 2) + 0.3))}px;overflow:hidden;text-wrap:balance">{esc(spec['title'])}</div>
+  {boundary}
+  <div data-fit="subtitle" data-min="{max(MIN_TYPE[shape], sub_px - 3)}" style="margin-top:10px;font:400 {sub_px}px/1.3 {SANS};color:{INK2};max-height:{round(sub_px * 1.3 * (3 if phone else 2)) + 2}px;overflow:hidden">{esc(spec.get('subtitle', ''))}</div>'''
+    foot = (f'<div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot_px - 2)}" style="font:400 {foot_px}px/1.35 {SANS};color:{INK3};max-height:{round(foot_px * 1.35 * (4 if phone else 3)) + 2}px;overflow:hidden">'
+            f'Source: {html.escape(src_txt)}{("<br>" + html.escape(spec["note"])) if spec.get("note") else ""}</div>')
+    if phone:
+        body = f'''
+<div style="position:absolute;left:0;top:0;right:0;height:10px;background:{BTC_BRAND}"></div>
+{stamp}
+<div style="position:absolute;inset:56px 72px 40px;display:flex;flex-direction:column">
+  {head}
+  <svg style="margin-top:36px;flex:none;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
+  <div style="margin-top:auto;border-top:1px solid {LINE};padding-top:18px">{foot}<div style="margin-top:14px">{wordmark(34)}</div></div>
+</div>'''
+    else:
+        body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 {stamp}
 <div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
-  <div style="margin-top:16px;font:600 44px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:100px;overflow:hidden;text-wrap:balance">{html.escape(spec['title'])}</div>
-  <div style="margin-top:10px;font:400 21px/1.3 {SANS};color:{INK2}">{html.escape(spec.get('subtitle', ''))}</div>
+  {head}
 </div>
-<svg style="position:absolute;left:72px;top:250px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
+<svg style="position:absolute;left:72px;top:{250 + drop}px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src_txt)}{('<br>' + html.escape(spec['note'])) if spec.get('note') else ''}</div>
+  {foot}
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
-    return shell(w, h, body), (w, h), spec['alt']
+    return shell(w, h, body, MIN_TYPE[shape]), (w, h), spec['alt']
 
 # ---------- data discovery card ----------
 
 def discovery_card(spec):
-    """One surprising number, one plain sentence, the caveat, the source (PLAYBOOK.md 7a "discovery"). 1200x675."""
-    for k in ('number', 'sentence', 'caveat', 'title', 'url'):
-        if not spec.get(k):
-            sys.exit(f'discovery card needs {k}')
-    for k in ('number', 'sentence', 'caveat', 'title'):
+    """One surprising number, one plain sentence, the caveat, the source (PLAYBOOK.md 7a "discovery"). The sentence
+    and the caveat shrink to a floor to fit and are never cut: if they do not fit at the floor, render() refuses.
+    spec shape: "wide" (1200x675) or "phone" (1080x1350)."""
+    for f in ('number', 'sentence', 'caveat', 'title', 'url'):
+        if not spec.get(f):
+            sys.exit(f'discovery card needs {f}')
+    for f in ('number', 'sentence', 'caveat', 'title'):
         for pat, why in FORBIDDEN:
-            if re.search(pat, spec[k], re.I):
-                sys.exit(f'{k}: {why}')
-    w, h = 1200, 675
+            if re.search(pat, spec[f], re.I):
+                sys.exit(f'{f}: {why}')
+    shape = spec.get('shape', 'wide')
+    if shape not in SHAPES:
+        sys.exit(f'shape must be one of {", ".join(SHAPES)}')
+    w, h = SHAPES[shape]
+    phone = shape == 'phone'
     src = spec['title'] + (f', v{spec["version"]}' if spec.get('version') else '') + ' · ' + spec['url'].replace('https://', '')
-    size = 150 if len(spec['number']) <= 10 else 112 if len(spec['number']) <= 16 else 88
+    n = len(spec['number'])
+    if phone:
+        size, kind_px, sent, sent_min, cav, foot, mark = (200 if n <= 8 else 150 if n <= 12 else 112 if n <= 16 else 84), 32, 52, 44, 38, 32, 34
+    else:
+        size, kind_px, sent, sent_min, cav, foot, mark = (150 if n <= 10 else 112 if n <= 16 else 88), 20, 34, 26, 26, 19, 24
     body = f'''
-<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
-<div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
-  <div style="margin-top:56px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap">{html.escape(spec['number'])}</div>
-  <div style="margin-top:34px;font:500 34px/1.3 {SANS};color:{INK};max-height:132px;overflow:hidden;text-wrap:balance">{html.escape(spec["sentence"])}</div>
-  <div style="margin-top:18px;font:400 26px/1.35 {SANS};color:{INK2};max-height:72px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
-</div>
-<div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
-  <div style="flex:none">{wordmark(24)}</div>
+<div style="position:absolute;left:0;top:0;right:0;height:{10 if phone else 8}px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;inset:{56 if phone else 48}px 72px {40 if phone else 30}px;display:flex;flex-direction:column">
+  <div style="flex:none;font:600 {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
+  <div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{72 if phone else 48}px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec['number'])}</div>
+  <div data-fit="text" data-min="{sent_min}" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:{44 if phone else 30}px;font-size:{sent}px">
+    <div style="font:500 1em/1.3 {SANS};color:{INK};text-wrap:balance">{esc(spec["sentence"])}</div>
+    <div class="caveat" style="margin-top:{28 if phone else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What this does not show: {esc(spec['caveat'])}</div>
+  </div>
+  <div style="flex:none;margin-top:14px;display:flex;{'flex-direction:column;gap:14px' if phone else 'justify-content:space-between;align-items:flex-end;gap:24px'};border-top:1px solid {LINE};padding-top:14px">
+    <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:400 {foot}px/1.35 {SANS};color:{INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">Source: {html.escape(src)}</div>
+    <div style="flex:none">{wordmark(mark)}</div>
+  </div>
 </div>'''
     alt = (f'Data discovery card from The Economic Node. In large type: {spec["number"]}. {spec["sentence"]} '
            f'What this does not show: {spec["caveat"]} Source: {src}.')[:1000]
-    return shell(w, h, body), (w, h), alt
+    return shell(w, h, body, MIN_TYPE[shape]), (w, h), alt
+
+
+# ---------- a study's own chart (SVG) as a card ----------
+
+def svg_card(svg, strip='', strip_h=0, width=1440, pad=24):
+    """A chart a study publishes as SVG, as a PNG card: the drawing with a small margin, then an optional strip (the
+    wordmark and short link). The margin and overflow:visible keep a label that the drawing sets flush against, or a
+    little past, its own edge inside the picture; anything still past the picture's edge makes render() refuse."""
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    inner = width - 2 * pad
+    h = (round(inner * float(m.group(2)) / float(m.group(1))) if m else 800) + 2 * pad + strip_h
+    doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONT_FACES}html,body{{margin:0;background:#fff;width:{width}px;height:{h}px;overflow:hidden}}'
+           f'.c{{padding:{pad}px}}.c svg{{display:block;width:{inner}px;height:auto;overflow:visible}}</style></head><body>'
+           f'<div id="card" style="width:{width}px;height:{h}px;overflow:hidden"><div class="c">{svg}</div>{strip}</div><script>{FIT_JS}</script></body></html>')
+    return doc, (width, h)
 
 # ---------- rendering ----------
 
@@ -248,6 +355,18 @@ def find_chrome():
     cands += ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', r'C:\Program Files\Google\Chrome\Application\chrome.exe']
     return next((c for c in cands if c and os.path.exists(c)), None)
 
+def problems(chrome, src, size):
+    """What the card page reports about itself once laid out (FIT_JS): text that does not fit, a chart label past the
+    edge, lettering under the shape's minimum. A page that never reports is itself a problem: nothing is assumed fine."""
+    r = subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                        '--virtual-time-budget=3000', f'--window-size={size[0] + 200},{size[1] + 400}', '--dump-dom', 'file://' + src],
+                       capture_output=True, text=True)
+    m = re.search(r'<html[^>]*\bdata-card-problems="([^"]*)"', r.stdout)
+    if 'data-card-checked="1"' not in r.stdout or not m:
+        return ['the card could not be checked for cut-off text (the page did not report)']
+    return [html.unescape(x) for x in m.group(1).split(' | ') if x]
+
+
 def render(doc, size, out):
     if out.endswith('.html'):
         open(out, 'w', encoding='utf-8').write(doc); return
@@ -255,18 +374,27 @@ def render(doc, size, out):
     if not chrome: sys.exit('No Chrome or Chromium found. Install one, set CHROME=/path/to/chrome, or write .html instead.')
     with tempfile.TemporaryDirectory() as d:
         src = os.path.join(d, 'card.html'); open(src, 'w', encoding='utf-8').write(doc)
+        bad = problems(chrome, src, size)
+        if bad:
+            sys.exit(f'Card refused ({os.path.basename(out)}), nothing written:\n  ' + '\n  '.join(bad))
         subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=3000',
                         f'--window-size={size[0]},{size[1]}', f'--screenshot={os.path.abspath(out)}', 'file://' + src],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not os.path.exists(out): sys.exit('Rendering failed: no PNG written.')
 
 def main(a):
+    shape = None
+    if len(a) >= 2 and a[0] == '--shape':
+        shape, a = a[1], a[2:]
+    def load(path):
+        spec = json.load(open(path, encoding='utf-8'))
+        return {**spec, 'shape': shape} if shape else spec
     if len(a) == 2 and a[0] == 'site':
         doc, size, alt = site_card(); out = a[1]
     elif len(a) == 3 and a[0] == 'chart':
-        doc, size, alt = chart_card(json.load(open(a[1], encoding='utf-8'))); out = a[2]
+        doc, size, alt = chart_card(load(a[1])); out = a[2]
     elif len(a) == 3 and a[0] == 'discovery':
-        doc, size, alt = discovery_card(json.load(open(a[1], encoding='utf-8'))); out = a[2]
+        doc, size, alt = discovery_card(load(a[1])); out = a[2]
     else:
         sys.exit(__doc__)
     render(doc, size, out)
