@@ -1,68 +1,82 @@
 # Translation review: /hi/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `04ccb1294a1959ee6e732e0dec2ccc691c75c679dcde44183842d2de3b06b641`; 40327 tokens in, 10484 out; about $0.09.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `5e3f9207c23f54af0c668134b5386dff06c692cfa59713d9f0fed8b6acb87aaf`; 40518 tokens in, 9761 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The title and several chart descriptions need to distinguish spending frequency from movement speed, and the methods explanation must distinguish summing bitcoin amounts from counting coins. The remaining fixes clarify comparisons, result labels and a disclosure about the corrected output.
+Only after the fixes below. The Hindi version needs to preserve the distinction between coin movement and ordinary spending, state the units clearly in reusable chart text, and make clear that December 8 is the cutoff for the 2026 data, not the date those data stopped being held out. The authors should also resolve the ambiguous review attribution in segment 241.
 
 ## Findings
 
-- **F1** (major, segment 1): “तेज़ चलते हैं” can read as a claim about how quickly bitcoin moves once sent, rather than how often large coins are spent.  
-  Proposed fix: बड़े बिटकॉइन कॉइन छोटे कॉइन से ज़्यादा बार खर्च होते हैं, लेकिन यह अंतर घटा है
-- **F2** (major, segment 2): “कितनी बार चलेगा” leaves the event being counted unclear, and “टर्नओवर” on its own can mean business revenue to a Hindi reader. The standalone description should identify the comparison as one of spending rates.  
-  Proposed fix: क्या बिटकॉइन कॉइन के आकार से अंदाज़ा लगाया जा सकता है कि उस आकार के कॉइन कितनी बार खर्च होते हैं? 2014–2025 में बड़े कॉइन छोटे कॉइन से कहीं ज़्यादा बार खर्च हुए, लेकिन खर्च दरों का अंतर लगभग 54 गुना से घटकर 2023–25 में 6.5 गुना रह गया।
-- **F3** (major, segment 4): “तेज़ चलते हैं” can be read as movement speed rather than spending frequency.  
-  Proposed fix: बड़े बिटकॉइन कॉइन छोटे कॉइन से ज़्यादा बार खर्च होते हैं, लेकिन यह अंतर घटा है
-- **F4** (major, segment 11): “खर्च दर के लगभग 39 गुने की दर” makes the comparison hard to follow, and “सौ मिलियनवाँ हिस्सा” obscures the definition of the unit used for the smaller coins.  
-  Proposed fix: <b>बड़े कॉइन अधिक बार खर्च होते हैं:</b> 2014–2025 में, रखी गई राशि के हिसाब से, 100 BTC या उससे बड़े कॉइन में रखे बिटकॉइन की खर्च दर 1,000–10,000 sats के कॉइन में रखे बिटकॉइन की दर की लगभग 39 गुनी थी। (एक बिटकॉइन में 100 मिलियन sats होते हैं।)
-- **F5** (major, segment 17): “ऊपर से दिखने वाला नियम” is a literal rendering that can mean a rule visible from above, and “अधिक चलते हैं” leaves the frequency comparison unclear.  
-  Proposed fix: पहली नज़र में दिखने वाला नियम: बड़े कॉइन ज़्यादा बार खर्च होते हैं
-- **F6** (critical, segment 18): “बने कुल कॉइन में से ... खर्च हुए कॉइन घटाकर” reads as subtracting coin counts. The calculation in this passage gives the amount of bitcoin held, which requires summing the bitcoin amounts in the coins created and spent.  
-  Proposed fix: इसलिए पहले ब्लॉक से लेकर हर दिन तक, हर वर्ग में बने कॉइन की कुल बिटकॉइन राशि से खर्च हुए कॉइन की कुल बिटकॉइन राशि घटाकर हम जानते हैं कि उस दिन उस वर्ग में कितना बिटकॉइन रखा था।
-- **F7** (major, segment 24): “हर कॉइन आकार ... खर्च हुआ” makes the size itself what was spent, and “अधिक टर्नओवर” replaces the plain explanation of what darker cells mean with an unexplained term.  
-  Proposed fix: 2014 से 2025 तक और 2026 में 8 दिसंबर तक: हर आकार के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर; गहरे खाने ऊँची दर दिखाते हैं।
-- **F8** (major, segment 25): “टर्नओवर का हीटमैप” and “गहरे खाने अधिक टर्नओवर दिखाते हैं” do not explain the measure to a standalone reader. “बीच के आकार ... फीके पड़ते हैं” also assigns the colour change to the sizes rather than their cells.  
-  Proposed fix: आठ आकार-वर्गों के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर: 2014 से 2025 तक और 2026 में 8 दिसंबर तक। 2026 की दर को पूरे साल की दर के रूप में दिखाया गया है। गहरे खाने ऊँची दर दिखाते हैं। 100 BTC या उससे बड़े कॉइन 12 पूरे सालों में से 8 में सबसे सक्रिय वर्ग थे और कभी तीसरे स्थान से नीचे नहीं गए। 2020 से बीच के आकारों (0.01 से 1 BTC) के खाने हल्के पड़ते हैं, जबकि सबसे छोटे आकारों के खाने थोड़े गहरे होते हैं। 100+ BTC वर्ग की सालाना दर 2022 में अपने सबसे ऊँचे स्तर 106.8 पर पहुँची और 2023 से 12.7 से 19.1 के बीच रही।
-- **F9** (major, segment 37): “टर्नओवर का हीटमैप” and “गहरे खाने अधिक टर्नओवर दिखाते हैं” leave the colour scale unexplained in plain Hindi. “बीच के आकार ... फीके पड़ते हैं” refers to the cells, not the sizes themselves.  
-  Proposed fix: आठ आकार-वर्गों के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर: 2014 से 2025 तक और 2026 में 8 दिसंबर तक। 2026 की दर को पूरे साल की दर के रूप में दिखाया गया है। गहरे खाने ऊँची दर दिखाते हैं। 100 BTC या उससे बड़े कॉइन 12 पूरे सालों में से 8 में सबसे सक्रिय वर्ग थे और कभी तीसरे स्थान से नीचे नहीं गए। 2020 से बीच के आकारों (0.01 से 1 BTC) के खाने हल्के पड़ते हैं, जबकि सबसे छोटे आकारों के खाने थोड़े गहरे होते हैं। 100+ BTC वर्ग की सालाना दर 2022 में अपने सबसे ऊँचे स्तर 106.8 पर पहुँची और 2023 से 12.7 से 19.1 के बीच रही।
-- **F10** (major, segment 49): “उतने ही गुना अधिक खर्च दर” leaves the comparison point unclear. Each darker step represents roughly the same multiplier relative to the preceding shade.  
-  Proposed fix: हर अगला गहरा रंग पिछले रंग की तुलना में खर्च की दर में लगभग एक ही गुणक की बढ़ोतरी दिखाता है।
-- **F11** (major, segment 55): “हर कॉइन आकार ... खर्च हुआ” makes the size itself the thing being spent and obscures what the chart measures.  
-  Proposed fix: तीन अवधियों में हर आकार के बिटकॉइन कॉइन की सालाना खर्च दर, उस आकार के कॉइन में रखी राशि के अनुपात में
-- **F12** (major, segment 56): “प्रति वर्ष टर्नओवर का डॉट प्लॉट” leaves a standalone reader to infer what the dots measure from two untranslated technical terms.  
-  Proposed fix: बिंदुओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की सालाना खर्च दर दिखाता है, उन कॉइन में रखी राशि के अनुपात में। 2023–25 में सभी आकारों के बिंदु पहले से कहीं अधिक पास-पास हैं।
-- **F13** (major, segment 65): “प्रति वर्ष टर्नओवर का डॉट प्लॉट” does not explain what the dots measure to a standalone reader.  
-  Proposed fix: बिंदुओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की सालाना खर्च दर दिखाता है, उन कॉइन में रखी राशि के अनुपात में। 2023–25 में सभी आकारों के बिंदु पहले से कहीं अधिक पास-पास हैं।
-- **F14** (critical, segment 76): The conclusion “आकार का अंतर इस प्रणाली की कोई स्थिर विशेषता नहीं है” says the difference in coin sizes is not fixed. The finding is that the difference in spending rates between sizes is not fixed.  
-  Proposed fix: लेकिन बड़े कॉइन कितनी अधिक बार खर्च हुए, यह समय के साथ बहुत बदला। इसलिए अलग-अलग आकार के कॉइन की खर्च दरों का अंतर इस प्रणाली की कोई स्थिर विशेषता नहीं है।
-- **F15** (major, segment 78): “अकेले सबसे व्यस्त साल” does not clearly distinguish ranking individual years from ranking whole periods. One of the listed years, 2016, is outside the busiest period.  
-  Proposed fix: (सालों को अलग-अलग देखें तो सबसे व्यस्त साल 2022, 2016 और 2021 थे)।
-- **F16** (major, segment 97): “हर कॉइन आकार ... खर्च हुआ” makes the size itself the thing being spent and obscures what the chart measures.  
-  Proposed fix: तीन अवधियों में हर आकार के बिटकॉइन कॉइन की सालाना खर्च दर, उस आकार के कॉइन में रखी राशि के अनुपात में
-- **F17** (major, segment 98): “तीन युगों ... टर्नओवर का स्लोप चार्ट, लॉग पैमाना” is opaque standalone, and “100 BTC या उससे बड़े कॉइन 43.7, 74.4, 16.8” leaves the numbers looking like counts rather than rates.  
-  Proposed fix: रेखाओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की खर्च दर दिखाता है। पैमाने पर बराबर कदम दर को एक ही गुणक से बढ़ाते हैं। रखी गई राशि के अनुपात में, 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर क्रम से 43.7, 74.4 और 16.8 थी; सबसे छोटे कॉइन की दर 0.66, 0.65 और 1.95 थी। 2023-25 में रेखाएँ पास आती हैं। सभी आकारों पर फ़िट की गई रेखा से सबसे बड़े और सबसे छोटे वर्ग की दरों का अनुमानित अनुपात क्रम से 54 गुना, 38 गुना और 6.5 गुना था।
-- **F18** (major, segment 108): “तीन युगों ... टर्नओवर का स्लोप चार्ट, लॉग पैमाना” is opaque standalone, and the bare lists after the coin sizes do not identify the numbers as spending rates.  
-  Proposed fix: रेखाओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की खर्च दर दिखाता है। पैमाने पर बराबर कदम दर को एक ही गुणक से बढ़ाते हैं। रखी गई राशि के अनुपात में, 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर क्रम से 43.7, 74.4 और 16.8 थी; सबसे छोटे कॉइन की दर 0.66, 0.65 और 1.95 थी। 2023-25 में रेखाएँ पास आती हैं। सभी आकारों पर फ़िट की गई रेखा से सबसे बड़े और सबसे छोटे वर्ग की दरों का अनुमानित अनुपात क्रम से 54 गुना, 38 गुना और 6.5 गुना था।
-- **F19** (major, segment 125): “प्रति वर्ष टर्नओवर का लॉलीपॉप चार्ट” does not tell a standalone Hindi reader what the values measure.  
-  Proposed fix: बिंदुओं पर खत्म होती रेखाएँ दिखाती हैं कि 100 BTC या उससे बड़े बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर क्या थी: 2014-19 में 43.7, 2020-22 में 74.4, 2023-25 में 16.8 और 2026 में 8 दिसंबर तक 18.0। इस आख़िरी अवधि का डेटा परीक्षण तक अलग रखा गया था।
-- **F20** (major, segment 128): “प्रति वर्ष टर्नओवर का लॉलीपॉप चार्ट” does not tell a standalone Hindi reader what the values measure.  
-  Proposed fix: बिंदुओं पर खत्म होती रेखाएँ दिखाती हैं कि 100 BTC या उससे बड़े बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर क्या थी: 2014-19 में 43.7, 2020-22 में 74.4, 2023-25 में 16.8 और 2026 में 8 दिसंबर तक 18.0। इस आख़िरी अवधि का डेटा परीक्षण तक अलग रखा गया था।
-- **F21** (critical, segment 144): “यूरो बैंकनोट के मूल्य का लगभग 80%” can be read as a share of an individual note’s value. It is a share of the total value of euro banknotes. “बड़े नोट” should refer to denomination, not physical size.  
-  Proposed fix: 2019 में यूरो बैंकनोटों के कुल मूल्य का लगभग 80% यूरो क्षेत्र के भीतर भुगतान के लिए इस्तेमाल नहीं हुआ, और ऊँचे मूल्यवर्ग के नोट बड़े पैमाने पर बचत के रूप में रखे गए।
-- **F22** (critical, segment 146): “आकार के अंतर” and “अंतर खुद बदला” imply that coin sizes themselves changed. The paragraph is about the changing gap in spending rates between size bands.  
-  Proposed fix: हमने पहले 2014 से 2025 तक अलग-अलग आकार के कॉइन की खर्च दरों का अंतर एक ही आँकड़े में बताया था। अलग-अलग अवधियों को देखने पर पता चला कि खर्च दरों का यह अंतर भी बदला।
-- **F23** (major, segment 153): “नोट जितना बड़ा” can mean the physical dimensions of a banknote rather than its denomination. “बचे हुए बदले (change)” also obscures that change is the remainder returned in a transaction.  
-  Proposed fix: Replace “नोट जितना बड़ा होता है, उसके मूल्य-भंडार के रूप में रखे जाने की संभावना उतनी ही अधिक होती है” with “नोट का मूल्यवर्ग जितना ऊँचा होता है, उसे मूल्य बचाकर रखने के साधन के रूप में इस्तेमाल किए जाने की संभावना उतनी ही अधिक होती है” and “बचे हुए बदले (change)” with “लौटाई गई बची राशि (चेंज)”.
-- **F24** (critical, segment 194): “सख़्ती से बढ़ता हुआ” can be read as a strongly increasing trend, but the English specifies a strict ordering: each next band exceeded the previous one. “शर्तों सहित” also makes the status sound conditional rather than qualified by a limitation.  
-  Proposed fix: <span class="fmeta"><a href="#finding-F3">निष्कर्ष 4</a> · अवलोकन · <b>सीमाओं सहित</b></span><br>हर साल सबसे छोटे वर्ग का टर्नओवर सबसे कम था और सबसे बड़े वर्ग का उससे अधिक था। आकार के क्रम में हर अगले वर्ग का टर्नओवर पिछले वर्ग से अधिक केवल 2016, 2017 और 2019 में था (अन्वेषणात्मक)।
-- **F25** (major, segment 197): “शर्तों सहित” suggests the interpretation applies under specified conditions. “Qualified” marks an interpretation whose strength is limited by the evidence.  
-  Proposed fix: <b>सीमाओं सहित</b>
-- **F26** (major, segment 298): “अधिक संपन्न क्लस्टर किए गए एजेंटों का वेग अधिक है” reads as a claim about the agents’ own speed. The cited result concerns the rate at which their coins moved.  
-  Proposed fix: ने चार अन्य ब्लॉकचेन पर पाया कि डेटा में समूह बनाकर पहचाने गए एजेंटों में, अधिक संपन्न एजेंटों के कॉइन की आवाजाही की दर अधिक थी।
-- **F27** (major, segment 315): “कोई प्रतिस्थापन पुष्टिकारक परिणाम नहीं” is an opaque calque in a disclosure. The separate file corrects the machine-readable record; it does not replace the confirmation result.  
-  Proposed fix: यह एक अलग फ़ाइल है। इसके लिए परीक्षण दोबारा नहीं चलाया गया, और यह पुष्टि वाले परिणाम की जगह नहीं लेती।
+- **F1** (major, segment 1): “ज़्यादा बार खर्च होते हैं” narrows “move faster” to spending. On its own, the headline can be read as a finding about purchases rather than on-chain movement.  
+  Proposed fix: बड़े बिटकॉइन कॉइन की आवाजाही ज़्यादा बार हुई, लेकिन छोटे कॉइन से उनका अंतर घटा है
+- **F2** (major, segment 2): “कॉइन” drops “bitcoin” from the standalone description, and “कितनी बार खर्च होगा” changes the question from how often a coin moves to how often it will be spent.  
+  Proposed fix: क्या किसी बिटकॉइन कॉइन में रखी राशि से अंदाज़ा लगाया जा सकता है कि उसकी आवाजाही कितनी बार होगी? 2014–2025 में बड़े कॉइन की आवाजाही कहीं ज़्यादा बार हुई, लेकिन छोटे कॉइन के मुकाबले उनकी खर्च दर लगभग 54 गुना से घटकर 2023–25 में 6.5 गुना रह गई।
+- **F3** (major, segment 4): “ज़्यादा बार खर्च होते हैं” changes the heading’s on-chain movement into ordinary spending.  
+  Proposed fix: बड़े बिटकॉइन कॉइन की आवाजाही ज़्यादा बार हुई, लेकिन छोटे कॉइन से उनका अंतर घटा है
+- **F4** (major, segment 5): “चेन पर” introduces an unexplained shorthand before the Hindi reader has been told that the observation comes from the blockchain.  
+  Proposed fix: ब्लॉकचेन पर इसका उलटा दिखा है, और वह भी बड़े अंतर से।
+- **F5** (major, segment 12): “एक ही रेखा फ़िट करने पर” replaces the English’s plain description of the comparison with an unexplained statistical loanword in a summary bullet.  
+  Proposed fix: सभी आठ आकार-वर्गों के आँकड़ों के बीच से एक रेखा खींचकर तुलना करने पर
+- **F6** (major, segment 14): “चेन से” leaves readers of the standalone bullet to guess which record cannot identify owners or explain the movement.  
+  Proposed fix: ब्लॉकचेन से यह नहीं पता चलता कि ये कॉइन किसके पास हैं या उनकी आवाजाही क्यों होती है।
+- **F7** (major, segment 17): “ज़्यादा बार खर्च होते हैं” changes “move more” into a claim about spending in the heading.  
+  Proposed fix: पहली नज़र में दिखने वाला नियम: बड़े कॉइन की आवाजाही ज़्यादा बार होती है
+- **F8** (major, segment 24): “साल में खर्च की दर” does not tell the standalone reader that the rate is in multiples of the amount held per year. It could be read as an annual percentage or an amount spent.  
+  Proposed fix: 2014 से 2025 तक और 2026 में 8 दिसंबर तक: हर आकार-वर्ग से सालाना कितने गुना बिटकॉइन खर्च हुआ, उसमें रखे बिटकॉइन की तुलना में; गहरे खाने ऊँची दर दिखाते हैं।
+- **F9** (major, segment 25): The standalone alt text gives “वार्षिकीकृत” without plainly stating that the partial 2026 figures have been converted to yearly rates.  
+  Proposed fix: आठ आकार-वर्गों में रखी राशि की तुलना में सालाना खर्च की दर दिखाने वाला रंगीन खानों का चार्ट। इसमें 2014 से 2025 तक के आँकड़े और 2026 में 8 दिसंबर तक के आँकड़े हैं; 2026 की दर को सालाना दर में बदला गया है।
+- **F10** (major, segment 36): “2026 में 8 दिसंबर तक, परीक्षण तक अलग रखा गया; वार्षिकीकृत” leaves the subject implicit and does not clearly distinguish the data cutoff, the holdout, and conversion to a yearly rate.  
+  Proposed fix: *2026 के आँकड़े 8 दिसंबर तक के हैं। उन्हें परीक्षण तक अलग रखा गया था और दर को सालाना दर में बदला गया है।
+- **F11** (major, segment 37): The standalone alt text gives “वार्षिकीकृत” without plainly stating that the partial 2026 figures have been converted to yearly rates.  
+  Proposed fix: आठ आकार-वर्गों में रखी राशि की तुलना में सालाना खर्च की दर दिखाने वाला रंगीन खानों का चार्ट। इसमें 2014 से 2025 तक के आँकड़े और 2026 में 8 दिसंबर तक के आँकड़े हैं; 2026 की दर को सालाना दर में बदला गया है।
+- **F12** (major, segment 48): “2026 में 8 दिसंबर तक, परीक्षण तक अलग रखा गया; वार्षिकीकृत” leaves the subject implicit and does not clearly distinguish the data cutoff, the holdout, and conversion to a yearly rate.  
+  Proposed fix: *2026 के आँकड़े 8 दिसंबर तक के हैं। उन्हें परीक्षण तक अलग रखा गया था और दर को सालाना दर में बदला गया है।
+- **F13** (major, segment 49): “हर खाना एक कॉइन आकार का एक साल है” does not clearly say that a cell represents one size band’s rate in one year. “पंक्ति … वार्षिकीकृत है” also obscures that the rates, not the row, were converted.  
+  Proposed fix: हर खाना किसी एक साल में एक आकार-वर्ग की खर्च दर दिखाता है। […] 2026 की पंक्ति में 8 दिसंबर तक के आँकड़े हैं, जिनसे सालाना दर निकाली गई है।
+- **F14** (major, segment 55): “साल में खर्च की दर” leaves out that the chart expresses annual spending as a multiple of the amount held.  
+  Proposed fix: तीन अवधियों में, हर आकार-वर्ग से सालाना कितने गुना बिटकॉइन खर्च हुआ, उसमें रखे बिटकॉइन की तुलना में
+- **F15** (major, segment 76): “सबसे छोटे कॉइन … लगभग दो बार हो गए” and “सबसे बड़े … 17 पर आ गए” make the coins, rather than their spending rates, the subject of the numerical changes.  
+  Proposed fix: सबसे छोटे कॉइन (1,000 से 10,000 sats) की खर्च दर साल में एक बार से कम से बढ़कर लगभग दो बार हो गई। सबसे बड़े कॉइन (100 BTC या उससे अधिक) की खर्च दर, जो 2014–19 में साल में 44 बार और 2020–22 में 74 बार थी, घटकर साल में 17 बार रह गई।
+- **F16** (major, segment 78): “कॉइन पर सरल औसत” does not clearly identify an average giving each spent coin equal weight. “आंतरिक अदला-बदली” can also suggest an exchange or swap rather than movement within an operator’s wallets.  
+  Proposed fix: जो कॉइन खर्च हुए, वे औसतन 0.7 दिन पुराने थे। इस औसत में हर खर्च हुए कॉइन को बराबर वज़न दिया गया है, इसलिए इससे पता नहीं चलता कि कितने कॉइन एक दिन के भीतर खर्च हुए। बहुत बड़े कॉइन की यह तेज़ आवाजाही एक्सचेंजों और कस्टोडियनों के वॉलेटों में होने वाली उस आंतरिक आवाजाही जैसी हो सकती है जिसका वर्णन <a href="https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf">Coin Metrics</a> और अन्य ने किया है।
+- **F17** (major, segment 85): “कॉइन पर सरल औसत” does not clearly tell the reader what is averaged or that each coin counts equally.  
+  Proposed fix: दूसरी पंक्ति: खर्च के समय उन कॉइन की औसत उम्र (हर कॉइन को बराबर वज़न देकर)।
+- **F18** (major, segment 90): “कॉइन पर सरल औसत” does not clearly tell the reader what is averaged or that each coin counts equally.  
+  Proposed fix: दूसरी पंक्ति: खर्च के समय उन कॉइन की औसत उम्र (हर कॉइन को बराबर वज़न देकर)।
+- **F19** (major, segment 97): “साल में खर्च की दर” leaves out that the chart expresses annual spending as a multiple of the amount held.  
+  Proposed fix: तीन अवधियों में, हर आकार-वर्ग से सालाना कितने गुना बिटकॉइन खर्च हुआ, उसमें रखे बिटकॉइन की तुलना में
+- **F20** (major, segment 98): “तीन युगों,” “स्लोप चार्ट,” and “लॉग पैमाना” leave the standalone reader with unexplained labels. “युगों” also suggests epochs rather than the three periods being compared.  
+  Proposed fix: बिटकॉइन कॉइन के आकार के अनुसार खर्च: रेखाएँ तीन अवधियों में हर आकार-वर्ग की खर्च दर की तुलना करती हैं, उसमें रखी राशि के अनुपात में। पैमाने पर बराबर दूरी दर में बराबर गुणक का बदलाव दिखाती है।
+- **F21** (major, segment 108): “तीन युगों,” “स्लोप चार्ट,” and “लॉग पैमाना” leave the standalone reader with unexplained labels. “युगों” also suggests epochs rather than the three periods being compared.  
+  Proposed fix: बिटकॉइन कॉइन के आकार के अनुसार खर्च: रेखाएँ तीन अवधियों में हर आकार-वर्ग की खर्च दर की तुलना करती हैं, उसमें रखी राशि के अनुपात में। पैमाने पर बराबर दूरी दर में बराबर गुणक का बदलाव दिखाती है।
+- **F22** (major, segment 125): “लॉलीपॉप चार्ट” is an unexplained chart label in standalone alt text. It does not tell a Hindi reader how the chart displays the rates.  
+  Proposed fix: बिटकॉइन कॉइन के आकार के अनुसार खर्च: इस चार्ट में हर रेखा के सिरे पर एक बिंदु है, जो 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर दिखाता है, उनमें रखी राशि के अनुपात में:
+- **F23** (major, segment 127): “वार्षिकीकृत; परीक्षण से पहले देखा नहीं गया था” leaves implicit what was converted to a yearly rate and what was not examined.  
+  Proposed fix: 2026 के आँकड़े 8 दिसंबर तक के हैं और उनसे सालाना दर निकाली गई है। परीक्षण से पहले इन आँकड़ों को नहीं देखा गया था।
+- **F24** (major, segment 128): “लॉलीपॉप चार्ट” is an unexplained chart label in standalone alt text. It does not tell a Hindi reader how the chart displays the rates.  
+  Proposed fix: बिटकॉइन कॉइन के आकार के अनुसार खर्च: इस चार्ट में हर रेखा के सिरे पर एक बिंदु है, जो 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर दिखाता है, उनमें रखी राशि के अनुपात में:
+- **F25** (major, segment 130): “वार्षिकीकृत; परीक्षण से पहले देखा नहीं गया था” leaves implicit what was converted to a yearly rate and what was not examined.  
+  Proposed fix: 2026 के आँकड़े 8 दिसंबर तक के हैं और उनसे सालाना दर निकाली गई है। परीक्षण से पहले इन आँकड़ों को नहीं देखा गया था।
+- **F26** (major, segment 131): “खोखला बिंदु 2026 में 8 दिसंबर तक है, वार्षिकीकृत” does not clearly say that the dot represents a yearly rate calculated from partial-year data.  
+  Proposed fix: बिना भरा बिंदु 2026 में 8 दिसंबर तक के आँकड़ों से निकाली गई सालाना दर दिखाता है। परीक्षण तय करते समय हमने ये आँकड़े नहीं देखे थे।
+- **F27** (critical, segment 135): “यह कॉइन की गति है” says the measure is the speed of coins. The limitation is that it measures coin movement, not money changing hands between people.  
+  Proposed fix: यह कॉइन की आवाजाही का माप है, अलग-अलग लोगों के बीच पैसे के हाथ बदलने का नहीं।
+- **F28** (critical, segment 161): “10,000 BTC के कॉइन” reads as coins worth exactly 10,000 BTC. The question refers to the threshold group, which includes larger coins.  
+  Proposed fix: तो क्या 10,000 BTC या उससे बड़े कॉइन महत्वहीन थे?
+- **F29** (critical, segment 182): “2026 में 8 दिसंबर तक अलग रखा गया” can say the data were held out until December 8. In English, December 8 is the coverage cutoff of the data held out.  
+  Proposed fix: P009c (अवधियाँ 2014–19, 2020–22, 2023–25; 8 दिसंबर तक के 2026 के आँकड़े परीक्षण के लिए अलग रखे गए थे)
+- **F30** (critical, segment 185): “2026 में 8 दिसंबर तक अलग रखा गया” can make December 8 the end of the holdout instead of the cutoff of the held-out data.  
+  Proposed fix: 1,000 sats या उससे अधिक के आकार-वर्गों पर 2014–2025 के लिए परीक्षण; 8 दिसंबर तक के 2026 के आँकड़े परीक्षण के लिए अलग रखे गए थे
+- **F31** (major, segment 190): “प्रमाण किसी निष्कर्ष को दोहराएँ” can mean restating a conclusion, not replicating a finding. This obscures what later evidence can change its status.  
+  Proposed fix: स्थिति तभी बदलती है जब बाद के साक्ष्य उसी निष्कर्ष की फिर से पुष्टि करें, उसकी लागू होने की शर्तें स्पष्ट करें या उसका खंडन करें; यह रिपोर्ट कभी दोबारा नहीं लिखी जाती।
+- **F32** (major, segment 236): “अन्वेषण से बाहर” can sound as though H4 was outside the research. The qualifier is about the 2026 data not having been used in exploration.  
+  Proposed fix: H4 2026 में 8 दिसंबर तक (वर्णनात्मक; ये आँकड़े अन्वेषण के दौरान नहीं देखे गए थे): b8 टर्नओवर ≤ उसके 2020–22 स्तर का आधा
+- **F33** (major, segment 241): “बाहरी समीक्षा” selects the external-review reading of “outside review.” The English could instead mean the check was outside the scope of the review, which is a different disclosure.  
+  Proposed fix: लेखकों से अर्थ की पुष्टि करें। यदि जाँच बाहरी समीक्षा में हुई थी, लिखें: <b>रन के बाद सीमाओं की जाँच (बाहरी समीक्षा में):</b> यदि जाँच समीक्षा के दायरे से बाहर थी, लिखें: <b>रन के बाद सीमाओं की जाँच (समीक्षा के दायरे से बाहर):</b>
+- **F34** (major, segment 298): “समूह बनाकर पहचाने गए एजेंटों” can imply that the researchers identified real agents. The English describes agents inferred by clustering, not verified identities.  
+  Proposed fix: <a href="https://arxiv.org/abs/2201.13416">Campajola, D'Errico और Tessone</a> ने चार अन्य ब्लॉकचेन पर पाया कि समूहीकरण से अनुमानित इकाइयों में अधिक संपन्न इकाइयों के कॉइन की आवाजाही की दर अधिक थी।
 
 ## Could not verify
 
-- Segment 241: “outside review” could mean an external review, as “बाहरी समीक्षा” assumes, or that the post-run check was outside the scope of review. If the latter is intended, use “समीक्षा के दायरे से बाहर”.
+- Segment 241: the supplied English does not resolve whether “outside review” means an external review or a check outside the scope of review.
