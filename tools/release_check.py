@@ -95,7 +95,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  27. Email digest wording (founder, Dec 14, 2026): the study.json fields the weekly email uses (reader_question,
      finding_sentence, why_it_matters, does_not_show) are plain: no technical term or process wording from the page-top
      list (tools/plain_words.py), no result label, no sentence over 35 words (tools/distribute/digest.py
-     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language.
+     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language. WARN (founder,
+     Dec 20, 2026, simulated email journey) when why_it_matters or does_not_show is more than one sentence or over 25
+     words, or an email field carries a phrase simulated subscribers tripped on (plain_words.EMAIL_TRIP_PHRASES).
  28. DOI (founder decision, Dec 15, 2026: "keep a DOI on every release"): a study that is live (published in
      studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
      distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
@@ -998,6 +1000,8 @@ def main(d):
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
+    dw = digest.study_email_warnings(meta)       # advisory (founder, Dec 20, 2026): one short sentence each, no trip phrases
+    if dw: out('WARN', 'email digest wording: ' + '; '.join(dw[:4]) + (f' (+{len(dw) - 4} more)' if len(dw) > 4 else ''))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     cn, cn_n = chart_note_warnings(page)
