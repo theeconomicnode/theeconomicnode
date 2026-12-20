@@ -4,11 +4,14 @@ their dollar value when the price moves?).
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
-1. Reads data/results.json and data/boot.csv, the output of the frozen analysis code/studyp013.py exactly as the
-   confirmation run wrote it (the held-out half of recurring receiving-script series, blocks 1 to 980,300).
+1. Reads data/results.json, data/boot.csv and data/dist.csv, the output of the frozen analysis code/studyp013.py
+   exactly as the confirmation run wrote it (the held-out half of recurring receiving-script series, blocks 1 to
+   980,300). boot.csv is the run's rounded summary table; it is used only as a consistency check against results.json.
 2. Writes periods.csv (dollar and bitcoin excess by period, base design, 95% intervals), variants.csv (the same for the
-   four pre-stated sensitivities), tests.csv (H1 to H3 with their decisions) and moves.csv (the secondary 2024-26
-   contrasts by move size and direction).
+   four pre-stated sensitivities), tests.csv (H1 to H3 with their decisions), moves.csv (the secondary 2024-26
+   contrasts by move size and direction) and raw.csv (raw observed shares by period, DERIVED here by arithmetic:
+   observed share = the run's placebo mean count per year (dist.csv, summed over the period's years) divided by the
+   period's move pairs, plus the run's excess. Not a frozen output and not a decision quantity; no data were re-read).
 3. Draws dollar.svg (key chart: dollar excess by period against the pre-set smallest meaningful size), bitcoin.svg
    (bitcoin-side excess by period), variants.svg (2024-26 and earlier dollar excess under every way of building the
    chance comparison) and moves.svg (re-sets and dollar tracking after small and very large moves). The page versions
@@ -29,14 +32,14 @@ PLAB = {'2011-15': '2011–15', '2016-20': '2016–20', '2021-23': '2021–23', 
 VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address'), ('month', 'Matched by month'),
             ('finemove', 'Matched by move size and direction'), ('base20', 'Fewer shuffles, earlier seed')]
 
-DOLLAR_T = ('Repeated bitcoin amounts now keep their dollar value about 6 times in 100',
-            'Price swings of 20% or more after which the next amount kept its dollar value, beyond chance, per 100 swings')
+DOLLAR_T = ('About 6 in 100 pairs of bitcoin amounts keep their dollar value beyond luck',
+         'Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give')
 BTC_T = ('Repeated bitcoin amounts stay fixed in bitcoin less often than before',
-         'Price swings of 20% or more after which the next amount kept its bitcoin amount, beyond chance, per 100 swings')
-VAR_T = ('Every way of checking shows the same rise in dollar-keeping bitcoin amounts',
-         'Amounts that kept their dollar value, per 100 price swings of 20% or more, five versions of the chance comparison')
-MOVE_T = ('Bigger bitcoin price swings brought more new amounts, not more dollar-keeping',
-          'Repeated amounts, 2024–26: gap per 100 swings between doubling-or-halving moves and swings of 20–30%')
+         'Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give')
+VAR_T = ('All five pre-set checks show the same rise in dollar-keeping bitcoin amounts',
+         'Amounts that kept their dollar value, more than luck, per 100 pairs with a big price swing, five comparisons')
+MOVE_T = ('Bigger price swings: more bitcoin amounts changed, fewer kept their dollar value',
+         'Repeated amounts, 2024–26, plain counts: gap per 100 pairs between doubling-or-halving moves and swings of 20–30%')
 
 
 def load():
@@ -44,7 +47,25 @@ def load():
     rows = [row for row in csv.reader(l for l in open(os.path.join(DATA, 'boot.csv'), encoding='utf-8') if not l.startswith('#'))]
     hdr = rows[0]
     r['_boot'] = [dict(zip(hdr, row)) for row in rows[1:]]
+    for b in r['_boot']:   # consistency check: the rounded summary table matches the unrounded results
+        v = r['variants'][b['variant']]['periods'][b['period']]
+        assert int(b['n_move']) == v['n_move'] and abs(float(b['excess_dollars']) - v['dollar_excess']) < 0.006, b
+    r['_dist'] = [row for row in csv.DictReader(l for l in open(os.path.join(DATA, 'dist.csv'), encoding='utf-8') if not l.startswith('#'))]
     return r
+
+
+YEARS = {'2011-15': range(2011, 2016), '2016-20': range(2016, 2021), '2021-23': range(2021, 2024), '2024-26': range(2024, 2027)}
+
+
+def raw_rows(r, variant='base'):
+    """[(period, n_move, raw dollar %, placebo dollar %, raw sats %, placebo sats %)]: derived, see the docstring."""
+    out = []
+    for p in PERIODS:
+        v = r['variants'][variant]['periods'][p]; n = v['n_move']
+        rows = [d for d in r['_dist'] if d['variant'] == variant and int(d['year']) in YEARS[p]]
+        pd = 100 * sum(float(d['pl_dollars_mean']) for d in rows) / n; ps = 100 * sum(float(d['pl_sats_mean']) for d in rows) / n
+        out.append((p, n, pd + v['dollar_excess'], pd, ps + v['sats_excess'], ps))
+    return out
 
 
 def period_rows(r, variant='base'):
@@ -165,7 +186,7 @@ def variants_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, ba
 
 
 def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
-    """Dot-and-interval rows, linear 0 to 30 points: 2024-26 contrasts between small (20-30%) and very large (100%+) swings."""
+    """Dot-and-interval rows, linear 0 to 30 points: 2024-26 contrasts between small (20-30%) and very large (doubling-or-halving) swings."""
     th = THEMES[theme]; z = lambda v: int(v * scale)
     T = (0 if bare else z(80)) + z(14); RH = z(40); GAP = z(28)
     H = T + GAP * 2 + RH * len(rows) + z(36) + (0 if bare else z(26))
@@ -183,14 +204,14 @@ def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         if lab != group:
             group = lab; yy += GAP
             s.append(f'<text x="16" y="{yy - z(8):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{heads[lab]}</text>')
-        c = th['c2'] if lab.startswith('New') else th['c1']
+        c = th['muted'] if lab.startswith('New') else th['c1']
         cy = yy + RH * 0.5
         s.append(f'<text x="{L - 10}" y="{cy + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12.5)}" fill="{th["ink"]}">When the {dl}</text>')
         s.append(f'<line x1="{x(lo):.1f}" x2="{x(hi):.1f}" y1="{cy:.1f}" y2="{cy:.1f}" stroke="{c}" stroke-width="{max(3, z(5))}" stroke-linecap="round" stroke-opacity="0.45"/>')
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy:.1f}" r="{z(6)}" fill="{c}"/>')
         s.append(f'<text x="{x(hi) + z(8):.1f}" y="{cy + z(4):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{p:.1f}</text>')
         yy += RH
-    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Falls of half or more: only 62 cases. ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Only 62 falls of half or more. ' + SRC, th, z, bare)
 
 
 def tests_rows(r):
@@ -248,6 +269,8 @@ def main(out):
     w('variants.csv', ['variant', 'period', 'dollar_excess_points', 'dollar_lo95', 'dollar_hi95', 'bitcoin_excess_points', 'bitcoin_lo95', 'bitcoin_hi95'],
       [(k, p, f(d), f(dl), f(dh), f(sx), f(sl), f(sh)) for k, _ in VARIANTS for p, ns, nm, d, dl, dh, sx, sl, sh in period_rows(r, k)])
     w('tests.csv', ['test', 'point', 'lo95', 'hi95', 'mde_80pct_5pct', 'outcome'], tests_rows(r))
+    w('raw.csv', ['period', 'n_move_pairs', 'dollar_raw_pct', 'dollar_placebo_pct', 'bitcoin_raw_pct', 'bitcoin_placebo_pct', 'note'],
+      [(p, n, f(a), f(b), f(c), f(d), 'derived: placebo mean (dist.csv) plus excess (results.json)') for p, n, a, b, c, d in raw_rows(r)])
     w('moves.csv', ['measure', 'direction', 'points', 'lo95', 'hi95', 'n_move_20_30', 'n_move_100plus'],
       [(lab, d, f(p), f(lo), f(hi), n0, n1) for lab, d, p, lo, hi, n0, n1 in move_rows(r)])
     open(os.path.join(out, 'dollar.svg'), 'w', encoding='utf-8').write(fit_titles(dollar_svg(*DOLLAR_T, period_rows(r), desc='Columns by period of the dollar-side excess with 95% intervals and a dashed line at 1.')))

@@ -472,11 +472,11 @@
     {
      "version": "1",
      "date": "2026-12-28",
-     "definition": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart), take consecutive pairs of counted outputs whose daily-close BTC/USD price changed by 20% or more between them. Dollar side: the share of such pairs whose USD value stayed within 2%; bitcoin side: the share whose sats amount stayed within 0.5%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move size (the chance level; 100 permutations), in percentage points of move pairs.",
-     "sha256": "c26bf997b9bbe56ffd1b0a5b4fccf6bd415b9771926c73bfbd02a9742246c863",
-     "formula": "share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δprice| ≥ 20%",
-     "denominator": "move pairs of consecutive counted outputs in recurring series with a daily-close price change of 20% or more",
-     "spec_sha256": "e2b7658432f1be0f8b3e0bb7e62c3e1cb4d93d9473a38756995d4608152b8800"
+     "definition": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+     "sha256": "522f48ec9f27ddc3ad171741a1978151678e2ce3a540e88130bb25fd370e2cb2",
+     "formula": "share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
+     "denominator": "move pairs of consecutive counted outputs in recurring series with a daily-close price rise of 20% or more or fall of 16.67% or more",
+     "spec_sha256": "c52b4b9a853b3da6b09176cd2e3305f1fee70e83f6725682baff1ec65ccd93e4"
     }
    ],
    "introduced_by": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
