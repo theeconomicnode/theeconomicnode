@@ -137,6 +137,11 @@ def main():
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
+            if st != 'incomplete':
+                segs = T.extract(doc); trs, _ = T.match(segs, T.load(T.tfile(path, lang)))
+                rf, rw = T.rule_hits(segs, trs, lang)
+                for d in rf[:4]: print('     ' + ('FAIL ' if T.rules().get('enforce') else 'RULE (not enforced yet) ') + d)
+                for d in rw[:3]: print('     warn ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
             if word == 'FAIL': fail = 1
             if word == 'WAIT': soft = 1

@@ -1,5 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
+import re
 import json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
@@ -547,6 +548,34 @@ class TestFlaggedScope(Base):
         self.rec([{'id': f'F{n}', 'severity': 'major', 'segment': n} for n in range(1, 8)])
         self.assertIsNone(self.scope())                                          # 7 of 9 segments: no saving
 
+
+class AuditRules(unittest.TestCase):
+    """Per-language deny lists and sat definitions (translation audit, founder-approved Dec 20, 2026)."""
+    def seg(self, en): return [{'kind': 'text', 'en': en}]
+    def test_rules_file_loads_and_compiles(self):
+        r = T.rules()
+        for lang in T.LANGS:
+            cfg = r[lang]
+            for p in cfg.get('sat_ok', []) + cfg.get('sat_bad', []): re.compile(p)
+            for d in cfg['deny']:
+                re.compile(d['re']); self.assertIn(d['level'], ('fail', 'warn'))
+                if d.get('en_trigger'): re.compile(d['en_trigger'], re.S)
+    def test_fail_and_en_trigger(self):
+        f, w = T.rule_hits(self.seg('Batching.'), ['Agrupación.'], 'es')
+        self.assertTrue(any('lote' in x for x in f))
+        f, w = T.rule_hits(self.seg('Grouping by age.'), ['Agrupación por edad.'], 'es')
+        self.assertEqual(f, [])   # en_trigger: the rule fires only when the English is about batching or consolidation
+    def test_sat_definition(self):
+        en = self.seg('One sat is one hundred-millionth of a bitcoin.')
+        self.assertEqual(T.rule_hits(en, ['Un sat es la cienmillonésima parte de un bitcoin.'], 'es')[0], [])
+        self.assertTrue(T.rule_hits(en, ['Un sat es una milmillonésima parte de un bitcoin.'], 'es')[0])
+    def test_fail_blocks_only_when_enforced(self):
+        saved = T.rules
+        try:
+            for flag, n in ((False, 0), (True, 1)):
+                T.rules = lambda flag=flag: dict(saved(), enforce=flag)
+                self.assertEqual(len(T.rule_errors(self.seg('Batching.'), ['Agrupación.'], 'es')), n)
+        finally: T.rules = saved
 
 if __name__ == '__main__':
     unittest.main()

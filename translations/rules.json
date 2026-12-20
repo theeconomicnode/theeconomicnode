@@ -1,0 +1,1099 @@
+{
+ "_note": "Per-language deny lists from the Dec 20 2026 translation audit (R5, R6). level fail = wrong in every context; warn = reported only. en_trigger: regex applied (re.S) to the English segment; the rule fires only when it matches. sat_ok/sat_bad: how a sat is defined. enforce: false until the existing pages are fixed (E1-E11); then true makes fail hits block publication.",
+ "enforce": false,
+ "es": {
+  "sat_ok": [
+   "(?i)un sat es (la )?cienmillon[eé]sima( parte)?( de un bitcoin)?",
+   "(?i)1\\s*/\\s*100\\s?000\\s?000"
+  ],
+  "sat_bad": [
+   "(?i)mil\\s?millon[eé]sima",
+   "(?i)milmillon[eé]sima",
+   "(?i)diezmillon[eé]sima",
+   "(?i)(una|la) (mil)?millon[eé]sima parte de un bitcoin",
+   "(?i)billon[eé]sima"
+  ],
+  "deny": [
+   {
+    "re": "(?i)\\bagrup",
+    "why": "agrupar/agrupación for batching or consolidation: use lote / pagos por lotes / consolidación (grouping by age is fine)",
+    "level": "fail",
+    "en_trigger": "(?i)batch|consolidat|gathering"
+   },
+   {
+    "re": "(?i)\\b(tú|ti|tu|tus|te|contigo)\\b",
+    "why": "informal register; usted everywhere incl. headings",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bgastos\\b",
+    "why": "plural 'gastos' reads as expenses; say 'monedas gastadas'",
+    "level": "warn",
+    "en_trigger": "(?i)\\bspends?\\b"
+   },
+   {
+    "re": "(?i)\\b(guarda|guardan|guardar|conservó|conservaron)\\b",
+    "why": "keeping/saving sense for coins; use contiene/tiene",
+    "level": "warn",
+    "en_trigger": "(?i)\\bhold"
+   },
+   {
+    "re": "\\b(19|20)\\d\\d\\s?[–—]\\s?\\d{2}\\b",
+    "why": "shortened year range; write 2023-2025",
+    "level": "warn"
+   },
+   {
+    "re": "(?<!=)\"(?=[A-Za-zÁ-ú¿¡])[^\"<>=]{1,60}(?<=[\\w.,?!)])\"(?![^<]*>)",
+    "why": "straight quotes in body; use « »",
+    "level": "warn"
+   },
+   {
+    "re": "[?!]\\.",
+    "why": "full stop after ? or !",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bdatos en cadena\\b|\\bel análisis de cadena\\b",
+    "why": "calque of on-chain; use datos de la cadena / en la cadena",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bcuentas custodiadas\\b",
+    "why": "use cuentas de custodia",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bintervalo\\b",
+    "why": "'range' is rango; intervalo only for confidence interval",
+    "level": "warn",
+    "en_trigger": "(?i)\\brange\\b"
+   }
+  ]
+ },
+ "pt-BR": {
+  "sat_ok": [
+   "cent[ée]sim[ao] milion[ée]sim[ao]",
+   "1/100\\.000\\.000",
+   "0,00000001"
+  ],
+  "sat_bad": [
+   "bilion[ée]sim",
+   "bilh[ãa]o",
+   "mil milion[ée]sim",
+   "\\bum cem milion[ée]simo",
+   "cem milion[ée]simo"
+  ],
+  "deny": [
+   {
+    "re": "(?i)sa[ií]das? n[ãa]o gastas?",
+    "why": "coin must stay 'moeda', not 'saída não gasta'",
+    "level": "warn",
+    "en_trigger": "(?i)\\bcoins?\\b"
+   },
+   {
+    "re": "(?i)estoque total",
+    "why": "bitcoin overall is 'o bitcoin como um todo'",
+    "level": "warn",
+    "en_trigger": "(?i)overall|as a whole"
+   },
+   {
+    "re": "(?i)\\b(detinham|detinha|det[êe]m|detendo)\\b",
+    "why": "coins do not hold; use 'ficam com'/'contém'",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bmoedas? (?:muda|mudam|trocam|troca) de m[ãa]os",
+    "why": "coins do not change hands",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\b(participa[çc][ãa]o|participa[çc][õo]es|parcela)\\b",
+    "why": "share is 'proporção'",
+    "level": "warn",
+    "en_trigger": "(?i)\\bshare\\b"
+   },
+   {
+    "re": "(?i)\\b(exatamente|claramente|comprova|comprovam)\\b",
+    "why": "intensifier absent from English",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*\\b(exactly|clearly|prove[sd]?|proof)\\b)"
+   },
+   {
+    "re": "(?i)\\b(tu|teu|tua|teus|tuas|contigo)\\b",
+    "why": "register: formal 'você' page",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bcustodiais\\b|\\bcustodial\\b",
+    "why": "use 'de custódia'",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)reuni[ãa]o de moedas",
+    "why": "'reunião' reads as meeting; use consolidação / junção",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)O que (isto|isso) n[ãa]o mostra",
+    "why": "fixed section name is 'O que não mostra'",
+    "level": "fail",
+    "en_trigger": "(?i)what it doesn.t show"
+   },
+   {
+    "re": "(?i)n[ãa]o est[áa] definid[oa]",
+    "why": "'not settled' is 'não está estabelecido'",
+    "level": "warn",
+    "en_trigger": "(?i)settled"
+   },
+   {
+    "re": "(?i)\\bsa[ií]das? destinadas? a carregar",
+    "why": "adds purpose; data-carrier is 'que carrega dados'",
+    "level": "warn",
+    "en_trigger": "(?i)data-carrier"
+   },
+   {
+    "re": "\\?\\.",
+    "why": "double punctuation after a title",
+    "level": "warn"
+   }
+  ]
+ },
+ "zh-Hans": {
+  "sat_ok": [
+   "一亿分之一",
+   "1 ?亿分之 ?一",
+   "1\\s?/\\s?100,?000,?000",
+   "0\\.000[ ,]?000[ ,]?01"
+  ],
+  "sat_bad": [
+   "十亿分之",
+   "百万分之",
+   "千万分之",
+   "百亿分之",
+   "千亿分之",
+   "万万分之",
+   "一千万分之",
+   "一百万分之"
+  ],
+  "deny": [
+   {
+    "re": "(?:就|可)?能解释",
+    "why": "'would explain' must stay modelled: 会解释 / 按估算会解释, never 能",
+    "level": "fail",
+    "en_trigger": "\\bwould\\b"
+   },
+   {
+    "re": "说不清|说清有多少|无法说清",
+    "why": "'cannot say how much' = 说不出有多少 (说不清 is weaker)",
+    "level": "warn",
+    "en_trigger": "cannot say|can.t say|can.t tell"
+   },
+   {
+    "re": "确凿的证实|证实",
+    "why": "'not firmly established' = 并不稳固; 证实 reads near the result label 已确认",
+    "level": "warn",
+    "en_trigger": "established|confirm"
+   },
+   {
+    "re": "币(?!龄)[，,]?[^。；，]{0,10}?持有(?!时间|者|了多久)",
+    "why": "持有 takes owners or wallets only; for coins use 占 / 包含",
+    "level": "warn"
+   },
+   {
+    "re": "归集|币的汇集",
+    "why": "exchange back-office jargon; use 把多枚币合并到一起",
+    "level": "warn",
+    "en_trigger": "gathering|gather"
+   },
+   {
+    "re": "换手",
+    "why": "stock-market turnover word; use 易手",
+    "level": "warn",
+    "en_trigger": "changing hands|changes hands"
+   },
+   {
+    "re": "被?(?:消费|使用)了?[^。]{0,8}币|币[^。]{0,8}被?(?:消费|使用)",
+    "why": "spend = 花费; never 消费/使用",
+    "level": "warn",
+    "en_trigger": "\\bspen[dt]"
+   },
+   {
+    "re": "老龄化|人口老龄|开销",
+    "why": "people/money words for coins; use 币龄 / 花费",
+    "level": "warn",
+    "en_trigger": "\\bcoin|\\bspen[dt]|\\bage"
+   },
+   {
+    "re": "尚无定论",
+    "why": "无定论 is reserved as a result label; prose = 尚未弄清 / 还没有确定",
+    "level": "warn",
+    "en_trigger": "unresolved|settled"
+   },
+   {
+    "re": "它没有显示的[：:]|本研究未说明的内容",
+    "why": "fixed section name: 本研究未显示的",
+    "level": "fail",
+    "en_trigger": "[Dd]oesn.t show"
+   },
+   {
+    "re": "30 ?秒了解",
+    "why": "fixed section name: 30 秒读懂",
+    "level": "fail",
+    "en_trigger": "In 30 seconds"
+   },
+   {
+    "re": "最有力的反驳",
+    "why": "fixed section name: 最有力的反方论点",
+    "level": "fail",
+    "en_trigger": "strongest counterargument"
+   },
+   {
+    "re": "(?<=[一-鿿])\"|\"(?=[一-鿿])",
+    "why": "straight ASCII quotes beside Chinese; use “ ”",
+    "level": "fail"
+   },
+   {
+    "re": "整体存量",
+    "why": "'bitcoin overall' = 比特币整体 (存量 reads as a stock of coins)",
+    "level": "warn",
+    "en_trigger": "bitcoin overall|bitcoin as a whole"
+   },
+   {
+    "re": "\\d{4}[–-]\\d{2}(?!\\d)\\s?年",
+    "why": "year range abbreviated like English; write both years",
+    "level": "warn"
+   },
+   {
+    "re": "(?<!闪电网络（)Lightning",
+    "why": "first use: 闪电网络（Lightning）",
+    "level": "warn",
+    "en_trigger": "Lightning"
+   },
+   {
+    "re": "(?<!创币（)(?<!（)coinbase(?!）)",
+    "why": "coinbase read as the exchange; gloss at first use",
+    "level": "warn",
+    "en_trigger": "coinbase"
+   }
+  ]
+ },
+ "ja": {
+  "sat_ok": [
+   "1\\s*億分の\\s*1",
+   "一億分の一",
+   "1/100,?000,?000",
+   "0\\.00000001\\s*(?:BTC|ビットコイン)"
+  ],
+  "sat_bad": [
+   "(?<![\\d一１])(?:[2-9２-９二三四五六七八九十百千]\\d*|\\d{2,})億分の",
+   "(?:十億|千万|一千万|1千万|百万|100万|1,?000万|10,?000,?000|1,?000,?000)分の",
+   "兆分の",
+   "万分の"
+  ],
+  "deny": [
+   {
+    "re": "支出|消費",
+    "why": "expenditure/consumption: 'spent' coins = 使われる (moved, not necessarily paid)",
+    "level": "fail",
+    "en_trigger": "(?is)^(?!.*\\b(budget|household|consum)).*\\bspen[dt]"
+   },
+   {
+    "re": "小口",
+    "why": "retail/small-lot finance word; use 少額のコイン",
+    "level": "fail",
+    "en_trigger": "(?is)^(?!.*retail)"
+   },
+   {
+    "re": "小さなコイン",
+    "why": "small coins has one form: 少額のコイン",
+    "level": "fail",
+    "en_trigger": "(?i)small coins?"
+   },
+   {
+    "re": "高齢化",
+    "why": "said of people; older coins = コインが古くなった",
+    "level": "fail",
+    "en_trigger": "(?is)^(?!.*(population|elderly|retire|demograph))"
+   },
+   {
+    "re": "盲検",
+    "why": "clinical-trial word; say the bar was set after seeing rough estimates",
+    "level": "fail",
+    "en_trigger": "(?is)^(?!.*(double|clinical|placebo|trial))"
+   },
+   {
+    "re": "取引(?!所)",
+    "why": "transaction = トランザクション; 取引 reads as a trade/deal",
+    "level": "fail",
+    "en_trigger": "(?is)^(?!.*\\b(trade|trades|trading|deal|deals)\\b)"
+   },
+   {
+    "re": "おつり|つり銭|釣銭",
+    "why": "change = お釣り (one spelling)",
+    "level": "fail"
+   },
+   {
+    "re": "検証に通",
+    "why": "not idiomatic; テストに合格",
+    "level": "fail",
+    "en_trigger": "(?i)test|pass"
+   },
+   {
+    "re": "\\d\\s+(?:年|枚|回|秒|個)",
+    "why": "no space between a digit and a Japanese counter",
+    "level": "fail"
+   },
+   {
+    "re": "\\d[–-]\\d{2,4}\\s*年",
+    "why": "year ranges are written 2023〜25年",
+    "level": "fail"
+   },
+   {
+    "re": "(?<![=\\w])\"(?=[^\"<>]*[ぁ-んァ-ヶ一-龥])[^\"<>]*\"",
+    "why": "ASCII straight quotes; use 「」",
+    "level": "warn"
+   },
+   {
+    "re": "\\b(?:sats?|BTC)\\s+(?=[ぁ-んァ-ヶ一-龥])",
+    "why": "no space between a Latin unit and following kana/kanji (1,000 sats以上)",
+    "level": "warn"
+   },
+   {
+    "re": "(?:ます|です|ません|ました|でした)：\\s*(?:</[a-z]+>\\s*)*$",
+    "why": "no colon after a complete です・ます sentence",
+    "level": "warn"
+   },
+   {
+    "re": "(?:である|であった|だった|ではない|ではなかった)。",
+    "why": "register slip: use です・ます",
+    "level": "warn"
+   },
+   {
+    "re": "貯蓄|ガチホ|貯め込|溜め込|コイン[がは][^。、]{0,8}(?:保有|貯め)(?:して|し(?:ます|ている)|する)",
+    "why": "saving/holding verbs make coins into people",
+    "level": "warn"
+   },
+   {
+    "re": "持ち主が(?:替|変|代)わ|手に渡",
+    "why": "changes-hands wording: coins are moved, not owned-by-someone",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*(owner|ownership))"
+   },
+   {
+    "re": "ビットコイン(?:の)?(?:コイン(?!ベース)|硬貨)",
+    "why": "'Bitcoin coins' wording; use コイン (bitcoin overall = ビットコイン全体)",
+    "level": "warn"
+   },
+   {
+    "re": "価値",
+    "why": "reads as price; amounts of bitcoin = 量",
+    "level": "warn",
+    "en_trigger": "(?i)bitcoin|btc|coins?"
+   },
+   {
+    "re": "カストディアル",
+    "why": "one form: 預かり型（カストディ）",
+    "level": "warn"
+   },
+   {
+    "re": "どんどん|まとめ直し|結果の種類も持",
+    "why": "colloquial/calque (ますます; 統合; 結果の区分も付かず)",
+    "level": "warn"
+   }
+  ]
+ },
+ "ko": {
+  "sat_ok": [
+   "1억분의\\s*1",
+   "일억분의\\s*일",
+   "100,000,000분의\\s*1"
+  ],
+  "sat_bad": [
+   "십억분의",
+   "10억분의",
+   "천만분의",
+   "1,?000만분의",
+   "백만분의",
+   "100만분의",
+   "조분의",
+   "일억분의\\s*(이|삼|십)\\b"
+  ],
+  "deny": [
+   {
+    "re": "(연구|노트|결과|지표|데이터|수수료)은(?=[\\s,.])",
+    "why": "wrong particle after vowel-final noun (연구은); use 는/가/를/와",
+    "level": "warn"
+   },
+   {
+    "re": "(연구|노트|결과|지표|데이터|수수료)을(?=[\\s,.])",
+    "why": "wrong particle 을 after vowel-final noun; use 를",
+    "level": "warn"
+   },
+   {
+    "re": "그\\s*연구은",
+    "why": "wrong particle: 그 연구는",
+    "level": "fail"
+   },
+   {
+    "re": "\\?의",
+    "why": "question title run into sentence (?의); use 「title」[ko]의",
+    "level": "fail"
+   },
+   {
+    "re": "니다:(\\s|<|$)",
+    "why": "English run-in colon after a complete -니다 sentence",
+    "level": "warn"
+   },
+   {
+    "re": "\\d[–—]\\d{2}\\s*년|\\d{4}[–—]\\d{2,4}",
+    "why": "en dash range; use ~",
+    "level": "warn"
+   },
+   {
+    "re": "잔돈",
+    "why": "change = 거스름돈 only",
+    "level": "fail",
+    "en_trigger": "\\bchange\\b"
+   },
+   {
+    "re": "전체 물량|물량",
+    "why": "trading word; use 비트코인 전체 / 양",
+    "level": "fail"
+   },
+   {
+    "re": "코인 모으기",
+    "why": "reads as saving; use 통합",
+    "level": "fail"
+   },
+   {
+    "re": "아슬아슬",
+    "why": "too dramatic; use 근소한",
+    "level": "warn",
+    "en_trigger": "narrow|close"
+   },
+   {
+    "re": "입증|검증을 통과",
+    "why": "proof wording; use 확립 / 시험을 통과",
+    "level": "warn",
+    "en_trigger": "established|passed|test"
+   },
+   {
+    "re": "거래(?!소)",
+    "why": "transaction = 트랜잭션 (거래 allowed only in 거래소)",
+    "level": "fail",
+    "en_trigger": "transaction"
+   },
+   {
+    "re": "(코인|코인들)[이은가는]?\\s*(을\\s*)?보유(한다|합니다|하고|했)",
+    "why": "coins as holders",
+    "level": "warn"
+   },
+   {
+    "re": "사 년|이 년|삼 개월|삼분의|일억분의 일",
+    "why": "Sino-Korean spelled-out numbers; use digits",
+    "level": "warn"
+   },
+   {
+    "re": "점선",
+    "why": "chart line is dashed: 파선",
+    "level": "warn",
+    "en_trigger": "dashed"
+   },
+   {
+    "re": "거의",
+    "why": "'about' must be 약/대략, not 거의",
+    "level": "warn",
+    "en_trigger": "\\babout\\b"
+   },
+   {
+    "re": "[A-Za-z]\\)?는?\\s*통한 지불|Lightning을",
+    "why": "Lightning needs 라이트닝(Lightning)",
+    "level": "warn",
+    "en_trigger": "Lightning"
+   }
+  ]
+ },
+ "tr": {
+  "sat_ok": [
+   "bir sat,? (bir )?bitcoin'in yüz milyonda biri",
+   "bitcoin'in yüz milyonda biri",
+   "1/100\\.000\\.000",
+   "0,00000001 (BTC|bitcoin)",
+   "100\\.000\\.000 sat(\\b|')"
+  ],
+  "sat_bad": [
+   "(?<!yüz )milyonda bir",
+   "milyarda bir",
+   "milyarıncı",
+   "yüz milyar",
+   "bin milyonda",
+   "yüz bin(de)? bir",
+   "on milyonda bir",
+   "\\bbinde bir"
+  ],
+  "deny": [
+   {
+    "re": "(?<![\\w/-])coin(?!base|s\\b)[a-zçğıöşü]+",
+    "why": "coin takes an apostrophe before every suffix: coin'ler, coin'lerin",
+    "level": "fail"
+   },
+   {
+    "re": "el değiştir",
+    "why": "coins move (hareket etmek); el değiştirmek only where English says changes hands",
+    "level": "warn",
+    "en_trigger": "^(?!.*chang\\w* hands)"
+   },
+   {
+    "re": "(?i)[Yy]alnızca (daha )?(yaşlı|eski) coin",
+    "why": "'only older coins' reads as exclusive cause; use coin'lerin yaşlanması tek başına",
+    "level": "fail"
+   },
+   {
+    "re": "kanıtlan(mış|ma|dı)",
+    "why": "proof word where English says established/not proven",
+    "level": "fail",
+    "en_trigger": "^(?!.*(prov|proof))"
+   },
+   {
+    "re": "çözül(medi|emedi)",
+    "why": "not settled in prose = netleşmedi, not solved (çözülmedi)",
+    "level": "warn",
+    "en_trigger": "(?i)unresolved|not settled|isn.t settled|not been settled"
+   },
+   {
+    "re": "\\btut(an|ulan|uyordu|uyor)\\b",
+    "why": "bare tutmak for coins holding a share; use bulunmak / barındırmak",
+    "level": "warn",
+    "en_trigger": "(?i)\\bheld\\b|\\bholds?\\b|\\bholding\\b"
+   },
+   {
+    "re": "Neyi göstermiyor|Neyi söyleyemiyoruz|Bu sizin için ne anlama geliyor",
+    "why": "old own-page names read as questions; use Göstermedikleri / Söyleyemediklerimiz / Bunun sizin için anlamı",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)coin'ler, insanlar değil",
+    "why": "reads as the claim 'coins are not people'; use İnsanlar değil, coin'ler",
+    "level": "fail"
+   },
+   {
+    "re": "Dar bir geçiş",
+    "why": "geçiş = passage; use Dar bir farkla geçilen",
+    "level": "fail"
+   },
+   {
+    "re": "[Hh]alihazırda",
+    "why": "spelling: hâlihazırda",
+    "level": "fail"
+   },
+   {
+    "re": "işlemin artığ",
+    "why": "change = kalan (para üstü), not artık",
+    "level": "warn"
+   },
+   {
+    "re": "para çekme\\w* işlem|toplu işlenme|para çekmeleri işleyen",
+    "why": "işlem = on-chain transaction only; withdrawal = para çekme, batching = toplu hâle getirme",
+    "level": "fail"
+   }
+  ]
+ },
+ "vi": {
+  "sat_ok": [
+   "1/100\\.000\\.000",
+   "một phần trăm triệu",
+   "một phần trong một trăm triệu",
+   "một phần 100\\.000\\.000"
+  ],
+  "sat_bad": [
+   "phần tỷ",
+   "phần tỉ",
+   "nghìn triệu",
+   "ngàn triệu",
+   "phần mười triệu",
+   "phần triệu của",
+   "một phần tỷ"
+  ],
+  "deny": [
+   {
+    "re": "tiền thối",
+    "why": "change is tiền thừa",
+    "level": "fail"
+   },
+   {
+    "re": "(?:toàn bộ|tổng) lượng coin\\b",
+    "why": "coin means a piece; bitcoin overall / amount is bitcoin",
+    "level": "fail"
+   },
+   {
+    "re": "nắm giữ (?:khoảng )?\\d+(?:,\\d+)?\\s?%",
+    "why": "nắm giữ is a people verb; coins 'chiếm' a share",
+    "level": "fail"
+   },
+   {
+    "re": "từ tuổi không\\b",
+    "why": "not idiomatic; tuổi 0",
+    "level": "fail"
+   },
+   {
+    "re": "chưa được xác lập chắc chắn",
+    "why": "'not firmly established' is không được xác lập chắc chắn",
+    "level": "fail",
+    "en_trigger": "not firmly established"
+   },
+   {
+    "re": "(?:^|>)\\s*Trong 30 giây\\s*(?:<|$)",
+    "why": "heading is Tóm tắt trong 30 giây",
+    "level": "warn",
+    "en_trigger": "In 30 seconds"
+   },
+   {
+    "re": "\\bxanh\\b(?! (?:lam|lục|dương|lá))",
+    "why": "bare 'xanh' ambiguous blue/green",
+    "level": "warn",
+    "en_trigger": "blue|green"
+   },
+   {
+    "re": "bài kiểm tra",
+    "why": "school test; use phép kiểm tra",
+    "level": "warn",
+    "en_trigger": "\\btest\\b"
+   },
+   {
+    "re": "lẫn lộn",
+    "why": "means muddled, not mixed",
+    "level": "warn",
+    "en_trigger": "mixed"
+   },
+   {
+    "re": "con người",
+    "why": "abstract humankind; use người unless slogan",
+    "level": "warn",
+    "en_trigger": "people"
+   },
+   {
+    "re": "sơ bộ",
+    "why": "'rough' is thô",
+    "level": "warn",
+    "en_trigger": "rough"
+   },
+   {
+    "re": "đổi chủ",
+    "why": "ownership change; only where English says changes hands",
+    "level": "warn",
+    "en_trigger": "^(?!.*hands)"
+   },
+   {
+    "re": "\\b(?:rất|hoàn toàn|chắc chắn|đã chứng minh)\\b",
+    "why": "intensifier not in English",
+    "level": "warn",
+    "en_trigger": "^(?!.*\\b(?:very|completely|entirely|fully|certain|certainly|definitely|firmly|proved?|proven|established)\\b)"
+   }
+  ]
+ },
+ "hi": {
+  "sat_ok": [
+   "100 मिलियनवाँ",
+   "1/100,000,000",
+   "100,000,000 sats",
+   "100,000,000 सैट"
+  ],
+  "sat_bad": [
+   "सौ-?करोड़",
+   "सौ मिलियन",
+   "अरबवाँ",
+   "करोड़वाँ",
+   "हज़ार-?मिलियन",
+   "लाख",
+   "करोड़",
+   "\\b1 ?बिलियनवाँ",
+   "बिलियनवाँ"
+  ],
+  "deny": [
+   {
+    "re": "लाख|करोड़",
+    "why": "lakh/crore banned for counts; use digits (+ मिलियन/बिलियन)",
+    "level": "fail"
+   },
+   {
+    "re": "अरब|खरब",
+    "why": "Indian number words banned; use digits",
+    "level": "warn"
+   },
+   {
+    "re": "कम से कम",
+    "why": "means 'at least'; 'less and less' = लगातार कम",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*(at least|least|to under|or more|minimum)).*(less and less|ever|decreas|fewer)|^(?!.*(at least|least|to under|or more|minimum))"
+   },
+   {
+    "re": "(?<!बिट)कॉइन(?!बेस)",
+    "why": "coin = सिक्का, not कॉइन (title/body must match)",
+    "level": "warn"
+   },
+   {
+    "re": "भंडार",
+    "why": "reads as hoard/store; use कुल मिलाकर बिटकॉइन",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*\\b(reserve|hoard|stockpile|storage)\\b)"
+   },
+   {
+    "re": "जमा",
+    "why": "deposit/save up; use मिलाकर एक करना (consolidation)",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*\\b(deposit|saving|savings|hoard)\\b)"
+   },
+   {
+    "re": "हाथ\\s*बदल",
+    "why": "changes hands brings in people; use चलना",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*\\b(changes|changing|change) hands\\b)"
+   },
+   {
+    "re": "हलचल",
+    "why": "commotion; use स्थानांतरण / चलना for coin moves",
+    "level": "warn"
+   },
+   {
+    "re": "स्थानांतरित",
+    "why": "move = चलना; noun स्थानांतरण (no verb form)",
+    "level": "warn"
+   },
+   {
+    "re": "(?:एँगे|ेंगे|एगा|एगी|ेगा|ेगी|ेंगी|एँगी)",
+    "why": "English 'would' must be conditional -ता/-ते/-ती, not future",
+    "level": "warn",
+    "en_trigger": "(?i)\\bwould\\b"
+   },
+   {
+    "re": "सुस्ती",
+    "why": "laziness; slowdown = धीमापन",
+    "level": "warn"
+   },
+   {
+    "re": "अंध[ाीे]",
+    "why": "blind test = ब्लाइंड परीक्षण (with gloss)",
+    "level": "warn"
+   },
+   {
+    "re": "टूटी हुई\\s*(?:नीली\\s*)?रेखा",
+    "why": "dashed line = डैश वाली रेखा",
+    "level": "fail"
+   },
+   {
+    "re": "सालों के पार",
+    "why": "calque; use अलग-अलग सालों के बीच",
+    "level": "fail"
+   },
+   {
+    "re": "पक्की तरह",
+    "why": "use पक्के तौर पर",
+    "level": "fail"
+   },
+   {
+    "re": "विरासत में",
+    "why": "calque of 'inherits'; use बना रहता है",
+    "level": "warn",
+    "en_trigger": "(?i)inherit"
+   },
+   {
+    "re": "वॉलेट\\s+के\\s+बीच",
+    "why": "plural oblique: वॉलेटों के बीच",
+    "level": "fail"
+   },
+   {
+    "re": "मौजूदा",
+    "why": "reads 'current'; existing = पहले से मौजूद",
+    "level": "warn",
+    "en_trigger": "(?i)\\bexisting\\b"
+   },
+   {
+    "re": "राउंड\\s*फ़िगर\\s*वाली",
+    "why": "one form: राउंड राशि",
+    "level": "warn"
+   },
+   {
+    "re": "सिक्के\\s+(?:किसने\\s+)?चलाए",
+    "why": "idiom for circulating currency; use आगे भेजे",
+    "level": "warn"
+   },
+   {
+    "re": "(?:सिक्के|सिक्कों)\\s+(?:को\\s+)?(?:खरीद|बेच)",
+    "why": "coins are not bought/sold in our wording",
+    "level": "warn",
+    "en_trigger": "(?is)^(?!.*\\b(buy|sell|sold|bought)\\b)"
+   }
+  ]
+ },
+ "id": {
+  "sat_ok": [
+   "(?i)\\bsat\\b[^.]{0,40}?(?:seperseratus\\s+juta|1\\s*/\\s*100\\.000\\.000|0,00000001)\\s+(?:dari\\s+(?:satu\\s+)?)?(?:bitcoin|BTC)",
+   "(?i)seperseratus\\s+juta\\s+(?:dari\\s+)?(?:satu\\s+)?(?:bitcoin|BTC)"
+  ],
+  "sat_bad": [
+   "(?i)seper(?:satu\\s+)?miliar",
+   "(?i)seperseribu\\s+juta",
+   "(?i)seper(?:satu\\s+)?triliun",
+   "(?i)seratus\\s+miliar",
+   "(?i)1\\s*/\\s*(?:1\\.000\\.000\\.000|1\\.000\\.000(?!\\.))",
+   "(?i)seperjuta\\s+(?:dari\\s+)?(?:bitcoin|BTC)",
+   "(?i)seperseribu\\s+(?:dari\\s+)?(?:bitcoin|BTC)"
+  ],
+  "deny": [
+   {
+    "re": "belum terbukti kokoh",
+    "why": "terbukti = proved; use 'belum mapan' for 'not firmly established'",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\b(?:belum |tidak )?(?:terbukti|membuktikan|dibuktikan)\\b",
+    "why": "proof words only where English says prove/proof; a held prediction is 'terpenuhi'",
+    "level": "warn",
+    "en_trigger": "^(?!.*(?i:prov|proof|evidence)).*$"
+   },
+   {
+    "re": "(?i)belum terselesaikan",
+    "why": "'unresolved' = 'belum terjawab' (terselesaikan is for tasks)",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bbelum (?:dapat )?dipastikan\\b|sebagai sebagian besar",
+    "why": "'not settled' = 'belum jelas'; no 'not yet ascertained' or calque",
+    "level": "warn"
+   },
+   {
+    "re": "\\b[Kk]oin(?:\\s+\\w+){0,6}\\s+memegang\\s+(?:sekitar\\s+)?\\d",
+    "why": "memegang is a person verb; a coin 'contains' (memuat), it does not hold",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\b(?:masa|lama|durasi) kepemilikan\\b",
+    "why": "holding period = 'lama dipegang'; kepemilikan = ownership",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bmenyimpan\\s+(?:banyak\\s+)?(?:koin|bitcoin)",
+    "why": "a wallet 'contains' coins (berisi/memuat); menyimpan = save/store",
+    "level": "warn",
+    "en_trigger": "^(?!.*\\bsav(?:e|ing)|stor).*$"
+   },
+   {
+    "re": "(?i)\\bberpindah tangan\\b|\\bpengeluaran\\b",
+    "why": "changes hands / expenditure: money-and-people words, not for coins",
+    "level": "warn",
+    "en_trigger": "^(?!.*(changing hands|changes hands)).*$"
+   },
+   {
+    "re": "(?i)\\bseluruh stok\\b",
+    "why": "'stok' is not 'bitcoin overall'; say 'bitcoin secara keseluruhan'",
+    "level": "warn",
+    "en_trigger": "^(?!.*\\bstock\\b).*$"
+   },
+   {
+    "re": "(?i)\\blebih (?:sedikit|banyak) bitcoin\\b",
+    "why": "absolute amount; a share of value must have bitcoin as subject ('bitcoin secara keseluruhan lebih sedikit dibelanjakan')",
+    "level": "warn",
+    "en_trigger": "^(?!.*(?i:\\b(?:fewer|more|less) bitcoin)).*$"
+   },
+   {
+    "re": "(?i)\\b(?:on|off)-chain\\b",
+    "why": "use 'di rantai' / 'di luar rantai'",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bantar (?:dompet|akun|rekening|kuartal)",
+    "why": "baku: antardompet, antarakun (prefix joined)",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\b(?:hanyalah|benar-benar|sungguh)\\b",
+    "why": "no intensifier unless the English has only/just/really",
+    "level": "warn",
+    "en_trigger": "^(?!.*(?i:\\b(?:only|just|simply|really|actually|truly)\\b)).*$"
+   },
+   {
+    "re": "(?i)\\bmeskipun\\b",
+    "why": "'even if' = 'bahkan jika'",
+    "level": "fail",
+    "en_trigger": "(?i)\\beven if\\b"
+   },
+   {
+    "re": "(?i)\\bdapat\\b",
+    "why": "'could' = 'bisa saja'; 'dapat' is 'can'",
+    "level": "warn",
+    "en_trigger": "(?i)\\bcould\\b"
+   },
+   {
+    "re": "(?i)(?:^|[.>]\\s*)Ia\\s",
+    "why": "'Ia' for a document is stiff; say 'Catatan ini'",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bBantahan terkuat\\b",
+    "why": "own-page name is 'Argumen tandingan terkuat'",
+    "level": "fail"
+   },
+   {
+    "re": "[\"“]Apa yang tidak ditunjukkan[\"”]|>Apa yang tidak ditunjukkan<",
+    "why": "own-page name is 'Yang tidak ditunjukkan'",
+    "level": "fail"
+   },
+   {
+    "re": "(?i)\\bproporsi\\b",
+    "why": "'share' is always 'porsi'",
+    "level": "warn",
+    "en_trigger": "(?i)\\bshare\\b"
+   },
+   {
+    "re": "\\b(?:19|20)\\d\\d[–-]\\d\\d\\b(?!\\d)",
+    "why": "write years in full: 2023–2025",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)\\bdari sebelumnya\\b",
+    "why": "'than ever' = 'daripada kapan pun sebelumnya'",
+    "level": "warn",
+    "en_trigger": "(?i)than ever"
+   },
+   {
+    "re": "(?i)\\bdolar\\b(?! AS)",
+    "why": "say 'dolar AS' at first mention",
+    "level": "warn",
+    "en_trigger": "(?i)\\bdollars?\\b|\\$"
+   }
+  ]
+ },
+ "de": {
+  "sat_ok": [
+   "(?i)hundertmillionstel",
+   "0,00000001\\s*BTC",
+   "1\\s*/\\s*100\\.000\\.000"
+  ],
+  "sat_bad": [
+   "(?i)milliardstel",
+   "(?i)(?<!hundert)millionstel",
+   "(?i)billionstel",
+   "(?i)\\bein(e)?\\s+(zehn|tausend)\\w*stel\\b"
+  ],
+  "deny": [
+   {
+    "re": "(?<![-\\w])Chain(?![-\\w])",
+    "why": "chain = Blockchain on every page; bare 'Chain' is not German",
+    "level": "fail"
+   },
+   {
+    "re": "\\b(eine|einer|die|diese)\\s+Coin(?![-\\w])",
+    "why": "Coin is masculine: der/ein/jeder Coin, Plural die Coins",
+    "level": "fail"
+   },
+   {
+    "re": "\\bdes\\s+Coin(?![-\\w])",
+    "why": "genitive of Coin is des Coins",
+    "level": "fail"
+   },
+   {
+    "re": "Bitcoin-Menge",
+    "why": "amount of bitcoin = Bitcoin-Betrag",
+    "level": "fail"
+   },
+   {
+    "re": "\\bHalter\\b",
+    "why": "holder = Besitzer (Halter reads as vehicle holder)",
+    "level": "fail",
+    "en_trigger": "holder"
+   },
+   {
+    "re": "\\bAusgabe[n]?\\b",
+    "why": "spent = verb ausgegeben / das Ausgeben, noun reads as expense",
+    "level": "warn",
+    "en_trigger": "(?i)spen[dt]"
+   },
+   {
+    "re": "\\bCoins\\b[^.;:]{0,40}\\b(hielten|halten|hält|hielt)\\b",
+    "why": "coins never 'halten' bitcoin; use entfallen auf / enthalten",
+    "level": "warn"
+   },
+   {
+    "re": "(?i)den Besitzer (wechsel|gewechselt)|Besitzerwechsel",
+    "why": "'changes hands' is a people/ownership reading for coins",
+    "level": "warn",
+    "en_trigger": "(?s)^(?!.*chang(es|ing) hands)"
+   },
+   {
+    "re": "\\bgewöhnlich\\w*",
+    "why": "'ordinary' = gängig, gewöhnlich can read as vulgar",
+    "level": "warn",
+    "en_trigger": "(?i)ordinary"
+   },
+   {
+    "re": "bestimmte[rnms]?\\s+(Output|Coin|Transaktion)|zur Aufnahme von Daten bestimmt",
+    "why": "adds intent/purpose the English lacks",
+    "level": "warn"
+   },
+   {
+    "re": "Cold Storage",
+    "why": "gloss in German at first use: Offline-Verwahrung (Cold Storage)",
+    "level": "warn"
+   },
+   {
+    "re": "\\bPersonen\\b",
+    "why": "people = Menschen, one word on all pages",
+    "level": "warn",
+    "en_trigger": "(?i)\\bpeople\\b"
+   },
+   {
+    "re": "Hauptzahlen",
+    "why": "headline numbers = Kernzahlen",
+    "level": "warn"
+   },
+   {
+    "re": "niemandes",
+    "why": "archaic calque",
+    "level": "fail"
+   },
+   {
+    "re": "nicht fest etabliert",
+    "why": "not firmly established = nicht gesichert",
+    "level": "fail"
+   },
+   {
+    "re": "als der größte Teil geklärt",
+    "why": "calque; use: ob es der größte Teil ist, ist nicht geklärt",
+    "level": "fail"
+   },
+   {
+    "re": "ohne dass jemand das wählt",
+    "why": "calque; use: ohne dass sich jemand dafür entscheidet",
+    "level": "fail"
+   },
+   {
+    "re": "Was (es|sie) nicht zeigt",
+    "why": "fixed section name is 'Was die Studie nicht zeigt'",
+    "level": "fail"
+   },
+   {
+    "re": "\\bein sat\\b",
+    "why": "singular noun capitalised: ein Sat; plural sats",
+    "level": "fail"
+   },
+   {
+    "re": "\\boffen\\b",
+    "why": "unresolved = ungeklärt",
+    "level": "warn",
+    "en_trigger": "(?i)unresolved"
+   },
+   {
+    "re": "(?s)^(?!.*(würd|wär|hätt|könnt|müsst|dürft|bräucht|sollt)).*$",
+    "why": "'would' must stay Konjunktiv II, never plain fact or future",
+    "level": "warn",
+    "en_trigger": "(?i)\\bwould\\b"
+   },
+   {
+    "re": "(?s)^(?!.*(könnt|kann|können|möglich|vielleicht)).*$",
+    "why": "'could/may' keeps a possibility form",
+    "level": "warn",
+    "en_trigger": "(?i)\\b(could|may)\\b(?! not)"
+   }
+  ]
+ }
+}

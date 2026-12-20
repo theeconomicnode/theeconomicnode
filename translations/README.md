@@ -81,3 +81,6 @@ A reader should never feel they have left their language. `build.py` (`add_lang_
 - **Counts**: GoatCounter events `lang/<dir>/untranslated/<path>` (and `#machine` when used) show which untranslated
   pages readers in each language reach, as a guide to what to translate next.
 - `build.py --check` (`lang_check`) requires `lang.js`, the visit counter and the right `<html lang>` on every site page.
+
+**Audit rules (founder-approved, December 20, 2026).** `translations/GLOSSARY.md` ends with a per-language "Audit rules" section (core terms, hedges, words never used for coins, own-page names, sat sentence, typography, first-use glosses) and the shared rules R3, R9, R10. `translations/rules.json` holds the checkable part: deny-list patterns (`fail` or `warn`, optionally gated by an `en_trigger` regex on the English) and the sat definition per language. `translate.py check` reports every hit. While `"enforce"` is false, `fail` hits are reported as "RULE (not enforced yet)" and do not block publication, because the existing pages still carry the old terms; they are fixed with the study reorder (E1-E11), then `enforce` is set to true. The reviewer brief has a tenth check for the same classes (conditional turned plain, count versus amount, people verbs for coins, result labels, intensifiers, the sat, fixed names).
+

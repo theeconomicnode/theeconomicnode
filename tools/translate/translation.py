@@ -601,6 +601,33 @@ def check_pairs(segs, trs, lang):
                 errs.append(f'[{i}] {kind} must be {lo} to {hi} characters (now {len(html.unescape(tr))})')
     return errs
 
+# ---------- audit rules (founder-approved Dec 20, 2026; translations/rules.json) ----------
+def rules(): return load(os.path.join(TDIR, 'rules.json')) or {}
+
+def rule_hits(segs, trs, lang):
+    """Deny-list and sat-definition hits per segment: (fails, warns), each a list of '[n] ...' strings.
+    A rule with `en_trigger` fires only when that regex (re.S) matches the English segment. `fail` hits block
+    publication once rules.json has "enforce": true (after the existing pages are fixed); until then they are
+    reported like warnings."""
+    cfg = rules().get(lang) or {}
+    fails, warns = [], []
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: continue
+        en = plain(s['en'])
+        for r in cfg.get('deny', []):
+            if r.get('en_trigger') and not re.search(r['en_trigger'], en, re.S): continue
+            m = re.search(r['re'], plain(tr))
+            if m: (fails if r['level'] == 'fail' else warns).append(f'[{i}] rule: {r["why"]} (found "{m.group(0)[:30]}")')
+        # a sat is one hundred-millionth of a bitcoin: a segment that defines it must say so (R5)
+        if re.search(r'(?i)\bsat(oshi)?s?\b[^.]{0,40}\b(hundred.millionth|100,000,000)', en) and cfg.get('sat_ok'):
+            bad = [p for p in cfg.get('sat_bad', []) if re.search(p, tr)]
+            if bad or not any(re.search(p, tr) for p in cfg['sat_ok']):
+                fails.append(f'[{i}] rule: a sat is one hundred-millionth of a bitcoin; the translation does not say that')
+    return fails, warns
+
+def rule_errors(segs, trs, lang):
+    return rule_hits(segs, trs, lang)[0] if rules().get('enforce') else []
+
 def status(path, doc, lang):
     """(state, details). state: missing | incomplete | failing | unreviewed | blocked | ready."""
     t = load(tfile(path, lang))
@@ -608,6 +635,7 @@ def status(path, doc, lang):
     segs = extract(doc); trs, _ = match(segs, t)
     errs = check_pairs(segs, trs, lang)
     if any(x is None for x in trs): return 'incomplete', errs
+    errs += rule_errors(segs, trs, lang)
     if errs: return 'failing', errs
     r = load(rfile(path, lang))
     if not r or r.get('translation_sha256') != tr_hash(t): return 'unreviewed', []
