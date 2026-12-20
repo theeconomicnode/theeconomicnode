@@ -383,11 +383,14 @@ _UK_US = [
     (r'\bprogramme', 'program'), (r'\bcatalogue', 'catalog'), (r'\bjudgement', 'judgment'),
 ]
 _ADDR = re.compile(r'\b(href|src)="([^"]*)"')
+# Until Dec 19, 2026 a study's version line ended "· Last revised <date></span>"; that date is now a kept block of its
+# own (build.py), so the same line without it is the same segment, and its translation loses its last " · " part.
+LASTREV = re.compile(r' · Last revised [A-Z][a-z]+ \d{1,2}, \d{4}(?=</span>$)')
 
 def trivial_key(en):
     """The English text with link and image addresses, spacing and British spellings normalised: two segments with the
     same key say the same thing in the same formatting."""
-    s = _ADDR.sub(r'\1=""', html.unescape(en))
+    s = _ADDR.sub(r'\1=""', html.unescape(LASTREV.sub('', en)))
     s = re.sub(r'\s+', ' ', s).strip()
     for a, b in _UK_US:
         s = re.sub(a, b, s, flags=re.I)
@@ -398,6 +401,10 @@ def carry_tr(old_en, new_en, tr):
     any changed link or image address replaced. None when the change is not trivial or an address cannot be moved."""
     if old_en == new_en: return tr
     if trivial_key(old_en) != trivial_key(new_en): return None
+    if LASTREV.search(old_en) or LASTREV.search(new_en):
+        # only the move of the date out of the line carries over (a changed date is a real change)
+        if LASTREV.search(new_en) or LASTREV.sub('', old_en) != new_en or not tr.endswith('</span>') or ' · ' not in tr: return None
+        return tr[:tr.rfind(' · ')] + '</span>'
     for (a1, v1), (a2, v2) in zip(_ADDR.findall(old_en), _ADDR.findall(new_en)):
         if v1 == v2: continue
         was = f'{a1}="{v1}"'
@@ -438,12 +445,32 @@ def match(segs, t, carried=None):
     unused = [t['segments'][i] for i in range(len(t['segments'] if t else [])) if i not in used]
     return out, unused
 
-def prepare(path, doc, lang):
-    """Creates or refreshes translations/<page>/<lang>.json from the English page: keeps every existing translation
-    whose English text is unchanged and adds empty entries for new or changed text. Returns (file, todo count)."""
+def kept_segments(doc):
+    """The segments (kind, English) of a page's kept blocks (<!--tr-keep-->), as they were cut before being kept."""
+    out = []
+    for _, body in KEEP.findall(MARK.sub('', doc)):
+        out += [(s['kind'], s['en']) for s in extract('<main>' + body + '</main>') if s['kind'] in ('text', 'attr')]
+    return out
+
+def moved_to_kept(unused, doc):
+    """True when every translated segment that no longer has an English match is, exactly, a segment of a block that
+    build.py now keeps in English (the revision-log table; founder, Dec 19, 2026): it left the translation, not the page.
+    Each kept segment answers for one removed segment only."""
+    pool = kept_segments(doc)
+    for s in unused:
+        k = (s.get('kind', 'text'), s['en'])
+        if k not in pool: return False
+        pool.remove(k)
+    return True
+
+def prepare(path, doc, lang, full=None):
+    """Creates or refreshes translations/<page>/<lang>.json from the English page (doc, as source_doc gives it; full,
+    the built page with its kept blocks, if any): keeps every existing translation whose English text is unchanged and
+    adds empty entries for new or changed text. Returns (file, todo count)."""
     segs = extract(doc); f = tfile(path, lang); t = load(f)
     carried = []
     trs, unused = match(segs, t, carried)
+    if unused and not moved_to_kept(unused, full or doc): carried = None   # text was removed from the page: review again
     new = {'lang': lang, 'source': path, 'segments': [{'kind': s['kind'], 'en': s['en'], 'tr': tr or ''} for s, tr in zip(segs, trs)]}
     os.makedirs(os.path.dirname(f), exist_ok=True)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(new, ensure_ascii=False, indent=1) + '\n')
@@ -451,19 +478,46 @@ def prepare(path, doc, lang):
     return f, sum(1 for x in trs if x is None)
 
 def carry_review(path, lang, old, new, carried, trs, unused):
-    """When the only English changes since the reviewed text are trivial (carry_tr) and nothing was added or removed,
-    the outside review of the old text is kept for the new one: its hashes move to the new text and the move is
-    recorded under carried_over. Any other change leaves the review on the old text, so the page is reviewed again."""
+    """When the only English changes since the reviewed text are trivial (carry_tr), and any translated text that went
+    away was moved into a block kept in English (moved_to_kept; prepare passes carried=None otherwise), the outside
+    review of the old text is kept for the new one: its hashes move to the new text and the move is recorded under
+    carried_over. Any other change leaves the review on the old text, so the page is reviewed again."""
     r = load(rfile(path, lang))
-    if not (old and r and carried) or None in trs or unused or r.get('translation_sha256') != tr_hash(old): return
-    if len(old['segments']) != len(new['segments']): return
+    if carried is None or not (old and r) or not (carried or unused) or None in trs: return
+    if r.get('translation_sha256') != tr_hash(old): return
+    if len(old['segments']) != len(new['segments']) + len(unused): return
+    why = []
+    if carried: why.append('English changed only in spelling, link addresses or spacing')
+    if unused: why.append(f'{len(unused)} segment(s) now kept in English (revision log, dates)')
     r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
                                              'date': __import__('datetime').date.today().isoformat(),
-                                             'segments': len(carried),
-                                             'reason': 'English changed only in spelling, link addresses or spacing'})
+                                             'segments': len(carried) + len(unused),
+                                             'reason': '; '.join(why)})
     r['translation_sha256'] = tr_hash(new)
     r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+
+def record_delta(path, lang, segments, reason, today=None):
+    """Minimal-diff review (founder, Dec 20, 2026). Claude translated only the changed sentences of an already reviewed
+    page: the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
+    1-based numbers of the changed segments. review.py sends just those segments in the next batch and then stamps
+    `delta_reviewed`; the rest of the page keeps its existing review. Returns False if there is no review to move."""
+    t = load(tfile(path, lang)); r = load(rfile(path, lang))
+    if not (t and r) or not segments: return False
+    r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
+                                             'date': today or __import__('datetime').date.today().isoformat(),
+                                             'segments': len(segments), 'delta': sorted(set(segments)), 'reason': reason})
+    r['translation_sha256'] = tr_hash(t)
+    r['source_sha256'] = sha(json.dumps([x['en'] for x in t['segments']], ensure_ascii=False))
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    return True
+
+def delta_pending(r):
+    """1-based segment numbers waiting for a minimal-diff review, and how many delta reviews this review already had."""
+    ent = (r or {}).get('carried_over') or []
+    todo = sorted({n for e in ent if e.get('delta') and not e.get('delta_reviewed') for n in e['delta']})
+    done = sum(1 for e in ent if e.get('delta_reviewed'))
+    return todo, done
 
 # ---------- mechanical checks ----------
 
@@ -547,6 +601,28 @@ def status(path, doc, lang):
     open_f = [f'{f["id"]} ({f["severity"]}): {f.get("problem", "")[:90]}' for f in r.get('findings', [])
               if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation):\s*\S', resp.get(f['id'], ''))]
     return ('blocked', open_f) if open_f else ('ready', [])
+
+# ---------- editorial stability (founder, Dec 19, 2026) ----------
+# A study or methods note is first translated once its English has settled, not on a fixed wait: it is published, the
+# post-release cold read is done, no substantive change to it is pending, and its reusable text passes the writing
+# standard. `translate.py settle <path>` records that in translations/settled.json; `todo` lists a new page only after.
+# Site pages and the landing pages are not gated, and a page that already has a translation keeps being maintained.
+def settled_file(): return os.path.join(TDIR, 'settled.json')
+
+def settled(path):
+    return ((load(settled_file()) or {}).get('pages') or {}).get(path)
+
+def needs_settling(path):
+    """True for a study or methods note with no translation yet and no settled record."""
+    if path in SITE_PAGES or path in (HOME, '/'): return False
+    if any(os.path.isfile(tfile(path, l)) for l in LANGS): return False
+    return settled(path) is None
+
+def record_settled(path, note, today=None):
+    d = load(settled_file()) or {'note': 'Pages whose English has settled (translations/README.md, "When a page is first translated").', 'pages': {}}
+    d.setdefault('pages', {})[path] = {'date': today or __import__('datetime').date.today().isoformat(), 'cold_read': note}
+    d['pages'] = dict(sorted(d['pages'].items()))
+    with open(settled_file(), 'w', encoding='utf-8') as fh: fh.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 def pages_with_translations():
     """English paths (e.g. /research/<slug>/) that have a translations folder."""

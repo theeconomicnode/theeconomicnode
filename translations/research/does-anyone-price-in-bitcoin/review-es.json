@@ -1,73 +1,127 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "84deba08994b5a8602b7f504c96f225449151a113cdb0b6164a51685e84f78be",
- "source_sha256": "7274b4d9a76b1f28288fe9239ccdefaf37862d7d9233e3aded22c6aa5a05a2ae",
- "round": 2,
+ "translation_sha256": "faa8a7fd50fca96d2b87d208ce4cb2a64bc5bb4e5e5de4c1a524714ab5e5f7ac",
+ "source_sha256": "44951ffe3b0a5a8eeecc899ff70501876a6a319b452f748c310f033cc52ca4d7",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 150025,
- "tokens_in": 39515,
- "tokens_out": 6193,
- "cost_usd": 0.0705,
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 148852,
+ "tokens_in": 38569,
+ "tokens_out": 7067,
+ "cost_usd": 0.0739,
  "usage": {
-  "prompt_tokens": 39515,
-  "completion_tokens": 6193,
-  "total_tokens": 45708,
+  "prompt_tokens": 38569,
+  "completion_tokens": 7067,
+  "total_tokens": 45636,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7920,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5449,
+   "reasoning_tokens": 5653,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description loses the present-day scope and can be read as saying that predictions were tested separately on each block. The other fixes clarify the headline comparison, the purpose of the checks, the scope of the Lightning limitation, and what it means for an alternative to overturn a result.",
+ "verdict": "Only after the fixes below. The translation needs corrections to the search description, the distinction between recorded amounts and payments, and the wording of several findings and chart descriptions before it can be published as a labelled translation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "«¿Son redondos…?» omits “now,” which distinguishes the present-day question from the historical coverage. «Probadas en cada bloque» can also be read as saying the predictions were tested separately on each block, rather than tested using data from every block.",
-   "fix": "¿Son hoy redondos en dólares o en bitcoin los importes pequeños de bitcoin? Se examinaron todos los bloques desde 2010 para poner a prueba predicciones congeladas antes de abrir los datos."
+   "problem": "The standalone description says only «los importes pequeños», omitting that these are bitcoin amounts. «Usamos todos los bloques desde 2010 y predicciones» also leaves unstated that the block data were used to test those predictions.",
+   "fix": "¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 8,
-   "problem": "«Que según los principales criterios de redondeo en bitcoin» obscures the comparison. The English compares the frequency of round-dollar amounts with the frequency of amounts that are already round at the main bitcoin units; it does not compare procedures for rounding amounts.",
-   "fix": "<b>Los importes pequeños registrados en la red de Bitcoin son hoy redondos en dólares con más frecuencia de la que son múltiplos exactos de las principales unidades de referencia en bitcoin, sobre todo porque los importes redondos en bitcoin se han vuelto mucho menos frecuentes.</b>"
+   "segment": 5,
+   "problem": "«Cada cantidad que sus transacciones han pagado» suggests that every recorded amount is a payment. The English explicitly includes amounts that are not payments. In this context, «un cambio» can also be mistaken for a currency exchange rather than money returned to the sender.",
+   "fix": "El registro público de Bitcoin conserva cada importe que sale de una transacción, ya sea un pago, el vuelto o una transferencia entre billeteras de una misma persona."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 37,
-   "problem": "In «Dos comprobaciones permitirían distinguirlas», the feminine pronoun can point back to «las dos medidas» rather than to the two mechanisms just described: dollar detection and the fixed sat step.",
-   "fix": "Dos comprobaciones permitirían distinguir entre estos dos mecanismos."
+   "severity": "critical",
+   "segment": 11,
+   "problem": "«Se desvanecieron» suggests the amounts vanished. The English says they became less frequent, and the figures show that they persisted.",
+   "fix": "<b>Los importes redondos en bitcoin se volvieron menos frecuentes:</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 62,
-   "problem": "«Aquí solo hay salidas pequeñas» can be read as limiting the entire study to small outputs. “These” limits the point being made here, not the study as a whole, which also reports on large outputs.",
-   "fix": "Estas cifras se refieren únicamente a salidas pequeñas <i>en la cadena</i>."
+   "segment": 12,
+   "problem": "«Dónde están las cantidades pequeñas» reads as a question about where the amounts are located, not as a label for the 2025 comparison. «Contando también los múltiplos de 1000 sats» can also read as adding a separate group rather than applying a broader criterion that already includes multiples of 10 000 sats.",
+   "fix": "<b>Comparación de los importes pequeños en 2025:</b> el 3.9 % eran redondos en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats. Con el criterio más amplio de los múltiplos exactos de 1000 sats, el 5.6 % eran redondos en bitcoin."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 354,
-   "problem": "«Contradicen un resultado» suggests an opposing result. “Overturn” also covers an alternative under which the original result simply no longer holds.",
-   "fix": "incluidas las que debilitan un resultado o hacen que deje de sostenerse, y las que nunca se probaron."
+   "segment": 18,
+   "problem": "In the standalone alt text, «Redondo en dólares se mantiene» reads like an unexplained chart label. It does not clearly identify the percentage as a share of outputs or make that share the subject of the comparison that follows.",
+   "fix": "Gráfico de líneas en escala logarítmica sobre los importes de las salidas pequeñas de Bitcoin. La proporción de salidas con importes que son múltiplos exactos de 1000 sats cae del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats cae del 31 % al 0.9 %. La proporción de salidas con importes redondos en dólares se mantiene entre el 1.7 % y el 5.1 %, sin una tendencia clara. Supera la proporción de múltiplos de 10 000 sats en 2021–22, queda por debajo en 2023–24 y vuelve a superarla en 2025 y 2026."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«La principal medida de bitcoin redondo» can read as a measure of bitcoin itself. The comparison is with the number of amounts that meet the main criterion for being round in bitcoin.",
+   "fix": "La evidencia sugiere que, entre las salidas pequeñas en la cadena, los importes redondos en bitcoin se han vuelto raros y que los importes redondos en dólares ya superan en número a los que cumplen el criterio principal para contar como redondos en bitcoin."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 70,
+   "problem": "«Los dólares se adelantaron antes, en 2020–22» makes the range sound like the date of an overtaking. The English says dollars were already ahead in those years, not that the range dates an earlier crossover.",
+   "fix": "En los días tranquilos, los dólares ya iban por delante en 2020–22, pero en 2023–24 las dos medidas estuvieron demasiado igualadas para determinar cuál iba por delante, así que la regla que fijamos de antemano sitúa el inicio de la ventaja duradera en 2025."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 99,
+   "problem": "The citation gives only «¿En qué monedas son redondos los importes en bitcoin?», dropping the official English title. The glossary requires the English title followed by the translation in square brackets for citations of the project’s own pages.",
+   "fix": "<b>Estudios que se basan en este:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Which currencies do Bitcoin amounts round to? [¿En qué monedas son redondos los importes en bitcoin?]</a>."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "«Con precisión de un satoshi» can describe the precision available for any output amount. The percentages refer to amounts that actually used the full decimal precision down to the satoshi.",
+   "fix": "La proporción de salidas cuyos importes se escribían usando toda la precisión decimal, hasta el satoshi, pasó de alrededor del 40 % en 2012 a más del 70 % en los últimos años que analizó (60.1 % en el conjunto de todos los años)"
   }
  ],
  "could_not_verify": [
-  "Segment 128 says “first lead in 2025” while also reporting earlier calm-day leads. The translation reads “first” as the start of the sustained lead, which is consistent with segments 65 and 242; the English in segment 128 does not make that qualification explicit."
+  "The rendered charts and any labels or other text not included in the numbered segments."
  ],
- "responses": {}
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "e164e7963b580218a8caf7efaa5c2e2f594b91e63fc96f1740f8556dbdea288d",
+   "date": "2026-12-20",
+   "segments": 3,
+   "reason": "Founder decision, December 20, 2026: the promise line in the subscribe box changed and two where-next lines left the page; the one sentence was updated by Claude, and translated study pages are not sent for a new outside review"
+  },
+  {
+   "from_translation_sha256": "a886eb176374cf23a948de1f819457b7a5d134428daa49947c248951b5ccc35a",
+   "date": "2026-12-20",
+   "segments": 2,
+   "reason": "Founder decision, December 20, 2026: the English gained one paragraph in \"What this means for you\" and plainer wording in the first \"In 30 seconds\" bullet; Claude translated the two changed segments; only those two segments go to the outside review (minimal-diff review), not the whole page"
+  },
+  {
+   "from_translation_sha256": "faa8a7fd50fca96d2b87d208ce4cb2a64bc5bb4e5e5de4c1a524714ab5e5f7ac",
+   "date": "2026-12-20",
+   "segments": 4,
+   "delta": [
+    11,
+    84,
+    106,
+    108
+   ],
+   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
+  }
+ ]
 }

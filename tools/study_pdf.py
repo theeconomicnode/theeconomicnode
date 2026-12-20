@@ -27,6 +27,10 @@ PRINT_CSS = ('<style id="print-pdf">@page{size:A4;margin:16mm 15mm}'
              'body{background:#fff!important;color:#000!important}a{color:inherit!important}'
              'img,svg,figure{max-width:100%!important;break-inside:avoid}h1,h2,h3{break-after:avoid}</style>')
 MIN_BYTES = 5000
+# Chartbook pages only: a faint site address in the bottom-right corner, repeated on every printed page (fixed elements repeat in print).
+WATERMARK = ('<style id="print-watermark">.wm{position:fixed;right:0;bottom:0;font:500 9pt Inter,Arial,sans-serif;'
+             'letter-spacing:.04em;color:#000;opacity:.4}</style>')
+WATERMARK_DIV = '<div class="wm">theeconomicnode.com</div>'
 
 
 def studies(dist):
@@ -39,11 +43,12 @@ def studies(dist):
                 yield slug, page, doc
 
 
-def print_copy(doc):
+def print_copy(doc, watermark=False):
     """The page as printed: every <details> open, print stylesheet added, scripts left out."""
     doc = re.sub(r'<details(?![^>]*\bopen\b)', '<details open', doc)
     doc = re.sub(r'<script\b.*?</script>', '', doc, flags=re.S)
-    return doc.replace('</head>', PRINT_CSS + '</head>', 1)
+    doc = doc.replace('</head>', PRINT_CSS + (WATERMARK if watermark else '') + '</head>', 1)
+    return doc.replace('</body>', WATERMARK_DIV + '</body>', 1) if watermark else doc
 
 
 def tag_page(doc, slug, base_url):
@@ -138,7 +143,7 @@ def main(argv):
             tmp = os.path.join(os.path.dirname(page), '__print.html')
             out = os.path.join(os.path.dirname(page), pdf_name(eid))
             try:
-                open(tmp, 'w', encoding='utf-8').write(print_copy(doc))
+                open(tmp, 'w', encoding='utf-8').write(print_copy(doc, watermark=True))
                 render(chrome, f'http://127.0.0.1:{srv.server_port}/chartbook/{eid}/__print.html', out)
                 if not is_pdf(out):
                     raise RuntimeError('output is not a PDF or is too small')

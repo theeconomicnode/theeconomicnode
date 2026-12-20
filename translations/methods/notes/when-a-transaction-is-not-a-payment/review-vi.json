@@ -1,0 +1,79 @@
+{
+ "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "lang": "vi",
+ "translation_sha256": "94f58a8f112ec092a41466370d9cd2a6e9af7c3bd27869c4fe17ec33af6ed19d",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37191,
+ "tokens_in": 8853,
+ "tokens_out": 4198,
+ "cost_usd": 0.0298,
+ "usage": {
+  "prompt_tokens": 8853,
+  "completion_tokens": 4198,
+  "total_tokens": 13051,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3334,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify what is counted, how transaction structure limits interpretation, and what the dollar and bitcoin shares measure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Các nghiên cứu xử lý thế nào” makes the standalone description sound as though the note explains how studies in general handle these patterns. The English refers specifically to The Economic Node’s studies.",
+   "fix": "Vì sao đầu ra trên chuỗi không phải là khoản thanh toán: tiền thừa, gộp theo lô, hợp nhất và tự chuyển; các kiểu này làm lệch các thước đo về Bitcoin ra sao và các nghiên cứu của chúng tôi xử lý chúng như thế nào."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Được chi tiêu nguyên vẹn” suggests that the input is spent intact. The point is that spending an input consumes its entire value; none of that value stays in the original output.",
+   "fix": "Khi chi tiêu một đầu vào, phải chi tiêu toàn bộ giá trị của đầu vào đó."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Thu hẹp phạm vi hỗn hợp đang xét” reads as narrowing the scope of the analysis. The English says that grouping transactions by structure narrows the mix of activities being compared, without identifying the purpose of any transaction.",
+   "fix": "Phân loại theo cấu trúc giúp thu hẹp phạm vi các hoạt động được gộp chung. Cách phân loại này không xác định được mục đích của giao dịch."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Tỷ trọng theo đô la hoặc tỷ trọng theo bitcoin” can be read as shares measured in those currencies, rather than shares of outputs whose amounts are round in those currencies. “Làm lệch” also implies bias where the English says that change can alter either share.",
+   "fix": "Vì vậy, nghiên cứu đếm mọi đầu ra, kể cả đầu ra tiền thừa, và nói rõ rằng tiền thừa có thể làm thay đổi tỷ trọng đầu ra có số tiền tròn khi tính bằng đô la hoặc tỷ trọng đầu ra có số tiền tròn khi tính bằng bitcoin, nhưng dữ liệu không cho phép tách riêng các đầu ra tiền thừa."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Nhóm quy mô theo đô la” does not make clear that the dollar-value bin is based on the output amount. The later phrases “đầu ra thuộc hình dạng đó” and “đầu ra của chính hình dạng đó” can also make shape sound like a property of the output rather than of the transaction that contains it.",
+   "fix": "Bảng trên lấy số liệu từ tệp dữ liệu đã công bố của nghiên cứu, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0). Tệp này đếm số đầu ra theo ngày UTC, dạng giao dịch và nhóm giá trị đầu ra tính bằng đô la. Đoạn mã này chỉ dùng thư viện chuẩn của Python và in hai tỷ trọng cho mỗi dạng giao dịch: tỷ trọng đầu ra nằm trong các giao dịch thuộc dạng đó trên tổng số đầu ra, và tỷ trọng đầu ra có số tiền là bội số chính xác của 10.000 sats trong số các đầu ra nằm trong các giao dịch thuộc dạng đó:"
+  }
+ ],
+ "could_not_verify": [
+  "The table rows and the Python script referred to in the text were not included, so their presentation in the translation could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: longer description would exceed the length limit; round 3.",
+  "F2": "rejected: wording nuance, meaning preserved; round 3.",
+  "F3": "rejected: wording nuance; round 3.",
+  "F4": "rejected: shares are of outputs as defined earlier on the page; round 3 wording only.",
+  "F5": "rejected: the proposed rewrite restructures the segment; protected link, code and meaning are intact; round 3."
+ }
+}

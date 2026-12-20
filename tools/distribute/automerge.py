@@ -9,7 +9,8 @@ to merge them (founder, Dec 17, 2026: "do 1, 2, 4" in thread "Find agent product
 
 A pull request is merged only when ALL of these hold:
   1. It is open, not a draft, from a claude/ branch of this repository, and has no "hold" label.
-  2. Every file it changes is a post: distribution/queue/, distribution/bank/, distribution/reviews/ or distribution/held/. A study,
+  2. Every file it changes is a post: distribution/queue/, distribution/bank/, distribution/reviews/, distribution/held/ or
+     distribution/media/ (clip data, outside signed packages since Dec 19, 2026). A study,
      release, page, tool or workflow change is never merged here (studies need the founder's "approve").
   3. No check run on its head commit failed or is still running.
   4. GitHub can merge it (no conflict).
@@ -25,7 +26,7 @@ Exit code: 0 always unless the API itself fails, so a pull request that is not r
 """
 import argparse, importlib.util, json, os, subprocess, sys, tempfile, urllib.error, urllib.request
 
-POST_PATHS = ('distribution/queue/', 'distribution/bank/', 'distribution/reviews/', 'distribution/held/')
+POST_PATHS = ('distribution/queue/', 'distribution/bank/', 'distribution/reviews/', 'distribution/held/', 'distribution/media/')
 BAD_CONCLUSIONS = {'failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale'}
 HOLD_LABELS = {'hold', 'do-not-merge', 'wip'}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

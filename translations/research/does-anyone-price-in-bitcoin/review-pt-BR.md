@@ -1,33 +1,37 @@
 # Translation review: /pt/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `5ad6ba5d5ba39edff98f664061458386bf84aa249a4413758af27ec7476f6b14`; 38791 tokens in, 7808 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `1d552e30f7418076eb96a28d9504745936405ae40d8b0461cb5d38d6ede4c657`; 38258 tokens in, 8766 out; about $0.08.
 
 ## Verdict
 
-Publicável como tradução identificada somente após as correções abaixo. Elas esclarecem o que foi contado, a que se referem algumas porcentagens e o que o estudo afirma sobre seus resultados e suas revisões.
+Only after the fixes below. The translation needs to distinguish amounts recorded by transactions from payments, make the scope of the main comparison clear in standalone text, and identify 2025 as the start of a lasting dollar lead, not the first year dollars ever led.
 
 ## Findings
 
-- **F1** (major, segment 5): “Cada valor que suas transações já pagaram” sugere que o registro contém apenas valores pagos. O inglês se refere a todos os valores que saem das transações e distingue pagamentos, troco e transferências entre carteiras da mesma pessoa.  
-  Proposed fix: O registro público do Bitcoin guarda cada valor que saiu de uma transação, seja um pagamento, um troco ou uma transferência entre carteiras da mesma pessoa.
-- **F2** (major, segment 11): “Variou entre 1,7% e 5,1% ao ano” pode ser lido como uma taxa anual. Os extremos são as porcentagens observadas nos diferentes anos, não uma taxa anual de variação.  
-  Proposed fix: A parcela anual de valores redondos em dólares ficou entre 1,7% e 5,1% e foi, em média, um pouco maior do que em 2015–19.
-- **F3** (major, segment 12): “Onde estão os valores pequenos” soa como uma pergunta sobre a localização dos valores. O título inglês anuncia um panorama dos resultados de 2025.  
-  Proposed fix: <b>Panorama dos valores pequenos em 2025:</b>
-- **F4** (major, segment 55): “Máxima e mínima diárias da Kraken XBTUSD” não deixa clara a relação entre a fonte e o par negociado: XBTUSD é o par cujas máximas e mínimas foram obtidas na Kraken.  
-  Proposed fix: Máxima e mínima diárias do par XBTUSD na <a href="https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-">Kraken</a>.
-- **F5** (major, segment 131): “Sem resposta” pode indicar que ninguém respondeu ao achado. “Unresolved” é o status da interpretação: a questão permanece em aberto.  
+- **F1** (major, segment 5): “Cada valor que suas transações já pagaram” makes every recorded amount sound like a payment. “Paid out” covers all transaction outputs here, including change and transfers between someone's own wallets.  
+  Proposed fix: O registro público do Bitcoin guarda todos os valores das saídas de suas transações, sejam eles pagamentos, troco ou transferências entre carteiras da mesma pessoa.
+- **F2** (major, segment 8): “Nas principais unidades redondas do bitcoin” is opaque on its own and can suggest that dollars lead under several bitcoin rounding criteria. The study's headline comparison uses exact multiples of 10,000 sats; the finer criterion gives the opposite ordering.  
+  Proposed fix: <b>Entre os valores pequenos registrados na rede do Bitcoin, é hoje mais comum encontrar valores redondos em dólares do que múltiplos exatos de 0,0001 BTC, sobretudo porque os valores redondos em bitcoin ficaram muito mais raros.</b>
+- **F3** (major, segment 12): “Onde estão os valores pequenos” reads as a question about where the amounts are located. The heading introduces the 2025 comparison of how often those amounts were round.  
+  Proposed fix: <b>Valores pequenos registrados no Bitcoin em 2025:</b>
+- **F4** (major, segment 16): In the standalone title, “saídas pequenas” can read as small outflows. The term refers to outputs created by Bitcoin transactions, and “small” refers to their monetary value.  
+  Proposed fix: Valores redondos em bitcoin ficaram mais raros entre as saídas de pequeno valor das transações da rede Bitcoin
+- **F5** (major, segment 18): “Redondo em dólares fica entre 1,7% e 5,1%” does not name what the percentages measure, and “Ultrapassa” leaves the series doing the overtaking implicit. The alt text needs to identify the share of outputs with dollar-round amounts.  
+  Proposed fix: A parcela de saídas com valores redondos em dólares fica entre 1,7% e 5,1%, sem tendência clara. Essa parcela supera a de saídas com valores que são múltiplos de 10.000 sats em 2021–22, fica abaixo dela em 2023–24 e volta a superá-la em 2025 e 2026.
+- **F6** (major, segment 25): “As pequenas pendem para os dólares” can sound as if the chart shows a preference for using dollars. It compares how often recorded amounts are round, not what currency anyone prefers.  
+  Proposed fix: Nas saídas de transações do Bitcoin, valores altos eram mais frequentemente redondos em bitcoin do que em dólares; entre os valores baixos, a comparação tendia a favorecer os valores redondos em dólares
+- **F7** (major, segment 73): “Não permitem identificar esses protocolos” can imply that the study detected token activity and just could not name the protocols. The timing is consistent with token activity, but the data do not identify that activity.  
+  Proposed fix: O momento é compatível com a atividade de protocolos de tokens, mas estes dados não permitem identificar essa atividade.
+- **F8** (major, segment 99): “Em que moedas os valores em bitcoin são redondos?” replaces the title of a cited study from the same site. The glossary requires the original title followed by its translation in square brackets.  
+  Proposed fix: <b>Estudo que dá continuidade a este:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to? [Em que moedas os valores registrados no Bitcoin são redondos?]</a>.
+- **F9** (critical, segment 129): “Lideram pela primeira vez em 2025” reads as a first-ever lead and contradicts the earlier leads reported in the same sentence. The surrounding sections define 2025 as the start of the lead that holds in every subsequent year covered.  
+  Proposed fix: <span class="fmeta"><a href="#finding-I4">Achado 6</a> · Inferência · <b>Sustentado</b></span><br>A liderança duradoura dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos. Nos dias calmos, os dólares também estavam à frente em 2020–22, e o resultado foi classificado como “empate” em 2023–24.
+- **F10** (major, segment 132): “Sem resposta” suggests that no answer was given. “Unresolved” is the status of an interpretation that remains open: the data are consistent with several explanations but cannot distinguish them.  
   Proposed fix: <b>Em aberto</b>
-- **F6** (major, segment 155): “Não muda [...] a ordem das medidas” pode se referir à ordem em que as medidas são apresentadas. O inglês diz que a correção não muda a posição relativa das parcelas comparadas.  
-  Proposed fix: Usar a razão exata reduz a parcela em dólares de cada ano em cerca de 0,1 ponto percentual (2025: de 3,94% para 3,82%) e não altera o resultado de nenhum teste nem muda qual parcela fica à frente nas comparações.
-- **F7** (critical, segment 264): “A parcela escrita até o último satoshi” não identifica com clareza o que as porcentagens de 40%, 70% e 60,1% medem: a parcela de saídas cujos valores foram expressos com precisão de um satoshi.  
-  Proposed fix: A parcela de saídas com valores expressos com precisão de um satoshi subiu de cerca de 40% em 2012 para mais de 70% nos anos recentes (60,1% no conjunto de todos os anos)
-- **F8** (major, segment 273): “Uma equipe vermelha [...] e duas rodadas [...] foram respondidas” faz da equipe e das rodadas o objeto da resposta. A informação da trilha de auditoria é que os autores responderam a todos os achados dessas revisões.  
-  Proposed fix: Respondemos aos achados de uma equipe vermelha (red team) de IA e de duas rodadas de revisão externa por IA (revisão por IA, não revisão por pares); cada achado e nossa respectiva resposta estão na pasta de revisões.
-- **F9** (major, segment 354): “Cada fonte lida agora também diz” atribui às próprias fontes anteriores uma comparação com este estudo. No contexto do registro de revisões, a comparação foi acrescentada à apresentação de cada fonte neste estudo.  
-  Proposed fix: Para cada fonte lida, o estudo agora também explica como seu resultado se relaciona com o trabalho citado (verificação de publicação 29, mostrada no índice de pesquisa).
+- **F11** (critical, segment 262): “Nenhuma das duas alterou o resultado de um teste” can be read as a statement about one particular test. The English disclosure says that neither review changed any test result.  
+  Proposed fix: Nenhuma das duas revisões alterou nenhum resultado de teste.
 
 ## Could not verify
 
-- Segmento 100: o material não permite determinar se o texto do link é o título oficial da página citada, caso em que o glossário exige manter o título em inglês e acrescentar a tradução entre colchetes.
-- Segmento 290: o material não esclarece se “challenger” designa um agente, uma função ou uma etapa da revisão.
+- Segment 73: “them” does not explicitly distinguish the protocols from their associated outputs. The proposed wording preserves the limitation without specifying which level of identification was attempted.
+- Segment 291: The supplied text does not establish whether “challenger and edit” names reviewer roles or parts of the second review round.
