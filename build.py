@@ -3722,6 +3722,10 @@ def latest_check():
     if not pub: return []
     if not m: return ['index.html: no "Latest publication" card although a study is published']
     bad = ['index.html: "Latest publication" shows a methods note'] if '/methods/notes/' in m.group(0) else []
+    # Reader simulation (founder decision, December 20, 2026): the card and the register show each study's plain line
+    # (studies.json "plain"), so every published study needs one.
+    bad += [f'studies.json: {s["slug"]} has no "plain" line (one plain sentence of at most 30 words, no unit or statistical term, never wider than the finding)'
+            for s in pub if not (s.get('plain') or '').strip() or len(s['plain'].split()) > 30]
     newest = pub[-1]['date']
     if not any(f'/research/{s["slug"]}/' in m.group(0) for s in pub if s['date'] == newest):
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
