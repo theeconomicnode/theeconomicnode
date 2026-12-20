@@ -33,7 +33,7 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 
 **Social posts** (tested on 27 unsent posts and eight rewrites, twelve readers each, as a feed). Most posts were scrolled past by nearly everyone. What made the difference:
 
-- A picture. Posts with a chart or card stopped 3.7 of 12 readers on average, text-only posts 0.6. A card with one big number and one plain line stopped 10 of 12.
+- A picture, on every post. Posts with a chart or card stopped 3.7 of 12 readers on average, text-only posts 0.6. A card with one big number and one plain line stopped 10 of 12.
 - An everyday comparison in the first line. "With cash, small notes get spent and big ones get saved. Bitcoin did not work that way." stopped 9 of 12; the same finding opened as "Bitcoin's coin sizes did not work like banknotes" stopped none. Rewrites that only swapped units for plain words, or opened with a question, did not help.
 - No unit or range in the first part ("1,000 sats to under 0.01 BTC", "multiples of 10,000 sats", "bitcoin spent per bitcoin held", "two-weekly mining reset" were the phrases readers left at). If the finding cannot be said without one, lead with the comparison and keep the unit for the linked page.
 - Readers turn "coins" and "amounts" into people ("rich holders trade less", "people think in bitcoin"). A post about what miners or holders "would" do reads as what they did. Keep the subject the coin or the amount, and state incentives as incentives.
