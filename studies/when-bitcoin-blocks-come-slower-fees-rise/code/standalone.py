@@ -83,8 +83,8 @@ def restate(svg, title, subtitle, note):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
 SPEC = {'supply.svg': ("Bitcoin's blocks per day drift from one fortnight to the next", 'Blocks per day in each two-week period, 2016–2024', "Dashed line: the 144 blocks a day Bitcoin's rules aim for. Source: theeconomicnode.com", []),
- 'scatter.svg': ('When bitcoin blocks came faster, fees were lower', 'Change in blocks per day (across) and in the typical fee rate (up), between two-week periods, 2016–2024', 'Each dot is one pair of periods; 3 beyond the edges are drawn at the edge. Source: theeconomicnode.com', []),
- 'ends.svg': ('The cheapest bitcoin fees moved most when blocks sped up', '% change in fee rate for 1% more blocks per day, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', []),
+ 'scatter.svg': ('When bitcoin blocks came slower, fees were higher', 'Change in blocks per day (across, fewer to the right) and in the typical fee rate (up), two-week periods, 2016–2024', 'Each dot is one pair of periods; 3 beyond the edges are drawn at the edge. Source: theeconomicnode.com', []),
+ 'ends.svg': ('The cheapest bitcoin fees rose most when blocks came slower', '% higher fee rate when blocks came 10% slower, by part of the fee market, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', []),
  'open.svg': ('Fuller blocks, mining concentration: effect on bitcoin fees not settled', 'Change in how strongly fees respond, as a share of the usual response, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', [])}
 
 

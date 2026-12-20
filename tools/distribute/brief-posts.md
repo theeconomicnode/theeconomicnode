@@ -19,6 +19,8 @@ Also: transaction outputs, transactions, payments and people are different thing
 
 The house voice guide follows this brief. Check the post against it too (the five-part signature, how it sounds, what we never write). A voice problem is minor, unless it is already critical or major under the severity rules below (for example an overclaiming verb that misstates a finding). Use rule 0 for voice findings.
 
+The house writing standard (distribution/WRITING-STANDARD.md, founder, December 19, 2026) follows the voice guide and wins where the two differ; the writers check every post against it. Apply its cold-reader test to each post, each thread part on its own and the video title: quote any text that points outside itself ("it", "this", "the gap", "both tests"), a present-tense general rule where the study found an association in a period, a private label from inside the study ("the bar", "main measure"), or a number whose meaning only insiders know. These are major findings, unless the critical rules below already make them critical (an opening that answers an unseen question, unexplained jargon, an omitted qualification that changes scope or population). Use rule 8 for them.
+
 Judge the post as a standalone piece. A short post does not need to reproduce every caveat in the study; it must not become misleading through compression.
 
 Severity (founder decision, December 10, 2026):
