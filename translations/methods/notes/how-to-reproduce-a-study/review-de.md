@@ -1,18 +1,16 @@
 # Translation review: /de/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `374a44627cb0d8c80d8bcd1af74fa6c2524a2812606b0ee3bfebd7c139798850`; 8341 tokens in, 2457 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `25d0760557f55c1f1816454fef993e0147315463f9f48ec1345387f953495255`; 12227 tokens in, 2168 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description should make clear which materials readers use and what they compare their results with, and the citation in segment 8 should retain the English title.
+Only after the fix below. The standalone description broadens a statement about checking the study’s numbers into a statement about believing anything the publisher says.
 
 ## Findings
 
-- **F1** (major, segment 2): “aus veröffentlichten Daten und Code” omits that the published data and code belong to the study. “und vergleichen sie” can also be read as comparing the tables and charts with one another rather than with the published versions.  
-  Proposed fix: Sie müssen unsere Zahlen nicht ungeprüft übernehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie anhand der veröffentlichten Daten und des veröffentlichten Codes dieser Studie neu und vergleichen sie mit den veröffentlichten Fassungen.
-- **F2** (major, segment 8): “Mit einer KI über eine Studie sprechen” replaces the English title of the cited page instead of retaining it and adding the German translation in square brackets.  
-  Proposed fix: (siehe <a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [Mit einer KI über eine Studie sprechen]).
+- **F1** (major, segment 2): “Glauben müssen Sie uns nichts” applies to everything the publisher says, whereas the English “You don’t have to take our numbers on trust” is limited to the numbers. The description should also make clear what readers compare the rebuilt tables and charts with.  
+  Proposed fix: Sie müssen uns bei unseren Zahlen nicht einfach beim Wort nehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie aus den veröffentlichten Daten und mit dem veröffentlichten Code neu und vergleichen sie mit den veröffentlichten Originalen.
 
 ## Could not verify
 
-- The script introduced in segment 18 and the sample output introduced in segment 19 are not included in the supplied segments.
+Nothing listed.

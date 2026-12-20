@@ -1,24 +1,20 @@
 # Translation review: /tr/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `4114ff8e2906526f67b5b51a150a88b19c11b331882e4635536bf8939d27d992`; 8550 tokens in, 2386 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `427ae9497702b06f6a4894eca87bfc227cdcf0b43cd064d933d11e1869c6d5db`; 12447 tokens in, 3253 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The Turkish translation should not be published as a labelled translation until it makes the scope of reproduction and the automatic comparison explicit, clearly identifies where readers can find the materials, and restores the English title of the linked guide.
+Only after the fixes below. The description should explain what the guide covers rather than direct readers to run the check, and the body should distinguish inspecting how a study was produced from installing software, and an optional reader check from the publisher’s automatic check.
 
 ## Findings
 
-- **F1** (major, segment 2): "Bitcoin çalışmasının tablo ve grafiklerini" does not explicitly preserve "every table and chart" and reads as if it refers to a particular study rather than a Bitcoin study in general.  
-  Proposed fix: Rakamlarımızı doğrulamadan kabul etmeniz gerekmez: Bitcoin üzerine bir çalışmanın her tablosunu ve her grafiğini yayımlanmış veri ve koddan nasıl yeniden oluşturup yayımlananlarla karşılaştırabileceğinizi anlatıyoruz.
-- **F2** (major, segment 8): "materyaller sayfası kodunu, verisini ve yayımlanmış çıktılarını bağlar" can be read as saying the page connects the materials to one another, rather than that it provides links readers can follow.  
-  Proposed fix: Her çalışmanın materyaller sayfasında çalışmanın koduna, verisine ve yayımlanmış çıktılarına bağlantılar bulunur.
-- **F3** (major, segment 8): The link text "bir çalışma hakkında yapay zekâyla sohbet etmek" replaces the English title of a cited in-house page instead of retaining it and adding the Turkish translation in brackets.  
-  Proposed fix: (bkz. <a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [bir çalışma hakkında yapay zekâyla sohbet etmek])
-- **F4** (major, segment 16): "araştırma materyalleri bölümünden bağlantılıdır" leaves it unclear that readers can find links to the materials in that section of each study's page.  
-  Proposed fix: Her çalışmanın materyalleri çalışmayla birlikte yayımlanır. Bu materyallere, çalışmanın sayfasındaki araştırma materyalleri bölümündeki bağlantılardan erişilebilir: kod <code>code/</code> içinde, veri <code>data/</code> içinde, yayımlanmış çıktılar <code>outputs/</code> içinde, protokol ve zaman damgası kanıtı ise <code>protocol/</code> içindedir.
-- **F5** (major, segment 27): "Tam çıktılar klasörünü" can read as the name of a folder for "complete outputs" rather than stating that the automatic comparison covers the entire contents of the output folders.  
-  Proposed fix: Kontrol, çıktı klasörlerinin tüm içeriğini iki yönde karşılaştırır: eksik, fazladan veya değişmiş tek bir dosya bile kontrolün başarısız olmasına neden olur.
+- **F1** (major, segment 2): “Körü körüne” adds an accusation of blind trust that the English does not make. “Yeniden oluşturup karşılaştırın” turns the standalone description of what the guide teaches into a command to do it.  
+  Proposed fix: Rakamlarımızı doğrulamadan kabul etmek zorunda değilsiniz. Bu rehber, bir Bitcoin çalışmasının her tablosunu ve grafiğini, çalışmanın yayımlanmış verilerini ve kodunu kullanarak nasıl yeniden oluşturacağınızı ve yayımlananlarla nasıl karşılaştıracağınızı gösterir.
+- **F2** (major, segment 8): “Bir çalışmanın nasıl kurulduğunu” can read as how to set up or install the study in this command-line context. The English says readers can inspect how the study was produced without running anything.  
+  Proposed fix: Bir çalışmanın nasıl hazırlandığını görmek için hiçbir şey çalıştırmanız gerekmez:
+- **F3** (major, segment 27): “Bu yalnızca okurun seçebileceği bir şey değildir” puts the emphasis on who can choose to run the check. The English contrasts a check readers can run if they wish with one the publisher runs automatically.  
+  Proposed fix: Okurlar isterlerse bu kontrolü kendileri yapabilir; biz de aynı kontrolü otomatik olarak yapıyoruz.
 
 ## Could not verify
 
-- The script and the sample output referred to in segments 18–20 were not supplied, so the quoted messages could be checked against the English text but not against the script's actual output.
+- The script and sample terminal output introduced in segments 18 and 19 were not included, so their preservation in the translation could not be checked.

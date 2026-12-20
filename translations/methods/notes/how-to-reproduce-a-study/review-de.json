@@ -1,52 +1,43 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "de",
- "translation_sha256": "374a44627cb0d8c80d8bcd1af74fa6c2524a2812606b0ee3bfebd7c139798850",
+ "translation_sha256": "25d0760557f55c1f1816454fef993e0147315463f9f48ec1345387f953495255",
  "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35121,
- "tokens_in": 8341,
- "tokens_out": 2457,
- "cost_usd": 0.0206,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 52938,
+ "tokens_in": 12227,
+ "tokens_out": 2168,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 8341,
-  "completion_tokens": 2457,
-  "total_tokens": 10798,
+  "prompt_tokens": 12227,
+  "completion_tokens": 2168,
+  "total_tokens": 14395,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2116,
+   "reasoning_tokens": 1958,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should make clear which materials readers use and what they compare their results with, and the citation in segment 8 should retain the English title.",
+ "verdict": "Only after the fix below. The standalone description broadens a statement about checking the study’s numbers into a statement about believing anything the publisher says.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“aus veröffentlichten Daten und Code” omits that the published data and code belong to the study. “und vergleichen sie” can also be read as comparing the tables and charts with one another rather than with the published versions.",
-   "fix": "Sie müssen unsere Zahlen nicht ungeprüft übernehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie anhand der veröffentlichten Daten und des veröffentlichten Codes dieser Studie neu und vergleichen sie mit den veröffentlichten Fassungen."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 8,
-   "problem": "“Mit einer KI über eine Studie sprechen” replaces the English title of the cited page instead of retaining it and adding the German translation in square brackets.",
-   "fix": "(siehe <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [Mit einer KI über eine Studie sprechen])."
+   "problem": "“Glauben müssen Sie uns nichts” applies to everything the publisher says, whereas the English “You don’t have to take our numbers on trust” is limited to the numbers. The description should also make clear what readers compare the rebuilt tables and charts with.",
+   "fix": "Sie müssen uns bei unseren Zahlen nicht einfach beim Wort nehmen: So erstellen Sie jede Tabelle und jede Grafik einer Bitcoin-Studie aus den veröffentlichten Daten und mit dem veröffentlichten Code neu und vergleichen sie mit den veröffentlichten Originalen."
   }
  ],
- "could_not_verify": [
-  "The script introduced in segment 18 and the sample output introduced in segment 19 are not included in the supplied segments."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

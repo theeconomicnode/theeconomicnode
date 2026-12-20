@@ -1,60 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "vi",
- "translation_sha256": "c2d9979f5c730283ddc2fa7cd47f51cb2b4b10024fed304376baac82a247f650",
+ "translation_sha256": "167fdc707ff59c2855dd8131e3c0a39dbcb5b44c94eb704f5586fbff6d51cf0e",
  "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36406,
- "tokens_in": 8537,
- "tokens_out": 2858,
- "cost_usd": 0.0228,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 54232,
+ "tokens_in": 12418,
+ "tokens_out": 2246,
+ "cost_usd": 0.0236,
  "usage": {
-  "prompt_tokens": 8537,
-  "completion_tokens": 2858,
-  "total_tokens": 11395,
+  "prompt_tokens": 12418,
+  "completion_tokens": 2246,
+  "total_tokens": 14664,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2417,
+   "reasoning_tokens": 1980,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below. The main issue is that segment 8 uses the term for independent replication where the English refers to reproducing results from the published code and data.",
+ "verdict": "Only after the fix below. Segment 20 needs to make clear which message the comparison reports for each type of mismatch.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 8,
-   "problem": "“Tái lập kết quả” uses the term assigned to independent replication in segments 13 and 31. The English here says that the published materials suffice for reproduction, not for independently rebuilding the data.",
-   "fix": "đó là tất cả những gì một độc giả khác cần để tái tạo kết quả."
-  },
-  {
-   "id": "F2",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Kiểm tra ngày yên tĩnh” reads as a check for quiet days in the ordinary sense, rather than for days with low price volatility.",
-   "fix": "Phép kiểm tra đối với những ngày giá ít biến động cần một chuỗi giá cao nhất và thấp nhất theo ngày mà chúng tôi không có quyền phân phối lại."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Nhà xuất bản” normally denotes a publishing house in Vietnamese. The English label identifies who published the note without implying that The Economic Node is a publishing house.",
-   "fix": "Đơn vị công bố"
+   "segment": 20,
+   "problem": "In “không tạo ra được báo là,” readers can take “được” as part of “không tạo ra được” rather than as the start of “được báo là.” The next two clauses also use “báo là” without making clear that the comparison reports the messages, not the files or changes.",
+   "fix": "Nếu quá trình dựng lại không tạo ra một tệp đầu ra đã công bố, thông báo là \"Only in published\". Nếu quá trình dựng lại tạo ra một tệp mà chúng tôi không công bố, thông báo là \"Only in rebuilt\". Nếu nội dung tệp khác nhau, thông báo là \"Files … differ\"."
   }
  ],
  "could_not_verify": [
-  "In segment 8, the supplied material does not establish whether “chatting with an AI about a study” is the linked page's title or descriptive link text. The glossary requires retaining the English only if it is a title.",
-  "In segment 13, “send us one” could refer to an independent replication or a challenge. “Gửi một bản tái lập” chooses the former; the English does not make the reference explicit."
+  "The script and sample terminal output introduced in segments 18–19 were not included in the supplied material."
  ],
  "responses": {}
 }
