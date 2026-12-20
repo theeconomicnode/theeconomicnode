@@ -6,8 +6,8 @@ big number and one plain line stopped 10 of 12 readers, a text-only post 0.6; di
   python3 tools/distribute/postcards.py build      render every card in distribution/postcards.toml and attach it
   python3 tools/distribute/postcards.py check      every card file exists, its numbers are on the published page
 
-Each [[card]] in distribution/postcards.toml names a queued post (id), its study (slug) and the card's number, sentence and
-caveat. build renders the PNG with tools/cards/card.py (the discovery card), writes it to the post folder (card.png, what
+Each [[card]] in distribution/postcards.toml names a queued post (id), its study (slug) and the card's sentence (the post's own
+claim: a plain-sentence card, social voice rule S4); with a `number` and `caveat` it is the older big-number discovery card. build renders the PNG with tools/cards/card.py (the discovery card), writes it to the post folder (card.png, what
 Bluesky, Nostr and X upload) and to static/social/<name>.png (the public address https://theeconomicnode.com/social/<name>.png
 that Instagram and Threads fetch; the site build copies static/), and sets the post's image to it. Figures on a card must be on
 the study's published page (the same rule as bank cards). The founder approves every card in the post pull request.
@@ -31,7 +31,7 @@ def spec_of(c):
     sd = bank.study_dir(c['slug'])
     import json
     st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
-    return {'number': c['number'], 'sentence': c['sentence'], 'caveat': c['caveat'],
+    return {'number': c.get('number'), 'sentence': c['sentence'], 'caveat': c.get('caveat'),
             'title': c.get('title') or st.get('title') or c['slug'], 'version': st.get('version'),
             'url': f'{SITE}/research/{c["slug"]}/'}
 
@@ -41,6 +41,8 @@ def problems(c):
     E = []
     page = bank.page_text(c['slug'])
     for k in ('number', 'sentence', 'caveat'):
+        if not c.get(k):
+            continue
         miss = bank.missing_numbers(c[k], page)
         if miss:
             E.append(f'{c["id"]}: {k} has figures not on the published page: {", ".join(miss)}')
@@ -59,7 +61,7 @@ def mismatches(c):
     text = parts[0].get('text', '')
     fig = re.compile(r'\d[\d,.]*%?')
     said = {n.rstrip('.,') for n in fig.findall(text)}   # whole figures: "2%" is not in a post that only says "22%"
-    miss = [n for n in (x.rstrip('.,') for x in fig.findall(c['number'])) if n not in said]
+    miss = [n for n in (x.rstrip('.,') for x in fig.findall(c.get('number') or '')) if n not in said]
     return [f'{c["id"]}: the card\'s big line has {", ".join(miss)}, which the post\'s first part does not say; a card repeats '
             'the post\'s own claim (PLAYBOOK 7f rule 7)'] if miss else []
 
@@ -90,7 +92,7 @@ def build():
     if errs:
         print('\n'.join(errs)); return 1
     for c in load():
-        doc, size, alt = C.discovery_card(spec_of(c))
+        doc, size, alt = (C.discovery_card if c.get('number') else C.sentence_card)(spec_of(c))
         qdir = os.path.join(ROOT, 'distribution', 'queue', c['id'])
         pub = os.path.join(ROOT, 'static', 'social')
         os.makedirs(pub, exist_ok=True)

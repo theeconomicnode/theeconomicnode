@@ -581,6 +581,33 @@ def search_description_errors(meta):
         bad.append(f'search_description uses promotional or overclaiming wording ("{m.group(0)}")')
     return bad
 
+def discovery_warnings(meta):
+    """Check 35 (discovery audit, Dec 20, 2026; WARN first): what a searcher, a search engine and an AI assistant need to
+    find the study and quote it with its limit. Returns a list of warnings."""
+    w = []
+    card = meta.get('search_card')
+    card = card if isinstance(card, dict) else None
+    qs = [q for q in (card or {}).get('queries') or [] if isinstance(q, str) and q.strip()] if isinstance((card or {}).get('queries'), list) else []
+    if card is None or len(qs) < 3:
+        w.append('no study.json search_card with three queries (how a searcher would phrase the question, not our title) '
+                 'and "nearest_answers" (who answers it in search today); record the top five results at release, +14 and +60 days')
+    elif not [x for x in card.get('nearest_answers') or [] if str(x).strip()]:
+        w.append('search_card has no "nearest_answers" (the outside sources a searcher finds for these queries)')
+    d = (meta.get('search_description') or '')
+    if d and not re.search(r'\b(?:19|20)\d\d\b(?!\s*(?:sats?|satoshis?|outputs?|blocks?|coins?|BTC|bitcoin|transactions?))', d):
+        w.append('search_description names no year or period (searchers and assistants skip a result that does not say when it covers); '
+                 'state only a period that is true for this study')
+    ql = meta.get('quote_line')
+    if not isinstance(ql, dict) or not (isinstance(ql.get('finding'), str) and isinstance(ql.get('limit'), str) and ql['finding'] and ql['limit']):
+        w.append('no study.json quote_line {finding, limit}: one sentence that can be quoted alone, and the one limit that must travel with it (written into ai-context.md)')
+    else:
+        for k in ('finding', 'limit'):
+            if len(ql[k]) > 220 or re.search(r'[.!?]\s+[A-Z]', re.sub(r'\b(?:U\.S|e\.g|i\.e|vs|approx)\.', '', ql[k])):
+                w.append(f'quote_line.{k} is more than one short sentence ({len(ql[k])} characters; keep it to one sentence under 220)')
+    if len([k for k in meta.get('keywords') or [] if str(k).strip()]) < 3:
+        w.append('fewer than three study.json keywords (they go to the Zenodo record that searchers and assistants find first; use the words searchers type)')
+    return w
+
 def context_link_warning(page):
     """SEO rule 6 (Dec 18, 2026): a study links to at least one glossary definition or methods note it relies on, so
     readers and search engines reach them. Only where it genuinely helps, so a WARN, never a FAIL."""
@@ -1094,6 +1121,8 @@ def main(d):
     out('FAIL' if st else 'PASS', 'search title and headline length' + (': ' + '; '.join(st) if st else f': {len(meta["search_title"].strip())} and {len(meta["title"].strip())} characters'))
     sd = search_description_errors(meta)
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
+    if (dw := discovery_warnings(meta)): out('WARN', 'discovery: ' + '; '.join(dw))
+    else: out('PASS', 'discovery: search card, year in the description, quote line and keywords present')
     if (cw := context_link_warning(page)): out('WARN', 'context links: ' + cw)
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
