@@ -50,8 +50,13 @@ def long_date(d):
 
 
 def check_short(rt):
-    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter."""
+    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter, and in
+    research_themes.label, the question each topic shows as its heading."""
     qs, errs = rt.get('questions', []), []
+    for k, v in (rt.get('label') or {}).items():
+        if k.startswith('_'): continue
+        if k not in qs: errs.append(f'research_themes.label: {k!r} is not one of research_themes.questions')
+        if not isinstance(v, str) or not v.strip(): errs.append(f'research_themes.label: the heading for {k!r} is empty')
     for k, v in (rt.get('short') or {}).items():
         if k.startswith('_'): continue
         if k not in qs: errs.append(f'research_themes.short: {k!r} is not one of research_themes.questions')
@@ -200,8 +205,9 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
     short = S.get('research_themes', {}).get('short', {})
+    label = S.get('research_themes', {}).get('label', {})   # the question readers see as the group heading
     # data-id is the topic address (?topic=money), the same one the research register and charts use (build.py topic_id)
-    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(g)}">{e(short.get(g, g))} <b></b></button>'
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(label.get(g, g))}">{e(short.get(g, g))} <b></b></button>'
                     for i, g in enumerate(groups))
     out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
                'aria-label="Find a reading path" autocomplete="off"></div>'
@@ -214,7 +220,7 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
     seen = {}
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
-        out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
+        out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(label.get(g, g))}</h2>')
         for p, st in ps:
             # Search reads the question, intro and each step's title, finding and reason (Dec 18, 2026 audit: "difficulty"
             # found nothing because only titles were searched).
