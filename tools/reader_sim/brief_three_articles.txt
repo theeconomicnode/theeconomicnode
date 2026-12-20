@@ -1,0 +1,15 @@
+Role-play reading test. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+The file shows three web articles from the same site that the same friend shared with the reader over three weeks, in order. Each is shown as far as most people read. Text in [square brackets] is a link or button. A part that starts with "▣" is a box on the page.
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They read on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. A reader who did not get through the first article may not tap the second link at all, and so on; anything they did not open is unread. Most people who read free articles never give an email address, and most never go to a site by themselves. Count only what this person would actually do.
+
+Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "opened_2": true|false, "opened_3": true|false, "recognised_site_at_3": true|false (at the third article, would they notice by themselves that it is the same site as before), "recognised_by":"<the exact words or feature they recognised it by, or empty>", "subscribed_at": 0|1|2|3 (the article at which they would really type their email, 0 = never), "why_or_why_not":"<12 words max>", "would_come_back_alone": true|false (after the third, would they go to the site by themselves within a month, with no link and no email), "how_they_describe_site":"<how they would describe this site to someone else, 12 words max>", "expects_next":"<what they expect the site to publish next, or 'no idea'>", "warmth":1-5, "trust":1-5}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}
