@@ -1,109 +1,171 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "de",
- "translation_sha256": "8fb0ef6383c83c7c27ac0e13efa603372365bfd86dfcbdf481e41b38d5b9e0c1",
- "source_sha256": "a3190e561e7ab3fc73ea404a1a72862cc7735307708066f8f30e198f3b9cbb6e",
+ "translation_sha256": "d7d6fedc1bf1b2bd36bd45c01b4fb7782f0d3e2b7057ee7c9c7d4e0239f0baf1",
+ "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 105866,
- "tokens_in": 28108,
- "tokens_out": 8233,
- "cost_usd": 0.0693,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 119604,
+ "tokens_in": 30850,
+ "tokens_out": 10265,
+ "cost_usd": 0.0822,
  "usage": {
-  "prompt_tokens": 28108,
-  "completion_tokens": 8233,
-  "total_tokens": 36341,
+  "prompt_tokens": 30850,
+  "completion_tokens": 10265,
+  "total_tokens": 41115,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6841,
+   "reasoning_tokens": 7736,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German title leaves the main finding unclear, and several passages obscure the direction of the timestamp shift or blur the distinction between what the study measured and what it can conclude.",
+ "verdict": "Only after the fixes below. The German translation needs to restore what the headline and description say was tested, make the direction and basis of the timing comparisons clear, and distinguish descriptive results from confirmatory findings.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "In “Bitcoins Anpassung reizt Miner, doch kein Hinweis darauf”, “darauf” can refer to the temptation itself. The absence of evidence concerns whether miners act on the temptation. “Anpassung” also leaves out what is adjusted.",
-   "fix": "Bitcoins Schwierigkeitsanpassung bringt Miner in Versuchung. Kein Hinweis darauf, dass sie der Versuchung nachgeben"
+   "problem": "“Bitcoins Anpassung” does not say what is adjusted, and “kein Hinweis darauf” can refer back to the temptation itself rather than to miners acting on it.",
+   "fix": "Bitcoins Anpassung der Mining-Schwierigkeit bringt Miner in Versuchung. Kein Hinweis, dass sie nachgeben"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Kleine oder einzelne Effekte bleiben offen” does not explicitly preserve the limitation that small or isolated effects cannot be ruled out. “Die nächste Schwierigkeit zu senken” also leaves the next adjustment implicit.",
-   "fix": "Kein Beleg dafür, dass Bitcoin-Miner von 2009 bis 2026 das Mining verlangsamten oder Zeitstempel verschoben, um bei der nächsten Schwierigkeitsanpassung eine niedrigere Schwierigkeit zu erreichen; kleine oder vereinzelte Effekte lassen sich nicht ausschließen."
+   "problem": "The standalone description omits Bitcoin, reduces “ease the next difficulty reset” to “die nächste Schwierigkeit zu senken,” and leaves the limitation vague with “kleine oder einzelne Effekte bleiben offen.” The English says those effects cannot be ruled out.",
+   "fix": "Kein Beleg dafür, dass Bitcoin-Miner von 2009 bis 2026 das Mining verlangsamten oder Zeitstempel auf einen späteren Zeitpunkt setzten, um das Mining nach der nächsten Schwierigkeitsanpassung zu erleichtern. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen."
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 8,
-   "problem": "“Kaum vorverschoben” can be read as moved to an earlier time. The measured shift was toward later recorded times.",
-   "fix": "Replace “und die aufgezeichneten Zeiten wurden kaum vorverschoben” with “und die aufgezeichneten Zeitpunkte waren nur geringfügig nach hinten verschoben”."
+   "problem": "“Kaum vorverschoben” can mean moved to an earlier time. The measured shift was toward later recorded times.",
+   "fix": "Die Blöcke kamen nicht nennenswert langsamer, und die aufgezeichneten Zeiten lagen nur geringfügig später als erwartet."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“Was sich nicht erkennen lässt” makes the limitation sound general. “What it can't see” refers to this study.",
-   "fix": "<b>Was diese Studie nicht erfassen kann:</b> was einzelne Miner oder Pools taten, vereinzelte Manipulationen oder Effekte unterhalb der von uns festgelegten Schwellen."
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Wie lange diese Blöcke gedauert haben” describes how long the blocks lasted, rather than how long it took to produce them. This is the comparison that explains how the adjustment works.",
+   "fix": "wie lange es gedauert hat, diese Blöcke zu erzeugen"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Um zwei Stunden nach vorne verschoben” can mean moved two hours earlier in German. The allowance described here is for a later timestamp.",
-   "fix": "Ein um zwei Stunden später angesetzter Zeitstempel für einen einzelnen Block wäre im Normalfall weiterhin zulässig."
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Das macht es zu einem ungewöhnlich klaren Ort zum Hinschauen” is a literal rendering that obscures the point: the preceding facts make Bitcoin a particularly clear case in which to examine coordination.",
+   "fix": "Deshalb lässt sich bei Bitcoin ungewöhnlich gut untersuchen, ob sich konkurrierende Miner trotzdem koordinieren."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 79,
-   "problem": "In “mit dem Trend der fünf Tage davor verglichen, abzüglich desselben Maßes aus der Zeitraummitte”, the subtraction can be read as modifying the trend. The test subtracts the mid-period measure from the result of the last-day comparison.",
-   "fix": "Replace the clause beginning “im Test” with “im Test wird zunächst die Abweichung des letzten Tages vom Trend der fünf vorhergehenden Tage berechnet. Davon wird die entsprechend berechnete Abweichung für die Mitte des Zeitraums abgezogen (+1,6 %).”"
+   "severity": "major",
+   "segment": 30,
+   "problem": "In the standalone alt text, “Bestätigung” can read as a confirmed result rather than a label for the tested half. “Explorationshälfte” does not explain which data are meant, and “langsamerer letzter Tag” does not say that it was the blocks that came more slowly.",
+   "fix": "Bitcoin-Schwierigkeitsanpassungen: Punkte und Intervalle zeigen die Schätzungen als Anteil am jeweils kleinsten relevanten Effekt. In der getesteten Hälfte der Zeiträume: Verlangsamung der Blockfolge am letzten Tag +1,6 % (−0,7 % bis +3,9 %); letzter Zeitstempel +74 s später als erwartet (+18 bis +132 s). In der zuerst untersuchten Hälfte lagen die entsprechenden Werte bei −0,8 % und −48 s. Eine gestrichelte Linie markiert 100 %."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 86,
-   "problem": "“Die Zahlen zeigen also keine Veränderung” can be read as evidence that behavior stayed unchanged. The English says only that these descriptive figures do not establish a recent change.",
-   "fix": "Aus diesen Zahlen lässt sich daher nicht ableiten, dass sich das Verhalten der Miner in jüngerer Zeit verändert hat."
+   "severity": "major",
+   "segment": 36,
+   "problem": "The duplicate alt text has the same standalone ambiguity: “Bestätigung” can be read as a result, “Explorationshälfte” leaves the data subset unexplained, and “langsamerer letzter Tag” leaves the measured quantity unclear.",
+   "fix": "Bitcoin-Schwierigkeitsanpassungen: Punkte und Intervalle zeigen die Schätzungen als Anteil am jeweils kleinsten relevanten Effekt. In der getesteten Hälfte der Zeiträume: Verlangsamung der Blockfolge am letzten Tag +1,6 % (−0,7 % bis +3,9 %); letzter Zeitstempel +74 s später als erwartet (+18 bis +132 s). In der zuerst untersuchten Hälfte lagen die entsprechenden Werte bei −0,8 % und −48 s. Eine gestrichelte Linie markiert 100 %."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 122,
-   "problem": "“Oder einige Pools verschoben Zeitstempel, die meisten nicht” drops the explicit hypothetical framing and can read as a report of what pools did. “Einige” also loses the emphasis on a few pools.",
-   "fix": "Oder nehmen wir an, einige wenige Pools hätten Zeitstempel verschoben, die meisten aber nicht."
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Ein Test gilt als ‘ausgeschlossen’” makes it sound as though the test itself was excluded. The quoted word is the classification assigned to the result under the stated rule.",
+   "fix": "Das Testergebnis lautet „ausgeschlossen“, wenn das gesamte Intervall links von der gestrichelten Linie liegt."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 238,
-   "problem": "“Betrug der mittlere Überschuss … 5,1 % langsamer” leaves the percentage without a clear grammatical referent. “Kein Ergebnis der Bestätigungsanalyse” suggests the value did not come from analysis of the confirmation half. It did; it is descriptive and is not a result of a confirmation test.",
-   "fix": "Für 2018 bis 2021 (Blöcke 500.000 bis 699.999; Epochen sind durch die Blockhöhen 225.000, 500.000 und 700.000 abgegrenzt) entsprach der mittlere Überschuss am letzten Tag in der getesteten Hälfte einer Verlangsamung um 5,1 % (49 Zeiträume). Das ist ein deskriptiver Teilgruppenmittelwert ohne Intervall und ohne Test, kein Ergebnis eines Bestätigungstests: Das Protokoll prüft nur die gemeinsame Schätzung über die gesamte Bestätigungshälfte."
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Wie viel langsamer oder schneller die Blöcke … kamen als der eigene Trend” compares the blocks to a trend without stating the quantity the trend predicts. The caption should make the comparison clear on its own.",
+   "fix": "Wie viel länger oder kürzer die Erzeugung der Blöcke an jedem Tag dauerte, als nach dem Trend des jeweiligen Zwei-Wochen-Zeitraums zu erwarten war, gemittelt über die 235 getesteten Zeiträume (jeder zweite Zeitraum, Dezember 2009 bis November 2026)"
   },
   {
    "id": "F10",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“Mit dem Trend der fünf Tage davor verglichen, abzüglich desselben Maßes” can attach the subtraction to the trend rather than to the deviation from that trend. “Läuft in den ersten Block … hinein” also obscures where the final day’s measurement ends.",
+   "fix": "Replace “Der letzte Tag läuft in den ersten Block des nächsten Zeitraums hinein” with “Der letzte Tag endet mit dem ersten Block des nächsten Zeitraums.” Replace the clause starting “im Test wird er” with “im Test wird zunächst die Abweichung vom Trend der fünf Tage davor berechnet. Davon wird die entsprechende Abweichung aus der Mitte des Zeitraums abgezogen (+1,6 %).”"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 86,
+   "problem": "“Die Zahlen zeigen also keine Veränderung” can read as a finding that miners’ behavior remained unchanged. The English says these untested figures do not establish that behavior changed.",
+   "fix": "Aus diesen Zahlen lässt sich daher nicht ableiten, dass sich das Verhalten der Miner in jüngerer Zeit verändert hat."
+  },
+  {
+   "id": "F12",
    "severity": "major",
-   "segment": 246,
-   "problem": "“Ob Miner … langsamer minen oder Zeitstempel auf einen späteren Zeitpunkt setzen” frames the test as identifying miners’ actions. The English describes testing for a slowdown or a timestamp shift in blockchain data, without attributing either to miners.",
-   "fix": "Unter den von uns geprüften Arbeiten fanden wir keinen auf Blockchain-Daten gestützten Test darauf, ob rund um Bitcoins Schwierigkeitsanpassungen Blöcke langsamer aufeinanderfolgten oder Zeitstempel zu späteren Zeitpunkten hin verschoben waren; diese Studie liefert einen solchen Test für jede infrage kommende Anpassung vom 30. Dezember 2009 bis 12. Dezember 2026, mit vorab festgelegten kleinsten relevanten Effekten."
+   "segment": 88,
+   "problem": "“Vorwärtsverschiebung … nach Epoche” does not tell a standalone reader whether the recorded time was earlier or later than expected, or that the estimates are grouped by time span.",
+   "fix": "Um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, nach Zeitabschnitt und im Vergleich zu den 600 Sekunden, die wir vorab als kleinste relevante Verschiebung festgelegt hatten"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“Mittlere Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” leaves the direction of the shift and the role of the listed time spans unclear in the standalone alt text.",
+   "fix": "Replace “Säulendiagramm der mittleren Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” with “Säulendiagramm dazu, um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, aufgeschlüsselt nach Zeitabschnitten”."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 100,
+   "problem": "The duplicate alt text also leaves the direction and grouping unclear with “mittlere Vorwärtsverschiebung … nach Epoche.”",
+   "fix": "Replace “Säulendiagramm der mittleren Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” with “Säulendiagramm dazu, um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, aufgeschlüsselt nach Zeitabschnitten”."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 130,
+   "problem": "“Sie kann” has no clear antecedent in the German. The preceding sentence names the results, which are plural, and the nearest feminine singular noun is “Schwierigkeitsuhr.” The limitation applies to the study.",
+   "fix": "Die Studie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der vorab festgelegten Schwellen ausschließen."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 139,
+   "problem": "“Timen … ihre Blöcke oder Zeitstempel” is unnatural and blurs two distinct possibilities: when pools produce blocks and what times they record in them.",
+   "fix": "Gehen einzelne Mining-Pools rund um die Anpassung alle zwei Wochen bei der zeitlichen Planung der Blockerzeugung oder beim Setzen von Zeitstempeln anders vor, ohne dass dies im netzwerkweiten Mittel sichtbar wird?"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 236,
+   "problem": "“Beide Hälften lesen sich … als ‘ausgeschlossen’” makes the data halves sound like the things being excluded. It is the results that fall into that category; the exploration half is not a second test.",
+   "fix": "Nach den Entscheidungsregeln fallen die Ergebnisse für beide Messgrößen in beiden Datenhälften in die Kategorie „ausgeschlossen“; die Explorationshälfte ist jedoch kein zweiter Test."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 237,
+   "problem": "“Kein Ergebnis der Bestätigungsanalyse” implies that the subgroup figure did not come from the analysis of the confirmation half. It did come from that half, but it was descriptive, not a confirmatory test result.",
+   "fix": "Das ist ein deskriptiver Teilgruppenmittelwert ohne Intervall und ohne Test, kein Ergebnis des Bestätigungstests: Das Protokoll prüft nur die gemeinsame Schätzung über die gesamte Bestätigungshälfte."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“Ob Miner … Zeitstempel auf einen späteren Zeitpunkt setzen” recasts a test for timing patterns in blockchain data as a test of whether miners actually set later timestamps. The study does not identify who or what caused the shift.",
+   "fix": "Unter den von uns geprüften Arbeiten fanden wir keinen Test anhand von Blockchain-Daten auf eine langsamere Blockfolge oder eine Verschiebung der Zeitstempel zu späteren Zeitpunkten bei Bitcoins Schwierigkeitsanpassungen. Diese Studie liefert einen solchen Test für jede infrage kommende Anpassung vom 30. Dezember 2009 bis 12. Dezember 2026; die kleinsten relevanten Effekte wurden vorab festgelegt."
   }
  ],
  "could_not_verify": [
-  "Rendered chart text and table cells not included in the supplied segment list.",
-  "Contents of linked pages, downloadable research materials, and archive copies."
+  "The supplied segments do not show which charts are configured as page-only or whether the rendered graphics provide context not present in the extracted text."
  ],
  "responses": {}
 }
