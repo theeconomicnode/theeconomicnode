@@ -68,7 +68,7 @@ Social posts already carry standalone and grade-6 rules (Dec 16-17). They are no
 
 ## 3c. Where the older guides lag (this file wins)
 
-- **VOICE.md section 3, "In 30 seconds"**: each bullet is a complete sentence that names its subject and leads with the result ("On Bitcoin, small coins were spent more often than..."), never a bare "Yes," "No," or "Partly:". The older line "each starting with its answer in a few words" is superseded.
+- **VOICE.md section 3, "In 30 seconds"**: each bullet is a complete sentence that names its subject and leads with the result ("Small bitcoin coins were spent more often than..."), never a bare "Yes," "No," or "Partly:". The older line "each starting with its answer in a few words" is superseded.
 - **Reading grades** (VOICE.md section 4; PLAYBOOK 7c): grade 8 for pages and 6 for posts are rough guides only, never a target or a block. The test is the three-reader target and this standard. `tools/distribute/check.py` warns only when a post is well above its guide.
 - **Evidence words** (VOICE.md section 5 and EVIDENCE-WORDS.md overlap): EVIDENCE-WORDS.md is the binding list, and the rule above its table decides cases the table doesn't name.
 - **Question headlines** stay (founder, December 19, 2026): a headline or search title may be a question, as VOICE.md section 3 allows, wherever it travels. There is no rule that every headline must state the finding; the finding sentence and short answer carry it.
