@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
- "post_sha256": "55631383e3a7761c15fdd37e8e8bb71322abc3b80ac414c2ba40be92f5d4d3e6",
+ "post_sha256": "ecb8b30cffbe8a980e903a3b91a53307bc8dab3e74219d80f7632214c3717e01",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
@@ -8,76 +8,68 @@
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0275,
+ "cost_usd": 0.0278,
  "usage": {
-  "prompt_tokens": 27055,
-  "completion_tokens": 5574,
-  "total_tokens": 32629,
+  "prompt_tokens": 27037,
+  "completion_tokens": 5711,
+  "total_tokens": 32748,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 8301,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4501,
+   "reasoning_tokens": 4469,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by the transaction description and by the social posts’ unclear population and unexplained chance adjustment. The video itself was not supplied for review.",
+ "verdict": "The Bluesky and X finding needs a population clarification before publication. The Bluesky link part and video chart accessibility text also need standalone context.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "bluesky part 1; x part 1",
-   "problem": "“Among Bitcoin amounts of at least 1,000 sats and under $10,000” does not identify the measured population as amounts recorded by on-chain transactions, including change. It can be read as covering Bitcoin amounts more broadly.",
-   "fix": "Write: “among amounts of at least 1,000 sats and under $10,000 created by Bitcoin transactions, including any change back to the sender.”"
+   "problem": "“Bitcoin transaction amounts” can read as whole transaction values. The figure is for individual amounts created by transactions, including change, not transactions themselves.",
+   "fix": "Replace “Bitcoin transaction amounts” with “amounts created by Bitcoin transactions, including change back to the sender.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
-   "where": "bluesky part 1; x part 1",
-   "problem": "“About 2.7% landed within 1% of a round dollar figure like $50 or $100, beyond chance” uses a chance-adjusted statistic without explaining the adjustment.",
-   "fix": "Write: “About 2.7 more in every 100 amounts landed within 1% of a round dollar figure like $50 or $100 than expected from amounts a little further away, 3% to 5% from the round number.”"
+   "where": "bluesky part 2",
+   "problem": "“The full study, with its data, methods and limitations” does not identify the study or offer a finding when the thread part appears alone.",
+   "fix": "Add: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, beyond what chance would give.” Keep the study link."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "bluesky part 1; x part 1",
-   "problem": "“No yen, pound or yuan pattern was detected” omits the study’s qualification that small patterns can be missed.",
-   "fix": "Add: “though small ones can be missed.”"
+   "rule": 8,
+   "where": "youtube video alt",
+   "problem": "“Extra share of outputs,” “Extra share on round dollar amounts” and “Four currencies against 16 made-up-rate placebos” do not name Bitcoin or explain that the extra shares are beyond chance. The made-up-rate ranges also lack explicit units.",
+   "fix": "Identify the charts as Bitcoin amounts, say the extra shares are beyond chance, and give the made-up-rate ranges in percentage points."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 8,
-   "where": "bluesky part 2",
-   "problem": "“The full study, with its data, methods and limitations” does not identify the study or offer a finding when this thread part travels alone.",
-   "fix": "Name the subject and add the finding: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures beyond what chance would give.” Retain the study link."
+   "rule": 2,
+   "where": "youtube part 1",
+   "problem": "“We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.",
+   "fix": "Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "rule": 1,
-   "where": "youtube part 1",
-   "problem": "“Every Bitcoin transaction creates one or more amounts (of at least 1,000 sats, leaving out data-only amounts)” presents the study’s exclusions as properties of every transaction.",
-   "fix": "Write: “Bitcoin transactions create amounts, including any change back to the sender. We counted amounts of at least 1,000 sats, leaving out data-only amounts.”"
-  },
-  {
-   "id": "F6",
    "severity": "major",
-   "rule": 8,
-   "where": "video alt",
-   "problem": "“Four currencies against 16 made-up-rate placebos” does not say that the figures measure the extra share of Bitcoin amounts on round currency figures. The alt text does not name Bitcoin.",
-   "fix": "Describe the third chart as the “extra share of Bitcoin amounts on round figures, beyond chance, under $10,000, 2023 to November 2026,” comparing each currency with 16 made-up exchange rates."
+   "rule": 10,
+   "where": "youtube part 1",
+   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.",
+   "fix": "Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”"
   }
  ],
  "could_not_verify": [
-  "The spoken script, charts, their visible source lines and captions, and subtitles cannot be checked without the video."
+  "The video itself was not supplied, so its narration, subtitles and displayed charts—including their source lines, units and captions—cannot be checked."
  ],
  "responses": {}
 }

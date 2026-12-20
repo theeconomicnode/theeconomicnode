@@ -2,19 +2,17 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-20, about $0.03 (one call shared by 2 posts on the same source).
 
-Publication is blocked by the transaction description and by the social posts’ unclear population and unexplained chance adjustment. The video itself was not supplied for review.
+The Bluesky and X finding needs a population clarification before publication. The Bluesky link part and video chart accessibility text also need standalone context.
 
 ## Findings
 
-- **F1** (critical, rule 2, bluesky part 1; x part 1): “Among Bitcoin amounts of at least 1,000 sats and under $10,000” does not identify the measured population as amounts recorded by on-chain transactions, including change. It can be read as covering Bitcoin amounts more broadly.  
-  Fix: Write: “among amounts of at least 1,000 sats and under $10,000 created by Bitcoin transactions, including any change back to the sender.”
-- **F2** (critical, rule 8, bluesky part 1; x part 1): “About 2.7% landed within 1% of a round dollar figure like $50 or $100, beyond chance” uses a chance-adjusted statistic without explaining the adjustment.  
-  Fix: Write: “About 2.7 more in every 100 amounts landed within 1% of a round dollar figure like $50 or $100 than expected from amounts a little further away, 3% to 5% from the round number.”
-- **F3** (major, rule 2, bluesky part 1; x part 1): “No yen, pound or yuan pattern was detected” omits the study’s qualification that small patterns can be missed.  
-  Fix: Add: “though small ones can be missed.”
-- **F4** (major, rule 8, bluesky part 2): “The full study, with its data, methods and limitations” does not identify the study or offer a finding when this thread part travels alone.  
-  Fix: Name the subject and add the finding: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures beyond what chance would give.” Retain the study link.
-- **F5** (critical, rule 1, youtube part 1): “Every Bitcoin transaction creates one or more amounts (of at least 1,000 sats, leaving out data-only amounts)” presents the study’s exclusions as properties of every transaction.  
-  Fix: Write: “Bitcoin transactions create amounts, including any change back to the sender. We counted amounts of at least 1,000 sats, leaving out data-only amounts.”
-- **F6** (major, rule 8, video alt): “Four currencies against 16 made-up-rate placebos” does not say that the figures measure the extra share of Bitcoin amounts on round currency figures. The alt text does not name Bitcoin.  
-  Fix: Describe the third chart as the “extra share of Bitcoin amounts on round figures, beyond chance, under $10,000, 2023 to November 2026,” comparing each currency with 16 made-up exchange rates.
+- **F1** (critical, rule 2, bluesky part 1; x part 1): “Bitcoin transaction amounts” can read as whole transaction values. The figure is for individual amounts created by transactions, including change, not transactions themselves.  
+  Fix: Replace “Bitcoin transaction amounts” with “amounts created by Bitcoin transactions, including change back to the sender.”
+- **F2** (major, rule 8, bluesky part 2): “The full study, with its data, methods and limitations” does not identify the study or offer a finding when the thread part appears alone.  
+  Fix: Add: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, beyond what chance would give.” Keep the study link.
+- **F3** (major, rule 8, youtube video alt): “Extra share of outputs,” “Extra share on round dollar amounts” and “Four currencies against 16 made-up-rate placebos” do not name Bitcoin or explain that the extra shares are beyond chance. The made-up-rate ranges also lack explicit units.  
+  Fix: Identify the charts as Bitcoin amounts, say the extra shares are beyond chance, and give the made-up-rate ranges in percentage points.
+- **F4** (major, rule 2, youtube part 1): “We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.  
+  Fix: Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”
+- **F5** (major, rule 10, youtube part 1): “The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.  
+  Fix: Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”
