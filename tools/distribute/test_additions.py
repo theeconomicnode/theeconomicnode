@@ -185,7 +185,7 @@ class CaveatTests(unittest.TestCase):
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                 thread = next(p for p in posts if p.labels['angle'] == 'finding')
                 raw = open(os.path.join(thread.dir, 'post.toml'), encoding='utf-8').read()
-                self.assertIn('What it does not show: ' + self.DNS, raw)        # Nostr article summary
+                self.assertIn("What it doesn't show: " + self.DNS, raw)        # Nostr article summary
             sd2 = study_root(root, slug='t', extra={'does_not_show': 'Not on the page.'}, page='<p>Other text.</p>')
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
                 package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media', '--reason', 'test without media'])
@@ -199,7 +199,7 @@ class CaveatTests(unittest.TestCase):
             reg = json.load(open(os.path.join(root, 'studies.json')))
             site = {'base_url': 'https://theeconomicnode.com', 'name': 'The Economic Node'}
             md = corpus.press(root, site, reg, reg['studies'][0])
-            for want in ('## The finding', 'Daily outputs did not rise.', '## What this does not show', self.DNS,
+            for want in ('## The finding', 'Daily outputs did not rise.', "## What it doesn't show", self.DNS,
                          'https://theeconomicnode.com/research/s/', 'CC BY 4.0', 'Suggested credit: The Economic Node (2027)',
                          'embed/k.svg'):
                 self.assertIn(want, md)
@@ -220,7 +220,7 @@ class DiscoveryTests(unittest.TestCase):
         d = package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         parts = package.discovery_parts(st, 'https://theeconomicnode.com/research/s/', {}, d)
         self.assertTrue(parts[0].startswith('6.7%'))
-        self.assertIn('What this does not show: L.', parts[1])
+        self.assertIn("What it doesn't show: L.", parts[1])
         self.assertTrue(parts[1].endswith('/research/s/'))
 
     def test_card_html(self):
@@ -460,6 +460,18 @@ class ShortsScriptTests(unittest.TestCase):
         self.assertEqual(set(sc), {'finding', 'limits'})
         self.assertEqual([x for x, _ in sc['limits']['lines']], ['First limit.', 'Second limit.', 'The strongest alternative explanation: A rival.'])
         self.assertIn('Result: Null result.', [x for x, _ in sc['finding']['lines']])
+
+    def test_finding_short_opens_on_the_plain_line(self):
+        # Dec 20, 2026 (social voice audit): plain line first, finding, what it doesn't show; no formal question
+        import shorts
+        from unittest import mock
+        sj = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'finding_sentence': 'X did not rise.', 'finding_type': 'null',
+              'limitations': ['First limit.'], 'does_not_show': 'It cannot rule out small cases.'}
+        with mock.patch.object(shorts, 'plain_line', return_value='We found no sign that X rises.'):
+            sc = shorts.scripts(sj, 'X did not rise. It cannot rule out small cases.')['finding']
+        self.assertEqual([x for x, _ in sc['lines']], ['We found no sign that X rises.', 'X did not rise.',
+                                                       "What it doesn't show: It cannot rule out small cases."])
+        self.assertTrue(sc['opens_plain'])
 
     def test_custom_lines_must_be_on_page_and_short(self):
         import shorts
