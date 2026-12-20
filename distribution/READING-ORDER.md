@@ -33,6 +33,17 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - The limits stay: 60 characters, Bitcoin in the title, never more conclusive than the finding, and the standalone test (WRITING-STANDARD.md section 3). The search title is separate and follows SEARCH-METADATA.md.
 - Before a study is booked, five title versions go through the title test (`tools/reader_sim/README.md`, "Titles"), beside the current titles of published studies. A title that no reader taps, or that three or more readers name a word in, is rewritten. The same title can swing between lists, so a version counts as better only when it wins beside different neighbours.
 
+**Reader questions and title wording** (tested on 68 study ideas and the 26 published, booked and open titles: each as a plain question inside lists of ten, read by twelve simulated newcomers twice and by six informed readers; twelve ideas in three wordings). The same idea moved from 1 of 24 taps to 12 with a different wording, so the wording is settled before the study is written, not after. This adds to "Titles" above:
+
+- Every study carries one reader question from the moment it is proposed: the question a newcomer would ask, which the study can answer. The title is built from it. The research repository's question screen (`ranking/README.md`, "Question screen and reader lanes") tests it in at least two wordings.
+- An everyday verb the reader does themselves: "pay", "spend", "lose", "send", "cost". "Does anyone actually use bitcoin to pay for things?" drew 16 of 24.
+- A comparison the reader already knows (a card payment, a bank transfer, cash, gold) or a claim they have heard, named plainly ("People say bitcoin is ...; is it?").
+- Something that can be counted. Questions with "how many", "how often" or "how much" drew no doubt; "Is bitcoin becoming ..." and "Is bitcoin safer ..." drew doubt from a third of readers or more.
+- No metaphor and no insider noun. Besides the words listed under "Titles": "block space", "node", "custody", "holders", "fixed supply", "quantum" and "claims" each cost the title most of its taps.
+- A wording counts only when it holds in two lists beside different neighbours. Never test beside one very strong title: it takes the taps from every other title in the list.
+- A study that keeps the informed readers and loses the newcomers in two or more wordings is not reworded further. Its title is written for the reader who follows Bitcoin, and it is not the lead item of a week.
+- The wording never widens the finding. A question about what people think, want or intend is not used when the record shows only coins and amounts.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
@@ -56,4 +67,13 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - A page that answers a trust question (About, Independence, Support) answers it in the first two paragraphs: who is behind this, who pays, what AI does.
 - Specialist words belong lower down or on specialist pages: "operational definitions", "frozen protocol", "datapackage", "null result", "DOI" were where readers left.
 
-**The simulation is a check for all of these.** A new or rewritten article, entrance page, chart text or batch of posts is read by twelve simulated newcomers before a person sees it (`tools/reader_sim/README.md` says how, and what blocks). It is a simulation: it points to where readers stop, and it does not replace the fact review, the outside reviews or the human editor.
+**Numbers an expert will check** (tested with a panel of five simulated experts on the six published studies, 30 reads; 43 of the 120 figures they tried to reconcile between the article and the deeper sections did not match at first read). Specialists read the article too, and compare it with the table under the chart and with "Methods and full results". So:
+
+- A number in the article that is fitted, pooled or modelled says so in the same sentence in a few plain words ("fitted across all eight sizes"), or the "Show the numbers" table beside it shows that same statistic. An article sentence never describes a direction ("fell", "rose") that its own table contradicts.
+- Where the article and a table use different cut-offs or periods for what reads as the same figure, the sentence names its cut-off.
+- A subgroup or period that crosses the study's own bar is named in "What we can't tell" or linked from it, even when the pooled result does not cross it.
+- A heading or a "Questions" answer says no more about what was fixed in advance than the audit trail records ("set before the test was run", not "fixed in advance and blind", when the data had been explored).
+- One figure has one rounding everywhere on the page.
+- The specialist's basics (sample size, interval, estimator, what was set in advance) are not added to the article. They sit in the "Study at a glance" card that opens "Methods and full results", one tap from the "For specialists" line (`tools/STUDY-PACKAGE.md`, "Expert layers").
+
+**The simulation is a check for all of these.** A new or rewritten article, entrance page, chart text or batch of posts is read by twelve simulated newcomers before a person sees it (`tools/reader_sim/README.md` says how, and what blocks). It is a simulation: it points to where readers stop, and it does not replace the fact review, the outside reviews or the human editor. A study is also read by the five simulated experts before its preview: a figure they cannot reconcile, or a basic item they cannot find, blocks the preview (`tools/reader_sim/README.md`, "Expert panel").
