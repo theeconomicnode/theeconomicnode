@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
-from plain_words import AUDIT_WORDING, PLAIN_TOP_RE  # noqa: E402
+from plain_words import AUDIT_WORDING, EMAIL_TRIP_RE, PLAIN_TOP_RE  # noqa: E402
 
 SITE = q.SITE
 WINDOW_DAYS = 14
@@ -93,7 +93,8 @@ def sentences(text):
 
 
 def study_email_warnings(sj):
-    """Advisory: the two supporting fields should each be one sentence of at most MAX_SUPPORT_WORDS words."""
+    """Advisory: the two supporting fields should each be one sentence of at most MAX_SUPPORT_WORDS words, and no
+    email field should carry a phrase from plain_words.EMAIL_TRIP_PHRASES."""
     W = []
     for k in SUPPORT_FIELDS:
         ss = sentences(sj.get(k))
@@ -101,6 +102,11 @@ def study_email_warnings(sj):
             W.append(f'{k}: {len(ss)} sentences; the email works best with one')
         W += [f'{k}: sentence of {len(x.split())} words (aim for {MAX_SUPPORT_WORDS} or fewer)' for x in ss
               if len(x.split()) > MAX_SUPPORT_WORDS]
+    # Phrases simulated subscribers could not picture, in any field the email copies (finding_sentence included).
+    for k in EMAIL_FIELDS + ('for_you',):
+        first = (sentences(sj.get(k)) or [''])[0] if k == 'for_you' else (sj.get(k) or '')
+        W += [f'{k}: "{w}" tripped simulated subscribers; say it in everyday words'
+              for w in sorted({m.group(0).lower() for m in EMAIL_TRIP_RE.finditer(first)})]
     return W
 
 

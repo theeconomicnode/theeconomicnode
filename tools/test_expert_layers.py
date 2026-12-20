@@ -131,3 +131,38 @@ class Panel(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MethodNotes(unittest.TestCase):
+    """Notes and email audit (founder, Dec 20, 2026): every study links from its methods layer to the notes that explain it."""
+    def test_rules_pick_notes_and_block_sits_after_the_card(self):
+        sj = {'at_a_glance': GLANCE, 'finding_type': 'supported; H2 not supported'}
+        out = build.add_method_notes(build.add_glance(PAGE, ENTRY, sj), sj)
+        self.assertLess(out.index('id="at-a-glance"'), out.index('class="spec method-notes"'))
+        self.assertLess(out.index('class="spec method-notes"'), out.index('id="technical-summary"'))
+        self.assertIn('/methods/notes/what-a-full-node-can-and-cannot-tell-us/', out)
+        self.assertIn('/methods/notes/why-we-timestamp-protocols/', out)
+        self.assertIn('/methods/notes/what-happens-when-a-hypothesis-fails/', out)
+        self.assertNotIn('when-a-transaction-is-not-a-payment', out)          # the page never says "payment"
+        self.assertEqual(build.add_method_notes(out, sj), out)                # once
+
+    def test_no_card_still_gets_links_and_text_rules_apply(self):
+        out = build.add_method_notes(PAGE.replace('<p>x</p>', '<p>An output is not a payment.</p>'), {'finding_type': 'confirmed'})
+        self.assertIn('class="spec method-notes"', out)
+        self.assertIn('when-a-transaction-is-not-a-payment', out)
+        self.assertNotIn('what-happens-when-a-hypothesis-fails', out)
+        self.assertLessEqual(out.count('/methods/notes/'), build.METHOD_NOTES_MOST)
+
+    def test_every_rule_points_at_a_note_that_exists(self):
+        for slug, _, _ in build.METHOD_NOTES:
+            self.assertTrue(os.path.isfile(os.path.join(build.ROOT, 'content', 'methods-notes', slug + '.html')), slug)
+
+
+class EmailFieldWarnings(unittest.TestCase):
+    def test_trip_phrases_warn_and_plain_fields_do_not(self):
+        sys.path.insert(0, os.path.join(build.ROOT, 'tools', 'distribute'))
+        import digest
+        self.assertEqual(digest.study_email_warnings({'reader_question': 'Do fees rise?', 'finding_sentence': 'They rose.',
+                                                      'why_it_matters': 'Space is scarce.', 'does_not_show': 'It is about coins.'}), [])
+        w = digest.study_email_warnings({'finding_sentence': 'About 3 in 100 are round beyond chance.', 'does_not_show': 'Pools may differ.'})
+        self.assertTrue(any('beyond chance' in x for x in w)); self.assertTrue(any('pools' in x for x in w))

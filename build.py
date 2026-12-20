@@ -3046,7 +3046,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = layer_contents(add_layer_citation(add_glance(compact_top(new, s['slug']), s, sj), s))
+                new = layer_contents(add_layer_citation(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj), s))
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3165,6 +3165,70 @@ def add_glance(doc, entry, sj=None):
     block = glance_block(entry, sj)
     if not block: return doc
     m = re.search(r'<details class="layer" id="evidence">.*?</summary>.*?</h2>', doc, re.S)
+    return doc[:m.end()] + block + doc[m.end():] if m else doc
+
+# Which methods notes a study's "Methods and full results" layer links to (notes and email audit, founder approval
+# Dec 20, 2026: no study page linked to any note, and readers with background who reached one left with more trust).
+# (note slug, link text, rule). A rule is None (every study) or a regular expression tried on the study's result
+# labels (study.json finding_type and outcome) and its page text.
+METHOD_NOTES = (
+    ('what-a-full-node-can-and-cannot-tell-us', "what Bitcoin's record can and can't show", None),
+    ('why-we-timestamp-protocols', 'why tests are fixed before the results', None),
+    ('what-happens-when-a-hypothesis-fails', 'what we do when a prediction fails', r'not supported|unresolved|\bnull\b|narrower|inconclusive|ruled out'),
+    ('when-is-a-result-economically-meaningful', 'how we judge whether an effect is big enough to matter', r'economically meaningful|large enough to matter|smallest effect'),
+    ('when-a-transaction-is-not-a-payment', 'why a transaction is not a payment', r'\bpayments?\b'),
+)
+METHOD_NOTES_MOST = 5
+
+def method_notes_block(sj, text=''):
+    """"How to read this study's method": up to METHOD_NOTES_MOST links to the methods notes, chosen by rule. English-only,
+    like the card above it, so it adds no translation segment; a note that is not in the build is left out."""
+    labels = f'{sj.get("finding_type") or ""} {sj.get("outcome") or ""}'
+    plain = re.sub(r'<[^>]+>', ' ', text)
+    always = [(n, t) for n, t, rule in METHOD_NOTES if rule is None]
+    # the result-label rules first, then the page-text rules, so a study with a failed prediction always gets that note
+    by_label = [(n, t) for n, t, rule in METHOD_NOTES if rule and re.search(rule, labels, re.I)]
+    by_text = [(n, t) for n, t, rule in METHOD_NOTES if rule and (n, t) not in by_label and re.search(rule, plain, re.I)]
+    picks = [(n, t) for n, t in (always + by_label + by_text)
+             if os.path.isfile(os.path.join(ROOT, 'content', 'methods-notes', n + '.html'))][:METHOD_NOTES_MOST]
+    if not picks: return ''
+    return ('<!--en-only--><p class="spec method-notes" data-audio="skip">How to read this study\'s method: '
+            + ' · '.join(f'<a href="/methods/notes/{n}/">{html.escape(t)}</a>' for n, t in picks) + '</p><!--/en-only-->')
+
+def guide_example_warnings(dist=None):
+    """Examples quoted in the guides that no longer match the study they quote (notes and email audit, founder approval
+    Dec 20, 2026: the charts guide gave a chart size and the citing guide a citation key from an earlier version of the
+    study). Checks, against the built site: the width and height in a quoted embed snippet and the doubled size quoted
+    after it, and every BibTeX key quoted beside a link to a study's cite.bib. Warnings, not failures."""
+    dist = dist or DIST; W = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'methods-notes', '*.html'))):
+        t = html.unescape(open(f, encoding='utf-8').read()); name = os.path.basename(f)
+        for m in re.finditer(r'/research/([a-z0-9-]+)/embed/([a-z0-9.-]+\.svg)"[^>]*?width="(\d+)" height="(\d+)"', t, re.S):
+            svg = os.path.join(dist, 'research', m.group(1), 'embed', m.group(2))
+            vb = re.search(r'viewBox="0 0 (\d+) (\d+)"', open(svg, encoding='utf-8').read(600)) if os.path.isfile(svg) else None
+            if not vb: continue
+            if (m.group(3), m.group(4)) != vb.groups():
+                W.append(f'{name}: quotes {m.group(2)} as {m.group(3)} by {m.group(4)}; the live chart is {vb.group(1)} by {vb.group(2)}')
+            for d in re.finditer(r'gives a ([\d,]+) by ([\d,]+) pixel image', t):
+                want = (f'{2 * int(vb.group(1)):,}', f'{2 * int(vb.group(2)):,}')
+                if d.groups() != want:
+                    W.append(f'{name}: says doubling gives {d.group(1)} by {d.group(2)} pixels; from the live chart it is {want[0]} by {want[1]}')
+        bib = re.search(r'/research/([a-z0-9-]+)/cite\.bib', t)
+        live = os.path.join(dist, 'research', bib.group(1), 'cite.bib') if bib else ''
+        if os.path.isfile(live):
+            keys = set(re.findall(r'^@\w+\{([^,]+),', open(live, encoding='utf-8').read(), re.M))
+            for k in sorted(set(re.findall(r'@\w+\{([A-Za-z0-9_-]+),', t)) | set(re.findall(r'\\cite\{([A-Za-z0-9_-]+)\}', t))):
+                if k not in keys:
+                    W.append(f'{name}: quotes citation key {k}; the live cite.bib has {", ".join(sorted(keys))}')
+    return W
+
+def add_method_notes(doc, sj):
+    """Puts the links after the "Study at a glance" card, or first in "Methods and full results" when there is no card. Once."""
+    if 'class="spec method-notes"' in doc: return doc
+    block = method_notes_block(sj, doc)
+    if not block: return doc
+    m = (re.search(r'<h3 id="at-a-glance">.*?</div><!--/en-only-->', doc, re.S)
+         or re.search(r'<details class="layer" id="evidence">.*?</summary>.*?</h2>', doc, re.S))
     return doc[:m.end()] + block + doc[m.end():] if m else doc
 
 CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
@@ -3993,6 +4057,13 @@ def check():
     # The funding and interests sentence on study pages is the one already live on About (founder, Dec 20, 2026).
     if (d := disclosure()) and d not in html.unescape(open(os.path.join(ROOT, 'content', 'about.html'), encoding='utf-8').read()):
         bad.append('site.json study_disclosure.text is no longer on the About page word for word: change both together')
+    # Every published study links from its methods layer to the notes that explain its method (founder, Dec 20, 2026).
+    for st in REG['studies']:
+        pf = os.path.join(DIST, 'research', st['slug'], 'index.html')
+        if st.get('published') and os.path.isfile(pf):
+            pd = open(pf, encoding='utf-8').read()
+            if '<details class="layer" id="evidence"' in pd and 'class="spec method-notes"' not in pd:
+                bad.append(f'research/{st["slug"]}/ has no "How to read this study\'s method" links (build.py add_method_notes)')
     for f in files:
         if not f.endswith('.html'): continue
         for src in re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(S['base_url']) + r'(/[^"]+)"', open(f, encoding='utf-8').read()):
@@ -4048,6 +4119,7 @@ def check():
             m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
             if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
             else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
+    for w in guide_example_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
