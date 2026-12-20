@@ -142,6 +142,15 @@ class ChartAuditRules(unittest.TestCase):
         r = sc.check_chart(self.svg('<text x="300" y="200" font-size="13">how long the coins sat unspent</text>'))
         self.assertFalse(any('stopped at' in m for l, m in r))
 
+    def test_held_out_multiplier_after_number_and_compact_transform(self):
+        self.assertEqual(len(sc.PLOT_WORDS.findall('Held out (2026); 2× faster')), 2)
+        self.assertEqual(sc.reversed_axes('<svg><g transform="translate(10-5)"><text x="1" y="2">3</text></g></svg>'), [])
+        self.assertEqual(sc._placed_text('<svg><g transform="translate(10-5)"><text x="1" y="2">3</text></g></svg>')[0][:2], (11.0, -3.0))
+
+    def test_drawn_title_is_empty_without_a_house_title(self):
+        self.assertEqual(sc.drawn_title('<svg><text x="5" y="390" font-size="12">0</text><text x="16" y="30" font-size="24">Real title</text></svg>'), '')
+        self.assertEqual(sc.drawn_title(self.svg('')), 'Bitcoin fees were 36% higher')
+
     def test_palette(self):
         self.assertEqual(sc.check_palette(self.svg('<rect x="1" y="1" width="9" height="9" fill="#c2571a"/><line stroke="#D0D7DE"/>')), [])
         r = sc.check_palette(self.svg('<rect x="1" y="1" width="9" height="9" fill="#ff00aa"/>'))

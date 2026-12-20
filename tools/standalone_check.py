@@ -29,7 +29,7 @@ be the key chart.
 CHART RULES FROM THE DECEMBER 20, 2026 CHART AUDIT (STUDY-PACKAGE.md "Chart rules from the reader tests"). All warn; they
 were added as warnings and are raised to failures only by a recorded decision:
   words inside the plot that simulated newcomers stopped at ("sats", "tenth", "log scale", "annualised", "beyond chance",
-  "Fixed age mix", "timestamp shift", "inscriptions", "×2"), looked for in every label of a shared chart, not only its title;
+  "held out", "Fixed age mix", "timestamp shift", "inscriptions", "×2"), looked for in every label of a shared chart, not only its title;
   a number axis that runs backwards (high values on the left, or at the bottom), or a note that has to say so ("fewer to
   the right"): a chart reads in the direction of its title;
   a colour that is not in tools/chart_palette.py;
@@ -176,6 +176,14 @@ def chart_texts(svg):
     return title, sub, ts
 
 
+def drawn_title(svg):
+    """The title drawn in a chart image, or '' when the file has no title in the house form (a 20 or 22 px line among
+    its first four texts). chart_texts() falls back to the first text of any kind; a caller that shows the title to
+    readers must not."""
+    first = re.findall(r'<text([^>]*)>', svg, re.S)[:4]
+    return chart_texts(svg)[0].strip() if any(re.search(r'font-size="2[02]"', a) for a in first) else ''
+
+
 def chart_footer(svg):
     """The note under the chart: the run of consecutive <text> lines at the same x that contains the Source line."""
     key = lambda a: tuple(m.group(1) if m else None for m in (re.search(r'\b%s="([^"]+)"' % k, a) for k in ('x', 'font-size')))
@@ -250,7 +258,7 @@ def _geometry(svg):
 # distribution/READING-ORDER.md, "Charts"). Looked for in every line of a shared chart. A warning: a few have plain uses.
 PLOT_WORDS = re.compile(r"\b(?:sats|satoshis?|tenths?|deciles?|quintiles?|percentiles?|log(?:arithmic)?[- ]scale|annuali[sz]ed|"
                         r"beyond chance|fixed age mix|timestamp shift|the test['’]s bar|inscriptions?|basis points|bps|"
-                        r"vbytes?|sat/vB|p[- ]?value|std\.? ?dev|sigma)\b|[×÷]\s?\d", re.I)
+                        r"vbytes?|sat/vB|p[- ]?value|std\.? ?dev|sigma|held[- ]out)\b|[×÷]\s?\d|\d\s?[×÷]", re.I)
 SAYS_REVERSED = re.compile(r"\b(?:fewer|less|lower|smaller|slower|older|weaker|cheaper) (?:to|on) the right\b|"
                            r"\b(?:more|higher|larger|bigger|faster|newer|stronger|dearer) (?:to|on) the left\b|"
                            r"\b(?:reversed|inverted|flipped) (?:axis|scale)\b|\baxis (?:is )?(?:reversed|inverted|flipped)\b", re.I)
@@ -283,9 +291,11 @@ def _placed_text(svg):
             return 0.0
 
     def walk(el, dx, dy, anchor):
-        m = re.match(r'\s*translate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+))?', el.get('transform') or '')
+        m = re.match(r'\s*translate\(([^)]*)\)', el.get('transform') or '')
         if m:
-            dx += float(m.group(1)); dy += float(m.group(2) or 0)
+            nums = re.findall(r'-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?', m.group(1))
+            dx += float(nums[0]) if nums else 0.0
+            dy += float(nums[1]) if len(nums) > 1 else 0.0
         anchor = el.get('text-anchor') or anchor
         if el.tag.split('}')[-1] == 'text':
             if not len(el) and 'rotate' not in (el.get('transform') or ''):
@@ -369,7 +379,7 @@ def check_one_title(svg, page, figure, name='chart'):
     """One title per chart (chart audit, December 20, 2026): the title on the page is the title drawn in the image, which
     is also the heading in the chart gallery. Simulated readers who saw a stronger title on one of them left with a
     stronger belief than the study supports."""
-    on_page, in_image = page_chart_title(page, figure), chart_texts(svg)[0]
+    on_page, in_image = page_chart_title(page, figure), drawn_title(svg)
     if on_page and in_image and _norm_title(on_page) != _norm_title(in_image):
         return [('WARN', f'{name}: the page titles this chart "{on_page}" and its image says "{in_image}"; '
                          'use one title for both, never stronger than the picture')]

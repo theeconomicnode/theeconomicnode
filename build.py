@@ -2089,7 +2089,7 @@ def chart_shown_title(st, c):
     p = os.path.join(ROOT, 'studies', st['slug'], 'outputs', c.get('file') or '')
     drawn = ''
     if p.endswith('.svg') and os.path.isfile(p):
-        drawn = standalone_check.chart_texts(open(p, encoding='utf-8').read())[0].strip()
+        drawn = standalone_check.drawn_title(open(p, encoding='utf-8').read())
     drawn = drawn[:1].upper() + drawn[1:]
     return drawn or CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
 
