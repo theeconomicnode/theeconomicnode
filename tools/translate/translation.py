@@ -502,10 +502,11 @@ def close_fixed(path, lang, today=None):
     closes a finding only once the minimal-diff review of the edited segments has come back (status: delta_pending is
     empty); new findings from that review stay open as usual (founder, Dec 20, 2026). Returns the ids marked."""
     r = load(rfile(path, lang)); ids = []
-    if not r or not delta_pending(r)[0]: return ids   # nothing waits for a minimal-diff review, so nothing can be marked fixed
+    if not r or not (delta_pending(r)[0] or r.get('delta_reviews')): return ids   # no minimal-diff review pending or done, so nothing can be marked fixed
+    pending = bool(delta_pending(r)[0])   # edits answering the findings are waiting for their review
     resp = r.setdefault('responses', {})
     for f in r.get('findings', []):
-        if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f['id'], '')):
+        if f.get('severity') in BLOCK_SEVERITIES and (pending or not f.get('delta_review')) and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f['id'], '')):   # findings of a minimal-diff review stay open until fixed again
             resp[f['id']] = 'fixed: text edited ' + (today or __import__('datetime').date.today().isoformat()) + '; the edited segments go to the next minimal-diff review'; ids.append(f['id'])
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
     return ids
