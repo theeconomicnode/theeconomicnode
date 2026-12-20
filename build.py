@@ -1060,7 +1060,7 @@ def timestamps_body():
     readme = open(os.path.join(LEDGER, 'README.md'), encoding='utf-8').read()
     rules = readme[readme.find('## Rules'):] if '## Rules' in readme else ''
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
-            '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date, so it could not have been written after seeing the results. '
+            '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
             'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
             '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
             'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
@@ -1638,7 +1638,7 @@ def corrections_body():
             'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
             'stay online at their own addresses.</p>' +
             '<p><b>In short:</b> we change our published pages in the open. So far we have listed ' + f'{n_all} change{"" if n_all == 1 else "s"} across {n_studies} stud{"y" if n_studies == 1 else "ies"}, and '
-            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Most are wording or layout. Open a study below to see each one.</p>' +
+            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Open a study below to see each one.</p>' +
             '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
             '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
