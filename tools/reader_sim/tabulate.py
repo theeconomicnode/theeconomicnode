@@ -17,6 +17,7 @@ def norm(s): return re.sub(r'\s+', ' ', s or '').strip().lower()
 def words_before(page, quote):
     """Words of the page before the reader's last-read quote; None when the quote cannot be found."""
     q = norm(quote)[:60]
+    if not q: return None
     i = page.find(q)
     if i < 0 and len(q) > 30: i = page.find(q[:30])
     return None if i < 0 else len(page[:i].split())
@@ -25,7 +26,9 @@ def words_before(page, quote):
 def load(folder):
     res = collections.defaultdict(list)
     for f in sorted(glob.glob(os.path.join(folder, 'out_*.json'))):
-        v = os.path.basename(f).split('_')[1]
+        m = re.fullmatch(r'out_(.+)_([^_]+)\.json', os.path.basename(f))
+        if not m: continue
+        v = m.group(1)
         page = norm(open(os.path.join(folder, v + '.txt'), encoding='utf-8').read())
         for r in json.load(open(f, encoding='utf-8')):
             r['words'] = words_before(page, r.get('last_read'))
@@ -48,10 +51,12 @@ def main():
         for h in a.reach:
             i = page.rfind(h)
             pos = len(page[:i].split()) if i >= 0 else None
-            reach.append('-' if pos is None else str(sum(1 for r in rs if r['words'] is not None and r['words'] > pos)))
+            reach.append('-' if pos is None else str(sum(1 for r in rs if r.get('finished') or (r['words'] is not None and r['words'] > pos))))
         wrong = sum(1 for r in rs if r.get('wrong_belief', r.get('overreach', r.get('thinks_users_american'))) == 'yes')
         print(v, len(rs), sum(bool(r.get('finished')) for r in rs), round(sum(w) / len(w)) if w else '-',
               sum(bool(r.get('sayback_correct')) for r in rs), wrong, *reach, sep='  ')
+        lost = len(rs) - len(w)
+        if lost: print(f'  ({lost} reader(s) of {v}: last-read quote not found in the text; left out of words read)')
     trips = collections.Counter()
     for rs in res.values():
         for r in rs:

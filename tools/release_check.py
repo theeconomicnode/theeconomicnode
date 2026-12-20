@@ -869,7 +869,7 @@ def main(d):
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     oe = reading_order_errors(page)
-    out(('FAIL' if str(meta.get('date') or '') > ORDER_SINCE else 'WARN') if oe else 'PASS',
+    out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
         'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
     ge = layer1_glossary_errors(page)
     ge_old = str(meta.get('date') or '') <= '2026-12-16' and not os.environ.get('TEN_STRICT_READING')   # published before the rule: WARN until their next version
