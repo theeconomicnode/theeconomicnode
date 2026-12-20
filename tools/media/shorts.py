@@ -100,8 +100,6 @@ def scripts(sj, page_text):
                 lines.append((f"What it doesn't show: {dns}", f'study.json does_not_show (on the page): \'{dns}\''))
             else:
                 lines.append((f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\''))
-            while len(lines) > 2 and seconds([x for x, _ in lines]) > TARGET_S:
-                lines.pop()   # never the plain line or the finding
         else:
             lims = sj.get('limitations') or []
             if not lims:

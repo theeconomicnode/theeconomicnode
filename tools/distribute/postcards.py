@@ -57,7 +57,9 @@ def mismatches(c):
         return []
     parts = tomllib.load(open(p, 'rb')).get('parts') or [{}]
     text = parts[0].get('text', '')
-    miss = [n for n in re.findall(r'\d[\d,.]*%?', c['number']) if n.rstrip('.,') not in text]
+    fig = re.compile(r'\d[\d,.]*%?')
+    said = {n.rstrip('.,') for n in fig.findall(text)}   # whole figures: "2%" is not in a post that only says "22%"
+    miss = [n for n in (x.rstrip('.,') for x in fig.findall(c['number'])) if n not in said]
     return [f'{c["id"]}: the card\'s big line has {", ".join(miss)}, which the post\'s first part does not say; a card repeats '
             'the post\'s own claim (PLAYBOOK 7f rule 7)'] if miss else []
 

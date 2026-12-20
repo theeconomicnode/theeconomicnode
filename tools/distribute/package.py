@@ -900,7 +900,7 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            # Dec 20, 2026 (social voice audit): the finding Short is titled with the study's plain question, no label first
+            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
             title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
             title = title if len(title) <= 100 else entry['title'][:100]
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
