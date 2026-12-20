@@ -108,6 +108,7 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 |---|---|
 | id, slug, title | study number, URL name, title |
 | version, date | e.g. "1.0", ISO date of this version |
+| plain (in studies.json, not study.json) | one plain sentence of at most 30 words that the home page card and the research register show for the study: the finding with no unit, code or statistical term ("beyond chance", "sats"), never wider than the finding sentence, and about coins or amounts where the finding is (founder decision, December 20, 2026; `build.py --check` fails a published study without one) |
 | question, short_answer | the research question, and the short answer: the study's abstract, reused by Zenodo, dataset cards and the corpus, so two or three plain sentences that stand alone, never a bare "Yes," or "Mostly ..." (WRITING-STANDARD.md section 3; `tools/standalone_check.py`) |
 | search_title | Google's title, at most 60 characters, no brand: the reader's search question in plain words plus the one technical term people type (explained in plain words in search_description, WRITING-STANDARD.md section 3), no filler word at the end, no promotional or overclaiming words, never broader than the finding (SEARCH-METADATA.md operating rules; release check 22) |
 | search_description | 70-160 characters for search results and share cards: question or finding, key qualification, scope; no method wording (SEARCH-METADATA.md; release check 22) |
