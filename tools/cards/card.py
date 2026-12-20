@@ -78,8 +78,10 @@ document.querySelectorAll('[data-fit]').forEach(function(e){var min=parseFloat(e
 while(over(e)&&fs>min){fs=Math.max(min,fs-1);e.style.fontSize=fs+'px'}
 if(over(e))bad.push(e.getAttribute('data-fit')+' does not fit, even at '+fs+'px: shorten it')});
 var c=document.getElementById('card').getBoundingClientRect(),W=c.width,H=c.height;
-document.querySelectorAll('svg text').forEach(function(t){if(!t.textContent.trim())return;var r=t.getBoundingClientRect();
-if(r.left<-0.5||r.right>W+0.5||r.top<-0.5||r.bottom>H+0.5)bad.push('chart label "'+t.textContent.trim().slice(0,40)+'" runs past the edge')});
+var cr=document.getElementById('card').getBoundingClientRect();
+document.querySelectorAll('svg text').forEach(function(t){if(!t.textContent.trim())return;var r=t.getBoundingClientRect(),o=t.ownerSVGElement,
+b=(o&&getComputedStyle(o).overflow!=='visible')?o.getBoundingClientRect():cr;
+if(r.left<b.left-0.5||r.right>b.right+0.5||r.top<b.top-0.5||r.bottom>b.bottom+0.5)bad.push('chart label "'+t.textContent.trim().slice(0,40)+'" runs past the edge')});
 var min=parseFloat(root.getAttribute('data-min-type')||0);
 if(min){var seen={};document.querySelectorAll('body *').forEach(function(e){if(e.closest('[data-brand],script,style'))return;
 var own=Array.prototype.some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()});if(!own)return;
@@ -140,7 +142,7 @@ def fmt(v, unit=''):
 def line_chart(spec, W, H, k=1):
     series = spec['series']
     xs = spec['x']
-    pad_l, pad_r, pad_t, pad_b = round(64 * k), round(190 * k), 12, round(40 * k)
+    pad_l, pad_r, pad_t, pad_b = round(64 * k), round(190 * k), round(12 * k), round(40 * k)
     f18, f17, f20 = round(18 * k), max(round(17 * k), round(18 * k)), round(20 * k)
     pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
     vals = [v for s in series for v in s['values'] if v is not None]
@@ -158,8 +160,8 @@ def line_chart(spec, W, H, k=1):
     for i in range(0, len(xs), step):
         out.append(f'<text x="{X(i):.1f}" y="{H-8}" text-anchor="middle" font-size="{f18}" fill="{INK3}">{html.escape(str(xs[i]))}</text>')
     ends = []
-    for k, s in enumerate(series):
-        c = SERIES[k]
+    for j, s in enumerate(series):
+        c = SERIES[j]
         pts = [(X(i), Y(v)) for i, v in enumerate(s['values']) if v is not None]
         d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
         out.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
@@ -226,6 +228,8 @@ def validate(spec):
     series = spec.get('series') or []
     if len(series) > len(SERIES): errs.append(f'at most {len(SERIES)} series; fold the rest into "Other" or use separate cards')
     if spec.get('chart') == 'bar' and len(series) != 1: errs.append('bar cards take exactly one series')
+    if spec.get('chart') == 'bar' and spec.get('shape') == 'phone' and len(spec.get('x') or []) > 7:
+        errs.append('a phone bar card takes at most 7 bars; a share image shows a few bars, not a table')
     for s in series:
         if len(s.get('values', [])) != len(spec.get('x', [])): errs.append(f'series "{s.get("name")}" length does not match x')
     if len(spec.get('alt', '')) > 1000: errs.append('alt text over 1,000 characters (Bluesky and X limits)')
@@ -242,6 +246,8 @@ def chart_card(spec):
     phone = shape == 'phone'
     k = 1.9 if phone else 1                              # the smallest chart lettering (17px) clears the phone minimum
     cw, ch = w - 2 * 72, 600 if phone else 330
+    drop = 42 if spec.get('boundary') and not phone else 0     # wide shape: the one-line boundary takes this much room
+    ch -= drop
     plot = line_chart(spec, cw, ch, k) if spec['chart'] == 'line' else bar_chart(spec, cw, ch, k)
     src = spec['source']
     src_txt = 'Synthetic example data' if spec['kind'] == 'example' else (
@@ -254,7 +260,7 @@ def chart_card(spec):
     # coins or amounts, "This counts coins, not people or purchases."). The only text a share image adds to the chart.
     kind_px, title_px, sub_px, foot_px = (32, 60, 34, 32) if phone else (20, 44, 21, 19)
     boundary = (f'<div data-fit="boundary line" data-min="{max(MIN_TYPE[shape], sub_px - 2)}" style="margin-top:12px;font:500 {sub_px + 2}px/1.3 {SANS};'
-                f'color:{INK};max-height:{round((sub_px + 2) * 2.7)}px;overflow:hidden">{esc(spec["boundary"])}</div>') if spec.get('boundary') else ''
+                f'color:{INK};max-height:{round((sub_px + 2) * (2.7 if phone else 1.4))}px;overflow:hidden">{esc(spec["boundary"])}</div>') if spec.get('boundary') else ''
     head = f'''<div style="font:600 {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}{';margin-top:' + ('64px' if stamp and phone else '0')}">{html.escape(KINDS[spec['kind']])}</div>
   <div data-fit="title" data-min="{title_px - (12 if phone else 8)}" style="margin-top:16px;font:600 {title_px}px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:{round(title_px * (1.12 * (3 if phone else 2) + 0.3))}px;overflow:hidden;text-wrap:balance">{esc(spec['title'])}</div>
   {boundary}
@@ -277,7 +283,7 @@ def chart_card(spec):
 <div style="position:absolute;left:72px;right:72px;top:48px">
   {head}
 </div>
-<svg style="position:absolute;left:72px;top:{250 + (34 if boundary else 0)}px;font-family:{SANS}" width="{cw}" height="{ch - (34 if boundary else 0)}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
+<svg style="position:absolute;left:72px;top:{250 + drop}px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
   {foot}
   <div style="flex:none">{wordmark(24)}</div>

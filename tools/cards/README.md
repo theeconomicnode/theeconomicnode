@@ -49,7 +49,7 @@ python3 tools/cards/card.py --shape phone discovery SPEC.json OUT.png
 
 A card never cuts text off. Title, subtitle, sentence, caveat and source line shrink a little to fit, down to a floor. If the text still does not fit, a chart label runs past the picture's edge, or (phone shape) any lettering is under the minimum, the tool stops, says which text, and writes no image. Shorten the text in its source and run it again.
 
-`"boundary"` (chart cards, optional): one line straight under the title in normal text size, saying what the chart counts and does not. For charts about coins or amounts: `"This counts coins, not people or purchases."` It is the only text a share image adds to a chart.
+`"boundary"` (chart cards, optional): one line straight under the title in normal text size, saying what the chart counts and does not. For charts about coins or amounts: `"This counts coins, not people or purchases."` It is the only text a share image adds to a chart. On the wide shape it must fit on one line. A phone bar card takes at most 7 bars.
 
 A study's own chart (an SVG in `outputs/`) becomes a card through `card.svg_card()` (used by `tools/distribute/package.py`): the drawing with a small margin and the link strip, under the same edge check.
 

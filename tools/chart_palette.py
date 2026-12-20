@@ -46,10 +46,10 @@ def ordered(n, hue='orange'):
     ramp = _RAMPS[hue]
     if not 2 <= n <= len(ramp):
         raise ValueError(f'ordered() takes 2 to {len(ramp)} steps; group the rest or use small multiples')
-    if n == len(ramp):
-        return list(ramp)
-    lo, hi = 1, len(ramp) - 2          # skip the palest and the darkest unless all eight are needed
-    return [ramp[round(lo + (hi - lo) * i / (n - 1))] for i in range(n)]
+    pool = ramp if n == len(ramp) else ramp[1:] if n == len(ramp) - 1 else ramp[1:-1]   # skip the palest and darkest when there is room
+    out = [pool[round((len(pool) - 1) * i / (n - 1))] for i in range(n)]
+    assert len(set(out)) == n
+    return out
 
 
 ALL = set(c.lower() for c in SERIES + [GREY, GREY_DARK, ORANGE_SOFT, BLUE_SOFT, INK, INK2, LINE, SURFACE, BRAND_ORANGE]
