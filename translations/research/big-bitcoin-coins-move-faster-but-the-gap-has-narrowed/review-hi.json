@@ -1,123 +1,227 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "hi",
- "translation_sha256": "fe93d0f23e02c53b48ce5ca5418ed83ecd350e8b8b63b673cafa2df62ae71f2f",
- "source_sha256": "4fb9f7b1e90addf7fb1cf4caee8d787c34c680e01f143477ea2dc744ad474637",
+ "translation_sha256": "04ccb1294a1959ee6e732e0dec2ccc691c75c679dcde44183842d2de3b06b641",
+ "source_sha256": "bbf05eb211b959824c42709c82ea0d1b3a5b5a5bf26579415ebae31e39cdf4f1",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 182560,
- "tokens_in": 39040,
- "tokens_out": 7678,
- "cost_usd": 0.0774,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 187651,
+ "tokens_in": 40327,
+ "tokens_out": 10484,
+ "cost_usd": 0.0927,
  "usage": {
-  "prompt_tokens": 39040,
-  "completion_tokens": 7678,
-  "total_tokens": 46718,
+  "prompt_tokens": 40327,
+  "completion_tokens": 10484,
+  "total_tokens": 50811,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6036,
+   "reasoning_tokens": 6514,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to make clear what is being counted, which coins and periods the figures describe, and what the chart correction actually changed.",
+ "verdict": "Only after the fixes below. The title and several chart descriptions need to distinguish spending frequency from movement speed, and the methods explanation must distinguish summing bitcoin amounts from counting coins. The remaining fixes clarify comparisons, result labels and a disclosure about the corrected output.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 11,
-   "problem": "“सौ मिलियनवाँ हिस्सा” makes the unit definition hard to parse. The English defines a sat as one of a hundred million equal parts of one bitcoin.",
-   "fix": "(एक sat, एक बिटकॉइन के सौ मिलियन बराबर हिस्सों में से एक है।)"
+   "severity": "major",
+   "segment": 1,
+   "problem": "“तेज़ चलते हैं” can read as a claim about how quickly bitcoin moves once sent, rather than how often large coins are spent.",
+   "fix": "बड़े बिटकॉइन कॉइन छोटे कॉइन से ज़्यादा बार खर्च होते हैं, लेकिन यह अंतर घटा है"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“बने कुल कॉइन में से … खर्च हुए कॉइन घटाकर” reads as subtracting coin counts. The sentence is explaining how the amount of bitcoin held in each band was reconstructed.",
-   "fix": "इसलिए हर आकार-वर्ग के लिए, पहले ब्लॉक से किसी दिन तक बनाए गए कॉइन की कुल राशि में से उसी दिन तक खर्च हुए कॉइन की कुल राशि घटाकर, हम जान लेते हैं कि उस दिन उस वर्ग में कितना बिटकॉइन रखा था।"
+   "severity": "major",
+   "segment": 2,
+   "problem": "“कितनी बार चलेगा” leaves the event being counted unclear, and “टर्नओवर” on its own can mean business revenue to a Hindi reader. The standalone description should identify the comparison as one of spending rates.",
+   "fix": "क्या बिटकॉइन कॉइन के आकार से अंदाज़ा लगाया जा सकता है कि उस आकार के कॉइन कितनी बार खर्च होते हैं? 2014–2025 में बड़े कॉइन छोटे कॉइन से कहीं ज़्यादा बार खर्च हुए, लेकिन खर्च दरों का अंतर लगभग 54 गुना से घटकर 2023–25 में 6.5 गुना रह गया।"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 53,
-   "problem": "“यह मानकर भी कि विशेष महीने इन आँकड़ों को कितना हिला सकते हैं” makes the effect of particular months sound like an assumption. The English says the reported range holds even after taking that sensitivity into account.",
-   "fix": "अलग-अलग महीनों का इन आँकड़ों पर कितना असर पड़ सकता है, इसे ध्यान में रखने पर भी आकार-वर्गों की खर्च दरों के अंतर का सबसे बड़ा अवधि-वार अनुमान सबसे छोटे अनुमान का लगभग 6 से 11 गुना रहता है।"
+   "segment": 4,
+   "problem": "“तेज़ चलते हैं” can be read as movement speed rather than spending frequency.",
+   "fix": "बड़े बिटकॉइन कॉइन छोटे कॉइन से ज़्यादा बार खर्च होते हैं, लेकिन यह अंतर घटा है"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 76,
-   "problem": "“आकार का अंतर … स्थिर विशेषता नहीं है” reads as a claim about the difference in coin sizes themselves. The main finding is that the difference in spending rates by size is not fixed.",
-   "fix": "लेकिन बड़े कॉइन कितनी अधिक बार खर्च हुए, इसमें बहुत बदलाव आया। इसलिए आकार-वर्गों की खर्च दरों का अंतर इस प्रणाली की कोई स्थिर विशेषता नहीं है।"
+   "severity": "major",
+   "segment": 11,
+   "problem": "“खर्च दर के लगभग 39 गुने की दर” makes the comparison hard to follow, and “सौ मिलियनवाँ हिस्सा” obscures the definition of the unit used for the smaller coins.",
+   "fix": "<b>बड़े कॉइन अधिक बार खर्च होते हैं:</b> 2014–2025 में, रखी गई राशि के हिसाब से, 100 BTC या उससे बड़े कॉइन में रखे बिटकॉइन की खर्च दर 1,000–10,000 sats के कॉइन में रखे बिटकॉइन की दर की लगभग 39 गुनी थी। (एक बिटकॉइन में 100 मिलियन sats होते हैं।)"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 78,
-   "problem": "“जो कॉइन खर्च हुए” leaves the population for the 0.7-day average open: it can include all spent coins in the 100 BTC or more band. “The ones” refers to the 10,000 BTC or more coins spent in 2020–22.",
-   "fix": "2020–22 में खर्च हुए 10,000 BTC या उससे बड़े कॉइन औसतन 0.7 दिन पुराने थे। यह हर कॉइन को बराबर भार देकर निकाला गया औसत है, इसलिए इससे यह पता नहीं चलता कि उनमें से कितने एक दिन के भीतर खर्च हुए।"
+   "severity": "major",
+   "segment": 17,
+   "problem": "“ऊपर से दिखने वाला नियम” is a literal rendering that can mean a rule visible from above, and “अधिक चलते हैं” leaves the frequency comparison unclear.",
+   "fix": "पहली नज़र में दिखने वाला नियम: बड़े कॉइन ज़्यादा बार खर्च होते हैं"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 120,
-   "problem": "“उनकी सुस्ती के लगभग आधे” can mean about half of how slow those bands were. The accounting attributes about half or more of the decline in their turnover to growth in the amount held.",
-   "fix": "लेखे में, रखी गई राशि की यह बढ़ोतरी उनकी खर्च दर में आई गिरावट के लगभग आधे या उससे अधिक हिस्से का हिसाब देती है।"
+   "segment": 18,
+   "problem": "“बने कुल कॉइन में से ... खर्च हुए कॉइन घटाकर” reads as subtracting coin counts. The calculation in this passage gives the amount of bitcoin held, which requires summing the bitcoin amounts in the coins created and spent.",
+   "fix": "इसलिए पहले ब्लॉक से लेकर हर दिन तक, हर वर्ग में बने कॉइन की कुल बिटकॉइन राशि से खर्च हुए कॉइन की कुल बिटकॉइन राशि घटाकर हम जानते हैं कि उस दिन उस वर्ग में कितना बिटकॉइन रखा था।"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 137,
-   "problem": "“दूसरी परतों” can be read as “other layers” generally. The disclosure specifically concerns payments on second-layer networks such as Lightning.",
-   "fix": "Lightning Network जैसे दूसरी परत के नेटवर्क पर होने वाले भुगतान बिल्कुल दिखाई नहीं देते।"
+   "segment": 24,
+   "problem": "“हर कॉइन आकार ... खर्च हुआ” makes the size itself what was spent, and “अधिक टर्नओवर” replaces the plain explanation of what darker cells mean with an unexplained term.",
+   "fix": "2014 से 2025 तक और 2026 में 8 दिसंबर तक: हर आकार के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर; गहरे खाने ऊँची दर दिखाते हैं।"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 283,
-   "problem": "“1-में-100 अन्वेषण नमूने” puts the terms of the sampling rate in the wrong order for Hindi. The exploration sample was one transaction in a hundred, and the run used non-coinbase transactions outside that sample.",
-   "fix": "12 दिसंबर 2026 (19:08 UTC) को यह उन सभी गैर-कॉइनबेस लेनदेन पर एक बार चलाया गया जो अन्वेषण नमूने में शामिल नहीं थे (नमूना दर: 100 में से 1 लेनदेन), ब्लॉक 276,000–931,000, महीने 2014-01 से 2025-12 (1,251,096,310 लेनदेन)।"
+   "severity": "major",
+   "segment": 25,
+   "problem": "“टर्नओवर का हीटमैप” and “गहरे खाने अधिक टर्नओवर दिखाते हैं” do not explain the measure to a standalone reader. “बीच के आकार ... फीके पड़ते हैं” also assigns the colour change to the sizes rather than their cells.",
+   "fix": "आठ आकार-वर्गों के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर: 2014 से 2025 तक और 2026 में 8 दिसंबर तक। 2026 की दर को पूरे साल की दर के रूप में दिखाया गया है। गहरे खाने ऊँची दर दिखाते हैं। 100 BTC या उससे बड़े कॉइन 12 पूरे सालों में से 8 में सबसे सक्रिय वर्ग थे और कभी तीसरे स्थान से नीचे नहीं गए। 2020 से बीच के आकारों (0.01 से 1 BTC) के खाने हल्के पड़ते हैं, जबकि सबसे छोटे आकारों के खाने थोड़े गहरे होते हैं। 100+ BTC वर्ग की सालाना दर 2022 में अपने सबसे ऊँचे स्तर 106.8 पर पहुँची और 2023 से 12.7 से 19.1 के बीच रही।"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 312,
-   "problem": "“पूर्व शोध जाँचें” can be read as earlier checks in this project, rather than checks of prior research. “अंतिम योगदान जाँच” also leaves unclear whose contribution was checked.",
-   "fix": "पहले के शोध की जाँच: काम की शुरुआत में चरण A, अवधि परीक्षण से पहले चरण B, और इस अध्ययन के योगदान की अंतिम जाँच"
+   "segment": 37,
+   "problem": "“टर्नओवर का हीटमैप” and “गहरे खाने अधिक टर्नओवर दिखाते हैं” leave the colour scale unexplained in plain Hindi. “बीच के आकार ... फीके पड़ते हैं” refers to the cells, not the sizes themselves.",
+   "fix": "आठ आकार-वर्गों के बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर: 2014 से 2025 तक और 2026 में 8 दिसंबर तक। 2026 की दर को पूरे साल की दर के रूप में दिखाया गया है। गहरे खाने ऊँची दर दिखाते हैं। 100 BTC या उससे बड़े कॉइन 12 पूरे सालों में से 8 में सबसे सक्रिय वर्ग थे और कभी तीसरे स्थान से नीचे नहीं गए। 2020 से बीच के आकारों (0.01 से 1 BTC) के खाने हल्के पड़ते हैं, जबकि सबसे छोटे आकारों के खाने थोड़े गहरे होते हैं। 100+ BTC वर्ग की सालाना दर 2022 में अपने सबसे ऊँचे स्तर 106.8 पर पहुँची और 2023 से 12.7 से 19.1 के बीच रही।"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 323,
-   "problem": "“फ़्रीज़ की गई विश्लेषण स्क्रिप्ट” and “पुनर्निर्माण स्क्रिप्ट” read as singular. The English says the code materials include frozen analysis scripts and rebuild scripts.",
-   "fix": "<b>कोड (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">फ़्रीज़ की गई विश्लेषण स्क्रिप्टें</a> और <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">आउटपुट</a> में मौजूद हर तालिका और चार्ट को दोबारा बनाने की स्क्रिप्टें।"
+   "segment": 49,
+   "problem": "“उतने ही गुना अधिक खर्च दर” leaves the comparison point unclear. Each darker step represents roughly the same multiplier relative to the preceding shade.",
+   "fix": "हर अगला गहरा रंग पिछले रंग की तुलना में खर्च की दर में लगभग एक ही गुणक की बढ़ोतरी दिखाता है।"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 341,
-   "problem": "“पूर्व शोध जाँचों” can be read as earlier checks in the current study. “Prior-research checks” means checks of earlier research.",
-   "fix": "“पूर्व शोध जाँचों” की जगह “पहले के शोध की जाँचों” लिखें।"
+   "segment": 55,
+   "problem": "“हर कॉइन आकार ... खर्च हुआ” makes the size itself the thing being spent and obscures what the chart measures.",
+   "fix": "तीन अवधियों में हर आकार के बिटकॉइन कॉइन की सालाना खर्च दर, उस आकार के कॉइन में रखी राशि के अनुपात में"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 369,
-   "problem": "“पर उसका विवरण नहीं हटा था” reads as saying that the description itself was not removed. The correction says that the description was still present and still contained the two outdated figures after the chart had dropped them.",
-   "fix": "समीक्षा के उत्तर में कहा गया था कि ये दोनों आँकड़े हटा दिए गए थे। चार्ट से वे हटा दिए गए थे, लेकिन उसके पाठ विवरण में वे अब भी मौजूद थे।"
+   "segment": 56,
+   "problem": "“प्रति वर्ष टर्नओवर का डॉट प्लॉट” leaves a standalone reader to infer what the dots measure from two untranslated technical terms.",
+   "fix": "बिंदुओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की सालाना खर्च दर दिखाता है, उन कॉइन में रखी राशि के अनुपात में। 2023–25 में सभी आकारों के बिंदु पहले से कहीं अधिक पास-पास हैं।"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“प्रति वर्ष टर्नओवर का डॉट प्लॉट” does not explain what the dots measure to a standalone reader.",
+   "fix": "बिंदुओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की सालाना खर्च दर दिखाता है, उन कॉइन में रखी राशि के अनुपात में। 2023–25 में सभी आकारों के बिंदु पहले से कहीं अधिक पास-पास हैं।"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "The conclusion “आकार का अंतर इस प्रणाली की कोई स्थिर विशेषता नहीं है” says the difference in coin sizes is not fixed. The finding is that the difference in spending rates between sizes is not fixed.",
+   "fix": "लेकिन बड़े कॉइन कितनी अधिक बार खर्च हुए, यह समय के साथ बहुत बदला। इसलिए अलग-अलग आकार के कॉइन की खर्च दरों का अंतर इस प्रणाली की कोई स्थिर विशेषता नहीं है।"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“अकेले सबसे व्यस्त साल” does not clearly distinguish ranking individual years from ranking whole periods. One of the listed years, 2016, is outside the busiest period.",
+   "fix": "(सालों को अलग-अलग देखें तो सबसे व्यस्त साल 2022, 2016 और 2021 थे)।"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 97,
+   "problem": "“हर कॉइन आकार ... खर्च हुआ” makes the size itself the thing being spent and obscures what the chart measures.",
+   "fix": "तीन अवधियों में हर आकार के बिटकॉइन कॉइन की सालाना खर्च दर, उस आकार के कॉइन में रखी राशि के अनुपात में"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“तीन युगों ... टर्नओवर का स्लोप चार्ट, लॉग पैमाना” is opaque standalone, and “100 BTC या उससे बड़े कॉइन 43.7, 74.4, 16.8” leaves the numbers looking like counts rather than rates.",
+   "fix": "रेखाओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की खर्च दर दिखाता है। पैमाने पर बराबर कदम दर को एक ही गुणक से बढ़ाते हैं। रखी गई राशि के अनुपात में, 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर क्रम से 43.7, 74.4 और 16.8 थी; सबसे छोटे कॉइन की दर 0.66, 0.65 और 1.95 थी। 2023-25 में रेखाएँ पास आती हैं। सभी आकारों पर फ़िट की गई रेखा से सबसे बड़े और सबसे छोटे वर्ग की दरों का अनुमानित अनुपात क्रम से 54 गुना, 38 गुना और 6.5 गुना था।"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 108,
+   "problem": "“तीन युगों ... टर्नओवर का स्लोप चार्ट, लॉग पैमाना” is opaque standalone, and the bare lists after the coin sizes do not identify the numbers as spending rates.",
+   "fix": "रेखाओं वाला चार्ट तीन अवधियों में अलग-अलग आकार के बिटकॉइन कॉइन की खर्च दर दिखाता है। पैमाने पर बराबर कदम दर को एक ही गुणक से बढ़ाते हैं। रखी गई राशि के अनुपात में, 100 BTC या उससे बड़े कॉइन की सालाना खर्च दर क्रम से 43.7, 74.4 और 16.8 थी; सबसे छोटे कॉइन की दर 0.66, 0.65 और 1.95 थी। 2023-25 में रेखाएँ पास आती हैं। सभी आकारों पर फ़िट की गई रेखा से सबसे बड़े और सबसे छोटे वर्ग की दरों का अनुमानित अनुपात क्रम से 54 गुना, 38 गुना और 6.5 गुना था।"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“प्रति वर्ष टर्नओवर का लॉलीपॉप चार्ट” does not tell a standalone Hindi reader what the values measure.",
+   "fix": "बिंदुओं पर खत्म होती रेखाएँ दिखाती हैं कि 100 BTC या उससे बड़े बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर क्या थी: 2014-19 में 43.7, 2020-22 में 74.4, 2023-25 में 16.8 और 2026 में 8 दिसंबर तक 18.0। इस आख़िरी अवधि का डेटा परीक्षण तक अलग रखा गया था।"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“प्रति वर्ष टर्नओवर का लॉलीपॉप चार्ट” does not tell a standalone Hindi reader what the values measure.",
+   "fix": "बिंदुओं पर खत्म होती रेखाएँ दिखाती हैं कि 100 BTC या उससे बड़े बिटकॉइन कॉइन में रखी राशि के अनुपात में सालाना खर्च की दर क्या थी: 2014-19 में 43.7, 2020-22 में 74.4, 2023-25 में 16.8 और 2026 में 8 दिसंबर तक 18.0। इस आख़िरी अवधि का डेटा परीक्षण तक अलग रखा गया था।"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 144,
+   "problem": "“यूरो बैंकनोट के मूल्य का लगभग 80%” can be read as a share of an individual note’s value. It is a share of the total value of euro banknotes. “बड़े नोट” should refer to denomination, not physical size.",
+   "fix": "2019 में यूरो बैंकनोटों के कुल मूल्य का लगभग 80% यूरो क्षेत्र के भीतर भुगतान के लिए इस्तेमाल नहीं हुआ, और ऊँचे मूल्यवर्ग के नोट बड़े पैमाने पर बचत के रूप में रखे गए।"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“आकार के अंतर” and “अंतर खुद बदला” imply that coin sizes themselves changed. The paragraph is about the changing gap in spending rates between size bands.",
+   "fix": "हमने पहले 2014 से 2025 तक अलग-अलग आकार के कॉइन की खर्च दरों का अंतर एक ही आँकड़े में बताया था। अलग-अलग अवधियों को देखने पर पता चला कि खर्च दरों का यह अंतर भी बदला।"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“नोट जितना बड़ा” can mean the physical dimensions of a banknote rather than its denomination. “बचे हुए बदले (change)” also obscures that change is the remainder returned in a transaction.",
+   "fix": "Replace “नोट जितना बड़ा होता है, उसके मूल्य-भंडार के रूप में रखे जाने की संभावना उतनी ही अधिक होती है” with “नोट का मूल्यवर्ग जितना ऊँचा होता है, उसे मूल्य बचाकर रखने के साधन के रूप में इस्तेमाल किए जाने की संभावना उतनी ही अधिक होती है” and “बचे हुए बदले (change)” with “लौटाई गई बची राशि (चेंज)”."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 194,
+   "problem": "“सख़्ती से बढ़ता हुआ” can be read as a strongly increasing trend, but the English specifies a strict ordering: each next band exceeded the previous one. “शर्तों सहित” also makes the status sound conditional rather than qualified by a limitation.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-F3\">निष्कर्ष 4</a> · अवलोकन · <b>सीमाओं सहित</b></span><br>हर साल सबसे छोटे वर्ग का टर्नओवर सबसे कम था और सबसे बड़े वर्ग का उससे अधिक था। आकार के क्रम में हर अगले वर्ग का टर्नओवर पिछले वर्ग से अधिक केवल 2016, 2017 और 2019 में था (अन्वेषणात्मक)।"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 197,
+   "problem": "“शर्तों सहित” suggests the interpretation applies under specified conditions. “Qualified” marks an interpretation whose strength is limited by the evidence.",
+   "fix": "<b>सीमाओं सहित</b>"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 298,
+   "problem": "“अधिक संपन्न क्लस्टर किए गए एजेंटों का वेग अधिक है” reads as a claim about the agents’ own speed. The cited result concerns the rate at which their coins moved.",
+   "fix": "ने चार अन्य ब्लॉकचेन पर पाया कि डेटा में समूह बनाकर पहचाने गए एजेंटों में, अधिक संपन्न एजेंटों के कॉइन की आवाजाही की दर अधिक थी।"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 315,
+   "problem": "“कोई प्रतिस्थापन पुष्टिकारक परिणाम नहीं” is an opaque calque in a disclosure. The separate file corrects the machine-readable record; it does not replace the confirmation result.",
+   "fix": "यह एक अलग फ़ाइल है। इसके लिए परीक्षण दोबारा नहीं चलाया गया, और यह पुष्टि वाले परिणाम की जगह नहीं लेती।"
   }
  ],
  "could_not_verify": [
-  "In segment 242, “outside review” could mean an external review or a check conducted outside the review process. The Hindi assumes an external review; the supplied wording does not settle which was meant.",
-  "The chart images, rendered page, and linked materials were not supplied. The review covers their text and markup only as shown in the segments."
+  "Segment 241: “outside review” could mean an external review, as “बाहरी समीक्षा” assumes, or that the post-run check was outside the scope of review. If the latter is intended, use “समीक्षा के दायरे से बाहर”."
  ],
  "responses": {}
 }
