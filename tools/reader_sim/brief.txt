@@ -1,0 +1,14 @@
+Role-play reading test of ONE piece of text. Use the Read tool once on the file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". A friend sent the link and said "read only as far as you feel like"; they read on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. "Patience" is the starting budget: it shrinks when a passage is hard, dense with figures, or gives them nothing they care about, and it stretches when the text keeps rewarding them (a surprise, a question they want answered, something that concerns them). Real phone readers mostly do not finish long pages. A reader stops at the first point where continuing costs more than it promises. Anything after the stop point is unread.
+
+Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "last_read":"<verbatim copy of the last sentence or heading this reader read, max 120 characters, copied exactly from the text>", "finished": true|false, "reason":"got_answer"|"too_hard"|"bored"|"no_relevance"|"out_of_time"|"finished", "reason_detail":"<12 words max>", "sayback":"<their one-sentence memory of what it said>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure" (would this reader now believe something the text did not show: who did it, why, what people intended, or that it is about people when it is about coins or amounts?), "limit_recalled":"<one thing the text said it cannot show, as they remember it, or empty>", "would_share": true|false, "trip":"<the one exact phrase from the text that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}
