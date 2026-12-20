@@ -1,9 +1,9 @@
 {
- "_note": "Per-language deny lists from the Dec 20 2026 translation audit (R5, R6). level fail = wrong in every context; warn = reported only. en_trigger: regex applied (re.S) to the English segment; the rule fires only when it matches. sat_ok/sat_bad: how a sat is defined. enforce: false until the existing pages are fixed (E1-E11); then true makes fail hits block publication.",
+ "_note": "Per-language deny lists from the Dec 20 2026 translation audit (R5, R6). level fail = wrong in every context; warn = reported only. en_trigger: regex applied (re.S) to the English segment; the rule fires only when it matches. sat_ok/sat_bad: how a sat is defined. enforce: false until the existing pages are fixed (E1-E11); then true makes fail hits block publication. Dec 20 code review: sat_ok accepts any phrasing of the correct fraction; sat_bad holds only wrong magnitudes.",
  "enforce": false,
  "es": {
   "sat_ok": [
-   "(?i)un sat es (la )?cienmillon[eé]sima( parte)?( de un bitcoin)?",
+   "(?i)cienmillon[eé]sima",
    "(?i)1\\s*/\\s*100\\s?000\\s?000"
   ],
   "sat_bad": [
@@ -704,8 +704,6 @@
    "अरबवाँ",
    "करोड़वाँ",
    "हज़ार-?मिलियन",
-   "लाख",
-   "करोड़",
    "\\b1 ?बिलियनवाँ",
    "बिलियनवाँ"
   ],

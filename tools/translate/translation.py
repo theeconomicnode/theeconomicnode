@@ -602,7 +602,13 @@ def check_pairs(segs, trs, lang):
     return errs
 
 # ---------- audit rules (founder-approved Dec 20, 2026; translations/rules.json) ----------
-def rules(): return load(os.path.join(TDIR, 'rules.json')) or {}
+_RULES = {}
+def rules():
+    f = os.path.join(TDIR, 'rules.json')
+    try: m = os.path.getmtime(f)
+    except OSError: return {}
+    if _RULES.get('key') != (f, m): _RULES.update(key=(f, m), data=load(f) or {})
+    return _RULES['data']
 
 def rule_hits(segs, trs, lang):
     """Deny-list and sat-definition hits per segment: (fails, warns), each a list of '[n] ...' strings.
@@ -620,8 +626,9 @@ def rule_hits(segs, trs, lang):
             if m: (fails if r['level'] == 'fail' else warns).append(f'[{i}] rule: {r["why"]} (found "{m.group(0)[:30]}")')
         # a sat is one hundred-millionth of a bitcoin: a segment that defines it must say so (R5)
         if re.search(r'(?i)\bsat(oshi)?s?\b[^.]{0,40}\b(hundred.millionth|100,000,000)', en) and cfg.get('sat_ok'):
-            bad = [p for p in cfg.get('sat_bad', []) if re.search(p, tr)]
-            if bad or not any(re.search(p, tr) for p in cfg['sat_ok']):
+            pt = plain(tr).replace('\xa0', ' ')
+            bad = [p for p in cfg.get('sat_bad', []) if re.search(p, pt)]
+            if bad or not any(re.search(p, pt) for p in cfg['sat_ok']):
                 fails.append(f'[{i}] rule: a sat is one hundred-millionth of a bitcoin; the translation does not say that')
     return fails, warns
 
