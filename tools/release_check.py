@@ -352,12 +352,42 @@ def rhythm_warnings(page):
     parts = re.split(r'(?is)<figure\b.*?</figure>', t)
     words = [len(re.sub(r'<[^>]+>', ' ', x).split()) for x in parts]
     charts, total = len(parts) - 1, sum(words)
-    want = 2 if total < 900 else 3 if total < 1400 else 4
+    want = 2 if total < 1400 else 3 if total < 2000 else 4   # articles are about 900 to 1,200 words since Dec 20, 2026
     w = []
     if charts < want: w.append(f'{charts} chart(s) for {total} words of layer 1: aim for {want}')
     long = [n for n in words if n > RHYTHM_GAP]
     if long: w.append(f'{len(long)} run(s) of text without a chart longer than {RHYTHM_GAP} words (longest {max(long)})')
     return w, charts, total
+
+ORDER_SINCE = '2026-12-27'   # studies booked through Dec 26 were approved before the rule: WARN, rebuilt by their release owner
+ORDER_WORDS = 1300
+
+def reading_order_errors(page):
+    """Reading order of the article (founder, Dec 20, 2026, after the reader simulation; STUDY-PACKAGE "Article order",
+    distribution/READING-ORDER.md): "What this means for you" comes before the first chart, "In 30 seconds" ends on "What it
+    doesn't show" and a "Below:" line, the short method and the limits link into the methods layer, and the article
+    stays near 1,200 words before "Questions"."""
+    t = layer1_html(page)
+    errs = []
+    fy, fig = t.find('<h2>What this means for you</h2>'), t.find('<figure')
+    if fy < 0: errs.append('no <h2>What this means for you</h2> in the article')
+    elif 0 <= fig < fy: errs.append('"What this means for you" comes after the first chart: it goes right after "In 30 seconds"')
+    m = re.search(r'(?s)<h2>In 30 seconds</h2>(.*?)</section>', t)
+    if m:
+        items = re.findall(r'(?s)<li>(.*?)</li>', m.group(1))
+        if items and not re.match(r"\s*<b>What it doesn['’]t show", items[-1]):
+            errs.append('the last "In 30 seconds" point is not "What it doesn\'t show"')
+        if not re.search(r'<p>Below:', m.group(1)): errs.append('no "Below: …" line under the "In 30 seconds" points')
+    for h in ('The surprising part', 'The strongest counterargument', "What we can't tell"):
+        if f'<h2>{h}</h2>' not in t: errs.append(f'no <h2>{h}</h2>')
+    if not re.search(r'<h2>How we (measured|counted), in short</h2>', t): errs.append('no <h2>How we measured, in short</h2>')
+    for anchor in ('how-we-measured', 'limits'):
+        if f'id="{anchor}"' not in (page or '') and not (anchor == 'how-we-measured' and 'id="how-we-counted"' in (page or '')):
+            errs.append(f'"Methods and full results" has no section with id="{anchor}"')
+    body = re.sub(r'(?is)<figure\b.*?</figure>', ' ', t.split('<h2>Questions</h2>')[0])
+    n = len(re.sub(r'<[^>]+>', ' ', body).split())
+    if n > ORDER_WORDS: errs.append(f'{n} words of article text before "Questions": aim for 900 to 1,200 (at most {ORDER_WORDS})')
+    return errs
 
 ADDS_H3 = 'What this adds to earlier work'
 ADDS_SINCE = '2026-12-12'
@@ -838,6 +868,9 @@ def main(d):
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
+    oe = reading_order_errors(page)
+    out(('FAIL' if str(meta.get('date') or '') > ORDER_SINCE else 'WARN') if oe else 'PASS',
+        'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
     ge = layer1_glossary_errors(page)
     ge_old = str(meta.get('date') or '') <= '2026-12-16' and not os.environ.get('TEN_STRICT_READING')   # published before the rule: WARN until their next version
     out(('WARN' if ge_old else 'FAIL') if ge else 'PASS', 'layer 1 reading level' + (': technical term(s) used before they are explained (mark the first use <dfn>term</dfn> with a plain gloss beside it, or say it plainly): ' + '; '.join(ge[:8]) + (f' (+{len(ge) - 8} more)' if len(ge) > 8 else '') if ge else ': every technical term in the article is explained where it first appears'))

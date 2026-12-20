@@ -1,0 +1,37 @@
+# Reader simulation
+
+A reading test with simulated newcomers (founder decision, December 20, 2026). It answers three questions about a piece of reader-facing text before a person sees it: where do people who know nothing about Bitcoin stop reading, can they say back what it found, and do they leave believing something it did not show?
+
+It is a simulation: AI readers playing a role. Read the direction, not the decimals. It does not replace the fact review, the outside methods and editorial reviews, or a human editor's approval.
+
+## What it showed (study #6, 12 versions, 144 reads, and five readers on each of the six studies)
+
+- Newcomers read about 500 to 650 words of an article, whatever its length. What sits after that is not read.
+- Changing the order alone did not help. A shorter, plainer article in the new order did: readers who reached "What this means for you" went from 0 of 12 to 10 of 12, and the wrong belief the page warns against became rarer.
+- Readers stop at dense chart notes, at method paragraphs, and at any phrase they cannot picture ("beyond chance", "for the amount held", "slower than trend"). A worked example ("picture 100 amounts") helped more than a definition.
+- Removing the "In 30 seconds" box raised wrong beliefs. Its last line, "What it doesn't show", does real work.
+- Question headings and cliff-hanger lines made no clear difference.
+
+The rules that follow from this are in `distribution/READING-ORDER.md` and `tools/STUDY-PACKAGE.md` ("Article order"); `tools/release_check.py` checks the order ("reading order").
+
+## When to run it
+
+- Every new study article, before its preview goes to the human editor (after the mechanical checks, alongside the outside reviews).
+- A published article whose layer 1 is rewritten.
+- A new or rewritten entrance page (home, Start here, Research, About, Subscribe), a new chart with its title and note, and a batch of social posts: same method, with the text file holding the page, the chart's text, or one post.
+- Comparing two versions: give both to the same readers (same seed).
+
+## How to run it
+
+1. Text as the reader sees it. For a page: build the site, open the page at phone width, and save the visible text of layer 1 (closed layers removed) to `<folder>/<version>.txt`. For a chart: its title, subtitle, labels, note and source line. For a post: the post.
+2. Readers: `python3 tools/reader_sim/personas.py --n 12` (fixed seed, so the same twelve every time; change the seed for a fresh draw).
+3. One fresh AI session per six readers and version, with `brief.txt` filled in ({READERS}, {PAGE}, {OUT} = `<folder>/out_<version>_<group>.json`). A fresh session each time: a session that has seen the study, another version or these rules is not a newcomer. A mid-tier model is enough.
+4. `python3 tools/reader_sim/tabulate.py <folder>`.
+
+## What counts
+
+- **Blocks the preview:** a majority of readers cannot restate the finding; or more than a third leave with a wrong belief about the main finding (who, why, intent, people instead of coins or amounts; read their say-backs, the flag alone is noisy); or fewer than half reach "What this means for you".
+- **Fix when cheap:** a phrase named by three or more readers as the one that cost them most gets a worked example, a plain replacement, or moves to "Methods and full results".
+- **Not a target:** finishing the page. Most newcomers will not, and the article must work for the 600 words they do read.
+
+Never let a fix change a number, widen a claim or drop the "What it doesn't show" line. After fixes, an independent fact review compares the new text with the study's own figures.
