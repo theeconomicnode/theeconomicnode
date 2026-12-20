@@ -1,35 +1,43 @@
 {
  "page": "/research/",
  "lang": "zh-Hans",
- "translation_sha256": "e53a10eb82a1bf1c96cc79ed5311baafefb2fa6de47419693750e69d67256a49",
- "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "translation_sha256": "4cd3dec68639fd0a866bb089a7f68c4fd216b33746b92e290d430b84f7a18e0c",
+ "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 23185,
- "tokens_in": 5607,
- "tokens_out": 1448,
- "cost_usd": 0.0128,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 41297,
+ "tokens_in": 9563,
+ "tokens_out": 1189,
+ "cost_usd": 0.0155,
  "usage": {
-  "prompt_tokens": 5607,
-  "completion_tokens": 1448,
-  "total_tokens": 7055,
+  "prompt_tokens": 9563,
+  "completion_tokens": 1189,
+  "total_tokens": 10752,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1378,
+   "reasoning_tokens": 1006,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Simplified Chinese translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
- "findings": [],
+ "verdict": "Only after the fix below. The register must distinguish studies that found no evidence of what they tested for from studies that produced no results.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“没有发现任何结果” suggests that the studies produced no results, whereas the English explicitly includes results that found nothing. “结果不及我们预期” can also read as a judgment that the results were worse than expected, rather than that the studies found less than expected.",
+   "fix": "即使没有发现所考察的现象，或发现比我们预期的更有限，研究结果也会一并列出。"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

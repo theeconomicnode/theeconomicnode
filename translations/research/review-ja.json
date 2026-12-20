@@ -1,41 +1,48 @@
 {
  "page": "/research/",
  "lang": "ja",
- "translation_sha256": "bb7ee4987d25005407661f141f4581eeb4108ebe473baeff7862dd3925954e22",
- "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
- "round": 2,
+ "translation_sha256": "1477f9ca262e7a236f7e5d61e538a8d60558042a1bf17c135993bac95d117702",
+ "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 41811,
- "tokens_in": 9713,
- "tokens_out": 1850,
- "cost_usd": 0.019,
+ "bytes_sent": 42382,
+ "tokens_in": 9844,
+ "tokens_out": 1867,
+ "cost_usd": 0.0192,
  "usage": {
-  "prompt_tokens": 9713,
-  "completion_tokens": 1850,
-  "total_tokens": 11563,
+  "prompt_tokens": 9844,
+  "completion_tokens": 1867,
+  "total_tokens": 11711,
   "prompt_tokens_details": {
-   "cached_tokens": 7920,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1675,
+   "reasoning_tokens": 1578,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The standalone description uses a technical loanword where the English uses a phrase that general readers can understand without specialist context.",
+ "verdict": "Only after the fixes below. The standalone description needs a plain-language gloss for transaction costs, and the register introduction should not imply that the researchers wanted larger results.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "「トランザクションコスト」 leaves readers of the standalone description to decode a technical term for the costs of making Bitcoin transactions. The English says this in ordinary words.",
-   "fix": "Replace 「トランザクションコスト」 with 「トランザクション（取引）にかかる費用」."
+   "problem": "“トランザクションコスト” leaves an unexplained technical term in the standalone description, where the English uses the more accessible “transaction costs.”",
+   "fix": "Replace “トランザクションコスト” with “トランザクション（取引）にかかる費用”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“期待より小さかった結果” can read as numerically smaller results than the researchers had hoped for. “Found … less than we expected” compares what the studies found with what the researchers anticipated, without saying they wanted a larger result or limiting the comparison to numerical size.",
+   "fix": "何も見つからなかった場合や、予想したほどの結果が得られなかった場合も、その結果を掲載しています。"
   }
  ],
  "could_not_verify": [],
