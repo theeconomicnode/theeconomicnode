@@ -25,7 +25,7 @@ The rules that follow from this are in `distribution/READING-ORDER.md` and `tool
 
 1. Text as the reader sees it. For a page: build the site, open the page at phone width, and save the visible text of layer 1 (closed layers removed) to `<folder>/<version>.txt`. For a chart: its title, subtitle, labels, note and source line. For a post: the post.
 2. Readers: `python3 tools/reader_sim/personas.py --n 12` (fixed seed, so the same twelve every time; change the seed for a fresh draw).
-3. One fresh AI session per six readers and version, with `brief.txt` filled in ({READERS}, {PAGE}, {OUT} = `<folder>/out_<version>_<group>.json`). A fresh session each time: a session that has seen the study, another version or these rules is not a newcomer. A mid-tier model is enough.
+3. One fresh AI session per six readers and version, with the brief filled in: `brief.txt` for an article, `brief_page.txt` for an entrance or navigation page (links in [square brackets]; {ARRIVE} says how the reader got there), `brief_post.txt` for posts as a feed (up to four unrelated posts in one file, each with its picture file named) and `brief_chart.txt` for chart images as a phone shows them. For an article that is `brief.txt` ({READERS}, {PAGE}, {OUT} = `<folder>/out_<version>_<group>.json`). A fresh session each time: a session that has seen the study, another version or these rules is not a newcomer. A mid-tier model is enough.
 4. `python3 tools/reader_sim/tabulate.py <folder>`.
 
 ## What counts
@@ -35,3 +35,7 @@ The rules that follow from this are in `distribution/READING-ORDER.md` and `tool
 - **Not a target:** finishing the page. Most newcomers will not, and the article must work for the 600 words they do read.
 
 Never let a fix change a number, widen a claim or drop the "What it doesn't show" line. After fixes, an independent fact review compares the new text with the study's own figures.
+
+## Pages, posts and charts (December 20, 2026)
+
+The same twelve readers were run on the home page and thirteen other pages, on 27 unsent posts and on the twelve article charts, then on reordered or reworded versions. What held up is written as rules in `distribution/READING-ORDER.md` ("Charts", "Social posts", "Entrance and navigation pages"). For these, what counts is: on a page, how many readers tap something and whether they can say what the page is; on a post, how many stop scrolling and whether the say-back is right; on a chart, whether the say-back is right and where it came from (title, shapes or note).
