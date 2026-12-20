@@ -113,6 +113,15 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      (editorial fields on the page, content bank rules and standards stamp, estimated narrated-video length, Shorts).
  32. Media data (founder, Dec 19, 2026): an upcoming study keeps its video slides and Shorts scripts in
      distribution/media/<slug>.toml, outside the signed package (WARN while study.json still has them).
+ 33. Expert layers (founder, Dec 20, 2026, after the simulated expert-reader audit; tools/STUDY-PACKAGE.md "Reading
+     structure" and "Study at a glance"). One line, WARN only for now, listing what an expert reader would trip on:
+     the version in the page's top line, in study.json and in any citation disagree; a hand-written "How to cite"
+     instead of the <!-- how-to-cite --> marker build.py fills; an audit-trail row that still says "Pending" or "to
+     follow"; no study.json at_a_glance, or one without its required fields (the result names its interval or says
+     there is none); "Research materials, code and data" not opening with "Data and code", or the approval row not
+     worded "Editor's approval to publish" and last; no "Data source and extraction" section in "Methods and full
+     results"; clock times to the second, "fast-tracked", a bare protocol code or "95% range" in page text; no line
+     on multiple tests. It becomes FAIL for new studies by a separate founder decision.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -750,6 +759,77 @@ def doi_status(meta, reg=None, today=None):
                     'merge its DOI pull request (RUNBOOK "Publish a study" step 8)')
 
 
+GLANCE_REQUIRED = ('question', 'data', 'sample', 'measure', 'result', 'set_in_advance', 'main_threat')
+
+def _layer(page, lid):
+    """The HTML of one closed layer (evidence or materials), or ''."""
+    m = re.search(r'<details class="layer" id="%s">' % lid, page)
+    if not m: return ''
+    depth = 0
+    for t in re.finditer(r'<details\b|</details>', page[m.start():]):
+        depth += 1 if t.group(0) != '</details>' else -1
+        if depth == 0: return page[m.start():m.start() + t.end()]
+    return page[m.start():]
+
+def _text(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', ' ', h, flags=re.S)))).strip()
+
+def _vnorm(v):
+    v = str(v).strip().rstrip('.')
+    return v if '.' in v else v + '.0'
+
+def expert_layer_warnings(meta, page):
+    """Check 33: what the simulated expert readers tripped on (audit of Dec 20, 2026). Returns a list of warnings."""
+    w = []
+    ev, ma = _layer(page, 'evidence'), _layer(page, 'materials')
+    # one version everywhere
+    want = _vnorm(meta.get('version', ''))
+    k = re.search(r'<p class="kicker">.*?Version (\d+(?:\.\d+)*)', page, re.S)
+    if k and meta.get('version') and _vnorm(k.group(1)) != want:
+        w.append(f'the top line says version {k.group(1)}, study.json says {meta["version"]}')
+    hand = re.search(r'<div class="cite note">.*?</div>', page, re.S)
+    if hand:
+        w.append('hand-written "How to cite" in the materials layer: replace the block with <!-- how-to-cite --> so build.py writes the one citation')
+        for v in re.findall(r'[Vv]ersion (\d+(?:\.\d+)*)', _text(hand.group(0))):
+            if meta.get('version') and _vnorm(v) != want: w.append(f'"How to cite" says version {v}, study.json says {meta["version"]}')
+    for v in re.findall(r'this page is version (\d+(?:\.\d+)*)', _text(page)):
+        if meta.get('version') and _vnorm(v) != want: w.append(f'the page text says "this page is version {v}", study.json says {meta["version"]}')
+    # no unfinished rows in the audit trail
+    for row in re.findall(r'<tr>.*?</tr>', ma, re.S):
+        t = _text(row)
+        if re.search(r'\bPending\b|\bto follow\b', t): w.append(f'audit-trail row not finished: "{t[:70]}"')
+    # the card
+    g = meta.get('at_a_glance')
+    if not isinstance(g, dict) or not g:
+        w.append('no study.json at_a_glance (the "Study at a glance" card that opens "Methods and full results")')
+    else:
+        miss = [f for f in GLANCE_REQUIRED if not g.get(f)]
+        if miss: w.append('at_a_glance without ' + ', '.join(miss))
+        if g.get('sample') and not re.search(r'\d', str(g['sample'])): w.append('at_a_glance sample gives no count')
+        if g.get('result') and not re.search(r'interval', str(g['result']), re.I): w.append('at_a_glance result names no interval (give the 95% interval and its kind, or say "no interval" and why)')
+    # order of the materials layer
+    h3 = [_text(h) for h in re.findall(r'<h3[^>]*>(.*?)</h3>', ma, re.S)]
+    if h3 and not h3[0].lower().startswith('data and code'):
+        w.append(f'"Research materials, code and data" opens with "{h3[0][:40]}", not "Data and code"')
+    rows = [_text(r) for r in re.findall(r'<tr>.*?</tr>', ma, re.S)]
+    appr = [i for i, r in enumerate(rows) if re.search(r'approval to publish', r, re.I)]
+    if any(re.search(r'founder approval', rows[i], re.I) for i in appr):
+        w.append('audit-trail row "Founder approval to publish": word it "Editor\'s approval to publish"')
+    if any(re.search(r'sessions? with the founder', r, re.I) for r in rows):
+        w.append('audit-trail row names "the founder": say what was done ("Exploration", "Protocol approved")')
+    # methods layer sections and wording
+    if ev and not re.search(r'<h3[^>]*>\s*Data source and extraction', ev):
+        w.append('no "Data source and extraction" section in "Methods and full results"')
+    body = _text(re.sub(r'<pre\b.*?</pre>|<code\b.*?</code>', ' ', page[page.find('<main'):] if '<main' in page else page, flags=re.S))
+    if re.search(r'fast-tracked', body, re.I): w.append('"fast-tracked" in page text (process detail stays in the materials)')
+    if (m := re.search(r'\b\d{1,2}:\d{2}:\d{2}(?: UTC)?', body)): w.append(f'clock time to the second in page text ("{m.group(0)}"): give the order of events and the dates')
+    if (m := re.search(r'\b95% range\b', body)): w.append('"95% range": say "95% interval" where an interval is meant')
+    codes = sorted(set(re.findall(r'\bP[F]?\d{2,3}[a-z]?\b', _text(ev))))
+    if codes: w.append('protocol code(s) in "Methods and full results": ' + ', '.join(codes[:5]) + ' (name the test in words; the code belongs in the materials)')
+    if ev and not re.search(r'multiple (?:tests|testing|comparisons)|multiplicity|no correction for|Holm|Bonferroni', _text(ev), re.I):
+        w.append('no line on multiple tests in "Methods and full results" (say what was corrected for, or that nothing was)')
+    return w
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -871,6 +951,9 @@ def main(d):
     oe = reading_order_errors(page)
     out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
         'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
+    xw = expert_layer_warnings(meta, page)
+    out('WARN' if xw else 'PASS', 'expert layers' + (': ' + '; '.join(xw[:12]) + (f' (+{len(xw) - 12} more)' if len(xw) > 12 else '') if xw else
+        ': one version and one citation, the card, data and code first, no unfinished audit rows'))
     ge = layer1_glossary_errors(page)
     ge_old = str(meta.get('date') or '') <= '2026-12-16' and not os.environ.get('TEN_STRICT_READING')   # published before the rule: WARN until their next version
     out(('WARN' if ge_old else 'FAIL') if ge else 'PASS', 'layer 1 reading level' + (': technical term(s) used before they are explained (mark the first use <dfn>term</dfn> with a plain gloss beside it, or say it plainly): ' + '; '.join(ge[:8]) + (f' (+{len(ge) - 8} more)' if len(ge) > 8 else '') if ge else ': every technical term in the article is explained where it first appears'))

@@ -1,0 +1,95 @@
+"""The expert-layer rules (founder, Dec 20, 2026): the "Study at a glance" card, the one build-made citation and the
+who-is-behind line in build.py, and release check 33."""
+import os, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build, release_check
+
+ENTRY = next(s for s in build.REG['studies'] if s.get('published'))
+GLANCE = {'question': 'Which unit are amounts set in?', 'data': 'Blocks 1 to 900,000', 'sample': '1,234 periods',
+          'measure': 'share = near / eligible', 'result': '2.7% (95% bootstrap interval 2.5% to 2.9%)',
+          'set_in_advance': 'Three tests, fixed before the data were read', 'verdicts': ['H1 supported', 'H2 not supported'],
+          'main_threat': 'Software, not people, may set the amounts'}
+PAGE = ('<main><p class="kicker"><span>Study</span> <span>Version 1.0 · Published December 1, 2026</span></p>'
+        '<div id="article"><p>Story</p></div>'
+        '<details class="layer" id="evidence"><summary class="layer-h">Methods</summary><section><h2 class="vh">Methods and full results</h2>'
+        '<h3 id="technical-summary">Technical summary</h3><p>No correction for multiple tests.</p>'
+        '<h3>Data source and extraction</h3><p>x</p></section></details>'
+        '<details class="layer" id="materials"><summary class="layer-h">Materials</summary><section><h2 class="vh">Research materials</h2>'
+        '<h3>Data and code</h3><p>files</p><!-- how-to-cite --><h3>How this was checked</h3>'
+        '<table><tbody><tr><td>Rerun</td><td>Done</td></tr><tr><td>Editor\'s approval to publish</td><td>Done</td></tr></tbody></table>'
+        '</section></details></main>')
+
+
+class Card(unittest.TestCase):
+    def test_no_block_no_card(self):
+        self.assertEqual(build.glance_block(ENTRY, {}), '')
+        self.assertEqual(build.add_glance(PAGE, ENTRY, {}), PAGE)
+
+    def test_card_opens_the_methods_layer_once(self):
+        out = build.add_glance(PAGE, ENTRY, {'at_a_glance': GLANCE, 'doi': '10.1234/x'})
+        self.assertLess(out.index('id="at-a-glance"'), out.index('id="technical-summary"'))
+        self.assertIn('H1 supported; H2 not supported', out)
+        self.assertIn('not peer review', out)
+        self.assertIn('https://doi.org/10.1234/x', out)
+        self.assertEqual(build.add_glance(out, ENTRY, {'at_a_glance': GLANCE}), out)
+
+    def test_card_text_is_escaped(self):
+        self.assertIn('a &lt; b', build.glance_block(ENTRY, {'at_a_glance': {'question': 'a < b'}}))
+
+
+class Citation(unittest.TestCase):
+    def test_marker_becomes_the_cite_button_record(self):
+        out = build.add_layer_citation(PAGE, ENTRY)
+        rec = build.CORPUS.study_record(build.ROOT, build.S, build.REG, ENTRY)
+        self.assertNotIn(build.CITE_MARK, out)
+        self.assertIn(build.html.escape(rec['citation']), out)
+        self.assertIn('id="how-to-cite"', out)
+
+    def test_page_without_marker_is_untouched(self):
+        p = PAGE.replace(build.CITE_MARK, '')
+        self.assertEqual(build.add_layer_citation(p, ENTRY), p)
+
+
+class Behind(unittest.TestCase):
+    def test_links_no_name(self):
+        line = build.behind_line()
+        for href in ('/about/', '/independence/', '/corrections/', '/contact/'): self.assertIn(f'href="{href}"', line)
+
+
+class Check33(unittest.TestCase):
+    META = {'version': '1', 'at_a_glance': GLANCE}
+
+    def test_clean_page_passes(self):
+        self.assertEqual(release_check.expert_layer_warnings(self.META, PAGE), [])
+
+    def test_version_mismatch(self):
+        w = release_check.expert_layer_warnings({**self.META, 'version': '1.1'}, PAGE)
+        self.assertTrue(any('top line says version 1.0' in x for x in w))
+
+    def test_hand_written_citation_and_its_version(self):
+        p = PAGE.replace('<!-- how-to-cite -->', '<div class="cite note"><b>How to cite</b><pre>X (2026). T. Study, version 2.</pre></div>')
+        w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
+        self.assertIn('hand-written "How to cite"', w); self.assertIn('says version 2', w)
+
+    def test_unfinished_and_founder_rows(self):
+        p = PAGE.replace('<tr><td>Rerun</td><td>Done</td></tr>', '<tr><td>Outside AI review</td><td>Pending</td></tr>').replace("Editor's approval", 'Founder approval')
+        w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
+        self.assertIn('not finished', w); self.assertIn("Editor's approval to publish", w)
+
+    def test_card_fields(self):
+        g = {k: v for k, v in GLANCE.items() if k != 'sample'}; g['result'] = '2.7%'
+        w = ' | '.join(release_check.expert_layer_warnings({'version': '1', 'at_a_glance': g}, PAGE))
+        self.assertIn('at_a_glance without sample', w); self.assertIn('names no interval', w)
+        self.assertTrue(any('no study.json at_a_glance' in x for x in release_check.expert_layer_warnings({'version': '1'}, PAGE)))
+
+    def test_order_sections_and_wording(self):
+        p = (PAGE.replace('<h3>Data and code</h3><p>files</p>', '').replace('<h3>Data source and extraction</h3><p>x</p>', '<p>Protocol P020 was fast-tracked at 13:30:39 UTC; 95% range.</p>')
+             .replace('No correction for multiple tests.', ''))
+        w = ' | '.join(release_check.expert_layer_warnings(self.META, p))
+        for part in ('not "Data and code"', 'no "Data source and extraction"', 'fast-tracked', 'clock time', '95% interval', 'P020', 'multiple tests'):
+            self.assertIn(part, w)
+
+
+if __name__ == '__main__':
+    unittest.main()

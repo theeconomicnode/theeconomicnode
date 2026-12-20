@@ -3032,7 +3032,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = layer_contents(compact_top(new, s['slug']))
+                new = layer_contents(add_layer_citation(add_glance(compact_top(new, s['slug']), s, sj), s))
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3088,7 +3088,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3103,6 +3103,68 @@ def glossary_terms(doc, slug, most=8):
         if x.get('study') == slug: mine.append(x)
         elif any(n and re.search(r'(?<![\w-])' + re.escape(n) + r's?(?![\w-])', text) for n in names): used.append(x)
     return (mine + used)[:most]
+
+BEHIND = (('/about/', 'About us'), ('/independence/', 'Independence and funding'), ('/corrections/', 'Corrections'), ('/contact/', 'Contact'))
+
+def behind_line():
+    """Who stands behind a study, one quiet line under "For specialists" (expert-reader audit, founder approval Dec 20,
+    2026: all 30 simulated experts found "who is responsible" only partly, and a study page linked none of these pages
+    from its text). Links only, to pages every build makes
+    (build.py --check follows them); never a personal name (BYLINE)."""
+    return ('<p class="spec behind">Who is behind this: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in BEHIND)
+            + (f'. {html.escape(d)}' if (d := disclosure()) else '') + '</p>')
+
+def disclosure():
+    """The funding and interests sentence (site.json study_disclosure; founder, Dec 20, 2026: the sentence already live
+    on About and Independence, word for word, no amounts). build.py --check fails when those two pages stop carrying it."""
+    return ((S.get('study_disclosure') or {}).get('text') or '').strip()
+
+GLANCE_FIELDS = (('question', 'Question'), ('data', 'Data'), ('sample', 'Sample'), ('measure', 'Measure'), ('result', 'Result'),
+                 ('set_in_advance', 'Set in advance'), ('verdicts', 'Verdicts'), ('main_threat', 'Main threat'))
+GLANCE_CHECKED = 'A rerun from the published data and AI review (not peer review). Anyone can challenge a finding, and the response is published.'
+
+def glance_block(entry, sj=None):
+    """"Study at a glance", the card that opens "Methods and full results" (expert-reader audit, founder approval Dec 20,
+    2026: the sample size was only partly found in 15 of 30 simulated expert reads and 22 asked for a short structured
+    block). Built from study.json at_a_glance, same fields in the same order on every study; a study without the block
+    gets no card. English-only, like the layer's section list, so it adds no translation segments."""
+    e = html.escape; sj = sj if sj is not None else study_json(entry['slug']); g = sj.get('at_a_glance') or {}
+    rows = []
+    for k, label in GLANCE_FIELDS:
+        v = g.get(k)
+        if not v: continue
+        v = '; '.join(str(x) for x in v) if isinstance(v, list) else str(v)
+        rows.append(f'<dt>{label}</dt><dd>{e(v)}</dd>')
+    if not rows: return ''
+    rows.append(f'<dt>Checked by</dt><dd>{e(g.get("checked_by") or GLANCE_CHECKED)}</dd>')
+    if (d := disclosure()):
+        rows.append(f'<dt>Funding and interests</dt><dd>{e(d)} <a href="{e((S.get("study_disclosure") or {}).get("href") or "/independence/")}">Independence and funding</a></dd>')
+    base = f'/research/{entry["slug"]}/materials/'
+    links = [f'<a href="{base}#data">Data</a>', f'<a href="{base}#code">Code</a>', f'<a href="{base}#protocol">Protocol</a>', '<a href="#cite">Cite</a>']
+    if sj.get('doi'): links.append(f'<a href="https://doi.org/{e(sj["doi"])}">DOI {e(sj["doi"])}</a>')
+    return ('<!--en-only--><h3 id="at-a-glance">Study at a glance</h3><div class="glance" data-audio="skip"><dl>' + ''.join(rows)
+            + '</dl><p>' + ' · '.join(links) + '</p></div><!--/en-only-->')
+
+def add_glance(doc, entry, sj=None):
+    """Puts the card first in "Methods and full results", before the technical summary. Once."""
+    if 'id="at-a-glance"' in doc: return doc
+    block = glance_block(entry, sj)
+    if not block: return doc
+    m = re.search(r'<details class="layer" id="evidence">.*?</summary>.*?</h2>', doc, re.S)
+    return doc[:m.end()] + block + doc[m.end():] if m else doc
+
+CITE_MARK = '<!-- how-to-cite -->'
+
+def add_layer_citation(doc, entry):
+    """One citation per study (expert-reader audit, founder approval Dec 20, 2026: every study carried a hand-written
+    "How to cite" in the materials layer that disagreed with the "Cite" button on title, version or DOI). A page that
+    carries the marker <!-- how-to-cite --> in its materials layer gets the same record the Cite button shows, so the
+    DOI appears there when it is assigned and the version can never differ. Kept in English on translated pages."""
+    if CITE_MARK not in doc: return doc
+    rec = CORPUS.study_record(ROOT, S, REG, entry)
+    block = ('<!--en-only--><h3 id="how-to-cite">How to cite</h3><div class="cite note"><pre tabindex="0">' + html.escape(rec['citation'])
+             + '</pre><p class="muted">Other formats and BibTeX: <a href="#cite">Cite</a>.</p></div><!--/en-only-->')
+    return doc.replace(CITE_MARK, block)
 
 def layer_contents(doc):
     """A short list of sections at the top of each deeper layer, and a link back to the article at its end (reading
@@ -3167,6 +3229,7 @@ def compact_top(doc, slug=None):
            # Reading audit, founder decision Dec 20, 2026: the two deeper layers were only reachable through the closed
            # "Contents" or the end of the page, so a specialist could not tell they exist. One quiet line names them.
            + ('<p class="spec">For specialists: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in deeper) + '</p>' if deeper else '')
+           + behind_line()
            + '</div>' + TOPBAR_CSS + '<!--/en-only-->\n')
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
@@ -3901,6 +3964,9 @@ def check():
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
     for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
+    # The funding and interests sentence on study pages is the one already live on About (founder, Dec 20, 2026).
+    if (d := disclosure()) and d not in html.unescape(open(os.path.join(ROOT, 'content', 'about.html'), encoding='utf-8').read()):
+        bad.append('site.json study_disclosure.text is no longer on the About page word for word: change both together')
     for f in files:
         if not f.endswith('.html'): continue
         for src in re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(S['base_url']) + r'(/[^"]+)"', open(f, encoding='utf-8').read()):
