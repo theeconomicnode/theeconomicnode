@@ -3,7 +3,7 @@ Work in this exact order. Use only the Read and Write tools.
 
 STEP 1 (blind). Read {A}. It holds numbered segments (S# from a study article, N# from a methods note) in {LANG} only. For every segment write a faithful, literal back-translation into English (do NOT polish, do NOT guess what the original English was, keep awkward wording awkward, keep hedges and qualifiers exactly as translated). Write them to {B} as a JSON object {"S3":"...", "S4":"...", ...}. Do this before opening anything else.
 
-STEP 2. Now read the original English {E} (same segment ids) and the glossary /home/user/theeconomicnode/translations/GLOSSARY.md (its table for {LANG}). Compare each back-translation with the English, segment by segment.
+STEP 2. Now read the original English {E} (same segment ids) and the glossary translations/GLOSSARY.md ({G}) (its table for {LANG}). Compare each back-translation with the English, segment by segment.
 
 STEP 3. Write the audit as one JSON object to {OUT} and nothing else in it:
 {"language":"{LANG}",

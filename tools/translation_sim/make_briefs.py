@@ -53,7 +53,7 @@ def main():
         w(f'a_{lang}.txt', ided(A, xa, 'tr', 'S') + '\n\n' + ided(B, xb, 'tr', 'N'))
         p = lambda n: os.path.join(os.path.abspath(x.out), n)
         w(f'brief_reader_{lang}.txt', fill(ra, LANG=name, COUNTRY=country, READERS=readers, A=p(f'r_{lang}_a.txt'), B=p(f'r_{lang}_b.txt'), OUT=p(f'reader_{lang}.json')))
-        w(f'brief_audit_{lang}.txt', fill(rb, LANG=name, A=p(f'a_{lang}.txt'), B=p(f'back_{lang}.json'), E=p('a_en.txt'), OUT=p(f'audit_{lang}.json')))
+        w(f'brief_audit_{lang}.txt', fill(rb, LANG=name, A=p(f'a_{lang}.txt'), B=p(f'back_{lang}.json'), G=os.path.join(ROOT, 'translations', 'GLOSSARY.md'), E=p('a_en.txt'), OUT=p(f'audit_{lang}.json')))
     print(f'wrote texts and briefs for {x.langs} to {x.out}')
 
 if __name__ == '__main__': main()
