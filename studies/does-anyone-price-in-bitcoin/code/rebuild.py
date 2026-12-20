@@ -96,9 +96,8 @@ write_csv('sensitivity.csv', ['check', 'mean_pct_2015_2019', 'mean_pct_2022_2026
 
 
 # Charts: plain SVG, fixed formatting, no timestamps.
-# Colours from tools/chart_palette.py (December 20, 2026): dollars blue, bitcoin orange, the wider bitcoin measure the soft orange.
-INK, MUTED, GRID = '#1f2328', '#59636e', '#d0d7de'
-C_USD, C_B10, C_B1 = '#2f6fb3', '#c2571a', '#e9b594'
+INK, MUTED, GRID = '#1f2328', '#59636e', '#d8dee4'
+C_USD, C_B10, C_B1 = '#2f6fb3', '#c2571a', '#e08a55'
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 
 
@@ -120,8 +119,8 @@ def trend_svg():
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts among small outputs</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs under $100 in simple transactions, by year</text>']
-    series = [(4, C_B1, ' stroke-dasharray="7 5"', 'Round in bitcoin, to 1,000 sats'), (2, C_USD, '', 'Round in dollars (net of chance)'),
-              (3, C_B10, '', 'Round in bitcoin, to 10,000 sats')]
+    series = [(4, C_B1, ' stroke-dasharray="7 5"', 'Multiple of 1,000 sats'), (2, C_USD, '', 'Round in dollars (net of chance)'),
+              (3, C_B10, '', 'Multiple of 10,000 sats')]
     for k, (col, colour, dash, label) in enumerate(series):
         ly = 96 + k * 26
         s.append(f'<line x1="20" x2="52" y1="{ly - 5}" y2="{ly - 5}" stroke="{colour}" stroke-width="3.5"{dash}/>')
@@ -155,7 +154,7 @@ def size_svg():
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts by output size, 2025</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs in simple transactions, by value at the daily close</text>']
-    legend = [(C_USD, 'Dollars'), (C_B10, 'Bitcoin, to 10,000 sats'), (C_B1, 'to 1,000 sats')]
+    legend = [(C_USD, 'Dollars'), (C_B10, '10,000 sats'), (C_B1, '1,000 sats')]
     lx = 20
     for colour, label in legend:
         s.append(f'<rect x="{lx}" y="84" width="16" height="16" fill="{colour}"/>')
@@ -189,7 +188,7 @@ def calm_svg():
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Dollar rounding shows most on calm days</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Small outputs (under &#36;100) in simple transactions, 2025,</text>',
          f'<text x="20" y="84" {FONT} font-size="16" fill="{MUTED}">by the day\'s price range (high to low)</text>']
-    legend = [(C_USD, 'Dollars (net of chance)'), (C_B10, 'Bitcoin, to 10,000 sats')]
+    legend = [(C_USD, 'Dollars (net of chance)'), (C_B10, '10,000 sats')]
     lx = 20
     for colour, label in legend:
         s.append(f'<rect x="{lx}" y="102" width="16" height="16" fill="{colour}"/>')
@@ -217,7 +216,7 @@ def gap_svg():
     span = 7.5
     mid = L + (W - L - R) / 2
     x = lambda v: mid + (W - L - R) / 2 * v / span
-    C_ALL, C_CALM = '#9aa3ad', '#59636e'
+    C_ALL, C_CALM = '#9aa3ad', '#3d4752'
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Dollars minus 10,000 sats, small outputs, 2018 to 2026</title>'
          f'<desc id="d">Net round-dollar share minus the share that are multiples of 10,000 sats, in percentage points, for '
