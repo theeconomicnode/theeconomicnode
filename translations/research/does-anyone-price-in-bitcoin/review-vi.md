@@ -1,59 +1,56 @@
 # Translation review: /vi/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `18aca113fb878ed60083b78c63e409c1cf51d49e025ec75d7e3200987dd70e4c`; 41604 tokens in, 9036 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `49c7264e1e601136b2b2aa9e3252f4eebe701e4fbc19ce08096f94c9c52586fd`; 40565 tokens in, 10664 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation changes the strength of some claims and blurs distinctions the study relies on: observed round amounts versus an act of rounding, measured patterns versus models, and evidence that supports a claim versus evidence that proves it.
+Only after the fixes below. The translation needs clearer wording for the main rounding comparison and several standalone chart texts, and it needs to preserve the strength and scope of the findings and disclosures.
 
 ## Findings
 
-- **F1** (major, segment 11): “Số tiền bitcoin tròn đã mờ dần” describes the amounts as fading rather than becoming less common. The heading should state what declined.  
-  Proposed fix: <b>Số tiền tròn theo bitcoin đã trở nên ít gặp hơn:</b>
-- **F2** (major, segment 16): “Đã mờ dần trong các đầu ra nhỏ” does not clearly say that the share of small outputs with round bitcoin amounts declined.  
-  Proposed fix: Tỷ lệ đầu ra nhỏ có số tiền tròn theo bitcoin đã giảm
-- **F3** (major, segment 27): “Một phần của mô hình này” can be read as part of a model. The English refers to the observed pattern across output-size groups.  
-  Proposed fix: Một phần của sự khác biệt giữa các nhóm quy mô có thể bắt nguồn từ cách phép thử theo bitcoin được thiết kế: số tiền lớn dễ đạt tiêu chí hơn (xem "Có thể so sánh hai thước đo này không?").
-- **F4** (major, segment 39): “Tỷ lệ tròn theo đô la cao nhất” leaves out the detection sense of “shows most.” The heading can read as a claim about the underlying rate, which the calm-day check cannot separate from ease of detection.  
-  Proposed fix: Số tiền tròn theo đô la được phát hiện với tỷ lệ cao nhất vào những ngày ít biến động
-- **F5** (major, segment 56): “Kiểu hình theo quy mô số tiền” does not clearly refer to the differences observed across amount-size groups.  
-  Proposed fix: Điều còn bỏ ngỏ là bước cố định giải thích được đến đâu mức giảm và sự khác biệt quan sát được giữa các nhóm quy mô số tiền, và liệu một số tiền tròn 50 đô la là một mức giá hay là khoản tiền dùng để mua bitcoin trị giá 50 đô la.
-- **F6** (critical, segment 59): “Để chứng minh điều đó” raises “Showing that” to proof. The English says off-chain evidence is needed even to show that goods or services are priced in either currency.  
-  Proposed fix: Để cho thấy điều đó, cần có bằng chứng từ ngoài chuỗi, chẳng hạn bảng giá của người bán và cài đặt mặc định của ví.
-- **F7** (critical, segment 76): “Không ủng hộ nhận định” says the trend did not support the claim. “Pointed against” says it was evidence against the claim, without being conclusive.  
-  Proposed fix: một xu hướng gợi ý rằng bitcoin không trở thành đơn vị tính toán
-- **F8** (major, segment 78): “Bước sat cố định chi phối mô hình này” can be read as a statement about a model, not the observed pattern that the fixed step might explain.  
-  Proposed fix: bước sat cố định giải thích được đến đâu những khác biệt quan sát được
-- **F9** (critical, segment 83): “Gần như không ủng hộ” turns limited support into virtually no support. “Thước đo làm tròn” also suggests that the method rounds amounts, rather than measures how often amounts are round.  
-  Proposed fix: Nếu bạn nghe nói rằng giá hiện được định theo bitcoin, thước đo tỷ lệ số tiền tròn chỉ cung cấp rất ít bằng chứng ủng hộ nhận định đó.
-- **F10** (critical, segment 116): “Đủ quan trọng về mặt thực tiễn” adds a practical-significance condition. The English leaves open what would make the smallest effect worth considering.  
-  Proposed fix: nên giao thức không nêu mức hiệu ứng nhỏ nhất có ý nghĩa hoặc mức hiệu ứng nhỏ nhất mà phép thử có thể phát hiện.
-- **F11** (major, segment 122): “Lặp lại một phát hiện” can mean merely restating it, and “làm rõ điều kiện hoặc phạm vi áp dụng” describes clarification rather than new evidence qualifying the finding. These are stated criteria for changing a finding’s status.  
-  Proposed fix: Trạng thái chỉ thay đổi khi bằng chứng sau này tái lập phát hiện, đặt thêm điều kiện hoặc giới hạn cho phát hiện, hoặc mâu thuẫn với phát hiện đó; báo cáo này không bao giờ bị viết lại.
-- **F12** (major, segment 149): “Một phần của mô hình theo quy mô” suggests that a size-based model, rather than an observed difference across size groups, may be affected by the fixed step.  
-  Proposed fix: Cơ chế này, chứ không phải hành vi, có thể giải thích một phần sự khác biệt giữa các nhóm quy mô và một phần mức giảm.
-- **F13** (major, segment 151): “Không phản ánh mức giá nào của hàng hóa hay dịch vụ” narrows “without any price” to goods and services and recasts the point as what an output reflects. The English says these mechanisms can generate a round-dollar output without a price being involved.  
-  Proposed fix: Các ví cho phép nhập số tiền bằng tiền pháp định và các lần rút theo kiểu "mua X đô la" tạo ra đầu ra có số tiền tròn theo đô la mà không cần có một mức giá nào được đặt ra.
-- **F14** (major, segment 153): “Một mô hình đã đo được” makes the measured pattern sound like a model. The English explicitly contrasts an empirical measurement with a conclusion about how people count.  
-  Proposed fix: mô tả việc tỷ lệ tròn theo đô la cao hơn là kết quả quan sát được qua phép đo, chứ không phải một kết luận đã được xác lập về loại tiền mà người ta dùng để tính các khoản tiền.
-- **F15** (major, segment 156): “Một chuỗi tính theo số đầu ra” can be read as a series of output counts. “Output-weighted” explains why activity that generates many outputs gets more weight, even if it does not represent more people or payments.  
-  Proposed fix: Hoạt động tự động lặp lại có thể chi phối một chuỗi số liệu mà trong đó hoạt động tạo ra nhiều đầu ra hơn có trọng số lớn hơn
-- **F16** (major, segment 194): “Hạt giống cố định” is a literal rendering of “fixed seed” that obscures the reproducibility setting for the bootstrap.  
-  Proposed fix: (10.000 lần rút mẫu, với giá trị khởi tạo cố định cho bộ sinh số ngẫu nhiên)
-- **F17** (major, segment 243): “Được chốt trong mã” says the choice was finalized in the code, but loses the distinction between committing the code choice and recording it in the run log.  
-  Proposed fix: Lựa chọn đó đã được lưu trong lịch sử phiên bản của mã và ghi vào nhật ký trước lượt chạy, nhưng không có trong văn bản đã đóng băng.
-- **F18** (major, segment 258): “Làm nhóm đơn giản vơi đi” weakens “emptied” to a reduction and makes the reason for pooling sound less substantial.  
-  Proposed fix: Gộp mọi dạng giao dịch trừ giao dịch hợp nhất để xét khả năng việc các sàn chuyển sang giao dịch gộp đã làm cạn kiệt số đầu ra trong nhóm giao dịch đơn giản.
-- **F19** (major, segment 261): “Rà soát các yếu tố nhiễu kỹ thuật” treats “technical artefacts” as sources of distortion. In context, the sentence describes a review that inspected the analysis outputs line by line.  
-  Proposed fix: Một đợt rà soát kỹ thuật đã kiểm tra từng dòng trong các tệp kết quả phân tích, và sau đó một đội đỏ AI (red team) riêng đã đối chiếu bản nháp của trang với giao thức, mã và các tệp kết quả.
-- **F20** (major, segment 264): “Nghiên cứu trước gần nhất” can mean the most recent prior study. “Closest prior work” identifies the work most similar to this study.  
-  Proposed fix: <b>Công trình trước đây gần với nghiên cứu này nhất.</b>
-- **F21** (major, segment 338): “Phép so sánh rút ra từ nó” suggests that a comparison was taken from the stablecoin paper. The English says the authors dropped their own comparison with that paper.  
-  Proposed fix: và phần so sánh với bài báo đó cũng được bỏ
-- **F22** (major, segment 366): “Việc làm tròn” describes the act of rounding. The revision note says the page now describes a property of the recorded amounts, without claiming that anyone rounded them.  
-  Proposed fix: nay mô tả các số tiền được ghi trên mạng Bitcoin và việc các số tiền đó có tròn hay không, chứ không phải các khoản thanh toán, người gửi hay việc định giá.
+- **F1** (major, segment 2): “Mọi khối … được kiểm định bằng các dự đoán” reads as if the blocks were tested using the predictions. The blocks supplied the data used to test the predictions. The standalone description also leaves “khối” unanchored to Bitcoin.  
+  Proposed fix: Các số tiền nhỏ bằng bitcoin hiện có giá trị tròn khi tính bằng đô la hay khi tính bằng bitcoin? Nghiên cứu dùng dữ liệu từ mọi khối Bitcoin kể từ năm 2010 để kiểm định các dự đoán đã được chốt trước khi mở dữ liệu.
+- **F2** (major, segment 8): “Các đơn vị bitcoin tròn chính” sounds like a set of denominations that are themselves round. It does not tell a standalone reader that these units are used to decide whether an amount counts as round in bitcoin.  
+  Proposed fix: <b>Các số tiền nhỏ ghi trên mạng Bitcoin nay có giá trị tròn theo đô la thường xuyên hơn so với khi xét theo các đơn vị chính dùng để nhận diện số tiền tròn theo bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã hiếm đi nhiều.</b>
+- **F3** (major, segment 16): “Đã mờ dần trong các đầu ra nhỏ” does not clearly say that round amounts became less common. In a standalone chart title, “đầu ra nhỏ” also leaves unclear what the outputs belong to and what is small about them.  
+  Proposed fix: Trong các đầu ra có giá trị nhỏ của giao dịch Bitcoin, số tiền tròn theo bitcoin đã trở nên ít gặp hơn
+- **F4** (major, segment 17): In “các đầu ra nhỏ … trong giao dịch đơn giản có số tiền tròn,” the phrase “có số tiền tròn” can modify the transactions rather than the outputs. The chart measures whether each output amount is round.  
+  Proposed fix: Tỷ lệ đầu ra có số tiền tròn trong số các đầu ra giá trị nhỏ (dưới 100 đô la) của các giao dịch Bitcoin đơn giản, theo từng năm từ 2014 đến 2026 (năm 2026 tính đến ngày 9 tháng 12)
+- **F5** (major, segment 18): In standalone alt text, “Tỷ lệ tròn theo 1.000 sats” and “Tỷ lệ tròn theo 10.000 sats” do not make clear what the percentages count or that the amounts are exact multiples, not amounts rounded to those increments.  
+  Proposed fix: Biểu đồ đường dùng thang logarit, thể hiện tỷ lệ đầu ra giá trị nhỏ trong các giao dịch Bitcoin đơn giản có số tiền tròn. Tỷ lệ đầu ra có số tiền là bội số chính xác của 1.000 sats giảm từ 37% năm 2014 xuống 2,5% năm 2026. Tỷ lệ tương ứng với bội số của 10.000 sats giảm từ 31% xuống 0,9%. Tỷ lệ tròn theo đô la dao động từ 1,7% đến 5,1%, không có xu hướng rõ rệt. Tỷ lệ theo đô la vượt tỷ lệ theo bội số của 10.000 sats trong giai đoạn 2021–22, thấp hơn trong giai đoạn 2023–24 và lại cao hơn vào năm 2025 và 2026.
+- **F6** (major, segment 25): “Các đầu ra nhỏ nghiêng về đô la” can read as a claim about which currency small outputs are denominated in, rather than which currency their amounts more often look round in.  
+  Proposed fix: Trong giao dịch Bitcoin, đầu ra giá trị lớn tròn theo bitcoin nhiều hơn theo đô la; với đầu ra giá trị nhỏ, kết quả nghiêng về số tiền tròn theo đô la
+- **F7** (major, segment 26): “Theo quy mô tính ở giá đóng cửa trong ngày” does not clearly convey that the groups are based on each output's value at the daily closing price.  
+  Proposed fix: Tỷ lệ đầu ra có số tiền tròn theo từng loại tiền trong các giao dịch Bitcoin đơn giản năm 2025, phân nhóm theo giá trị đầu ra quy đổi theo giá đóng cửa từng ngày
+- **F8** (critical, segment 37): “Hai kiểm tra sẽ phân biệt được” reads as an unconditional statement about what the checks will establish. “Would tell these apart” is conditional on carrying out both checks; the second was not possible with these data.  
+  Proposed fix: Nếu thực hiện hai phép kiểm tra sau, chúng tôi sẽ phân biệt được hai khả năng này.
+- **F9** (major, segment 73): “Thời điểm này phù hợp với các giao thức token” reads as if the timing complies with the protocols. The English says the timing fits a possible connection to token activity, which the data cannot identify.  
+  Proposed fix: Thời điểm tăng phù hợp với giả thuyết rằng mức tăng có liên quan đến các giao thức token, nhưng dữ liệu này không cho phép xác định những đầu ra nào liên quan đến các giao thức đó.
+- **F10** (critical, segment 83): “Gần như không ủng hộ” means almost no support, stronger than “gives that little support.” “Thước đo làm tròn” also suggests rounding the amounts rather than measuring how often they are already round.  
+  Proposed fix: Nếu bạn nghe nói rằng giá hiện được định bằng bitcoin, kết quả đo tần suất xuất hiện của các số tiền tròn chỉ cung cấp ít bằng chứng ủng hộ nhận định đó.
+- **F11** (major, segment 100): “Được xây dựng tiếp bởi” obscures that the linked study builds on this one. In the bracketed title, “làm tròn” introduces an act of rounding, whereas the question is which currencies the recorded amounts are already round in.  
+  Proposed fix: <b>Nghiên cứu phát triển tiếp từ nghiên cứu này:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to?</a> [Các số tiền bitcoin có giá trị tròn khi tính bằng loại tiền tệ nào?].
+- **F12** (major, segment 118): “Các nghiên cứu như vậy nêu điều này sau đó” can refer to reporting the omission rather than reporting both missing effect-size thresholds. The English says the thresholds themselves are to be stated later.  
+  Proposed fix: Trang phương pháp của chúng tôi cho biết các nghiên cứu như vậy nêu hai ngưỡng này sau đó. Với nghiên cứu này, phần nêu hai ngưỡng vẫn chưa được viết và sẽ được bổ sung trong một phiên bản sau.
+- **F13** (major, segment 121): “Phép thử bitcoin mịn hơn” uses a word for physical texture where the distinction is the smaller numerical step used to identify round bitcoin amounts.  
+  Proposed fix: nhưng dự đoán theo phép thử nhận diện số tiền tròn theo bitcoin với bước nhỏ hơn (1.000 sats) không đứng vững
+- **F14** (critical, segment 130): “Đô la dẫn trước lần đầu vào 2025” reads as the first-ever lead, although the same sentence reports earlier leads on calm days. The English “first lead” is ambiguous in isolation; segments 65 and 244 define 2025 as the start of the lasting lead.  
+  Proposed fix: <span class="fmeta"><a href="#finding-I4">Phát hiện 6</a> · Suy luận · <b>Được ủng hộ</b></span><br>Tỷ lệ tròn theo đô la bắt đầu dẫn trước liên tục từ năm 2025, cả khi tính gộp mọi ngày lẫn khi chỉ tính những ngày ít biến động. Khi chỉ tính những ngày ít biến động, tỷ lệ này cũng đã dẫn trước trong giai đoạn 2020–22; trong giai đoạn 2023–24 thì không xác định được bên nào dẫn trước.
+- **F15** (major, segment 131): “Các dự đoán đứng vững, hẹp hơn” leaves “hẹp hơn” unattached. The classification means that the predictions held only in a narrower form, not that the predictions themselves were narrowed.  
+  Proposed fix: Kết quả nghiên cứu: các dự đoán đứng vững trong phạm vi hẹp hơn (loại "đã xác nhận, hẹp hơn" của giao thức; một kiểm tra định trước trên dữ liệu đã được khám phá trước đó).
+- **F16** (major, segment 158): “Một chuỗi tính theo số đầu ra” can mean a series of output counts. “Output-weighted” specifies how observations contribute to the series, which explains why repeated automated activity can dominate it.  
+  Proposed fix: Hoạt động tự động lặp lại có thể chi phối một chuỗi số liệu trong đó mỗi đầu ra có trọng số như nhau, và các ngày liền kề có liên hệ với nhau.
+- **F17** (major, segment 196): “Hạt giống cố định” is a literal rendering that does not identify the fixed seed for the random-number generator used in the bootstrap.  
+  Proposed fix: (10.000 lần lấy mẫu lại, với giá trị khởi tạo cố định cho bộ sinh số ngẫu nhiên)
+- **F18** (major, segment 246): “Mức giảm nhạy với điều gì?” asks what the decline is sensitive to. The English heading asks how much the measured decline changes under the alternative checks.  
+  Proposed fix: Mức giảm thay đổi đến đâu khi đổi cách kiểm tra?
+- **F19** (major, segment 263): “Rà soát các yếu tố nhiễu kỹ thuật” says the review examined sources of interference or bias. The English describes a review of the technical artefacts, in which the analysis outputs were checked line by line.  
+  Proposed fix: Trong đợt rà soát kỹ thuật, các tệp kết quả phân tích được kiểm tra từng dòng. Sau đó, một đội đỏ (red team) dùng AI đối chiếu bản nháp của trang với giao thức, mã nguồn và các tệp kết quả.
+- **F20** (major, segment 268): “Các mức giá ghi nhận trên năm sàn giao dịch” can include completed trade prices. The cited comparison is specifically between price quotes.  
+  Proposed fix: các mức giá chào trên năm sàn giao dịch tại những thời điểm cách nhau vài phút chênh nhau gần 7%
+- **F21** (major, segment 281): “Các dự đoán đứng vững, hẹp hơn” does not clearly state that the support for the predictions was limited to a narrower form.  
+  Proposed fix: Hoàn thành (ngày 10 tháng 12 năm 2026): các dự đoán đứng vững trong phạm vi hẹp hơn (loại "đã xác nhận, hẹp hơn" của giao thức)
 
 ## Could not verify
 
-- The rendered charts, underlying tables, and linked research and review files were not supplied; the review covers the supplied text and markup.
-- Segment 322 does not make clear whether “open links” means links that work or links to openly accessible sources.
+- Segment 130: whether the authors intended “first lead” as shorthand for “first lasting lead.” That reading is supported by segments 65 and 244, but is not explicit in the segment itself.
