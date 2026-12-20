@@ -49,3 +49,24 @@ A title is tested inside a list, because that is how it is met: on the Research 
 3. A version counts as better only when it wins in more than one list: taps are relative, since a reader taps one or two titles of six, and the same title can move a lot beside different neighbours. The observer's "expect_ok" flag is noisy; read the expectations.
 
 What it showed on the six published studies, and the rules that follow, are in `distribution/READING-ORDER.md` ("Titles"). The test never overrides the evidence boundary: the title most readers tapped was a question about what people think, which the study cannot answer, and it was not used.
+
+## Expert panel (December 20, 2026)
+
+The newcomer readers test the article. The expert panel tests the two closed sections, "Methods and full results" and "Research materials, code and data", and whether the article's numbers survive a comparison with them. Five fixed readers (`personas.py --experts`): a monetary economist checking a citation, a quant who wants to rerun the study, a data journalist on deadline, a journal referee and a Bitcoin protocol developer.
+
+What it showed on the six published studies (30 reads): every expert stayed past the first 90 seconds, each naming the "For specialists" line; trust then stopped at 3 of 5 in 28 reads. The reasons were the same on every study: figures that did not reconcile between the article and the deeper sections (43 of 120 tried), a second hand-written citation that disagreed with the first, the sample size and the interval spread through a dense paragraph, data and code under an "Audit trail" heading, and nobody to hold responsible. The rules that follow are in `tools/STUDY-PACKAGE.md` ("Expert layers") and `distribution/READING-ORDER.md` ("Numbers an expert will check"); release check 33 warns on what a program can see.
+
+How to run it, for every study before its preview goes to the human editor (after the newcomer run):
+
+1. `python3 build.py`, then `node tools/reader_sim/page_dump.js <slug> <folder>/<label>.txt`: the whole page as text, with the closed sections and blocks marked as closed.
+2. `python3 tools/reader_sim/expert_panel.py briefs <folder>/<label>.txt <folder> --study <label>` writes five filled briefs.
+3. One fresh AI session per brief, on the strongest model (these readers must be able to do the arithmetic): "Read the file <brief> and follow it." A session that has seen the study, its protocol or these rules is not an outside expert.
+4. `python3 tools/reader_sim/expert_panel.py tabulate <folder>`.
+
+What counts:
+
+- **Blocks the preview:** a figure an expert could not reconcile between the article, a table and the deeper sections; or one of the seven basics (method, sample size, headline number with interval, what was set in advance, limits, data and code, how to cite and who is responsible) "not found". Check every claimed mismatch against the page before acting: a simulated expert can misread, and a correct number that looks wrong needs one explaining sentence, not a change.
+- **Fix when cheap:** a term three or more experts did not know; the place where three or more left.
+- **Not a target:** the trust score. The simulated experts cluster (nearly all gave 3 of 5 and about twelve minutes), and an unnamed author and AI review set a ceiling that structure does not lift. Count concrete finds, not scores.
+
+A fix never changes a finding or a number. A change to a published article sentence is a new version with the founder's approval.
