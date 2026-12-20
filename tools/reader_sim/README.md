@@ -111,3 +111,12 @@ Four more instructions, from the return, sign-up and trust audit (61 sessions, 3
 **What they cannot judge:** how many people sign up or come back. With an honest instruction ("most people never give an email address") sign-up was 0 to 1 of 12 and "come back by themselves" 0 of 12 on every version, and a warm personal-finance text with the same box scored the same. An instruction that starts the reader at the box gives 4 or 5 of 12 instead, which measures the instruction. So never report a simulated sign-up or return rate as a forecast, never choose a wording by it, and never set a target for it. Those are judged by real counts: the weekly subscriber row and the monthly report's "Return and sign-up" section.
 
 Always run the current page in the same batch as the new one: the same page scored differently between batches.
+
+## Shorts, narrated video and podcast (December 20, 2026)
+
+The video and audio audit (35 sessions, 840 reads) used the same rule: mix old and new forms in the SAME feed, rotated so each form meets each finding once. Videos and episodes are written out as scripts (what is on screen, what the voice says, second by second; a podcast as its transcript with a time stamp on each paragraph).
+
+- `brief_video.txt` (Shorts, 20 to 60 s) and `brief_video_savvy.txt`; `brief_video_long.txt` and `brief_video_long_savvy.txt` (the narrated YouTube video); `brief_audio.txt` and `brief_audio_savvy.txt` (a podcast episode: listing line, then transcript).
+- Read: still watching after 3 s (Shorts) or 10 s (video); say-back right; wrong belief (coins read as holders, amounts as people); seconds watched or minutes listened; who finished; the AI-voice reaction; words lost by ear; would follow or subscribe. Savvy: new to them, talks down, imprecise.
+- A new form passes when it beats the current one in the same feeds with no more wrong beliefs, and the limit line plays within the first 40 seconds. A notice or title card as the first thing seen or heard did worse than anything else tried (3 of 24 stayed).
+- What it showed and the rules: `distribution/PLAYBOOK.md` 12b (Shorts, two cuts, podcast opening); project files `audits/video-audio-audit-2026-12-20/`.

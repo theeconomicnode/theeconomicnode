@@ -97,16 +97,16 @@ def page_text(study_dir):
     return ' '.join(t for _, t in narration.extract(html)) + ' ' + methods
 
 
-EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
+EDITORIAL = ('hook', 'finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
 
 
 def editorial(st, text):
     """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
     page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
-    out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
+    out = {'hook': st.get('hook'), 'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
            'does_not_show': st.get('does_not_show'), 'why_it_matters': st.get('why_it_matters'),
            'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
-    sentences = ([out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
+    sentences = ([out['hook'], out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
                  + out['next_questions'])
     if text:
         for x in filter(None, sentences):
