@@ -180,7 +180,7 @@ def write_delta_review(path, lang, t, res, size, nums):
                                               'tokens_out': u.get('completion_tokens'), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
                                               'findings': [x['id'] for x in new]})
     for e in r.get('carried_over') or []:
-        if e.get('delta') and not e.get('delta_reviewed'): e['delta_reviewed'] = today
+        if e.get('delta') and not e.get('delta_reviewed') and set(e['delta']) <= set(nums): e['delta_reviewed'] = today
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
     md = ['', f'## Minimal-diff review, {today}', '', f'Segments {nums} only; the rest of the page keeps the review above. {MODEL} (OpenAI), about ${cost:.2f}.', '',
           out.get('verdict', ''), '']

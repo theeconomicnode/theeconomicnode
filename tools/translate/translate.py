@@ -47,6 +47,8 @@ def delta(a):
             old = json.loads(r.stdout)['segments']; new = T.load(f)['segments']
             seen = {(x['en'], x['tr']) for x in old}; segs = [i for i, y in enumerate(new, 1) if (y['en'], y['tr']) not in seen]
         else: sys.exit('give --segments or --since')
+        n = len(T.load(f)['segments']); bad = [x for x in segs if not 0 < x <= n]
+        if bad: print(f'{lang}: segment number(s) {bad} outside 1..{n}; nothing recorded'); continue
         print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if T.record_delta(path, lang, segs, a.reason) else 'nothing to record (no review or no change)'))
 
 def main():
