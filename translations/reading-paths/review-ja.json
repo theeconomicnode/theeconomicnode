@@ -1,150 +1,73 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "32924bd1f498a6f59245c25de0d2c7e9060885659edff87bb0e20cf77330b5cc",
+ "translation_sha256": "5e269fcf1b88a9b6ed63d4b8f0a3de586c1f4b90d46595df31c8666bb6178ef7",
  "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 59620,
- "tokens_in": 14743,
- "tokens_out": 7024,
- "cost_usd": 0.0499,
+ "bytes_sent": 59809,
+ "tokens_in": 14805,
+ "tokens_out": 6505,
+ "cost_usd": 0.0473,
  "usage": {
-  "prompt_tokens": 14743,
-  "completion_tokens": 7024,
-  "total_tokens": 21767,
+  "prompt_tokens": 14805,
+  "completion_tokens": 6505,
+  "total_tokens": 21310,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5009,
+   "reasoning_tokens": 5699,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation overstates the dollar-rounding result, weakens a statement about what the studies can establish, and turns a comparison of fee rates into a claim about how they vary with block speed.",
+ "verdict": "Only after the fixes below. The main corrections are to distinguish the suggested reading order from a chain of evidence and to make clear what is being compared when recorded amounts are described as round in dollars or in bitcoin.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "「分からないこと」 can mean what is not yet known. The English specifically says what the studies cannot show.",
-   "fix": "初めての方へ。「ビットコインは使われるのか、貯められるのか」といった、お金についての素朴な問いから始め、私たちの研究で何が分かったのか、また、その研究からは何を判断できないのかをご覧ください。"
+   "severity": "major",
+   "segment": 7,
+   "problem": "「読み方のガイド（リーディングパス）」sounds like instructions on how to read, rather than a guide that groups studies by question and suggests a reading order. The parenthetical label does not explain that distinction.",
+   "fix": "問い別の研究案内を探す"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 6,
-   "problem": "「ビットコインに詳しくなくても」 says detailed knowledge is unnecessary but leaves open whether readers need some prior knowledge. The English says they do not.",
-   "fix": "ビットコインについて事前に何も知らなくても、読み進められます。"
+   "segment": 17,
+   "problem": "「それぞれの研究は単独で読めます」says that the studies can be read separately. In context, “stands on its own” also makes clear that a study does not depend on the preceding studies as steps in an argument.",
+   "fix": "<b>読む順序について。</b>番号は読む順序の目安であり、証明済みの段階を一つずつ積み重ねたものではありません。各研究はそれぞれ独立して成り立ちます。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 7,
-   "problem": "「リーディングパス」 is an unexplained label in a navigation prompt. It does not tell a general reader that they can find a guide to which studies to read.",
-   "fix": "研究を読むためのガイドを探す"
+   "segment": 30,
+   "problem": "「ビットコインの主な切りのよい単位に当てはまるもの」can be read as amounts that match particular denominations. The comparison is between amounts that are round when expressed in dollars and amounts that are round when assessed using Bitcoin’s main round units.",
+   "fix": "ビットコインのネットワークに記録された少額の金額では、現在、ドルに換算すると切りがよいもののほうが、ビットコイン建ての主な単位で見て切りがよいものよりも多く見られます。主な理由は、ビットコイン建てで切りのよい金額が以前よりはるかにまれになったことです。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 8,
-   "problem": "「チェーンが示すもの」 leaves the subject of the filter unclear to a reader who does not already know that 「チェーン」 refers to Bitcoin’s public record.",
-   "fix": "Replace only the button text 「チェーンが示すもの」 with 「ビットコインの公開記録から分かること」."
+   "segment": 34,
+   "problem": "「自分が数える通貨」makes the currency sound like the thing being counted, rather than the unit a person uses to reckon amounts. That distinction is the point of the examples that follow.",
+   "fix": "人は、ふだん金額を考えるときに使う通貨で、切りのよい金額を選ぶ傾向があります。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 17,
-   "problem": "「パス」 does not plainly identify the reading guide, and 「証明された手順の連なり」 sounds like a validated procedure. The point is that the suggested order is not a sequence in which each study proves a step needed by the next.",
-   "fix": "<b>ガイドの使い方。</b>番号は読む順番の目安であり、一つずつ証明を積み重ねる順番を示すものではありません。各研究はそれぞれ独立しています。"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 20,
-   "problem": "「どのくらいの大きさか」 leaves open whether size means the amount of bitcoin or the size of the data. The English refers to the amount in each coin.",
-   "fix": "私たちに見えるのは人ではなくコインだけです。コインがどのくらいの頻度で動き、それぞれにどれだけのビットコインが含まれているかが分かります。"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "「偶然では説明できない形で米ドルで切りのよいものは100件につき約2.7件」 presents the figure as a count of amounts that can individually be ruled out as chance. It is an estimated excess over the number expected by chance. 「その多く」 also leaves unclear that most of that excess is below the lower threshold.",
-   "fix": "10,000米ドル未満に相当するビットコインの金額では、米ドルに換算すると切りのよい金額が、偶然にそうなると見込まれる件数より100件あたり約2.7件多く、その超過分の大半は3,000米ドル未満に相当する金額に見られます。ユーロ、人民元、円、ポンドでは、このような傾向はほとんど、またはまったく見られません。"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "「何を基準に考えているか」 broadens the limitation to the sender’s general frame of reference and loses the specific point that the data do not reveal which currency the sender thinks in.",
-   "fix": "送り手がどこに住んでいるか、どの通貨を基準に金額を考えているか、ドルを選んだのが人かソフトウェアかは、これでは分かりません。"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 44,
-   "problem": "「自分の取り分以上」 suggests paying more than the share users receive, rather than bearing a disproportionate share of the fee burden.",
-   "fix": "小口の利用者は、手数料を不相応に多く負担することになるのでしょうか。"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 50,
-   "problem": "「小さなコイン」 can be read as small in size rather than low in bitcoin amount. In a section on fees and limited block space, that can be mistaken for a claim about data size.",
-   "fix": "<b>このガイドに入っている理由：</b>少額のコインがどのくらいの頻度で使われるかを示しています。使うたびに手数料がかかりますが、この研究は手数料を測っていません。"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 55,
-   "problem": "「マイニング難易度のリセット」 can suggest that difficulty is restored to an initial setting. The standalone title refers to a difficulty adjustment.",
-   "fix": "［マイナーにはビットコインの採掘難易度の調整を操作する誘因があるが、実際にそうした兆候はない］"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 56,
-   "problem": "「記録された時刻のずれ」 can describe ordinary timestamp discrepancies. The English reports how little the recorded times were shifted, not how accurate the timestamps were.",
-   "fix": "ブロックの生成ペースに意味のある低下は見られず、記録された時刻がずらされた幅もごくわずかでした。"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 57,
-   "problem": "「二週間ごとの難易度のリセット」 can be read as a return to a starting difficulty every two weeks. The study tests whether miners manipulated the periodic adjustment.",
-   "fix": "<b>このガイドに入っている理由：</b>マイナーが協力して、二週間ごとの採掘難易度の調整を操作したかどうかを検証しています。"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 60,
-   "problem": "「遅いときほど」 says that the slower blocks came, the higher the fee rate. The English only says fee rates were higher when blocks came more slowly; it does not assert a graded relationship.",
-   "fix": "ブロックが生成されるペースが遅かったときは、手数料率が高くなっていました。"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
    "segment": 62,
-   "problem": "「一致するパス」 does not tell readers what their search failed to find. 「パス」 can be read as a technical path rather than a reading guide.",
-   "fix": "検索条件に合うガイドはありません。もっと短い言葉でお試しいただくか、<a href=\"/contact/\">知りたいことをお知らせください</a>。"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 68,
-   "problem": "「一つずつ、新しい発見を。」 turns the way the project builds understanding—one finding at a time—into a separate promotional fragment about new discoveries. It also replaces the fixed term 「知見」.",
-   "fix": "ビットコインを通じて、一つひとつの知見からお金への理解を深めます。新しい研究はメールでお届けします。<a href=\"/feed.xml\">RSS</a>や<a href=\"/subscribe/\">当サイトのほかの配信チャンネル</a>でもお読みいただけます。"
+   "problem": "「読み方ガイド（パス）」suggests that the search found no instructions on how to read, rather than that no question-based selection of studies matched.",
+   "fix": "条件に合う問い別の研究案内はありません。もっと短い言葉でお試しいただくか、<a href=\"/contact/\">知りたいことをお知らせください</a>。"
   }
  ],
  "could_not_verify": [
-  "Whether the separately translated tooltip attributes in segments 9–11 are inserted into the rendered buttons in segment 8."
+  "Whether the rendered buttons use the Japanese title attributes supplied in segments 9–11. The markup in segment 8 retains the English attribute values, and the rendered page was not supplied."
  ],
  "responses": {}
 }

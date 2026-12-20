@@ -1,56 +1,34 @@
 # Translation review: /tr/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `7c048fed8c5a447524771f27b425086b23269718699d122db12d36b2e314cca2`; 14109 tokens in, 7959 out; about $0.05.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `2fe55e21dae305cb5159792d12f51871c0aa4f0d2b6318dde22a607d7c04a0ca`; 14180 tokens in, 5843 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The Turkish needs to distinguish rule compliance from rules remaining in force, state the dollar-roundness result as an excess over chance, and make several reading-path labels and study summaries clear to nonspecialist readers.
+Only after the fixes below. The translation drops part of the search description, changes how two research questions are framed, and obscures a comparison and its explanation in the summary of round amounts. Some labels also make it harder to tell what the page is referring to.
 
 ## Findings
 
-- **F1** (major, segment 2): In the standalone description, “Yeni misiniz?” drops “here,” and “saklanıyor” can suggest storing or hiding bitcoin rather than saving it, the economic contrast intended here.  
-  Proposed fix: Bu sitede yeni misiniz? Parayla ilgili basit bir soruyla başlayın: Örneğin, bitcoin harcanıyor mu, biriktiriliyor mu? Çalışmalarımızda ne bulduğumuzu ve bu çalışmaların neyi gösteremediğini görün.
-- **F2** (major, segment 7): “Bir okuma yolu bulun” can mean finding a way to read, rather than finding a guided sequence of studies.  
-  Proposed fix: Bir okuma rotası bulun
-- **F3** (major, segment 11): “Kurallar geçerli kalıyor mu?” asks whether the rules remain in force. The English asks whether the rules are followed when breaking them pays.  
-  Proposed fix: Kuralları çiğnemenin kazanç sağladığı durumlarda da kurallara uyuluyor mu?
-- **F4** (major, segment 13): “Küçük kullanıcılar” can suggest young users rather than users who operate on a small scale. The English does not specify a particular measure of scale.  
-  Proposed fix: <a href="#fees">Ücretler küçük ölçekli kullanıcılar için adil mi?</a>
-- **F5** (major, segment 17): “Bir yol nasıl okunur” reads as an instruction to read a route, and “Her çalışma kendi başına durur” does not idiomatically convey that each study can be evaluated independently.  
-  Proposed fix: <b>Okuma rotası nasıl izlenir?</b> Numaralar bir okuma sırası önerir; birbirini izleyen kanıtlanmış adımları göstermez. Her çalışma kendi başına değerlendirilebilir.
-- **F6** (major, segment 20): At first use, “coin'leri” can mean different cryptocurrencies to a Turkish reader, rather than separately trackable pieces of bitcoin. That obscures what the study observes instead of people.  
-  Proposed fix: Bitcoin esas olarak bir ödeme aracı mı, yoksa değer saklama aracı mı? İnsanları değil, yalnızca kayıtta ayrı ayrı izlenebilen bitcoin parçalarını (coin’leri) görebiliyoruz: ne sıklıkla hareket ettiklerini ve her birinin tutarını. Bu bize ipucu verir, ancak soruyu tam olarak yanıtlamaz.
-- **F7** (major, segment 21): The standalone Turkish title uses “Büyük bitcoin coin’leri,” which does not make clear that the comparison concerns pieces of bitcoin with different amounts, not different cryptocurrencies.  
-  Proposed fix: [Büyük bitcoin parçaları daha hızlı hareket ediyor, ancak aradaki fark daraldı]
-- **F8** (major, segment 22): “Büyük coin'lerdeki bitcoin” and “küçük coin'lerdeki bitcoin” can be read as referring to different cryptocurrencies. The finding compares pieces of bitcoin by size and measures spending relative to the amount held.  
-  Proposed fix: Elde tutulan tutar başına bakıldığında, büyük bitcoin parçalarındaki bitcoin küçük parçalardakinden çok daha sık harcanıyor; ancak aradaki fark 2014–19 döneminden bu yana keskin biçimde daraldı.
-- **F9** (major, segment 25): The standalone title’s “Küçük bitcoin coin’leri” can suggest small cryptocurrencies rather than smaller pieces of bitcoin.  
-  Proposed fix: [Küçük bitcoin parçaları daha sık hareket ediyor; bitcoin ise genel olarak daha seyrek hareket ediyor]
-- **F10** (major, segment 26): In the finding summary, “Küçük bitcoin coin'leri” and “aynı yaştaki coin'ler” do not clearly identify the two groups as pieces of bitcoin.  
-  Proposed fix: Küçük bitcoin parçaları, geçmişte aynı yaştaki bitcoin parçalarının harcandığından daha sık harcanıyor; bitcoin ise genel olarak daha seyrek harcanıyor. Bunun ne kadarının yalnızca bitcoin parçalarının daha yaşlı olmasından kaynaklandığı henüz belli değil.
-- **F11** (major, segment 27): “Coin'lerin yalnızca yaşlanıp yaşlanmadığını sorar” sounds as though the study asks whether the coins aged at all. It asks whether the change in spending frequency can be explained simply by the coins being older.  
-  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığını inceler ve bu sıklıktaki değişimin yalnızca eldeki bitcoin parçalarının daha yaşlı olmasından kaynaklanıp kaynaklanmadığını sorar.
-- **F12** (major, segment 30): “Bitcoin'in ana yuvarlak birimleri” reads as if the units themselves were rounded. The comparison is between amounts that are round in dollars and amounts that are round under the main Bitcoin units used to judge roundness.  
-  Proposed fix: Bitcoin ağında kaydedilen küçük tutarlar artık dolar cinsinden, bitcoin tutarlarının yuvarlak olup olmadığını değerlendirmede kullanılan başlıca birimlere göre olduğundan daha sık yuvarlak çıkıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek görülmesi.
-- **F13** (major, segment 34): “Saydıkları para biriminde” suggests physically counting money rather than using a currency to reckon amounts.  
-  Proposed fix: İnsanlar, hesaplarını yaptıkları para biriminde yuvarlak tutarlar seçme eğilimindedir.
-- **F14** (major, segment 38): “Hangi para birimlerine yuvarlanıyor?” suggests that someone or something rounds the amounts to a currency. The title asks in which currencies the recorded amounts come out round.  
-  Proposed fix: [Bitcoin tutarları hangi para birimleri cinsinden yuvarlak çıkıyor?]
-- **F15** (critical, segment 39): “Her 100 Bitcoin tutarının yaklaşık 2,7'si … yuvarlaktır” can be read as the total share of round amounts. The 2.7 per 100 is the excess above the number expected by chance, and that excess is concentrated below $3,000.  
-  Proposed fix: 10.000 ABD dolarının altındaki Bitcoin tutarları arasında, her 100 tutarda ABD doları cinsinden yuvarlak olanların sayısı tesadüfen beklenenden yaklaşık 2,7 daha fazladır. Bu fazlalık çoğunlukla 3.000 ABD dolarının altındaki tutarlarda görülür. Euro, yuan, yen ve sterlin ya çok az iz bırakıyor ya da hiç bırakmıyor.
-- **F16** (major, segment 43): “Küçük kullanıcılar” can be read as referring to young users rather than users who operate on a small scale.  
-  Proposed fix: Ücretler küçük ölçekli kullanıcılar için adil mi?
-- **F17** (major, segment 44): “Küçük kullanıcılar” can suggest young users, and “payından” does not clearly attach the share to those users.  
-  Proposed fix: Küçük ölçekli kullanıcılar sonuçta paylarına düşenden fazlasını mı ödüyor?
-- **F18** (major, segment 49): The repeated standalone title uses “Küçük bitcoin coin’leri,” which can suggest small cryptocurrencies rather than smaller pieces of bitcoin.  
-  Proposed fix: [Küçük bitcoin parçaları daha sık hareket ediyor; bitcoin ise genel olarak daha seyrek hareket ediyor]
-- **F19** (major, segment 52): “Kurallar geçerli kalıyor mu?” changes the section question from whether miners follow the rules to whether the rules remain in force.  
-  Proposed fix: Kuralları çiğnemenin kazanç sağladığı durumlarda da kurallara uyuluyor mu?
-- **F20** (major, segment 60): “Kullanıcı tarafından bakar” is an unnatural use of “tarafından,” which normally marks who performs an action. The study looks at block timing from the user's perspective; it is not performed by the user.  
-  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Blokların geliş zamanlarını kullanıcı açısından inceler: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti.
-- **F21** (major, segment 61): The linked question repeats “küçük kullanıcılar,” which can suggest young users instead of users who operate on a small scale.  
-  Proposed fix: Bulgusu ve sınırlılıkları <a href="#fees">Ücretler küçük ölçekli kullanıcılar için adil mi?</a> bölümünde özetlenmiştir.
+- **F1** (major, segment 2): “Bitcoin harcanıyor mu, biriktiriliyor mu gibi basit bir soruyla” keeps the example but drops “about money,” which tells a reader seeing the description on its own what kinds of questions the page covers.  
+  Proposed fix: Bu sitede yeni misiniz? Parayla ilgili sade bir soruyla başlayın: Örneğin, “Bitcoin harcanıyor mu, yoksa biriktiriliyor mu?” Ardından çalışmalarımızın neler bulduğunu ve bu çalışmalardan hangi sonuçların çıkarılamayacağını görün.
+- **F2** (major, segment 5): “Kuralları esnetmek kazandırdığında” can read as asking about occasions when bending the rules actually paid off. The English asks whether miners follow the rules when they stand to gain by bending them, whether or not they do so.  
+  Proposed fix: Kuralları esnetmek kazanç sağlayacaksa madenciler yine de kurallara uyar mı?
+- **F3** (major, segment 20): “kayıtta ayrı ayrı izlenebilen” adds a claim about individual traceability. The English says the record shows coins rather than people and specifies what can be observed about the coins.  
+  Proposed fix: İnsanları değil, yalnızca bitcoin parçalarını görebiliyoruz: ne sıklıkla hareket ettiklerini ve her birinin tutarını.
+- **F4** (major, segment 24): “Coin'lerle” and “coin hareketi” can refer to distinct cryptocurrencies in Turkish. The limitation concerns pieces of bitcoin and makes sense on its own only if that distinction is clear.  
+  Proposed fix: <b>Neyi göstermediği:</b> Çalışma insanları değil, bitcoin parçalarını inceler. Bu parçaların hareketi, aynı sahibin kendi cüzdanları arasındaki aktarımları da kapsar.
+- **F5** (major, segment 27): “Bu sıklıktaki değişimin yalnızca … kaynaklanıp kaynaklanmadığını” recasts the question as whether coin age was the sole cause of a change in spending frequency. This line in English asks whether the coins simply got older.  
+  Proposed fix: <b>Bu okuma rotasında yer almasının nedeni:</b> Mevcut bitcoinin genel olarak ne sıklıkla harcandığını inceler ve eldeki bitcoin parçalarının zamanla sadece daha yaşlı hâle gelip gelmediğini sorar.
+- **F6** (major, segment 28): “Var olan coin'leri” can be read as referring to cryptocurrencies in existence at the start of each period. The sample is made up of pieces of bitcoin that already existed at the start of each period.  
+  Proposed fix: <b>Neyi göstermediği:</b> Çalışmamız yalnızca her üç aylık dönemin başında var olan bitcoin parçalarını izler; o dönem içinde oluşanları dışarıda bırakır.
+- **F7** (major, segment 30): “Dolar cinsinden, bitcoin tutarlarının yuvarlak olup olmadığını değerlendirmede kullanılan başlıca birimlere göre olduğundan” buries the comparison in the standalone summary. The two frequencies being compared are how often the same small amounts are round in dollars and how often they are round by the main bitcoin units used to assess roundness.  
+  Proposed fix: Bitcoin ağında kaydedilen küçük tutarların dolar cinsinden yuvarlak çıkması, artık bitcoin cinsinden yuvarlaklığı ölçmekte kullanılan başlıca birimlere göre yuvarlak çıkmasından daha sık görülüyor.
+- **F8** (critical, segment 30): “Çok daha seyrek görülmesi” gives the current rarity as the explanation but drops the finding that round bitcoin amounts have become much rarer over time.  
+  Proposed fix: Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmiş olması.
+- **F9** (major, segment 62): “Eşleşen yol yok” can read as a navigation error rather than as a message that no suggested reading path matches the search. It drops the established label “okuma rotası” at the point where the reader needs it.  
+  Proposed fix: Aramanıza uyan okuma rotası yok. Daha kısa bir sözcük deneyin ya da <a href="/contact/">sormak istediğinizi bize iletin</a>.
+- **F10** (major, segment 68): “E-postayla, RSS ile ve diğer kanallarımızla” lists the delivery channels cumulatively. The English explicitly offers RSS and the other channels as alternatives to email.  
+  Proposed fix: Yeni çalışmaları e-postayla ya da <a href="/feed.xml">RSS</a> ve <a href="/subscribe/">diğer kanallarımız</a> üzerinden takip edebilirsiniz.
 
 ## Could not verify
 
-- Whether the separately translated tooltip strings in segments 9–11 replace the English title attributes shown in segment 8 on the rendered Turkish page.
+- Whether the rendered page uses the Turkish strings from segments 9–11 for the button tooltips; the title attributes embedded in segment 8 remain in English.

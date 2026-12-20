@@ -1,129 +1,134 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "27666b0e760252c7ffe0712abe583cc4d3ad5ae2f846c35d2a85d5131cd377b5",
+ "translation_sha256": "2fa43ff77a403fa451acfaaad2fcdbcf30370aac72031e2359d31b8312977d61",
  "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 56562,
- "tokens_in": 13696,
- "tokens_out": 5837,
- "cost_usd": 0.0429,
+ "bytes_sent": 56739,
+ "tokens_in": 13734,
+ "tokens_out": 6278,
+ "cost_usd": 0.0451,
  "usage": {
-  "prompt_tokens": 13696,
-  "completion_tokens": 5837,
-  "total_tokens": 19533,
+  "prompt_tokens": 13734,
+  "completion_tokens": 6278,
+  "total_tokens": 20012,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4422,
+   "reasoning_tokens": 4927,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description weakens a disclosure about what the studies can show, and two summaries need to distinguish an excess over chance from a raw count and a larger fee-rate increase from greater variability.",
+ "verdict": "Only after the fixes below. The translation weakens two explicit limits on what the studies can show and makes some questions and findings easier to misread, especially where the English refers to amounts recorded on Bitcoin rather than to bitcoin’s market price.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“O que achamos” can read as the authors’ opinion and omits that the findings come from their studies. “O que não conseguimos mostrar” suggests something the authors failed to demonstrate, rather than what the studies cannot show. The phrasing “como se o bitcoin é gasto” also obscures the example question.",
-   "fix": "É sua primeira vez aqui? Comece com uma pergunta simples sobre dinheiro, por exemplo: “O bitcoin é gasto ou guardado?” Veja o que nossos estudos descobriram e o que eles não podem mostrar."
+   "problem": "“O que não mostram” says what the studies do not show, but the English says what they cannot show.",
+   "fix": "Primeira vez? Comece por uma pergunta simples sobre dinheiro, como «O bitcoin é gasto ou guardado?», e veja o que nossos estudos descobriram e o que não podem mostrar."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Forçá-las” does not clearly mean bending the rules to gain an advantage and can be read as imposing them. That obscures the contrast with following the rules.",
-   "fix": "Os mineradores seguem as regras quando seria vantajoso contorná-las?"
+   "segment": 8,
+   "problem": "“A cadeia do Bitcoin” is an unclear literal rendering of “the chain.” The filter label does not clearly identify Bitcoin’s public record as its subject.",
+   "fix": "O que o registro público do Bitcoin mostra"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 8,
-   "problem": "In “O que a cadeia mostra”, “cadeia” by itself does not identify Bitcoin’s public record for a Brazilian reader unfamiliar with the topic.",
-   "fix": "Replace the button text “O que a cadeia mostra” with “O que o registro público do Bitcoin mostra”, leaving the markup unchanged."
+   "segment": 15,
+   "problem": "“Podem se aproveitar das regras” can be read as asking whether miners may make ordinary use of the rules to their advantage. “Can miners game” asks whether they can manipulate how the rules work to their advantage.",
+   "fix": "<a href=\"#miners\">Os mineradores conseguem manipular o funcionamento das regras do Bitcoin em benefício próprio?</a>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 11,
-   "problem": "“As regras se mantêm” can ask whether the rules stay in place unchanged, rather than whether they are observed when there is an incentive to break them.",
-   "fix": "As regras são respeitadas quando compensa violá-las?"
+   "segment": 16,
+   "problem": "“Em que divisa” can suggest foreign currency specifically. The question is about which currency the amounts are set in, including the possibility of bitcoin itself.",
+   "fix": "<a href=\"#dollars\">Em que moeda são definidos os valores registrados na rede do Bitcoin?</a>"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Valores em bitcoin” makes the amounts sound as though they were already set in bitcoin, preempting the question about which currency was used to set them.",
-   "fix": "<a href=\"#dollars\">Em que moeda são definidos os valores registrados na rede do Bitcoin?</a>"
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Não vemos pessoas” states what the researchers do not observe; “We can’t see people” explicitly says the record does not let them observe people.",
+   "fix": "O registro só nos permite observar as moedas, não as pessoas: vemos com que frequência as moedas se movem e qual é o tamanho delas."
   },
   {
    "id": "F6",
    "severity": "major",
    "segment": 33,
-   "problem": "“Valores em bitcoin” implies that bitcoin is already the unit in which the amounts were set. The English asks which currency was used to set amounts recorded on the Bitcoin network.",
+   "problem": "“Em que divisa” can suggest foreign currency specifically, narrowing a standalone question that also admits bitcoin as an answer.",
    "fix": "Em que moeda são definidos os valores registrados na rede do Bitcoin?"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 34,
-   "problem": "“Na moeda em que contam” reads like an incomplete reference to counting rather than a reference to the currency people use as the unit for their calculations.",
-   "fix": "As pessoas tendem a escolher valores redondos na moeda que usam como referência para fazer contas."
+   "segment": 37,
+   "problem": "In “o achado e os limites dele,” “dele” can refer to “o achado.” The English points to the study’s finding and the study’s limitations.",
+   "fix": "O achado e as limitações do estudo estão resumidos em <a href=\"#spent\">O bitcoin é gasto ou guardado?</a>."
   },
   {
    "id": "F8",
    "severity": "major",
    "segment": 38,
-   "problem": "“São arredondados” suggests that someone or something rounds the recorded amounts. The title asks in which currencies those amounts come out round.",
-   "fix": "Replace only the bracketed translation with “[Em quais moedas os valores registrados na rede do Bitcoin ficam redondos?]”."
+   "problem": "In the standalone title, “os valores do Bitcoin” can mean bitcoin’s market prices rather than amounts recorded on its network. “Divisas” can also suggest foreign currencies specifically.",
+   "fix": "[Em quais moedas são redondos os valores registrados na rede do Bitcoin?]"
   },
   {
    "id": "F9",
-   "severity": "critical",
+   "severity": "major",
    "segment": 39,
-   "problem": "“São redondos em dólares americanos além do acaso” does not clearly say that 2.7 in 100 is the excess above the frequency expected by chance, not the total frequency or a count of individually identified nonrandom amounts. “Principalmente abaixo de US$ 3.000” describes where that excess is concentrated.",
-   "fix": "Entre os valores abaixo de US$ 10.000 registrados na rede do Bitcoin, a frequência de valores redondos em dólares americanos supera em cerca de 2,7 a cada 100 o que se esperaria ao acaso. Esse excesso se concentra principalmente abaixo de US$ 3.000; o euro, o yuan, o iene e a libra deixam pouco ou nenhum vestígio."
+   "problem": "“Valores do Bitcoin” can be read as bitcoin market prices, obscuring what the US$ 10.000 cutoff and the count per 100 apply to: amounts recorded on the Bitcoin network.",
+   "fix": "Entre os valores abaixo de US$ 10.000 registrados na rede do Bitcoin, a frequência de valores redondos em dólares americanos supera a esperada ao acaso em cerca de 2,7 a cada 100. Esse excesso se concentra principalmente abaixo de US$ 3.000; o euro, o yuan, o iene e a libra deixam pouco ou nenhum vestígio."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 44,
-   "problem": "“Os usuários pequenos” does not clearly identify people who use bitcoin on a small scale, and “mais do que a sua parte” does not clearly convey a disproportionate share of fees.",
-   "fix": "Quem usa bitcoin em pequena escala acaba arcando com uma parcela desproporcional das taxas?"
+   "segment": 41,
+   "problem": "“Em que divisa essa pessoa pensa” can narrow the limitation to foreign currencies. The English says the data cannot show what currency the sender thinks in at all.",
+   "fix": "em que moeda essa pessoa pensa"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 46,
-   "problem": "“Foram as que mais variaram” can mean that fee rates for the cheapest transactions were more volatile. The finding is that their fee rates increased the most when blocks came more slowly.",
-   "fix": "De 2016 a 2024, quando os blocos chegavam 10% mais devagar, a taxa típica por unidade de tamanho era cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Os limites dele” can point to the finding rather than to the study. The English directs readers to a summary of the study’s finding and limitations.",
+   "fix": "O achado e as limitações do estudo estão resumidos em <a href=\"#spent\">O bitcoin é gasto ou guardado?</a>."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 52,
-   "problem": "“As regras se mantêm” can suggest that the question is whether the rules remain unchanged, not whether they are observed when breaking them pays.",
-   "fix": "As regras são respeitadas quando compensa violá-las?"
+   "segment": 53,
+   "problem": "“Podem se aproveitar das regras” can describe ordinary use of the rules for advantage, without the manipulation implied by “game.”",
+   "fix": "Os mineradores conseguem manipular o funcionamento das regras do Bitcoin em benefício próprio?"
   },
   {
    "id": "F13",
    "severity": "major",
    "segment": 55,
-   "problem": "“Tenta os mineradores” is a literal rendering that leaves the incentive unclear in Brazilian Portuguese, and “ajam nesse sentido” does not clearly identify the action for which the study found no sign.",
-   "fix": "Replace only the bracketed translation with “[O reajuste da dificuldade de mineração do Bitcoin dá aos mineradores um incentivo para manipulá-lo. Não encontramos sinal de que tenham feito isso]”."
+   "problem": "“O reajuste de dificuldade do Bitcoin” omits “mining,” leaving readers of the standalone title to guess what difficulty is being adjusted.",
+   "fix": "[O reajuste da dificuldade de mineração do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela]"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Os limites dele” can point to the finding rather than to the study. The English directs readers to a summary of the study’s finding and limitations.",
+   "fix": "O achado e as limitações do estudo estão resumidos em <a href=\"#fees\">As taxas são justas para quem usa bitcoin em pequena escala?</a>."
   }
  ],
- "could_not_verify": [
-  "Whether the rendered Portuguese page uses the localized strings in segments 9–11 for the three button tooltips: the title attributes shown in segment 8 remain in English."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

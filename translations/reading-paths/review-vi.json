@@ -1,204 +1,115 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "973b258f9928526edb3d1f03506507071acb8c656201defdd4879f46fbb7520f",
+ "translation_sha256": "3314af7b91dfbe703e3a1151e04e0970e19ee85704450c969a27df9f196bdf14",
  "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 59531,
- "tokens_in": 14244,
- "tokens_out": 7680,
- "cost_usd": 0.0526,
+ "bytes_sent": 60076,
+ "tokens_in": 14345,
+ "tokens_out": 6419,
+ "cost_usd": 0.0464,
  "usage": {
-  "prompt_tokens": 14244,
-  "completion_tokens": 7680,
-  "total_tokens": 21924,
+  "prompt_tokens": 14345,
+  "completion_tokens": 6419,
+  "total_tokens": 20764,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5120,
+   "reasoning_tokens": 5019,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish amounts that are round from amounts that were deliberately rounded, state that the 2.7-per-100 figure is the excess above chance, and preserve the limits and historical scope of the findings.",
+ "verdict": "Only after the fixes below. The translation should restore the distinction between what the studies found and what they cannot establish, make clear that the spending studies track individual amounts recorded on Bitcoin’s network, and clarify the historical comparison between amounts of the same age.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "The standalone description tangles the findings and their limits in “xem nghiên cứu của chúng tôi tìm thấy và không thể cho thấy gì,” instead of giving each its own clear question.",
-   "fix": "Bạn mới ghé trang? Hãy bắt đầu với một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu hay để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì."
+   "problem": "“Chúng tôi phát hiện gì và không thể cho thấy gì” drops “our studies” and makes the standalone description sound as though the limits belong to the authors rather than to the studies.",
+   "fix": "Lần đầu đến đây? Hãy bắt đầu với một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu hay để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và có những điều gì mà các nghiên cứu đó không thể cho thấy."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 6,
-   "problem": "“Chúng tôi nói rõ sổ ghi đó không cho chúng tôi biết điều gì” can read as saying that the public record tells the researchers nothing. The English says the researchers identify what the record cannot tell them.",
-   "fix": "và chúng tôi nói rõ những điều mà hồ sơ công khai đó không thể cho chúng tôi biết."
+   "severity": "major",
+   "segment": 21,
+   "problem": "In the translated title, “các coin chứa nhiều bitcoin” can sound like other cryptoassets that contain or represent bitcoin. The study is about large individual amounts recorded on Bitcoin’s network.",
+   "fix": "[Các khoản bitcoin lớn được ghi riêng trên mạng di chuyển nhanh hơn, nhưng mức chênh lệch đã thu hẹp]"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 8,
-   "problem": "The filter label “Chuỗi cho thấy gì” leaves “Chuỗi” unidentified. A newcomer can read it as a sequence of studies rather than Bitcoin’s blockchain.",
-   "fix": "Chuỗi khối Bitcoin cho thấy gì"
+   "segment": 22,
+   "problem": "“Bitcoin nằm trong các coin chứa nhiều bitcoin” and its counterpart for small coins can make the standalone finding sound like a comparison of other cryptoassets rather than of recorded bitcoin amounts grouped by size.",
+   "fix": "Trong các khoản bitcoin được ghi riêng trên mạng, bitcoin ở nhóm khoản lớn được chi tiêu thường xuyên hơn nhiều so với ở nhóm khoản nhỏ, nếu tính theo lượng bitcoin nắm giữ trong từng nhóm. Tuy nhiên, mức chênh lệch đã thu hẹp mạnh kể từ giai đoạn 2014–19."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Các quy tắc có được giữ” can ask whether the rules are kept in place, rather than whether they are still followed when breaking them pays.",
-   "fix": "Các quy tắc có còn được tuân thủ khi vi phạm lại có lợi không?"
+   "segment": 23,
+   "problem": "“Các nhóm coin chứa lượng bitcoin khác nhau” obscures what is grouped by size: individual recorded bitcoin amounts, not cryptoassets containing bitcoin.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu so sánh tần suất chi tiêu giữa các nhóm khoản bitcoin được ghi riêng trên mạng, phân theo số tiền của từng khoản."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Số tiền bitcoin được đặt theo đơn vị tiền tệ nào?” does not clearly distinguish the currency in which the amount is recorded from the currency used to set it.",
-   "fix": "<a href=\"#dollars\">Các khoản ghi bằng bitcoin được ấn định theo đồng tiền nào?</a>"
+   "segment": 24,
+   "problem": "“Các đồng coin” can mean different cryptocurrencies. That makes the limitation unclear: the study observes individual recorded bitcoin amounts, not people.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu theo dõi các khoản bitcoin được ghi riêng trên mạng, không theo dõi con người. Sự di chuyển của các khoản này bao gồm cả những lần chuyển giữa các ví của cùng một chủ sở hữu."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Mỗi nghiên cứu tự đứng vững” can sound like an endorsement of the strength of each study. In context, the English says that the studies do not depend on one another as steps in a proof.",
-   "fix": "Mỗi nghiên cứu có thể được xem xét riêng, không cần dựa vào các nghiên cứu khác trong lộ trình."
+   "segment": 25,
+   "problem": "In the translated title, “các coin chứa ít bitcoin” can suggest other cryptoassets holding bitcoin rather than small individual amounts recorded on the network.",
+   "fix": "[Các khoản bitcoin nhỏ được ghi riêng trên mạng di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Các đồng coin … có kích cỡ nào” can suggest different cryptocurrencies or the physical size of coins. The English is about how much bitcoin each observed coin contains.",
-   "fix": "Chúng tôi không quan sát được con người, mà chỉ quan sát được các khoản bitcoin được ghi nhận riêng trên mạng: chúng được chuyển đi thường xuyên đến đâu và mỗi khoản chứa bao nhiêu bitcoin."
+   "segment": 26,
+   "problem": "“Các coin chứa ít bitcoin” obscures the unit being tracked, and “các đồng cùng tuổi trước đây” can be read as coins that used to be the same age. The comparison is with how often bitcoin amounts of the same age were spent in earlier periods.",
+   "fix": "Các khoản bitcoin nhỏ được ghi riêng trên mạng được chi tiêu thường xuyên hơn so với các khoản cùng tuổi trong các giai đoạn trước. Xét chung, bitcoin lại được chi tiêu ít thường xuyên hơn. Vẫn chưa rõ bao nhiêu phần trong mức giảm chung này chỉ là do các khoản bitcoin đã tồn tại lâu hơn."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 30,
-   "problem": "“Các đơn vị tròn chính của bitcoin” makes it sound as though the units themselves are round. The standalone finding needs to convey that the amounts are compared with the principal round-number benchmarks in bitcoin.",
-   "fix": "Trong các số tiền nhỏ ghi trên mạng Bitcoin, số tiền tròn khi tính bằng đô la hiện gặp nhiều hơn số tiền rơi vào các mốc tròn chính khi tính bằng bitcoin. Lý do chủ yếu là số tiền tròn theo bitcoin đã hiếm hơn nhiều."
+   "segment": 27,
+   "problem": "“Các đồng coin ... đã già đi” can suggest that the study asks whether cryptocurrencies themselves have aged. The question is whether the recorded bitcoin amounts being tracked had simply existed longer.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu bitcoin hiện có xét trên tổng thể và đặt câu hỏi liệu các khoản bitcoin được ghi riêng trên mạng có đơn giản là đã tồn tại lâu hơn hay không."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 33,
-   "problem": "“Số tiền bitcoin được đặt theo đơn vị tiền tệ nào?” does not clearly distinguish the currency in which the amount is recorded from the currency used to set it.",
-   "fix": "Các khoản ghi bằng bitcoin được ấn định theo đồng tiền nào?"
+   "segment": 28,
+   "problem": "“Các đồng coin được tạo ra” can be read as new cryptocurrencies or newly issued bitcoin. The exclusion applies to individual recorded amounts created during the period, not just to newly issued bitcoin.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu của chúng tôi chỉ theo dõi các khoản bitcoin được ghi riêng trên mạng đã có vào đầu mỗi giai đoạn ba tháng và không tính các khoản được tạo ra trong giai đoạn đó."
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 34,
-   "problem": "“Không phải bằng chứng” can deny any evidentiary value, whereas “not proof” says the clue is not enough to establish what anyone was thinking or what anything cost.",
-   "fix": "Số tiền tròn là manh mối về đồng tiền dùng để ấn định số tiền đó, nhưng không đủ để khẳng định người ta đã nghĩ gì hay bất cứ thứ gì có giá bao nhiêu."
+   "segment": 41,
+   "problem": "“Họ nhẩm tính bằng đồng tiền nào” narrows the limitation to mental arithmetic. The English says the data do not show which currency the sender thinks in, whether or not the sender did any calculation.",
+   "fix": "Chúng không cho thấy người gửi sống ở đâu, họ nghĩ về số tiền theo đồng tiền nào, hay việc chọn đô la là do con người hay phần mềm."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 36,
-   "problem": "“Đo mức độ thường xuyên các số tiền tròn theo đô la và tròn theo bitcoin” does not clearly express two separate frequencies and can be read as measuring amounts that are round in both currencies at once.",
-   "fix": "Nghiên cứu đo tần suất số tiền có giá trị tròn khi tính bằng đô la và tần suất số tiền có giá trị tròn khi tính bằng bitcoin."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 38,
-   "problem": "“Được làm tròn” describes a rounding operation. The title asks in which currencies the recorded amounts have round values, not whether someone or something rounded them.",
-   "fix": "[Số tiền ghi trên mạng Bitcoin có giá trị tròn khi tính theo những đồng tiền nào?]"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“2,7 trên mỗi 100 … là số tròn theo đô la Mỹ vượt quá mức ngẫu nhiên” can be read as the total share of round-dollar amounts, with “vượt quá mức ngẫu nhiên” as a qualifier. The figure counts only the excess over what chance would predict, and most of that excess is below $3,000.",
-   "fix": "Trong các khoản dưới 10.000 USD ghi trên mạng Bitcoin, cứ 100 khoản thì có thêm khoảng 2,7 khoản tròn theo đô la Mỹ so với mức dự kiến do ngẫu nhiên. Phần vượt này chủ yếu nằm ở các khoản dưới 3.000 USD; dấu vết tương tự ở euro, nhân dân tệ, yên và bảng Anh rất ít hoặc không có."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 41,
-   "problem": "“Không phải bằng chứng” can turn “not proof” into a denial that the pattern is evidence at all. The tangle “hay người hay phần mềm” also obscures the unresolved question of who or what selected the dollar.",
-   "fix": "Số tiền tròn theo đô la là manh mối về đồng tiền dùng để ấn định số tiền đó, nhưng không đủ để khẳng định đó là đồng tiền nào. Những số tiền này không cho thấy người gửi sống ở đâu, họ nhẩm tính bằng đồng tiền nào, hay liệu đô la là do con người hay phần mềm chọn."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 44,
-   "problem": "“Người dùng nhỏ có cuối cùng phải trả nhiều hơn phần của mình không?” obscures the question of whether small users end up bearing more than a fair share of fees. “Phần của mình” can sound like an assigned amount rather than a fair share.",
-   "fix": "Liệu cuối cùng người dùng nhỏ lẻ có phải gánh phần phí lớn hơn mức công bằng không?"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 45,
-   "problem": "“Khi các khối bitcoin xuất hiện chậm hơn, phí cao hơn” can stand alone as a general rule. “Came” and “were” frame it as a historical association.",
-   "fix": "[Phí đã ở mức cao hơn vào những lúc các khối Bitcoin xuất hiện chậm hơn]"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 48,
-   "problem": "The untranslated “pool đào” and “một pool đào” leave a general reader without a clear referent for a key limitation: deliberately unused block space might not be visible in the totals if only one mining group did it.",
-   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể cho thấy rằng các nhóm đào không bao giờ cố ý để trống một phần chỗ trong khối. Nếu chỉ một nhóm đào làm vậy, điều đó không nhất thiết thể hiện trong các số liệu tổng hợp này."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 50,
-   "problem": "“Các coin nhỏ” can mean minor cryptocurrencies when this line is read on its own. The study is about coins containing small amounts of bitcoin.",
-   "fix": "Nghiên cứu cho thấy các khoản chứa ít bitcoin được chi tiêu thường xuyên đến đâu."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 52,
-   "problem": "“Các quy tắc có được giữ” can ask whether the rules are kept in place, rather than whether they are still followed when breaking them pays.",
-   "fix": "Các quy tắc có còn được tuân thủ khi vi phạm lại có lợi không?"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 54,
-   "problem": "“Phải cư xử đúng mực” suggests proper manners or moral conduct. In context, “behave” refers to following Bitcoin’s rules.",
-   "fix": "Các quy tắc của Bitcoin đòi hỏi những thợ đào ẩn danh đang cạnh tranh với nhau phải làm đúng quy định."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 55,
-   "problem": "“Đợt đặt lại độ khó” sounds like one particular reset. The English title refers to the recurring mechanism and the incentive it creates.",
-   "fix": "[Cơ chế đặt lại độ khó đào Bitcoin khiến việc lách quy tắc trở nên hấp dẫn với thợ đào. Không có dấu hiệu họ đã làm vậy]"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 56,
-   "problem": "“Không chậm đi đáng kể” can be read as a statement about statistical significance. “Did not meaningfully slow” is about whether the slowdown was large enough to matter in practice.",
-   "fix": "nhịp xuất hiện của các khối không chậm đi đến mức có ý nghĩa thực tế"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 58,
-   "problem": "“Một pool đơn lẻ” leaves it unclear to a general reader that the limitation covers one mining group as well as one individual miner.",
-   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể loại trừ khả năng một thợ đào hoặc một nhóm đào tự mình thao túng, hay khả năng có tác động dưới các ngưỡng chúng tôi đặt ra từ trước."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 59,
-   "problem": "“Khi các khối bitcoin xuất hiện chậm hơn, phí cao hơn” can stand alone as a general rule. “Came” and “were” frame it as a historical association.",
-   "fix": "[Phí đã ở mức cao hơn vào những lúc các khối Bitcoin xuất hiện chậm hơn]"
+   "segment": 49,
+   "problem": "The repeated standalone title again uses “các coin chứa ít bitcoin,” which can suggest other cryptoassets holding bitcoin rather than small individual amounts recorded on the network.",
+   "fix": "[Các khoản bitcoin nhỏ được ghi riêng trên mạng di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the translated tooltip strings in segments 9–11 replace the English title attribute values shown in segment 8 on the rendered page."
+ ],
  "responses": {}
 }

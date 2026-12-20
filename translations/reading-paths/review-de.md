@@ -1,32 +1,39 @@
 # Translation review: /de/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `dff97b307d32d5a3de510dd4dab7e67ab6a8da23b20c61566c900859fb809156`; 13726 tokens in, 4524 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `b8304b229feca11d4b8a6abae3193673814e4085cc7747bbaf05a6bfd4133fc3`; 13756 tokens in, 6363 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the limits of what the studies can show, clarify what two findings measure, and correct several labels and questions that are unclear in German.
+Only after the fixes below. The main issues are wording that can make readers mistake the time between Bitcoin blocks for their transmission speed, wording that obscures what the dollar-roundness result counts, and a description of the mining adjustment that implies a fixed calendar schedule.
 
 ## Findings
 
-- **F1** (critical, segment 2): “was unsere Studien fanden und was nicht” reads as what the studies found and did not find. The English instead distinguishes what they found from what they cannot show.  
-  Proposed fix: Neu hier? Beginnen Sie mit einer einfachen Frage über Geld, etwa ob Bitcoin ausgegeben oder gespart wird, und erfahren Sie, was unsere Studien ergeben haben und was sie nicht zeigen können.
-- **F2** (major, segment 8): “Was die Chain zeigt” uses unexplained English jargon for the public Bitcoin record. A reader new to Bitcoin may not know what the topic label refers to.  
-  Proposed fix: Replace only the visible label “Was die Chain zeigt” with “Was das öffentliche Register von Bitcoin zeigt”.
-- **F3** (major, segment 11): “Halten die Regeln” can sound like a question about whether the rules remain valid, rather than whether they are followed when breaking them pays.  
-  Proposed fix: Werden die Regeln auch dann eingehalten, wenn es sich lohnt, sie zu brechen?
-- **F4** (critical, segment 26): “in geringerem Umfang ausgegeben” suggests a smaller volume of bitcoin spent. The comparison is about how often existing bitcoin is spent overall.  
-  Proposed fix: Kleine Bitcoin-Coins werden häufiger ausgegeben als früher Coins desselben Alters, während Bitcoin insgesamt seltener ausgegeben wird. Inwieweit das allein auf ältere Coins zurückgeht, ist ungeklärt.
-- **F5** (major, segment 38): “Auf welche Währungen runden Bitcoin-Beträge?” makes it sound as though the amounts are being rounded to a currency. The question is which currencies yield round numbers when the amounts are expressed in them.  
-  Proposed fix: Replace the bracketed translation only with “[In welchen Währungen ergeben Bitcoin-Beträge runde Zahlen?]”.
-- **F6** (critical, segment 39): “2,7 von 100 … sind über den Zufall hinaus in US-Dollar rund” does not clearly identify 2.7 per 100 as the excess over the number expected by chance, rather than a share of individual amounts identified as non-random.  
-  Proposed fix: Bei Bitcoin-Beträgen unter 10.000 US-Dollar gibt es je 100 Beträge etwa 2,7 runde US-Dollar-Beträge mehr, als durch Zufall zu erwarten wären. Dieser Überschuss entfällt überwiegend auf Beträge unter 3.000 US-Dollar; Euro, Yuan, Yen und Pfund hinterlassen kaum oder keine Spur.
-- **F7** (major, segment 52): “Halten die Regeln” can sound like a question about whether the rules remain valid, rather than whether they are followed when breaking them pays.  
-  Proposed fix: Werden die Regeln auch dann eingehalten, wenn es sich lohnt, sie zu brechen?
-- **F8** (critical, segment 56): “Die Blöcke wurden nicht nennenswert langsamer” describes the blocks themselves as not getting slower, rather than saying that the intervals between blocks did not meaningfully lengthen.  
-  Proposed fix: Die Abstände zwischen den Blöcken wurden nicht nennenswert größer, und die aufgezeichneten Zeitangaben wurden kaum verschoben.
-- **F9** (critical, segment 58): “ein einzelner Miner oder Pool allein manipuliert hat” preserves the single actor but not the qualification that the manipulation may have been isolated. The second sentence also leaves “ausschließen” implicit, obscuring the separate limitation about effects below the preset thresholds.  
-  Proposed fix: <b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der vorab festgelegten Schwellen ausschließen.
+- **F1** (major, segment 5): „sie zu umgehen“ means bypassing the rules. The English asks whether miners stretch the rules to their advantage, not necessarily whether they bypass them.  
+  Proposed fix: Halten sich Miner an die Regeln, wenn es sich lohnen würde, sie zu ihren Gunsten zurechtzubiegen?
+- **F2** (major, segment 21): „Große Bitcoin-Coins bewegen sich schneller“ can read as a claim about how quickly individual transfers go through. The finding is about how often Bitcoin held in larger units moves compared with Bitcoin held in smaller units.  
+  Proposed fix: [Bitcoin in großen Einheiten wird häufiger bewegt als Bitcoin in kleinen, doch der Unterschied ist kleiner geworden]
+- **F3** (critical, segment 39): „2,7 runde US-Dollar-Beträge mehr“ makes the excess sound like a count of US-dollar amounts. It counts Bitcoin amounts whose value is round when expressed in US dollars.  
+  Proposed fix: Je 100 Bitcoin-Beträge unter 10.000 US-Dollar sind etwa 2,7 Beträge mehr in US-Dollar rund, als durch Zufall zu erwarten wäre. Dieser Überschuss entfällt vor allem auf Beträge unter 3.000 US-Dollar; Euro, Yuan, Yen und Pfund hinterlassen kaum oder keine Spur.
+- **F4** (major, segment 44): „mehr als ihren Anteil“ sounds as though users have an assigned share of a bill and might pay more than that. The English asks whether the fees they bear are disproportionate.  
+  Proposed fix: Zahlen kleine Nutzer am Ende einen unverhältnismäßig hohen Anteil der Gebühren?
+- **F5** (major, segment 45): In the standalone title, „Blöcke langsamer kamen“ can mean that blocks took longer to reach users, rather than that more time passed between successive blocks.  
+  Proposed fix: [Bei größeren Abständen zwischen Bitcoin-Blöcken waren die Gebühren höher]
+- **F6** (critical, segment 46): „die Blöcke 10 % langsamer eintrafen“ can attach the 10% comparison to transmission speed. It refers to how quickly blocks followed one another.  
+  Proposed fix: Von 2016 bis 2024 lag der typische Gebührensatz etwa 36 % höher, wenn die Bitcoin-Blöcke 10 % langsamer aufeinanderfolgten. Bei den günstigsten Transaktionen war der Anstieg am stärksten.
+- **F7** (major, segment 47): „Blöcke langsamer als üblich kamen“ leaves open whether the study measured block transmission. The comparison is with the usual time between blocks.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie zeigt, dass die Gebührensätze stiegen, wenn zwischen den Blöcken mehr Zeit verging als üblich. Am stärksten stiegen sie bei den günstigsten Transaktionen.
+- **F8** (major, segment 50): „Jede Ausgabe zahlt eine Gebühr“ makes the spending event the payer and leaves „Ausgabe“ open to being read as issuance rather than spending coins.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie zeigt, wie oft kleine Coins ausgegeben werden. Beim Ausgeben von Coins fällt jedes Mal eine Gebühr an, doch diese Studie misst keine Gebühren.
+- **F9** (major, segment 54): „ihren Spielraum auszunutzen“ can mean simply exercising discretion that the rules explicitly allow. The English question is about miners bending the rules to their advantage.  
+  Proposed fix: Wenn die Regeln einen Anreiz bieten, sie zu eigenen Gunsten zurechtzubiegen, tun Miner das dann?
+- **F10** (critical, segment 57): „die alle zwei Wochen erfolgende Anpassung“ describes the adjustment as occurring on a fixed two-week calendar schedule. The English identifies the adjustment between mining periods described as two-week periods.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft, ob Miner zusammenarbeiteten, um die Anpassung der Mining-Schwierigkeit zwischen den Zweiwochenzeiträumen zu manipulieren.
+- **F11** (major, segment 59): In the standalone title, „Blöcke langsamer kamen“ can mean that blocks took longer to reach users, rather than that more time passed between successive blocks.  
+  Proposed fix: [Bei größeren Abständen zwischen Bitcoin-Blöcken waren die Gebühren höher]
+- **F12** (major, segment 60): „Blockzeiten“ can mean recorded timestamps, while „Blöcke langsamer eintrafen“ can suggest transmission delays. The English is about the time between successive blocks and its relationship to fee rates.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie betrachtet aus Sicht der Nutzer, wie viel Zeit zwischen den Blöcken verging: Bei größeren Abständen zwischen den Blöcken waren die Gebührensätze höher.
 
 ## Could not verify
 
-- Whether the German tooltip strings in segments 9–11 replace the English title attributes shown in segment 8 when the page is rendered.
+- Whether the rendered page uses the translated tooltips from segments 9–11 in place of the English title attributes shown in segment 8.
+- Segment 46 does not specify whether „10% slower“ was calculated from elapsed time between blocks or from blocks per unit of time; the proposed wording does not choose between those definitions.
