@@ -33,6 +33,15 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - The limits stay: 60 characters, Bitcoin in the title, never more conclusive than the finding, and the standalone test (WRITING-STANDARD.md section 3). The search title is separate and follows SEARCH-METADATA.md.
 - Before a study is booked, five title versions go through the title test (`tools/reader_sim/README.md`, "Titles"), beside the current titles of published studies. A title that no reader taps, or that three or more readers name a word in, is rewritten. The same title can swing between lists, so a version counts as better only when it wins beside different neighbours.
 
+**Methods notes and guides** (tested on the eleven notes and guides, six readers each, before and after). Newcomers arrive at a note with one question and leave within the first screen if it is not answered. With the four changes below, readers who could say what the page is about went from 77% to 91%, "written for someone like me" from 32% to 44%, and "found what I came for" from 23% to 35%. So every note and guide has:
+
+- A title that is the plain question the reader has ("How can you check our numbers yourself?"), and a first paragraph that answers it in everyday words, with no term that needs explaining. The technical framing follows as the second paragraph.
+- One worked example straight after the first paragraph, before any method ("you hold bitcoin worth $100 in one piece and pay a shop $30…"). It is exactly true to the note, and an analogy is used only where it is an accurate comparison (VOICE.md).
+- The plain label "About this page: it explains how we work" (or "it shows how to use what we publish") ". It is not one of our studies and reports no new finding." The older label, "not an empirical finding", was the phrase readers most often left at.
+- One "Read this next" link to a study at the end, with one sentence on why that study.
+
+The title rules above apply to note titles too. Technical words further down a note (outputs, spending condition, Merkle tree, null hypothesis) still stop newcomers who read on; explain them where they first appear or leave them to the later sections.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.

@@ -1,6 +1,6 @@
-<!--{"title":"Can you ask an AI to explain one of our studies?","description":"Have a Bitcoin study explained your way, ask questions, explore its data and look for your own discoveries with an AI, keeping answers true to the study.","path":"/methods/notes/asking-an-ai-about-a-study/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Chat with an AI about our studies | The Economic Node"}-->
+<!--{"title":"Can you ask an AI to explain one of our studies?","description":"Have a Bitcoin study explained your way, ask questions, explore its data and look for your own discoveries with an AI, keeping answers true to the study.","path":"/methods/notes/asking-an-ai-about-a-study/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Chat with an AI about our studies | The Economic Node","updated":"2026-12-20"}-->
 <h1>Can you ask an AI to explain one of our studies?</h1>
-<p class="lede">Yes. You can ask an AI assistant, such as ChatGPT or Claude, to explain any of our studies in plain words. Open a study, for example <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, tap <b>Ask your AI</b> near the top, and send the message that appears. Then ask it anything you like. You don't need to be an expert, and nothing you type is sent to us.</p>
+<p class="lede">Yes. You can ask an AI assistant, such as ChatGPT or Claude, to explain any of our studies in plain words. Open a study, for example <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, tap <b>Ask your AI</b> near the top, and send the message that appears. Then ask it anything you like. You don't need to be an expert, and nothing you type is sent to us.</p>
 <p class="eg"><b>For example:</b> once the conversation is open, type "Explain this like I'm new to Bitcoin", or "What does this study not show?". The assistant answers from a short briefing that we publish with each study, so it stays close to what the study found.</p>
 <p>You can talk any of our studies through with an AI assistant, such as ChatGPT, Claude or one on your own computer. Have it explained in your own terms, ask the questions the page didn't answer for you, dig into the data, and look for patterns of your own. Each study comes with a short briefing for your assistant, so the conversation stays true to what we actually found.</p>
 <div class="note"><b>You don't need to be an expert, and you don't need to code.</b> Start by asking what a study means, why its finding matters or what it can't tell us, and go further whenever you like. Try it in under a minute: Open any study. In the <b>Use this study</b> bar, tap <b>Ask your AI</b> and choose ChatGPT or Claude. Send the message that appears, then try one of these:
@@ -24,7 +24,7 @@ Nothing is sent to us. The conversation happens in your assistant.</div>
 <p>The rest of this note explains what the briefing contains, how to use it with assistants that can't open web links, and how to check an answer.</p>
 
 <h2>The AI context file</h2>
-<p>Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> it is <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:</p>
+<p>Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> it is <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:</p>
 <ul>
 <li><b>Rules for the assistant:</b> use only published numbers; give the finding's id when stating it; keep the evidence labels apart; mark its own reasoning as its own; say so if it cannot open the file; no financial advice.</li>
 <li><b>The study in brief:</b> the question, the one-sentence finding, the research outcome, the population, period and measure, and what it does not show.</li>
@@ -44,7 +44,7 @@ Nothing is sent to us. The conversation happens in your assistant.</div>
 
 <h2>Option 2: the buttons on the study page</h2>
 <p><b>Ask your AI</b> in the study's <b>Use this study</b> bar has three buttons: <b>Copy prompt</b>, <b>ChatGPT</b> and <b>Claude</b>. All three use the same prompt, which points the assistant to the study page and its context file and sets out the ground rules:</p>
-<pre><code>I'm reading the study "Does anyone price in bitcoin?" by The Economic Node: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+<pre><code>I'm reading the study "Is anything priced in bitcoin, or is it all dollars?" by The Economic Node: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
 
 Before answering, please read its AI context file: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md
 It lists the published findings with their evidence labels, the limitations and where each number appears on the page.
