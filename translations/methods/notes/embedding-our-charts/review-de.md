@@ -1,20 +1,16 @@
 # Translation review: /de/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2bf3aae36017b50fd90aec5596554112f1c5e4de4a7c706b82e0851ed86d5504`; 8066 tokens in, 1971 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `9fc16709aa69a631e20e954b71fdb7858aaf24dca8c66bd49ca66831abe0740c`; 11946 tokens in, 1162 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The main issues are a narrowed use case and wording that could mislead readers about how the image is captured or what the Markdown example shows.
+Only after the fix below. The standalone page title should make clear that the guide explains how readers can use the charts.
 
 ## Findings
 
-- **F1** (major, segment 5): „eine Vorlesung“ narrows “lecture” to an academic lecture; the English also covers lectures outside a university setting.  
-  Proposed fix: Replace „eine Vorlesung“ with „einen Vortrag“.
-- **F2** (major, segment 17): „von einer Webseite ausgeschnitten“ can be read as cutting the image itself. “Cropped from a web page” refers to capturing the chart as part of a page excerpt, not trimming the chart.  
-  Proposed fix: Replace „von einer Webseite ausgeschnitten“ with „als Ausschnitt einer Webseite übernommen“.
-- **F3** (major, segment 24): „Sein erster Block“ can be read as the first block of the Python script itself. The example is the first Markdown block the script outputs.  
-  Proposed fix: Der erste ausgegebene Markdown-Block, bei „…“ gekürzt:
+- **F1** (major, segment 1): “Unsere Diagramme auf Ihrer Website oder in Ihren Folien” omits the action in “Put our charts …”. On its own, the German title can read as an announcement of where the charts appear rather than as a guide to using them.  
+  Proposed fix: Unsere Diagramme auf Ihrer Website oder in Ihren Folien verwenden
 
 ## Could not verify
 
-- Segment 33: The supplied English does not specify which quantity falls in “bitcoin-round amounts falling.” The German likewise leaves that unspecified.
+- The example chart’s credit band and alt text, and the HTML, Python, Markdown and command examples referred to in the text, were not supplied for review.

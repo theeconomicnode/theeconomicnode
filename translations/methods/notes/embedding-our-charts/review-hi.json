@@ -1,45 +1,66 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "hi",
- "translation_sha256": "0a339bb6309e0c406c9c3ef9e1be312a31b2e3d745bf51422b5ab0e2583b7b95",
+ "translation_sha256": "7f9b0a525c6c5d0b6149002fbaa4bdebf72fd44d94cf4d83e220bdcda1dd5810",
  "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40308,
- "tokens_in": 8314,
- "tokens_out": 1720,
- "cost_usd": 0.0169,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 58208,
+ "tokens_in": 12201,
+ "tokens_out": 3593,
+ "cost_usd": 0.0302,
  "usage": {
-  "prompt_tokens": 8314,
-  "completion_tokens": 1720,
-  "total_tokens": 10034,
+  "prompt_tokens": 12201,
+  "completion_tokens": 3593,
+  "total_tokens": 15794,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1479,
+   "reasoning_tokens": 2996,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The wording of the main chart’s finding could lead readers to think that the amounts themselves became smaller.",
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish script output from printing, make the SVG conversion instruction explicit, and clarify where the credit appears and how a linked image loads.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 33,
-   "problem": "“बिटकॉइन में गोल राशियों में गिरावट आई है” uses the unclear calque “गोल राशियाँ” for amounts that are round numbers when expressed in bitcoin. It can also be read as saying that the amounts themselves fell, rather than the charted measure for those amounts.",
-   "fix": "Replace the clause before “लेकिन” with “उसके मुख्य चार्ट में उन आउटपुट से जुड़े माप में गिरावट दिखती है जिनकी राशि बिटकॉइन में व्यक्त करने पर राउंड नंबर होती है,”."
+   "segment": 23,
+   "problem": "“Markdown ब्लॉक छापती है” can be read as printing the blocks on paper. The script outputs Markdown text for reuse.",
+   "fix": "यह छोटी स्क्रिप्ट सिर्फ़ Python की मानक लाइब्रेरी का इस्तेमाल करती है और <code>charts.json</code> में दर्ज हर चार्ट के लिए इस्तेमाल के लिए तैयार Markdown ब्लॉक आउटपुट में देती है:"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“उपकरण से बदलें” leaves out what is being changed and can be read as an instruction to replace the image. The English says to convert the SVG to the needed image format.",
+   "fix": "जहाँ किसी दूसरे चित्र फ़ॉर्मैट की ज़रूरत हो, वहाँ <a href=\"https://gitlab.gnome.org/GNOME/librsvg\">rsvg-convert</a> जैसे मुफ़्त, ओपन-सोर्स टूल की मदद से SVG को उस फ़ॉर्मैट में बदलें; <code>--zoom 2</code> साफ़ छपाई के लिए रिज़ॉल्यूशन दोगुना कर देता है:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“जिसके नीचे” can put the credit lines below the image rather than at the bottom within it. The point is that all three lines are part of the generated image.",
+   "fix": "जिसके निचले हिस्से में श्रेय की तीनों पंक्तियाँ पूरी दी गई हैं"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“पते से लिंक की गई छवि” can sound like a clickable image that links to an address. The English means an image loaded from its own URL rather than a downloaded copy.",
+   "fix": "जब आप छवि को उसके URL से अपने पृष्ठ पर दिखाते हैं, तो वह हमारी साइट से लोड होती है और उसी रूप में दिखती है जिसमें हम उसे प्रकाशित करते हैं।"
   }
  ],
  "could_not_verify": [
-  "Segment 33 does not specify whether the charted measure is a count, a share, or another statistic, and the chart itself was not supplied."
+  "The supplied text does not specify whether the decline in bitcoin-round amounts in segment 33 refers to a count or a share; the chart itself is not included."
  ],
  "responses": {}
 }
