@@ -33,3 +33,18 @@ The tool refuses a spec with no source or alt text, an unknown kind, more than f
 `example-chart.json` and `example-bar.json` are synthetic specs; their rendered cards are in `examples/`.
 
 Colours: series follow a fixed order (orange, blue, green, purple), checked for colour-vision deficiency. Orange is below 3:1 contrast on white, so values are always printed as text beside the marks, never left to colour alone.
+
+## Phone versions of chart-page images
+
+A chart card is a 1440px desktop picture; on a phone its lettering shrinks to 5 to 8px (mobile audit, December 19, 2026).
+`tools/cards/phone_charts.mjs` photographs each reusable chart as the built study page draws it for a 390px screen
+(title, subtitle, plot and source line) into `studies/<slug>/cards/phone/<chart stem>.png`. `build.py` serves it on the
+chart pages and `/charts/` below 600px wide; the card stays the link, the download and the share image.
+
+```
+python3 build.py && node tools/cards/phone_charts.mjs [slug ...]
+```
+
+Run it when a study publishes or one of its charts changes (it needs Node and Playwright, as `tools/monitor/live_ux.mjs`
+does). `cards/phone/sources.json` records what each picture was drawn from (the chart's outputs file and its CSV); `build.py`
+serves only a current phone version and `--check` warns about a missing or out-of-date one.

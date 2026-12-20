@@ -82,11 +82,11 @@ def restate(svg, title, subtitle, note):
 # What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
-SPEC = {'count.svg': ('Small bitcoin coins are spent more often than they used to be', 'Coins spent per year, compared with what their age alone would predict', 'Above 0: spent more often than in 2013–16. Hollow dots: 2026. Source: theeconomicnode.com', []),
+SPEC = {'count.svg': ('Small bitcoin coins are spent more often than they used to be', 'Coins spent per year per coin held, minus what 2013–16 spending at the same ages predicts', 'Above 0: spent more often than coins of the same age in 2013–16. Hollow dots: 2026. Source: theeconomicnode.com', []),
  'mix.svg': ("Bitcoin's coins got older", 'Share of all coin value, by how long the coins have sat unspent, 2012–2026', 'Source: theeconomicnode.com', []),
- 'lines.svg': ('Bitcoin coins are spent less, partly because they got older', 'Share of coin value spent per year: actual, and what ageing alone predicts', 'Hollow dots: 2026 to December 11. Shaded: the two periods compared. Source: theeconomicnode.com', []),
+ 'lines.svg': ('Bitcoin coins are spent less, partly because they got older', 'Times a year the value of existing coins is spent: actual, and two what-ifs', 'Ages only: if only coin ages had changed since 2013–16. Hollow dots: 2026 to December 11. Source: theeconomicnode.com', [('>Ageing alone<', '>Ages only<'), ('>Fixed age mix<', '>Ages as in 2013–16<')]),
  'spec.svg': ('Ageing explains roughly 40% to 60% of the fall in bitcoin coin spending', 'Share of the fall from 2016–17 to 2023–25 that ageing alone explains, three ways of grouping young coins', 'Shaded: 95% range. Source: theeconomicnode.com', [('bar set before the run: half', 'half')]),
- 'hazard.svg': ('Old bitcoin coins are spent more than before, but far less than young ones', 'Share of coin value spent per year, by coin age (log scale)', 'Source: theeconomicnode.com', [])}
+ 'hazard.svg': ('Old bitcoin coins are spent more than before, but far less than young ones', 'Times a year the value of coins of each age is spent (log scale)', 'Source: theeconomicnode.com', [])}
 
 
 def apply(out):
