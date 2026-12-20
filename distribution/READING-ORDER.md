@@ -76,9 +76,9 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 
 A second test showed ten charts as shared pictures with no article around them, as a reader meets them in a feed, the chart gallery or a link preview (twelve readers each, published version against a redrawn one). It adds (`tools/STUDY-PACKAGE.md`, "Chart rules from the reader tests", has the full rules and the checks):
 
-- The chart that travels is the simplest honest picture: a few bars or one line, with the number in the title. Bars with the number in the title stopped 12 of 12 readers and all restated it correctly; scatters, dot plots and several-line charts stopped 1 to 7, however they were relabelled.
+- The chart that travels is the simplest honest picture: a few bars or one line, with the number in the title. Bars with the number in the title stopped 12 of 12 readers and all restated it correctly; scatters, dot plots and several-line charts stopped 1 to 7, however they were relabelled. The number must need no baseline ("36% higher"); "2.6 more than luck gives" and "18 more per 100" tested worse than a plain title. Any other chart that leaves the page (card, gallery, post) is a simple picture too, or it is marked page-only: of five live charts shown alone, only the simplest line chart was restated correctly.
 - A chart reads in the direction of its title, and its caption says it the same way round. No reversed axis.
-- One title per chart, the same on the page, in the image and in the gallery, and never stronger than the picture. A stronger verb in place of a qualifier ("net of chance") took wrong beliefs from 2 to 9 of 12.
+- One title per chart, the same on the page, in the image, in the gallery and in search results (the chart page's browser title is the chart's own title, never a second, shorter one), and never stronger than the picture. A stronger verb in place of a qualifier ("net of chance") took wrong beliefs from 2 to 9 of 12.
 - Readers turn coins and amounts into people. A chart about coins says "This counts coins, not people or purchases." where it will be read, not only in small print.
 - An effect printed on a fitted line reads as a sure cause. Keep it in the note, with its scope.
 - The note under the main chart is at most 60 words, best about 40, and starts with what to look at.
