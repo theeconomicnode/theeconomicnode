@@ -120,6 +120,59 @@ def check_parts_standalone(post):
     return E, W
 
 
+# Social voice audit (founder approved all 13 rules, Dec 20, 2026; PLAYBOOK 7f rules 2, 4, 5 and 7, section 8). Twelve
+# simulated newcomers, 48 reads per form: a first line that was an everyday comparison stopped 37, a bare finding sentence
+# 4, a number first 11, "If you..." 13; a thread was read to its end by 4 of 48. Warnings only, for posts scheduled from
+# Dec 22, 2026. FIRST_POST_TRIPS are the phrases those readers left at, in a first part.
+VOICE_FROM = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc)
+FIRST_POST_TRIPS = pw.POST_FIRST_TRIPS   # one list, beside the page-top terms (tools/plain_words.py)
+_RANGE = re.compile(r'\b[\d,.]+\s*(?:sats?|BTC)\s*(?:to|–|-)\s*(?:under\s*)?[\d,.]+\s*(?:sats?|BTC)', re.I)
+_SENT = re.compile(r'(?<=[.!?])\s+')
+_WEAK_OPENER = re.compile(r'^\s*(?:if you\b|we (?:checked|tested)\b)', re.I)
+_LINK_ONLY_WORDS = 12
+
+
+def _first_sentence(text):
+    return _SENT.split(text.strip(), 1)[0] if text.strip() else ''
+
+
+def _substantive(parts):
+    """Parts that say something: a last part that is only the link line does not make a post a thread."""
+    return [p for p in parts if len(re.sub(r'https?://\S+', '', p.get('text', '')).split()) > _LINK_ONLY_WORDS
+            or 'http' not in p.get('text', '')]
+
+
+def warn_social_voice(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < VOICE_FROM or post.kind == 'video':
+        return []
+    W = []
+    for platform in post.platforms:
+        if platform == 'youtube':
+            continue
+        parts = post.parts(platform)
+        if not parts:
+            continue
+        text = parts[0].get('text', '')
+        first = _first_sentence(text)
+        if _numbers(first):
+            W.append(f'{platform}: the first sentence carries a number ("{first[:50]}"); open with an everyday comparison or '
+                     'an expectation and its turn, and bring the one number in sentence two or three (PLAYBOOK 7f rules 2 and 4)')
+        if _WEAK_OPENER.match(first):
+            W.append(f'{platform}: opens with "{" ".join(first.split()[:2])}"; "If you" and "We checked" first lines lost '
+                     'readers: keep "we looked" for sentence two or three (PLAYBOOK 7f rule 2)')
+        low = text.lower()
+        hits = [t for t in FIRST_POST_TRIPS if t in low] + (['a range of amounts'] if _RANGE.search(text) else [])
+        if hits:
+            W.append(f'{platform}: first part uses {", ".join(repr(h) for h in hits)}, where simulated readers left; say it in '
+                     'everyday words or keep it for the study page (PLAYBOOK 7f rule 2)')
+        if len(_substantive(parts)) > 1 and post.labels.get('slot') != 'launch':
+            W.append(f'{platform}: a thread outside a launch; one post is the default, with the finding and its limit in it '
+                     '(PLAYBOOK 7f rule 5)')
+    seen = set()
+    return [w for w in W if not (w.split(': ', 1)[1] in seen or seen.add(w.split(': ', 1)[1]))]
+
+
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
 GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
@@ -217,6 +270,40 @@ def warn_repeat_chart(posts, all_posts):
     return W
 
 
+def check_media(media_dir=None):
+    """(errors, notes) for distribution/media/<slug>.toml clip data (founder, Dec 19, 2026, audit item 6): valid TOML
+    and a study that exists (errors), and every video caption and Shorts line word for word on the study's page, every
+    chart a published chart of it: an error while the study is upcoming, a note once launched (pages rewritten since
+    their launch no longer match older clip data; fix it before the clip is used again)."""
+    import bank as _bank
+    media_dir = media_dir or q.MEDIA_DIR
+    E, N = [], []
+    for name in sorted(os.listdir(media_dir)) if os.path.isdir(media_dir) else []:
+        if not name.endswith('.toml'): continue
+        slug = name[:-5]; sd = os.path.join(q.ROOT, 'studies', slug)
+        if not os.path.isfile(os.path.join(sd, 'study.json')):
+            E.append(f'distribution/media/{name}: no study {slug}'); continue
+        try:
+            import tomllib
+            with open(os.path.join(media_dir, name), 'rb') as fh: tomllib.load(fh)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'distribution/media/{name}: not valid TOML: {e}'); continue
+        try:
+            import package as P, json as _j
+            with open(os.path.join(sd, 'study.json'), encoding='utf-8') as fh:
+                st = q.with_media(_j.load(fh))
+            if not os.path.isfile(os.path.join(sd, 'index.html')): continue
+            text = P.page_text(sd)
+            if st.get('video'): P.video_slides(st, sd, text)
+            if st.get('shorts'):
+                sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+                import shorts as SH
+                sj, page = SH.load(sd); SH.scripts(sj, page)
+        except SystemExit as e:
+            (E if _bank.upcoming(slug) else N).append(f'distribution/media/{name}: {e}')
+    return E, N
+
+
 def check_manifests(queue=None):
     """(errors, notes) for each launch's package manifest (package.py MANIFEST; founder, Dec 19, 2026, release-process
     audit item 7). A malformed manifest, or a skipped asset without its reason, is an error. A missing asset is listed
@@ -263,7 +350,7 @@ def main(argv):
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
         E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
-        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
@@ -289,6 +376,9 @@ def main(argv):
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
     import retract
     mE, mN = check_manifests()
+    dE, dN = check_media(); mE += dE
+    for n in dN:
+        print(f'MEDIA {n}')
     for n in mN:
         print(f'PACKAGE {n}')
     for e in mE + q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():

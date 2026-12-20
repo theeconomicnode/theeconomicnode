@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Small bitcoin coins (under 0.01 BTC) are spent more often than coins of the same age were in 2013-16. Bitcoin as a whole is spent less; how much of that is just older coins is unresolved.">
-<title>Small bitcoin coins move more; bitcoin overall moves less | The Economic Node</title>
+<meta name="description" content="On Bitcoin, small coins (under 0.01 BTC) are spent more often than coins of the same age were in 2013-16. Bitcoin as a whole is spent less; how much of that is just older coins is unresolved.">
+<title>Bitcoin: small coins move more, bitcoin overall moves less | The Economic Node</title>
 <link rel="canonical" href="https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/">
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -167,38 +167,36 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 2.2 · Published December 13, 2026</span></p>
-<h1>Small bitcoin coins move more; bitcoin overall moves less</h1>
-<p class="lede">You may have read that bitcoin is changing hands less and less. The chain tells a more mixed story. Small coins (separate pieces of bitcoin) are spent more often than coins of the same age used to be, even as bitcoin overall moves less. Part of that slowdown may simply be that the coins have grown older.</p>
+<h1>Bitcoin: small coins move more, bitcoin overall moves less</h1>
+<p class="lede">How fast money moves is one of the oldest things economists measure. You may have read that bitcoin is changing hands less and less. The chain, Bitcoin's public record, tells a more mixed story. Small coins (separate pieces of bitcoin) are spent more often than coins of the same age used to be, even as bitcoin overall moves less. Part of that slowdown may simply be older coins.</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>Small bitcoin coins are spent more often than same-age coins used to be, while bitcoin overall is spent less, and how much of that is just older coins is unresolved.</b></p>
+<p><b>On Bitcoin, small coins are spent more often than same-age coins used to be, while bitcoin overall is spent less; how much is just older coins is unresolved.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Small coins are spent more often:</b> in 2023–25, coins of 1,000 sats to under 0.01 BTC were spent more often than coins of the same age in 2013–16. That is about one extra spend a year for every five or six coins. Bigger coins showed no clear change. This passed the test we set, but only narrowly.</li>
+<li><b>Small coins are spent more often:</b> picture 100 existing small coins, each from 1,000 sats to under 0.01 BTC (a sat is a hundred-millionth of a bitcoin). In 2023–25 about 18 more of them were spent in a year than among small coins of the same age in 2013–16. Bigger coins showed no clear change. This passed the test we set, but only narrowly.</li>
 <li><b>Bitcoin as a whole is spent less:</b> each year, the bitcoin spent from existing coins fell from about their whole value in 2016–17 to about two thirds in 2023–25.</li>
-<li><b>Partly because the coins got older, but we cannot say how much:</b> older coins alone would explain about half of the slowdown, but the range runs from 39% to 96%.</li>
-<li><b>Coins, not people:</b> bitcoin is held in separate pieces, here called coins, each spent only once. A coin's age is not how long anyone held bitcoin; moves between one owner's wallets count as spending.</li>
+<li><b>Partly because the coins got older, but we cannot say how much:</b> older coins alone would explain about half of the slowdown, but our range for that share is wide, from 39% to 96%.</li>
+<li><b>What it doesn't show:</b> who moved the coins, or why. "Spent" here means moved, not necessarily paid to anyone: moves between one owner's wallets count as spending.</li>
 </ul>
+<p>Below: how small coins can be spent more often while bitcoin overall moves less, and what besides faster spending could explain the small-coin result.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
-<h2>Less spending, or older coins?</h2>
-<p>You may have read that bitcoin is changing hands less and less. <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate's 2024 report</a>, for example, said bitcoin's "velocity", a measure of how often money moves, had hit a 12-year low. It read that as people holding on to their bitcoin. That is not the measure we test here. It divides all bitcoin moved in a year by all bitcoin in existence, and this study does not check that figure. We ask a narrower question about the bitcoin that already exists.</p>
-<p>Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an "unspent transaction output".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, it helps to keep two questions apart. First: are coins of a given age spent more or less often than before? Second: has the stock of coins got older? Older coins are spent less, so the second can slow things down even if the answer to the first is &quot;no change&quot;. To tell the two apart, we compare coins of the same age across the years, using a standard method from population research (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>).</p>
-<p>What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period (each quarter), we take every coin that exists. We then count how much of its bitcoin is spent during those three months, and turn that into a yearly rate. For example, if bitcoin worth a tenth of those coins is spent during the quarter, the yearly rate is 0.4. At that pace, bitcoin worth 40% of them would be spent in a year. The rate counts how much bitcoin is spent; each coin is still spent only once. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.</p>
 
-<h2>Small coins are spent more often than before</h2>
-<p>Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.</p>
-<p>In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16. That is about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.</p>
+<h2>What this means for you</h2>
+<p>The wider point, for any money, is to be careful about what a slowdown in its movement means. Here, part of the slowdown in spending from existing coins comes simply from the coins getting older. How large that part is isn't settled. Bitcoin's public record shows when every coin was created. Ordinary money keeps no such record.</p>
+<p>When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment. A coin being spent is not always money changing hands: moves between one owner's own wallets count too.</p>
+
 <figure class="fig" id="chart-count">
 <p class="ctitle">Small coins are spent more often than coins of the same age used to be</p>
-<p class="csub">Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026</p>
+<p class="csub">How much more often a coin was spent each year than a coin of the same age in 2013–16, by coin size, 2014 to 2026</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
 <line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Under 0.01 BTC</text>
 <line x1="162.39999999999998" y1="17" x2="184.39999999999998" y2="17" stroke="var(--usd)" stroke-width="3"/><text x="190.39999999999998" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">0.01–1 BTC</text>
@@ -258,13 +256,188 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Above zero: spent more often than in 2013–16.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). Hollow dots: 2026 to December 11, a partial year.</p>
+<p class="read"><b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is below zero in 2014, 2015 and 2017, and above zero in every year from 2018 on (+0.21 in 2025). Hollow dots: 2026 to December 11, a partial year.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Year</th><th scope="col">Under 0.01 BTC</th><th scope="col">0.01–1 BTC</th><th scope="col">1 BTC or more</th></tr></thead><tbody><tr><th scope="row">2014</th><td>−0.13</td><td>−0.21</td><td>−0.26</td></tr><tr><th scope="row">2015</th><td>−0.06</td><td>−0.04</td><td>−0.08</td></tr><tr><th scope="row">2016</th><td>+0.05</td><td>+0.11</td><td>+0.10</td></tr><tr><th scope="row">2017</th><td>−0.01</td><td>+0.36</td><td>+0.38</td></tr><tr><th scope="row">2018</th><td>+0.40</td><td>+0.07</td><td>−0.06</td></tr><tr><th scope="row">2019</th><td>+0.03</td><td>+0.03</td><td>−0.04</td></tr><tr><th scope="row">2020</th><td>+0.16</td><td>+0.15</td><td>+0.07</td></tr><tr><th scope="row">2021</th><td>+0.25</td><td>+0.07</td><td>+0.01</td></tr><tr><th scope="row">2022</th><td>+0.17</td><td>−0.08</td><td>−0.13</td></tr><tr><th scope="row">2023</th><td>+0.09</td><td>−0.09</td><td>−0.15</td></tr><tr><th scope="row">2024</th><td>+0.24</td><td>+0.02</td><td>−0.01</td></tr><tr><th scope="row">2025</th><td>+0.21</td><td>−0.05</td><td>−0.04</td></tr><tr><th scope="row">2026 (to December 11)</th><td>+0.09</td><td>−0.02</td><td>0.00</td></tr></tbody></table></div><p class="src">Spends per coin each year, actual minus what coins of the same age did in 2013–16.</p></details>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. The test also required coins of all sizes together, counted one by one, to be spent at least 0.05 a year more often than their ages alone would predict. That condition passed only just: the low end of its range was 0.052. Had we worked out the range from runs of four quarters instead of two, the low end would have been 0.042, and the result would have been unsettled. So the small-coin result passed the test we set, but narrowly, and it is not firmly established. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often. Fees might make them cheaper or dearer to move at different times. Or different kinds of small coins might be created now. These data cannot tell these apart.</p>
+<h2>The surprising part</h2>
+<p>Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.</p>
+<p>Now measure by amount of bitcoin instead of counting coins. In 2016–17, the bitcoin spent each year from existing coins was worth about as much as all of those coins together. In 2023–25 it was about two thirds. Over the same years the coins got older. Coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.</p>
 
-<h2>Less bitcoin moves, and the coins got older</h2>
+<figure class="fig" id="chart-lines">
+<p class="ctitle">Older coins explain part of the slowdown</p>
+<p class="csub">Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
+<line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Actual</text>
+<line x1="101.6" y1="17" x2="123.6" y2="17" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/><text x="129.6" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Aging alone</text>
+<line x1="232.79999999999998" y1="17" x2="254.79999999999998" y2="17" stroke="var(--ink)" stroke-width="3"/><text x="260.79999999999995" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Ages held fixed</text>
+<line x1="46" y1="300.0" x2="580" y2="300.0" stroke="var(--line)" stroke-width="1.5"/>
+<text x="38" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="251.9" x2="580" y2="251.9" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="255.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
+<line x1="46" y1="203.8" x2="580" y2="203.8" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="207.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
+<line x1="46" y1="155.8" x2="580" y2="155.8" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="159.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1.5</text>
+<line x1="46" y1="107.7" x2="580" y2="107.7" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="111.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2</text>
+<line x1="46" y1="59.6" x2="580" y2="59.6" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="63.6" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2.5</text>
+<rect x="188.4" y="50" width="70.8" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
+<text x="223.8" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2016–17</text>
+<rect x="437.6" y="50" width="106.4" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
+<text x="490.8" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2023–25</text>
+<polyline points="63.8,225.9 99.4,197.3 135.0,230.7 170.6,225.6 206.2,213.5 241.8,181.8 277.4,219.2 313.0,218.9 348.6,206.7 384.2,215.4 419.8,219.2 455.4,226.3 491.0,206.6 526.6,215.9" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="562.2" cy="213.9" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<polyline points="63.8,200.4 99.4,204.8 135.0,208.7 170.6,227.2 206.2,227.6 241.8,219.9 277.4,215.7 313.0,225.5 348.6,232.3 384.2,227.2 419.8,237.8 455.4,244.4 491.0,243.5 526.6,239.2" fill="none" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="562.2" cy="239.6" r="4.5" fill="var(--bg)" stroke="var(--usd)" stroke-width="2"/>
+<polyline points="63.8,208.9 99.4,183.3 135.0,224.3 170.6,235.5 206.2,222.9 241.8,187.3 277.4,219.5 313.0,227.8 348.6,223.1 384.2,226.1 419.8,239.5 455.4,249.9 491.0,233.0 526.6,236.0" fill="none" stroke="var(--btc)" stroke-width="3.5"/>
+<circle cx="562.2" cy="237.8" r="4.5" fill="var(--bg)" stroke="var(--btc)" stroke-width="2"/>
+<text x="63.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2012</text>
+<text x="135.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2014</text>
+<text x="206.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2016</text>
+<text x="277.4" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
+<text x="348.6" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
+<text x="419.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
+<text x="491.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
+<text x="562.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
+<text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Hollow dots: 2026 to December 11, descriptive only. Shaded: the windows the test compared.</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img">
+<line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Actual</text>
+<line x1="101.6" y1="17" x2="123.6" y2="17" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/><text x="129.6" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Aging alone</text>
+<line x1="232.79999999999998" y1="17" x2="254.79999999999998" y2="17" stroke="var(--ink)" stroke-width="3"/><text x="260.79999999999995" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Ages held fixed</text>
+<line x1="46" y1="300.0" x2="400" y2="300.0" stroke="var(--line)" stroke-width="1.5"/>
+<text x="38" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
+<line x1="46" y1="251.9" x2="400" y2="251.9" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="255.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
+<line x1="46" y1="203.8" x2="400" y2="203.8" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="207.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
+<line x1="46" y1="155.8" x2="400" y2="155.8" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="159.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1.5</text>
+<line x1="46" y1="107.7" x2="400" y2="107.7" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="111.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2</text>
+<line x1="46" y1="59.6" x2="400" y2="59.6" stroke="var(--line)" stroke-width="1"/>
+<text x="38" y="63.6" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2.5</text>
+<rect x="140.4" y="50" width="47.0" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
+<text x="163.9" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2016–17</text>
+<rect x="305.6" y="50" width="70.6" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
+<text x="340.9" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2023–25</text>
+<polyline points="57.8,225.9 81.4,197.3 105.0,230.7 128.6,225.6 152.2,213.5 175.8,181.8 199.4,219.2 223.0,218.9 246.6,206.7 270.2,215.4 293.8,219.2 317.4,226.3 341.0,206.6 364.6,215.9" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="388.2" cy="213.9" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<polyline points="57.8,200.4 81.4,204.8 105.0,208.7 128.6,227.2 152.2,227.6 175.8,219.9 199.4,215.7 223.0,225.5 246.6,232.3 270.2,227.2 293.8,237.8 317.4,244.4 341.0,243.5 364.6,239.2" fill="none" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="388.2" cy="239.6" r="4.5" fill="var(--bg)" stroke="var(--usd)" stroke-width="2"/>
+<polyline points="57.8,208.9 81.4,183.3 105.0,224.3 128.6,235.5 152.2,222.9 175.8,187.3 199.4,219.5 223.0,227.8 246.6,223.1 270.2,226.1 293.8,239.5 317.4,249.9 341.0,233.0 364.6,236.0" fill="none" stroke="var(--btc)" stroke-width="3.5"/>
+<circle cx="388.2" cy="237.8" r="4.5" fill="var(--bg)" stroke="var(--btc)" stroke-width="2"/>
+<text x="57.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2012</text>
+<text x="105.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2014</text>
+<text x="152.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2016</text>
+<text x="199.4" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
+<text x="246.6" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
+<text x="293.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
+<text x="341.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
+<text x="388.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
+<text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Hollow: 2026 (descriptive). Shaded: test windows.</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the orange line is what happened. The dashed blue line is what older coins alone would have produced, if coins of each age had been spent as often as in 2013–16. Older coins alone would explain about half of the fall (range 39% to 96%). The black line is a second comparison, explained in "Methods and full results".</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Year</th><th scope="col">Actual</th><th scope="col">Aging alone</th><th scope="col">Ages held fixed</th></tr></thead><tbody><tr><th scope="row">2012</th><td>0.95</td><td>1.04</td><td>0.77</td></tr><tr><th scope="row">2013</th><td>1.21</td><td>0.99</td><td>1.07</td></tr><tr><th scope="row">2014</th><td>0.79</td><td>0.95</td><td>0.72</td></tr><tr><th scope="row">2015</th><td>0.67</td><td>0.76</td><td>0.77</td></tr><tr><th scope="row">2016</th><td>0.80</td><td>0.75</td><td>0.90</td></tr><tr><th scope="row">2017</th><td>1.17</td><td>0.83</td><td>1.23</td></tr><tr><th scope="row">2018</th><td>0.84</td><td>0.88</td><td>0.84</td></tr><tr><th scope="row">2019</th><td>0.75</td><td>0.78</td><td>0.84</td></tr><tr><th scope="row">2020</th><td>0.80</td><td>0.70</td><td>0.97</td></tr><tr><th scope="row">2021</th><td>0.77</td><td>0.76</td><td>0.88</td></tr><tr><th scope="row">2022</th><td>0.63</td><td>0.65</td><td>0.84</td></tr><tr><th scope="row">2023</th><td>0.52</td><td>0.58</td><td>0.77</td></tr><tr><th scope="row">2024</th><td>0.70</td><td>0.59</td><td>0.97</td></tr><tr><th scope="row">2025</th><td>0.67</td><td>0.63</td><td>0.87</td></tr><tr><th scope="row">2026 (to December 11)</th><td>0.65</td><td>0.63</td><td>0.90</td></tr></tbody></table></div><p class="src">Value spent per year from existing coins, divided by their value.</p></details>
+<p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
+</figure>
+
+<h2>The strongest counterargument</h2>
+<p>Other things could produce the same results. The small-coin result could come from what kinds of small coins are being created, rather than from coins like them being spent faster. Changes in how wallets return the remainder of a transaction (called change) are one example. Coins that carry data are another.</p>
+<p>For the slowdown, lost coins grow older without anyone choosing it. And comparing with 2013–16 builds in the habits of that period. Telling these apart would take a look at which kinds of transactions spend small coins, and a later period that was not used here. So the open question is who moved the coins, and why.</p>
+
+<h2>How we measured, in short</h2>
+<p>Take every coin that exists at the start of a three-month period. We count how many of those coins are spent during those three months, and turn that into a yearly rate. We do the same by amount of bitcoin. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began.</p>
+<p>New coins tend to be spent quickly; old coins rarely move. So we compare coins of the same age across the years. For example, coins two to four years old in 2023–25 are set against coins that old in 2013–16. That keeps a change in how often coins are spent apart from coins simply getting older.</p>
+<p>The full method is in <a href="#how-we-measured">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<p>Three limits matter most:</p>
+<ul>
+<li><b>Coins, not people.</b> Moving coins is not the same as paying someone. Moves between one owner's own wallets, change and the gathering of coins together all count.</li>
+<li><b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.</li>
+<li><b>A narrow pass, and not a blind test.</b> The small-coin result passed the test we set, but narrowly, and it is not firmly established. We chose the bar for that test after we had seen rough estimates, so this was not a blind prediction.</li>
+</ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?</li><li>Did spending shift within a coin's first year, from its first weeks to its later months?</li><li>Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one (technically, an unspent transaction output). A wallet balance is usually several coins. A coin can be spent only once, so "spent more often" means that more of the coins of that size and age were spent in a year.</p></div>
+<div class="qa"><h3>Is this the same as the "velocity" figures I see elsewhere?</h3><p>No. The <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate</a> figure divides all bitcoin moved by all bitcoin in existence. Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.</p></div>
+<div class="qa"><h3>Does this mean people aren't holding bitcoin longer?</h3><p>It doesn't say anything about people. For the coins that already exist, it could not settle how much of the slowdown comes from older coins and how much from coins of each age being spent less.</p></div>
+<div class="qa"><h3>Why did the result change before publication?</h3><p>The first run placed coins' creation only to within about a week. That let some coins created just after a three-month period began count as if they existed at its start. Counting exactly which coins existed at each start lowered the share explained by older coins from about three quarters to about half and made it unresolved. Both runs are published.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish only totals for each three-month period, coin age group and size group. No address, transaction or holder is identified.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The method was fixed before it was first run and has not been changed. Any later revision would be published as a new, dated version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set before the run, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
+<p>From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so that outputs created after a quarter start are left out of its starting stock; what this was checked against, and what was not, is under "Validation limits"), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behavior (reference-based direct standardization, after <a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa</a>). Version 2.1: the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC already spent and exceeds scheduled issuance; a loader-corrected companion deducting them gives H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), no verdict changed; the frozen output is kept as published. Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass), narrowly: condition (a)'s lower bound clears 0.05 by 0.002 and falls to 0.042 (unresolved) with four-quarter bootstrap blocks. Intervals describe dependence on particular quarters, not population sampling.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the count result is narrowly supported under the pre-specified rule (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict, unlike larger outputs); both value results are unresolved (aging accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published. Class: pre-specified check on previously explored data, not a held-out confirmation. The thresholds were set after exploratory estimates of about 0.7, 0.85 and +0.18 had been seen (the protocol's own disclosure), against bars of 0.5, 0.75 and +0.05. So H3 passing shows the estimate stayed above a bar chosen with those estimates in view; the bar was not independent of them. The protocol was frozen by a commit in our internal record before the run; its Bitcoin timestamp was made on December 13, 2026, after the run.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Every output of 1,000 sats or more, blocks 0 to 979,718 (December 9, 2026); quarterly 2012–2026; test windows 2013–16 (base), 2016–17, 2023–25 · Data from our own full node</p>
+<ul class="notes">
+<li><b>How to read the intervals:</b> circular moving-block bootstrap of quarters (blocks of 2), 2,000 resamples, percentile intervals. The primary code also draws the 2020–22 window inside the same seeded loop (outside review finding 3); a check drawing only the three specified windows changed the v1 intervals by less than 0.01. The early window yields only four two-quarter blocks per draw, and the base and early windows share 2016. These intervals show dependence on particular quarters; the data are every output. H3 depends on the block length: condition (a)'s lower bound is 0.063 with one-quarter blocks, 0.052 with the frozen two-quarter blocks and 0.042 with four-quarter blocks, which would read unresolved; condition (b)'s lower bound stays between 0.135 and 0.140. The frozen rule (two-quarter blocks) governs the verdict, so H3 is supported, narrowly; it is not robust to this choice.</li>
+<li><b>Validation limits:</b> the scan's terminal balances were compared with a UTXO snapshot at block 979,718, by creation bin, size and coinbase flag. That comparison cannot test which quarter an output was assigned to, skips blank snapshot cells (about 3.6 million BTC of the scan total is not compared), and 2,776 keys differ (the scan's <code>validation_ok</code> field counts differences; it is not a pass). Quarter boundaries were found from block header times, which are not always in height order, and missing previous outputs are skipped rather than counted. The stock totals were not checked against issuance at each quarter start; that check, made after publication, found the 2009 loader error. A node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding; if it changes anything material, a new version follows.</li>
+<li><b>Not blind:</b> the primary yearly series had been tabulated while exploring, and the thresholds were set after that. The alternative specifications and the intervals were new to the run, not new historical data. 2026 is descriptive.</li>
+<li><b>Grid:</b> the minimum size barely matters, so the 27 specifications are effectively nine; they are point estimates, not interval tests, and not independent replications.</li>
+<li><b>Output movement, not economic transfers;</b> UTXO age, not holding time; existing stock only.</li>
+</ul>
+<h3>The test, fixed before it was run</h3>
+<p class="muted small">In the research files this is protocol P016c.</p>
+<div class="tbl on"><table><thead><tr><th>Hypothesis (fixed before the run)</th><th>Exact quarter starts (this version)</th><th>First run (bin-start proxy)</th></tr></thead><tbody>
+<tr><td>H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by aging alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications</td><td>0.54 (0.39–0.96); 12/27; <b>unresolved</b>, not robust</td><td>0.74 (0.63–0.88); 24/27; supported</td></tr>
+<tr><td>H2: fixed-mix value velocity, 2023–25 ÷ 2016–17. "No material fall" if lower bound ≥ 0.75; "material fall" if upper bound &lt; 0.75; otherwise unresolved</td><td>0.82 (0.68–0.99); 27/27 (points only); <b>unresolved</b></td><td>0.85 (0.79–0.92); supported</td></tr>
+<tr><td>H3: (a) count residual 2023–25 ≥ 0.05; (b) residual of outputs &lt; 0.01 BTC exceeds the larger of the 0.01–1 BTC and 1+ BTC residuals by ≥ 0.05. Supported if both lower bounds ≥ 0.05; not supported if either upper bound &lt; 0.05; otherwise unresolved</td><td>(a) +0.13 (+0.05 to +0.21) pass; (b) +0.22 (+0.14 to +0.33) pass; <b>supported</b></td><td>(a) +0.14; (b) +0.29; supported</td></tr>
+</tbody></table></div>
+<h3>Value velocity by window (exact quarter starts)</h3>
+<div class="tbl on"><table><thead><tr><th>Window</th><th>Actual</th><th>Aging alone</th><th>Fixed 2013–16 age mix</th><th>Residual</th></tr></thead><tbody>
+<tr><td>2016–17</td><td>0.99</td><td>0.79</td><td>1.06</td><td>+0.19</td></tr>
+<tr><td>2020–22 (reported)</td><td>0.73</td><td>0.70</td><td>0.90</td><td>+0.03</td></tr>
+<tr><td>2023–25</td><td>0.63</td><td>0.60</td><td>0.87</td><td>+0.03</td></tr>
+<tr><td>2026 to December 11 (descriptive)</td><td>0.65</td><td>0.63</td><td>0.90</td><td>+0.02</td></tr>
+</tbody></table></div>
+<p>The 2026 row is corrected in version 2.1: the last quarter's spends run to block 979,718 (December 11), and its exposure now ends at December 11, 01:44 UTC, the time of the latest earlier block we could verify; block 979,718 came later that day, so the last quarter's rate may be up to about 1% too high. The frozen output, which ended exposure on December 6, gave 0.66, 0.63, 0.92 and +0.04; the test windows end in 2025 and are not affected. Window figures are averages of annualised quarterly rates, not one stock followed through a year. Under the first run's proxy the same windows read 1.85 and 1.06: the proxy roughly doubled the level by counting fast-cycling outputs created just after each quarter start.</p>
+<h3>Sensitivity: 27 specifications</h3>
+<p>Age bands {first quarter separate (primary: under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years); alternative (under 6 months, 6–12 months, 1–3, 3–5, 5–8, 8+ years); one under-one-year band (under 1, 1–2, 2–4, 4–8, 8+ years)} × minimum size {1,000 sats; 10,000 sats; all outputs} × base period {2013–16; 2012–15; 2014–17}. H1 share: 53%–60%, 47%–51%, 37%–43%. H2 ratio: 0.81–0.82, 0.78–0.79, 0.76–0.77. With 2015–17 as the early window, the H1 share is 72%: the early window also matters.</p>
+<h3>Definitions and rules</h3>
+<ul class="notes">
+<li><b>Output ("coin"):</b> a transaction output of 1,000 sats or more, from its creation to the transaction that spends it.</li>
+<li><b>Age:</b> measured at each quarter start from the start of the output's creation sub-bin (a 1,000-block bin, split at quarter starts), in years of 365.25 days.</li>
+<li><b>Reference parameters:</b> base hazards and mix pool stock and spends across the base quarters. A band holding under 0.5% of base stock borrows the next younger band's hazard (8+ years in the primary base). A band with no stock in a quarter gets a zero hazard in that quarter.</li>
+<li><b>Last quarter:</b> the frozen test scales it by the time of the last 1,000-block bin (December 6, 2026), although its spends run to December 11; the charts and the 2026 row above use December 11 (version 2.1). 2026 is descriptive.</li>
+<li><b>Size classes (H3):</b> under 0.01 BTC; 0.01 to under 1 BTC; 1 BTC or more, by the output's own value.</li>
+</ul>
+<h3>Correction history</h3>
+<ul class="notes">
+<li><b>Versions:</b> this page is version 2.3: version 2, built on the exact quarter-start data, with the corrections listed below (2.1), the literature added in 2.2 and the "What survives the alternatives" table added in 2.3. Version 1 was the preview built on the first run (bin-start proxy); it was never published, and its text and output are kept in the materials. The protocol, P016c, is one version, frozen on December 12, 2026, and unchanged: the correction changed the data, not the test.</li>
+<li>December 12, 2026: P016c frozen and run once on the bin-start proxy: H1, H2, H3 supported. Output kept unchanged (materials, data/v1-proxy).</li>
+<li>December 13, 2026: outside review study-16-v1-r1 (17 findings; finding 11: quarter-start membership). A pre-check dropping the straddling bin moved H1 to 0.52. The founder chose an exact rescan; every bin was split at each quarter start (validation identical to the original scan). The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Result: H1 and H2 unresolved, H3 supported. A labeled variant also deducting 2009 spends changed nothing material (H1 0.54, H2 0.81).</li>
+<li>December 13, 2026, version 2.1: an outside AI methods review and a separate red-team check of the corrected data, scan code and rerun both found that the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC (2,887 outputs) already spent and exceeds scheduled issuance. The frozen output is kept unchanged; a loader-corrected companion (data and output) is published beside it: H1 0.542, H2 0.815, H3(a) +0.128 (lower bound 0.0522), no verdict changed. The reviews also showed that H3 passes narrowly and depends on the bootstrap block length, that the snapshot check does not establish quarter membership, and that the last quarter's exposure ended three days before its spends. All are disclosed above; the 2026 descriptive figures and charts now end on December 11. Protocol, hypotheses, thresholds and test windows unchanged.</li>
+</ul>
+<h3 id="how-we-measured">Less spending, or older coins?</h3>
+<p>You may have read that bitcoin is changing hands less and less. <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate's 2024 report</a>, for example, said bitcoin's "velocity", a measure of how often money moves, had hit a 12-year low. It read that as people holding on to their bitcoin. That is not the measure we test here. It divides all bitcoin moved in a year by all bitcoin in existence, and this study does not check that figure. We ask a narrower question about the bitcoin that already exists.</p>
+<p>Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an "unspent transaction output".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, it helps to keep two questions apart. First: are coins of a given age spent more or less often than before? Second: has the stock of coins got older? Older coins are spent less, so the second can slow things down even if the answer to the first is &quot;no change&quot;. To tell the two apart, we compare coins of the same age across the years, using a standard method from population statistics, which separates a change in the mix of a group from a change in how its members behave (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>).</p>
+<p>What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period (each quarter), we take every coin that exists. We then count how much of its bitcoin is spent during those three months, and turn that into a yearly rate. For example, if bitcoin worth a tenth of those coins is spent during the quarter, the yearly rate is 0.4. At that pace, bitcoin worth 40% of them would be spent in a year. The rate counts how much bitcoin is spent; each coin is still spent only once. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.</p>
+<h3 id="small-coins">Small coins are spent more often than before</h3>
+<p>Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.</p>
+<p>In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16. That is about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.</p>
+<p>The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. The test also required coins of all sizes together, counted one by one, to be spent at least 0.05 a year more often than their ages alone would predict. That condition passed only just: the low end of its range was 0.052. Had we worked out the range from runs of four quarters instead of two, the low end would have been 0.042, and the result would have been unsettled. So the small-coin result passed the test we set, but narrowly, and it is not firmly established. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often. Fees might make them cheaper or dearer to move at different times. Or different kinds of small coins might be created now. These data cannot tell these apart.</p>
+<h3 id="coins-got-older">Less bitcoin moves, and the coins got older</h3>
 <p>Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times). Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.</p>
 <figure class="fig" id="chart-mix">
 <p class="ctitle">The coins got older</p>
@@ -327,92 +500,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each colored layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The dark top layers grow over time. 2026 is to December 11, a partial year.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Year</th><th scope="col">under 3 months</th><th scope="col">3–12 months</th><th scope="col">1–2 years</th><th scope="col">2–4 years</th><th scope="col">4–8 years</th><th scope="col">8+ years</th></tr></thead><tbody><tr><th scope="row">2012</th><td>29%</td><td>30%</td><td>21%</td><td>20%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">2013</th><td>29%</td><td>25%</td><td>17%</td><td>24%</td><td>5%</td><td>0%</td></tr><tr><th scope="row">2014</th><td>26%</td><td>33%</td><td>12%</td><td>15%</td><td>14%</td><td>0%</td></tr><tr><th scope="row">2015</th><td>19%</td><td>23%</td><td>26%</td><td>13%</td><td>19%</td><td>0%</td></tr><tr><th scope="row">2016</th><td>21%</td><td>18%</td><td>15%</td><td>24%</td><td>21%</td><td>0%</td></tr><tr><th scope="row">2017</th><td>26%</td><td>18%</td><td>11%</td><td>22%</td><td>20%</td><td>3%</td></tr><tr><th scope="row">2018</th><td>24%</td><td>31%</td><td>9%</td><td>9%</td><td>16%</td><td>10%</td></tr><tr><th scope="row">2019</th><td>21%</td><td>23%</td><td>22%</td><td>9%</td><td>12%</td><td>14%</td></tr><tr><th scope="row">2020</th><td>18%</td><td>20%</td><td>18%</td><td>18%</td><td>10%</td><td>15%</td></tr><tr><th scope="row">2021</th><td>21%</td><td>22%</td><td>10%</td><td>20%</td><td>10%</td><td>17%</td></tr><tr><th scope="row">2022</th><td>16%</td><td>21%</td><td>18%</td><td>14%</td><td>13%</td><td>19%</td></tr><tr><th scope="row">2023</th><td>14%</td><td>17%</td><td>14%</td><td>18%</td><td>16%</td><td>20%</td></tr><tr><th scope="row">2024</th><td>15%</td><td>17%</td><td>12%</td><td>19%</td><td>16%</td><td>21%</td></tr><tr><th scope="row">2025</th><td>17%</td><td>20%</td><td>10%</td><td>15%</td><td>17%</td><td>22%</td></tr><tr><th scope="row">2026 (to December 11)</th><td>15%</td><td>23%</td><td>12%</td><td>11%</td><td>14%</td><td>25%</td></tr></tbody></table></div><p class="src">Share of the value of existing bitcoin held in coins of each age.</p></details>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>To see how much of this is just older coins, we made two comparisons. <b>First, aging alone</b> (the second question, about older coins): suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages</b> (the first question, about coins of a given age): suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart below shows both.</p>
-<figure class="fig" id="chart-lines">
-<p class="ctitle">Older coins explain part of the slowdown</p>
-<p class="csub">Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
-<line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Actual</text>
-<line x1="101.6" y1="17" x2="123.6" y2="17" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/><text x="129.6" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Aging alone</text>
-<line x1="232.79999999999998" y1="17" x2="254.79999999999998" y2="17" stroke="var(--ink)" stroke-width="3"/><text x="260.79999999999995" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Fixed age mix</text>
-<line x1="46" y1="300.0" x2="580" y2="300.0" stroke="var(--line)" stroke-width="1.5"/>
-<text x="38" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
-<line x1="46" y1="251.9" x2="580" y2="251.9" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="255.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
-<line x1="46" y1="203.8" x2="580" y2="203.8" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="207.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
-<line x1="46" y1="155.8" x2="580" y2="155.8" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="159.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1.5</text>
-<line x1="46" y1="107.7" x2="580" y2="107.7" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="111.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2</text>
-<line x1="46" y1="59.6" x2="580" y2="59.6" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="63.6" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2.5</text>
-<rect x="188.4" y="50" width="70.8" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
-<text x="223.8" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2016–17</text>
-<rect x="437.6" y="50" width="106.4" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
-<text x="490.8" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2023–25</text>
-<polyline points="63.8,225.9 99.4,197.3 135.0,230.7 170.6,225.6 206.2,213.5 241.8,181.8 277.4,219.2 313.0,218.9 348.6,206.7 384.2,215.4 419.8,219.2 455.4,226.3 491.0,206.6 526.6,215.9" fill="none" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="562.2" cy="213.9" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
-<polyline points="63.8,200.4 99.4,204.8 135.0,208.7 170.6,227.2 206.2,227.6 241.8,219.9 277.4,215.7 313.0,225.5 348.6,232.3 384.2,227.2 419.8,237.8 455.4,244.4 491.0,243.5 526.6,239.2" fill="none" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/>
-<circle cx="562.2" cy="239.6" r="4.5" fill="var(--bg)" stroke="var(--usd)" stroke-width="2"/>
-<polyline points="63.8,208.9 99.4,183.3 135.0,224.3 170.6,235.5 206.2,222.9 241.8,187.3 277.4,219.5 313.0,227.8 348.6,223.1 384.2,226.1 419.8,239.5 455.4,249.9 491.0,233.0 526.6,236.0" fill="none" stroke="var(--btc)" stroke-width="3.5"/>
-<circle cx="562.2" cy="237.8" r="4.5" fill="var(--bg)" stroke="var(--btc)" stroke-width="2"/>
-<text x="63.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2012</text>
-<text x="135.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2014</text>
-<text x="206.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2016</text>
-<text x="277.4" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
-<text x="348.6" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
-<text x="419.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
-<text x="491.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
-<text x="562.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
-<text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Hollow dots: 2026 to December 11, descriptive only. Shaded: the windows the test compared.</text>
-</svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img">
-<line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Actual</text>
-<line x1="101.6" y1="17" x2="123.6" y2="17" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/><text x="129.6" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Aging alone</text>
-<line x1="232.79999999999998" y1="17" x2="254.79999999999998" y2="17" stroke="var(--ink)" stroke-width="3"/><text x="260.79999999999995" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Fixed age mix</text>
-<line x1="46" y1="300.0" x2="400" y2="300.0" stroke="var(--line)" stroke-width="1.5"/>
-<text x="38" y="304.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0</text>
-<line x1="46" y1="251.9" x2="400" y2="251.9" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="255.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">0.5</text>
-<line x1="46" y1="203.8" x2="400" y2="203.8" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="207.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1</text>
-<line x1="46" y1="155.8" x2="400" y2="155.8" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="159.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">1.5</text>
-<line x1="46" y1="107.7" x2="400" y2="107.7" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="111.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2</text>
-<line x1="46" y1="59.6" x2="400" y2="59.6" stroke="var(--line)" stroke-width="1"/>
-<text x="38" y="63.6" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">2.5</text>
-<rect x="140.4" y="50" width="47.0" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
-<text x="163.9" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2016–17</text>
-<rect x="305.6" y="50" width="70.6" height="250" fill="var(--ink3)" fill-opacity="0.09"/>
-<text x="340.9" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">2023–25</text>
-<polyline points="57.8,225.9 81.4,197.3 105.0,230.7 128.6,225.6 152.2,213.5 175.8,181.8 199.4,219.2 223.0,218.9 246.6,206.7 270.2,215.4 293.8,219.2 317.4,226.3 341.0,206.6 364.6,215.9" fill="none" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="388.2" cy="213.9" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
-<polyline points="57.8,200.4 81.4,204.8 105.0,208.7 128.6,227.2 152.2,227.6 175.8,219.9 199.4,215.7 223.0,225.5 246.6,232.3 270.2,227.2 293.8,237.8 317.4,244.4 341.0,243.5 364.6,239.2" fill="none" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/>
-<circle cx="388.2" cy="239.6" r="4.5" fill="var(--bg)" stroke="var(--usd)" stroke-width="2"/>
-<polyline points="57.8,208.9 81.4,183.3 105.0,224.3 128.6,235.5 152.2,222.9 175.8,187.3 199.4,219.5 223.0,227.8 246.6,223.1 270.2,226.1 293.8,239.5 317.4,249.9 341.0,233.0 364.6,236.0" fill="none" stroke="var(--btc)" stroke-width="3.5"/>
-<circle cx="388.2" cy="237.8" r="4.5" fill="var(--bg)" stroke="var(--btc)" stroke-width="2"/>
-<text x="57.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2012</text>
-<text x="105.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2014</text>
-<text x="152.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2016</text>
-<text x="199.4" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2018</text>
-<text x="246.6" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2020</text>
-<text x="293.8" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2022</text>
-<text x="341.0" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2024</text>
-<text x="388.2" y="320" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">2026</text>
-<text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Hollow: 2026 (descriptive). Shaded: test windows.</text>
-</svg>
-</div>
-<p class="read"><b>How to read this:</b> the orange line is what happened. The dashed blue line is the first comparison, aging alone: what older coins would have produced if coins of each age had been spent as often as in 2013–16. The black line is the second comparison, the same ages: the 2013–16 mix of coin ages kept, with spending at each age allowed to change. Shaded: the two periods we compared. Hollow dots: 2026 to December 11, a partial year.</p>
-<p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
-</figure>
-
-
-<h2>How much is just older coins? Not settled</h2>
+<p>To see how much of this is just older coins, we made two comparisons. <b>First, aging alone</b> (the second question, about older coins): suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages</b> (the first question, about coins of a given age): suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart "Older coins explain part of the slowdown", in the article, shows both.</p>
+<h3 id="older-coins-share">How much is just older coins? Not settled</h3>
 <p>We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But the estimate changes depending on which quarters are included in the comparison: it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is <b>unresolved</b>. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.</p>
 <p>Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. Before the final run, but after seeing rough estimates, we had decided that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.</p>
 <p>The results are consistent with both explanations: the coins have got older, and coins of the same age are being spent less often. But the evidence does not tell us how much each explains.</p>
@@ -523,17 +616,16 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three different starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for our main way of grouping coins by age, depending on which quarters are included in the comparison. The dashed line is the bar we set before the final run, after seeing rough estimates: half.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">How coins are grouped by age</th><th scope="col">Lowest share explained by aging alone</th><th scope="col">Highest</th><th scope="col">Variants run</th></tr></thead><tbody><tr><th scope="row">First 3 months separate</th><td>53%</td><td>60%</td><td>9</td></tr><tr><th scope="row">First 6 months separate</th><td>47%</td><td>51%</td><td>9</td></tr><tr><th scope="row">Under 1 year combined</th><td>37%</td><td>43%</td><td>9</td></tr></tbody></table></div><p class="src">95% interval for the main definition: 39% to 96%.</p></details>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
 <p>Grouping matters most for young coins. With coins under three months old as their own group, older coins explain 53% to 60% of the slowdown. With the first six months together, it is 47% to 51%. With all coins under a year together, it is 37% to 43%.</p>
 <p>These ranges are not the same as the uncertainty of the main estimate. They show how the estimate moves when the test is set up differently. The uncertainty of the main estimate (54%) comes from which quarters are included in the comparison, and it is much wider: 39% to 96%.</p>
-
-<h2>Why the numbers changed before publication</h2>
+<h3 id="before-publication">Why the numbers changed before publication</h3>
 <p>Our first run placed each coin's creation only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we counted exactly which coins existed at the start of each period, the share fell to about half, and the result became unresolved. The small-coin finding held. The test itself and the code that runs it did not change; only the input data did. We publish both runs; the details are in "Methods and full results" below. How carefully coins are counted changed the economic reading, which is why we report it here rather than in a footnote.</p>
 <p>After publication, two checks of the corrected data found a second error. Coins already spent in 2009 had never been taken out of the starting totals. So every total from 2010 on included 352,633 bitcoin that no longer existed, more than all the bitcoin ever created. Taking them out moves the main figures by at most 0.003 (the share explained by older coins from 0.539 to 0.542) and changes no conclusion. The original run stays as published, and the corrected totals are published beside it. We also found that the figures for 2026 had counted spending to December 11 but divided it by a period ending December 6; they are corrected below.</p>
-
-<h2>Old coins are spent more than they were</h2>
+<h3 id="old-coins">Old coins are spent more than they were</h3>
 <p>One more pattern, which is a description and not part of the tests: older coins are spent more than they used to be. Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25 (these periods differ slightly from the ones tested).</p>
 <figure class="fig" id="chart-hazard">
 <p class="ctitle">Old coins are spent more than they were</p>
@@ -616,11 +708,21 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each line is one period. Left to right, coins get older; lower means spent less. The scale jumps by ten at each gridline so that rare and common spending fit on one chart. In 2013–16 almost no coin was yet eight years old. A description only; not part of the tests.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Age of the coin</th><th scope="col">2013–16</th><th scope="col">2017–21</th><th scope="col">2022–25</th></tr></thead><tbody><tr><th scope="row">under 3 months</th><td>2.19</td><td>2.22</td><td>1.99</td></tr><tr><th scope="row">3–12 months</th><td>0.90</td><td>0.90</td><td>0.90</td></tr><tr><th scope="row">1–2 years</th><td>0.42</td><td>0.55</td><td>0.49</td></tr><tr><th scope="row">2–4 years</th><td>0.23</td><td>0.41</td><td>0.27</td></tr><tr><th scope="row">4–8 years</th><td>0.021</td><td>0.19</td><td>0.22</td></tr><tr><th scope="row">8+ years</th><td>none yet</td><td>0.007</td><td>0.030</td></tr></tbody></table></div><p class="src">Value spent per year, divided by the value held, for coins of each age.</p></details>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
-
-
-<h2>What the blockchain can't tell us</h2>
+<h3 id="chart-notes">Chart notes in full</h3>
+<p class="read"><b>Small coins are spent more often than coins of the same age used to be.</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). Hollow dots: 2026 to December 11, a partial year.</p>
+<p class="read"><b>Older coins explain part of the slowdown.</b> the orange line is what happened. The dashed blue line is the first comparison, aging alone: what older coins would have produced if coins of each age had been spent as often as in 2013–16. The black line is the second comparison, the same ages: the 2013–16 mix of coin ages kept, with spending at each age allowed to change. Shaded: the two periods we compared. Hollow dots: 2026 to December 11, a partial year.</p>
+<h3 id="counterargument">The strongest counterargument, in full</h3>
+<p>The plain reading is that small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.</p>
+<p>But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.</p>
+<p>Telling these apart would take a look at which kinds of transactions spend small coins and at fee conditions, and a later period that was not used here. So the open question is who moved the coins, and why.</p>
+<h3 id="interpretation">What it means</h3>
+<p>When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older. How large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system the pattern went the other way. Small coins are spent more often than coins of the same age used to be, though moving a coin need not mean paying anyone.</p>
+<p>When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.</p>
+<p>The wider point, for any money, is to be careful about what a slowdown in its movement means. Here, part of the slowdown in spending from existing coins comes simply from the coins getting older. How large that part is isn't settled. Bitcoin's ledger records when every coin was created, which lets us ask separately whether coins of a given age are spent less often and whether the coins got older. Ordinary money keeps no such record. A coin being spent is not always money changing hands: moves between one owner's own wallets count too.</p>
+<h3 id="limits">What the blockchain can't tell us</h3>
 <ul>
 <li><b>Coins, not people.</b> It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. Work that traces coins to exchanges suggests most movement on the chain is of this kind: <a href="https://www.nber.org/papers/w29396">Makarov and Schoar</a> (2021) estimated that about 90% of Bitcoin's on-chain volume is not tied to economically meaningful transactions.</li>
 <li><b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.</li>
@@ -628,87 +730,11 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>What is left out.</b> Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.</li>
 <li><b>Not a blind test.</b> We had looked at the main yearly figures while exploring, before we set the tests. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 11 and describe a partial year.</li>
 </ul>
-
-<h2>The strongest counterargument</h2>
-<p>The plain reading is that small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.</p>
-<p>But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.</p>
-<p>Telling these apart would take a look at which kinds of transactions spend small coins and at fee conditions, and a later period that was not used here. So the open question is who moved the coins, and why.</p>
-
-<h2>What it means</h2>
-<p>When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older. How large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system the pattern went the other way. Small coins are spent more often than coins of the same age used to be, though moving a coin need not mean paying anyone.</p>
-
-<h2>What changed in our understanding, and what comes next</h2>
+<h3 id="what-changed">What changed in our understanding</h3>
 <p>We started by asking whether bitcoin moving less shows holders sitting on their coins. A first run said the slowdown was mostly older coins; counting exactly which coins existed at each start reduced that to an unresolved half. The small-coin result held through the correction.</p>
-<p><b>What this study adds:</b> <a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> measured how the chance of a coin being spent falls as it gets older. <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described how Bitcoin's coins have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.</p>
-<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
-<!-- next-questions -->
-<ul><li>What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?</li><li>Did spending shift within a coin's first year, from its first weeks to its later months?</li><li>Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?</li></ul>
-<!-- /next-questions --></div>
-
-<h2>What this means for you</h2>
-<p>When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.</p>
-
-<h2>Questions</h2>
-<div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one (technically, an unspent transaction output). A wallet balance is usually several coins. A coin can be spent only once, so "spent more often" means that more of the coins of that size and age were spent in a year.</p></div>
-<div class="qa"><h3>Is this the same as the "velocity" figures I see elsewhere?</h3><p>No. The <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate</a> figure divides all bitcoin moved by all bitcoin in existence. Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.</p></div>
-<div class="qa"><h3>Does this mean people aren't holding bitcoin longer?</h3><p>It doesn't say anything about people. For the coins that already exist, it could not settle how much of the slowdown comes from older coins and how much from coins of each age being spent less.</p></div>
-<div class="qa"><h3>Why did the result change before publication?</h3><p>The first run placed coins' creation only to within about a week. That let some coins created just after a three-month period began count as if they existed at its start. Counting exactly which coins existed at each start lowered the share explained by older coins from about three quarters to about half and made it unresolved. Both runs are published.</p></div>
-<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish only totals for each three-month period, coin age group and size group. No address, transaction or holder is identified.</p></div>
-<div class="qa"><h3>Will these numbers change?</h3><p>The method was fixed before it was first run and has not been changed. Any later revision would be published as a new, dated version, with this one kept.</p></div>
-</div>
-
-<!-- where-next -->
-
-<details class="layer" id="evidence">
-<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set before the run, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span></summary>
-<section aria-label="Methods and full results">
-<h2 class="vh">Methods and full results</h2>
-<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
-<p>From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so that outputs created after a quarter start are left out of its starting stock; what this was checked against, and what was not, is under "Validation limits"), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behavior (reference-based direct standardization, after <a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa</a>). Version 2.1: the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC already spent and exceeds scheduled issuance; a loader-corrected companion deducting them gives H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), no verdict changed; the frozen output is kept as published. Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass), narrowly: condition (a)'s lower bound clears 0.05 by 0.002 and falls to 0.042 (unresolved) with four-quarter bootstrap blocks. Intervals describe dependence on particular quarters, not population sampling.</p>
-<h3 id="outcome">What the research outcome means</h3>
-<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the count result is narrowly supported under the pre-specified rule (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict, unlike larger outputs); both value results are unresolved (aging accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published. Class: pre-specified check on previously explored data, not a held-out confirmation. The thresholds were set after exploratory estimates of about 0.7, 0.85 and +0.18 had been seen (the protocol's own disclosure), against bars of 0.5, 0.75 and +0.05. So H3 passing shows the estimate stayed above a bar chosen with those estimates in view; the bar was not independent of them. The protocol was frozen by a commit in our internal record before the run; its Bitcoin timestamp was made on December 13, 2026, after the run.</p>
-<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Every output of 1,000 sats or more, blocks 0 to 979,718 (December 9, 2026); quarterly 2012–2026; test windows 2013–16 (base), 2016–17, 2023–25 · Data from our own full node</p>
-<ul class="notes">
-<li><b>How to read the intervals:</b> circular moving-block bootstrap of quarters (blocks of 2), 2,000 resamples, percentile intervals. The primary code also draws the 2020–22 window inside the same seeded loop (outside review finding 3); a check drawing only the three specified windows changed the v1 intervals by less than 0.01. The early window yields only four two-quarter blocks per draw, and the base and early windows share 2016. These intervals show dependence on particular quarters; the data are every output. H3 depends on the block length: condition (a)'s lower bound is 0.063 with one-quarter blocks, 0.052 with the frozen two-quarter blocks and 0.042 with four-quarter blocks, which would read unresolved; condition (b)'s lower bound stays between 0.135 and 0.140. The frozen rule (two-quarter blocks) governs the verdict, so H3 is supported, narrowly; it is not robust to this choice.</li>
-<li><b>Validation limits:</b> the scan's terminal balances were compared with a UTXO snapshot at block 979,718, by creation bin, size and coinbase flag. That comparison cannot test which quarter an output was assigned to, skips blank snapshot cells (about 3.6 million BTC of the scan total is not compared), and 2,776 keys differ (the scan's <code>validation_ok</code> field counts differences; it is not a pass). Quarter boundaries were found from block header times, which are not always in height order, and missing previous outputs are skipped rather than counted. The stock totals were not checked against issuance at each quarter start; that check, made after publication, found the 2009 loader error. A node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding; if it changes anything material, a new version follows.</li>
-<li><b>Not blind:</b> the primary yearly series had been tabulated while exploring, and the thresholds were set after that. The alternative specifications and the intervals were new to the run, not new historical data. 2026 is descriptive.</li>
-<li><b>Grid:</b> the minimum size barely matters, so the 27 specifications are effectively nine; they are point estimates, not interval tests, and not independent replications.</li>
-<li><b>Output movement, not economic transfers;</b> UTXO age, not holding time; existing stock only.</li>
-</ul>
-<h3>The test (P016c), fixed before it was run</h3>
-<div class="tbl on"><table><thead><tr><th>Hypothesis (fixed before the run)</th><th>Exact quarter starts (this version)</th><th>First run (bin-start proxy)</th></tr></thead><tbody>
-<tr><td>H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by aging alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications</td><td>0.54 (0.39–0.96); 12/27; <b>unresolved</b>, not robust</td><td>0.74 (0.63–0.88); 24/27; supported</td></tr>
-<tr><td>H2: fixed-mix value velocity, 2023–25 ÷ 2016–17. "No material fall" if lower bound ≥ 0.75; "material fall" if upper bound &lt; 0.75; otherwise unresolved</td><td>0.82 (0.68–0.99); 27/27 (points only); <b>unresolved</b></td><td>0.85 (0.79–0.92); supported</td></tr>
-<tr><td>H3: (a) count residual 2023–25 ≥ 0.05; (b) residual of outputs &lt; 0.01 BTC exceeds the larger of the 0.01–1 BTC and 1+ BTC residuals by ≥ 0.05. Supported if both lower bounds ≥ 0.05; not supported if either upper bound &lt; 0.05; otherwise unresolved</td><td>(a) +0.13 (+0.05 to +0.21) pass; (b) +0.22 (+0.14 to +0.33) pass; <b>supported</b></td><td>(a) +0.14; (b) +0.29; supported</td></tr>
-</tbody></table></div>
-<h3>Value velocity by window (exact quarter starts)</h3>
-<div class="tbl on"><table><thead><tr><th>Window</th><th>Actual</th><th>Aging alone</th><th>Fixed 2013–16 age mix</th><th>Residual</th></tr></thead><tbody>
-<tr><td>2016–17</td><td>0.99</td><td>0.79</td><td>1.06</td><td>+0.19</td></tr>
-<tr><td>2020–22 (reported)</td><td>0.73</td><td>0.70</td><td>0.90</td><td>+0.03</td></tr>
-<tr><td>2023–25</td><td>0.63</td><td>0.60</td><td>0.87</td><td>+0.03</td></tr>
-<tr><td>2026 to December 11 (descriptive)</td><td>0.65</td><td>0.63</td><td>0.90</td><td>+0.02</td></tr>
-</tbody></table></div>
-<p>The 2026 row is corrected in version 2.1: the last quarter's spends run to block 979,718 (December 11), and its exposure now ends at December 11, 01:44 UTC, the time of the latest earlier block we could verify; block 979,718 came later that day, so the last quarter's rate may be up to about 1% too high. The frozen output, which ended exposure on December 6, gave 0.66, 0.63, 0.92 and +0.04; the test windows end in 2025 and are not affected. Window figures are averages of annualised quarterly rates, not one stock followed through a year. Under the first run's proxy the same windows read 1.85 and 1.06: the proxy roughly doubled the level by counting fast-cycling outputs created just after each quarter start.</p>
-<h3>Sensitivity: 27 specifications</h3>
-<p>Age bands {first quarter separate (primary: under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years); alternative (under 6 months, 6–12 months, 1–3, 3–5, 5–8, 8+ years); one under-one-year band (under 1, 1–2, 2–4, 4–8, 8+ years)} × minimum size {1,000 sats; 10,000 sats; all outputs} × base period {2013–16; 2012–15; 2014–17}. H1 share: 53%–60%, 47%–51%, 37%–43%. H2 ratio: 0.81–0.82, 0.78–0.79, 0.76–0.77. With 2015–17 as the early window, the H1 share is 72%: the early window also matters.</p>
-<h3>Definitions and rules</h3>
-<ul class="notes">
-<li><b>Output ("coin"):</b> a transaction output of 1,000 sats or more, from its creation to the transaction that spends it.</li>
-<li><b>Age:</b> measured at each quarter start from the start of the output's creation sub-bin (a 1,000-block bin, split at quarter starts), in years of 365.25 days.</li>
-<li><b>Reference parameters:</b> base hazards and mix pool stock and spends across the base quarters. A band holding under 0.5% of base stock borrows the next younger band's hazard (8+ years in the primary base). A band with no stock in a quarter gets a zero hazard in that quarter.</li>
-<li><b>Last quarter:</b> the frozen test scales it by the time of the last 1,000-block bin (December 6, 2026), although its spends run to December 11; the charts and the 2026 row above use December 11 (version 2.1). 2026 is descriptive.</li>
-<li><b>Size classes (H3):</b> under 0.01 BTC; 0.01 to under 1 BTC; 1 BTC or more, by the output's own value.</li>
-</ul>
-<h3>Correction history</h3>
-<ul class="notes">
-<li><b>Versions:</b> this page is version 2.3: version 2, built on the exact quarter-start data, with the corrections listed below (2.1), the literature added in 2.2 and the "What survives the alternatives" table added in 2.3. Version 1 was the preview built on the first run (bin-start proxy); it was never published, and its text and output are kept in the materials. The protocol, P016c, is one version, frozen on December 12, 2026, and unchanged: the correction changed the data, not the test.</li>
-<li>December 12, 2026: P016c frozen and run once on the bin-start proxy: H1, H2, H3 supported. Output kept unchanged (materials, data/v1-proxy).</li>
-<li>December 13, 2026: outside review study-16-v1-r1 (17 findings; finding 11: quarter-start membership). A pre-check dropping the straddling bin moved H1 to 0.52. The founder chose an exact rescan; every bin was split at each quarter start (validation identical to the original scan). The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Result: H1 and H2 unresolved, H3 supported. A labeled variant also deducting 2009 spends changed nothing material (H1 0.54, H2 0.81).</li>
-<li>December 13, 2026, version 2.1: an outside AI methods review and a separate red-team check of the corrected data, scan code and rerun both found that the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC (2,887 outputs) already spent and exceeds scheduled issuance. The frozen output is kept unchanged; a loader-corrected companion (data and output) is published beside it: H1 0.542, H2 0.815, H3(a) +0.128 (lower bound 0.0522), no verdict changed. The reviews also showed that H3 passes narrowly and depends on the bootstrap block length, that the snapshot check does not establish quarter membership, and that the last quarter's exposure ended three days before its spends. All are disclosed above; the 2026 descriptive figures and charts now end on December 11. Protocol, hypotheses, thresholds and test windows unchanged.</li>
-</ul>
 <h3>What this adds to earlier work</h3>
 <p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode's 2024 analysis</a> estimated how the chance of a coin being spent falls with its age. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/">Liu, Zhang and Zhao (2022)</a> built cohort tables of Bitcoin outputs and a velocity definition, and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained's "geology" of coin ages</a> tracked the stock's aging. <a href="https://arxiv.org/abs/2607.03124">Open Bitcoin Metrics</a> publishes spent value by age band. <b>Economics of on-chain activity.</b> <a href="https://www.nber.org/papers/w29396">Makarov and Schoar</a> (2021) linked Bitcoin's chain to exchanges and other intermediaries: about 90% of on-chain volume is not tied to economically meaningful transactions, about 75% of the real volume is linked to exchanges or similar intermediaries, and at the end of 2020 intermediaries held about 5.5 million BTC against about 8.5 million held by individuals. They did not decompose velocity by coin age. Their results support two cautions on this page: spending velocity is coin movement, not economic transfer, and coin age is not how long anyone held bitcoin, since much of the stock sits with intermediaries whose internal moves reset or preserve age for reasons unrelated to saving. Among the work we read, none applies reference-based age standardization to the long-run fall in velocity of eligible quarter-start outputs; the method is <a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa's (1955)</a>. What this study adds is that application, its sensitivity to age grouping and dating, and the separate count result.</p>
-<p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> measured how the chance of a coin being spent falls as it gets older. <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described how Bitcoin's coins have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.</p>
+<p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> measured how the chance of a coin being spent falls as it gets older. <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described how coins on Bitcoin have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.</p>
 </section>
 </details>
 
@@ -735,7 +761,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Reviews:</b> <a href="/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
 <div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). Small bitcoin coins move more; bitcoin overall moves less: an age-standardised analysis of spending by Bitcoin's existing coins, 2012 to 2026. Study, version 2.3. https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/</pre></div>
+<pre>The Economic Node (2026). Bitcoin: small coins move more, bitcoin overall moves less: an age-standardised analysis of spending by Bitcoin's existing coins, 2012 to 2026. Study, version 2.3. https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/</pre></div>
 </section>
 </details>
 </main>

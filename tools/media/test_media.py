@@ -74,6 +74,34 @@ class Script(unittest.TestCase):
         self.assertIn('Caveats.', [b['text'] for b in full])
         self.assertIn({'kind': 'heading', 'text': 'A sub-question'}, full)   # h3 still read as a heading in the podcast
 
+    HOOKED = TOP.replace('<h2>The finding in one sentence</h2>', '<p>When a plane has fewer seats, tickets cost more.</p><h2>The finding in one sentence</h2>') \
+        .replace('<li>Point two.</li>', "<li>What it doesn't show: who chose it.</li>")
+
+    def test_a_published_hook_gives_the_short_video_and_a_podcast_cold_open(self):
+        # video/audio audit Dec 20, 2026: comparison first, no spoken notice first, a 3-sentence video, a cold-open podcast
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, self.HOOKED)
+            json.dump({'hook': 'When a plane has fewer seats, tickets cost more.'}, open(os.path.join(root, 'studies', 's', 'study.json'), 'w'))
+            full, short = N.script(src), N.script(src, 'top')
+        self.assertEqual([b['text'] for b in short[:-1]], ['When a plane has fewer seats, tickets cost more.', 'The finding.',
+                                                           "What it doesn't show: who chose it."])
+        self.assertEqual([b['kind'] for b in short], ['para', 'para', 'para', 'outro'])
+        self.assertIn('AI-generated voice', short[-1]['text'])
+        self.assertEqual([b['text'] for b in full[:2]], ['When a plane has fewer seats, tickets cost more.', 'The finding.'])
+        self.assertEqual(full[2]['kind'], 'intro')
+
+    def test_a_hook_that_is_not_on_the_page_is_ignored(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, self.TOP)
+            json.dump({'hook': 'Not on the page.'}, open(os.path.join(root, 'studies', 's', 'study.json'), 'w'))
+            self.assertEqual(N.script(src)[0]['kind'], 'intro')
+            self.assertIn('AI-generated voice', N.script(src, 'top')[0]['text'])
+
+    def test_year_ranges_are_spoken_in_full_and_ear_trips_are_flagged(self):
+        self.assertEqual(N.speak('In 2014–19 and 2023–25.'), 'In 2014 to 2019 and 2023 to 2025.')
+        w = N.audio_warnings([{'kind': 'para', 'text': 'It was round beyond chance.'}])
+        self.assertTrue(any('beyond chance' in x for x in w))
+
     def test_video_falls_back_to_the_full_text_without_a_page_top(self):
         with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
             src = self.src(root, PAGE)

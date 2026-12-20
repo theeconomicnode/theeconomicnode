@@ -27,7 +27,7 @@ run records that day), so no backlog floods a new publication. Record: <state>/d
 Switches and secrets: SUBSTACK_ENABLED (variable, "true"), SUBSTACK_PUBLICATION_URL (variable, e.g.
 https://theeconomicnode.substack.com), SUBSTACK_COOKIE (secret: the browser's substack.sid cookie).
 """
-import argparse, datetime as dt, glob, json, os, re, sys
+import argparse, datetime as dt, glob, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -94,8 +94,8 @@ def body_for(it):
     except (OSError, ValueError) as e:
         print(f'No article for {slug} ({e}); posting the short version.')
     _, body = digest.compose([it], dt.date.fromisoformat(it['date']))
-    body = body.split('\n---\n\nEverything we publish')[0]     # the email footer is about the newsletter
-    body = body.replace("This week's new publication from The Economic Node. Each item links to the full page.\n\n", '')
+    body = body.split(f'\n---\n\n{digest.FOOTER_START}')[0]     # the email footer is about the newsletter
+    body = body.replace(f'{digest.ONE_LEAD}\n\n', '')
     body = body.replace(f'---\n\n## [{it["title"]}]({it["url"]})\n\n', '')    # Substack shows the title itself
     body = re.sub(r'\*(?:New|Updated) study, ', '*Published ', body)
     _, md = prepare('Subject: x\n\n' + body)
@@ -166,7 +166,7 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
             return it['id']
         # Studies published before the Substack started (rec "_start") go to the site only: Buttondown readers already
         # had them. A study published since then is also emailed to Substack subscribers.
-        res = publish(api, it['title'], md, it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
+        res = publish(api, it['title'], md, it.get('question') or "Understanding money through Bitcoin, one finding at a time.",
                       send=it['date'] >= rec.get('_start', '9999'))
         post = (res or {}).get('publish') or {}
         done[it['id']] = {'posted': today.isoformat(), 'format': FORMAT, 'id': ((res or {}).get('draft') or {}).get('id'),
@@ -233,11 +233,49 @@ def publish(api, title, md, subtitle, send):
     return {'draft': {'id': draft_id}, 'publish': retry(lambda: api.publish_draft(draft_id, send=send))}
 
 
+UNAVAILABLE_WAITS = (20, 60, 180)    # seconds between tries when Substack answers "publication is unavailable"
+
+
+def unavailable(err):
+    """python-substack raises this when the signed-in profile it fetched lists no publication matching ours."""
+    return 'publication is unavailable' in str(err)
+
+
+def diagnose(cookie):
+    """Tell "signed out" from "answered, but with no publication list" after the tries are used up (Dec 19, 2026: one run
+    failed this way after two good days, so the cause must be readable from the log, not guessed)."""
+    try:
+        import requests
+        r = requests.get('https://substack.com/api/v1/user/profile/self', headers={'Cookie': cookie}, timeout=30)
+    except Exception as e:      # noqa: BLE001
+        return f'could not reach Substack ({str(e)[:80]})'
+    if r.status_code in (401, 403):
+        return f'SIGNED OUT: Substack answered {r.status_code}; the substack.sid cookie needs replacing'
+    try:
+        prof = r.json()
+    except ValueError:
+        return f'Substack answered {r.status_code} with a page, not data (likely its bot check)'
+    if not isinstance(prof, dict) or not prof.get('id'):
+        return 'SIGNED OUT: the profile has no user in it; the substack.sid cookie needs replacing'
+    n = len(prof.get('publicationUsers') or [])
+    return f'signed in (user {prof["id"]}) but the profile lists {n} publications; Substack-side, trying again tomorrow'
+
+
 def connect(cookie, pub):
     import substack
     if '=' not in cookie:
         cookie = f'substack.sid={cookie}'
-    return retry(lambda: substack.Api(cookies_string=cookie, publication_url=pub))
+    for i, w in enumerate((0,) + UNAVAILABLE_WAITS):
+        if w:
+            print(f'Substack lists no matching publication; trying again in {w} s ({i}/{len(UNAVAILABLE_WAITS)}).')
+            time.sleep(w)
+        try:
+            return retry(lambda: substack.Api(cookies_string=cookie, publication_url=pub))
+        except Exception as e:      # noqa: BLE001
+            if not unavailable(e) or i == len(UNAVAILABLE_WAITS):
+                if unavailable(e):
+                    print(f'::error::Substack sign-in: {diagnose(cookie)}.')
+                raise
 
 
 def main(argv=None, api=None, today=None):
@@ -322,7 +360,7 @@ def main(argv=None, api=None, today=None):
         if a.dry_run:
             print(f'Would post to Substack: {title}\n\n{md}\n')
             continue
-        res = publish(api, title, md, "Understanding Bitcoin's economy, one finding at a time.", send=True)
+        res = publish(api, title, md, "Understanding money through Bitcoin, one finding at a time.", send=True)
         post = (res or {}).get('publish') or {}
         url = post.get('canonical_url') or post.get('slug') or str((res.get('draft') or {}).get('id'))
         rec[os.path.basename(f)[:10]] = {'posted': today.isoformat(), 'url': url}

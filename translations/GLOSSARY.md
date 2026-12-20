@@ -86,7 +86,7 @@ The same terms as the tables above, for the five languages added later. A term a
 | confirmed / narrower / null / inconclusive | doğrulandı / daha dar / sıfır sonuç (null) / sonuçsuz | đã xác nhận / hẹp hơn / kết quả rỗng (null) / chưa kết luận được | पुष्ट / अधिक सीमित / शून्य परिणाम (null) / अनिर्णायक | terkonfirmasi / lebih sempit / nihil (null) / tidak konklusif | bestätigt / enger / Nullergebnis / nicht eindeutig |
 | pre-specified check (on previously explored data) | önceden belirlenmiş kontrol (daha önce incelenmiş veriler üzerinde) | kiểm tra định trước (trên dữ liệu đã khám phá) | पूर्व-निर्धारित जाँच (पहले से खोजे गए डेटा पर) | pemeriksaan yang ditetapkan sebelumnya (pada data yang sudah dieksplorasi) | vorab festgelegte Prüfung (an bereits untersuchten Daten) |
 | held-out confirmation | ayrılmış verilerle doğrulama | xác nhận bằng dữ liệu giữ lại | अलग रखे गए डेटा से पुष्टि | konfirmasi dengan data yang disisihkan | Bestätigung mit zurückgehaltenen Daten |
-| held / did not hold (a prediction) | tuttu / tutmadı | đứng vững / không đứng vững | सही निकली / सही नहीं निकली | terbukti / tidak terbukti | hat sich bestätigt / hat sich nicht bestätigt |
+| held / did not hold (a prediction) | tuttu / tutmadı | đứng vững / không đứng vững | सही निकली / सही नहीं निकली | sesuai / tidak sesuai dengan dugaan | hat sich bestätigt / hat sich nicht bestätigt |
 | confirmation protocol | doğrulama protokolü | giao thức xác nhận | पुष्टि प्रोटोकॉल | protokol konfirmasi | Bestätigungsprotokoll |
 | frozen (protocol) | donduruldu | đóng băng | फ़्रीज़ किया गया | dibekukan | eingefroren |
 | amendment | değişiklik | sửa đổi | संशोधन | amandemen | Änderung |
@@ -114,3 +114,63 @@ Never translate "AI review" or "review" as peer review (hakem değerlendirmesi /
 - Numbers: Turkish, Vietnamese, Indonesian and German use a decimal comma and a thousands point (1.234.567; 3,2). Hindi writes numbers as in English, with international grouping (1,234,567, never 12,34,567) and Latin digits 0-9, never Devanagari digits; large counts as digits plus मिलियन/बिलियन, never लाख/करोड़. Four-digit years ungrouped (2026).
 - Dates: "9 Aralık 2026" / "ngày 9 tháng 12 năm 2026" / "9 दिसंबर 2026" / "9 Desember 2026" / "9. Dezember 2026".
 - Register: Turkish formal (siz, -dir where natural); Vietnamese neutral written style; Hindi plain standard Hindi (common English technical loanwords such as ब्लॉकचेन, वॉलेट are fine); Indonesian formal baku; German Sie-form, sachlich.
+
+## Core terms (Dec 20, 2026 translation audit; founder approved the whole list)
+
+One fixed word each, on every page of a language. Added because the audit found each of these missing and the study and its methods note choosing different words. **Coin** is one separate piece of bitcoin of any size, never a currency, a holder or a whole bitcoin: it takes a gloss at first use on every page, and a title, description or heading that says coin must also say bitcoin. **Spent** means moved, not necessarily paid to anyone: gloss it at first use on every page. Words for people (hold, hoard, save, deposit, change hands, expenditure, retail-size, ageing) are never used with coins or amounts as the subject.
+
+| English | Español | Português (Brasil) | 简体中文 | 日本語 | 한국어 |
+|---|---|---|---|---|---|
+| coin (first use: "a separate piece of bitcoin") | moneda (title: "monedas de bitcoin") | moeda (title: "moedas de bitcoin"; never bare "moedas pequenas") | 币 (counter 枚; small coin 小额币; number of coins 币的枚数) | コイン (small coins 少額のコイン) | 코인 (small coins 작은 코인) |
+| spent / a spend | gastar, gastada, "un gasto" never plural "gastos" | gastar, gasta; "gastos" only as a count | 花费 | 使われる / 使用 (never 支出, 消費) | 지출되다 (gloss: 옮겨졌다는 뜻) |
+| chain / on-chain / off-chain | la cadena / en la cadena / fuera de la cadena | a cadeia / na cadeia / fora da cadeia | 链 / 链上 / 链下 | チェーン / オンチェーン / オフチェーン | 체인 / 온체인 / 오프체인 |
+| change (output) | cambio (first use "cambio (vuelto)"; a bare "cambio" never also means alteration: use "variación") | troco | 找零 | おつり | 거스름돈 |
+| batching | pagos por lotes (never "agrupación") | lote | 批量 | バッチ | 일괄 |
+| holder / holding period | tenedor / periodo de tenencia | detentor / período de posse | 持有者 / 持有时间 | 保有者 / 保有期間 | 보유자 / 보유 기간 |
+| a coin "held" a share (coin is the subject) | contenían / tenían | detinham / tinham | 占 / 包含 (never 持有) | 占める | 차지하는 비중 |
+| bitcoin overall / amount of bitcoin | bitcoin en total / cantidad de bitcoin | bitcoin no total / quantidade de bitcoin | 比特币整体 / 比特币数额 | ビットコイン全体 / ビットコインの量 | 비트코인 전체 / 비트코인 양 |
+
+| English | Türkçe | Tiếng Việt | हिन्दी | Bahasa Indonesia | Deutsch |
+|---|---|---|---|---|---|
+| coin (first use: "a separate piece of bitcoin") | coin (always coin'ler, coin'lerin with an apostrophe) | coin (never for "bitcoin overall") | सिक्का (title and body alike, never कॉइन) | koin | der Coin, die Coins (masculine on every page) |
+| spent / a spend | harcanmak | chi tiêu (gloss: di chuyển, không nhất thiết trả cho ai) | खर्च होना (gloss in brackets: चेन पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान) | dibelanjakan (gloss: dipindahkan) | ausgeben / ausgegeben, das Ausgeben; never the noun Ausgabe(n) |
+| chain / on-chain / off-chain | zincir / zincir üzerinde / zincir dışı | chuỗi / trên chuỗi / ngoài chuỗi | चेन / ऑन-चेन / ऑफ-चेन | rantai (first use "rantai blok (blockchain)") / di rantai / di luar rantai | die Blockchain on every page / auf der Blockchain / außerhalb der Blockchain |
+| change (output) | para üstü | tiền thừa | चेंज | kembalian | Wechselgeld |
+| holder / holding period | elinde tutan / elde tutma süresi | người nắm giữ / thời gian nắm giữ | धारक / रखने की अवधि | pemegang / lama dipegang | Halter only for people; Haltedauer |
+| a coin "held" a share (coin is the subject) | bulunmak / barındırmak (never bare tutmak) | chiếm (never nắm giữ) | में शामिल था / का हिस्सा था | memuat / berisi (never memegang) | entfallen auf / enthalten (never halten) |
+| bitcoin overall / amount of bitcoin | bitcoin'in tamamı / bitcoin miktarı | bitcoin nói chung / lượng bitcoin | कुल बिटकॉइन / बिटकॉइन की मात्रा | bitcoin secara keseluruhan / jumlah bitcoin | Bitcoin insgesamt / Bitcoin-Betrag |
+
+## Hedges (Dec 20, 2026 translation audit)
+
+A hedge keeps exactly its English strength. "Would explain about half" is a calculation, not a fact and not a prediction: never a plain statement, never a future (-एँगे, -ecek), never "only". No proof word where the English has none (kanıt, terbukti, 证明, 立証, 입증, bewiesen). No added intensifier (rất, hanya, benar-benar, yalnızca, 도, 거의).
+
+| English | Español | Português (Brasil) | 简体中文 | 日本語 | 한국어 |
+|---|---|---|---|---|---|
+| would (explain, have produced) | condicional (explicarían) | condicional (teriam produzido) | 会 / 按估算会 (never 能) | ことになります / はずです (never bare できます) | -ㄹ 것입니다 / -겠습니다 (never bare -ㅂ니다) |
+| could / may | podría / puede | poderia / pode | 可能 | かもしれません | -ㄹ 수 있습니다 |
+| about | alrededor de / aproximadamente | cerca de | 约 | 約 | 약 / 대략 (never 거의) |
+| unresolved (result type) / not settled (prose) | sin resolver / no está zanjado | em aberto / não está estabelecido | 无定论 only as the result label; prose: 尚未弄清 / 还没有确定 | 未解決 / 確定していません | 미해결 / 확정되지 않았습니다 |
+| not firmly established | no está firmemente establecido | não está firmemente estabelecido | 尚未牢固确立 (never 证实 / 确认) | 確立されているとは言えません | 확고히 확립되지 않았습니다 |
+| we cannot tell / say | no podemos determinar | não sabemos dizer | 无法确定 (never 说不清) | 言えません | 우리는 알 수 없습니다 |
+| consistent with | compatible con | compatível com | 与……相符 | と整合的です | 와 부합합니다 |
+| narrowly | por poco | por pouco | 勉强 | ぎりぎり | 근소하게 |
+
+| English | Türkçe | Tiếng Việt | हिन्दी | Bahasa Indonesia | Deutsch |
+|---|---|---|---|---|---|
+| would (explain, have produced) | -ardı / -irdi with the condition stated (tek başına … açıklardı) | sẽ, with "nếu" stating the condition | conditional -ता / -ते (never -एगा / -एँगे) | akan … jika | Konjunktiv II (würden erklären) |
+| could / may | -ebilir | có thể | सकता है | bisa / bisa saja (can: dapat) | könnte |
+| about | yaklaşık | khoảng | लगभग | sekitar | etwa |
+| unresolved / not settled | netleşmedi / netleşmiş değil | chưa xác định | तय नहीं | belum terjawab / belum jelas | nicht geklärt |
+| not firmly established | sağlam biçimde ortaya konmuş değil (never kanıtlanmış) | không được xác lập vững chắc | पक्के तौर पर स्थापित नहीं | belum mapan | nicht fest etabliert |
+| we cannot tell / say | söyleyemeyiz | chúng tôi không thể nói | हम नहीं कह सकते | tidak dapat kami katakan | wir können nicht sagen |
+| consistent with | ile uyumlu | phù hợp với | के अनुरूप | sejalan dengan | vereinbar mit |
+| narrowly | kıl payı | vừa đủ | मुश्किल से | tipis | nur knapp |
+
+## Fixed sentences, names and typography (Dec 20, 2026 translation audit)
+
+- **A sat** is defined in words only as one hundred-millionth of a bitcoin, in the language's own words (es cienmillonésima parte, pt cem milionésimo, zh 一亿分之一, ja 一億分の一, ko 일억분의 일, tr yüz milyonda biri, vi một phần trăm triệu, hi सौ मिलियनवाँ हिस्सा, id seperseratus juta, de hundertmillionstel). `translation.audit_errors` fails any other value. Hindi never uses लाख/करोड़.
+- **Our own pages and sections.** A page of ours is named with its exact English title and the translation in square brackets: `Does anyone price in bitcoin? [translation]`. A section name quoted on one page (What it doesn't show, In 30 seconds, What this means for you, The strongest counterargument, What we can't tell, Methods and full results) is spelled exactly as the heading it points to, on every page; copy the heading from the page that holds it, never translate it again.
+- **Loanwords gloss at first use on every page**: sats, coin, coinbase, Lightning, chain. The study glosses them; the note on the same site must too.
+- **Quotes and spacing.** zh, ja and ko text uses curly or corner quotes, never straight ones. Year ranges are written as the English writes them (2023–25). zh and ja: one rule per page for the space between digits or Latin letters and CJK characters (the page's existing style), and one spelling per word (おつり).
+- **Register.** Spanish addresses the reader as usted in headings and buttons too. Formal registers stay as in the Numbers section; a plain-polite test is planned (founder, Dec 20, 2026: keep formal for now).
+
