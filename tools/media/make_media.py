@@ -160,7 +160,9 @@ def frames(src, marks, blocks, total, key_chart=False):
     if src.get('study_dir'):
         sj = json.load(open(os.path.join(ROOT, src['study_dir'], 'study.json'), encoding='utf-8'))
         charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption') and not c.get('page_only')]
-    title = next(t for _, k, t in marks if k == 'title')
+    title = next((t for _, k, t in marks if k == 'title'), src['title'])
+    # A narration that opens on its hook (no title read first, audit Dec 20, 2026) shows that sentence in large words.
+    lead = marks[0][2] if marks and marks[0][1] == 'para' and not any(k == 'title' for _, k, _ in marks) else ''
 
     def chart_card(img, caption='', small=''):
         # Founder, Dec 16, 2026: the chart filled a third of the frame. The study's chart (drawn for phones, near square)
@@ -189,7 +191,7 @@ def frames(src, marks, blocks, total, key_chart=False):
         out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
 <div style="position:absolute;left:100px;width:760px;top:140px;bottom:250px;display:flex;flex-direction:column;justify-content:center">
  <div style="font:600 28px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
- <div style="margin-top:26px;font:600 {64 if len(title) <= 60 else 54}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:26px;font:600 {64 if len(title) <= 60 else 54}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(lead or title)}</div>
  <div style="margin-top:36px;font:400 28px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
 </div>
 <div style="position:absolute;left:920px;right:100px;top:140px;bottom:250px;display:flex;align-items:center;justify-content:center">
@@ -198,7 +200,7 @@ def frames(src, marks, blocks, total, key_chart=False):
         out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
 <div style="position:absolute;left:120px;right:220px;top:300px">
  <div style="font:600 30px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
- <div style="margin-top:30px;font:600 84px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:30px;font:600 84px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(lead or title)}</div>
  <div style="margin-top:44px;font:400 32px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
 </div>'''))]
     for i, (t, _, text) in enumerate(heads, 1):
@@ -279,7 +281,7 @@ def make(src, upload=True, video=True):
     total = len(samples) / tts.RATE
     d = os.path.join(MEDIA, src['id']); os.makedirs(d, exist_ok=True)
     mp3 = os.path.join(d, 'audio.mp3')
-    title = blocks[1]['text']
+    title = next(b['text'] for b in blocks if b['kind'] == 'title')   # a cold open (hook, finding) can come before it
     encode_mp3(samples, title, mp3)
     shown = chunk_cues(cues)
     open(os.path.join(d, 'transcript.txt'), 'w', encoding='utf-8').write(N.script_text(blocks))
@@ -482,6 +484,7 @@ def check():
             bad.append(f'{ep["id"]}: its page is not a published study or methods note'); continue
         if N.state(src) == 'stale':
             warn.append(f'{ep["id"]}: the page text (or the video page-top cut) changed since this narration was made; run make_media.py make --missing')
+        for w in N.audio_warnings(N.script(src)): warn.append(f'{ep["id"]}: spoken form: {w}')   # audit Dec 20, 2026, rule 8 (WARN)
         tr = open(os.path.join(d, 'transcript.txt'), encoding='utf-8').read()
         if 'AI-generated voice' not in tr: bad.append(f'{ep["id"]}: transcript lacks the spoken AI-voice disclosure')
     for s in srcs.values():

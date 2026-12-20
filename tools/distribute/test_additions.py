@@ -586,3 +586,30 @@ class ReachScorecard(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HookShortTests(unittest.TestCase):
+    """Video/audio audit Dec 20, 2026 (rules 1 to 4): a study with a published hook gets comparison-first Shorts, 40 s at most,
+    one limit, and a limits Short of the hook, "But what don't we know?" and one limit. Studies without a hook are unchanged."""
+    SJ = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'finding_sentence': 'X did not rise.', 'finding_type': 'null',
+          'limitations': ['First limit.', 'Second limit.'], 'does_not_show': 'It cannot rule out small cases.',
+          'hook': 'If all the runners agreed to jog, the race would be easier.'}
+    PAGE = 'If all the runners agreed to jog, the race would be easier. X did not rise. It cannot rule out small cases.'
+
+    def test_hook_first_one_limit_short_outro_never_a_result_line(self):
+        import shorts
+        sc = shorts.scripts(dict(self.SJ), self.PAGE)
+        self.assertEqual([x for x, _ in sc['finding']['lines']],
+                         [self.SJ['hook'], 'X did not rise.', "What it doesn't show: It cannot rule out small cases."])
+        self.assertEqual([x for x, _ in sc['limits']['lines']],
+                         [self.SJ['hook'], "But what don't we know?", 'It cannot rule out small cases.'])
+        self.assertTrue(sc['finding']['opens_plain'] and sc['limits']['opens_plain'])
+        self.assertEqual(sc['finding']['outro'], shorts.OUTRO_HOOK)
+
+    def test_a_hook_not_on_the_page_changes_nothing(self):
+        import shorts
+        from unittest import mock
+        with mock.patch.object(shorts, 'plain_line', return_value=''):
+            sc = shorts.scripts(dict(self.SJ), 'X did not rise. It cannot rule out small cases.')
+        self.assertEqual(sc['finding']['lines'][0][0], 'Does X rise?')
+        self.assertEqual(sc['finding']['outro'], shorts.OUTRO)
