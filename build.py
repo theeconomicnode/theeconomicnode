@@ -3022,7 +3022,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = compact_top(new, s['slug'])
+                new = layer_contents(compact_top(new, s['slug']))
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3078,7 +3078,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3093,6 +3093,46 @@ def glossary_terms(doc, slug, most=8):
         if x.get('study') == slug: mine.append(x)
         elif any(n and re.search(r'(?<![\w-])' + re.escape(n) + r's?(?![\w-])', text) for n in names): used.append(x)
     return (mine + used)[:most]
+
+def layer_contents(doc):
+    """A short list of sections at the top of each deeper layer, and a link back to the article at its end (reading
+    audit, founder decision Dec 20, 2026: layer 2 is a closed block of 3,000 to 5,500 words in 10 to 14 sections with
+    no list of them). Built from the layer's own h3 headings; a heading with no id gets one from its words. English
+    page only, like the Contents line."""
+    if 'class="layer-toc"' in doc: return doc
+    for lid in ('evidence', 'materials'):
+        m = re.search(r'<details class="layer" id="%s">.*?</summary>' % lid, doc, re.S)
+        if not m: continue
+        depth, end = 1, -1                          # the layer's own closing tag, past any details inside it
+        for t in re.finditer(r'<details\b|</details>', doc[m.end():]):
+            depth += 1 if t.group(0) != '</details>' else -1
+            if depth == 0: end = m.end() + t.end(); break
+        if end < 0: continue
+        body, seen, items = doc[m.end():end], set(re.findall(r'\bid="([^"]+)"', doc)), []
+        def head(h):
+            attrs, text = h.group(1), h.group(2)
+            plain = html.unescape(re.sub(r'<span>.*?</span>|<[^>]+>', '', text)).strip()
+            i = re.search(r'\bid="([^"]+)"', attrs)
+            if i: hid = i.group(1)
+            else:
+                hid = base = lid[0] + '-' + re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')[:48]
+                n = 2
+                while hid in seen: hid, n = f'{base}-{n}', n + 1
+                seen.add(hid); attrs += f' id="{hid}"'
+            items.append((hid, plain))
+            return f'<h3{attrs}>{text}</h3>'
+        body = re.sub(r'<h3([^>]*)>(.*?)</h3>', head, body, flags=re.S)
+        if len(items) < 3: continue
+        toc = ('<!--en-only--><nav class="layer-toc" aria-label="Sections of this layer" data-audio="skip"><b>In this layer</b><ol>'
+               + ''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in items) + '</ol></nav><!--/en-only-->')
+        back = '<!--en-only--><p class="layer-back" data-audio="skip"><a href="#article">Back to the article</a></p><!--/en-only-->'
+        k = body.find('</h2>')                      # after the layer's own (visually hidden) heading
+        k = k + 5 if k >= 0 else 0
+        j = body.rfind('</details>')                # the layer's closing tag
+        if j < 0: continue
+        body = body[:k] + toc + body[k:j] + back + body[j:]
+        doc = doc[:m.end()] + body + doc[end:]
+    return doc
 
 def compact_top(doc, slug=None):
     """One slim line between "In 30 seconds" and the article (founder, Dec 14, 2026: the three-parts menu, the section
@@ -3113,7 +3153,11 @@ def compact_top(doc, slug=None):
            + (lambda g: ('<p class="deeper gloss">Words used here, in our <a href="/glossary/">glossary</a>: '
                          + ' · '.join(f'<a href="/glossary/#{html.escape(x["id"])}">{html.escape(x["term"])}</a>' for x in g) + '</p>') if g else '')(
                glossary_terms(doc, slug) if slug else [])
-           + '</details><span class="acts">' + ' · '.join(acts) + '</span></div>' + TOPBAR_CSS + '<!--/en-only-->\n')
+           + '</details><span class="acts">' + ' · '.join(acts) + '</span>'
+           # Reading audit, founder decision Dec 20, 2026: the two deeper layers were only reachable through the closed
+           # "Contents" or the end of the page, so a specialist could not tell they exist. One quiet line names them.
+           + ('<p class="spec">For specialists: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in deeper) + '</p>' if deeper else '')
+           + '</div>' + TOPBAR_CSS + '<!--/en-only-->\n')
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
 
