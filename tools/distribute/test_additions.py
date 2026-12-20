@@ -230,7 +230,7 @@ class DiscoveryTests(unittest.TestCase):
                                               'url': 'https://theeconomicnode.com/research/s/'})
         self.assertEqual(size, (1200, 675))
         self.assertIn('21.5% → 6.7%', doc)
-        self.assertIn('What this does not show: C.', alt)
+        self.assertIn("What it doesn't show: C.", alt)
 
     def test_card_never_cuts_text(self):
         """Chart design audit, Dec 20, 2026 (items 16, 17): a card shrinks text to a floor and then refuses; the phone
