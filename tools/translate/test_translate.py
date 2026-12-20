@@ -330,6 +330,32 @@ SITE = ('<html lang="en-GB"><head><title>Research register | The Economic Node</
         '<p><a href="/about/">About</a> <a href="/research/a/#q1">A question</a> <a href="/">Home</a> '
         '<a href="/about/" hreflang="en" lang="en">English</a></p></main></body></html>')
 
+class TestMinimalDiffReview(Base):
+    """Founder, Dec 20, 2026: changed sentences of a reviewed page go to the next batch alone; the rest keeps its review."""
+    def test_delta_is_recorded_and_the_page_stays_ready(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+        t['segments'][3]['tr'] += ' Nueva frase.'
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'unreviewed')
+        self.assertTrue(T.record_delta('/research/t/', 'es', [4, 4], 'test'))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es'))), ([4], 0))
+
+    def test_review_stamps_the_delta_and_adds_findings(self):
+        import review as R
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'minor'}]})
+        T.record_delta('/research/t/', 'es', [4], 'test')
+        body = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': [{'severity': 'major', 'segment': 4, 'problem': 'p', 'fix': 'f'}]})}}],
+                'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
+        new = R.write_delta_review('/research/t/', 'es', t, body, 1, [4])
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual([x['id'] for x in new], ['F2'])
+        self.assertEqual(T.delta_pending(r), ([], 1))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        self.assertEqual(r.get('round'), None)    # not a new round
+
 class TestSitePages(Base):
     def test_kept_blocks_are_not_segments(self):
         en = [s['en'] for s in T.extract(T.strip_keep(SITE))]

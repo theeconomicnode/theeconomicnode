@@ -166,7 +166,7 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
             return it['id']
         # Studies published before the Substack started (rec "_start") go to the site only: Buttondown readers already
         # had them. A study published since then is also emailed to Substack subscribers.
-        res = publish(api, it['title'], md, it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
+        res = publish(api, it['title'], md, it.get('question') or "Understanding money through Bitcoin, one finding at a time.",
                       send=it['date'] >= rec.get('_start', '9999'))
         post = (res or {}).get('publish') or {}
         done[it['id']] = {'posted': today.isoformat(), 'format': FORMAT, 'id': ((res or {}).get('draft') or {}).get('id'),
@@ -360,7 +360,7 @@ def main(argv=None, api=None, today=None):
         if a.dry_run:
             print(f'Would post to Substack: {title}\n\n{md}\n')
             continue
-        res = publish(api, title, md, "Understanding Bitcoin's economy, one finding at a time.", send=True)
+        res = publish(api, title, md, "Understanding money through Bitcoin, one finding at a time.", send=True)
         post = (res or {}).get('publish') or {}
         url = post.get('canonical_url') or post.get('slug') or str((res.get('draft') or {}).get('id'))
         rec[os.path.basename(f)[:10]] = {'posted': today.isoformat(), 'url': url}
