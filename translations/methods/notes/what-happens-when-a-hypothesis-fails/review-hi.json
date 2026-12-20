@@ -1,0 +1,53 @@
+{
+ "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "lang": "hi",
+ "translation_sha256": "050cbfcb51546dbcec3acf0276a7e813fb89950e116799471dbd85d676f43db1",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 42367,
+ "tokens_in": 8252,
+ "tokens_out": 2672,
+ "cost_usd": 0.0216,
+ "usage": {
+  "prompt_tokens": 8252,
+  "completion_tokens": 2672,
+  "total_tokens": 10924,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2330,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description drops the comparison that defines a narrower result and omits why the reporting practices matter. The coin-size example also needs to identify the test unambiguously as the study’s first frozen test.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“केवल सीमित रूप में सही” and “सीमित दावों” describe results and claims as limited, but omit the comparison with the original prediction. The description also leaves out “and why they matter.”",
+   "fix": "हमारे Bitcoin अध्ययन उन पूर्वानुमानों को कैसे संभालते हैं जो सही नहीं निकले या केवल अधिक सीमित रूप में सही निकले: तय निर्णय नियम, शून्य परिणामों (null) और अधिक सीमित दावों का प्रकाशन, और ये क्यों मायने रखते हैं।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“इसके पहले फ़्रीज़ किए गए परीक्षण” can mean a test frozen earlier, rather than the study’s first frozen test.",
+   "fix": "इस अध्ययन में जिस परीक्षण को सबसे पहले फ़्रीज़ किया गया था, उसमें bitcoin के लिए भी यही पूर्वानुमान था: छोटे आकार के कॉइन बड़े आकार के कॉइन की तुलना में अधिक बार खर्च होंगे।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: longer description would exceed the length limit; 'सीमित' is the glossary-consistent rendering of narrower; round 3.",
+  "F2": "rejected: 'पहले फ़्रीज़ किए गए परीक्षण' is a direct rendering of 'first frozen test' and is clear in context; round 3."
+ }
+}
