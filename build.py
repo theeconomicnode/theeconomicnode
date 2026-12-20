@@ -3239,7 +3239,7 @@ def build():
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
                               EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', ''))))
-    pages.append(({'title': 'Glossary', 'path': '/glossary/', 'nav': 'research',
+    pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
                    'description': 'What our Bitcoin measures and key words mean, in plain language, exactly how we count them, their limits and how to cite each one.'},
