@@ -6,12 +6,13 @@ shorts.py: two narrated vertical YouTube Shorts per published study, each one co
   python3 tools/media/shorts.py make studies/<slug> OUT_DIR     render OUT_DIR/short-<angle>.mp4 (+ .json) for both
 
 The two angles (founder decision, December 10, 2026):
-  finding   the research question, the short answer and the result type, over the study's key chart
+  finding   the study's plain line (studies.json `plain`) in large words, the finding sentence and what it doesn't show,
+            over the study's key chart (Dec 20, 2026; before a study has a plain line: question, short answer, result type)
   limits    "What this study does not establish": the study's own limitations, in its own words, and its strongest
             alternative explanation (study.json counterargument) when it fits
 
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
-short_answer, finding_type, limitations), or, for a study that sets [[shorts]] in distribution/media/<slug>.toml (study.json "shorts" in older packages), sentences that appear word for
+short_answer, finding_type, limitations, does_not_show), the study's plain line as shown on the Research page, or, for a study that sets [[shorts]] in distribution/media/<slug>.toml (study.json "shorts" in older packages), sentences that appear word for
 word in the published page (narration.py's extract). Nothing is summarised or reworded, so a Short can't claim more than
 the study. The voice is the podcast's (Phonon, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
 in the spoken closing line, in the description, and to YouTube (containsSyntheticMedia).
@@ -50,6 +51,15 @@ def load(study_dir):
     return sj, text
 
 
+def plain_line(slug):
+    """The study's plain one-line answer from the register (studies.json `plain`), or ''."""
+    try:
+        with open(os.path.join(ROOT, 'studies.json'), encoding='utf-8') as fh:
+            return next((s.get('plain') or '' for s in json.load(fh).get('studies', []) if s.get('slug') == slug), '').strip()
+    except OSError:
+        return ''
+
+
 def seconds(lines):
     return sum(len(l.split()) for l in lines + [OUTRO]) / WPS + 1.5 + 0.6 * len(lines)
 
@@ -76,9 +86,22 @@ def scripts(sj, page_text):
             ans = sj.get('finding_sentence') or sj['short_answer']
             if sj.get('finding_sentence') and page_text and ans not in page_text:
                 sys.exit(f'study.json finding_sentence is not word for word on the published page: "{ans[:70]}..."')
-            lines = [(sj['question'], f'study.json question: \'{sj["question"]}\''),
-                     (f'Short answer: {ans}', f'study.json {"finding_sentence" if sj.get("finding_sentence") else "short_answer"}: \'{ans}\''),
-                     (f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\'')]
+            # Founder, Dec 20, 2026 (social voice audit, PLAYBOOK 12b "Shorts"): the first three seconds decide. Simulated
+            # viewers left a Short that opened on the formal research question (4 of 36 still watching after second 3) and
+            # stayed when it opened on a plain sentence in large words (32 of 36). So: the study's plain line first (studies.json
+            # `plain`, shown on the Research page), then the finding sentence, then what it doesn't show.
+            fs = f'study.json {"finding_sentence" if sj.get("finding_sentence") else "short_answer"}: \'{ans}\''
+            plain, dns = plain_line(sj.get('slug')), (sj.get('does_not_show') or '').strip()
+            if plain:
+                lines = [(plain, f'studies.json plain: \'{plain}\''), (ans, fs)]
+            else:   # no plain line yet: the older opening
+                lines = [(sj['question'], f'study.json question: \'{sj["question"]}\''), (f'Short answer: {ans}', fs)]
+            if dns and (not page_text or dns in page_text):
+                lines.append((f"What it doesn't show: {dns}", f'study.json does_not_show (on the page): \'{dns}\''))
+            else:
+                lines.append((f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\''))
+            while len(lines) > 2 and seconds([x for x, _ in lines]) > TARGET_S:
+                lines.pop()   # never the plain line or the finding
         else:
             lims = sj.get('limitations') or []
             if not lims:
@@ -98,7 +121,8 @@ def scripts(sj, page_text):
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
         out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
-                      'estimate_s': round(est, 1)}
+                      'estimate_s': round(est, 1),
+                      'opens_plain': angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')}
     return out
 
 
@@ -121,10 +145,16 @@ def frame(sj, study_dir, sc, end=False):
         if os.path.isfile(img):
             chart = (f'<img src="file://{os.path.abspath(img)}" style="position:absolute;left:40px;top:640px;width:1000px;'
                      f'border:1px solid {LINE};border-radius:12px">')
+    # The big words are the first spoken line when the Short opens on the plain line (Dec 20, 2026), else the title.
+    first = sc['lines'][0][0] if sc.get('opens_plain') else ''
+    big = first or sj['title']
+    size = 58 if len(big) <= 90 else 50 if len(big) <= 140 else 44
+    head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
+                             f'{html.escape(sc["heading"])}</div>')
     return shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
-<div style="position:absolute;left:72px;right:72px;top:260px">
- <div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">{html.escape(sc["heading"])}</div>
- <div style="margin-top:22px;font:600 58px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(sj["title"])}</div>
+<div style="position:absolute;left:72px;right:72px;top:{240 if first else 260}px">
+ {head}
+ <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div>
 </div>{chart}''')
 
 

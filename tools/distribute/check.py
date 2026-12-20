@@ -120,6 +120,61 @@ def check_parts_standalone(post):
     return E, W
 
 
+# Social voice audit (founder approved all 13 rules, Dec 20, 2026; PLAYBOOK 7f rules 2, 4, 5 and 7, section 8). Twelve
+# simulated newcomers, 48 reads per form: a first line that was an everyday comparison stopped 37, a bare finding sentence
+# 4, a number first 11, "If you..." 13; a thread was read to its end by 4 of 48. Warnings only, for posts scheduled from
+# Dec 22, 2026. FIRST_POST_TRIPS are the phrases those readers left at, in a first part.
+VOICE_FROM = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc)
+FIRST_POST_TRIPS = ['than luck would give', 'beyond chance', 'beyond what chance', 'typical fee rate', 'less room than usual',
+                    'two-week periods', 'each reset', 'coins (separate pieces of bitcoin)', 'per unit of block space',
+                    'per bitcoin held', 'of the same age']
+_RANGE = re.compile(r'\b[\d,.]+\s*(?:sats?|BTC)\s*(?:to|–|-)\s*(?:under\s*)?[\d,.]+\s*(?:sats?|BTC)', re.I)
+_SENT = re.compile(r'(?<=[.!?])\s+')
+_WEAK_OPENER = re.compile(r'^\s*(?:if you\b|we (?:checked|tested)\b)', re.I)
+_LINK_ONLY_WORDS = 12
+
+
+def _first_sentence(text):
+    return _SENT.split(text.strip(), 1)[0] if text.strip() else ''
+
+
+def _substantive(parts):
+    """Parts that say something: a last part that is only the link line does not make a post a thread."""
+    return [p for p in parts if len(re.sub(r'https?://\S+', '', p.get('text', '')).split()) > _LINK_ONLY_WORDS
+            or 'http' not in p.get('text', '')]
+
+
+def warn_social_voice(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < VOICE_FROM or post.kind == 'video':
+        return []
+    W = []
+    for platform in post.platforms:
+        if platform == 'youtube':
+            continue
+        parts = post.parts(platform)
+        if not parts:
+            continue
+        text = parts[0].get('text', '')
+        first = _first_sentence(text)
+        if _numbers(first):
+            W.append(f'{platform}: the first sentence carries a number ("{first[:50]}"); open with an everyday comparison or '
+                     'an expectation and its turn, and bring the one number in sentence two or three (PLAYBOOK 7f rules 2 and 4)')
+        if _WEAK_OPENER.match(first):
+            W.append(f'{platform}: opens with "{" ".join(first.split()[:2])}"; "If you" and "We checked" first lines lost '
+                     'readers: keep "we looked" for sentence two or three (PLAYBOOK 7f rule 2)')
+        low = text.lower()
+        hits = [t for t in FIRST_POST_TRIPS if t in low] + (['a range of amounts'] if _RANGE.search(text) else [])
+        if hits:
+            W.append(f'{platform}: first part uses {", ".join(repr(h) for h in hits)}, where simulated readers left; say it in '
+                     'everyday words or keep it for the study page (PLAYBOOK 7f rule 2)')
+        if len(_substantive(parts)) > 1 and post.labels.get('slot') != 'launch':
+            W.append(f'{platform}: a thread outside a launch; one post is the default, with the finding and its limit in it '
+                     '(PLAYBOOK 7f rule 5)')
+    seen = set()
+    return [w for w in W if not (w.split(': ', 1)[1] in seen or seen.add(w.split(': ', 1)[1]))]
+
+
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
 GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
@@ -297,7 +352,7 @@ def main(argv):
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
         E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
-        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)

@@ -47,6 +47,21 @@ def problems(c):
     return E
 
 
+def mismatches(c):
+    """Warnings (social voice audit, Dec 20, 2026): a card repeats its post's own claim. Simulated readers noticed a card
+    whose big figure was not in the post under it and trusted neither. Every figure in the card's big line must be in the
+    post's first part."""
+    import tomllib
+    p = os.path.join(ROOT, 'distribution', 'queue', c['id'], 'post.toml')
+    if not os.path.isfile(p):
+        return []
+    parts = tomllib.load(open(p, 'rb')).get('parts') or [{}]
+    text = parts[0].get('text', '')
+    miss = [n for n in re.findall(r'\d[\d,.]*%?', c['number']) if n.rstrip('.,') not in text]
+    return [f'{c["id"]}: the card\'s big line has {", ".join(miss)}, which the post\'s first part does not say; a card repeats '
+            'the post\'s own claim (PLAYBOOK 7f rule 7)'] if miss else []
+
+
 def attach(post_path, name, alt, url):
     """Replace the post's chart image (or add one) with the card, in the base parts and the X variant."""
     s = open(post_path, encoding='utf-8').read()
@@ -91,6 +106,9 @@ def check():
         for f in (os.path.join(ROOT, 'static', 'social', c['name'] + '.png'),):
             if not os.path.isfile(f):
                 errs.append(f'{c["id"]}: {os.path.relpath(f, ROOT)} is missing; run postcards.py build')
+    for c in load():
+        for w in mismatches(c):
+            print('warn  ' + w)
     print('\n'.join(errs) or f'{len(load())} card(s) ok')
     return 1 if errs else 0
 

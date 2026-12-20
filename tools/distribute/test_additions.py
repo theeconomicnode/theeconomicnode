@@ -461,6 +461,18 @@ class ShortsScriptTests(unittest.TestCase):
         self.assertEqual([x for x, _ in sc['limits']['lines']], ['First limit.', 'Second limit.', 'The strongest alternative explanation: A rival.'])
         self.assertIn('Result: Null result.', [x for x, _ in sc['finding']['lines']])
 
+    def test_finding_short_opens_on_the_plain_line(self):
+        # Dec 20, 2026 (social voice audit): plain line first, finding, what it doesn't show; no formal question
+        import shorts
+        from unittest import mock
+        sj = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'finding_sentence': 'X did not rise.', 'finding_type': 'null',
+              'limitations': ['First limit.'], 'does_not_show': 'It cannot rule out small cases.'}
+        with mock.patch.object(shorts, 'plain_line', return_value='We found no sign that X rises.'):
+            sc = shorts.scripts(sj, 'X did not rise. It cannot rule out small cases.')['finding']
+        self.assertEqual([x for x, _ in sc['lines']], ['We found no sign that X rises.', 'X did not rise.',
+                                                       "What it doesn't show: It cannot rule out small cases."])
+        self.assertTrue(sc['opens_plain'])
+
     def test_custom_lines_must_be_on_page_and_short(self):
         import shorts
         sj = {'slug': 's', 'title': 'T', 'question': 'Q?', 'short_answer': 'A.', 'finding_type': 'null', 'limitations': ['L.'],
