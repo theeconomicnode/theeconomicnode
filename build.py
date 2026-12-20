@@ -77,7 +77,7 @@ def subs(text):
         how = 'Submission details will be posted here when the first study is published.'
     gc = S.get('goatcounter')
     stats = (f' We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and stores '
-             f'no personal data, to learn which pages and links bring readers. <a href="https://{gc}.goatcounter.com/">The counts are public</a>.') if gc else ''
+             f'no personal data, to learn which pages and links bring readers.') if gc else ''
     email = S['contact_email']
     contact = (f'<p class="email"><a href="mailto:{email}">{email}</a></p>' if email
                else '<div class="note">Our contact address will be listed here shortly.</div>')

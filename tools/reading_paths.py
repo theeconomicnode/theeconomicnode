@@ -199,7 +199,7 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
            'them would pay?</p>',
            '<p class="lede2">We look for answers in Bitcoin\'s public record, which keeps every transaction and every block, '
            'and we say what that record can\'t tell us. You don\'t need to know Bitcoin to follow along. Pick a question '
-           'below, or start with the study we suggest for newcomers.</p>']
+           'below.</p>']
     out.append(start_card(root, reg))
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
