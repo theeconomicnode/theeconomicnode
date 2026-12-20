@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you",
- "post_sha256": "91230f94ced775b97bcb712f8961823009e83d835488ff2bf75ff515187337e5",
+ "post_sha256": "e1bda249d119efc92818e7e3ed5b2f21ae380d74398959bb9899b41ccafeb4a6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
@@ -8,48 +8,56 @@
  "source_sha256": "f9a06ade2fc782c58c2e3cd08bb98669e928cf6559174389b9e96ab53faadad8",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0333,
+ "cost_usd": 0.0363,
  "usage": {
-  "prompt_tokens": 21882,
-  "completion_tokens": 2291,
-  "total_tokens": 24173,
+  "prompt_tokens": 21920,
+  "completion_tokens": 2875,
+  "total_tokens": 24795,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8301,
+   "cached_tokens": 8301,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1802,
+   "reasoning_tokens": 2312,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post needs revision before publication. It implies a finding about individual users that the study did not measure, and its claim table cites wording no longer on the published page.",
+ "verdict": "Publication is blocked by the unexplained fee-rate wording and a false quotation in the claim table. The X version also needs to name Bitcoin.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most” applies the result to individual users. The study measured fee rates within blocks, not what particular users paid; the cheap-end measure was not the lowest individual fee rate.",
-   "fix": "Replace the opening with: “In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions.”"
+   "rule": 8,
+   "where": "Bluesky part 1 and Nostr part 1",
+   "problem": "“Fee rates” is not explained in plain language. “Fee rates per unit of space” does not say what the fee rate measures.",
+   "fix": "Replace the second sentence with: “A fee rate is what a transaction offered per unit of block space, not a total fee. This is a past pattern, not a forecast of your next fee.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Fee rate” is used without explaining how it differs from a total fee.",
-   "fix": "Add: “A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.”"
+   "rule": 1,
+   "where": "Claim table",
+   "problem": "The table attributes “expect to pay more, especially if you usually pay the minimum” to the current page. That quotation is not on the supplied page; its changelog says the earlier “expect to pay more” wording overstated the association. The post itself correctly says the pattern is not a forecast.",
+   "fix": "Replace the attributed quotation with the current page’s wording: “That is a pattern, not a forecast of what your next transaction will cost.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Claim table",
-   "problem": "“Slow blocks, expect to pay more” turns a historical association into a forecast. The table attributes “expect to pay more” to the published page, but that wording was removed. “Cheap end about 79% higher” also omits the comparison with blocks coming 10% slower.",
-   "fix": "Use the current page wording: “For blocks coming 10% slower, fees at the cheap end were about 79% higher.” Add: “That is a pattern, not a forecast of what your next transaction will cost.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "X part 1",
+   "problem": "“Fee rates at the cheap end of the market” does not name Bitcoin, so a reader seeing the post alone cannot identify the subject.",
+   "fix": "Change the opening to “In 2016 to 2024, Bitcoin fee rates at the cheap end of the market”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“At the cheap end” leaves the measured part of the market imprecise. The study specifies the fee rate for the cheapest tenth of each block’s space.",
+   "fix": "Replace “fee rates at the cheap end” with “the fee rate paid for the cheapest tenth of each block’s space”."
   }
  ],
  "could_not_verify": [],

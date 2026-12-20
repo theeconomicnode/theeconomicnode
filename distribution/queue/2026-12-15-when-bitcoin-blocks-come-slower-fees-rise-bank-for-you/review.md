@@ -1,14 +1,16 @@
 # Outside review of 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-20, about $0.03.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-20, about $0.04.
 
-The post needs revision before publication. It implies a finding about individual users that the study did not measure, and its claim table cites wording no longer on the published page.
+Publication is blocked by the unexplained fee-rate wording and a false quotation in the claim table. The X version also needs to name Bitcoin.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr and X, part 1): “If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most” applies the result to individual users. The study measured fee rates within blocks, not what particular users paid; the cheap-end measure was not the lowest individual fee rate.  
-  Fix: Replace the opening with: “In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions.”
-- **F2** (critical, rule 8, Bluesky, Nostr and X, part 1): “Fee rate” is used without explaining how it differs from a total fee.  
-  Fix: Add: “A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.”
-- **F3** (critical, rule 1, Claim table): “Slow blocks, expect to pay more” turns a historical association into a forecast. The table attributes “expect to pay more” to the published page, but that wording was removed. “Cheap end about 79% higher” also omits the comparison with blocks coming 10% slower.  
-  Fix: Use the current page wording: “For blocks coming 10% slower, fees at the cheap end were about 79% higher.” Add: “That is a pattern, not a forecast of what your next transaction will cost.”
+- **F1** (critical, rule 8, Bluesky part 1 and Nostr part 1): “Fee rates” is not explained in plain language. “Fee rates per unit of space” does not say what the fee rate measures.  
+  Fix: Replace the second sentence with: “A fee rate is what a transaction offered per unit of block space, not a total fee. This is a past pattern, not a forecast of your next fee.”
+- **F2** (critical, rule 1, Claim table): The table attributes “expect to pay more, especially if you usually pay the minimum” to the current page. That quotation is not on the supplied page; its changelog says the earlier “expect to pay more” wording overstated the association. The post itself correctly says the pattern is not a forecast.  
+  Fix: Replace the attributed quotation with the current page’s wording: “That is a pattern, not a forecast of what your next transaction will cost.”
+- **F3** (major, rule 8, X part 1): “Fee rates at the cheap end of the market” does not name Bitcoin, so a reader seeing the post alone cannot identify the subject.  
+  Fix: Change the opening to “In 2016 to 2024, Bitcoin fee rates at the cheap end of the market”.
+- **F4** (major, rule 10, Bluesky, Nostr and X part 1): “At the cheap end” leaves the measured part of the market imprecise. The study specifies the fee rate for the cheapest tenth of each block’s space.  
+  Fix: Replace “fee rates at the cheap end” with “the fee rate paid for the cheapest tenth of each block’s space”.

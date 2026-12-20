@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-eras",
- "post_sha256": "55e2d0862550549d3350dc66d3494fa4e75ccd4cf1416be6ac6b9cd81c09ddb4",
+ "post_sha256": "e120bb50e8537a30e1e3c762ff003dea9c14485fe9257a110556a35f792cec9b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
@@ -8,56 +8,80 @@
  "source_sha256": "984ccee03ffd3257eee45b9eb8a68a8d14d56b17b4afd1e8f6a794a168196313",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0209,
+ "cost_usd": 0.0241,
  "usage": {
-  "prompt_tokens": 21980,
-  "completion_tokens": 3983,
-  "total_tokens": 25963,
+  "prompt_tokens": 22039,
+  "completion_tokens": 5245,
+  "total_tokens": 27284,
   "prompt_tokens_details": {
    "cached_tokens": 8301,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2907,
+   "reasoning_tokens": 3741,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the post presents a subgroup result without its population or the qualification needed to interpret the era comparison.",
+ "verdict": "Do not publish yet. The posts obscure that both figures are subgroup averages, and the descriptive result was not tested separately.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“In 2022–2026, the last block ... was dated about 131 seconds later” presents the figure as applying to that whole period. It comes from 69 periods in the tested half, and the era only roughly matches those years.",
-   "fix": "Say “In 69 tested periods from roughly 2022 to 2026” before giving the 131-second figure."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The last block was dated 131 seconds late” and “131 seconds later than expected” omit that 131 seconds is an average across the 69 periods. Bluesky and Nostr also leave the comparison implicit.",
+   "fix": "Say: “In 69 periods from roughly 2022 to 2026, the last block was dated on average 131 seconds later than expected.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“Earlier periods showed less” invites a reading of a recent change without the material qualification that the era figures were descriptive and not tested. The explored half gave −12 seconds for 2022–2026; the figures do not establish a recent change in miners’ behavior.",
-   "fix": "Add: “These figures were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners’ behavior.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The half explored first gave -12 seconds” presents the subgroup figure as the result for the whole explored half. The −12 seconds applies to its 69 periods in roughly 2022 to 2026; the overall explored-half figure was −48 seconds.",
+   "fix": "Say: “In the 69 periods from roughly 2022 to 2026 in the half explored first, the figure was −12 seconds.”"
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 8,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“Difficulty reset (the mining work resets about every two weeks)” does not explain what changes; it suggests that the work itself resets.",
-   "fix": "Replace the parenthetical with “Bitcoin makes mining easier or harder about every two weeks.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Descriptive only” is unexplained research language. Beside “69 tested periods,” it does not plainly say that this subgroup was not tested separately.",
+   "fix": "Say: “The figures describe the data, but the eras were not tested separately.”"
   },
   {
    "id": "F4",
    "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The posts give the 131-second shift without the study’s benchmark or the limit on interpreting it. The measure can rise without any clock change, and the subgroup figure does not establish a recent change in miners’ behavior.",
+   "fix": "Add: “Blocks normally come 600 seconds apart. A longer gap into the last block or a shorter gap out of it raises the measure without any clock change.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
    "rule": 8,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“131 seconds later than expected” gives no scale for a reader to judge the shift.",
-   "fix": "Add that blocks normally come about 600 seconds apart and that 600 seconds was the smallest average shift set in advance as meaningful."
+   "where": "X, part 1",
+   "problem": "“Blocks run 600 apart” leaves the unit unstated and does not explain why 600 matters.",
+   "fix": "Say: “Blocks normally come 600 seconds apart.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“No recent change is shown” does not say what might have changed. The study says the figures do not establish a recent change in miners’ behavior.",
+   "fix": "Say: “The figures do not show a recent change in miners’ behavior.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Every two weeks” is more exact than the source: the reset occurs every 2,016 blocks, roughly every two weeks.",
+   "fix": "Say “about every two weeks.”"
   }
  ],
  "could_not_verify": [],
