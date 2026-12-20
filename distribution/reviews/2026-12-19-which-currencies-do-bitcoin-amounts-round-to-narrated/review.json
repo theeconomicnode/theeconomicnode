@@ -1,61 +1,60 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "550d1cd5dd963a374a57df2b8f160a299c18db677fbd3dec0606a5735a3d8b68",
+ "post_sha256": "52d34917b8a135efa441219e8bc4342d451d6bf7fddd44f21bd13e1d1bd91e9b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "fee92c7915dfcee0111e2f7673e352ce45f1fa80ebd02926e8536d4b57572398",
+ "source_sha256": "6f6993c5f15d4af6949ef407a36d716099dde286a056bf9bfbaa507a1136e2aa",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.049,
+ "cost_usd": 0.0254,
  "usage": {
-  "prompt_tokens": 25721,
-  "completion_tokens": 4652,
-  "total_tokens": 30373,
+  "prompt_tokens": 26591,
+  "completion_tokens": 4840,
+  "total_tokens": 31431,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8301,
+   "cached_tokens": 8301,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4027,
+   "reasoning_tokens": 4315,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The description broadens a comparison of excess rounding into a claim about all round amounts across the full period and all sizes.",
+ "verdict": "Human review is needed on the interpretation of “mostly the dollar.” The description would also benefit from the study’s finding about the concentration in smaller amounts.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1, interpretation",
-   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” describes all round amounts, without the study’s comparison against chance or a size limit. It also covers 2020–22, when the euro estimate cannot be interpreted.",
-   "fix": "Replace it with: “Extra share of amounts on round figures, beyond chance, under $10,000, 2023 to November 2026: the dollar’s figure is about 13 times the euro’s.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "youtube part 1",
+   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” can be read as a claim about all round amounts. The source also uses this shorthand, but its reported comparison measures the extra share beyond chance. Flag the distinction for human approval.",
+   "fix": "Use the source’s measured comparison: “In 2023 to 2026 the dollar’s extra share was about 13 times the euro’s.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "YouTube part 1, chart description",
-   "problem": "The chart description calls the figures the “extra share of amounts on round figures” without saying, in that standalone description, that the comparison is against chance. It also gives the yuan’s 0.15% without explaining that it cannot be distinguished from chance.",
-   "fix": "Use the study’s caption: “Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro’s; the yuan’s is within the range of made-up exchange rates and the yen and pound show none.”"
+   "rule": 10,
+   "where": "youtube part 1",
+   "problem": "The description reports the finding for amounts under $10,000 but omits the study’s prominent finding that 97% of the extra round-dollar amounts were under $3,000.",
+   "fix": "Add: “97% of the extra round-dollar amounts were under $3,000.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1, euro finding",
-   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but the study reports that a stricter measure put the recent euro within chance on the exploratory sample and was not rerun on the untouched data. This sensitivity merits human review.",
-   "fix": "Consider adding: “A stricter version of the measure then put the recent euro within what chance would produce. The stricter version was not rerun there.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "youtube part 1",
+   "problem": "“Bitcoin transactions create amounts” and “We counted amounts” put the definition and method before the finding, without naming the wider economic question.",
+   "fix": "Lead with the finding, then add: “Which money people count in is one of the basic questions in economics.”"
   }
  ],
  "could_not_verify": [
-  "The supplied source does not verify the recording’s spoken wording, voice model, duration, chapter timings or subtitles.",
-  "The supplied text does not establish whether the chart as shown in the video retains its source line, units, date range and caption."
+  "Whether the narration reproduces the specified published sections word for word, uses the stated voice model, or matches the listed chapters and subtitles; no recording or transcript was supplied.",
+  "Whether the chart as displayed in the video retains its source line, labels and caption; the video itself was not supplied."
  ],
- "responses": {},
- "reused_from": "415add383756"
+ "responses": {}
 }
