@@ -96,3 +96,18 @@ What counts:
 - **Not a target:** the trust score. The simulated experts cluster (nearly all gave 3 of 5 and about twelve minutes), and an unnamed author and AI review set a ceiling that structure does not lift. Count concrete finds, not scores.
 
 A fix never changes a finding or a number. A change to a published article sentence is a new version with the founder's approval.
+
+## Coming back, signing up and who answers (December 20, 2026)
+
+Four more instructions, from the return, sign-up and trust audit (61 sessions, 357 reads; rules in `distribution/READING-ORDER.md`, "Coming back and signing up").
+
+- `brief_return.txt`: one article with a sign-up box at a set place (write the box as a part that starts with "▣"). {WHO} says who the readers are (for our pages: "None has ever owned, bought or studied bitcoin; each knows only that it is 'internet money whose price goes up and down'."), {NEXT} is the title of the link the same friend shares a week later.
+- `brief_three_articles.txt`: the tops of three articles from the site, as shared over three weeks, in one file.
+- `brief_trust.txt`: an article top, for newcomers: who do they think is behind it, and which phrase raised or lowered trust.
+- `brief_trust_expert.txt`: an excerpt (page top, the opening of the materials layer, what About says) for the five experts in one session with a top model. {EXPERTS} from `personas.py`.
+
+**What these can judge:** whether readers reach the box, whether they would tap next week's link, whether they recognise the site at the third article and by what, which phrase raised or lowered trust, and whether an expert finds who is responsible and how to complain.
+
+**What they cannot judge:** how many people sign up or come back. With an honest instruction ("most people never give an email address") sign-up was 0 to 1 of 12 and "come back by themselves" 0 of 12 on every version, and a warm personal-finance text with the same box scored the same. An instruction that starts the reader at the box gives 4 or 5 of 12 instead, which measures the instruction. So never report a simulated sign-up or return rate as a forecast, never choose a wording by it, and never set a target for it. Those are judged by real counts: the weekly subscriber row and the monthly report's "Return and sign-up" section.
+
+Always run the current page in the same batch as the new one: the same page scored differently between batches.
