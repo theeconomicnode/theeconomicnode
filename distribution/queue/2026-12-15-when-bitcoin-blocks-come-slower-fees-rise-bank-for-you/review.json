@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you",
+ "post_sha256": "91230f94ced775b97bcb712f8961823009e83d835488ff2bf75ff515187337e5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-20",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "f9a06ade2fc782c58c2e3cd08bb98669e928cf6559174389b9e96ab53faadad8",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0333,
+ "usage": {
+  "prompt_tokens": 21882,
+  "completion_tokens": 2291,
+  "total_tokens": 24173,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8301,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1802,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The post needs revision before publication. It implies a finding about individual users that the study did not measure, and its claim table cites wording no longer on the published page.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most” applies the result to individual users. The study measured fee rates within blocks, not what particular users paid; the cheap-end measure was not the lowest individual fee rate.",
+   "fix": "Replace the opening with: “In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Fee rate” is used without explaining how it differs from a total fee.",
+   "fix": "Add: “A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Claim table",
+   "problem": "“Slow blocks, expect to pay more” turns a historical association into a forecast. The table attributes “expect to pay more” to the published page, but that wording was removed. “Cheap end about 79% higher” also omits the comparison with blocks coming 10% slower.",
+   "fix": "Use the current page wording: “For blocks coming 10% slower, fees at the cheap end were about 79% higher.” Add: “That is a pattern, not a forecast of what your next transaction will cost.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-faint-euro",
+ "post_sha256": "a4c783a4ef963d968b72d56ed3504dcc1e22a464892d48e86ff322953bad7cd1",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-20",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0218,
+ "usage": {
+  "prompt_tokens": 25240,
+  "completion_tokens": 3688,
+  "total_tokens": 28928,
+  "prompt_tokens_details": {
+   "cached_tokens": 8301,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2786,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked: the post extends the finding beyond the currencies and amount range studied, and overstates non-detection as absence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“The euro is the only currency besides the dollar with a round-number pattern of its own” extends the result to all currencies. The study tested five, and detecting no pattern in the other three does not establish that none exists.",
+   "fix": "Say: “Among the five currencies tested, the euro showed a faint pattern; no yen, pound or yuan pattern was detected, though small ones can be missed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“About a thirteenth of the dollar's level” omits the under-$10,000 scope and does not say that the comparison concerns extra round amounts beyond chance, not all round amounts.",
+   "fix": "Say: “For Bitcoin amounts under $10,000 from 2023 to November 2026, the euro's extra share on round figures beyond chance was about a thirteenth of the dollar's.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "The post presents the euro pattern without noting that it was a descriptive side check. A stricter measure put the recent euro within the chance range in the exploratory sample and was not rerun on the confirmation data.",
+   "fix": "For human approval, describe the euro result as a faint pattern in a side check and note that the stricter version was not rerun on the confirmation data."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "The comparison omits that, for the euro, amounts round in dollars or bitcoin were set aside. The study says this can move the euro estimate up or down.",
+   "fix": "For human approval, add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin, which can move their figures up or down.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether currencies outside the five tested have their own round-number patterns in Bitcoin amounts."
+ ],
+ "responses": {}
+}
