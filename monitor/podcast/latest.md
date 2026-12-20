@@ -1,7 +1,5 @@
-# Podcast health, 2026-12-19
+# Podcast health, 2026-12-20
 
-**1 problem(s)**
+**All checks passed**
 
-- Apple Podcasts: episode "When bitcoin blocks came slower, fees were higher" is in the feed for over 3 days but not listed
-
-- 5 episode(s) in the feed; 5 merged.
+- 6 episode(s) in the feed; 6 merged.
