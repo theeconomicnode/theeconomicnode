@@ -26,6 +26,7 @@ import postqueue as q  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
 VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
+STANDARD = os.path.join(q.ROOT, 'distribution', 'WRITING-STANDARD.md')
 REVIEWED_KINDS = q.REVIEWED_KINDS
 OUT = [None]   # --out: write reviews to <dir>/<post id>/ (posts already on main), else into the post's folder
 
@@ -110,6 +111,9 @@ def system_prompt():
     s = open(BRIEF, encoding='utf-8').read()
     if os.path.isfile(VOICE):
         s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(VOICE, encoding='utf-8').read()
+    # Founder, Dec 19, 2026 (release-process audit item 2): the reviewer judges against the same standard the writers use.
+    if os.path.isfile(STANDARD):
+        s += '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(STANDARD, encoding='utf-8').read()
     return s
 
 

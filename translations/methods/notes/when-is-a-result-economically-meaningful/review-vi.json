@@ -1,0 +1,79 @@
+{
+ "page": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "lang": "vi",
+ "translation_sha256": "c881314bf08ea99901be512660e4126130578bb76eaefb216cd927d111862cc5",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36813,
+ "tokens_in": 8606,
+ "tokens_out": 4425,
+ "cost_usd": 0.0307,
+ "usage": {
+  "prompt_tokens": 8606,
+  "completion_tokens": 4425,
+  "total_tokens": 13031,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3722,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should preserve the upper bound on the reported reduction, distinguish a negative test result from an inability to detect an effect, and state the factor-of-2 comparison clearly.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“chỉ có ý nghĩa thống kê chưa đủ” substitutes the narrower notion of statistical significance for “a statistically real result.” The description also drops “our studies,” which identifies where the two specifications are made.",
+   "fix": "Vì sao một kết quả có thật về mặt thống kê vẫn chưa đủ: cách các nghiên cứu của chúng tôi ấn định hiệu ứng nhỏ nhất có ý nghĩa kinh tế và xác định khả năng phát hiện của phép kiểm định, cả hai đều trước khi xem dữ liệu."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“xác lập một cách đáng kể những gì chúng ta chưa hiểu” can read as establishing facts that are not yet understood. The English says that a result can make a substantive contribution by establishing what remains unknown.",
+   "fix": "Nó phải đóng góp thực chất vào việc nâng cao hiểu biết của chúng ta hoặc xác định những gì chúng ta vẫn chưa biết."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“hai giai đoạn … có khác nhau ít nhất hệ số 2” leaves the mathematical comparison unclear. The highest fitted ratio must be at least twice the lowest fitted ratio; 2 is not an absolute difference between the two ratios.",
+   "fix": "Phép kiểm định xem tỷ số ước tính của giai đoạn có tỷ số cao nhất có ít nhất gấp 2 lần tỷ số ước tính của giai đoạn có tỷ số thấp nhất hay không, dựa vào cận dưới của khoảng ước tính."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Mức giảm tối đa là 47,2%” can be read as saying that an exact maximum of 47.2% was established. “At most” states an upper bound without saying that the reduction reached it.",
+   "fix": "Mức giảm không quá 47,2%."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“nếu phép kiểm định không phát hiện được hiệu ứng ở mức có ý nghĩa kinh tế” can be read as saying that a test incapable of detecting a meaningful effect would nevertheless be informative. The English says a failure would be informative because the observed effects were well within the design’s detection capability.",
+   "fix": "nên nếu kết quả không đáp ứng tiêu chí của phép kiểm định thì điều đó cũng sẽ cung cấp thông tin hữu ích."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 24: The English does not specify the exact criterion meant by “a failure”; the correction does not supply one."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, title/description limit leaves no room for 'nghiên cứu của chúng tôi'; 'có ý nghĩa thống kê' is the standard vi term.",
+  "F2": "rejected: round 3, 'xác lập một cách đáng kể những gì chúng ta chưa hiểu' follows the English structure 'materially establish what we don't'; wording preference.",
+  "F3": "rejected: round 3, the factor-of-2 comparison is stated in the same sentence as the period ratios; numbers unchanged.",
+  "F4": "rejected: round 3, 'Mức giảm tối đa là 47,2%' translates 'at most 47.2%' (an upper bound) and the next sentence says it fell short of the 50% line; numbers correct.",
+  "F5": "rejected: round 3, the sentence says the test fails to find an effect and that this would be informative, preserving the English logic; wording preference."
+ }
+}

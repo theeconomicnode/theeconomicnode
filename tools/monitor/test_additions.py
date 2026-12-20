@@ -28,6 +28,21 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(gaps[0][0], 'lightning channel liquidity')
         self.assertIn('Questions no page answers', search.section(rows, self.pages(), 'sc-domain:x'))
 
+    def test_snippet_candidates(self):
+        rows = [('bitcoin fee burden by size', B + '/research/fees/', 1, 200, 3.0),     # 0.5% where about 10% is usual
+                ('are bitcoin fees regressive', B + '/research/fees/', 0, 100, 3.0),
+                ('cheap bitcoin fees', B + '/research/fees/', 0, 50, 3.0),
+                ('bitcoin pricing unit', B + '/research/price/', 30, 100, 3.0),          # 30%: fine
+                ('tiny page', B + '/methods/', 0, 5, 3.0)]                                # too few impressions
+        c = search.snippet_candidates(rows, self.pages())
+        self.assertEqual([x[0] for x in c], [B + '/research/fees/'])
+        self.assertIn('cheap', c[0][6])                                                   # a word searchers used and the page lacks
+        self.assertNotIn('fees', c[0][6])                                                 # words the page already has are not
+        text = search.section(rows, self.pages(), 'sc-domain:x')
+        self.assertIn('Reread the title and description', text)
+        self.assertIn('SEARCH-METADATA.md', text)
+        self.assertIsNone(search.typical_ctr(40.0))                                       # no benchmark past page two
+
     def test_numbers_and_indexing(self):
         rows = [('bitcoin fees', B + '/research/fees/', 3, 100, 9.0), ('bitcoin fees', B + '/methods/', 1, 100, 11.0)]
         t = search.top_searches(rows)
