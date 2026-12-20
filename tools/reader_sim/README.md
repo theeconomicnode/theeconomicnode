@@ -39,3 +39,13 @@ Never let a fix change a number, widen a claim or drop the "What it doesn't show
 ## Pages, posts and charts (December 20, 2026)
 
 The same twelve readers were run on the home page and thirteen other pages, on 27 unsent posts and on the twelve article charts, then on reordered or reworded versions. What held up is written as rules in `distribution/READING-ORDER.md` ("Charts", "Social posts", "Entrance and navigation pages"). For these, what counts is: on a page, how many readers tap something and whether they can say what the page is; on a post, how many stop scrolling and whether the say-back is right; on a chart, whether the say-back is right and where it came from (title, shapes or note).
+
+## Titles (December 20, 2026)
+
+A title is tested inside a list, because that is how it is met: on the Research page, in search results, in a feed. `brief_title.txt` shows six titles to six readers; {TITLES} is the list as `T1: …` to `T6: …`, and {FINDINGS} gives, per title, one sentence on what the article found, for the observer part only.
+
+1. Write five versions of the new study's title. Put each in its own list, beside the current titles of five published studies, in a shuffled order. Give each list to both reader groups (twelve readers).
+2. Read three things per version: how many of twelve would tap it, the word readers name as the one that put them off, and what they expect the article to say.
+3. A version counts as better only when it wins in more than one list: taps are relative, since a reader taps one or two titles of six, and the same title can move a lot beside different neighbours. The observer's "expect_ok" flag is noisy; read the expectations.
+
+What it showed on the six published studies, and the rules that follow, are in `distribution/READING-ORDER.md` ("Titles"). The test never overrides the evidence boundary: the title most readers tapped was a question about what people think, which the study cannot answer, and it was not used.
