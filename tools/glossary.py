@@ -113,6 +113,9 @@ def body(S, root, reg_studies):
     out = ['<div class="gl">', '<h1>Glossary</h1>',
            '<p class="lede">What the words in our studies mean, in plain language, and exactly how we count each measure. '
            'These are TEN\'s operational definitions: cite any entry by its link.</p>',
+           # Kept in English only: its text is the list of basic words, so each new word would restart every translation.
+           (lambda w: '<!--en-only--><p>New to Bitcoin? Start with the basic words: ' + ', '.join(w) + '.</p><!--/en-only-->' if w else '')(
+               [f'<a href="#{e(x["id"])}">{e(x["term"].split(" (")[0].lower())}</a>' for x in shown if x.get('topic') == 'words']),
            '<p class="muted small">A measure\'s wording never changes in place: a changed definition becomes a new, dated '
            'version in our <a href="/methods/measures/">measures registry</a>.</p>',
            '<div class="tools"><input type="search" id="gl-q" placeholder="Search terms, such as turnover or fee" '
