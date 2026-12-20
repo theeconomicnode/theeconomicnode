@@ -56,7 +56,15 @@ What it showed on the six published studies, and the rules that follow, are in `
 
 The stop-point test shows where readers leave and what they wrongly believe. The voice read asks how the writing sounds and whether a reader would come back: three words for the writer, what it sounds like (a curious person, a textbook, a company, a lawyer, a news site), the sentence that read as fine print, whether they would read another article or subscribe, and what they would recognise again. `brief_voice.txt` is for the twelve newcomers ({READERS} from `personas.py`), `brief_voice_pro.txt` for a fixed panel of six professional readers; the text file is the article top as far as most people read, about 600 words. Run both on every new study beside the stop-point test, one fresh session per brief.
 
-What counts: a sentence three or more readers mark as fine print is cut or moved if it is not a limit about this finding; "a textbook" from most newcomers means the opening starts with a general statement. It never blocks a preview. Simulated newcomers almost never subscribe after one article, so compare versions, not levels. The rules that follow are in `distribution/READING-ORDER.md` ("Voice").
+What counts: a sentence three or more readers mark as fine print is cut or moved if it is not a limit about this finding; "a textbook" from most newcomers means the opening starts with a general statement. Simulated newcomers almost never subscribe after one article, so compare versions, not levels. The rules that follow are in `distribution/READING-ORDER.md` ("Voice" and "House voice for the article").
+
+Pass marks (founder, December 20, 2026, after the writing audit). The newcomer voice read of a new or rewritten article passes when at least 10 of 12 say the finding back correctly, at least half hear "a curious person", at least half would read another article, and, in the stop-point test, no more readers leave with a wrong belief than on the version it replaces. An article that misses a mark is rewritten once and read again; if it still misses, the preview goes ahead with the result stated. Warmth, trust and "would subscribe" are reported and carry no mark.
+
+The yardstick. `yardstick.txt` is a fixed text that is not ours and not about Bitcoin: a warm personal-finance post, written for this purpose. Run it through `brief_voice.txt` in the same batch as the article. On the twelve readers it scored 3.8 of 5 for warmth, 12 of 12 "a curious person", 8 of 12 would read another and 3 of 12 would subscribe. That is the top of this scale, so nobody should promise 8 of 10 on warmth, return or sign-up for a study article. If a batch scores the yardstick far from those figures, the batch is off and is run again.
+
+Always rerun the current version in the same batch as the new one. The same text read in two batches differed by several readers on some measures.
+
+`python3 tools/reader_sim/voice_marks.py --voice <voice out files> --new <stop-point out files, new version> --old <stop-point out files, version it replaces>` prints the four marks; give every file of a version, so all twelve readers count. Without the stop-point files the fourth mark reads NOT CHECKED and the article has not passed.
 
 ## Expert panel (December 20, 2026)
 
