@@ -55,6 +55,8 @@ Cost: about $0.01 to $0.05 per language per round for a methods note at batch pr
 
 If the English page is corrected later, its translations go offline automatically and the next scheduled run redoes the changed sentences.
 
+**Translated study pages are not sent for a full new review (founder, December 20, 2026).** When the English of an already translated study page changes, Claude translates only the changed sentences, in the same pull request as the English edit, and the page's existing outside review is kept: move the review's hashes to the new text and record the move under `carried_over` in `review-<lang>.json`, with the date, the number of segments and the reason. The mechanical check still has to pass. Navigation and site pages that exist in other languages get the same edit in every language in that pull request.
+
 ## When a language finds readers (founder rule, Dec 11, 2026)
 
 - **Upgrade at about 1,000 visits a month.** When a language's pages reach roughly 1,000 visits a month (GoatCounter), its translations move to a stronger translation model and get a native-speaker review once a quarter, on top of the rule above.

@@ -73,7 +73,7 @@ support = "<section name>: '<the published sentence, quoted exactly>'"
 
 ## 6. Voice
 
-**Voice and writing guide: `distribution/VOICE.md`** (founder decision, December 17, 2026, replacing the one-page guide of December 10; worked examples in `distribution/VOICE-EXAMPLES.md`). Every page, email, post, script, description, dataset card, translation and profile follows it, and so does every generator and agent; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
+**Voice and writing guide: `distribution/VOICE.md`** (founder decision, December 17, 2026, replacing the one-page guide of December 10; worked examples in `distribution/VOICE-EXAMPLES.md`). Every page, email, post, script, description, dataset card, translation and profile follows it, and so does every generator and agent; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding money through Bitcoin, one finding at a time.* (`site.json` `promise`).
 
 Plain, precise, calm. Write like a careful researcher explaining a result to a smart friend.
 
