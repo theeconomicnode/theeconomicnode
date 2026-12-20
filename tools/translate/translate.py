@@ -39,6 +39,8 @@ def delta(a):
     for lang in a.lang:
         f = T.tfile(path, lang)
         if not os.path.isfile(f): continue
+        if a.close_fixed and not (a.segments or a.since):
+            print(f'{lang}: marked fixed: {T.close_fixed(path, lang) or "nothing (no minimal-diff review is pending)"}'); continue
         if a.segments: segs = [int(x) for x in a.segments.split(',')]
         elif a.since:
             r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
@@ -49,7 +51,9 @@ def delta(a):
         else: sys.exit('give --segments or --since')
         n = len(T.load(f)['segments']); bad = [x for x in segs if not 0 < x <= n]
         if bad: print(f'{lang}: segment number(s) {bad} outside 1..{n}; nothing recorded'); continue
-        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if T.record_delta(path, lang, segs, a.reason) else 'nothing to record (no review or no change)'))
+        ok = T.record_delta(path, lang, segs, a.reason)
+        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if ok else 'nothing to record (no review or no change)'))
+        if ok and a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -64,6 +68,7 @@ def main():
     dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
     dl.add_argument('--segments', help='1-based segment numbers, e.g. 4,5 (default: those that differ from the translation at --since)')
+    dl.add_argument('--close-fixed', action='store_true', help='mark the open critical/major findings fixed (their segments were edited); with no --segments/--since, only that')
     dl.add_argument('--since', metavar='REF', help='git ref holding the earlier translation file; changed segments are found by comparing it')
     fz = sub.add_parser('freeze'); fz.add_argument('--base', required=True); fz.add_argument('--repo', required=True)
     fz.add_argument('--branch', default=''); fz.add_argument('--override', action='store_true')

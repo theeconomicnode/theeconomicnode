@@ -169,7 +169,7 @@ def _step_html(x, seen=None):
 
 
 def topic_id(short_name):
-    """A topic's address from its short name ("What the chain shows" -> what-the-chain-shows), as build.py topic_id."""
+    """A topic's address from its short name ("Rules and incentives" -> rules-and-incentives), as build.py topic_id."""
     return re.sub(r'[^a-z0-9]+', '-', short_name.lower()).strip('-')
 
 

@@ -356,6 +356,27 @@ class TestMinimalDiffReview(Base):
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
         self.assertEqual(r.get('round'), None)    # not a new round
 
+class TestFixedFindingsClose(Base):
+    """Founder, Dec 20, 2026: a `fixed:` response closes a finding only after the minimal-diff review has come back."""
+    def test_fixed_counts_only_after_the_delta_review(self):
+        import review as R
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'major', 'problem': 'p'}]})
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), [])               # no pending delta: nothing is marked
+        T.record_delta('/research/t/', 'es', [4], 'test')
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), ['F1'])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')      # review of the edit still to come
+        body = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': []})}}], 'usage': {}}
+        R.write_delta_review('/research/t/', 'es', t, body, 1, [4])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+        # a finding of the delta review itself stays open until new edits are recorded and marked fixed
+        r = T.load(T.rfile('/research/t/', 'es')); r['findings'].append({'id': 'F2', 'severity': 'major', 'delta_review': '2026-12-20'})
+        with open(T.rfile('/research/t/', 'es'), 'w') as fh: json.dump(r, fh)
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), [])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        T.record_delta('/research/t/', 'es', [4], 'again')
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), ['F2'])
+
 class TestSitePages(Base):
     def test_kept_blocks_are_not_segments(self):
         en = [s['en'] for s in T.extract(T.strip_keep(SITE))]
