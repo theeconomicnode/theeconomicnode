@@ -153,8 +153,14 @@ class MethodNotes(unittest.TestCase):
         self.assertNotIn('what-happens-when-a-hypothesis-fails', out)
         self.assertLessEqual(out.count('/methods/notes/'), build.METHOD_NOTES_MOST)
 
+    def test_scripts_and_missing_study_json_do_not_decide(self):
+        page = PAGE.replace('<main>', '<head><script type="application/ld+json">{"d":"validates the payments, null"}</script></head><main>')
+        out = build.add_method_notes(page.replace('<p>x</p>', '<p>x</p><script>history.replaceState(null, "payments")</script>'), None)
+        self.assertIn('class="spec method-notes"', out)
+        self.assertNotIn('when-a-transaction-is-not-a-payment', out); self.assertNotIn('what-happens-when-a-hypothesis-fails', out)
+
     def test_every_rule_points_at_a_note_that_exists(self):
-        for slug, _, _ in build.METHOD_NOTES:
+        for slug, _, _, _ in build.METHOD_NOTES:
             self.assertTrue(os.path.isfile(os.path.join(build.ROOT, 'content', 'methods-notes', slug + '.html')), slug)
 
 

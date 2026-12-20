@@ -3169,26 +3169,29 @@ def add_glance(doc, entry, sj=None):
 
 # Which methods notes a study's "Methods and full results" layer links to (notes and email audit, founder approval
 # Dec 20, 2026: no study page linked to any note, and readers with background who reached one left with more trust).
-# (note slug, link text, rule). A rule is None (every study) or a regular expression tried on the study's result
-# labels (study.json finding_type and outcome) and its page text.
+# (note slug, link text, rule, where). A rule is None (every study) or a regular expression tried on the study's result
+# labels (study.json finding_type and outcome; where 'labels') or on the words of the page's <main> (where 'text').
 METHOD_NOTES = (
-    ('what-a-full-node-can-and-cannot-tell-us', "what Bitcoin's record can and can't show", None),
-    ('why-we-timestamp-protocols', 'why tests are fixed before the results', None),
-    ('what-happens-when-a-hypothesis-fails', 'what we do when a prediction fails', r'not supported|unresolved|\bnull\b|narrower|inconclusive|ruled out'),
-    ('when-is-a-result-economically-meaningful', 'how we judge whether an effect is big enough to matter', r'economically meaningful|large enough to matter|smallest effect'),
-    ('when-a-transaction-is-not-a-payment', 'why a transaction is not a payment', r'\bpayments?\b'),
+    ('what-a-full-node-can-and-cannot-tell-us', "what Bitcoin's record can and can't show", None, ''),
+    ('why-we-timestamp-protocols', 'why tests are fixed before the results', None, ''),
+    ('what-happens-when-a-hypothesis-fails', 'what we do when a prediction fails', r'not supported|unresolved|\bnull\b|narrower|inconclusive|ruled out', 'labels'),
+    ('when-is-a-result-economically-meaningful', 'how we judge whether an effect is big enough to matter', r'economically meaningful|large enough to matter|smallest effect', 'text'),
+    ('when-a-transaction-is-not-a-payment', 'why a transaction is not a payment', r'\bpayments?\b', 'text'),
 )
 METHOD_NOTES_MOST = 5
 
 def method_notes_block(sj, text=''):
     """"How to read this study's method": up to METHOD_NOTES_MOST links to the methods notes, chosen by rule. English-only,
     like the card above it, so it adds no translation segment; a note that is not in the build is left out."""
+    sj = sj or {}
     labels = f'{sj.get("finding_type") or ""} {sj.get("outcome") or ""}'
-    plain = re.sub(r'<[^>]+>', ' ', text)
-    always = [(n, t) for n, t, rule in METHOD_NOTES if rule is None]
+    # the study's own words only: <main>, without scripts, styles or structured data (the site's JSON-LD mentions payments)
+    main = re.search(r'<main\b.*?</main>', text, re.S)
+    plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', ' ', main.group(0) if main else text, flags=re.S))
+    always = [(n, t) for n, t, rule, _ in METHOD_NOTES if rule is None]
     # the result-label rules first, then the page-text rules, so a study with a failed prediction always gets that note
-    by_label = [(n, t) for n, t, rule in METHOD_NOTES if rule and re.search(rule, labels, re.I)]
-    by_text = [(n, t) for n, t, rule in METHOD_NOTES if rule and (n, t) not in by_label and re.search(rule, plain, re.I)]
+    by_label = [(n, t) for n, t, rule, where in METHOD_NOTES if rule and where == 'labels' and re.search(rule, labels, re.I)]
+    by_text = [(n, t) for n, t, rule, where in METHOD_NOTES if rule and where == 'text' and re.search(rule, plain, re.I)]
     picks = [(n, t) for n, t in (always + by_label + by_text)
              if os.path.isfile(os.path.join(ROOT, 'content', 'methods-notes', n + '.html'))][:METHOD_NOTES_MOST]
     if not picks: return ''
