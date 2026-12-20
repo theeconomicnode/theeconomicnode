@@ -1,10 +1,10 @@
 # Translation review: /ko/subscribe/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `14f99f40eab72c381382678d8eef6b62ec42eb75ce5a3b030bcd9d6b30dcc44f`; 5529 tokens in, 525 out; about $0.01.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `09d26e2ebd137f8ba70ab808e20f4fa419d5680e0b01f824b6f06238f964deb7`; 9382 tokens in, 791 out; about $0.01.
 
 ## Verdict
 
-Yes. The Korean text can be published as a labelled translation. No critical or major discrepancies with the English were found.
+Yes. The Korean translation is faithful enough to publish as a labelled translation.
 
 ## Findings
 

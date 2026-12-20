@@ -1,6 +1,6 @@
 # Freshness check: reassessment triggers for published studies
 
-Founder decision, December 10, 2026: a published chart or result never changes by itself. The data behind each published study is refreshed automatically every week, and the founder is alerted only when the new data materially changes a result. An updated chart or a new version is published only after review, through a pull request the founder merges.
+Founder decision, December 10, 2026: a published chart or result never changes by itself. The data behind each published study is refreshed automatically every week, and the founder is alerted only when the new data materially changes a result. An updated chart or a new version is published only after review, through a pull request that the founder approves (a new version changes published results, so it needs his "approve"; see AGENTS.md, Merge authority).
 
 ## What runs, and when
 
