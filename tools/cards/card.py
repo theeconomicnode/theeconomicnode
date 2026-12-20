@@ -347,6 +347,33 @@ def svg_card(svg, strip='', strip_h=0, width=1440, pad=24):
            f'<div id="card" style="width:{width}px;height:{h}px;overflow:hidden"><div class="c">{svg}</div>{strip}</div><script>{FIT_JS}</script></body></html>')
     return doc, (width, h)
 
+
+def sentence_card(spec):
+    """A card whose big line is one plain sentence (the post's own claim), with the source underneath (social voice rule S4,
+    founder Dec 20, 2026: a sentence card stopped 71% of readers, a bare big number 25%). 1200x675."""
+    for k in ('sentence', 'title', 'url'):
+        if not spec.get(k):
+            sys.exit(f'sentence card needs {k}')
+    for pat, why in FORBIDDEN:
+        if re.search(pat, spec['sentence'], re.I):
+            sys.exit(f'sentence: {why}')
+    w, h = 1200, 675
+    src = spec['title'] + (f', v{spec["version"]}' if spec.get('version') else '') + ' · ' + spec['url'].replace('https://', '')
+    n = len(spec['sentence'])
+    size = 72 if n <= 90 else 62 if n <= 130 else 54 if n <= 170 else 46
+    body = f'''
+<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:72px;right:72px;top:48px">
+  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])}</div>
+  <div style="margin-top:70px;font:650 {size}px/1.18 {SERIF};color:{INK};letter-spacing:-0.01em;text-wrap:balance">{html.escape(spec["sentence"])}</div>
+</div>
+<div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
+  <div style="flex:none">{wordmark(24)}</div>
+</div>'''
+    alt = (f'Card from The Economic Node: {spec["sentence"]} Source: {src}.')[:1000]
+    return shell(w, h, body), (w, h), alt
+
 # ---------- rendering ----------
 
 def find_chrome():
@@ -393,6 +420,8 @@ def main(a):
         doc, size, alt = site_card(); out = a[1]
     elif len(a) == 3 and a[0] == 'chart':
         doc, size, alt = chart_card(load(a[1])); out = a[2]
+    elif len(a) == 3 and a[0] == 'sentence':
+        doc, size, alt = sentence_card(json.load(open(a[1], encoding='utf-8'))); out = a[2]
     elif len(a) == 3 and a[0] == 'discovery':
         doc, size, alt = discovery_card(load(a[1])); out = a[2]
     else:
