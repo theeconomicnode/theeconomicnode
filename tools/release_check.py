@@ -122,6 +122,10 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      worded "Editor's approval to publish" and last; no "Data source and extraction" section in "Methods and full
      results"; clock times to the second, "fast-tracked" or "95% range" in page text, a protocol code in a heading; no line
      on multiple tests. It becomes FAIL for new studies by a separate founder decision.
+ 34. Article voice (founder, Dec 20, 2026, after the simulated voice read; distribution/READING-ORDER.md "Voice"): WARN
+     when the article carries a general disclaimer (any mention of "bitcoin as an investment", "financial advice" or
+     "investment advice").
+     The site footer carries it once; limits in the article are about this finding.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -388,7 +392,8 @@ def reading_order_errors(page):
             errs.append('the last "In 30 seconds" point is not "What it doesn\'t show"')
         if not re.search(r'<p>Below:', m.group(1)): errs.append('no "Below: …" line under the "In 30 seconds" points')
     for h in ('The surprising part', 'The strongest counterargument', "What we can't tell"):
-        if f'<h2>{h}</h2>' not in t: errs.append(f'no <h2>{h}</h2>')
+        # the fixed label may carry its point after a colon: <h2>The surprising part: the yen is missing</h2>
+        if not re.search(r'<h2>' + re.escape(h) + r'(?:: (?:(?!</h2>).)+)?</h2>', t, re.S): errs.append(f'no <h2>{h}</h2>')
     if not re.search(r'<h2>How we (measured|counted), in short</h2>', t): errs.append('no <h2>How we measured, in short</h2>')
     for anchor in ('how-we-measured', 'limits'):
         if f'id="{anchor}"' not in (page or '') and not (anchor == 'how-we-measured' and 'id="how-we-counted"' in (page or '')):
@@ -397,6 +402,16 @@ def reading_order_errors(page):
     n = len(re.sub(r'<[^>]+>', ' ', body).split())
     if n > ORDER_WORDS: errs.append(f'{n} words of article text before "Questions": aim for 900 to 1,200 (at most {ORDER_WORDS})')
     return errs
+
+STOCK_DISCLAIMER = re.compile(r'(?i)\b(?:bitcoin\s+as\s+an\s+investment|(?:financial|investment)\s+advice)\b')
+
+def stock_disclaimer_warnings(page):
+    """A general disclaimer inside the article (voice audit, founder approval Dec 20, 2026): "it isn't a view on bitcoin
+    as an investment" was the sentence simulated readers most often marked as fine print, on four of six studies. The
+    site footer carries it once; limits in the article are about this finding. WARN only."""
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', layer1_html(page)))
+    hits = sorted({' '.join(m.group(0).lower().split()) for m in STOCK_DISCLAIMER.finditer(text)})
+    return [f'general disclaimer in the article ("{h}"): the site footer carries it; keep only limits about this finding' for h in hits]
 
 ADDS_H3 = 'What this adds to earlier work'
 ADDS_SINCE = '2026-12-12'
@@ -954,6 +969,8 @@ def main(d):
     oe = reading_order_errors(page)
     out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
         'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
+    sd = stock_disclaimer_warnings(page)
+    out('WARN' if sd else 'PASS', 'article voice' + (': ' + '; '.join(sd) if sd else ': no general disclaimer in the article'))
     xw = expert_layer_warnings(meta, page)
     out('WARN' if xw else 'PASS', 'expert layers' + (': ' + '; '.join(xw[:12]) + (f' (+{len(xw) - 12} more)' if len(xw) > 12 else '') if xw else
         ': one version and one citation, the card, data and code first, no unfinished audit rows'))
