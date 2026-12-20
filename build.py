@@ -3780,7 +3780,7 @@ def build():
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
-            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file (about 50,000 characters, one read)',
+            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file (kept under 100,000 characters so one fetch reads every study)',
             f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
@@ -3962,7 +3962,7 @@ def discovery_warnings():
         sp = os.path.join(ROOT, 'studies', s['slug'])
         try: v = str(json.load(open(os.path.join(sp, 'study.json'), encoding='utf-8')).get('version') or '')
         except (OSError, ValueError): continue
-        m = re.search(r'class="kicker">.*?Version (\d+(?:\.\d+)*)', open(os.path.join(sp, 'index.html'), encoding='utf-8').read(), re.S) if os.path.isfile(os.path.join(sp, 'index.html')) else None
+        m = re.search(r'class="kicker">(?:(?!</p>).)*?Version (\d+(?:\.\d+)*)', open(os.path.join(sp, 'index.html'), encoding='utf-8').read(), re.S) if os.path.isfile(os.path.join(sp, 'index.html')) else None
         norm = lambda x: x if '.' in x else x + '.0'
         if m and v and norm(m.group(1)) != norm(v): w.append(f'study {s["slug"]}: page header says version {m.group(1)}, study.json says {v}')
     return w

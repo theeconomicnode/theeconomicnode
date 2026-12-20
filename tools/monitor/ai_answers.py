@@ -253,9 +253,10 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
                 except Exception as e:                   # one failed question never stops the report
                     rows.append(f'| {q["id"]} | error: {type(e).__name__} | | | | | | | |')
                     continue
-                t['asked'] += 1
-                t['cited'] += r['cited']; t['mentioned'] += r['mentioned']
                 g = r['grade'] or {}
+                if not q.get('given'):   # a given page names us by construction: it must not move the found-or-not measures
+                    t['asked'] += 1
+                    t['cited'] += r['cited']; t['mentioned'] += r['mentioned']
                 if q.get('given'):
                     t['given'] += 1; t['given_ok'] += accurate_citation(r)   # reported apart: found vs quoted correctly
                 elif q.get('study'):
@@ -268,7 +269,7 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
                                     f'{g.get("evidence_kept_apart")}, definitions {g.get("definitions")}; {g.get("note") or "no note"}')
                 if g.get('error'):
                     problems.append(f'- {name} ({mode}), {q["id"]}: grading failed ({g["error"]}); check by hand.')
-                for d in r['sources']:
+                for d in ([] if q.get('given') else r['sources']):
                     others[d] = others.get(d, 0) + 1
                 rows.append(f'| {q["id"]} | {_yn(r["cited"]) if mode == "search" else "n.a."} | {_yn(r["mentioned"])} | '
                             f'{_yn(r["right"]) if q.get("study") else "n.a."} | {g.get("accurate", "")} | {g.get("evidence_kept_apart", "")} | '
@@ -279,7 +280,7 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
             L += [f'### {name}: accurate citation in {t["accurate"]} of {t["study_qs"]} study questions; '
                   + (f'cited in {t["cited"]}, ' if mode == 'search' else '') + f'named in {t["mentioned"]} of {t["asked"]} answers; '
                   f'{t["invented"]} with invented or misattributed claims'
-                  + (f'; given the study page, limits kept in {t["given_ok"]} of {t["given"]} trap questions' if t['given'] else ''), '',
+                  + (f'; given the study page, answered accurately with nothing invented in {t["given_ok"]} of {t["given"]} trap questions' if t['given'] else ''), '',
                   '| Question | Cited | Named | Right study | Accurate | Evidence kept apart | TEN definitions | Other research | Invented |',
                   '|---|---|---|---|---|---|---|---|---|', *rows, '',
                   f'Sources cited most often across all questions: {top or "none"}.', '']

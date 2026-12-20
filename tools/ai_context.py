@@ -103,8 +103,8 @@ def context(site, facts, sj, doc, files):
          f'- Title: {facts["title"]}',
          f'- Publisher: {site["name"]}, an independent research project. Version {facts.get("version")}, published {facts.get("published")}'
          + (f', updated {facts["updated"]}' if facts.get('updated') and facts['updated'] != facts.get('published') else '') + '.']
-    ql = sj.get('quote_line') or {}
-    if ql.get('finding') and ql.get('limit'):
+    ql = sj.get('quote_line') if isinstance(sj.get('quote_line'), dict) else {}
+    if ql.get('finding') and ql.get('limit') and '## Rules for the assistant' in L:
         # One quotable pair, written with the study (study.json quote_line; discovery audit, Dec 20, 2026): the finding and
         # the limit that must travel with it, near the top so an assistant that quotes one line still keeps the limit.
         at = L.index('## Rules for the assistant')
