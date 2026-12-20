@@ -419,10 +419,10 @@ def territories_html():
         themes = [t for t in topic_themes(q) if any(theme_of(s['slug']) == t for s in studies)] or topic_themes(q)
         sub = ' · '.join(themes)
         if studies:
-            out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(q)}</h3><p>{e(sub)}</p>'
+            out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p>'
                        f'<p class="go">See the research <span aria-hidden="true">→</span></p></a>')
         else:
-            out.append(f'<div class="card quiet"><h3>{e(q)}</h3><p>{e(sub)}</p><p class="go muted">Research in preparation</p></div>')
+            out.append(f'<div class="card quiet"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p><p class="go muted">Research in preparation</p></div>')
     return '<div class="grid territories topics">' + ''.join(out) + '</div>'
 
 # One reader-facing topic vocabulary (UX audit, founder decision Dec 19, 2026: "use the existing reader-facing themes
@@ -434,6 +434,11 @@ def topic_questions():
 
 def topic_short(q):
     return ((S.get('research_themes') or {}).get('short') or {}).get(q, q)
+
+def topic_label(q):
+    """A big question as readers see it in headings and cards (site.json research_themes.label, founder Dec 20, 2026:
+    topic names read as questions). The recorded name stays the key in signed study.json files and in the registries."""
+    return ((S.get('research_themes') or {}).get('label') or {}).get(q, q)
 
 def topic_id(q):
     return re.sub(r'[^a-z0-9]+', '-', topic_short(q).lower()).strip('-')
@@ -926,7 +931,7 @@ def register_item(s):
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = f'<p class="rmeta">Related: {rels}</p>' if rels else ''
     # data-territory keeps older /research/?topic=<territory> links (shared before Dec 19, 2026) working
-    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(q)}" data-territory="{territory_id(s.get("territory") or "")}" '
+    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(topic_short(q))}" data-territory="{territory_id(s.get("territory") or "")}" '
             f'data-territory-name="{e(territory_name(s.get("territory")))}">{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
             f'<p class="rsum">{e(caption)}</p>{extra}</div></li>')
 
@@ -1934,7 +1939,7 @@ def open_questions_body():
         if not lis: continue
         q = topic_of(s['slug'])
         groups.append(f'<section class="oq-group" data-topic="{topic_id(q) if q else ""}"><h2><a href="/research/{s["slug"]}/">{e(s["title"])}</a></h2>'
-                      f'<p class="muted small">{e(q)} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
+                      f'<p class="muted small">{e(topic_label(q))} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
     counts = collections.Counter(st for *_, st, _ in items)
     tchips = ''.join(f'<button type="button" aria-pressed="false" data-k="{topic_id(t)}" title="{e(t)}">{e(topic_short(t))}</button>' for t in topics)
     schips = ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{e(v)} <b>{counts[k]}</b></button>' for k, v in OPENQ_STATUS.items() if counts[k])
@@ -2207,7 +2212,7 @@ def chart_pages():
             tid = topic_id(name)
             legacy = ' '.join(sorted({territory_id(s.get('territory') or '') for s in studies}))
             n = sum(1 for c in cards if topic_of(c[0]['slug']) == name)
-            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(name)} <span class="muted">({n})</span></a>')
+            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(topic_label(name))} <span class="muted">({n})</span></a>')
             blocks = []
             for st in studies:
                 mine = [c for c in cards if c[0]['slug'] == st['slug']]
@@ -2217,7 +2222,7 @@ def chart_pages():
                         f'<ul class="chart-grid">{"".join(card(*c) for c in rest)}</ul></details>') if rest else ''
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
-            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(name)}</h2>{"".join(blocks)}</section>')
+            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
         body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
                 'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
