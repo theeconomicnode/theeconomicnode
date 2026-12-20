@@ -39,6 +39,8 @@ def delta(a):
     for lang in a.lang:
         f = T.tfile(path, lang)
         if not os.path.isfile(f): continue
+        if a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
+        if a.close_fixed and not (a.segments or a.since): continue
         if a.segments: segs = [int(x) for x in a.segments.split(',')]
         elif a.since:
             r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
@@ -64,6 +66,7 @@ def main():
     dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
     dl.add_argument('--segments', help='1-based segment numbers, e.g. 4,5 (default: those that differ from the translation at --since)')
+    dl.add_argument('--close-fixed', action='store_true', help='mark the open critical/major findings fixed (their segments were edited); with no --segments/--since, only that')
     dl.add_argument('--since', metavar='REF', help='git ref holding the earlier translation file; changed segments are found by comparing it')
     fz = sub.add_parser('freeze'); fz.add_argument('--base', required=True); fz.add_argument('--repo', required=True)
     fz.add_argument('--branch', default=''); fz.add_argument('--override', action='store_true')
