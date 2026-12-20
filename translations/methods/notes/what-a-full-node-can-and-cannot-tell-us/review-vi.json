@@ -1,0 +1,79 @@
+{
+ "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "lang": "vi",
+ "translation_sha256": "73c232ec386361e9678892063e94236d2a1ef3e91d86870969432f3339c4074d",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36075,
+ "tokens_in": 8494,
+ "tokens_out": 3139,
+ "cost_usd": 0.0242,
+ "usage": {
+  "prompt_tokens": 8494,
+  "completion_tokens": 3139,
+  "total_tokens": 11633,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2517,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Restore the scope of the description, clarify the terminology for fee bids and the limits of on-chain data, and resolve the ambiguous reference to the machine in segment 35 before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Nút đầy đủ (full node)” omits that this is a Bitcoin node, and “cách chúng tôi gắn nhãn” omits that the labels are used specifically in the project's studies.",
+   "fix": "Nút đầy đủ (full node) của Bitcoin ghi lại chính xác những gì, những gì chỉ có thể suy ra, những gì nút không bao giờ quan sát được và cách các nghiên cứu của chúng tôi gắn nhãn từng loại bằng chứng."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Mức phí chào giá” can read as a fee charged for making a bid, rather than the transaction fee offered for confirmation.",
+   "fix": "Các hàng đợi trước đây và những mức phí giao dịch đã được đề xuất nhưng bị thay thế hoặc không bao giờ được xác nhận đều không có trong chuỗi khối."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Chuỗi không có giá” can be read as saying the chain itself has no price. The limitation is that the chain does not record price data.",
+   "fix": "Chuỗi khối không ghi thông tin về giá:"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Nhóm kích thước” suggests groups based on physical dimensions or transaction byte size. The English leaves the general size measure unspecified and then gives a dollar-amount class as its example.",
+   "fix": "Các bản dữ liệu chúng tôi phát hành chỉ gồm dữ liệu tổng hợp: số đếm và tổng theo ngày, theo nhóm quy mô hoặc theo dạng giao dịch."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Chiếc máy chạy quy trình đó” makes the machine specifically the one running data extraction. The English “the machine it runs on” could instead refer to the machine running the full node.",
+   "fix": "If “it” refers to the full node, use “và không bao giờ mô tả máy tính chạy nút đó.” If it refers to the extraction process, keep the current wording."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 35: The supplied English does not establish whether the final “it” refers to the full node or the data extraction process."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, title/description limit leaves no room for more; 'full node' is stated.",
+  "F2": "rejected: round 3, 'Mức phí chào giá' is the glossary term for fee bids and is explained at the first use.",
+  "F3": "rejected: round 3, 'Chuỗi không có giá' mirrors 'The chain has no prices' and the next clause clarifies it is about price data.",
+  "F4": "rejected: round 3, heading wording; the section lists what the note does not cover.",
+  "F5": "rejected: round 3, heading wording; the text under it does not change the facts."
+ }
+}
