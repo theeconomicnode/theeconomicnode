@@ -497,6 +497,19 @@ def carry_review(path, lang, old, new, carried, trs, unused):
     r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
 
+def close_fixed(path, lang, today=None):
+    """Mark the open critical/major findings as `fixed:` after Claude edited the text to answer them. A `fixed:` response
+    closes a finding only once the minimal-diff review of the edited segments has come back (status: delta_pending is
+    empty); new findings from that review stay open as usual (founder, Dec 20, 2026). Returns the ids marked."""
+    r = load(rfile(path, lang)); ids = []
+    if not r or not delta_pending(r)[0]: return ids   # nothing waits for a minimal-diff review, so nothing can be marked fixed
+    resp = r.setdefault('responses', {})
+    for f in r.get('findings', []):
+        if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f['id'], '')):
+            resp[f['id']] = 'fixed: text edited ' + (today or __import__('datetime').date.today().isoformat()) + '; the edited segments go to the next minimal-diff review'; ids.append(f['id'])
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    return ids
+
 def record_delta(path, lang, segments, reason, today=None):
     """Minimal-diff review (founder, Dec 20, 2026). Claude translated only the changed sentences of an already reviewed
     page: the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
@@ -598,8 +611,9 @@ def status(path, doc, lang):
     r = load(rfile(path, lang))
     if not r or r.get('translation_sha256') != tr_hash(t): return 'unreviewed', []
     resp = r.get('responses') or {}
+    judged = not delta_pending(r)[0]   # a `fixed:` response counts only once the minimal-diff review of the edited segments is back
     open_f = [f'{f["id"]} ({f["severity"]}): {f.get("problem", "")[:90]}' for f in r.get('findings', [])
-              if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation):\s*\S', resp.get(f['id'], ''))]
+              if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation' + ('|fixed' if judged else '') + r'):\s*\S', resp.get(f['id'], ''))]
     return ('blocked', open_f) if open_f else ('ready', [])
 
 # ---------- editorial stability (founder, Dec 19, 2026) ----------
