@@ -1,24 +1,21 @@
 # Translation review: /vi/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `fe98756e0e240a4fb3a05c564b6ecb7f7acf09bb03317fac5e07f23c3f9b856d`; 9946 tokens in, 3099 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `eb6b1e51aed92ede1c2f82040033776c2a7c05b81fec4ddcb32b8ee59093c3c1`; 13838 tokens in, 2339 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should distinguish output amounts from technical size, preserve full finding identifiers, and describe the rounding study without implying that someone rounded bitcoin.
+Only after the fixes below. The translation should clarify the terms of data use, avoid implying that the linked study measures roundness only in bitcoin, and make clear which numbers the script flags.
 
 ## Findings
 
-- **F1** (major, segment 17): “Một kích thước output khác” can be read as a different size in bytes rather than a different output amount, and it does not use the glossary term “đầu ra (output)”.  
-  Proposed fix: chẳng hạn một năm khác, các đầu ra (output) có số tiền ở một mức khác hoặc một cách đếm khác
-- **F2** (major, segment 23): “Mã số của phát hiện” can be read as asking for just the finding number rather than the full identifier, such as F1.  
-  Proposed fix: nêu mã định danh của phát hiện khi trình bày phát hiện đó
-- **F3** (major, segment 32): “Trích dẫn mã số phát hiện” repeats the ambiguity in segment 23 in the prompt the reader is meant to copy: it can elicit just the number rather than the full identifier.  
-  Proposed fix: trích dẫn mã định danh của các phát hiện
-- **F4** (major, segment 42): “Các output lớn” omits the glossary term and leaves it unclear whether the outputs are large in value or in technical size.  
-  Proposed fix: "Hãy giải thích phát hiện về các đầu ra (output) có số tiền lớn và hạn chế quan trọng nhất đối với phát hiện đó."
-- **F5** (major, segment 47): “Nghiên cứu về việc làm tròn bitcoin” suggests an act of rounding bitcoin amounts. The link refers to a study of whether observed amounts are round.  
-  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">Phát hiện 1 của nghiên cứu về các số tiền tròn trong dữ liệu Bitcoin</a>
+- **F1** (major, segment 16): “Để dùng tự do” can imply unrestricted use without making clear that the data can be used at no cost.  
+  Proposed fix: Mỗi nghiên cứu công bố dữ liệu và cho phép mọi người sử dụng dữ liệu đó miễn phí.
+- **F2** (major, segment 47): “Nghiên cứu về các số tiền bitcoin tròn” suggests that roundness was measured only for amounts expressed in bitcoin. The English link label does not specify the denomination used to assess roundness.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">Phát hiện 1 của nghiên cứu về việc số tiền trong các giao dịch Bitcoin có tròn hay không</a>
+- **F3** (major, segment 48): In “mọi con số trong một câu trả lời mà không xuất hiện ở đâu”, the relative clause can attach to “câu trả lời”. The script flags individual numbers absent from the context file, not every number in an answer that is absent from the file.  
+  Proposed fix: <b>Mỗi con số đều đã được công bố.</b> Đoạn mã Python ngắn này, chỉ dùng thư viện chuẩn, liệt kê mọi con số xuất hiện trong câu trả lời nhưng không có ở bất kỳ đâu trong tệp ngữ cảnh của nghiên cứu:
 
 ## Could not verify
 
-- The Python script and the sample answer referred to in segments 48–50 were not included, so the example output and the attribution of its two sentences could not be checked.
+- Whether “output size” in segment 17 and “large outputs” in segment 42 specifically refer to monetary value, as the Vietnamese assumes.
+- The Python script and example answer referenced in segments 48–50 were not included.

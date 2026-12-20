@@ -1,73 +1,87 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "tr",
- "translation_sha256": "3aaa6dfa37670e6590d13ca3ffb4a06b64c8f535f0f08705f39ce1c7f4ac38d0",
+ "translation_sha256": "b86f4c50a413d18affbd1857fd97ec952deec12e1509edfbe6e936578f4e3bea",
  "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39457,
- "tokens_in": 9969,
- "tokens_out": 3319,
- "cost_usd": 0.0266,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 57254,
+ "tokens_in": 13849,
+ "tokens_out": 4118,
+ "cost_usd": 0.0344,
  "usage": {
-  "prompt_tokens": 9969,
-  "completion_tokens": 3319,
-  "total_tokens": 13288,
+  "prompt_tokens": 13849,
+  "completion_tokens": 4118,
+  "total_tokens": 17967,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2734,
+   "reasoning_tokens": 3272,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that readers can make their own discoveries, that the examples concern everyday illustrations and output amounts, and that the assistant should flag questions the study does not answer.",
+ "verdict": "Only after the fixes below. The Turkish translation needs corrections where it changes what readers are asked to do, obscures the definition of a confirmatory finding, or makes a finding harder to identify.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“keşif arayın” drops “your own” and can read as an instruction to look up existing discoveries rather than make discoveries through your own exploration.",
-   "fix": "Replace “keşif arayın” with “kendi keşiflerinizi yapmaya çalışın”."
+   "segment": 5,
+   "problem": "“Baştan sona” adds a start-to-finish requirement, “sayfanın yanıtlamadığı” loses the reader-specific qualification in “didn't answer for you,” and “kendi örüntülerinizi” can mean patterns belonging to the reader rather than patterns the reader identifies in the data.",
+   "fix": "Çalışmalarımızdan herhangi birini ChatGPT, Claude veya kendi bilgisayarınızda çalışan bir yapay zekâ asistanıyla ele alabilirsiniz. Çalışmayı size uygun bir dille anlattırın, sayfada yanıtını bulamadığınız soruları sorun, verileri ayrıntılı biçimde inceleyin ve verilerde kendi başınıza örüntüler arayın."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Bulgudan gündelik bir örnek ver” asks for an example drawn from the finding rather than an example from everyday life that illustrates it.",
-   "fix": "\"Bulguyu gündelik hayattan bir örnekle açıkla.\""
+   "segment": 7,
+   "problem": "“Araştırmamızın nasıl kullanılacağı, ampirik bir bulgu değil” makes the non-finding qualification apply to how the research is used, rather than to the guide itself.",
+   "fix": "<b>Bu metin ampirik bir bulgu değil, araştırmamızı nasıl kullanacağınıza ilişkin bir rehberdir.</b>"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 17,
-   "problem": "“çıktı (output) boyutu” can be read as the output’s data size. In this economic context, “output size” refers to the amount of bitcoin in the output.",
-   "fix": "Replace “başka bir çıktı (output) boyutu” with “farklı bir çıktı tutarı”."
+   "segment": 11,
+   "problem": "“Bulgudan gündelik bir örnek ver” asks for an example drawn from the finding rather than an everyday example that illustrates it.",
+   "fix": "\"Bulguyu açıklayan gündelik hayattan bir örnek ver.\""
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 32,
-   "problem": "“çalışmanın neyi söylemediğini bana söyle” asks broadly what the study does not say. “Tell me when the study doesn't say” asks the assistant to flag that the study does not answer the question at hand.",
-   "fix": "Replace “çalışmanın neyi söylemediğini bana söyle” with “çalışma soruma yanıt vermiyorsa bunu söyle”."
+   "segment": 23,
+   "problem": "“Bulgunun kimliğini ver” does not clearly ask for the finding's reference identifier; readers may take it to mean identifying or describing the finding.",
+   "fix": "bir bulguyu aktarırken bulgunun kimlik kodunu belirt"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 55,
-   "problem": "“çalışma sayfasındaki ifade geçerlidir” implies there is a statement on the study page to resolve the discrepancy. The English says to defer to the study even when the assistant attributes something to it that it never states.",
-   "fix": "Bir asistan çalışmanın söylemediği bir şeyi bize atfederse çalışmayı esas alın."
+   "segment": 27,
+   "problem": "“Bir öngörüye karşı ve karar kurallarıyla sınanmış” obscures the relationship: the prediction is what the finding is tested against, and the decision rules govern the test.",
+   "fix": "<b>Doğrulayıcı</b>, bir öngörüye göre, karar kuralları uygulanarak sınanmış demektir; hem öngörü hem de karar kuralları doğrulama testi yapılmadan önce belirlenmiştir."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Bulgu kimliklerini alıntıla” does not make clear that the assistant must reproduce the findings' reference identifiers from the file.",
+   "fix": "bulguların kimlik kodlarını dosyada geçtiği biçimiyle belirt"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Bitcoin yuvarlama çalışması” can sound like a study about rounding bitcoin itself rather than a study of round amounts in Bitcoin data.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Bitcoin verilerindeki yuvarlak tutarları inceleyen çalışmanın 1 numaralı bulgusu</a>"
   }
  ],
  "could_not_verify": [
-  "The starter prompt introduced in segment 35 and the Python script and sample answer referred to in segments 48–50 were not included in the supplied segments."
+  "The script and example answer referenced in segments 48–50 were not supplied, so the displayed output could not be checked against them."
  ],
  "responses": {}
 }

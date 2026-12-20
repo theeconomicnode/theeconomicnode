@@ -1,24 +1,22 @@
 # Translation review: /de/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8c701fb2f204332140a6ca8ae4d5b57270a1cf3cd60de71fbdefeb8cb3368a4e`; 9623 tokens in, 4682 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `2cfc56692493b3bfcfc989cd0a014f402166bedce4d6ed71326d5950ef08639d`; 13509 tokens in, 3730 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description omits the option to tailor the explanation, and several instructions leave the reader unclear about what to try, what to investigate, where a link leads, or what the number check flags.
+Erst nach den unten genannten Korrekturen als gekennzeichnete Übersetzung veröffentlichen. Die Beschreibung macht aus dem Ziel, bei den Aussagen der Studie zu bleiben, eine Zusicherung. Weitere Formulierungen können missverständlich machen, was untersucht werden soll oder was die Studie gemessen hat.
 
 ## Findings
 
-- **F1** (major, segment 2): “Bitcoin-Studie mit einer KI erklären lassen” omits “your way,” the option to have the explanation tailored to the reader. “Daten erkunden” also leaves implicit that the data are from that study.  
-  Proposed fix: Lassen Sie sich eine Bitcoin-Studie von einer KI so erklären, wie es für Sie passt. Stellen Sie Fragen, erkunden Sie die Daten der Studie und suchen Sie nach eigenen Entdeckungen. Achten Sie dabei darauf, dass die Antworten mit der Studie übereinstimmen.
-- **F2** (major, segment 8): “Gehen Sie weiter” can read as an instruction to proceed to the next step rather than to explore the study in more depth. After “Senden Sie die angezeigte Nachricht,” “eine davon” also lacks a clear referent: it means one of the prompts that follow.  
-  Proposed fix: Replace “und gehen Sie weiter, wann immer Sie möchten” with “und steigen Sie tiefer ein, wann immer Sie möchten.” Replace “Senden Sie die angezeigte Nachricht und probieren Sie dann eine davon:” with “Senden Sie die angezeigte Nachricht und probieren Sie dann eine der folgenden Eingaben aus:”
-- **F3** (major, segment 17): “Etwas zu suchen, das die Studie nicht getestet hat, etwa ein anderes Jahr” reads as looking for another year or another way of counting, rather than using those alternatives to explore something the study did not test.  
-  Proposed fix: Bitten Sie den Assistenten, etwas zu untersuchen, das die Studie nicht geprüft hat, etwa Daten aus einem anderen Jahr, Outputs einer anderen Größe oder eine andere Zählweise.
-- **F4** (major, segment 25): “Ein Link darauf auf der Seite” can place the link itself on the study page. The context file contains the link, and its destination is the finding on the study page.  
-  Proposed fix: Replace “und ein Link darauf auf der Seite” with “sowie ein Link zur entsprechenden Stelle auf der Studienseite”.
-- **F5** (major, segment 48): In “jede Zahl einer Antwort auf, die nirgends in der Kontextdatei der Studie vorkommt,” the relative clause can modify “Antwort” rather than “Zahl.” The script checks whether each number appears in the file, not whether the answer does.  
-  Proposed fix: Replace “listet jede Zahl einer Antwort auf, die nirgends in der Kontextdatei der Studie vorkommt” with “listet aus einer Antwort alle Zahlen auf, die nirgends in der Kontextdatei der Studie vorkommen”.
+- **F1** (critical, segment 2): „Antworten bleiben studientreu“ stellt als gegeben dar, dass die KI der Studie treu bleibt. „Keeping answers true to the study“ beschreibt dagegen, worauf bei der Nutzung zu achten ist.  
+  Proposed fix: Lassen Sie sich eine Bitcoin-Studie von einer KI so erklären, wie es für Sie passt. Stellen Sie Fragen, erkunden Sie die Daten der Studie und suchen Sie selbst nach neuen Erkenntnissen. Achten Sie dabei darauf, dass sich die Antworten an das halten, was in der Studie steht.
+- **F2** (major, segment 17): „Etwas zu suchen, das die Studie nicht getestet hat, etwa ein anderes Jahr“ klingt, als solle der Assistent ein Jahr oder eine Zählweise erst finden. Gemeint ist, etwas zu untersuchen, das die Studie nicht geprüft hat.  
+  Proposed fix: Bitten Sie ihn, etwas zu untersuchen, das die Studie nicht geprüft hat, etwa ein anderes Jahr, eine andere Output-Größe oder eine andere Zählweise.
+- **F3** (major, segment 41): „Dollar-Rundung“ klingt nach einem Rechenschritt, bei dem Dollarbeträge gerundet wurden. Die Frage bezieht sich auf den Befund dazu, ob beobachtete Beträge in Dollar rund waren.  
+  Proposed fix: „Warum zeigt der Befund zu runden Beträgen in Dollar nicht, dass Preise in Dollar festgelegt werden?“
+- **F4** (major, segment 47): „Studie zur Bitcoin-Rundung“ klingt nach einer Studie über das rechnerische Runden von Bitcoin-Beträgen statt über beobachtete runde Beträge bei Bitcoin.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">Befund 1 der Studie zu runden Beträgen bei Bitcoin</a>
 
 ## Could not verify
 
-- The Python script and the example answer referred to in segments 48–50 are not included, so their preservation could not be checked.
+- Die in Segment 49 angekündigte Beispielantwort, auf deren zwei Sätze sich Segment 50 bezieht, ist in den vorgelegten Segmenten nicht enthalten.
