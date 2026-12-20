@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
- "post_sha256": "38be71e5afd573c4eae9ace95f14878d100dfa81b1e964b9a326e5541fa6ab3a",
+ "post_sha256": "18e78757a1e1eb2b38cdf699a683f667ca2aadc6f4998f710d77944f298bcf19",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
@@ -8,68 +8,84 @@
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0288,
+ "cost_usd": 0.031,
  "usage": {
-  "prompt_tokens": 26727,
-  "completion_tokens": 6193,
-  "total_tokens": 32920,
+  "prompt_tokens": 26752,
+  "completion_tokens": 7060,
+  "total_tokens": 33812,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4904,
+   "reasoning_tokens": 5429,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication pending a plain-language explanation of the statistical finding in the standalone social posts. Correct the claim-table citations before approval.",
+ "verdict": "Blocks publication. The Bluesky and X openings answer an unseen question, and the versions need the study’s population and rounding qualifications.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
    "where": "Bluesky part 1; X part 1",
-   "problem": "“Beyond chance” is unexplained statistical language in each standalone post. A reader cannot tell what the 2.7% adds to the number expected by chance.",
-   "fix": "Explain the estimate in plain language, using the source’s wording: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there.”"
+   "problem": "“The dollar, by far:” answers a question the reader has not seen; neither part names the currencies being compared.",
+   "fix": "Lead with the finding and name the comparison: “The euro shows a faint pattern in 2023 to 2026. No yen, pound or yuan pattern was detected, though small ones can be missed.”"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky part 1; X part 1; YouTube description",
-   "problem": "“Bitcoin transaction amounts” could be read as transaction totals rather than separate amounts created by transactions, which include change.",
-   "fix": "Clarify that “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”"
+   "where": "Bluesky part 1; X part 1; YouTube part 1",
+   "problem": "“2.7% of Bitcoin amounts under $10,000” presents the figure without the study’s lower population limit: it counted amounts of at least 1,000 sats, excluding data outputs. Bluesky and X also do not identify the amounts as recorded on Bitcoin’s network.",
+   "fix": "Specify amounts recorded on Bitcoin’s network, created by transactions, of at least 1,000 sats, excluding data outputs."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky part 2",
-   "problem": "“The full study, with its data, methods and limitations” names neither the subject nor a finding, so the thread part does not stand alone.",
-   "fix": "Name the subject and finding before the link, for example: “The dollar, by far: from 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance would give.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1; X part 1",
+   "problem": "“landed on round dollar figures, like $50 or $100” presents the result as exact roundness. The study counted amounts within 1% of a round number.",
+   "fix": "Say “landed within 1% of a round number such as 20, 50, 100 or 250.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 10,
-   "where": "YouTube description and video’s five-currency comparison",
-   "problem": "The comparison does not explain that amounts round in dollars or bitcoin were set aside for the other currencies; the source says that can move their estimates either way.",
-   "fix": "Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”"
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“landed on round dollar figures” is imprecise about the finding. The later explanation mentions 1%, but does not directly say that the reported extra share counts amounts within 1%.",
+   "fix": "Say “landed within 1% of a round number such as 20, 50, 100 or 250.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 10,
-   "where": "Claim table",
-   "problem": "The table attributes “From 2020 to November 2026, about 2.7%...” to study.json’s “finding_sentence,” but that field has different wording. It also attributes three “In 30 seconds” statements to study.json chart captions, which likewise have different wording.",
-   "fix": "Cite the actual study.json finding sentence and chart captions, or identify the page’s “In 30 seconds” section as the source for those statements."
+   "rule": 2,
+   "where": "Bluesky part 1",
+   "problem": "“show how many chance alone would put there” presents the chance count as known rather than estimated. The estimate assumes amounts are spread smoothly at that scale.",
+   "fix": "Say the amounts estimate how many chance alone would put there, and that the method assumes amounts are spread smoothly at that scale."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 2",
+   "problem": "“The full study, with its data, methods and limitations” names neither the subject nor a finding. The thread part does not stand alone.",
+   "fix": "Add a finding before the link, such as: “The euro shows a faint pattern in 2023 to 2026. No yen, pound or yuan pattern was detected, though small ones can be missed.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video alt",
+   "problem": "The chart descriptions do not name Bitcoin as their subject. In “Four currencies against 16 made-up-rate placebos,” the figures are not identified as the extra share of amounts on round figures beyond chance.",
+   "fix": "Name Bitcoin and describe the third chart as the extra share of amounts on round figures beyond chance, for each currency against its 16 made-up exchange rates."
   }
  ],
  "could_not_verify": [
-  "The supplied material does not include the video itself, so the narration, chart source lines, labels, units and displayed captions cannot be checked."
+  "Without the video, the spoken and on-screen text, chart source lines, labels, units, captions and visual presentation cannot be checked."
  ],
  "responses": {}
 }

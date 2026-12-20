@@ -2,17 +2,21 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-20, about $0.03 (one call shared by 2 posts on the same source).
 
-Block publication pending a plain-language explanation of the statistical finding in the standalone social posts. Correct the claim-table citations before approval.
+Blocks publication. The Bluesky and X openings answer an unseen question, and the versions need the study’s population and rounding qualifications.
 
 ## Findings
 
-- **F1** (critical, rule 8, Bluesky part 1; X part 1): “Beyond chance” is unexplained statistical language in each standalone post. A reader cannot tell what the 2.7% adds to the number expected by chance.  
-  Fix: Explain the estimate in plain language, using the source’s wording: “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there.”
-- **F2** (major, rule 2, Bluesky part 1; X part 1; YouTube description): “Bitcoin transaction amounts” could be read as transaction totals rather than separate amounts created by transactions, which include change.  
-  Fix: Clarify that “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”
-- **F3** (major, rule 8, Bluesky part 2): “The full study, with its data, methods and limitations” names neither the subject nor a finding, so the thread part does not stand alone.  
-  Fix: Name the subject and finding before the link, for example: “The dollar, by far: from 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance would give.”
-- **F4** (major, rule 10, YouTube description and video’s five-currency comparison): The comparison does not explain that amounts round in dollars or bitcoin were set aside for the other currencies; the source says that can move their estimates either way.  
-  Fix: Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”
-- **F5** (major, rule 10, Claim table): The table attributes “From 2020 to November 2026, about 2.7%...” to study.json’s “finding_sentence,” but that field has different wording. It also attributes three “In 30 seconds” statements to study.json chart captions, which likewise have different wording.  
-  Fix: Cite the actual study.json finding sentence and chart captions, or identify the page’s “In 30 seconds” section as the source for those statements.
+- **F1** (critical, rule 8, Bluesky part 1; X part 1): “The dollar, by far:” answers a question the reader has not seen; neither part names the currencies being compared.  
+  Fix: Lead with the finding and name the comparison: “The euro shows a faint pattern in 2023 to 2026. No yen, pound or yuan pattern was detected, though small ones can be missed.”
+- **F2** (critical, rule 2, Bluesky part 1; X part 1; YouTube part 1): “2.7% of Bitcoin amounts under $10,000” presents the figure without the study’s lower population limit: it counted amounts of at least 1,000 sats, excluding data outputs. Bluesky and X also do not identify the amounts as recorded on Bitcoin’s network.  
+  Fix: Specify amounts recorded on Bitcoin’s network, created by transactions, of at least 1,000 sats, excluding data outputs.
+- **F3** (critical, rule 2, Bluesky part 1; X part 1): “landed on round dollar figures, like $50 or $100” presents the result as exact roundness. The study counted amounts within 1% of a round number.  
+  Fix: Say “landed within 1% of a round number such as 20, 50, 100 or 250.”
+- **F4** (major, rule 2, YouTube part 1): “landed on round dollar figures” is imprecise about the finding. The later explanation mentions 1%, but does not directly say that the reported extra share counts amounts within 1%.  
+  Fix: Say “landed within 1% of a round number such as 20, 50, 100 or 250.”
+- **F5** (major, rule 2, Bluesky part 1): “show how many chance alone would put there” presents the chance count as known rather than estimated. The estimate assumes amounts are spread smoothly at that scale.  
+  Fix: Say the amounts estimate how many chance alone would put there, and that the method assumes amounts are spread smoothly at that scale.
+- **F6** (major, rule 8, Bluesky part 2): “The full study, with its data, methods and limitations” names neither the subject nor a finding. The thread part does not stand alone.  
+  Fix: Add a finding before the link, such as: “The euro shows a faint pattern in 2023 to 2026. No yen, pound or yuan pattern was detected, though small ones can be missed.”
+- **F7** (major, rule 8, Video alt): The chart descriptions do not name Bitcoin as their subject. In “Four currencies against 16 made-up-rate placebos,” the figures are not identified as the extra share of amounts on round figures beyond chance.  
+  Fix: Name Bitcoin and describe the third chart as the extra share of amounts on round figures beyond chance, for each currency against its 16 made-up exchange rates.
