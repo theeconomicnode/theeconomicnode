@@ -931,7 +931,7 @@ def register_item(s):
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = f'<p class="rmeta">Related: {rels}</p>' if rels else ''
     # data-territory keeps older /research/?topic=<territory> links (shared before Dec 19, 2026) working
-    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(topic_label(q))}" data-territory="{territory_id(s.get("territory") or "")}" '
+    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(topic_short(q))}" data-territory="{territory_id(s.get("territory") or "")}" '
             f'data-territory-name="{e(territory_name(s.get("territory")))}">{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
             f'<p class="rsum">{e(caption)}</p>{extra}</div></li>')
 
