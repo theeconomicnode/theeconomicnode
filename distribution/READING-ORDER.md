@@ -24,6 +24,15 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 
 **Words.** Prefer removing a technical term to explaining it. A term the article needs is explained in plain words where it first appears. A number the reader cannot picture gets a worked example that is exactly true to the measure.
 
+**Titles** (tested on the six published studies: 75 title versions in three rounds, each shown to twelve readers inside a list of six titles, as on the Research page). Readers tap one or two titles in a list and skip the rest, and the title decides it alone. What held up in every round:
+
+- The title is the question a newcomer would ask, in everyday words. "Is bitcoin spent more or less than it used to be?" was tapped by 8 of 12; the title that stated the same finding ("Bitcoin: small coins move more, bitcoin overall moves less") by none. Titles that state the finding drew 0 to 4.
+- No word a newcomer does not know. Every title with "coins", "blocks", "miners", "mining reset", "round to", "counted in", "sums" or "whales" drew 0 to 2 taps of 12. Say what the reader would say: "spent", "expensive to use", "busy", "cheating the rules".
+- No claim about what people think, want or intend, even as a question. "Do people think in Bitcoin, dollars, euros or yen?" drew 12 of 12, and the study behind it counts amounts and cannot say what anyone thinks (EVIDENCE-WORDS.md). Ask about the thing measured: "Dollars, euros or yen: which shows up most in Bitcoin?".
+- Readers expect a story about people from every title, whatever it says. So the lede and "In 30 seconds" say early what the record cannot show.
+- The limits stay: 60 characters, Bitcoin in the title, never more conclusive than the finding, and the standalone test (WRITING-STANDARD.md section 3). The search title is separate and follows SEARCH-METADATA.md.
+- Before a study is booked, five title versions go through the title test (`tools/reader_sim/README.md`, "Titles"), beside the current titles of published studies. A title that no reader taps, or that three or more readers name a word in, is rewritten. The same title can swing between lists, so a version counts as better only when it wins beside different neighbours.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
