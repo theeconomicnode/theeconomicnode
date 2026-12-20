@@ -582,7 +582,7 @@ def search_description_errors(meta):
     return bad
 
 def discovery_warnings(meta):
-    """Check 34 (discovery audit, Dec 20, 2026; WARN first): what a searcher, a search engine and an AI assistant need to
+    """Check 35 (discovery audit, Dec 20, 2026; WARN first): what a searcher, a search engine and an AI assistant need to
     find the study and quote it with its limit. Returns a list of warnings."""
     w = []
     card = meta.get('search_card')

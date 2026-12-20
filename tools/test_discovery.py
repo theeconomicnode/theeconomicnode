@@ -1,4 +1,4 @@
-"""Discovery-audit rules (Dec 20, 2026): release check 34, the "Say it like this" block of ai-context.md, the llms files."""
+"""Discovery-audit rules (Dec 20, 2026): release check 35, the "Say it like this" block of ai-context.md, the llms files."""
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
