@@ -64,3 +64,41 @@ class Dec19Audit(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SocialVoiceTests(unittest.TestCase):
+    """Social voice audit, Dec 20, 2026 (PLAYBOOK 7f rules 2, 4, 5): warnings only, posts scheduled from Dec 22."""
+    WHEN = dt.datetime(2026, 12, 23, 21, 0, tzinfo=dt.timezone.utc)
+
+    def post(self, parts, slot='update', when=None):
+        p = FakePost(parts, when=when or self.WHEN)
+        p.labels = {'slot': slot}
+        return p
+
+    def test_comparison_first_single_post_is_clean(self):
+        W = check.warn_social_voice(self.post(['With cash, small notes get spent and big ones get saved. Bitcoin did not work '
+                                               'that way. From 2014 to 2025 the biggest pieces of bitcoin were often the busiest. '
+                                               'A piece is not a person, though: one owner can hold many.',
+                                               'The full study, with its data, methods and limitations: https://theeconomicnode.com/research/x/']))
+        self.assertEqual(W, [])
+
+    def test_number_first_warns(self):
+        W = check.warn_social_voice(self.post(['36% higher. That was the going fee rate when room was short.']))
+        self.assertTrue(any('first sentence carries a number' in w for w in W))
+
+    def test_year_in_first_sentence_is_not_a_number(self):
+        self.assertEqual(check.warn_social_voice(self.post(['From 2014 to 2025 the biggest pieces of bitcoin were often the busiest.'])), [])
+
+    def test_if_you_and_trip_phrase_warn(self):
+        W = check.warn_social_voice(self.post(['If you send bitcoin on a busy day, expect to pay more than luck would give.']))
+        self.assertTrue(any('opens with "If you"' in w for w in W))
+        self.assertTrue(any('than luck would give' in w for w in W))
+
+    def test_thread_warns_outside_a_launch_only(self):
+        parts = ['With cash, small notes get spent. Bitcoin did not work that way.',
+                 'A big bitcoin coin is not a big holder, and moves between one owner\'s own wallets count too.']
+        self.assertTrue(any('thread outside a launch' in w for w in check.warn_social_voice(self.post(parts))))
+        self.assertEqual(check.warn_social_voice(self.post(parts, slot='launch')), [])
+
+    def test_older_posts_are_left_alone(self):
+        self.assertEqual(check.warn_social_voice(self.post(['36% higher.'], when=dt.datetime(2026, 12, 20, tzinfo=dt.timezone.utc))), [])
