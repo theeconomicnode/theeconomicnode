@@ -5,7 +5,7 @@ Founder decision, December 17, 2026, replacing the one-page guide of December 10
 ## Who we are, in two lines
 
 - **Tagline** (the Charter's; homepage headline, unchanged): *Independent research into Bitcoin as an economic system.*
-- **Promise line** (bios, podcast, newsletter, video descriptions, feeds, the subscribe box): *Understanding Bitcoin's economy, one finding at a time.* Never replaces the tagline; never reworded per channel. Both live in `site.json` (`tagline`, `promise`).
+- **Promise line** (bios, podcast, newsletter, video descriptions, feeds, the subscribe box): *Understanding money through Bitcoin, one finding at a time.* Never replaces the tagline; never reworded per channel. Both live in `site.json` (`tagline`, `promise`).
 
 ## 1. Who we sound like
 
@@ -20,7 +20,7 @@ The economics supplies the interest. We never add drama with adjectives or with 
 
 | Principle | In practice |
 |---|---|
-| Human interest | Say why the question matters to a person, not only why it matters to Bitcoin. |
+| Human interest | Say why the question matters to a person, not only why it matters to Bitcoin. Where the study has a wider economic question (about money, prices, markets or incentives), name it, so a reader who does not follow Bitcoin sees why to read on. |
 | Plain language | Explain a term at the point it becomes necessary. Readers never have to learn Bitcoin vocabulary before they can follow the question. At most one new term per paragraph. |
 | Evidence boundary | Never turn a pattern in transactions into a claim about a person's intention, identity or economic activity without separate evidence. We see amounts, times and formats, not thoughts. |
 | Natural voice | Talk like a person, not an institution. No boilerplate ("This study examines", "It is important to note", "Notably", "robust"). |
@@ -75,6 +75,7 @@ The goal is that readers finish the study.
 - Explain each limit so a reader understands it, and say what it means for them ("an average can hide some miners slowing down while others speed up"), not only that it exists.
 - End with a real open question, where one exists.
 - Say why the finding matters for how a reader understands Bitcoin as an economic system: one concrete step beyond what happened (what it changes about a common reading, a price, a habit or a claim), within the evidence.
+- Where the study has a wider question, say once what the finding shows about money, markets or incentives, at the rung its evidence supports (research process: an illustration is never evidence about other monetary systems), and name the main way Bitcoin differs from the system a reader might carry it over to. "What it means" or "What this means for you" is the place. A study with no wider question says nothing wider.
 - When a study turns on two different comparisons, name the two questions plainly early on (for example: "are coins of a given age spent less often?" and "has the stock of coins got older?") and tie each chart and comparison to its question.
 - Vary the structure. "The surprising part", "The strongest counterargument" and "What it means" are tools, not a required sequence. Use a section when it helps this study; name headings after what they say; don't give every article the same rhetorical run.
 - Keep a technical word where it is the right one and explain it at first use, close to where a reader could misread it ("spent" counts moves between one owner's own wallets).
@@ -137,7 +138,7 @@ The goal is that readers finish the study.
 7. Are the limits explained plainly, with what each one means for the reader? Are they part of the story, making the uncertainty understandable rather than hiding it?
 8. Is any word on the never list, or any number not in the study?
 9. Would a researcher still find the evidence and the full method?
-10. Does the page say why the finding changes how a reader should understand Bitcoin as an economic system?
+10. Does the page say why the finding changes how a reader should understand Bitcoin as an economic system and, where the study has a wider question, what it shows about money, markets or incentives, no further than the evidence goes?
 11. Does the structure fit this study, rather than repeating the same section run as every other article?
 
 ## How it is checked
