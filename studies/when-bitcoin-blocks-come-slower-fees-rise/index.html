@@ -168,7 +168,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1 · Published December 15, 2026</span></p>
 <h1>When bitcoin blocks came slower, fees were higher</h1>
-<p class="lede">Few markets let us watch what happens when supply shifts. Bitcoin's does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the amount of block space (room for transactions) arriving each day rises and falls. The size limit of each block never changes. When less space arrives, what happens to the price of getting in?</p>
+<p class="lede">Few markets let us watch what happens when supply shifts. Bitcoin's does. The network aims for 144 blocks a day, but the pace drifts, so the amount of block space (room for transactions) arriving each day rises and falls. The size limit of each block never changes. When less space arrives, what happens to the price of getting in?</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
@@ -239,6 +239,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each point on the line is one two-week period between difficulty adjustments. The dashed line is the 144 blocks a day the rules aim for. Above it, blocks came faster than intended; below it, slower.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points, one for each two-week period. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json">series.json</a>, under "periods": the year and blocks per day of each period.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -784,6 +785,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -850,6 +852,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each dot is how much higher the fee rate was when blocks came 10% slower (10% fewer a day), with its range. Further right means a stronger response. The cheapest tenth of fee rates rose most, about 79%; the dearest tenth least, about 16%.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Part of the fee market</th><th scope="col">How much higher the fee rate was when blocks came 10% slower</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Cheapest tenth</th><td>+79%</td><td>+46% to +104%</td></tr><tr><th scope="row">Middle (median)</th><td>+36%</td><td>+21% to +46%</td></tr><tr><th scope="row">Dearest tenth</th><td>+16%</td><td>+8% to +24%</td></tr></tbody></table></div></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -920,6 +923,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller blocks</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Concentration (low)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Concentration (high)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
@@ -987,7 +991,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>How to read the intervals:</b> they show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.</li>
 <li><b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.</li>
 </ul>
-<h3>The test (P020), fixed before it was run</h3>
+<h3>The test, fixed before it was run</h3>
+<p class="muted small">In the research files this is protocol P020.</p>
 <div class="tbl on"><table><thead><tr><th>Hypothesis and rule (fixed in advance)</th><th>Estimate (95% interval)</th><th>Decision</th></tr></thead><tbody>
 <tr><td>H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5</td><td>-2.89 (-3.62 to -1.82)</td><td><b>supported</b></td></tr>
 <tr><td>H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0</td><td>-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)</td><td><b>supported</b></td></tr>
