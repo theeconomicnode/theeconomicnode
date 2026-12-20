@@ -106,6 +106,46 @@
    "segment": 262,
    "problem": "“Nenhuma das duas alterou o resultado de um teste” can be read as a statement about one particular test. The English disclosure says that neither review changed any test result.",
    "fix": "Nenhuma das duas revisões alterou nenhum resultado de teste."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Mais frequência do que valores redondos em bitcoin pelo critério principal” makes the sentence compare small amounts with a separate group of bitcoin-round amounts. The English compares how often the same small amounts were round in dollars versus in bitcoin’s main round units. “Critério principal” also introduces an unexplained study label.",
+   "fix": "<b>Hoje, os pequenos valores registrados na rede do Bitcoin são redondos com mais frequência em dólares do que nas principais unidades em que se expressam valores redondos em bitcoin, sobretudo porque os valores redondos em bitcoin ficaram muito mais raros.</b>",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“As que pagam um ou dois valores” can be read as defining simple transactions by the number of payments. The English defines them by the number of output amounts, which can also include change or transfers between a person’s own wallets.",
+   "fix": "transações simples (as que geram uma ou duas saídas)",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 25,
+   "problem": "In this standalone title, “saídas grandes” and “as pequenas” can be read as referring to the size of the outputs or to large and small outflows. The comparison is between Bitcoin transaction outputs grouped by their monetary value.",
+   "fix": "Nas saídas de transações do Bitcoin, valores altos são redondos em bitcoin com mais frequência; entre os valores baixos, é mais comum que sejam redondos em dólares",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“Não permitem identificar essa atividade” shifts the limitation from identifying the token protocols, the antecedent of “them,” to identifying token activity in general.",
+   "fix": "O momento é compatível com protocolos de tokens, mas estes dados não permitem identificá-los.",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“A liderança duradoura dos dólares começa em 2025” adds persistence and replaces the stated result: 2025 was the first year the dollars were ahead in both comparisons. “Foi classificado como ‘empate’” also adds a classification step where the English simply reports a tie.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I4\">Achado 6</a> · Inferência · <b>Sustentado</b></span><br>2025 foi o primeiro ano em que os dólares ficaram à frente tanto na análise de todos os dias quanto na análise apenas dos dias calmos; nos dias calmos, os dólares também estiveram à frente em 2020–22, e houve empate em 2023–24.",
+   "delta_review": "2026-12-20"
   }
  ],
  "could_not_verify": [
@@ -136,7 +176,8 @@
     106,
     108
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review",
+   "delta_reviewed": "2026-12-20"
   },
   {
    "from_translation_sha256": "c5ad2580c4cda711c9fb36974b0e76f8e4c1502ff6012404b94933ea510ad2b7",
@@ -159,7 +200,42 @@
     133,
     263
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review",
+   "delta_reviewed": "2026-12-20"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-20",
+   "segments": [
+    5,
+    8,
+    11,
+    12,
+    16,
+    18,
+    25,
+    73,
+    84,
+    100,
+    106,
+    108,
+    130,
+    133,
+    263
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 10624,
+   "tokens_out": 3625,
+   "cost_usd": 0.0287,
+   "verdict": "Only after the fixes below. The translation changes the main comparison, blurs the definition of a simple transaction, and adds a claim that the dollar lead lasted.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

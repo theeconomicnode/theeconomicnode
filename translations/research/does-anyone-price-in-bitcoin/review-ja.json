@@ -120,6 +120,70 @@
    "segment": 143,
    "problem": "The detached 「0.50 ドル以上」 leaves it unclear what the threshold applies to. The English starts the set of round-dollar reference figures at $0.50 and separately says that outputs below $0.50 are never tagged but remain in the denominator.",
    "fix": "冒頭の定義を次のように置き換えます：基準とする切りのいいドル額は、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額のうち、0.50 ドル以上のものです。出力のドル換算額が基準額の ±1% 以内（対数尺度で対称）に入るかどうかを判定します。"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「予測を検定しました」 introduces a formal statistical-test claim. The English says the blocks were examined against predictions that had been fixed before the data was opened.",
+   "fix": "2010 年以降の全ブロックを対象に、データを開く前に固定した予測に照らして調べました。",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 11,
+   "problem": "「支払われる金額が一つか二つ」 can be read as a count of payments. The sample is defined by the number of outputs, which can include change or transfers between the same person's wallets.",
+   "fix": "シンプルなトランザクション（出力が一つか二つのもの）",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "「価格変動が最も小さい日」 narrows the result to the days with the very smallest price swings. The English says calm days; “most” describes how apparent dollar rounding was, not how calm the days were.",
+   "fix": "ビットコインの価格変動が小さかった日には、記録された金額の中でドルで切りのいいものが最も目立ちました",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 66,
+   "problem": "「ドルで切りのいい金額の割合が上回っています」 leaves the comparison unstated. On its own, the chart title does not tell the reader that the dollar-round share led the bitcoin-round share.",
+   "fix": "2025年以降、全日をまとめた集計でも、ビットコインの価格変動が小さい日に限った集計でも、ドルで切りのいい金額の割合がビットコインで切りのいい金額の割合を上回っています",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "In 「2026年12月10日の主分析と、価格変動の小さい日に限ったチェック」, the date reads as modifying only the main run. The English dates the calm-day check as well.",
+   "fix": "出典：The Economic Node、主分析と価格変動の小さい日に限ったチェック（いずれも2026年12月10日）。*2026年のデータは通年ではありません（1月1日から12月9日まで）。",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "「ビットコインを基準に金額を考えていない」 changes counting in bitcoin into thinking in bitcoin, making the rounding evidence sound as though it rebuts a claim about people's mental habits.",
+   "fix": "ビットコインを単位に金額を数える人は誰もいないという話を聞いたなら、それも言い過ぎです。",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 84,
+   "problem": "「ビットコインで切りのいい金額はこの十年で少なくなりました」 can mean that the number of such amounts fell. The finding is that they became less common as a share of small on-chain amounts.",
+   "fix": "どちらの指標で見ても、オンチェーンの少額のうちビットコインで切りのいい金額が占める割合は、この十年で低下しました。",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 86,
+   "problem": "「物やサービスの価値を表す単位」 narrows the standalone question to goods and services. The English asks about bitcoin's use as a unit of account generally, including for amounts such as balances and debts.",
+   "fix": "ビットコインは、金額を表す基準となる単位として使われていますか？",
+   "delta_review": "2026-12-20"
   }
  ],
  "could_not_verify": [
@@ -149,7 +213,8 @@
     106,
     108
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review",
+   "delta_reviewed": "2026-12-20"
   },
   {
    "from_translation_sha256": "134f58e1471c9b05a511fd8cdcc66b67422a2f0675b095a740094ca3f8b6096d",
@@ -174,7 +239,47 @@
     133,
     144
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review",
+   "delta_reviewed": "2026-12-20"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-20",
+   "segments": [
+    2,
+    5,
+    11,
+    14,
+    21,
+    29,
+    39,
+    66,
+    72,
+    83,
+    84,
+    86,
+    100,
+    106,
+    108,
+    133,
+    144
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 10640,
+   "tokens_out": 6093,
+   "cost_usd": 0.0411,
+   "verdict": "Only after the fixes below. The changed segments need corrections to the description of the test, the transaction sample, the calm-day result, and the distinction between recorded amounts and how people use bitcoin as a unit of account.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

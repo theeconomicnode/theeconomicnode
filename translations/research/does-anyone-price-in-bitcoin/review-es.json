@@ -92,6 +92,46 @@
    "segment": 265,
    "problem": "«Con precisión de un satoshi» can describe the precision available for any output amount. The percentages refer to amounts that actually used the full decimal precision down to the satoshi.",
    "fix": "La proporción de salidas cuyos importes se escribían usando toda la precisión decimal, hasta el satoshi, pasó de alrededor del 40 % en 2012 a más del 70 % en los últimos años que analizó (60.1 % en el conjunto de todos los años)"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Los importes pequeños» drops the fact that these are bitcoin amounts. Read on its own, the description could be asking about small amounts in general. «Predicciones congeladas» also obscures the plain point that the predictions were fixed before anyone opened the data.",
+   "fix": "¿En qué unidad son redondos hoy los importes pequeños de bitcoin: en dólares o en bitcoin? Usamos todos los bloques de Bitcoin desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos.",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 11,
+   "problem": "«Las que pagan uno o dos importes» can be read as defining simple transactions by the number of payments they make. The English defines them by the number of amounts they pay out, whether or not those amounts are payments.",
+   "fix": "en transacciones simples (las que tienen uno o dos importes de salida)",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "«Los importes de las salidas pequeñas» introduces an unexplained technical term in standalone alt text. Without the page, a reader may take «salidas» to mean outflows rather than amounts recorded as part of Bitcoin transactions.",
+   "fix": "Gráfico de líneas en escala logarítmica sobre los importes pequeños que salen de las transacciones de Bitcoin. La proporción de importes que eran múltiplos exactos de 1000 sats bajó del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats bajó del 31 % al 0.9 %. La proporción de importes redondos en dólares se mantuvo entre el 1.7 % y el 5.1 % sin una tendencia clara. Superó a la de múltiplos de 10 000 sats en 2021–22, quedó por detrás en 2023–24 y volvió a superarla en 2025 y 2026.",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 70,
+   "problem": "«Cuenta solo los días tranquilos» makes it sound as though the second bar tallies days rather than restricting the comparison to outputs recorded on those days. «2023–24 quedaron demasiado igualados» makes the years themselves sound tied; it was the two proportions that were too close to tell which was ahead. «Sitúa la ventaja duradera en 2025» should specify that 2025 marks the start of that lead.",
+   "fix": "La segunda barra de cada año incluye solo las salidas registradas en días tranquilos. En esos días, la proporción de salidas con importes redondos en dólares ya iba por delante en 2020–22, pero en 2023–24 las dos proporciones fueron demasiado parecidas para determinar cuál iba por delante. Por eso, la regla que fijamos de antemano sitúa en 2025 el inicio de la ventaja duradera.",
+   "delta_review": "2026-12-20"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 84,
+   "problem": "«Un dinero nuevo» can suggest newly issued money, and «la unidad en la que la gente cuenta» can suggest counting objects rather than expressing monetary amounts. «El propio registro de Bitcoin» also drops the accounting sense of «ledger», for which the glossary specifies «registro contable».",
+   "fix": "Si no usas Bitcoin, la pregunta más amplia es cómo una nueva forma de dinero llega a ser la unidad que la gente usa para expresar importes. Este estudio sigue un rastro de ese proceso en el propio registro contable de Bitcoin.",
+   "delta_review": "2026-12-20"
   }
  ],
  "could_not_verify": [
@@ -121,7 +161,8 @@
     106,
     108
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review",
+   "delta_reviewed": "2026-12-20"
   },
   {
    "from_translation_sha256": "faa8a7fd50fca96d2b87d208ce4cb2a64bc5bb4e5e5de4c1a524714ab5e5f7ac",
@@ -141,7 +182,39 @@
     108,
     266
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review",
+   "delta_reviewed": "2026-12-20"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-20",
+   "segments": [
+    2,
+    5,
+    11,
+    12,
+    18,
+    33,
+    70,
+    84,
+    100,
+    106,
+    108,
+    266
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 10381,
+   "tokens_out": 3934,
+   "cost_usd": 0.0301,
+   "verdict": "Only after the fixes below. The search description loses the subject of the amounts, and several passages need to clarify what was counted or compared.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }
