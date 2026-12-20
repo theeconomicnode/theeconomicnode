@@ -11,7 +11,7 @@
  "finding_sentence": "In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.",
  "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
  "why_it_matters": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
- "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+ "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for. If you don't use Bitcoin, the wider question is what economists call a collective-action problem: a group gains if all its members hold back, but each member gains more by not holding back. Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.",
  "discovery": {
   "number": "Within 2%",
   "sentence": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other)."
@@ -205,26 +205,27 @@
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
    "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
-   "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+   "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend.",
+   "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
    "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "Every era sits far below the 600 seconds that would matter.",
+   "caption": "In every era since 2009, the last Bitcoin block before a difficulty reset was dated on average far less than 600 seconds later than expected, the shift that would matter.",
    "alt": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds."
   }
  ],
  "key_chart": {
-  "file": "thresholds.svg",
-  "figure": "chart-thresholds",
-  "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
-  "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+  "file": "phase.svg",
+  "figure": "chart-phase",
+  "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
+  "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -407,9 +408,27 @@
    "why": "Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.",
    "affects_conclusion": false,
    "affects": "Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte."
+  },
+  {
+   "date": "2026-12-19",
+   "version": "1",
+   "type": "editorial",
+   "text": "The day-by-day chart is now the key chart, and the chart that measures both results against the effects that would matter stays on this page only. Two chart subtitles and captions say plainly what is measured (\"dated later than expected\", \"slower than the period trend\").",
+   "why": "Chart rule (WRITING-STANDARD.md 3b, December 19, 2026): the key chart is the clearest shared chart, and a chart that compares results with thresholds set before the analysis is not shared on its own.",
+   "affects_conclusion": false,
+   "affects": "Chart text, captions and which chart is shared only; no number, mark or finding changed."
+  },
+  {
+   "date": "2026-12-20",
+   "version": "1.0",
+   "type": "editorial",
+   "text": "Added: a paragraph in \"What this means for you\" naming the wider economic question the study bears on, and how Bitcoin differs; a plainer title for search results.",
+   "why": "Site framing review (December 20, 2026): each study says once what it shows about money, markets or incentives for a reader who does not use Bitcoin, within what its evidence supports.",
+   "affects_conclusion": false,
+   "affects": "Wording only; no number, finding, chart data or qualification changed."
   }
  ],
- "search_title": "Do Bitcoin miners game the difficulty adjustment?",
+ "search_title": "Do Bitcoin miners slow down to make mining easier?",
  "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
  "doi": "10.5281/zenodo.25328529",
  "concept_doi": "10.5281/zenodo.25328528"

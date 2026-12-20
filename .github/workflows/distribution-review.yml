@@ -84,17 +84,39 @@ jobs:
               echo "::endgroup::"
             done
           }
-          main_pass() {   # posts already on main that come within the window: reviews go to distribution/reviews/
+          main_pass() {   # posts already on main that come within the window: reviews go to the post-reviews branch
+            # main is protected ("Changes must be made through a pull request") and Actions may not open pull requests, so
+            # the reviews of posts already on main live on the unprotected post-reviews branch (like distribution-log);
+            # distribution-publish.yml copies them into distribution/reviews/ before it publishes.
             [ -n "$ONLY" ] && [ "$ONLY" != main ] && return 0
             git fetch -q origin main && git checkout -q -B main origin/main
+            if git fetch -q origin post-reviews; then git checkout -q FETCH_HEAD -- distribution/reviews 2>/dev/null || true; fi
             if [ "$2" = pending ] && [ ! -f distribution/reviews/_batch.json ]; then return 0; fi
             echo "::group::main"
             if python3 tools/distribute/review_posts.py --max 40 --window 8 --out distribution/reviews $1; then :; else fail=1; fi
-            git add distribution/reviews
-            if ! git diff --cached --quiet; then
-              git commit -q -m "Outside review of posts due within 8 days (just-in-time)"
-              for i in 1 2 3 4; do git push -q origin HEAD:main && break; sleep $((i * 5)); git pull -q --rebase origin main; done
+            rv=$(mktemp -d)
+            if git fetch -q origin post-reviews; then
+              git worktree add -q --detach "$rv" FETCH_HEAD
+            else
+              git worktree add -q --detach "$rv"
+              git -C "$rv" checkout -q --orphan post-reviews
+              git -C "$rv" rm -rf -q . 2>/dev/null || true
+              printf '# Post reviews\n\nOutside reviews of posts already on main, written by distribution-review.yml. Do not edit by hand.\n' > "$rv/README.md"
             fi
+            mkdir -p "$rv/distribution/reviews"
+            rsync -a --delete distribution/reviews/ "$rv/distribution/reviews/"
+            git -C "$rv" add -A
+            if ! git -C "$rv" diff --cached --quiet; then
+              git -C "$rv" commit -q -m "Outside review of posts due within 8 days (just-in-time)"
+              saved=no
+              for i in 1 2 3 4; do
+                if git -C "$rv" push -q origin HEAD:post-reviews; then saved=yes; break; fi
+                sleep $((i * 5)); git -C "$rv" pull -q --rebase origin post-reviews || git -C "$rv" rebase --abort
+              done
+              if [ "$saved" != yes ]; then echo "::error::could not save the reviews to post-reviews"; fail=1; fi
+            fi
+            git worktree remove --force "$rv"
+            git reset -q --hard; git clean -fdq distribution/reviews
             echo "::endgroup::"
           }
           case "$MODE" in
