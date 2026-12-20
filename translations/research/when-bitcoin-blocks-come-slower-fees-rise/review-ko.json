@@ -1,228 +1,176 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ko",
- "translation_sha256": "7e50085d943e020a631fed3a974585a6bd7d22b465279b5d2746caa887080a8a",
+ "translation_sha256": "40c73a6749911b1b8e6bde30d80c6074b64ba3c106cc0c6ff92bbe11eaba2970",
  "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 124851,
- "tokens_in": 32438,
- "tokens_out": 10889,
- "cost_usd": 0.0869,
+ "bytes_sent": 125890,
+ "tokens_in": 32652,
+ "tokens_out": 8855,
+ "cost_usd": 0.0769,
  "usage": {
-  "prompt_tokens": 32438,
-  "completion_tokens": 10889,
-  "total_tokens": 43327,
+  "prompt_tokens": 32652,
+  "completion_tokens": 8855,
+  "total_tokens": 41507,
   "prompt_tokens_details": {
    "cached_tokens": 8121,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7200,
+   "reasoning_tokens": 6299,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean text turns some period-specific findings into general claims, leaves the meaning of a 10% slowdown unclear in chart text, and obscures several distinctions that matter for interpreting the results.",
+ "verdict": "Only after the fixes below. The translation needs to clarify what the chart values measure, distinguish miners leaving space unused from a claim about their intent, and make several standalone texts clear without the article around them.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“블록 포화와 마이닝 풀 집중도: 미해결” leaves standalone readers to guess what was unresolved. The open question was whether either factor changed the fee-rate response.",
-   "fix": "블록이 얼마나 꽉 찼는지나 채굴이 소수의 마이닝 풀에 얼마나 집중됐는지에 따라 수수료율 반응이 달라졌는지는 결론이 나지 않았습니다."
+   "problem": "“블록 포화와 풀 집중도의 영향은 미해결입니다” leaves standalone readers to guess what “풀” means and what question about block fullness remains open.",
+   "fix": "2016~2024년 비트코인 수수료율은 블록이 더 느리게 생성됐을 때 올랐고, 더 빠르게 생성됐을 때 내렸습니다. 수수료율이 낮은 트랜잭션에서 변화가 가장 컸습니다. 블록이 더 꽉 찼을 때나 소수의 마이닝 풀에 채굴이 집중됐을 때 이 반응이 더 강했는지는 결론이 나지 않았습니다."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 11,
-   "problem": "“블록이 느리면 수수료가 높다” states a general rule rather than the observed association summarized in the bullet.",
-   "fix": "<b>블록 생성이 느렸을 때 수수료가 더 높았습니다:</b>"
+   "segment": 14,
+   "problem": "“블록 공간을 일부러 덜 제공할” explicitly adds intent to the behavior the study cannot rule out, immediately after saying it cannot determine intent.",
+   "fix": "<b>의도가 아니라 행동:</b> 이 연구로는 어떤 채굴자가 무슨 의도를 가졌는지 알 수 없으며, 개별 마이닝 풀이 사용 가능한 블록 공간의 일부를 내놓지 않을 가능성도 배제할 수 없습니다."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 32,
-   "problem": "“블록이 느리면 수수료가 높다” turns the chart’s historical comparison into a general rule and leaves unclear what about a block is slow.",
-   "fix": "블록 생성이 느렸을 때 수수료가 더 높았습니다"
+   "segment": 23,
+   "problem": "“기간별 범위” can be read as the range of daily counts within each period. The endpoints are for the daily block rates across periods. “목표 144” also leaves the target's unit implicit in the standalone alt text.",
+   "fix": "비트코인 블록 공급과 수수료율: 2016~2024년 각 2주 난이도 기간의 하루 평균 블록 수를 하루 144개라는 목표와 비교한 선 그래프입니다. 기간별 하루 평균 블록 수는 약 104~175개였습니다."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“오른쪽일수록 적고(느리고)” can be read as a comparison of absolute daily counts rather than changes between periods. “점들은 오른쪽 위로 기웁니다” describes individual dots as tilting rather than describing the pattern they form.",
-   "fix": "비트코인 블록 공급과 수수료율: 2016년부터 2024년까지 연속된 난이도 기간 241쌍을 나타낸 산점도입니다. 가로축은 하루 블록 수의 변화로, 블록 수가 줄어 생성 속도가 느려진 쪽이 오른쪽입니다. 세로축은 수수료율 중앙값의 변화로, 상승한 쪽이 위쪽입니다. 점들은 대체로 왼쪽 아래에서 오른쪽 위로 분포합니다. 블록 생성이 느려졌을 때 수수료율 중앙값은 올랐습니다."
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“기간별 범위” can be read as a range within each period rather than the range of daily block rates across periods. “목표 144” also leaves the target's unit implicit.",
+   "fix": "비트코인 블록 공급과 수수료율: 2016~2024년 각 2주 난이도 기간의 하루 평균 블록 수를 하루 144개라는 목표와 비교한 선 그래프입니다. 기간별 하루 평균 블록 수는 약 104~175개였습니다."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 36,
-   "problem": "“더 빠른 블록” labels the blocks themselves as faster. The axis refers to the pace at which blocks were produced.",
-   "fix": "← 블록 생성이 더 빠름"
+   "segment": 32,
+   "problem": "“블록 생성이 느렸을 때” describes blocks as slow rather than slower. In the standalone chart title, this obscures the comparison between periods.",
+   "fix": "블록이 더 느리게 생성됐을 때 수수료가 더 높았습니다"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 37,
-   "problem": "“더 느린 블록” labels the blocks themselves as slower rather than describing the pace of block production.",
-   "fix": "블록 생성이 더 느림 →"
+   "segment": 38,
+   "problem": "After “하루 블록 수의 변화,” the parenthesis “오른쪽일수록 적음” can mean the change is smaller, rather than that the block count is lower relative to the preceding period.",
+   "fix": "가로축: 하루 블록 수의 변화(오른쪽일수록 직전 기간보다 하루 블록 수가 더 적음). 세로축: 수수료율 중앙값의 변화."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 40,
-   "problem": "“오른쪽일수록 적고(느리고)” can be read as a comparison of absolute daily counts rather than changes between periods. “점들은 오른쪽 위로 기웁니다” describes individual dots as tilting rather than describing the pattern they form.",
-   "fix": "비트코인 블록 공급과 수수료율: 2016년부터 2024년까지 연속된 난이도 기간 241쌍을 나타낸 산점도입니다. 가로축은 하루 블록 수의 변화로, 블록 수가 줄어 생성 속도가 느려진 쪽이 오른쪽입니다. 세로축은 수수료율 중앙값의 변화로, 상승한 쪽이 위쪽입니다. 점들은 대체로 왼쪽 아래에서 오른쪽 위로 분포합니다. 블록 생성이 느려졌을 때 수수료율 중앙값은 올랐습니다."
+   "segment": 50,
+   "problem": "“수수료 시장은 하나의 가격이 아닙니다” reads as saying that a market is not itself a price. The English says that transactions in this market do not all face the same price.",
+   "fix": "수수료 시장에서는 트랜잭션마다 내는 수수료율이 다를 수 있습니다."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 42,
-   "problem": "“더 빠른 블록” labels the blocks themselves as faster. The axis refers to the pace at which blocks were produced.",
-   "fix": "← 블록 생성이 더 빠름"
+   "segment": 64,
+   "problem": "“블록 공간 공급을 일부러 줄이는” recasts withholding available space as deliberately cutting supply. That can be confused with slowing block production, the separate source of supply changes measured in the study.",
+   "fix": "채굴자가 사용 가능한 블록 공간의 일부를 내놓지 않는 시장에서도 수수료율이 가장 낮은 트랜잭션이 먼저 영향을 받기 때문입니다."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 43,
-   "problem": "“더 느린 블록” labels the blocks themselves as slower rather than describing the pace of block production.",
-   "fix": "블록 생성이 더 느림 →"
+   "segment": 69,
+   "problem": "“블록 포화와 집중도” adds opaque wording to the standalone chart title and can be read as referring to two properties of blocks. The second question is about concentration of mining among pools.",
+   "fix": "블록이 얼마나 찼는지와 마이닝 풀 집중도: 두 질문 모두 결론이 나지 않았습니다"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 52,
-   "problem": "“싼 쪽이 가장 많이 올랐습니다” leaves a standalone reader to infer what rose. The chart compares increases in fee rates across market segments.",
-   "fix": "수수료율이 낮은 구간에서 상승률이 가장 컸습니다"
+   "segment": 71,
+   "problem": "“집중도를 낮게 또는 높게 잡은 경우” leaves standalone readers without the subject of the concentration measure and can suggest two observed concentration levels rather than two ways of assigning blocks to estimate pool concentration.",
+   "fix": "비트코인 블록 공급과 수수료율: 평소 수수료 반응에 대한 비율로 변화를 나타낸 점 그래프입니다. 블록이 더 꽉 찬 경우와 마이닝 풀 집중도를 두 가지 방식(하한·상한 시나리오)으로 추정한 경우를 보여 줍니다. 각 추정치의 95% 구간과 -25%에서 +25%까지의 음영 구간이 표시되어 있으며, 어느 구간으로도 해당 질문에 결론을 내릴 수 없었습니다."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 53,
-   "problem": "“블록이 10% 느렸을 때” does not identify the base for the 10%. The study means 10% fewer blocks per day, not 10% longer between blocks.",
-   "fix": "2016–2024년, 하루 블록 수가 10% 적었을 때 수수료 시장의 세 지점에서 수수료율이 얼마나 높았는지"
+   "severity": "major",
+   "segment": 77,
+   "problem": "“집중도를 낮게 또는 높게 잡은 경우” leaves standalone readers without the subject of the concentration measure and can suggest two observed concentration levels rather than two ways of assigning blocks to estimate pool concentration.",
+   "fix": "비트코인 블록 공급과 수수료율: 평소 수수료 반응에 대한 비율로 변화를 나타낸 점 그래프입니다. 블록이 더 꽉 찬 경우와 마이닝 풀 집중도를 두 가지 방식(하한·상한 시나리오)으로 추정한 경우를 보여 줍니다. 각 추정치의 95% 구간과 -25%에서 +25%까지의 음영 구간이 표시되어 있으며, 어느 구간으로도 해당 질문에 결론을 내릴 수 없었습니다."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“블록이 10% 느렸을 때” leaves the percentage base unclear. “가장 싼 십분의 일” and “가장 비싼 십분의 일” also leave a standalone reader to guess what is divided into tenths: the groups are defined by block space, not transaction counts.",
-   "fix": "비트코인 블록 공급과 수수료율: 하루 블록 수가 10% 적었을 때 수수료율이 얼마나 높았는지를 95% 구간과 함께 나타낸 점 그래프입니다. 블록 공간 중 수수료율이 가장 낮은 십분의 일은 +79%(46%~104%), 중앙값은 +36%(21%~46%), 수수료율이 가장 높은 십분의 일은 +16%(8%~24%)입니다."
+   "severity": "major",
+   "segment": 83,
+   "problem": "“두 측정이 일치할 것을 요구했습니다” can imply that the two numerical estimates had to match. The rule required the two measures to support the same conclusion, not to give the same number.",
+   "fix": "집중도에 대해서는 두 측정 방식이 같은 결론을 뒷받침해야 한다는 규칙을 적용했습니다."
   },
   {
    "id": "F13",
    "severity": "critical",
-   "segment": 58,
-   "problem": "“블록이 10% 느렸을 때” leaves the percentage base unclear. “가장 싼 십분의 일” and “가장 비싼 십분의 일” also leave a standalone reader to guess what is divided into tenths: the groups are defined by block space, not transaction counts.",
-   "fix": "비트코인 블록 공급과 수수료율: 하루 블록 수가 10% 적었을 때 수수료율이 얼마나 높았는지를 95% 구간과 함께 나타낸 점 그래프입니다. 블록 공간 중 수수료율이 가장 낮은 십분의 일은 +79%(46%~104%), 중앙값은 +36%(21%~46%), 수수료율이 가장 높은 십분의 일은 +16%(8%~24%)입니다."
+   "segment": 85,
+   "problem": "“블록 공간 공급을 일부러 줄이는 일이 전혀 없다고 할 수 없습니다” narrows the limitation to intentional supply cuts. The English says the aggregates cannot show that pools never withhold available space, without attributing intent.",
+   "fix": "이 결과로는 마이닝 풀이 사용 가능한 블록 공간의 일부를 내놓지 않는 일이 전혀 없다고 할 수 없습니다. 개별 마이닝 풀에서 그런 일이 있더라도 이 집계에 반드시 드러나는 것은 아닙니다."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 68,
-   "problem": "“그것들을 모두 하나로 세는 방식” can mean counting all unlabelled blocks as one block. The blocks are still counted individually; what changes is which miner they are assigned to.",
-   "fix": "한 방식에서는 표시가 없는 블록을 각각 다른 채굴자가 찾은 것으로 보았고, 다른 방식에서는 그런 블록을 모두 같은 채굴자가 찾은 것으로 보았습니다."
+   "severity": "major",
+   "segment": 95,
+   "problem": "“블록 공간 공급을 일부러 줄이면” suggests a deliberate change to overall supply rather than withholding some of the space already available.",
+   "fix": "채굴자나 마이닝 풀이 사용 가능한 블록 공간의 일부를 내놓지 않아도 수수료가 오르고 수수료율이 가장 낮은 트랜잭션이 먼저 영향을 받을 수 있습니다."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 71,
-   "problem": "“95% 구간 점 차트와 … 음영 구간” does not clearly identify what the dots estimate. “어느 구간도 자기 질문에 답을 내지 못합니다” is a literal rendering that obscures which questions remain open.",
-   "fix": "비트코인 블록 공급과 수수료율: 블록이 더 꽉 찬 경우와 채굴 집중도를 낮게 또는 높게 잡은 경우에 수수료 반응이 평소보다 얼마나 달라졌는지를 비율로 표시한 점 그래프입니다. 각 추정치의 95% 구간과 -25%에서 +25%까지의 음영 구간을 보여 줍니다. 이 추정 구간들로는 블록이 얼마나 꽉 찼는지나 채굴 집중도에 따라 수수료 반응이 달라졌는지 어느 쪽도 결론 내릴 수 없습니다."
+   "segment": 96,
+   "problem": "“트랜잭션이 대기하는데도 수수료가 오르는지” makes the fee rise sound contrary to the presence of waiting transactions. The English asks whether the fee rise, partly empty blocks and waiting transactions occur at the same time.",
+   "fix": "하나는 대기 중인 트랜잭션이 있는데도 블록에 빈 공간이 남아 있는 상황에서 수수료가 오르는지입니다. 이 연구에서는 이를 검정하지 않았습니다."
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 77,
-   "problem": "“95% 구간 점 차트와 … 음영 구간” does not clearly identify what the dots estimate. “어느 구간도 자기 질문에 답을 내지 못합니다” is a literal rendering that obscures which questions remain open.",
-   "fix": "비트코인 블록 공급과 수수료율: 블록이 더 꽉 찬 경우와 채굴 집중도를 낮게 또는 높게 잡은 경우에 수수료 반응이 평소보다 얼마나 달라졌는지를 비율로 표시한 점 그래프입니다. 각 추정치의 95% 구간과 -25%에서 +25%까지의 음영 구간을 보여 줍니다. 이 추정 구간들로는 블록이 얼마나 꽉 찼는지나 채굴 집중도에 따라 수수료 반응이 달라졌는지 어느 쪽도 결론 내릴 수 없습니다."
+   "segment": 103,
+   "problem": "“아직 아무도 보지 않은 2027년의 기간으로 검정해도” sounds as though the periods themselves have not been seen. The point is to test on data that have not been examined.",
+   "fix": "아직 아무도 살펴보지 않은 2027년의 기간별 데이터로 검정해도, 블록이 더 느리게 생성될 때 수수료가 여전히 오를까요?"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“수수료 중앙값이 … 뚜렷하게 반응하지 않았습니다” can read as a finding that the median fee did not respond. The English says that no clear response was observed.",
-   "fix": "가격이 이 하한에 머물렀던 이 기간에는 블록 생성 속도 변화에 대한 수수료 중앙값의 뚜렷한 반응이 관찰되지 않았습니다(기간 26쌍, 블록 생성 속도 1% 변화당 약 0%의 반응)."
+   "severity": "major",
+   "segment": 107,
+   "problem": "“가장 저렴한 트랜잭션” can be read as transactions with the lowest total fees. The finding concerns the low end of fee rates, not the lowest total transaction costs.",
+   "fix": "조사한 기간에는 블록 생성 속도가 느린 상태가 이어졌을 때 수수료율이 더 높았으며, 수수료율이 가장 낮은 트랜잭션에서 그 차이가 가장 컸습니다."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 92,
-   "problem": "“유일한 검정은 2027년의 기간들에서 나옵니다” makes it sound as if the test comes out of the periods. The periods supply the data for a future test.",
-   "fix": "아직 아무도 본 적 없는 데이터로 하는 검정은 2027년 난이도 기간의 데이터를 사용하는 검정뿐이며, 앞으로 실시할 예정입니다."
+   "segment": 114,
+   "problem": "“블록 공간 공급을 일부러 줄인다” asks whether miners intentionally reduce overall supply rather than whether they withhold some available space. That blurs the distinction between the behavior and intent in the answer.",
+   "fix": "이 연구는 채굴자가 사용 가능한 블록 공간의 일부를 내놓지 않는다는 것을 보여 주나요?"
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 95,
-   "problem": "In “수수료가 오르고, … 영향을 받을 수 있습니다,” the possibility marker can apply only to which transactions are affected, making the fee increase sound definite. Both effects are hypothetical in the English.",
-   "fix": "채굴자나 마이닝 풀이 블록 공간 공급을 제한하면 수수료가 오를 수 있고, 수수료율이 가장 낮은 트랜잭션이 먼저 영향을 받을 수 있습니다."
+   "severity": "major",
+   "segment": 137,
+   "problem": "“979,892까지의 블록” does not identify 979,892 as a block height. In this scope summary, a reader could take it to be the number of blocks analyzed.",
+   "fix": "모든 완전한 난이도 기간, 블록 높이 979,892까지(2026년 12월)"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 107,
-   "problem": "“특히 그랬습니다” says that the pattern was especially apparent for the cheapest transactions but drops the explicit finding that their response was the strongest.",
-   "fix": "조사한 기간에는 블록 생성 속도가 느린 상태가 이어졌을 때 수수료율이 더 높았으며, 수수료율이 가장 낮은 트랜잭션에서 그 차이가 가장 컸습니다."
-  },
-  {
-   "id": "F21",
    "severity": "major",
-   "segment": 127,
-   "problem": "“돈을 발견 하나씩 이해합니다” is malformed and can be misread as “find money.” Each finding is a step toward understanding money through Bitcoin.",
-   "fix": "비트코인에서 얻은 발견을 하나씩 살펴보며 돈을 이해합니다."
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 134,
-   "problem": "“하한 +44% … 상한 +28%” can look like lower and upper limits of one effect estimate. These are estimates from two different ways of assigning blocks when measuring concentration.",
-   "fix": "H3 HHI 사분위 범위에 걸친 집중도 상호작용, |기울기| 대비 비율: 집중도 하한 시나리오 +44%(-13%~+148%), 미해결; 집중도 상한 시나리오 +28%(+12%~+199%), 반대 방향; 전체적으로 <b>미해결</b>."
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“한 해 기간을 실행할 수 없습니다” makes the time window rather than the test the thing being run, obscuring what the frozen script cannot do.",
-   "fix": "동결된 스크립트는 수정하지 않으면 한 해치 데이터를 대상으로 검정을 실행할 수 없습니다."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“확정된 블록에 포함되는 수수료가 낮은 트랜잭션” can attach “included in confirmed blocks” to the fees. The mechanism is that low-fee transactions drop out of the included set, even without changes in bids.",
-   "fix": "아무도 입찰가를 바꾸지 않아도 수수료가 낮은 트랜잭션이 확정된 블록에 덜 포함되면 블록의 p10이 오를 수 있으므로, 입찰과 선별 모두 가능한 메커니즘입니다."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "“하루 블록 수가 로그 포인트로 한 단위 움직일 때” leaves the direction of the change unspecified. The signed coefficient is relative to a one-log-point increase in blocks per day.",
-   "fix": "2016–2024년에는 가격 수익률을 통제했을 때, 연속된 난이도 기간 사이에 하루 블록 수가 한 로그 포인트 증가할 때마다 블록 수수료율 중앙값의 변화는 -2.89 로그 포인트였습니다(-3.62~-1.82)."
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 151,
-   "problem": "“중앙값 기울기” can mean the median of several slopes. The reference is the slope estimated for the median fee rate.",
-   "fix": "꽉 찬 블록의 비율이 높은 기간의 기울기에서 그 비율이 낮은 기간의 기울기를 뺀 값을 수수료율 중앙값에 대해 추정한 기울기 대비 비율로 나타내면 -49%(-144%~+14%)입니다."
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 152,
-   "problem": "“하한 +44% … 상한 +28%” can be mistaken for the limits of one effect. The labels refer to the two concentration assignment scenarios, each of which has its own estimate and interval.",
-   "fix": "집중도의 사분위 범위에 걸친 기울기 변화를 기울기에 대한 비율로 나타내면, 집중도 하한 시나리오에서는 +44%(-13%~+148%), 집중도 상한 시나리오에서는 +28%(+12%~+199%, 블록 공간 공급 제한 가설의 예측과 반대 방향)입니다. 사전에 정한 규칙에 따르면 전체적으로 미해결입니다."
+   "segment": 194,
+   "problem": "“979,892까지의 모든 블록” leaves it unclear whether 979,892 is a block count or the final block height.",
+   "fix": "자체 노드에서 동결된 수집 코드로 모은 블록별 통계(블록 높이 979,892까지의 모든 블록)"
   }
  ],
- "could_not_verify": [
-  "Segment 90: The English does not explicitly name the two variables meant by “both.” The Korean preserves that ambiguity.",
-  "Segment 166: The excerpt does not establish whether the overall “not supported” rule allows one scenario to be opposite and the other to show no material interaction, or requires both scenarios to receive the same classification. The Korean takes the former reading."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

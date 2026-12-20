@@ -1,42 +1,40 @@
 # Translation review: /es/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `f82bb85c31bdb4a7f2640fb32dfcc6525b897653fb715ccb0888fa669413fa80`; 30519 tokens in, 6103 out; about $0.06.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `16ae013165d6624f05832f59818f4e3396b44c81b0af556bf5aacda11b3d66fa`; 30517 tokens in, 6971 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The translation labels two unresolved classifications as supported observations. It also drops Bitcoin from both copies of the headline and obscures parts of the search description and several chart labels.
+Only after the fixes below. The translation needs to distinguish how often blocks arrived from how fast individual blocks moved, preserve the past-tense finding in the headline, and clarify what was measured and what remained unresolved.
 
 ## Findings
 
-- **F1** (major, segment 1): “Con bloques más lentos” omits Bitcoin, so the title does not identify its subject on its own. It also makes the individual blocks sound slow, rather than saying that blocks arrived less frequently.  
-  Proposed fix: Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas
-- **F2** (major, segment 2): The description omits Bitcoin. “Bajaron con más, más las baratas” does not clearly say that rates fell when blocks arrived more frequently and that the lowest rates changed the most. “Ocupación y concentración de pools” does not tell a standalone reader what the two unresolved questions concern.  
-  Proposed fix: Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Las tasas más bajas fueron las que más cambiaron. Quedó sin resolver si el efecto era más fuerte con bloques más llenos o cuando unos pocos pools de minería (grupos de mineros) encontraban la mayoría de los bloques.
-- **F3** (major, segment 4): “Con bloques más lentos” drops Bitcoin from the headline and makes the comparison sound like one about the speed of individual blocks, not the rate at which blocks arrived.  
-  Proposed fix: Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas
-- **F4** (major, segment 32): In the standalone chart title, “Bloques más lentos” can be read as slower individual blocks rather than fewer blocks arriving per day.  
-  Proposed fix: Cuando llegaron menos bloques al día, las comisiones fueron más altas
-- **F5** (major, segment 34): “Menos bloques (más lentos)” and “los bloques llegaron más lentos” attach slowness to the blocks. The horizontal axis measures a change in arrival frequency, not the speed of an individual block.  
-  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: diagrama de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. El eje horizontal muestra el cambio en el número de bloques al día, con menos bloques al día hacia la derecha; el eje vertical muestra el cambio en la tasa de comisión mediana. Los puntos siguen una tendencia ascendente hacia la derecha: cuando los bloques llegaron con menor frecuencia, la tasa de comisión mediana subió.
-- **F6** (major, segment 36): “Bloques más rápidos” sounds like a label for individual blocks. This side of the axis shows an increase in blocks per day.  
-  Proposed fix: ← Más bloques al día
-- **F7** (major, segment 37): “Bloques más lentos” sounds like a label for individual blocks. This side of the axis shows a decrease in blocks per day.  
-  Proposed fix: Menos bloques al día →
-- **F8** (major, segment 40): “Menos bloques (más lentos)” and “los bloques llegaron más lentos” attach slowness to the blocks. The horizontal axis measures a change in arrival frequency, not the speed of an individual block.  
-  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: diagrama de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. El eje horizontal muestra el cambio en el número de bloques al día, con menos bloques al día hacia la derecha; el eje vertical muestra el cambio en la tasa de comisión mediana. Los puntos siguen una tendencia ascendente hacia la derecha: cuando los bloques llegaron con menor frecuencia, la tasa de comisión mediana subió.
-- **F9** (major, segment 42): “Bloques más rápidos” sounds like a label for individual blocks. This side of the axis shows an increase in blocks per day.  
-  Proposed fix: ← Más bloques al día
-- **F10** (major, segment 43): “Bloques más lentos” sounds like a label for individual blocks. This side of the axis shows a decrease in blocks per day.  
-  Proposed fix: Menos bloques al día →
-- **F11** (major, segment 52): “El extremo barato del mercado de comisiones subió más” says that a market segment rose without clearly naming what rose. The standalone title should make clear that the lowest fee rates rose the most.  
-  Proposed fix: Las tasas de comisión más bajas fueron las que más subieron
-- **F12** (major, segment 136): “Si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta sigue sin resolver” can read as a malformed conditional. The limitation is that whether either factor changes the response remains unresolved.  
-  Proposed fix: Sigue sin resolverse si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta.
-- **F13** (critical, segment 151): “Observación · Respaldado” changes both the claim type and the result. The English labels the block-fullness result an unresolved classification, not a supported observation.  
-  Proposed fix: <span class="fmeta"><a href="#finding-N1">Hallazgo 3</a> · Clasificación · <b>Sin resolver</b></span><br>Pendiente de los periodos más llenos menos la de los menos llenos, como proporción de la pendiente de la mediana: -49 % (de -144 % a +14 %).
-- **F14** (critical, segment 152): “Observación · Respaldado” changes both the claim type and the result. The English labels the mining-concentration result an unresolved classification, and the translated body itself still says “en conjunto sin resolver”.  
-  Proposed fix: <span class="fmeta"><a href="#finding-N2">Hallazgo 4</a> · Clasificación · <b>Sin resolver</b></span><br>Cambio de la pendiente a lo largo del rango intercuartílico de concentración, como proporción de la pendiente: límite inferior +44 % (de -13 % a +148 %), límite superior +28 % (de +12 % a +199 %, opuesto a la predicción de restricción); en conjunto sin resolver según la regla fijada de antemano.
+- **F1** (critical, segment 1): “Con bloques de Bitcoin más lentos, comisiones más altas” drops the past tense and can read as a general rule. “Bloques más lentos” can also suggest that individual blocks were slower, rather than that blocks arrived less often.  
+  Proposed fix: Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas
+- **F2** (critical, segment 2): “Bajaron con más, sobre todo las baratas” leaves the comparison incomplete and does not clearly say what changed most. “Ocupación y pools” omits concentration and does not identify what remained unresolved about blocks and mining pools.  
+  Proposed fix: De 2016 a 2024, las tasas de comisión de Bitcoin subieron cuando llegaron menos bloques al día y bajaron cuando llegaron más. Las tasas más bajas fueron las que más cambiaron. No se resolvió si la ocupación de los bloques o la concentración de la minería en unos pocos pools de minería reforzaban ese efecto.
+- **F3** (critical, segment 4): “Con bloques de Bitcoin más lentos, comisiones más altas” drops the past tense and obscures that the comparison is about how often blocks arrived.  
+  Proposed fix: Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas
+- **F4** (major, segment 5): “Los mineros se suman o se apagan” makes the miners themselves sound like the things being switched off, obscuring what changes the supply of block space.  
+  Proposed fix: cuando se incorporan mineros o estos apagan sus equipos
+- **F5** (major, segment 32): Read on its own, “Bloques más lentos” does not clearly identify the chart’s comparison: fewer Bitcoin blocks arriving per day, not slower individual blocks.  
+  Proposed fix: Menos bloques de Bitcoin al día, comisiones más altas
+- **F6** (major, segment 52): “Las comisiones más baratas subieron más” can be read as a finding about total fees on the cheapest transactions. The chart compares fee rates at different points of Bitcoin’s fee market.  
+  Proposed fix: Las tasas de comisión más bajas de Bitcoin fueron las que más subieron
+- **F7** (major, segment 53): In the chart subtitle, “llegaron un 10 % más lento” can be read as a change in the time between blocks rather than the study’s defined comparison of 10 % fewer blocks per day.  
+  Proposed fix: Cuánto más alta fue la tasa de comisión cuando llegaron un 10 % menos de bloques al día, en tres puntos del mercado de comisiones, 2016–2024
+- **F8** (major, segment 54): In standalone alt text, “llegaron un 10 % más lento” leaves it unclear whether the percentage describes elapsed time or the number of blocks per day.  
+  Proposed fix: cuando llegaron un 10 % menos de bloques al día
+- **F9** (major, segment 58): In standalone alt text, “llegaron un 10 % más lento” leaves it unclear whether the percentage describes elapsed time or the number of blocks per day.  
+  Proposed fix: cuando llegaron un 10 % menos de bloques al día
+- **F10** (critical, segment 104): “El piso de comisiones impide que bajen más” makes the floor sound like a hard lower limit. The study describes a level wallets commonly pay, not a rule that prevents lower fees.  
+  Proposed fix: Cuando las comisiones se mantienen en el piso, ¿cuánto espacio de bloque queda sin usar y quién paga por encima de ese piso?
+- **F11** (major, segment 107): “Cuando los bloques llegaban lentamente” loses the preceding pattern conveyed by “had been coming” and can suggest slow individual arrivals rather than lower arrival frequency.  
+  Proposed fix: En los años estudiados, las tasas de comisión fueron más altas cuando los bloques venían llegando con menor frecuencia, sobre todo en las transacciones más baratas.
+- **F12** (major, segment 139): “Intervalos […] de ocupación relativa” sounds like intervals for a measure of how full the blocks were. The interval is for the difference in slopes by fullness, scaled to the magnitude of the median fee-rate slope.  
+  Proposed fix: los intervalos para la diferencia entre los extremos barato y caro y para la diferencia de pendientes por ocupación, expresada como proporción del valor absoluto de la pendiente de la tasa de comisión mediana
+- **F13** (major, segment 171): “Diferencia por ocupación […] (absoluta)” can be read as an absolute-value difference, even though the interval is signed. Here “absolute” distinguishes the unscaled slope difference from the proportional estimate.  
+  Proposed fix: diferencia por ocupación de -2.82 a 0.01 (en unidades de la pendiente, sin expresar la diferencia como proporción)
 
 ## Could not verify
 
-- In segment 166, “only if both are opposite or no material interaction” is ambiguous about whether one bound can be classified as opposite and the other as showing no material interaction. The Spanish permits that combination; the full P020 rule was not supplied to verify it.
+- In segment 166, the English does not unambiguously say whether one concentration bound classified as “opposite” and the other as “no material interaction” can jointly yield “not supported.” The Spanish permits that combination; the full protocol would settle the reading.

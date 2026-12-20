@@ -1,206 +1,206 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "pt-BR",
- "translation_sha256": "73c98192d7c4e479e12f2b08149f4d8b4476d3c0202c9ea26c8b5f22df9637c6",
+ "translation_sha256": "b4252b45c8701d9d0f78d4c1fbcac674d17923d157acfb01624414fd99ccf4da",
  "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 121033,
- "tokens_in": 30221,
- "tokens_out": 10294,
- "cost_usd": 0.0817,
+ "bytes_sent": 121289,
+ "tokens_in": 30267,
+ "tokens_out": 8242,
+ "cost_usd": 0.0715,
  "usage": {
-  "prompt_tokens": 30221,
-  "completion_tokens": 10294,
-  "total_tokens": 40515,
+  "prompt_tokens": 30267,
+  "completion_tokens": 8242,
+  "total_tokens": 38509,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8121,
+   "cached_tokens": 8121,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7059,
+   "reasoning_tokens": 5859,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Somente após as correções abaixo. A tradução omite o Bitcoin no título, confunde taxas por byte com taxas em geral em vários textos reutilizáveis e deixa ambíguas algumas referências a estimativas e critérios de exclusão.",
+ "verdict": "Only after the fixes below. The description needs to distinguish fee rates from total fees, and several titles and chart labels need to make clear that the study measured how often blocks arrived. A few methods and disclosure passages also need more precise wording before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Com blocos mais lentos” omite o Bitcoin e pode sugerir que os blocos em si eram mais lentos, em vez de chegarem com menos frequência. O título perde seu assunto quando lido isoladamente.",
-   "fix": "Quando os blocos do Bitcoin chegavam com menos frequência, as taxas eram mais altas"
+   "problem": "“Blocos do Bitcoin mais lentos” can be read as blocks taking longer to process. The finding is about how often blocks arrived.",
+   "fix": "Quando os blocos do Bitcoin chegaram com menos frequência, as taxas foram mais altas"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“As taxas do Bitcoin” não identifica a taxa por byte, que foi a medida do estudo. “Caíram com mais frequentes, mais as baixas” deixa obscuro que as taxas por byte mais baixas foram as que mais variaram. “Ocupação e concentração de pools” também não explica, em uma descrição isolada, o que estava em aberto.",
-   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência. As taxas mais baixas foram as que mais variaram. Ficou em aberto se a ocupação dos blocos ou a concentração da mineração em poucos grupos alterava essa resposta."
+   "problem": "“As taxas do Bitcoin” does not identify the measured quantity as fee rates. “Caíram com mais, sobretudo as baixas” leaves the comparison unfinished and can imply that only the decrease was greatest at the cheap end. “Ocupação e concentração de pools” does not identify what occupancy or concentration refers to.",
+   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência. As menores taxas foram as que mais variaram. Ficou em aberto se blocos cheios ou a concentração da mineração em poucos pools reforçaram esse efeito."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 4,
-   "problem": "“Com blocos mais lentos” omite o Bitcoin e não deixa claro que a comparação é entre frequências de chegada dos blocos.",
-   "fix": "Quando os blocos do Bitcoin chegavam com menos frequência, as taxas eram mais altas"
+   "problem": "“Blocos do Bitcoin mais lentos” describes the blocks themselves as slower rather than saying they arrived less frequently.",
+   "fix": "Quando os blocos do Bitcoin chegaram com menos frequência, as taxas foram mais altas"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 8,
-   "problem": "“Foram as que mais variaram” pode ser lido como um achado sobre volatilidade geral, em vez da maior alta associada à redução na frequência dos blocos.",
-   "fix": "<b>De 2016 a 2024, quando os blocos chegaram com uma frequência 10% menor, a taxa por byte típica foi cerca de 36% mais alta, e o maior aumento ocorreu nas transações mais baratas.</b>"
+   "segment": 32,
+   "problem": "In the chart title, “Blocos mais lentos” can suggest slower block processing rather than fewer blocks arriving per day.",
+   "fix": "Menos blocos do Bitcoin por dia, taxas mais altas"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Quando mineradores se desligam” sugere que os próprios mineradores se desligam. O inglês se refere à interrupção da atividade de mineração, com a retirada de poder computacional.",
-   "fix": "quando mineradores desligam seus equipamentos, os blocos chegam com menos frequência"
+   "segment": 36,
+   "problem": "“Blocos mais rápidos” can be read as faster individual blocks. The axis refers to more blocks arriving per day.",
+   "fix": "← Mais blocos por dia"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "“Taxas” substitui a medida específica, “fee rates”. Além disso, em “os períodos variam”, são os períodos, e não a quantidade de blocos por dia em cada período, que aparecem como referente da faixa.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de linhas do número de blocos por dia em cada período de dificuldade de duas semanas, de 2016 a 2024, em comparação com a meta de 144 blocos por dia. O número diário de blocos variou de cerca de 104 a 175 entre os períodos."
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Blocos mais lentos” can be read as slower individual blocks. The axis refers to fewer blocks arriving per day.",
+   "fix": "Menos blocos por dia →"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Taxas” substitui a medida específica, “fee rates”, e “os períodos variam” atribui a faixa aos períodos, não ao número de blocos por dia em cada período.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de linhas do número de blocos por dia em cada período de dificuldade de duas semanas, de 2016 a 2024, em comparação com a meta de 144 blocos por dia. O número diário de blocos variou de cerca de 104 a 175 entre os períodos."
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Blocos mais rápidos” can be read as faster individual blocks. The axis refers to more blocks arriving per day.",
+   "fix": "← Mais blocos por dia"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 32,
-   "problem": "No título isolado do gráfico, “Blocos mais lentos” pode ser entendido como processamento mais lento de cada bloco, não como a chegada de menos blocos por dia.",
-   "fix": "Blocos menos frequentes, taxas mais altas"
+   "segment": 43,
+   "problem": "“Blocos mais lentos” can be read as slower individual blocks. The axis refers to fewer blocks arriving per day.",
+   "fix": "Menos blocos por dia →"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 34,
-   "problem": "“Menos blocos (mais lentos)” atribui a lentidão aos blocos em si, e “os pontos sobem para a direita” não deixa claro que quem tem inclinação ascendente é o conjunto dos pontos.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de dispersão de 241 pares de períodos de dificuldade consecutivos, de 2016 a 2024. O eixo horizontal mostra a variação no número de blocos por dia, com reduções à direita; o vertical, a variação na taxa por byte mediana. O conjunto dos pontos tem inclinação ascendente da esquerda para a direita: quando os blocos chegaram com menos frequência, a taxa por byte mediana subiu."
+   "segment": 52,
+   "problem": "“A ponta barata do mercado de taxas subiu mais” makes it sound as if a market segment rose. The chart shows that the lowest fee rates rose the most.",
+   "fix": "As taxas por byte mais baixas do Bitcoin foram as que mais subiram"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 40,
-   "problem": "“Menos blocos (mais lentos)” atribui a lentidão aos blocos em si, e “os pontos sobem para a direita” não deixa claro que quem tem inclinação ascendente é o conjunto dos pontos.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de dispersão de 241 pares de períodos de dificuldade consecutivos, de 2016 a 2024. O eixo horizontal mostra a variação no número de blocos por dia, com reduções à direita; o vertical, a variação na taxa por byte mediana. O conjunto dos pontos tem inclinação ascendente da esquerda para a direita: quando os blocos chegaram com menos frequência, a taxa por byte mediana subiu."
+   "segment": 54,
+   "problem": "“Intervalos de 95% de quanto mais alta ficou a taxa” can be parsed as 95% of the increase, rather than as intervals around the estimated increases.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte: o gráfico de pontos mostra quanto as taxas por byte foram mais altas quando chegaram 10% menos blocos por dia. As estimativas e seus intervalos de 95% são: décima parte mais barata +79% (46% a 104%), mediana +36% (21% a 46%), décima parte mais cara +16% (8% a 24%)."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 46,
-   "problem": "“Os pontos se inclinam” descreve os pontos individuais como se tivessem inclinação. O inglês descreve a tendência do conjunto. “Blocos mais lentos” também obscurece que a comparação é de frequência.",
-   "fix": "Os pontos formam uma tendência ascendente do canto inferior esquerdo ao superior direito: taxas mais altas coincidiram com a chegada de blocos menos frequentes."
+   "segment": 58,
+   "problem": "“Intervalos de 95% de quanto mais alta ficou a taxa” can be parsed as 95% of the increase, rather than as intervals around the estimated increases.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte: o gráfico de pontos mostra quanto as taxas por byte foram mais altas quando chegaram 10% menos blocos por dia. As estimativas e seus intervalos de 95% são: décima parte mais barata +79% (46% a 104%), mediana +36% (21% a 46%), décima parte mais cara +16% (8% a 24%)."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Foram as que mais variaram” pode ser lido como uma comparação da volatilidade das taxas em geral. O título se refere à resposta à redução na frequência dos blocos.",
-   "fix": "As taxas por byte das transações mais baratas foram as que mais subiram quando os blocos chegaram com menos frequência"
+   "segment": 71,
+   "problem": "“Nenhum intervalo resolve a sua pergunta” can sound like a reference to the reader’s question. The alt text needs to state which questions the intervals leave open.",
+   "fix": "Replace “nenhum intervalo resolve a sua pergunta” with “os intervalos não permitem concluir se a resposta das taxas por byte muda quando os blocos estão mais cheios ou quando a mineração está mais concentrada”."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“Com blocos 10% mais lentos” atribui os 10% à velocidade dos blocos em si, não à redução na frequência com que chegaram.",
-   "fix": "Quando a frequência de chegada dos blocos foi 10% menor, as taxas na ponta barata ficaram cerca de 79% mais altas (faixa de 46% a 104%); no meio, cerca de 36%; na ponta cara, cerca de 16% (faixa de 8% a 24%)."
+   "severity": "major",
+   "segment": 77,
+   "problem": "“Nenhum intervalo resolve a sua pergunta” can sound like a reference to the reader’s question. The alt text needs to state which questions the intervals leave open.",
+   "fix": "Replace “nenhum intervalo resolve a sua pergunta” with “os intervalos não permitem concluir se a resposta das taxas por byte muda quando os blocos estão mais cheios ou quando a mineração está mais concentrada”."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 54,
-   "problem": "“Intervalos de 95% de quanto mais alta ficou a taxa” permite ler 95% como uma fração do aumento, em vez do nível dos intervalos que acompanham as estimativas.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos que mostra quanto a taxa por byte subiu quando os blocos chegaram com uma frequência 10% menor. Estimativas e intervalos de 95%: décima parte mais barata +79% (46% a 104%), mediana +36% (21% a 46%), décima parte mais cara +16% (8% a 24%)."
+   "segment": 96,
+   "problem": "“Os blocos ficam parcialmente vazios” drops the distinction between blocks merely being partly empty and blocks being left partly empty despite transactions waiting. That distinction matters to the proposed check for withholding space.",
+   "fix": "se as taxas sobem enquanto os blocos são deixados parcialmente vazios mesmo com transações à espera, algo que este estudo não testou"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 58,
-   "problem": "“Intervalos de 95% de quanto mais alta ficou a taxa” permite ler 95% como uma fração do aumento, em vez do nível dos intervalos que acompanham as estimativas.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos que mostra quanto a taxa por byte subiu quando os blocos chegaram com uma frequência 10% menor. Estimativas e intervalos de 95%: décima parte mais barata +79% (46% a 104%), mediana +36% (21% a 46%), décima parte mais cara +16% (8% a 24%)."
+   "segment": 103,
+   "problem": "“Ao testar essa relação” adds a reference to surrounding text and makes “as taxas” read as the subject of “testar”. The English question names the relationship it asks about without that reference.",
+   "fix": "No teste com os dados ainda não vistos dos períodos de 2027, as taxas ainda sobem quando os blocos chegam com menos frequência?"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 69,
-   "problem": "“Ocupação e concentração” não identifica o que está ocupado nem o que se concentra. Em português, “ocupação” sem complemento também pode ser entendida como emprego ou profissão.",
-   "fix": "Ocupação dos blocos e concentração da mineração: duas perguntas em aberto"
+   "segment": 104,
+   "problem": "“O piso de taxas se impõe” can suggest that someone imposes a minimum fee. “Binds” asks about the case where the floor actually limits how low fees can go.",
+   "fix": "Quando o piso limita até onde as taxas podem cair, quanto espaço de bloco fica sem uso e quem paga acima do piso?"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 71,
-   "problem": "“Taxas” omite que o gráfico trata de taxas por byte. A posição de “como fração da resposta habitual” também deixa obscuro que essa é a escala das estimativas de mudança na resposta.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos com intervalos de 95%. As mudanças estimadas são expressas como frações da resposta habitual da taxa por byte, com uma faixa sombreada de -25% a +25%. O gráfico mostra blocos mais cheios e os cenários de limite inferior e superior da concentração da mineração. Nenhum intervalo permite responder à pergunta correspondente."
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Blocos ficam parcialmente vazios” drops “are left,” which connects the proposed check to unused capacity rather than simply describing block occupancy.",
+   "fix": "As taxas sobem enquanto os blocos são deixados parcialmente vazios, depois de levar em conta a passagem do tempo?"
   },
   {
    "id": "F18",
    "severity": "critical",
-   "segment": 77,
-   "problem": "“Taxas” omite que o gráfico trata de taxas por byte. A posição de “como fração da resposta habitual” também deixa obscuro que essa é a escala das estimativas de mudança na resposta.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos com intervalos de 95%. As mudanças estimadas são expressas como frações da resposta habitual da taxa por byte, com uma faixa sombreada de -25% a +25%. O gráfico mostra blocos mais cheios e os cenários de limite inferior e superior da concentração da mineração. Nenhum intervalo permite responder à pergunta correspondente."
+   "segment": 121,
+   "problem": "“Antes que esses períodos sejam examinados” allows the data to be seen before the rules are set, provided they have not been examined. The English commitment is that the rules will be set before the periods are seen.",
+   "fix": "Um teste com os dados dos períodos de 2027, com script de execução próprio e regras definidas antes que esses dados sejam vistos, será publicado como uma nova versão datada, e esta versão será mantida."
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“Intervalos de barato menos caro e de ocupação relativa” pode ser lido como uma diferença entre preços e como uma medida da própria ocupação. Os intervalos são de contrastes entre inclinações.",
-   "fix": "O que houve de novo na execução foram os intervalos bootstrap, a divisão fixa por ocupação, os intervalos para a diferença entre as inclinações nas pontas barata e cara e para a diferença relativa entre as inclinações dos grupos de maior e menor ocupação, além das análises de sensibilidade."
+   "severity": "critical",
+   "segment": 179,
+   "problem": "“Percentil de taxa igual a zero” can refer to a percentile of total fees. The exclusion rule applies to a zero fee-rate percentile.",
+   "fix": "Pares sem retorno do preço ou com um percentil de taxa por byte igual a zero são descartados."
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 144,
-   "problem": "“Agrupamento de pagamentos” restringe “exchange batching” a pagamentos, e “aumento da taxa oferecida para transações pendentes” pode excluir mecanismos de fee-bumping que aumentam a taxa efetiva de um pacote sem alterar a taxa da transação original.",
-   "fix": "<b>Alternativas não testadas:</b> taxas padrão e reajustes de taxas nas carteiras, agrupamento de operações em transações por corretoras e demanda por serviços, mecanismos de aumento da taxa efetiva para acelerar a confirmação (fee-bumping) e seleção de pacotes, e mudanças de protocolo como o SegWit podem alterar a composição das taxas por byte das transações confirmadas ou o quanto cabe em um bloco. Alguns desses fatores podem atuar sobretudo na ponta barata."
+   "segment": 184,
+   "problem": "“Lido ao contrário” does not clearly say that the fee response is obtained by taking the reciprocal of the demand elasticity.",
+   "fix": "Tomando o recíproco dessa elasticidade, obtém-se uma resposta das taxas de cerca de 1,4–2,5% por 1% de mudança na capacidade."
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 170,
-   "problem": "Em “Comprimento de bloco do bootstrap de 4 e 16 pares”, os tamanhos podem ser lidos como referentes ao bootstrap inteiro, não aos blocos de reamostragem.",
-   "fix": "<b>Bootstrap com blocos de 4 e de 16 pares:</b> nenhuma decisão mudou."
+   "severity": "critical",
+   "segment": 184,
+   "problem": "“Taxas diárias por unidade de espaço de bloco” imports the study’s block-space measure into the description of Brown, Chiu and Koeppl’s work. The English explicitly distinguishes their measure, USD per KB.",
+   "fix": "estimam, para cada dia, as taxas em USD por KB em função do congestionamento, do preço e da adoção do SegWit em 2016–2021"
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 171,
-   "problem": "“Diferença por ocupação ... (absoluta)” pode ser lido como valor absoluto da diferença, incompatível com o limite negativo. O inglês distingue a diferença em unidades da inclinação da diferença expressa como fração de outra inclinação.",
-   "fix": "diferença entre as inclinações dos grupos de maior e menor ocupação de -2,82 a 0,01 (em unidades da inclinação, sem normalização)"
+   "segment": 186,
+   "problem": "“Cada revisão” can refer to each revision of the study, especially given the separate “Registro de revisões.” The English promises access to the assessments and the authors’ responses.",
+   "fix": "cada avaliação com as nossas respostas"
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 174,
-   "problem": "“Barato menos caro” não identifica a diferença entre inclinações, e “fração por ocupação” parece indicar uma fração de blocos ocupados. As faixas dizem respeito aos contrastes de resposta.",
-   "fix": "diferença entre as inclinações nas pontas barata e cara de -3,55 a -4,41; diferença entre as inclinações dos grupos de maior e menor ocupação, como fração da magnitude da inclinação da mediana, de -29% a -68%"
+   "severity": "major",
+   "segment": 204,
+   "problem": "“Percentis de taxa” leaves it unclear whether the period table contains percentiles of total fees or of fee rates. It contains fee-rate percentiles.",
+   "fix": "percentis da taxa por byte"
   },
   {
    "id": "F24",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "“Pares sem retorno de preço” pode incluir pares cujo retorno foi zero. O critério em inglês exclui pares para os quais falta o dado de retorno, não pares em que o preço ficou estável.",
-   "fix": "São descartados os pares para os quais falta o dado de retorno do preço ou em que um percentil da taxa por byte é igual a zero."
+   "severity": "major",
+   "segment": 207,
+   "problem": "“Revisões” can be mistaken for revisions to the study rather than the assessments published unedited with the authors’ responses.",
+   "fix": "<b>Avaliações:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">todas as avaliações, sem edição, com as nossas respostas</a>."
   }
  ],
  "could_not_verify": [
-  "Os segmentos não informam quais gráficos estão marcados como exclusivos da página (page_only)."
+  "The segments do not show which charts are marked page-only or how their titles, labels and captions appear in the rendered charts."
  ],
  "responses": {}
 }
