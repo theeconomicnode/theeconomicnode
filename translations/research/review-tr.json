@@ -1,69 +1,41 @@
 {
  "page": "/research/",
  "lang": "tr",
- "translation_sha256": "775bc5642930ae76d0f2cf533c2ab1f2a8484d52e52263c9a462e7e5dd6ee72c",
+ "translation_sha256": "f41732905e751f16654d813d902d577ccdbbfd2e754f8ff51e23416e693aef64",
  "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 41873,
- "tokens_in": 9733,
- "tokens_out": 3088,
- "cost_usd": 0.0252,
+ "bytes_sent": 41960,
+ "tokens_in": 9758,
+ "tokens_out": 1455,
+ "cost_usd": 0.017,
  "usage": {
-  "prompt_tokens": 9733,
-  "completion_tokens": 3088,
-  "total_tokens": 12821,
+  "prompt_tokens": 9758,
+  "completion_tokens": 1455,
+  "total_tokens": 11213,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2394,
+   "reasoning_tokens": 1310,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation must make clear what the register lists, that it is the definitive index of the project's publications, and how the timing of protocols and Bitcoin timestamps relates to the tests.",
+ "verdict": "Only after the fix below. The translation should make clear that the register is the definitive index of the project's publications.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Her biri bulgusunu tek cümleyle vererek” makes each study, rather than the register, the source of the one-sentence summary. “Hiçbir şey bulamayan ya da beklediğimizden azını bulan sonuçlar” makes the results themselves do the finding and obscures which results are included.",
-   "fix": "Yayımladığımız tüm çalışmalar burada en yeniden en eskiye doğru sıralanır ve her çalışmanın bulgusu tek cümleyle özetlenir. Bir şey saptanmadığında ya da sonuç beklediğimizden daha sınırlı kaldığında da sonuç listelenir."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
    "segment": 6,
-   "problem": "“Yetkili dizin” reads as an authorized index, not the definitive index readers should rely on.",
-   "fix": "Yayımladığımız her şey için esas alınacak dizin bu kayıttır."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 8,
-   "problem": "“Çalıştırmadan önce” leaves unclear what was run. The English says the protocol was fixed before the tests were run.",
-   "fix": "Testler yürütülmeden önce belirlenmiş bir protokole göre sınanan özgün ampirik bulgular."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 21,
-   "problem": "“Çalıştırmadan önce alınmış” leaves the run unnamed and can refer to when the timestamp was obtained. The English specifies that the timestamp itself was made before the tests were run.",
-   "fix": "<b>Yöntem ve dondurulmuş protokolü.</b> Testler ve geçme/kalma kuralları, bunların ne zaman belirlendiğini gösteren kanıtla birlikte sunulur. Bu kanıt, varsa testler yürütülmeden önce Bitcoin üzerinde oluşturulmuş bir zaman damgası, yoksa kendi iç kaydımızdır. Çalışma, hangisinin kullanıldığını belirtir."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Bitcoin zaman damgasının çalıştırmadan önce mi sonra mı alındığı” can be read as when the timestamp was obtained rather than when it was created, and leaves unclear what was run. The ledger distinguishes timestamps created before the tests from those created after them.",
-   "fix": "Herkese açık protokol defterimiz, dondurduğumuz her protokolün parmak izini ve gerçek tarihlerini listeler; Bitcoin zaman damgasının testler yürütülmeden önce mi sonra mı oluşturulduğunu da belirtir."
+   "problem": "“Yetkili dizin” suggests an index that has been granted authority, rather than the definitive index readers should rely on for everything the project publishes.",
+   "fix": "Bu kayıt, yayımladığımız her şey için esas alınacak dizindir."
   }
  ],
  "could_not_verify": [],
