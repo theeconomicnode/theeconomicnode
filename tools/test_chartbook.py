@@ -21,18 +21,35 @@ class Editions(unittest.TestCase):
     def test_ids(self):
         self.assertEqual(CB.edition_ids(dt.date(2026, 12, 15)), [])
         self.assertEqual([i[0] for i in CB.edition_ids(dt.date(2026, 12, 31))], ['2026-12'])
+        self.assertEqual(CB.edition_ids(dt.date(2026, 12, 19))[0][2], dt.date(2026, 12, 19))   # live: grows daily
+        self.assertEqual(CB.edition_ids(dt.date(2027, 1, 20))[0][2], dt.date(2026, 12, 31))    # then final
         ids = CB.edition_ids(dt.date(2027, 2, 1))
-        self.assertEqual([i[0] for i in ids], ['2027-02', '2027-01', '2026-12'])
+        self.assertEqual([i[0] for i in ids], ['2027-01', '2026-12'])
         self.assertEqual(ids[0][2], dt.date(2027, 1, 31))
+
+    def test_every_study_before_this_month_is_in_an_edition(self):
+        # Founder, Dec 19, 2026 (release-process audit item 14; PR 590 fixed a December cut-off that left a study out):
+        # on any day, every study published before the current month is in the newest edition, and December 2026's
+        # live edition also holds every study published so far that month. A study published this month (from
+        # January 2027) waits for its month's edition, issued on the 1st of the next month.
+        day = dt.date(2026, 12, 16)
+        while day <= dt.date(2028, 1, 10):
+            ids = CB.edition_ids(day)
+            newest_cutoff = ids[0][2]
+            month_start = day.replace(day=1)
+            covered = day if day <= CB.FIRST[2] else month_start - dt.timedelta(days=1)
+            self.assertGreaterEqual(newest_cutoff, covered, day)
+            self.assertEqual(len({i[0] for i in ids}), len(ids), day)   # one edition per month
+            day += dt.timedelta(days=1)
 
     def test_cutoff_new_and_versions(self):
         with tempfile.TemporaryDirectory() as root:
             study(root, 'a', '2', snap=('1', '2027-01-10'))
             study(root, 'b', '1')
             reg = {'studies': [{'slug': 'a', 'title': 'A', 'published': True, 'date': '2026-12-10', 'territory': 'X'},
-                               {'slug': 'b', 'title': 'B', 'published': True, 'date': '2026-12-20', 'territory': 'X'},
+                               {'slug': 'b', 'title': 'B', 'published': True, 'date': '2027-01-20', 'territory': 'X'},
                                {'slug': 'c', 'title': 'C', 'published': False, 'date': '2026-12-11'}]}
-            eds = CB.editions(root, reg, dt.date(2027, 2, 2))
+            eds = CB.editions(root, reg, dt.date(2027, 3, 2))
             self.assertEqual([e['id'] for e in eds], ['2027-02', '2027-01', '2026-12'])
             dec, jan, feb = eds[2], eds[1], eds[0]
             self.assertEqual([i['slug'] for i in dec['items']], ['a'])

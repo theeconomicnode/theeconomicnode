@@ -11,7 +11,7 @@ The two angles (founder decision, December 10, 2026):
             alternative explanation (study.json counterargument) when it fits
 
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
-short_answer, finding_type, limitations), or, for a study that sets "shorts" in study.json, sentences that appear word for
+short_answer, finding_type, limitations), or, for a study that sets [[shorts]] in distribution/media/<slug>.toml (study.json "shorts" in older packages), sentences that appear word for
 word in the published page (narration.py's extract). Nothing is summarised or reworded, so a Short can't claim more than
 the study. The voice is the podcast's (Phonon, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
 in the spoken closing line, in the description, and to YouTube (containsSyntheticMedia).
@@ -41,7 +41,10 @@ OUTRO = 'Read by an AI-generated voice from the published study. The full study,
 
 
 def load(study_dir):
-    sj = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'distribute'))
+    import postqueue as Q   # the shorts block lives in distribution/media/<slug>.toml since Dec 19, 2026
+    with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as fh:
+        sj = Q.with_media(json.load(fh))
     page = os.path.join(study_dir, 'index.html')
     text = ' '.join(t for _, t in N.extract(open(page, encoding='utf-8').read())) if os.path.isfile(page) else ''
     return sj, text
@@ -58,7 +61,7 @@ def scripts(sj, page_text):
     custom = {c.get('angle'): c for c in sj.get('shorts') or []}
     unknown = set(custom) - set(ANGLES)
     if unknown:
-        sys.exit(f'study.json shorts: unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
+        sys.exit(f'shorts (distribution/media/<slug>.toml): unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
     chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
     for angle in ANGLES:
         if angle in custom:
@@ -90,7 +93,7 @@ def scripts(sj, page_text):
                 lines.append((f'The strongest alternative explanation: {ca}', f'study.json counterargument (on the page): \'{ca}\''))
         est = seconds([x for x, _ in lines])
         if est > TARGET_S:
-            sys.exit(f'{angle} Short: about {est:.0f} s, over {TARGET_S} s. Choose shorter published sentences in study.json "shorts".')
+            sys.exit(f'{angle} Short: about {est:.0f} s, over {TARGET_S} s. Choose shorter published sentences in distribution/media/<slug>.toml [[shorts]].')
         bad = N.forbidden(' '.join(x for x, _ in lines))
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))

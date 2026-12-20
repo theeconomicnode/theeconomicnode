@@ -1,0 +1,77 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "de",
+ "translation_sha256": "6076dcce9cc30fb4a6edb35613c8cd334d0eeefb7f56c26995238bcfa70891b5",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41699,
+ "tokens_in": 9897,
+ "tokens_out": 6242,
+ "cost_usd": 0.0411,
+ "usage": {
+  "prompt_tokens": 9897,
+  "completion_tokens": 6242,
+  "total_tokens": 16139,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5527,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description blurs when the authors use the framework and leaves out its use by readers. The translation also broadens a stated exclusion and makes two evidentiary requirements less clear.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "\"wie wir sie vor Studien nutzen und auf jede On-Chain-Aussage anwenden\" replaces \"before designing a study\" with the less precise \"before studies\" and makes applying the framework sound like something the authors do, rather than something the reader is shown how to do.",
+   "fix": "Eine Übersicht mit vier Kategorien dazu, was sich anhand von Bitcoins öffentlichem Register beantworten lässt und was nicht, wie wir diese Einteilung nutzen, bevor wir eine Studie entwerfen, und wie Sie sie auf jede On-Chain-Aussage anwenden können."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "\"börsennotierten\" and \"nicht börsennotierten\" make stock-exchange listing the dividing line. That is narrower than \"public company\" and broadens the stated exclusion for \"private companies\" to cover companies whose shares are publicly traded without an exchange listing.",
+   "fix": "Replace \"eines börsennotierten Unternehmens\" with \"eines Unternehmens mit öffentlich gehandelten Anteilen\" and \"nicht börsennotierten Unternehmen\" with \"Unternehmen, deren Anteile nicht öffentlich gehandelt werden\"."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "\"braucht unabhängige Stützung\" does not clearly convey that the link between the outside evidence and the specific on-chain activity must itself have independent evidentiary support.",
+   "fix": "Doch um solche Belege einer bestimmten Aktivität auf der Blockchain zuzuordnen, braucht es unabhängige Belege für diese Zuordnung. Eine solche Zuordnung ist möglicherweise nicht möglich."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 41,
+   "problem": "\"mit der anhängenden Unsicherheit\" is an unclear literal rendering. The English says that the uncertainty is reported alongside the result.",
+   "fix": "Wir geben das Ergebnis zusammen mit der damit verbundenen Unsicherheit an"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 47,
+   "problem": "\"braucht unabhängige Stützung\" obscures the distinction between outside sources adding evidence and independent evidence being needed to link those sources to specific blockchain records.",
+   "fix": "Externe Quellen wie Umfragen oder Handelsvolumen können zusätzliche Belege liefern. Um solche Quellen mit bestimmten Einträgen in der Blockchain zu verknüpfen, braucht es jedoch unabhängige Belege für diese Verknüpfung, und sie ist oft nicht möglich."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: round 3, 'vor Studien' is within the description limit and keeps both use and application; the reader-facing 'how to apply' is covered in the body; rewording would exceed the limit.",
+  "F2": "rejected: round 3, börsennotiert is the standard German rendering of 'public company'; the exclusion for private persons and companies is not weakened.",
+  "F3": "rejected: round 3, 'braucht unabhängige Stützung' says the link needs independent support, and the same sentence says it may be impossible; wording preference only. Repeated in F5.",
+  "F4": "rejected: round 3, 'mit der anhängenden Unsicherheit' is understandable German for the uncertainty reported with the result; style only.",
+  "F5": "rejected: round 3, repeat of F3; 'unabhängige Stützung' is acceptable and not a meaning error."
+ }
+}
