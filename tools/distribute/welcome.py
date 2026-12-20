@@ -29,7 +29,8 @@ welcome email is made by itself.
 Checks: the main link goes to Start here (/reading-paths/); no link to the research explorer until it launches; the
 playbook's wording rules (postqueue.FORBIDDEN, no addresses or ids; a phrase inside a plain denial such as "we won't
 send price predictions" passes); never "founder" or a personal name; no chain wording
-between studies (the reading-path rule).
+between studies (the reading-path rule); the weekly digest's plain-language test (no technical or process wording,
+no sentence over 35 words).
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, sys
 
@@ -39,7 +40,7 @@ sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
 import reading_paths as rp  # noqa: E402
 import explorer as EXPLORER  # noqa: E402
-from digest import check_text  # noqa: E402
+from digest import check_text, plain_errors  # noqa: E402
 
 EMAIL = os.path.join(q.ROOT, 'distribution', 'welcome-email.md')
 START = f'{q.SITE}/reading-paths/'
@@ -79,6 +80,8 @@ def check(subject=None, body=None):
     if re.search(r'\bfounder\b', subject + body, re.I):
         E.append('public copy never says "founder" (use "a human editor" if needed)')
     E += [f'chain wording "{m.group(0)}" (reading-path rule)' for m in rp.CHAIN.finditer(body)]
+    # The same plain-language test as the weekly digest (founder, December 20, 2026): the welcome is a newcomer's first email.
+    E += [f'not plain: {e}' for e in plain_errors(re.sub(r'\]\([^)]+\)', ']', body))]
     return E
 
 

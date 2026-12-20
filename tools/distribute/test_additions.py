@@ -40,7 +40,8 @@ class DigestTests(unittest.TestCase):
                                  send=lambda s, b, c: sent.append((s, b)) or {'url': 'u', 'id': 'i'}, today=dt.date(2027, 1, 18))
                 self.assertEqual(rc, 0)
                 self.assertEqual(len(sent), 1)
-                self.assertIn('2 new publications', sent[0][0])
+                self.assertEqual(sent[0][0], 'Study b, plus 1 more finding')     # newest leads; no count-only subject
+                self.assertIn('2 new studies this week', sent[0][1]); self.assertNotIn('publication', sent[0][0] + sent[0][1])
                 self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
                 self.assertIn("What it doesn't show", sent[0][1])
                 self.assertIn('**What we found.**', sent[0][1])
@@ -296,6 +297,62 @@ class DigestItemTests(unittest.TestCase):
             _, body = digest.compose(items, dt.date(2027, 1, 15))
             order = [body.index(x) for x in ('**What we found.** F.', '![A chart.]', '**Why it matters.** W.', "**What it doesn't show.** D.")]
             self.assertEqual(order, sorted(order))
+
+
+class DigestFrameTests(unittest.TestCase):
+    """Founder, December 20, 2026 (simulated email journey): question subject, menu, appeal order, for_you line, promise."""
+    def _root(self, root):
+        study_root(root, slug='a', date='2027-01-11', extra={'reader_question': 'Do big coins move more?', 'finding_sentence': 'They do.',
+                                                             'why_it_matters': 'W.', 'for_you': 'When you read this, check the size. Second sentence.',
+                                                             'key_chart': {'file': 'k.png', 'alt': 'A.', 'caption': 'Faster blocks, cheaper fees'}})
+        study_root(root, slug='b', date='2027-01-13', extra={'reader_question': 'Do fees rise when blocks slow?', 'finding_sentence': 'Yes.',
+                                                             'why_it_matters': 'It matters.'})
+
+    def test_subject_menu_order_and_for_you(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._root(root)
+            with mock.patch.object(q, 'ROOT', root):
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+                self.assertEqual(subject, 'Do fees rise when blocks slow? Plus 1 more finding')
+                self.assertLess(body.index('1. Do fees rise when blocks slow?'), body.index('2. Do big coins move more?'))
+                self.assertIn('**What this means for you.** When you read this, check the size.', body)
+                self.assertNotIn('Second sentence', body); self.assertNotIn('**Why it matters.** W.', body)
+                self.assertIn('**Why it matters.** It matters.', body)          # no for_you: the old field still shows
+                self.assertNotIn('Faster blocks, cheaper fees', body)           # a caption that is only a chart title
+                self.assertIn(digest.EMAIL_PROMISE, body); self.assertIn('/reading-paths/', body); self.assertIn('/glossary/', body)
+                os.makedirs(os.path.join(root, 'distribution'))
+                open(os.path.join(root, digest.ORDER_FILE), 'w').write('# appeal\na\n')
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+                self.assertEqual(subject, 'Do big coins move more? Plus 1 more finding')
+
+    def test_long_question_gives_way_to_title_and_single_item(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'reader_question': 'Is it true that ' + 'very ' * 20 + 'big coins move more?', 'finding_sentence': 'F.'})
+            with mock.patch.object(q, 'ROOT', root):
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertEqual(subject, 'Study a'); self.assertIn('One new study this week', body); self.assertNotIn('1. ', body)
+
+    def test_menu_is_not_plain_checked_and_abbreviation_cut_falls_back(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'finding_sentence': 'F.', 'why_it_matters': 'It matters.', 'for_you': 'In the U.S. Treasury market this is known.'})
+            study_root(root, slug='b', date='2027-01-13', extra={'finding_sentence': 'G.'})
+            with mock.patch.object(q, 'ROOT', root):
+                _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertIn('**Why it matters.** It matters.', body); self.assertNotIn('**What this means for you.**', body)
+            self.assertNotIn('1. ', digest.reader_text(body)); self.assertIn('2. Study b', body)
+
+    def test_support_field_warnings(self):
+        self.assertEqual(digest.study_email_warnings({'why_it_matters': 'One short sentence.', 'does_not_show': 'It is about coins.'}), [])
+        w = digest.study_email_warnings({'why_it_matters': 'One. Two. Three.', 'does_not_show': ' '.join(['word'] * 30) + '.'})
+        self.assertEqual(len(w), 2)
+
+
+class WelcomePlainTests(unittest.TestCase):
+    def test_welcome_must_be_plain(self):
+        import welcome
+        s, b = welcome.load()
+        self.assertEqual(welcome.check(s, b), [])
+        self.assertTrue(any('not plain' in e for e in welcome.check(s, b + '\nWe test each null hypothesis against a frozen protocol.\n')))
 
 
 class DigestPlainTests(unittest.TestCase):
