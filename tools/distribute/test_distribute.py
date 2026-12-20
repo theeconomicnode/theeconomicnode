@@ -498,6 +498,45 @@ class PackageTests(unittest.TestCase):
                 package.main([sd])
 
 
+class ReviewRoundTests(unittest.TestCase):
+    """Founder, Dec 19, 2026: at most three outside-review rounds per post."""
+    def test_rounds_count_only_after_an_open_critical_and_cap_at_three(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'post.toml')
+            post = q.Post(path, {'id': 'x'})
+            post.dir = d
+
+            def version(text, rnd, critical):
+                open(path, 'w').write(text)
+                rec = {'post_sha256': 'old', 'round': rnd,
+                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'major'}], 'responses': {}}
+                json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+            version('a', 1, True)
+            self.assertEqual(q.review_round(post), 2)
+            version('b', 2, False)
+            self.assertEqual(q.review_round(post), 1)      # a clean review resets the count
+            version('c', 3, True)
+            self.assertEqual(q.review_round(post), 4)
+            with mock.patch.object(q, 'needs_review', return_value=True):
+                E, W = q.check_review(post)
+            self.assertTrue(any('REVIEW ROUND CAP' in e for e in E))   # an error: held or escalated, never left to miss its slot
+            rec = json.load(open(os.path.join(d, 'review.json')))
+            rec['post_sha256'] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+            json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+            self.assertEqual(q.review_round(post), 3)      # the version that was reviewed keeps its round
+            # with two records, the newest decides, whatever their rounds
+            os.makedirs(os.path.join(d, 'r', 'x'))
+            with mock.patch.object(q, 'REVIEWS', os.path.join(d, 'r')):
+                json.dump({'post_sha256': 'older', 'round': 3, 'reviewed_at': '2026-12-19T01:00:00Z',
+                           'findings': [{'id': 'F1', 'severity': 'critical'}], 'responses': {}},
+                          open(os.path.join(d, 'review.json'), 'w'))
+                json.dump({'post_sha256': 'newer', 'round': 1, 'reviewed_at': '2026-12-19T09:00:00Z',
+                           'findings': [{'id': 'F1', 'severity': 'critical'}], 'responses': {}},
+                          open(os.path.join(d, 'r', 'x', 'review.json'), 'w'))
+                self.assertEqual(q.review_round(post), 2)
+
+
 class MetricsTests(unittest.TestCase):
     def test_report_from_records(self):
         import metrics
@@ -669,3 +708,39 @@ class RewriteMapTests(unittest.TestCase):
     def test_no_map(self):
         with tempfile.TemporaryDirectory() as root:
             self.assertIsNone(self.publish.rewrite_pr('abc123', root))
+
+
+class MediaDataTests(unittest.TestCase):
+    """Founder, Dec 19, 2026 (audit item 6): video slides and Shorts scripts live outside the signed package."""
+    def test_move_round_trips_and_readers_see_the_same_data(self):
+        st = {'id': 'T', 'slug': 'media-test', 'date': '2026-12-21',
+              'video': {'slides': [{'chart': 'a.svg', 'caption': 'A "quoted" line, with $50.', 'optional': True}]},
+              'shorts': [{'angle': 'finding', 'lines': ['One.', 'Two: "three".']}]}
+        with tempfile.TemporaryDirectory() as d:
+            saved = q.MEDIA_DIR; q.MEDIA_DIR = os.path.join(d, 'media')
+            try:
+                sd = os.path.join(d, 'studies', 'media-test'); os.makedirs(sd)
+                open(os.path.join(sd, 'study.json'), 'w').write(json.dumps(st, indent=1, ensure_ascii=False) + '\n')
+                self.assertEqual(len(q.move_media(sd)), 2)
+                left = json.load(open(os.path.join(sd, 'study.json')))
+                self.assertNotIn('video', left); self.assertNotIn('shorts', left)
+                self.assertEqual(q.with_media(left), st)
+                self.assertEqual(q.move_media(sd), [])   # nothing left to move
+            finally:
+                q.MEDIA_DIR = saved
+
+    def test_a_block_in_both_places_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            saved = q.MEDIA_DIR; q.MEDIA_DIR = d
+            try:
+                open(os.path.join(d, 'both.toml'), 'w').write('[[shorts]]\nangle = "finding"\nlines = ["One."]\n')
+                with self.assertRaises(SystemExit): q.with_media({'slug': 'both', 'shorts': []})
+                self.assertEqual(q.with_media({'slug': 'both', 'video': {'slides': []}})['video'], {'slides': []})
+                open(os.path.join(d, 'bad.toml'), 'w').write('[video\n')
+                with self.assertRaises(SystemExit): q.with_media({'slug': 'bad'})
+            finally:
+                q.MEDIA_DIR = saved
+
+    def test_without_a_media_file_study_json_is_read(self):
+        st = {'slug': 'no-such-study-media', 'video': {'slides': []}}
+        self.assertIs(q.with_media(st), st)

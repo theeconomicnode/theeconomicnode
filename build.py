@@ -77,7 +77,7 @@ def subs(text):
         how = 'Submission details will be posted here when the first study is published.'
     gc = S.get('goatcounter')
     stats = (f' We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and stores '
-             f'no personal data, to learn which pages and links bring readers. <a href="https://{gc}.goatcounter.com/">The counts are public</a>.') if gc else ''
+             f'no personal data, to learn which pages and links bring readers.') if gc else ''
     email = S['contact_email']
     contact = (f'<p class="email"><a href="mailto:{email}">{email}</a></p>' if email
                else '<div class="note">Our contact address will be listed here shortly.</div>')
@@ -245,10 +245,10 @@ def footer():
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
         if head == 'Research':
-            # Glossary and open questions were reachable from one or two pages only (UX audit, founder decision Dec 19,
+            # Glossary was reachable from one or two pages only (UX audit, founder decision Dec 19,
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
-                                  '<li><a href="/research/open-questions/">Open questions</a></li><!--/en-only--><li><a href="/releases/">', 1)
+                                  '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -296,8 +296,7 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
             '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
             'email from us and click the link in it.</p><!--/en-only-->' +
-            '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
-            'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
+            '<p class="muted">One email a week. Unsubscribe in one click. We never sell addresses.</p>')
 
 def follow_box(slug):
     """'Get the next finding': the last part of a study page's article layer, after Related research and Where to go
@@ -420,10 +419,10 @@ def territories_html():
         themes = [t for t in topic_themes(q) if any(theme_of(s['slug']) == t for s in studies)] or topic_themes(q)
         sub = ' · '.join(themes)
         if studies:
-            out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(q)}</h3><p>{e(sub)}</p>'
+            out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p>'
                        f'<p class="go">See the research <span aria-hidden="true">→</span></p></a>')
         else:
-            out.append(f'<div class="card quiet"><h3>{e(q)}</h3><p>{e(sub)}</p><p class="go muted">Research in preparation</p></div>')
+            out.append(f'<div class="card quiet"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p><p class="go muted">Research in preparation</p></div>')
     return '<div class="grid territories topics">' + ''.join(out) + '</div>'
 
 # One reader-facing topic vocabulary (UX audit, founder decision Dec 19, 2026: "use the existing reader-facing themes
@@ -435,6 +434,11 @@ def topic_questions():
 
 def topic_short(q):
     return ((S.get('research_themes') or {}).get('short') or {}).get(q, q)
+
+def topic_label(q):
+    """A big question as readers see it in headings and cards (site.json research_themes.label, founder Dec 20, 2026:
+    topic names read as questions). The recorded name stays the key in signed study.json files and in the registries."""
+    return ((S.get('research_themes') or {}).get('label') or {}).get(q, q)
 
 def topic_id(q):
     return re.sub(r'[^a-z0-9]+', '-', topic_short(q).lower()).strip('-')
@@ -855,7 +859,7 @@ def feed():
     items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
-               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
+               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
     items.sort(reverse=True)
     updated = (items[0][0] if items else S['launch_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
@@ -927,7 +931,7 @@ def register_item(s):
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = f'<p class="rmeta">Related: {rels}</p>' if rels else ''
     # data-territory keeps older /research/?topic=<territory> links (shared before Dec 19, 2026) working
-    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(q)}" data-territory="{territory_id(s.get("territory") or "")}" '
+    return (f'<li data-topic="{topic_id(q) if q else ""}" data-topic-name="{e(topic_short(q))}" data-territory="{territory_id(s.get("territory") or "")}" '
             f'data-territory-name="{e(territory_name(s.get("territory")))}">{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
             f'<p class="rsum">{e(caption)}</p>{extra}</div></li>')
 
@@ -1536,8 +1540,10 @@ def revision_log(entry):
     latest = (f'<!--tr-keep:inline--><p class="muted"><b>Latest substantive update, {month_year(un[0])}:</b> {e(un[1])}</p><!--/tr-keep-->' if un else '')
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
             'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>' + latest +
-            '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div>')
+            # the table itself is kept in English in every language (founder, Dec 19, 2026: a revision-log row must not
+            # take translations offline); the heading and the sentence above it are translated as usual
+            '<!--tr-keep--><div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><!--/tr-keep-->')
 
 # Accuracy PR (credibility audit M5, Dec 13, 2026): a change made before a study was first published is shown as such,
 # never read as a correction to a published finding.
@@ -1618,7 +1624,7 @@ def corrections_body():
     if general:
         parts.append(f'<details class="cstudy" id="other"><summary><span class="ctitle">Other corrections</span><span class="csum">{len(general)}</span></summary>'
                      '<ul class="corrections">' + ''.join(
-            f'<li><div class="cmeta"><b>{e(c.get("date", ""))}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
+            f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
             'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
@@ -1933,7 +1939,7 @@ def open_questions_body():
         if not lis: continue
         q = topic_of(s['slug'])
         groups.append(f'<section class="oq-group" data-topic="{topic_id(q) if q else ""}"><h2><a href="/research/{s["slug"]}/">{e(s["title"])}</a></h2>'
-                      f'<p class="muted small">{e(q)} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
+                      f'<p class="muted small">{e(topic_label(q))} · published {e(long_date(s.get("date")) if s.get("date") else "")}</p><ul>{"".join(lis)}</ul></section>')
     counts = collections.Counter(st for *_, st, _ in items)
     tchips = ''.join(f'<button type="button" aria-pressed="false" data-k="{topic_id(t)}" title="{e(t)}">{e(topic_short(t))}</button>' for t in topics)
     schips = ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{e(v)} <b>{counts[k]}</b></button>' for k, v in OPENQ_STATUS.items() if counts[k])
@@ -1990,12 +1996,11 @@ def register_body():
     # Newest publication first (site UI/UX audit, founder decision Dec 13, 2026); ordered by publication date, never by
     # study number.
     pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
-    out = ['<h1>Research register</h1>',
-           '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
-           'own page carries its current version, and corrections are listed below.</p>',
-           '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
+    out = ['<h1>Research</h1>',
+           '<p class="lede">Every study we have published, newest first, each with its finding in one sentence. '
+           'Results that found nothing, or less than we expected, are listed too.</p>',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
-           '<a href="/glossary/">TEN operational definitions</a>. Earlier research by others on these questions, with full credit and plain notes: the '
+           'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            # the shared explore card appears by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
            EXPLORER.card(len(pub)),
@@ -2008,6 +2013,9 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
+    out.append('<p>This register is the authoritative index of everything we publish. Each study\'s own page carries its current '
+               'version, and corrections are listed below.</p>'
+               '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>')
     out.append('<h2 id="methods-notes">Guides and methods notes</h2>'
                '<p>Guides show how to use what we publish; methods notes explain how we work. Neither reports findings, and both are listed apart from studies.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
@@ -2020,8 +2028,10 @@ def register_body():
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
-    if REG['corrections']:
-        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul><!--/tr-keep-->'
+    # page_only entries (founder, Dec 20, 2026: the signing-key note) appear on /corrections/ only, not here or in the feed
+    listed = [c for c in REG['corrections'] if not c.get('page_only')]
+    if listed:
+        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in listed) + '</ul><!--/tr-keep-->'
                    '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
@@ -2204,7 +2214,7 @@ def chart_pages():
             tid = topic_id(name)
             legacy = ' '.join(sorted({territory_id(s.get('territory') or '') for s in studies}))
             n = sum(1 for c in cards if topic_of(c[0]['slug']) == name)
-            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(name)} <span class="muted">({n})</span></a>')
+            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(topic_label(name))} <span class="muted">({n})</span></a>')
             blocks = []
             for st in studies:
                 mine = [c for c in cards if c[0]['slug'] == st['slug']]
@@ -2214,7 +2224,7 @@ def chart_pages():
                         f'<ul class="chart-grid">{"".join(card(*c) for c in rest)}</ul></details>') if rest else ''
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
-            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(name)}</h2>{"".join(blocks)}</section>')
+            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
         body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
                 'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
@@ -2222,7 +2232,7 @@ def chart_pages():
                 + chartbook_box() +
                 f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
                 + ''.join(sections) + CHART_FILTER_JS)
-        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
+        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economy charts, free to use | {S["name"]}',
                        'description': 'Charts from our Bitcoin economics studies by topic, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
                       CHART_CSS + body))
     return pages
@@ -2306,7 +2316,7 @@ def chartbook_pages():
     eds = CHARTBOOK.editions(ROOT, REG)
     desc = 'The key chart from every Bitcoin economics study we have published, on one page and in a PDF: one dated edition a month.'
     return [({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
-              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economy chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
              chartbook_body(ed, eds, False)) for ed in eds]
 
 def chartbook_box():
@@ -2327,6 +2337,19 @@ def chartbook_redirect():
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chartbook</title>'
         f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
         f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
+# /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
+# research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
+REMOVED_PAGES = {'search': '/research/'}
+
+def removed_page_redirects():
+    for old, new in REMOVED_PAGES.items():
+        to = S['base_url'] + new; e = html.escape(to)
+        d = os.path.join(DIST, *old.split('/')); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+            f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
 def chartbook_check():
     """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
@@ -2386,7 +2409,7 @@ def releases_page():
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
-             'seo_title': f'Bitcoin economics research program | {S["name"]}',
+             'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
              'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
@@ -2983,6 +3006,13 @@ def finish_study_pages():
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
                 if lr and ' · Last revised ' not in new:
                     new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
+                # "Last revised <date>" moves with every revision-log entry: its own span, kept in English in the
+                # translations (<!--tr-keep:inline-->), so a new revision never takes a translated page offline (Dec 19, 2026)
+                new = re.sub(r' · Last revised ([A-Z][a-z]+ \d{1,2}, \d{4})\s*</span>(\s*)</p>',
+                             r'</span><!--tr-keep:inline--><span class="muted lastrev"> · Last revised \1</span><!--/tr-keep-->\2</p>', new, count=1)
+                if ' · Last revised ' in new and 'class="muted lastrev"' not in new:
+                    raise SystemExit(f'{s["slug"]}: the page\'s "Last revised" line is not at the end of its version line, so it '
+                                     'cannot be kept out of the translations; end the version line with it')
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)
@@ -3151,7 +3181,7 @@ def build():
         if meta.get('kind') == 'methods-note':
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
-    pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
+    pages.append(({'title': 'Research', 'seo_title': f'Studies of money, seen through Bitcoin | {S["name"]}',
                    'description': "Browse empirical studies of Bitcoin's monetary structure, economic behavior, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
@@ -3212,13 +3242,13 @@ def build():
     pages.append(({'title': 'Start here', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
                    'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
-                   'description': 'New to Bitcoin economics? Start with a plain question, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
+                   'description': 'New here? Start with a plain question about money, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
                               EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', ''))))
-    pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
+    pages.append(({'title': 'Glossary of Bitcoin and money terms', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
-                   'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
+                   'seo_title': f'Glossary of Bitcoin and money terms | {S["name"]}',
                    'description': 'What our Bitcoin measures and key words mean, in plain language, exactly how we count them, their limits and how to cite each one.'},
                   GLOSSARY.body(S, ROOT, REG['studies'])))
     if MEASURES['measures']:
@@ -3272,6 +3302,7 @@ def build():
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
     write_release_feeds()
     chartbook_redirect()
+    removed_page_redirects()
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -3594,7 +3625,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel == 'chartbook/index.html': continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head

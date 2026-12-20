@@ -208,7 +208,7 @@ def narrate(spec, wav):
         durs.append(len(a) / tts.RATE)
     if sum(durs) > MAX_NARRATED:
         raise OverCap(f'narrated video: {sum(durs):.0f} s, over {MAX_NARRATED} s; use fewer or shorter published captions, '
-                      'or mark a slide "optional": true in study.json video')
+                      'or mark a slide optional = true in distribution/media/<slug>.toml')
     pcm = np.clip(np.concatenate(audio), -1, 1).astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2', wav], input=pcm, check=True)

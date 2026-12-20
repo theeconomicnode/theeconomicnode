@@ -217,6 +217,40 @@ def warn_repeat_chart(posts, all_posts):
     return W
 
 
+def check_media(media_dir=None):
+    """(errors, notes) for distribution/media/<slug>.toml clip data (founder, Dec 19, 2026, audit item 6): valid TOML
+    and a study that exists (errors), and every video caption and Shorts line word for word on the study's page, every
+    chart a published chart of it: an error while the study is upcoming, a note once launched (pages rewritten since
+    their launch no longer match older clip data; fix it before the clip is used again)."""
+    import bank as _bank
+    media_dir = media_dir or q.MEDIA_DIR
+    E, N = [], []
+    for name in sorted(os.listdir(media_dir)) if os.path.isdir(media_dir) else []:
+        if not name.endswith('.toml'): continue
+        slug = name[:-5]; sd = os.path.join(q.ROOT, 'studies', slug)
+        if not os.path.isfile(os.path.join(sd, 'study.json')):
+            E.append(f'distribution/media/{name}: no study {slug}'); continue
+        try:
+            import tomllib
+            with open(os.path.join(media_dir, name), 'rb') as fh: tomllib.load(fh)
+        except tomllib.TOMLDecodeError as e:
+            E.append(f'distribution/media/{name}: not valid TOML: {e}'); continue
+        try:
+            import package as P, json as _j
+            with open(os.path.join(sd, 'study.json'), encoding='utf-8') as fh:
+                st = q.with_media(_j.load(fh))
+            if not os.path.isfile(os.path.join(sd, 'index.html')): continue
+            text = P.page_text(sd)
+            if st.get('video'): P.video_slides(st, sd, text)
+            if st.get('shorts'):
+                sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+                import shorts as SH
+                sj, page = SH.load(sd); SH.scripts(sj, page)
+        except SystemExit as e:
+            (E if _bank.upcoming(slug) else N).append(f'distribution/media/{name}: {e}')
+    return E, N
+
+
 def check_manifests(queue=None):
     """(errors, notes) for each launch's package manifest (package.py MANIFEST; founder, Dec 19, 2026, release-process
     audit item 7). A malformed manifest, or a skipped asset without its reason, is an error. A missing asset is listed
@@ -289,6 +323,9 @@ def main(argv):
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
     import retract
     mE, mN = check_manifests()
+    dE, dN = check_media(); mE += dE
+    for n in dN:
+        print(f'MEDIA {n}')
     for n in mN:
         print(f'PACKAGE {n}')
     for e in mE + q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():

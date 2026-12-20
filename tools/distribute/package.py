@@ -27,9 +27,9 @@ It writes, under distribution/queue/:
                          two narrated vertical YouTube Shorts (tools/media/shorts.py), one complete idea each: the finding,
                          and what the study does not establish. YouTube only, so they don't count against the social caps
 
-and, through tools/media/make_media.py, the study's one narration: media/<id>/ (episode.json, transcript, subtitles,
-chapters) plus the podcast audio and the long video in a draft GitHub release that the merge publishes. The podcast
-episode, the Listen line on the study page and the long video all come from that same narration of the page's text.
+The study's one narration (podcast, Listen line, long video) is made only by CI (media.yml, after the release merges;
+founder, Dec 19, 2026). Once it is on the branch, this script queues the narrated video post; before that, the manifest
+records it as missing (waiting for CI), and the release-day run reruns this script after the narration lands.
 
 Everything is built from the published package only: studies.json (title, summary), studies/<slug>/study.json (question,
 short_answer, finding_type, unit, population, period, limitations, key_chart, charts, protocol, and the optional
@@ -62,7 +62,7 @@ def toml_str(s):
 
 def load(study_dir):
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         reg = {s['slug']: s for s in json.load(f)['studies']}
     entry = reg.get(st['slug'])
@@ -255,7 +255,7 @@ def reschedule_for_launch(posts, launch, keep_ids, now):
 
 
 def video_slides(st, study_dir, page):
-    """study.json "video": {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
+    """distribution/media/<slug>.toml [video] (study.json "video" in older packages): {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
     Founder rule, December 12, 2026: a clip carries the finding, the qualification that materially changes how it should
     be read, and why it matters, in published sentences that stay accurate heard on their own."""
     by_file = {c.get('file'): c for c in shared(st)}
@@ -264,15 +264,15 @@ def video_slides(st, study_dir, page):
     for i, sl in enumerate(st['video'].get('slides') or []):
         c = by_file.get(sl.get('chart'))
         if not c or not os.path.isfile(os.path.join(study_dir, 'outputs', c['file'])):
-            sys.exit(f'study.json video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
+            sys.exit(f'video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
         for sent in re.split(r'(?<=[.?!])\s+', sl.get('caption', '').strip()):
             if sent and sent not in flat:
-                sys.exit(f'study.json video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
+                sys.exit(f'video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
         charts.append({**c, 'caption': sl['caption']})
         slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption'],
                        'optional': bool(sl.get('optional'))})   # only an optional slide may be dropped to fit the cap
     if not slides:
-        sys.exit('study.json video: no slides')
+        sys.exit('video (distribution/media/<slug>.toml): no slides')
     return charts, slides
 
 
@@ -470,7 +470,7 @@ def preflight(study_dir):
         return None
 
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     slug = st['slug']
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         entry = next((s for s in json.load(f)['studies'] if s['slug'] == slug), None)
@@ -522,7 +522,7 @@ def preflight(study_dir):
         if est > V.EST_MAX_NARRATED:
             words = sum(len(w) for w in V.frame_words(spec))
             errs.append(f'narrated social video: about {est:.0f} s estimated ({words} words read aloud), over the '
-                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a study.json "video" block '
+                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a [video] block to distribution/media/<slug>.toml '
                         'with fewer or shorter published sentences, or mark a non-essential slide "optional": true')
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     try:
@@ -586,13 +586,20 @@ def main(argv):
     ap.add_argument('--no-video', action='store_true')
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
     ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
-    ap.add_argument('--no-upload', action='store_true', help='make the narration but keep audio and video local')
+    ap.add_argument('--move-media', action='store_true', help='move study.json video/shorts into distribution/media/<slug>.toml, '
+                    'then re-sign the study (founder, Dec 19, 2026)')
+    ap.add_argument('--no-upload', action='store_true', help='ignored since Dec 19, 2026: CI makes the narration')
     ap.add_argument('--force', action='store_true', help='overwrite generated posts even if they were edited by hand')
     ap.add_argument('--reason', default='', help='why assets are skipped (--no-video, --no-media, --no-shorts); '
                     'recorded in the package manifest')
     a = ap.parse_args(argv)
     global FORCE
     FORCE = a.force
+    if a.move_media:
+        done = q.move_media(a.study_dir)
+        print('\n'.join(done) + f'\nNow re-sign: python3 tools/sign.py sign {a.study_dir} --key <key>' if done
+              else 'study.json has no video or shorts block: nothing to move')
+        return
     if (a.no_video or a.no_media or a.no_shorts) and not a.reason.strip():
         sys.exit('Give --reason "<why>" with --no-video, --no-media or --no-shorts: a skipped asset is recorded with its '
                  'reason in the package manifest, so it is never confused with a forgotten one (founder, Dec 19, 2026).')
@@ -688,14 +695,15 @@ def main(argv):
     # 1b. The standalone data discovery: one number, one sentence, one caveat, the link, with a big-number card. On every
     #     social platform (X as text), on the first free day after the launch.
     disc = discovery(st, text)
-    promised = {day}
+    promised = [day]
     when = q.free_day(existing, day + dt.timedelta(days=2), occupied_extra=promised, exclude=mine)
-    promised.add(when)
+    at = q.slot_time(existing, when, promised, exclude=mine)
+    promised.append(when)
     pid = f'{day}-{slug}-discovery'
     dparts = [fit(x, 'bluesky') for x in discovery_parts(st, url, ed, disc)]
     xd = [fit(x, 'x') for x in discovery_parts(st, url, ed, disc, with_link=False)]
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: discovery (PLAYBOOK.md section 7a).',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at)}',
          'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '', '[labels]', 'format = "thread"', 'hook = "number"',
          'angle = "discovery"', 'slot = "follow-up"', 'visual = "card"', 'link_position = "last"']
     L += claim_lines([('number', disc['number'], f'study.json discovery.number (figures on the page): \'{disc["number"]}\''),
@@ -730,7 +738,7 @@ def main(argv):
         if (errs := B.check(b) + B.check_rules(b, force_ahead=True)[0]):
             sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
         for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
-            made.append(os.path.join(a.queue, pid_)); promised.add(d)
+            made.append(os.path.join(a.queue, pid_)); promised.append(d)
             assets[f'bank:{pid_.rsplit("-bank-", 1)[-1]}'] = ('completed', pid_)
         for pid_, d in B.release(1, after=day + dt.timedelta(days=1), exclude={slug}):
             made.append(os.path.join(a.queue, pid_)); print(f'released {pid_} for {d} from an older study\'s reserve')
@@ -746,11 +754,12 @@ def main(argv):
             print(f'left out the {angle} follow-up: {e}')
             continue
         when = q.free_day(existing, after, occupied_extra=promised, exclude=mine)
-        promised.add(when)
+        at = q.slot_time(existing, when, promised, exclude=mine)
+        promised.append(when)
         after = when + dt.timedelta(days=3)
         pid = f'{day}-{slug}-{angle}'
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: {angle} (PLAYBOOK.md section 7a).',
-             f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
+             f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at)}',
              'platforms = ["bluesky", "nostr"]', f'source = "{url}"', '', '[labels]', 'format = "single"', f'hook = "{hook}"',
              f'angle = "{angle}"', 'slot = "follow-up"', f'visual = "{"chart" if chart else "none"}"', 'link_position = "last"']
         L += claim_lines(cl)
@@ -837,14 +846,14 @@ def main(argv):
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import make_media as M
         src = M.N.find(a.study_dir)
+        # One narration path (founder, Dec 19, 2026, after the timing check): CI makes every narration (media.yml: the
+        # main-branch catch-up narrates a new release a few minutes after it merges, and lands it on main). This script
+        # never narrates; it queues the narrated video once that narration is on the branch it runs from.
         ep = M.N.episode(src) if M.N.state(src) == 'current' else None
         if not ep:
-            try:
-                ep = M.make(src, upload=not a.no_upload, video=True)
-            except ImportError:
-                ep = {'assets': {}}
-                assets['narrated'] = ('missing', 'the text-to-speech packages are not installed here (pip install -r '
-                                      'tools/media/requirements.txt); the media workflow narrates the page on main')
+            ep = {'assets': {}}
+            assets['narrated'] = ('missing', 'waiting for the CI narration (media.yml catch-up after the release merges); '
+                                  'merge main in and run package.py again once it has landed')
         v = ep['assets'].get('video.mp4')
         if v:
             pid = f'{day}-{slug}-narrated'
@@ -862,8 +871,6 @@ def main(argv):
             assets['narrated'] = ('completed', pid)
         else:
             assets.setdefault('narrated', ('missing', 'the narration has no long video yet (media workflow)'))
-        if os.path.isdir(os.path.join(M.MEDIA, src['id'])):
-            made.append(os.path.join(M.MEDIA, src['id']))
 
     # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
     if a.no_media or a.no_shorts:

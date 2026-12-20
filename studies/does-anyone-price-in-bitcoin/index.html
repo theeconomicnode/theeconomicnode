@@ -167,7 +167,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.2 · Published December 10, 2026</span></p>
 <h1>Does anyone price in bitcoin?</h1>
-<p class="lede">$50 is a familiar round amount in dollars. In bitcoin it becomes an awkward-looking number, like 0.00052381 BTC. A round bitcoin amount, like 0.001 BTC, looks just as awkward in dollars. Bitcoin's public record keeps every amount its transactions have paid out, whether a payment, change or a move between someone's own wallets. So which unit do the amounts recorded on the network look round in today: dollars or bitcoin?</p>
+<p class="lede">$50 is a familiar round amount in dollars. In bitcoin it becomes an awkward-looking number, like 0.00052381 BTC. A round bitcoin amount, like 0.001 BTC, looks just as awkward in dollars. Bitcoin's public record keeps every amount its transactions have paid out, whether a payment, change or a move between someone's own wallets. So which unit do the amounts recorded on the network look round in today: dollars or bitcoin? Round amounts are one clue, not proof, about an old question in economics: how a new money comes to be a unit people count in.</p>
 
 
 <div id="article">
@@ -179,7 +179,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Round bitcoin amounts faded:</b> among small amounts recorded (under $100) in simple transactions, the share round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. The decline holds in both checks we set in advance and in one further check (table in "Methods and full results").</li>
+<li><b>Round bitcoin amounts faded:</b> among small amounts recorded on Bitcoin's network, the share that were round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. In 2022–26 the share round in dollars moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. Small here means under $100, in simple transactions (those that pay out one or two amounts). The decline holds in two checks set in advance and in one added afterwards (table in "Methods and full results").</li>
 <li><b>Where small amounts stand, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.</li>
 <li><b>Large amounts recorded (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.</li>
 </ul>
@@ -312,6 +312,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 
 <h2>What this means for you</h2>
 <p>If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.</p>
+<p>Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.</p>
 
 <h2>Questions</h2>
 <div class="qa"><h3>Is bitcoin used as a unit of account?</h3><p>On this one measure, the ledger shows little sign of it among small on-chain outputs. In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%, down from about 21% in 2015–19. Rounding shows how amounts were written, not what people intended.</p></div>
@@ -466,8 +467,8 @@ const draw=()=>{
   let g='';
   const a=Y.indexOf(2023),hw=(X(1)-X(0))/2;
   g+=`<rect x="${X(a)-hw}" y="${m.t}" width="${2*hw}" height="${H-m.t-m.b}" fill="${soft}"/>`;
-  g+=narrow?`<text ${F} x="${X(a)}" y="${m.t-6}" text-anchor="middle" font-size="10" fill="${ink3}">inscr.</text>`
-           :`<text ${F} x="${X(a)-hw+4}" y="${m.t+12}" font-size="11" fill="${ink3}">inscr.</text>`;
+  g+=narrow?`<text ${F} x="${X(a)}" y="${m.t-6}" text-anchor="middle" font-size="10" fill="${ink3}">inscriptions</text>`
+           :`<text ${F} x="${X(a)-hw+4}" y="${m.t+12}" font-size="11" fill="${ink3}">inscriptions</text>`;
   for(const v of [0.5,1,2,5,10,20,50])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${V(v)}" y2="${V(v)}" stroke="${line}"/><text ${F} x="${m.l-6}" y="${V(v)+4}" text-anchor="end" font-size="${fs}" fill="${ink3}">${v}%</text>`;
   Y.forEach((y,i)=>{if(y%(narrow?4:2)===0)g+=`<text ${F} x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="${fs}" fill="${ink3}">${y}</text>`});
   const path=arr=>'M'+arr.map((v,i)=>`${X(i)},${V(v)}`).join('L');
