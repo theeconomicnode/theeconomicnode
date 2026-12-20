@@ -24,8 +24,27 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 
 **Words.** Prefer removing a technical term to explaining it. A term the article needs is explained in plain words where it first appears. A number the reader cannot picture gets a worked example that is exactly true to the measure.
 
-**Charts.** The same readers stop at a chart they cannot read at a glance. Axis and legend labels are words, not symbols or codes. The note under a chart says what to look at and the one number that matters; how the chart was made belongs in "Methods and full results". Every chart has its numbers in a "Show the numbers" table.
+**Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
-**Social posts.** The same lessons at post length: one idea; the thing a reader can picture before the number; no term the reader has to look up; what it means before how it was measured; the limit in plain words where it changes the reading. A post is read cold, so the standalone test (WRITING-STANDARD.md section 3) applies in full.
+- The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
+- The first sentence of the note is the reading ("of every 100 amounts, about 2.6 more than luck would give…"). Anything else in the note is for the few who go on.
+- No unit, code or statistical label on the chart itself: "sats", "beyond chance", "held out", "annualised", "tenth", "Fixed age mix" and "reset" were the labels readers stopped at. Use the words from the article, or say it in the title.
+- Every chart has its numbers in a "Show the numbers" table. How the chart was made belongs in "Methods and full results".
+
+**Social posts** (tested on 27 unsent posts and eight rewrites, twelve readers each, as a feed). Most posts were scrolled past by nearly everyone. What made the difference:
+
+- A picture. Posts with a chart or card stopped 3.7 of 12 readers on average, text-only posts 0.6. A card with one big number and one plain line stopped 10 of 12.
+- An everyday comparison in the first line. "With cash, small notes get spent and big ones get saved. Bitcoin did not work that way." stopped 9 of 12; the same finding opened as "Bitcoin's coin sizes did not work like banknotes" stopped none. Rewrites that only swapped units for plain words, or opened with a question, did not help.
+- No unit or range in the first part ("1,000 sats to under 0.01 BTC", "multiples of 10,000 sats", "bitcoin spent per bitcoin held", "two-weekly mining reset" were the phrases readers left at). If the finding cannot be said without one, lead with the comparison and keep the unit for the linked page.
+- Readers turn "coins" and "amounts" into people ("rich holders trade less", "people think in bitcoin"). A post about what miners or holders "would" do reads as what they did. Keep the subject the coin or the amount, and state incentives as incentives.
+- One idea, read cold: the standalone test (WRITING-STANDARD.md section 3) applies in full, and the evidence boundary (EVIDENCE-WORDS.md) is unchanged.
+
+**Entrance and navigation pages** (tested on the home page and thirteen other pages, six or twelve readers each; reordered versions of four). Readers of these pages decide within about 100 to 200 words whether to tap something or leave. So:
+
+- The first 100 words say, in everyday words, what the page is and what the reader can do next. A plain three-point opening on Methods raised "this is for someone like me" from 6 to 9 of 12 and correct say-backs from 8 to 11.
+- A list of studies shows a plain question and a plain one-line answer for each (studies.json `plain`), never a taxonomy label ("Unit of account", "Velocity of money"). On the Research page this raised readers who tapped a study from 8 to 11 of 12.
+- Moving sections around without rewording them changed nothing (home page), as with study articles.
+- A page that answers a trust question (About, Independence, Support) answers it in the first two paragraphs: who is behind this, who pays, what AI does.
+- Specialist words belong lower down or on specialist pages: "operational definitions", "frozen protocol", "datapackage", "null result", "DOI" were where readers left.
 
 **The simulation is a check for all of these.** A new or rewritten article, entrance page, chart text or batch of posts is read by twelve simulated newcomers before a person sees it (`tools/reader_sim/README.md` says how, and what blocks). It is a simulation: it points to where readers stop, and it does not replace the fact review, the outside reviews or the human editor.
