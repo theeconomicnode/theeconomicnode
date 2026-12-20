@@ -1060,6 +1060,8 @@ def timestamps_body():
     readme = open(os.path.join(LEDGER, 'README.md'), encoding='utf-8').read()
     rules = readme[readme.find('## Rules'):] if '## Rules' in readme else ''
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
+            '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date, so it could not have been written after seeing the results. '
+            'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
             '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
             'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
             'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
@@ -1326,7 +1328,9 @@ def measure_users(mid):
 def measures_body():
     """/methods/measures/: one public list of the measures our studies use, with stable ids and versioned definitions."""
     e = html.escape
-    out = ['<h1>Measures</h1><p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
+    out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
+           'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
+           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
            'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
@@ -1633,6 +1637,8 @@ def corrections_body():
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
             'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
             'stay online at their own addresses.</p>' +
+            '<p><b>In short:</b> we change our published pages in the open. So far we have listed ' + f'{n_all} change{"" if n_all == 1 else "s"} across {n_studies} stud{"y" if n_studies == 1 else "ies"}, and '
+            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Most are wording or layout. Open a study below to see each one.</p>' +
             '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
             '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
@@ -2391,7 +2397,7 @@ def releases_page():
     body = ['<h1>Research program</h1>',
             '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
             '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
-            'study is published, so no result is announced before its test has run, and a question can still end in a null result.</p>',
+            'study is published, so no result is announced before its test has run, and a question can still end with nothing found.</p>',
             f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
             '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
             '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
@@ -2485,7 +2491,7 @@ def data_page():
             '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
-            '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
+            '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), '
             'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
             '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
