@@ -1,67 +1,68 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "fef7d382e5242872970f21b41568d54ce969ad136f8e0606031a7bedd912bd03",
+ "post_sha256": "5065e32de806032c482255ca91084cc222d0c2cec4395b511a693ba51c3b595b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0208,
+ "reviewed_with": 2,
+ "cost_usd": 0.0288,
  "usage": {
-  "prompt_tokens": 27382,
-  "completion_tokens": 6986,
-  "total_tokens": 34368,
+  "prompt_tokens": 26727,
+  "completion_tokens": 6193,
+  "total_tokens": 32920,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5232,
+   "reasoning_tokens": 4904,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the headline figure omits a population boundary and describes near-round amounts as landing on round figures.",
+ "verdict": "Block publication pending a correction to the promised narration. The description also needs clearer measurement context.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“2.7% of Bitcoin amounts under $10,000” presents the figure without the study’s minimum amount of 1,000 sats.",
-   "fix": "Specify Bitcoin transaction amounts of at least 1,000 sats and under $10,000."
+   "where": "Video narration, “What it means,” as described",
+   "problem": "The promised reading includes “when its amounts are round in a national currency, it is mostly the dollar.” That expands the comparison beyond the five currencies tested.",
+   "fix": "Use the source’s narrower wording: “among the five currencies we tested, the round amounts it records were mostly dollar amounts.” Update the description’s verbatim-narration claim accordingly."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“Landed on round dollar figures” suggests exact round figures. The study counted amounts within 1% of them.",
-   "fix": "Say “landed within 1% of a round dollar figure, like $50 or $100, beyond chance.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Video narration, finding in one sentence, as described",
+   "problem": "The promised reading says Bitcoin amounts “are round” in dollars and the other currencies “leave little or no trace,” presenting a finding from a fixed period as a present-tense general rule.",
+   "fix": "Give the finding in the past tense and name “2020 to November 2026.” Update the description’s verbatim-narration claim accordingly."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1",
-   "problem": "“Show how many chance alone would put there” presents the chance count as known rather than estimated from nearby amounts.",
-   "fix": "Say that amounts 3% to 5% from a round number estimate how many chance alone would put within 1%; the method assumes amounts are spread smoothly at that scale."
+   "rule": 2,
+   "where": "YouTube description, opening",
+   "problem": "“Bitcoin transaction amounts” could be read as transaction totals rather than the separate amounts created by transactions, which include change.",
+   "fix": "Add the source’s explanation: “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt",
-   "problem": "“The study’s key chart” does not describe what the chart shows or its period.",
-   "fix": "Describe the extra share of Bitcoin transaction amounts on round figures under $10,000 for the five currencies, from 2023 to November 2026."
+   "rule": 10,
+   "where": "YouTube description, five-currency figures",
+   "problem": "The figures compare currencies without noting that amounts round in dollars or bitcoin were set aside for the other currencies; the source says that can move their estimates either way.",
+   "fix": "Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "The supplied source does not establish the actual audio, subtitles, runtime, chart rendering or Phonon attribution, or whether every narrated word apart from the opening and closing is published text."
+  "The supplied material does not include the recording, so its exact words, duration, voice, subtitles and chart presentation cannot be checked.",
+  "The source does not establish that the full study is available in the podcast or that the named text-to-speech model was used."
  ],
  "responses": {}
 }
