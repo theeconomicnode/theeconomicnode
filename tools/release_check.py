@@ -95,7 +95,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  27. Email digest wording (founder, Dec 14, 2026): the study.json fields the weekly email uses (reader_question,
      finding_sentence, why_it_matters, does_not_show) are plain: no technical term or process wording from the page-top
      list (tools/plain_words.py), no result label, no sentence over 35 words (tools/distribute/digest.py
-     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language.
+     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language. WARN (founder,
+     Dec 20, 2026, simulated email journey) when why_it_matters or does_not_show is more than one sentence or over 25
+     words, or an email field carries a phrase simulated subscribers tripped on (plain_words.EMAIL_TRIP_PHRASES).
  28. DOI (founder decision, Dec 15, 2026: "keep a DOI on every release"): a study that is live (published in
      studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
      distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
@@ -126,6 +128,11 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      when the article carries a general disclaimer (any mention of "bitcoin as an investment", "financial advice" or
      "investment advice").
      The site footer carries it once; limits in the article are about this finding.
+     Also WARN (founder, Dec 20, 2026, after the writing audit; distribution/READING-ORDER.md "House voice"): a point of
+     "In 30 seconds" or an article paragraph before "Questions" with more than four figures (years and the base of a
+     worked example, "picture 100", "for every 10", not counted), a range in the article ("range 46% to 104%",
+     "95% interval", "21% to 46%"), or a finding sentence with a unit or method word ("beyond chance", "for the amount
+     held", "same-age", "sats", "BTC").
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -412,6 +419,45 @@ def stock_disclaimer_warnings(page):
     text = html.unescape(re.sub(r'<[^>]+>', ' ', layer1_html(page)))
     hits = sorted({' '.join(m.group(0).lower().split()) for m in STOCK_DISCLAIMER.finditer(text)})
     return [f'general disclaimer in the article ("{h}"): the site footer carries it; keep only limits about this finding' for h in hits]
+
+# One number per point (writing audit, founder approval Dec 20, 2026; READING-ORDER.md "House voice"). The rule is one figure
+# a point; the check only warns from the fifth, because a worked example ("9 for every 10", "100 went with 136") needs a few.
+FIGURE = re.compile(r'(?<![\w.,])[$€£¥]?\d[\d,]*(?:\.\d+)?%?')
+# A year or a span of years ("2016", "2023–25", "2014-2019"), not a count that happens to look like one ("2016 blocks").
+YEARISH = re.compile(r'\b20(?:09|[1-3]\d)(?:[–-](?:\d{4}|\d{2}))?\b(?!\s*(?:blocks?|coins?|amounts?|payments?|transactions?|sats?|%))')
+# The base of a worked example ("picture 100 amounts", "9 for every 10", "of every 100") is not a figure to remember.
+EXAMPLE_BASE = re.compile(r'(?i)\b(?:picture|every|out of)\s+(?:10|100|1,?000)\b')
+ARTICLE_RANGE = re.compile(r'(?i)(?:\b95%\s+(?:(?:confidence|credible|bootstrap)\s+)?(?:range|interval|ci)\b'
+                           r'|\brange\s+(?:of\s+|from\s+)?[-+−$€£¥]?\d[\d.,]*%?\s+to\s+[-+−$€£¥]?\d'
+                           r'|\bbetween\s+[-+−]?\d[\d.,]*%\s+and\s+[-+−]?\d[\d.,]*%'
+                           r'|(?<![\w.])[-+−]?\d[\d.,]*%\s*(?:to|[–-])\s*[-+−]?\d[\d.,]*%)')
+FINDING_TRIPS = re.compile(r'(?i)\b(?:beyond chance|for the amount held|same[- ]age|sats\b|satoshis?|sat/vB|BTC|per bitcoin held)')
+MAX_FIGURES = 4
+
+def number_load_warnings(page, meta=None):
+    """Too many figures in one point of the article, a range in the article, or a unit or method word in the finding
+    sentence. In the simulated reads, newcomers stopped at these and said the finding back less often. Checks the
+    article as far as "Questions" (the answers there are definitions), without chart notes. WARN only."""
+    art = layer1_html(page)
+    q = re.search(r'(?is)<h2\b[^>]*>\s*Questions\s*</h2>', art)
+    if q: art = art[:q.start()]
+    art = re.sub(r'(?is)<figure\b.*?</figure>', ' ', art)            # chart notes have their own word limit
+    crowded = []
+    for block in re.findall(r'(?is)<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', art):
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', block)).split())
+        n = len(FIGURE.findall(EXAMPLE_BASE.sub(' ', YEARISH.sub(' ', text))))
+        if n > MAX_FIGURES:
+            crowded.append(f'{n} figures in one point ("{text[:50]}…"): keep the one that carries it, move the rest to "Methods and full results"')
+    warns = crowded[:3] + ([f'{len(crowded) - 3} more crowded point(s)'] if len(crowded) > 3 else [])
+    text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', art)).split())
+    rg = sorted({' '.join(m.group(0).lower().split()) for m in ARTICLE_RANGE.finditer(text)})
+    if rg:
+        warns.append(f'range in the article ("{rg[0]}"' + (f' and {len(rg) - 1} more' if len(rg) > 1 else '') + '): say "about", and give ranges in "Methods and full results"')
+    fs = (meta or {}).get('finding_sentence') or ''
+    ft = sorted({m.group(0).lower() for m in FINDING_TRIPS.finditer(fs)})
+    if ft:
+        warns.append('finding sentence carries a unit or method word (' + ', '.join(f'"{w}"' for w in ft) + '): say it as a plain claim or an everyday comparison')
+    return warns
 
 ADDS_H3 = 'What this adds to earlier work'
 ADDS_SINCE = '2026-12-12'
@@ -964,13 +1010,15 @@ def main(d):
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
+    dw = digest.study_email_warnings(meta)       # advisory (founder, Dec 20, 2026): one short sentence each, no trip phrases
+    if dw: out('WARN', 'email digest wording: ' + '; '.join(dw[:4]) + (f' (+{len(dw) - 4} more)' if len(dw) > 4 else ''))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     oe = reading_order_errors(page)
     out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
         'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
-    sd = stock_disclaimer_warnings(page)
-    out('WARN' if sd else 'PASS', 'article voice' + (': ' + '; '.join(sd) if sd else ': no general disclaimer in the article'))
+    sd = stock_disclaimer_warnings(page) + number_load_warnings(page, meta)
+    out('WARN' if sd else 'PASS', 'article voice' + (': ' + '; '.join(sd) if sd else ': no general disclaimer, no crowded point, plain finding sentence'))
     xw = expert_layer_warnings(meta, page)
     out('WARN' if xw else 'PASS', 'expert layers' + (': ' + '; '.join(xw[:12]) + (f' (+{len(xw) - 12} more)' if len(xw) > 12 else '') if xw else
         ': one version and one citation, the card, data and code first, no unfinished audit rows'))
