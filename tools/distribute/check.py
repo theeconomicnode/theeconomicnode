@@ -125,9 +125,7 @@ def check_parts_standalone(post):
 # 4, a number first 11, "If you..." 13; a thread was read to its end by 4 of 48. Warnings only, for posts scheduled from
 # Dec 22, 2026. FIRST_POST_TRIPS are the phrases those readers left at, in a first part.
 VOICE_FROM = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc)
-FIRST_POST_TRIPS = ['than luck would give', 'beyond chance', 'beyond what chance', 'typical fee rate', 'less room than usual',
-                    'two-week periods', 'each reset', 'coins (separate pieces of bitcoin)', 'per unit of block space',
-                    'per bitcoin held', 'of the same age']
+FIRST_POST_TRIPS = pw.POST_FIRST_TRIPS   # one list, beside the page-top terms (tools/plain_words.py)
 _RANGE = re.compile(r'\b[\d,.]+\s*(?:sats?|BTC)\s*(?:to|–|-)\s*(?:under\s*)?[\d,.]+\s*(?:sats?|BTC)', re.I)
 _SENT = re.compile(r'(?<=[.!?])\s+')
 _WEAK_OPENER = re.compile(r'^\s*(?:if you\b|we (?:checked|tested)\b)', re.I)

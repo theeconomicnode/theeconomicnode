@@ -42,6 +42,16 @@ Never let a fix change a number, widen a claim or drop the "What it doesn't show
 
 The same twelve readers were run on the home page and thirteen other pages, on 27 unsent posts and on the twelve article charts, then on reordered or reworded versions. What held up is written as rules in `distribution/READING-ORDER.md` ("Charts", "Social posts", "Entrance and navigation pages"). For these, what counts is: on a page, how many readers tap something and whether they can say what the page is; on a post, how many stop scrolling and whether the say-back is right; on a chart, whether the say-back is right and where it came from (title, shapes or note).
 
+## Posts and short videos: test in the same feed (December 20, 2026)
+
+A post's result depends on its neighbours. In the social voice audit the same post stopped 12 of 12 readers in one feed and 2 of 12 in another, where every other post also opened with a comparison. A reader stops at one or two posts of four, so stops are a share of attention inside a feed, not a property of the post.
+
+1. Never compare a feed of old wordings with a feed of new ones. Put the new wording of one finding and the old or a plain-statement wording of other findings in the same feed, and rotate, so each wording meets each finding once (a Latin square: four findings, four feeds).
+2. `brief_post.txt` for newcomers; it also asks who the account sounds like, three words for the writer, whether they would follow, and which words read as fine print. `brief_post_savvy.txt` for the Nostr wording: six fixed readers who know Bitcoin, asked whether it talks down to them, which words are loose and whether it told them anything new. `brief_video.txt` for Shorts and vertical videos, written out as a storyboard (what is on screen and what the voice says, second by second).
+3. A new wording passes when it beats the plain statement in the same feeds and leaves no more wrong beliefs. Read the say-backs: the flag is noisy, and the real wrong readings are amounts turned into people and coins turned into holders.
+
+What it showed and the rules that follow: `distribution/READING-ORDER.md` ("Social posts"), `distribution/PLAYBOOK.md` 7f and 8.
+
 ## Titles (December 20, 2026)
 
 A title is tested inside a list, because that is how it is met: on the Research page, in search results, in a feed. `brief_title.txt` shows six titles to six readers; {TITLES} is the list as `T1: …` to `T6: …`, and {FINDINGS} gives, per title, one sentence on what the article found, for the observer part only.
