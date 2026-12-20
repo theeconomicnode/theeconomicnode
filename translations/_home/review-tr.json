@@ -1,48 +1,41 @@
 {
  "page": "/_home/",
  "lang": "tr",
- "translation_sha256": "28a068f95cb054f2b5ea6df1325dfa9eb41e705c3011b9a87a3af63210225273",
+ "translation_sha256": "ed005dbcad3095066fa15f4261398af210ae2d039534ce89e8d61ce7461f8a13",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 38863,
+ "bytes_sent": 38864,
  "tokens_in": 8905,
- "tokens_out": 1481,
- "cost_usd": 0.0163,
+ "tokens_out": 1196,
+ "cost_usd": 0.0149,
  "usage": {
   "prompt_tokens": 8905,
-  "completion_tokens": 1481,
-  "total_tokens": 10386,
+  "completion_tokens": 1196,
+  "total_tokens": 10101,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1207,
+   "reasoning_tokens": 1017,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Segment 4 implies that most of what money does is hard to observe, and it narrows a question about how people measure value to one about keeping accounts.",
+ "verdict": "Only after the fix below. The opening should make clear that what is hard to observe is how money works, not what banks and central banks do.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“Yaptıklarının büyük bölümünü” reads as “most of what it does.” The English “much of what it does” says that a substantial share is hard to observe without claiming it is a majority.",
-   "fix": "Para genellikle bankalar ve merkez bankaları üzerinden dolaşır; paranın işleyişinin önemli bir bölümünü gözlemlemek zordur."
-  },
-  {
-   "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“İnsanlar hesabı bitcoin ile mi, dolarla mı tutuyor?” suggests keeping accounts. “Do people count in bitcoin or in dollars?” asks more broadly which unit people use when making calculations.",
-   "fix": "İnsanlar bitcoin cinsinden mi, dolar cinsinden mi hesap yapıyor?"
+   "problem": "In “yaptıklarının birçoğunu gözlemlemek zordur,” the implied subject of “yaptıklarının” can be read as the banks and central banks just mentioned. The English “what it does” refers to money.",
+   "fix": "Para genellikle bankalar ve merkez bankaları üzerinden dolaşır; paranın işleyişinin büyük bir bölümünü gözlemlemek zordur."
   }
  ],
  "could_not_verify": [],
