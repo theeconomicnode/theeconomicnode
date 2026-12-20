@@ -24,7 +24,7 @@ python3 -I econ_scan.py --price price_close.json --cookie <RPC login file> --wor
 
 Compare `econ/econ_shape.csv` with the study's `data/econ_shape.csv`, which should match for the same days (up to December 9, 2026); the study's `code/rebuild.py` turns that table into every published result.
 
-## cohort_scan_q.py (study: Small bitcoin coins are spent more often)
+## cohort_scan_q.py (study: On Bitcoin, small coins are spent more often)
 
 Counts every output created and spent, by the 1,000-block bin it was created in (split at each calendar-quarter start), its size decade, coinbase flag and spend month.
 
