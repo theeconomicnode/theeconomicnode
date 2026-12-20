@@ -35,6 +35,14 @@ class WhoAnswers(unittest.TestCase):
         for href in ('/challenge/', '/corrections/#' + ENTRY['slug'], '/contact/', '/about/'):
             self.assertIn(f'href="{href}"', block)
 
+    def test_extraction_row_only_for_a_published_program(self):
+        self.assertNotIn('Code that read the chain', build.who_answers_block(ENTRY, {'provenance': {'scan_script_sha256': 'nope'}}))
+        files = build.extraction_files()
+        if files:
+            sha, name = next(iter(files.items()))
+            b = build.who_answers_block(ENTRY, {'provenance': {'scan_script_sha256': sha}})
+            self.assertIn(f'<code>{name}</code>', b); self.assertIn('href="/research/extraction/"', b)
+
     def test_behind_line_points_to_the_block(self):
         self.assertIn('href="#who-answers"', build.behind_line())
 

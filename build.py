@@ -3158,7 +3158,8 @@ def who_answers_block(entry, sj=None):
     audit, founder approval Dec 20, 2026: only 1 of 5 simulated experts found how to complain from the one-line "Who is
     behind this"; with this block all 5 did. It does not raise their trust score, so it is housekeeping). Five fixed lines,
     the same on every study: author of record, how it was checked, how to challenge it and where its changes are
-    listed, who pays (site.json study_disclosure, word for word) and a contact. English page only. Never a personal
+    listed, who pays (site.json study_disclosure, word for word), the published program that read the chain
+    where there is one, and a contact. English page only. Never a personal
     name (BYLINE), and no sentence about why there is none: that line lowered trust for simulated newcomers."""
     e = html.escape; sj = sj if sj is not None else study_json(entry['slug'])
     # the negative only while it is true: study.json reviews marked `human` (the same record study_trust reads)
@@ -3171,6 +3172,10 @@ def who_answers_block(entry, sj=None):
                                f'error gets a dated correction. Every change to this study is listed with its date. <a href="/corrections/#{e(entry["slug"])}">Corrections record</a>')]
     if (d := disclosure()):
         rows.append(('Who pays', f'{e(d)} <a href="{e((S.get("study_disclosure") or {}).get("href") or "/independence/")}">Independence and funding</a>'))
+    xh = (sj.get('provenance') or {}).get('scan_script_sha256'); xf = extraction_files().get(xh) if xh else None
+    if xf:   # only where the program is already published byte-identical (extraction/); 2 of 5 simulated experts asked for it
+        rows.append(('Code that read the chain', f'<code>{e(xf)}</code>, the program that read the blockchain for this study, is published '
+                                                 'unchanged with its fingerprint. <a href="/research/extraction/">Extraction code and how to run it</a>'))
     rows.append(('Researchers and press', '<a href="/contact/">Contact us</a>'))
     return ('<!--en-only--><h3 id="who-answers">Who answers for this study</h3><div class="glance who-answers" data-audio="skip"><dl>'
             + ''.join(f'<dt>{e(k)}</dt><dd>{v}</dd>' for k, v in rows) + '</dl></div><!--/en-only-->')
