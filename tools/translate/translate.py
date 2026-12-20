@@ -34,6 +34,21 @@ def english(path):
     if doc is None: sys.exit(f'{path} is not a built page. Is the study published in studies.json, and the path right?')
     return doc
 
+def delta(a):
+    path = '/' + a.path.strip('/') + '/'
+    for lang in a.lang:
+        f = T.tfile(path, lang)
+        if not os.path.isfile(f): continue
+        if a.segments: segs = [int(x) for x in a.segments.split(',')]
+        elif a.since:
+            r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
+            if r.returncode: print(f'{lang}: no file at {a.since}'); continue
+            import json
+            old = json.loads(r.stdout)['segments']; new = T.load(f)['segments']
+            seen = {(x['en'], x['tr']) for x in old}; segs = [i for i, y in enumerate(new, 1) if (y['en'], y['tr']) not in seen]
+        else: sys.exit('give --segments or --since')
+        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if T.record_delta(path, lang, segs, a.reason) else 'nothing to record (no review or no change)'))
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -44,9 +59,15 @@ def main():
     st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
+    dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
+    dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
+    dl.add_argument('--segments', help='1-based segment numbers, e.g. 4,5 (default: those that differ from the translation at --since)')
+    dl.add_argument('--since', metavar='REF', help='git ref holding the earlier translation file; changed segments are found by comparing it')
     fz = sub.add_parser('freeze'); fz.add_argument('--base', required=True); fz.add_argument('--repo', required=True)
     fz.add_argument('--branch', default=''); fz.add_argument('--override', action='store_true')
     a = ap.parse_args()
+    if a.cmd == 'delta':
+        return delta(a)
     if a.cmd == 'impact':
         return impact(a.base)
     if a.cmd == 'freeze':
