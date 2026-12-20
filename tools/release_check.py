@@ -109,6 +109,10 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  30. Explorer theme (founder, Dec 17, 2026): the study has one primary theme in explorer-themes.json, the editorial theme
      registry of the research explorer, and that theme sits under the study's themes.question. The entry is added in
      the pull request that publishes the study (never earlier: the slug would show an unpublished finding).
+ 31. Release preflight (founder, Dec 19, 2026): until a study's launch is packaged, `package.py --preflight` passes
+     (editorial fields on the page, content bank rules and standards stamp, estimated narrated-video length, Shorts).
+ 32. Media data (founder, Dec 19, 2026): an upcoming study keeps its video slides and Shorts scripts in
+     distribution/media/<slug>.toml, outside the signed package (WARN while study.json still has them).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -770,6 +774,8 @@ def main(d):
     kerr = [m for ok, m in [(kf, 'no key_chart.file'), (not kf or os.path.isfile(os.path.join(d, 'outputs', kf)), f'outputs/{kf} missing'),
                             (not kf.startswith('latest/') and 'latest' not in kf.split('/')[:-1], 'must be a published chart, not a latest-data one'),
                             (kc.get('caption'), 'no caption (the principal finding, a sentence from the page)'),
+                            (not any(c.get('page_only') for c in meta.get('charts') or [] if c.get('file') == kf),
+                             'a page-only chart cannot be the key chart (WRITING-STANDARD.md 3b)'),
                             (40 <= len(kc.get('alt') or '') <= 1000, 'alt text must be 40 to 1,000 characters')] if not ok]
     out('FAIL' if kerr else 'PASS', 'key chart' + (': ' + '; '.join(kerr) if kerr else f': outputs/{kf}'))
     import corpus
@@ -813,6 +819,18 @@ def main(d):
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
+    # 31. Release preflight (founder, Dec 19, 2026, release-process audit item 3): until the study's launch is packaged,
+    # everything package.py would refuse on release morning that needs no new compute (editorial fields word for word,
+    # the content bank and its standards stamp, the narrated video's estimated length, the Shorts' scripts).
+    import bank as _bank, package as _package
+    if _bank.upcoming(os.path.basename(os.path.normpath(d))):
+        pf = _package.preflight(d)
+        out('FAIL' if pf else 'PASS', 'release preflight' + (': ' + '; '.join(pf[:6]) + (f' (+{len(pf) - 6} more)' if len(pf) > 6 else '') if pf else ': posts, video and Shorts can be packaged as they stand'))
+        # 32. Media data outside the signed package (founder, Dec 19, 2026, audit item 6)
+        mk = [k for k in ('video', 'shorts') if k in meta]
+        out('WARN' if mk else 'PASS', 'media data outside the signed package' + (
+            f': study.json still has {" and ".join(mk)}; run python3 tools/distribute/package.py studies/<slug> --move-media, then re-sign'
+            if mk else ': video slides and Shorts live in distribution/media/'))
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
@@ -856,7 +874,7 @@ def main(d):
     sg = sign.status(d)
     out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
         ': SHA256SUMS signed and matches every file' if sg == 'signed' else
-        ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
+        ': not signed yet (dispatch sign-release.yml on the branch; RUNBOOK "Signed releases")' if sg == 'unsigned' else f': {sg}'))
     import consistency_check
     slug = os.path.basename(os.path.abspath(d))
     cx = [p for p in consistency_check.check() if slug in p]
