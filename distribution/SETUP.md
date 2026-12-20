@@ -10,7 +10,7 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 2. Confirm the email Bluesky sends.
 3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
 4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
-5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice. theeconomicnode.com` (the bio in `distribution/profile.toml`; since December 10, 2026 the Action keeps the Bluesky description in step with that file, and since December 11, 2026 the X bio and the Buttondown newsletter description too; YouTube uses the `[bio]` text, typed in by hand)
+5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Understanding money through Bitcoin, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice. theeconomicnode.com` (the bio in `distribution/profile.toml`; since December 10, 2026 the Action keeps the Bluesky description in step with that file, and since December 11, 2026 the X bio and the Buttondown newsletter description too; YouTube uses the `[bio]` text, typed in by hand)
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
 ## 2. Mastodon (skip)
@@ -477,7 +477,9 @@ The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub
 
 That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
 
-## 22. Substack: a copy of the weekly digest (10 minutes, once; approved December 16, 2026)
+## 22. Substack: each study posted and emailed on its own (10 minutes, once; approved December 16, 2026)
+
+**Current rule (founder, Dec 19, 2026: "per release on substack"):** every new study is posted to Substack on its own and emailed to Substack subscribers, up to 4 a week at release pace. Older studies (published before Dec 16) are backfilled silently, one a day, with no email. The Monday digest is Buttondown's one weekly email only and is not copied to Substack. The "One email a week" signup promise applies to the site and Buttondown signup, not Substack. Check opens and unsubscribes after about a month (about Jan 19, 2027). The paragraphs below describe the setup; where they say the digest is copied, this rule wins.
 
 Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
 
@@ -486,7 +488,7 @@ Earlier studies are posted too, one a day, oldest first, until Substack holds ev
 **Where it runs (Dec 16, 2026):** Substack's Cloudflare bot check turns GitHub's servers away, so the posting runs once a day on the founder's PC from his own home connection (research repo `pc/substack-run.sh`, timer `econ-substack`), with the cookie in a private file on the PC. When Substack signs the cookie out, paste a fresh one into that file (the install note in the research repo says how); the GitHub secret is then only used by the manual `check` task.
 
 1. Go to https://substack.com and sign up with the research mailbox (research@mail.theeconomicnode.com). Name: "The Economic Node", never a personal name.
-2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding Bitcoin's economy, one finding at a time." Skip importing subscribers and skip paid plans.
+2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding money through Bitcoin, one finding at a time." Skip importing subscribers and skip paid plans.
 3. On a computer, while signed in to Substack in Chrome, Edge or Firefox: press F12 → **Application** tab (Firefox: **Storage**) → **Cookies** → `https://substack.com` → click `substack.sid` and copy its **Value**.
 4. GitHub: **Settings → Environments → distribution → Add environment secret**: name `SUBSTACK_COOKIE`, value the copied text. Save.
 5. GitHub: **Settings → Secrets and variables → Actions → Variables**, twice: `SUBSTACK_PUBLICATION_URL` = your publication's address (for example `https://theeconomicnode.substack.com`), and `SUBSTACK_ENABLED` = `true`.

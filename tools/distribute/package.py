@@ -27,9 +27,9 @@ It writes, under distribution/queue/:
                          two narrated vertical YouTube Shorts (tools/media/shorts.py), one complete idea each: the finding,
                          and what the study does not establish. YouTube only, so they don't count against the social caps
 
-and, through tools/media/make_media.py, the study's one narration: media/<id>/ (episode.json, transcript, subtitles,
-chapters) plus the podcast audio and the long video in a draft GitHub release that the merge publishes. The podcast
-episode, the Listen line on the study page and the long video all come from that same narration of the page's text.
+The study's one narration (podcast, Listen line, long video) is made only by CI (media.yml, after the release merges;
+founder, Dec 19, 2026). Once it is on the branch, this script queues the narrated video post; before that, the manifest
+records it as missing (waiting for CI), and the release-day run reruns this script after the narration lands.
 
 Everything is built from the published package only: studies.json (title, summary), studies/<slug>/study.json (question,
 short_answer, finding_type, unit, population, period, limitations, key_chart, charts, protocol, and the optional
@@ -38,6 +38,7 @@ published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
+import html as html_mod
 import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,13 +57,28 @@ def shared(st):
     return [c for c in st.get('charts', []) if not c.get('page_only')]
 
 
+SIMPLE_PICTURE_FROM = '2026-12-27'   # studies dated from this day; posts built and reviewed for earlier bookings are not changed
+
+
+def simple_picture(study_dir, c):
+    """A second chart goes out as a picture only if it is a simple one: a few bars or one or two lines, no multiplying
+    scale (tools/standalone_check.py picture_form). Shown as pictures with no article, only the simplest charts were
+    restated correctly by simulated readers (chart audit and remaining-pages audit, December 20, 2026; founder: "make sure
+    we optimize current ones and all future generation like this"). A chart that is not an SVG is not judged."""
+    p = os.path.join(study_dir, 'outputs', c.get('file') or '')
+    if not p.lower().endswith('.svg') or not os.path.isfile(p):
+        return True
+    import standalone_check
+    return not standalone_check.picture_form(open(p, encoding='utf-8').read(), standalone_check.OTHER_LINES_MAX)
+
+
 def toml_str(s):
     return '"""' + str(s).replace('\\', '\\\\').replace('"""', '\\"""') + '"""'
 
 
 def load(study_dir):
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         reg = {s['slug']: s for s in json.load(f)['studies']}
     entry = reg.get(st['slug'])
@@ -88,19 +104,24 @@ def page_text(study_dir):
         return ''
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     import narration
-    return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
+    html = open(page, encoding='utf-8').read()
+    # the article, plus "Methods and full results": since the reading-order rebuild (Dec 20, 2026) the full method,
+    # interpretation, limits and further charts sit there word for word, and a post may still quote them
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)(?=<details class="layer"|</main>|$)', html)
+    methods = html_mod.unescape(' '.join(re.sub(r'(?s)<(script|style|svg)\b.*?</\1>|<[^>]+>', ' ', m.group(1)).split())) if m else ''
+    return ' '.join(t for _, t in narration.extract(html)) + ' ' + methods
 
 
-EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
+EDITORIAL = ('hook', 'finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
 
 
 def editorial(st, text):
     """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
     page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
-    out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
+    out = {'hook': st.get('hook'), 'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
            'does_not_show': st.get('does_not_show'), 'why_it_matters': st.get('why_it_matters'),
            'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
-    sentences = ([out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
+    sentences = ([out['hook'], out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
                  + out['next_questions'])
     if text:
         for x in filter(None, sentences):
@@ -150,7 +171,7 @@ def discovery(st, text):
 
 def discovery_parts(st, url, ed, d, with_link=True):
     first = f'{d["number"]}\n\n{d["sentence"]}'
-    second = f'What this does not show: {caveat(st, ed)}' + (f'\n\n{url}' if with_link else '')
+    second = f"What it doesn't show: {caveat(st, ed)}" + (f'\n\n{url}' if with_link else '')
     return [first, second]
 
 
@@ -255,7 +276,7 @@ def reschedule_for_launch(posts, launch, keep_ids, now):
 
 
 def video_slides(st, study_dir, page):
-    """study.json "video": {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
+    """distribution/media/<slug>.toml [video] (study.json "video" in older packages): {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
     Founder rule, December 12, 2026: a clip carries the finding, the qualification that materially changes how it should
     be read, and why it matters, in published sentences that stay accurate heard on their own."""
     by_file = {c.get('file'): c for c in shared(st)}
@@ -264,15 +285,15 @@ def video_slides(st, study_dir, page):
     for i, sl in enumerate(st['video'].get('slides') or []):
         c = by_file.get(sl.get('chart'))
         if not c or not os.path.isfile(os.path.join(study_dir, 'outputs', c['file'])):
-            sys.exit(f'study.json video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
+            sys.exit(f'video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
         for sent in re.split(r'(?<=[.?!])\s+', sl.get('caption', '').strip()):
             if sent and sent not in flat:
-                sys.exit(f'study.json video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
+                sys.exit(f'video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
         charts.append({**c, 'caption': sl['caption']})
         slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption'],
                        'optional': bool(sl.get('optional'))})   # only an optional slide may be dropped to fit the cap
     if not slides:
-        sys.exit('study.json video: no slides')
+        sys.exit('video (distribution/media/<slug>.toml): no slides')
     return charts, slides
 
 
@@ -296,14 +317,14 @@ def claims(st, entry, ed=None, chart=None):
 def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
-            f'**What this does not show.** {caveat(st, ed)}\n\n'
+            f"**What it doesn't show.** {caveat(st, ed)}\n\n"
             f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
             f'responses: {url}\n\nText and charts: CC BY 4.0. Not financial advice.')
     summary = entry.get('summary') or st['short_answer']
-    return {'title': entry['title'], 'summary': f'{summary} What it does not show: {caveat(st, ed)}', 'body': body}
+    return {'title': entry['title'], 'summary': f"{summary} What it doesn't show: {caveat(st, ed)}", 'body': body}
 
 
 def discovery_card(st, entry, url, ed, d, out_dir):
@@ -351,12 +372,9 @@ def postable(study_dir, c, url):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     svg = open(src, encoding='utf-8').read()
-    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
-           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
-    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
-    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
-    h += STRIP_H
-    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    # card.svg_card keeps a small margin round the drawing and refuses a picture with a label past its edge
+    doc, size = C.svg_card(svg, link_strip(study_dir), STRIP_H)
+    C.render(doc, size, os.path.join(out_dir, name))
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 
 
@@ -420,7 +438,7 @@ def lead(st):
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
     out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
-        out.append(f'What it does not show: {st["does_not_show"]}')
+        out.append(f'What it doesn\'t show: {st["does_not_show"]}')
     return '\n\n'.join(out)
 
 
@@ -470,7 +488,7 @@ def preflight(study_dir):
         return None
 
     with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as f:
-        st = json.load(f)
+        st = q.with_media(json.load(f))
     slug = st['slug']
     with open(os.path.join(q.ROOT, 'studies.json'), encoding='utf-8') as f:
         entry = next((s for s in json.load(f)['studies'] if s['slug'] == slug), None)
@@ -522,7 +540,7 @@ def preflight(study_dir):
         if est > V.EST_MAX_NARRATED:
             words = sum(len(w) for w in V.frame_words(spec))
             errs.append(f'narrated social video: about {est:.0f} s estimated ({words} words read aloud), over the '
-                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a study.json "video" block '
+                        f'{V.EST_MAX_NARRATED} s preflight limit (cap {V.MAX_NARRATED} s). Add a [video] block to distribution/media/<slug>.toml '
                         'with fewer or shorter published sentences, or mark a non-essential slide "optional": true')
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     try:
@@ -586,13 +604,20 @@ def main(argv):
     ap.add_argument('--no-video', action='store_true')
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
     ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
-    ap.add_argument('--no-upload', action='store_true', help='make the narration but keep audio and video local')
+    ap.add_argument('--move-media', action='store_true', help='move study.json video/shorts into distribution/media/<slug>.toml, '
+                    'then re-sign the study (founder, Dec 19, 2026)')
+    ap.add_argument('--no-upload', action='store_true', help='ignored since Dec 19, 2026: CI makes the narration')
     ap.add_argument('--force', action='store_true', help='overwrite generated posts even if they were edited by hand')
     ap.add_argument('--reason', default='', help='why assets are skipped (--no-video, --no-media, --no-shorts); '
                     'recorded in the package manifest')
     a = ap.parse_args(argv)
     global FORCE
     FORCE = a.force
+    if a.move_media:
+        done = q.move_media(a.study_dir)
+        print('\n'.join(done) + f'\nNow re-sign: python3 tools/sign.py sign {a.study_dir} --key <key>' if done
+              else 'study.json has no video or shorts block: nothing to move')
+        return
     if (a.no_video or a.no_media or a.no_shorts) and not a.reason.strip():
         sys.exit('Give --reason "<why>" with --no-video, --no-media or --no-shorts: a skipped asset is recorded with its '
                  'reason in the package manifest, so it is never confused with a forgotten one (founder, Dec 19, 2026).')
@@ -661,8 +686,10 @@ def main(argv):
     else:
         charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
+        if str(st.get('date') or '') >= SIMPLE_PICTURE_FROM:
+            charts2 = [c for c in charts2 if simple_picture(a.study_dir, c)]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
-        p3 = f'What this does not show: {caveat(st, ed)}'
+        p3 = f"What it doesn't show: {caveat(st, ed)}"
         trip = [(standalone(st, ed), kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]
         rows = []
         for t in [x for x in trip if x]:
@@ -688,14 +715,15 @@ def main(argv):
     # 1b. The standalone data discovery: one number, one sentence, one caveat, the link, with a big-number card. On every
     #     social platform (X as text), on the first free day after the launch.
     disc = discovery(st, text)
-    promised = {day}
+    promised = [day]
     when = q.free_day(existing, day + dt.timedelta(days=2), occupied_extra=promised, exclude=mine)
-    promised.add(when)
+    at = q.slot_time(existing, when, promised, exclude=mine)
+    promised.append(when)
     pid = f'{day}-{slug}-discovery'
     dparts = [fit(x, 'bluesky') for x in discovery_parts(st, url, ed, disc)]
     xd = [fit(x, 'x') for x in discovery_parts(st, url, ed, disc, with_link=False)]
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: discovery (PLAYBOOK.md section 7a).',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at)}',
          'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '', '[labels]', 'format = "thread"', 'hook = "number"',
          'angle = "discovery"', 'slot = "follow-up"', 'visual = "card"', 'link_position = "last"']
     L += claim_lines([('number', disc['number'], f'study.json discovery.number (figures on the page): \'{disc["number"]}\''),
@@ -730,7 +758,7 @@ def main(argv):
         if (errs := B.check(b) + B.check_rules(b, force_ahead=True)[0]):
             sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
         for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
-            made.append(os.path.join(a.queue, pid_)); promised.add(d)
+            made.append(os.path.join(a.queue, pid_)); promised.append(d)
             assets[f'bank:{pid_.rsplit("-bank-", 1)[-1]}'] = ('completed', pid_)
         for pid_, d in B.release(1, after=day + dt.timedelta(days=1), exclude={slug}):
             made.append(os.path.join(a.queue, pid_)); print(f'released {pid_} for {d} from an older study\'s reserve')
@@ -746,11 +774,12 @@ def main(argv):
             print(f'left out the {angle} follow-up: {e}')
             continue
         when = q.free_day(existing, after, occupied_extra=promised, exclude=mine)
-        promised.add(when)
+        at = q.slot_time(existing, when, promised, exclude=mine)
+        promised.append(when)
         after = when + dt.timedelta(days=3)
         pid = f'{day}-{slug}-{angle}'
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: {angle} (PLAYBOOK.md section 7a).',
-             f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, q.DAILY_POST_TIME)}',
+             f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at)}',
              'platforms = ["bluesky", "nostr"]', f'source = "{url}"', '', '[labels]', 'format = "single"', f'hook = "{hook}"',
              f'angle = "{angle}"', 'slot = "follow-up"', f'visual = "{"chart" if chart else "none"}"', 'link_position = "last"']
         L += claim_lines(cl)
@@ -837,14 +866,14 @@ def main(argv):
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import make_media as M
         src = M.N.find(a.study_dir)
+        # One narration path (founder, Dec 19, 2026, after the timing check): CI makes every narration (media.yml: the
+        # main-branch catch-up narrates a new release a few minutes after it merges, and lands it on main). This script
+        # never narrates; it queues the narrated video once that narration is on the branch it runs from.
         ep = M.N.episode(src) if M.N.state(src) == 'current' else None
         if not ep:
-            try:
-                ep = M.make(src, upload=not a.no_upload, video=True)
-            except ImportError:
-                ep = {'assets': {}}
-                assets['narrated'] = ('missing', 'the text-to-speech packages are not installed here (pip install -r '
-                                      'tools/media/requirements.txt); the media workflow narrates the page on main')
+            ep = {'assets': {}}
+            assets['narrated'] = ('missing', 'waiting for the CI narration (media.yml catch-up after the release merges); '
+                                  'merge main in and run package.py again once it has landed')
         v = ep['assets'].get('video.mp4')
         if v:
             pid = f'{day}-{slug}-narrated'
@@ -862,8 +891,6 @@ def main(argv):
             assets['narrated'] = ('completed', pid)
         else:
             assets.setdefault('narrated', ('missing', 'the narration has no long video yet (media workflow)'))
-        if os.path.isdir(os.path.join(M.MEDIA, src['id'])):
-            made.append(os.path.join(M.MEDIA, src['id']))
 
     # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
     if a.no_media or a.no_shorts:
@@ -890,7 +917,8 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            title = f'{head}: {entry["title"]}'
+            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
+            title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
             title = title if len(title) <= 100 else entry['title'][:100]
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')

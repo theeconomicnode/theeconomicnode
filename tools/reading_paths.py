@@ -50,8 +50,13 @@ def long_date(d):
 
 
 def check_short(rt):
-    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter."""
+    """Errors in site.json research_themes.short, the short topic names on the /reading-paths/ filter, and in
+    research_themes.label, the question each topic shows as its heading."""
     qs, errs = rt.get('questions', []), []
+    for k, v in (rt.get('label') or {}).items():
+        if k.startswith('_'): continue
+        if k not in qs: errs.append(f'research_themes.label: {k!r} is not one of research_themes.questions')
+        if not isinstance(v, str) or not v.strip(): errs.append(f'research_themes.label: the heading for {k!r} is empty')
     for k, v in (rt.get('short') or {}).items():
         if k.startswith('_'): continue
         if k not in qs: errs.append(f'research_themes.short: {k!r} is not one of research_themes.questions')
@@ -164,7 +169,7 @@ def _step_html(x, seen=None):
 
 
 def topic_id(short_name):
-    """A topic's address from its short name ("What the chain shows" -> what-the-chain-shows), as build.py topic_id."""
+    """A topic's address from its short name ("Rules and incentives" -> rules-and-incentives), as build.py topic_id."""
     return re.sub(r'[^a-z0-9]+', '-', short_name.lower()).strip('-')
 
 
@@ -189,32 +194,33 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
     out = ['<div class="rp">', '<p class="kicker-top">Start here</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">Bitcoin gets called money, an investment and a payment network. But how does it actually work '
-           'as an economy? Do people spend it or keep it? What does it cost to use? Do miners follow the rules when bending '
-           'them would pay?</p>',
-           '<p class="lede2">We look for answers in Bitcoin\'s public record, which keeps every transaction and every block, '
-           'and we say what that record can\'t tell us. You don\'t need to know Bitcoin to follow along. Pick a question '
-           'below, or start with the study we suggest for newcomers.</p>']
+           # One short line, then the questions (entry-page test, founder approval Dec 20, 2026: with the questions first
+           # and no topic filter, 9 of 12 simulated newcomers tapped a question, against 8 with two paragraphs and a filter
+           # ahead of them).
+           '<p class="lede">You don\'t need to know Bitcoin. Pick the question you would most like answered.</p>']
+    vis = visible(root, reg, booked_list)
+    if vis:
+        out.append('<div class="qs"><ul class="toc" aria-label="All questions">'
+                   + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     out.append(start_card(root, reg))
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
         return '\n'.join(out)
     short = S.get('research_themes', {}).get('short', {})
+    label = S.get('research_themes', {}).get('label', {})   # the question readers see as the group heading
     # data-id is the topic address (?topic=money), the same one the research register and charts use (build.py topic_id)
-    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(g)}">{e(short.get(g, g))} <b></b></button>'
+    chips = ''.join(f'<button type="button" aria-pressed="false" data-g="{i}" data-id="{topic_id(short.get(g, g))}" title="{e(label.get(g, g))}">{e(short.get(g, g))} <b></b></button>'
                     for i, g in enumerate(groups))
     out.append('<div class="finder" hidden><div class="tools"><input type="search" id="rp-q" placeholder="Find a question or a study" '
                'aria-label="Find a reading path" autocomplete="off"></div>'
                f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
                '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
-    out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
-               + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     out.append('<p class="rp-order muted"><b>How to read a path.</b> The numbers are a suggested reading order, not a '
                'chain of proven steps. Each study stands on its own.</p>')
     seen = {}
     for i, g in enumerate(groups):
         ps = [(p, st) for p, st in vis if p['group'] == g]
-        out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(g)}</h2>')
+        out.append(f'<section class="pgroup" data-g="{i}" aria-labelledby="g{i}-h"><h2 class="gh" id="g{i}-h">{e(label.get(g, g))}</h2>')
         for p, st in ps:
             # Search reads the question, intro and each step's title, finding and reason (Dec 18, 2026 audit: "difficulty"
             # found nothing because only titles were searched).
@@ -243,7 +249,7 @@ var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(
 paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
 function clr(i){var w=document.createElement('span');w.className='sbox';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='sclear';b.setAttribute('aria-label','Clear search');b.textContent='\u00d7';b.hidden=!i.value;w.appendChild(b);
  i.addEventListener('input',function(){b.hidden=!i.value});b.addEventListener('click',function(){i.value='';b.hidden=true;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()})}
-F.hidden=false;clr(q);if(paths.length>8)R.querySelector('.qs').hidden=true;
+clr(q);if(paths.length>8){F.hidden=false;R.querySelector('.qs').hidden=true}
 paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
  li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
  b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');

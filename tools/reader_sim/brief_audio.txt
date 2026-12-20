@@ -1,0 +1,15 @@
+Role-play test of a podcast episode, given as its transcript with a time stamp at the start of each paragraph. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools.
+
+The file holds several unrelated episodes, labelled EPISODE A, B and so on, each with its podcast-app listing line (title, description, length) and the transcript of what the AI voice says. The listener saw the listing in a podcast app (or on a YouTube audio page), pressed play, and can only hear it: no scrolling back, no charts, no skimming ahead.
+Simulate these listeners one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They listen while walking, cooking or driving. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. Listeners leave when they lose the thread, when numbers or terms pile up with nothing to picture, or when the point is delayed. For each episode, decide first from the listing and the first 30 seconds whether to keep listening, then listen as far as they would.
+
+Write a JSON array, one object per listener AND episode, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "post":"A", "pressed_play": true|false (would they press play on the listing alone), "stopped": true|false (still listening after 30 seconds), "minutes_listened": <number: when they stopped, in minutes of audio>, "read_all": true|false (heard it to the end), "left_at":"<the last words they heard before stopping, or empty if they finished>", "reason":"<why they stayed or stopped, 12 words max>", "sayback":"<what they think it said, one sentence, or empty>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure" (would they now believe something it did not say: who did it, why, intent, or people when it is about coins or amounts), "ai_voice":"put off"|"fine"|"reassuring"|"did not notice", "numbers_lost":"<verbatim figures or phrases they could not follow by ear, or empty>", "would_subscribe": true|false, "would_share": true|false, "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site"|"an advert"|"", "trip":"<the one exact phrase that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

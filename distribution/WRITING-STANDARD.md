@@ -17,7 +17,7 @@ Neither replaces the other. A page can pass requirement 2 on every sentence and 
 
 ## 1. Primary audience
 
-An intelligent adult curious about Bitcoin who has not studied it. They should not need to know Bitcoin terms or blockchain mechanics, have read another TEN study, understand the method before the question, or guess what a pronoun, comparison or reference points to. Specialist detail lives in the explained body and the methods and data layers. Precision is never traded for simplicity.
+An intelligent adult curious about money and economics who may know little about Bitcoin and may not own any (founder, December 20, 2026: the promise is "Understanding money through Bitcoin"). They should not need to know Bitcoin terms or blockchain mechanics, have read another TEN study, understand the method before the question, or guess what a pronoun, comparison or reference points to. Specialist detail lives in the explained body and the methods and data layers. Precision is never traded for simplicity.
 
 ## 2. General-reader test: the whole article
 
@@ -29,7 +29,7 @@ The article must answer, in whatever order serves this study:
 4. How do we know, and how strong is the evidence?
 5. What does it not establish?
 
-Check that the opening earns the reader's attention: a newcomer should see why the economic question is worth their time before meeting technical detail, and it creates interest without assuming knowledge; the mechanism is explained before it is relied on; terms are explained when first needed; each section has a purpose and follows from the last; results come with plain language and examples where useful; comparisons and counterarguments are understandable; limits explain what the uncertainty means; and the reader sees why the finding matters for Bitcoin's economy. A technically correct article a newcomer cannot follow is not finished.
+Check that the opening earns the reader's attention: a newcomer should see why the economic question is worth their time before meeting technical detail, and it creates interest without assuming knowledge; the mechanism is explained before it is relied on; terms are explained when first needed; each section has a purpose and follows from the last; results come with plain language and examples where useful; comparisons and counterarguments are understandable; limits explain what the uncertainty means; and the reader sees why the finding matters for Bitcoin's economy and, where the study has a wider question, what it shows about money, markets or incentives, no further than the evidence goes. A technically correct article a newcomer cannot follow is not finished.
 
 ## 3. Standalone test (cold reader): every reusable text
 

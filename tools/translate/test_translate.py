@@ -1,6 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
-import json, os, sys, tempfile, unittest
+import json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -155,6 +155,51 @@ class TestTrivialEnglishEdits(Base):
         self.reviewed()
         self.assertEqual(T.status('/research/t/', PAGE.replace('1,234 outputs were', '1,235 outputs were'), 'es')[0], 'incomplete')
 
+class TestKeptAndSettled(Base):
+    """Founder, Dec 19, 2026: revision-log rows and "Last revised" dates don't make translations stale, and a new page is
+    first translated once its English has settled."""
+    def reviewed(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+
+    def test_text_moved_into_a_kept_block_keeps_the_review(self):
+        self.reviewed()
+        page = PAGE.replace('<ul><li>First item', '<!--tr-keep--><ul><li>First item').replace('</li></ul></li></ul>', '</li></ul></li></ul><!--/tr-keep-->')
+        doc = T.strip_keep(page)
+        self.assertEqual(T.status('/research/t/', doc, 'es')[0], 'ready')
+        T.prepare('/research/t/', doc, 'es', page)
+        self.assertEqual(T.status('/research/t/', doc, 'es')[0], 'ready')
+        self.assertIn('kept in English', T.load(T.rfile('/research/t/', 'es'))['carried_over'][0]['reason'])
+
+    def test_removed_text_still_restarts_the_review(self):
+        self.reviewed()
+        page = PAGE.replace('<ul><li>First item<ul><li>Nested item</li></ul></li></ul>', '')
+        T.prepare('/research/t/', page, 'es')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')
+
+    def test_last_revised_moving_out_of_the_line_carries(self):
+        old = '<span class="muted">Version 1.2 · Published December 10, 2026 · Last revised December 18, 2026</span>'
+        new = '<span class="muted">Version 1.2 · Published December 10, 2026</span>'
+        tr = '<span class="muted">Versión 1.2 · Publicado el 10 de diciembre de 2026 · Última revisión: 18 de diciembre de 2026</span>'
+        self.assertEqual(T.carry_tr(old, new, tr), '<span class="muted">Versión 1.2 · Publicado el 10 de diciembre de 2026</span>')
+        # a changed date in the old layout is a real change
+        self.assertIsNone(T.carry_tr(old, old.replace('December 18', 'December 20'), tr))
+
+    def test_common_words_elsewhere_dont_count_as_kept(self):
+        page = PAGE.replace('<img src', '<!--tr-keep--><p>Nested item and more</p><!--/tr-keep--><img src')
+        self.assertFalse(T.moved_to_kept([{'kind': 'text', 'en': 'Nested item'}], page))
+        self.assertTrue(T.moved_to_kept([{'kind': 'text', 'en': 'Nested item and more'}], page))
+
+    def test_new_page_waits_until_settled(self):
+        self.assertTrue(T.needs_settling('/research/new/'))
+        self.assertFalse(T.needs_settling('/about/'))
+        T.record_settled('/research/new/', 'cold read done', today='2026-12-20')
+        self.assertFalse(T.needs_settling('/research/new/'))
+        self.assertEqual(T.settled('/research/new/')['date'], '2026-12-20')
+        # a page that already has a translation keeps being maintained without a record
+        self.fill('es', ES)
+        self.assertFalse(T.needs_settling('/research/t/'))
+
 class TestAssemble(Base):
     def test_page(self):
         t = self.fill('es', ES); segs = T.extract(PAGE); trs, _ = T.match(segs, t)
@@ -285,6 +330,53 @@ SITE = ('<html lang="en-GB"><head><title>Research register | The Economic Node</
         '<p><a href="/about/">About</a> <a href="/research/a/#q1">A question</a> <a href="/">Home</a> '
         '<a href="/about/" hreflang="en" lang="en">English</a></p></main></body></html>')
 
+class TestMinimalDiffReview(Base):
+    """Founder, Dec 20, 2026: changed sentences of a reviewed page go to the next batch alone; the rest keeps its review."""
+    def test_delta_is_recorded_and_the_page_stays_ready(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+        t['segments'][3]['tr'] += ' Nueva frase.'
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'unreviewed')
+        self.assertTrue(T.record_delta('/research/t/', 'es', [4, 4], 'test'))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es'))), ([4], 0))
+
+    def test_review_stamps_the_delta_and_adds_findings(self):
+        import review as R
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'minor'}]})
+        T.record_delta('/research/t/', 'es', [4], 'test')
+        body = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': [{'severity': 'major', 'segment': 4, 'problem': 'p', 'fix': 'f'}]})}}],
+                'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
+        new = R.write_delta_review('/research/t/', 'es', t, body, 1, [4])
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual([x['id'] for x in new], ['F2'])
+        self.assertEqual(T.delta_pending(r), ([], 1))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        self.assertEqual(r.get('round'), None)    # not a new round
+
+class TestFixedFindingsClose(Base):
+    """Founder, Dec 20, 2026: a `fixed:` response closes a finding only after the minimal-diff review has come back."""
+    def test_fixed_counts_only_after_the_delta_review(self):
+        import review as R
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'major', 'problem': 'p'}]})
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), [])               # no pending delta: nothing is marked
+        T.record_delta('/research/t/', 'es', [4], 'test')
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), ['F1'])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')      # review of the edit still to come
+        body = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': []})}}], 'usage': {}}
+        R.write_delta_review('/research/t/', 'es', t, body, 1, [4])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+        # a finding of the delta review itself stays open until new edits are recorded and marked fixed
+        r = T.load(T.rfile('/research/t/', 'es')); r['findings'].append({'id': 'F2', 'severity': 'major', 'delta_review': '2026-12-20'})
+        with open(T.rfile('/research/t/', 'es'), 'w') as fh: json.dump(r, fh)
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), [])
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        T.record_delta('/research/t/', 'es', [4], 'again')
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), ['F2'])
+
 class TestSitePages(Base):
     def test_kept_blocks_are_not_segments(self):
         en = [s['en'] for s in T.extract(T.strip_keep(SITE))]
@@ -370,6 +462,133 @@ class TestAssembleLinks(Base):
         out = T.assemble(doc, '/research/t/', 'es', [], [], 'https://example.org', ['es'])
         self.assertIn('<a href="…">example</a>', out)
         self.assertIn('href="/research/t/data/x.csv"', out)
+
+class TestAuditRules(unittest.TestCase):
+    """Dec 20, 2026 translation audit: number words the digit check cannot see, and word lists that only warn."""
+    SAT = 'Coins of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin).'
+    def test_sat_must_be_a_hundred_millionth(self):
+        self.assertEqual(T.audit_errors(self.SAT, '1.000 sats o más (un sat es la cienmillonésima parte de un bitcoin).', 'es'), [])
+        self.assertEqual(T.audit_errors(self.SAT, 'bitcoin का सौ मिलियनवाँ हिस्सा', 'hi'), [])
+        self.assertTrue(T.audit_errors(self.SAT, '(एक sat बिटकॉइन का सौ-करोड़वाँ हिस्सा है)', 'hi'))   # one billionth, the real Hindi error
+        self.assertTrue(T.audit_errors(self.SAT, '(un sat es la milésima parte de un bitcoin)', 'es'))
+    def test_other_hundred_millionth_is_not_a_sat(self):
+        self.assertEqual(T.audit_errors('a hundred-millionth of the supply', 'una parte', 'es'), [])
+    def test_hindi_number_words_are_banned(self):
+        self.assertTrue(T.audit_errors('about 5 million', 'लगभग पचास लाख', 'hi'))
+        self.assertEqual(T.audit_errors('about 5 million', 'लगभग 5 मिलियन', 'hi'), [])
+    def seg(self, en, kind='text'): return [{'en': en, 'kind': kind}]
+    def test_extra_lint_patterns_and_en_trigger(self):
+        """translations/lint-extra.json: per-language patterns, optionally gated by the English segment."""
+        saved = T.TDIR; T.TDIR = os.path.join(T.ROOT, 'translations'); self.addCleanup(setattr, T, 'TDIR', saved)
+        hit = lambda en, tr, lang: [m for _, m in T.lint_pairs(self.seg(en), [tr], lang) if 'lote' in m or 'agrup' in m]
+        self.assertTrue(hit('Batching.', 'Agrupación.', 'es'))
+        self.assertEqual(hit('Grouping by age.', 'Agrupación por edad.', 'es'), [])
+        for lang, rules in (T.load(os.path.join(T.ROOT, 'translations', 'lint-extra.json')) or {}).items():
+            if lang.startswith('_'): continue
+            for r in rules:
+                re.compile(r['re']); self.assertIn(r['level'], ('fail', 'warn'))
+                if r.get('en_trigger'): re.compile(r['en_trigger'], re.S)
+    def test_lint_warns_and_never_fails(self):
+        self.assertTrue(T.lint_pairs(self.seg('Old coins'), ['Alte Coins ohne Ausgabe'], 'de'))
+        self.assertTrue(T.lint_pairs(self.seg('Small coins are spent more often'), ['小口のコインがよく使われる'], 'ja'))
+        self.assertEqual(T.lint_pairs(self.seg('Small coins are spent more often'), ['少額のコインがよく使われる'], 'ja'), [])
+    def test_hindi_bitcoin_is_not_coin(self):
+        self.assertEqual(T.lint_pairs(self.seg('Bitcoin moves'), ['बिटकॉइन चलता है'], 'hi'), [])
+        self.assertTrue(T.lint_pairs(self.seg('Coins move'), ['कॉइन चलते हैं'], 'hi'))
+    def test_proof_word_only_without_english_proof(self):
+        self.assertTrue(T.lint_pairs(self.seg('This is not firmly established'), ['kesin olarak kanıtlanmış değil'], 'tr'))
+        self.assertEqual(T.lint_pairs(self.seg('The test confirmed it'), ['test bunu kanıtladı'], 'tr'), [])
+    def test_title_with_coin_must_say_bitcoin(self):
+        self.assertTrue(T.lint_pairs(self.seg('Small coins move more', 'title'), ['Moedas pequenas se movem mais'], 'pt-BR'))
+        self.assertEqual(T.lint_pairs(self.seg('Small coins move more', 'title'), ['Moedas pequenas de bitcoin se movem mais'], 'pt-BR'), [])
+    def test_first_use_gloss(self):
+        self.assertTrue(T.lint_pairs(self.seg('A coinbase transaction'), ['Una transacción coinbase'], 'es'))
+        self.assertEqual(T.lint_pairs(self.seg('A coinbase transaction'), ['Una transacción coinbase (la que crea bitcoin nuevo)'], 'es'), [])
+
+class TestEnglishFreeze(unittest.TestCase):
+    """Dec 19, 2026: no English edit merges while the review batch of that page is out."""
+    def test_edit_to_page_with_batch_in_flight_is_frozen(self):
+        import translate
+        lost = [('/research/a/', ['es', 'ko']), ('/research/b/', ['de'])]
+        batches = {'claude/translations-a': [('/research/a/', 'es'), ('/research/c/', 'es')]}
+        self.assertEqual(translate.frozen_pages(lost, batches), [('/research/a/', 'es', 'claude/translations-a')])
+
+    def test_no_batch_or_other_page_is_not_frozen(self):
+        import translate
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {}), [])
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {'x': [('/research/a/', 'ja')]}), [])
+        self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
+
+class TestEnglishWindow(unittest.TestCase):
+    """Dec 20, 2026: English edits to translated pages merge on Mondays, New York time."""
+    def test_open_only_on_monday_new_york(self):
+        import datetime, zoneinfo, translate
+        ny = zoneinfo.ZoneInfo('America/New_York')
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+
+class TestFlaggedScope(Base):
+    """Dec 20, 2026: a round 2-3 review sends only the segments the last review flagged or that were edited since."""
+    def setUp(self):
+        super().setUp()
+        import copy, review
+        self.R = review
+        self.old = self.fill('es', ES)
+        self.cur = copy.deepcopy(self.old)
+        self.cur['segments'][3]['tr'] = self.cur['segments'][3]['tr'] + ' (revisado)'      # segment 4 edited
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(self.cur, fh, ensure_ascii=False)
+        self._orig = review.old_translation
+        review.old_translation = lambda path, lang, want: self.old if want == T.tr_hash(self.old) else None
+
+    def tearDown(self):
+        self.R.old_translation = self._orig
+        super().tearDown()
+
+    def rec(self, findings, responses=None, **kw):
+        r = {'translation_sha256': T.tr_hash(self.old), 'source_sha256': self.R.source_sha(self.cur), 'round': 1,
+             'findings': findings, 'responses': responses or {}}
+        r.update(kw); self.save(r)
+
+    def scope(self):
+        return self.R.flagged_scope('/research/t/', PAGE, 'es', T.load(T.tfile('/research/t/', 'es')))
+
+    def test_edited_and_open_flagged_segments_only(self):
+        self.rec([{'id': 'F1', 'severity': 'major', 'segment': 4}, {'id': 'F2', 'severity': 'critical', 'segment': 2},
+                  {'id': 'F3', 'severity': 'minor', 'segment': 7}, {'id': 'F4', 'severity': 'major', 'segment': 6}],
+                 {'F4': 'rejected: the English says the same'})
+        self.assertEqual(self.scope(), [2, 4])       # 4 edited, 2 flagged and still open; minor and declined stay out
+
+    def test_whole_page_when_no_earlier_review_or_page_level_finding(self):
+        self.save({'translation_sha256': 'unknown', 'source_sha256': self.R.source_sha(self.cur), 'findings': []})
+        self.assertIsNone(self.scope())                                          # reviewed text not in git
+        self.rec([{'id': 'F1', 'severity': 'major', 'segment': 0}, {'id': 'F2', 'severity': 'major', 'segment': 'whole page'}])
+        self.assertIsNone(self.scope())                                          # a finding about the whole page
+        self.rec([], source_sha256='other')
+        self.assertIsNone(self.scope())                                          # the English changed since: a full round
+
+    def test_finding_without_a_real_segment_sends_the_whole_page(self):
+        self.rec([{'id': 'F1', 'severity': 'major', 'segment': 0}, {'id': 'F2', 'severity': 'critical', 'segment': 3}])
+        self.assertIsNone(self.scope())
+        self.rec([{'id': 'F1', 'severity': 'major', 'segment': 99}])
+        self.assertIsNone(self.scope())
+
+    def test_declined_findings_on_unsent_segments_stay_in_the_record(self):
+        import types
+        self.rec([{'id': 'F1', 'severity': 'major', 'segment': 4, 'problem': 'p', 'fix': 'f'}, {'id': 'F2', 'severity': 'major', 'segment': 6, 'problem': 'q', 'fix': 'f'}],
+                 {'F2': 'rejected: the English says the same'})
+        t = T.load(T.tfile('/research/t/', 'es'))
+        res = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': []})}}], 'usage': {}}
+        rec = self.R.write_review('/research/t/', 'es', t, res, 'bsha', 10, scope=[4])
+        self.assertEqual(rec['scope_segments'], [4])
+        self.assertEqual([f['id'] for f in rec['findings']], ['F2@r1'])
+        self.assertEqual(rec['responses'], {'F2@r1': 'rejected: the English says the same'})
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+
+    def test_most_of_the_page_goes_whole(self):
+        self.rec([{'id': f'F{n}', 'severity': 'major', 'segment': n} for n in range(1, 8)])
+        self.assertIsNone(self.scope())                                          # 7 of 9 segments: no saving
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -10,9 +10,11 @@ name: "Distribution: outside review of posts"
 # - Pull request pushes send nothing to OpenAI; distribution-check.yml still runs the free checks on every push.
 # Founder decision, Dec 17, 2026 (cost): the nightly run sends its reviews through OpenAI's Batch API (same model,
 # reasoning effort, brief and input; half the price). It submits one batch per pull request, waits up to 90 minutes in
-# the same run to collect them, and an hourly run collects anything later. A manual run still reviews synchronously
-# (an urgent pull request never waits), after collecting any finished batch, and never re-sends text that is already in
-# a pending batch. distribution/check.py refuses a merge while a batch is pending (it would be paid and never collected).
+# the same run to collect them, and an hourly run collects anything later. A manual run does the same for the branch it
+# names (founder, Dec 20, 2026, cost: 91 manual runs on Dec 19-20 were all synchronous, at twice the price); only a
+# manual run with `urgent` on reviews synchronously (an urgent pull request never waits), after collecting any finished
+# batch, and never re-sends text that is already in a pending batch. distribution/check.py refuses a merge while a batch
+# is pending (it would be paid and never collected).
 # Founder decision, Dec 17, 2026 (cost): just-in-time review. Only posts within 8 days of their slot are reviewed
 # (postqueue.REVIEW_WINDOW_DAYS), on pull requests and on main; reserve posts are reviewed when their slot comes near, so
 # rewrites and deletions before then cost nothing. Reviews of posts already on main are committed to main under
@@ -29,6 +31,10 @@ on:
         description: 'Review this pull request branch now (main: posts already on main; empty: every open queue pull request and main)'
         type: string
         default: ''
+      urgent:
+        description: 'Review synchronously now (about twice the price). Leave off unless the pull request must merge within the hour: the default sends a Batch and waits up to 90 minutes in this run for it'
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: read
@@ -50,11 +56,11 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.branch }}
-          MODE: ${{ github.event_name == 'workflow_dispatch' && 'sync' || (github.event.schedule == '41 * * * *' && 'collect' || 'batch') }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && (inputs.urgent && 'sync' || 'batch') || (github.event.schedule == '41 * * * *' && 'collect' || 'batch') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "Mode: $MODE (batch = nightly Batch API, collect = hourly, sync = manual run)"
+          echo "Mode: $MODE (batch = Batch API, nightly or a manual run; collect = hourly; sync = a manual run with urgent on)"
           fail=0
           prs=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
                 --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | "\(.head.ref)|\(.base.ref)"')
@@ -128,8 +134,13 @@ jobs:
               # batches usually finish within minutes: collect them here, up to 90 minutes; the hourly run takes the rest
               for n in $(seq 1 18); do
                 left=0
-                for pr in $prs; do git fetch -q origin "${pr%%|*}" && git cat-file -e "FETCH_HEAD:distribution/queue/_review_batch.json" 2>/dev/null && left=1; done
-                git fetch -q origin main && git cat-file -e "FETCH_HEAD:distribution/reviews/_batch.json" 2>/dev/null && left=1
+                for pr in $prs; do
+                  if [ -n "$ONLY" ] && [ "${pr%%|*}" != "$ONLY" ]; then continue; fi   # a manual run waits only for its own branch
+                  git fetch -q origin "${pr%%|*}" && git cat-file -e "FETCH_HEAD:distribution/queue/_review_batch.json" 2>/dev/null && left=1
+                done
+                if [ -z "$ONLY" ] || [ "$ONLY" = main ]; then
+                  git fetch -q origin main && git cat-file -e "FETCH_HEAD:distribution/reviews/_batch.json" 2>/dev/null && left=1
+                fi
                 [ "$left" = 0 ] && break
                 sleep 300
                 one_pass --collect pending
