@@ -8,96 +8,104 @@
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.048,
+ "cost_usd": 0.023,
  "usage": {
   "prompt_tokens": 24999,
-  "completion_tokens": 4592,
-  "total_tokens": 29591,
+  "completion_tokens": 4197,
+  "total_tokens": 29196,
   "prompt_tokens_details": {
    "cached_tokens": 8301,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3557,
+   "reasoning_tokens": 2915,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The opening can imply that the dollar showed no pattern, and the X version leaves the euro finding’s scope unclear.",
+ "verdict": "Blocks publication: all three versions risk excluding the dollar from the finding, and the comparison needs a plain explanation of what was measured. The X opening also states the euro finding more broadly than the study supports.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 1,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“Of five currencies tested, only the euro showed a faint round-number pattern” can imply that the euro was the only currency with a detected pattern. The dollar had a much larger pattern.",
-   "fix": "Say that the euro was the only other currency with a pattern of its own, and a faint one."
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“Of five currencies tested, only the euro showed a faint round-number pattern” can imply that the dollar showed no pattern. The dollar had the strongest pattern; the euro was the only other currency with a detectable pattern.",
+   "fix": "Say: “Of the four currencies other than the dollar, only the euro showed a faint round-number pattern.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "X part 1",
-   "problem": "“Only the euro showed a faint round-number pattern in Bitcoin amounts” is unqualified. The following sentence attaches “Under $10,000, 2023 to November 2026” to the ratio, but not clearly to the euro finding itself. The study does not interpret the euro result for 2020–22.",
-   "fix": "Attach “under $10,000, 2023 to November 2026” to the sentence stating the euro finding."
+   "where": "bluesky part 1; nostr part 1",
+   "problem": "“About a thirteenth of the dollar's extra share” omits that the comparison is of shares beyond what chance would put there, not simply shares of round amounts.",
+   "fix": "Say the euro's extra share beyond what chance would put there was about a thirteenth of the dollar's."
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 8,
-   "where": "X part 1",
-   "problem": "“Descriptive side check” uses research language without explaining what it means for the euro result.",
-   "fix": "Replace it with: “The euro result was an additional check, not one of the three main tests.”"
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“Extra share” and “extra round-figure share beyond chance” use statistical shorthand without explaining what is extra or what the share counts.",
+   "fix": "For example: “Under $10,000, 2023 to November 2026, about 0.19 in every 100 Bitcoin amounts landed on round euro figures beyond what chance would put there, compared with 2.57 in every 100 for dollars.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky part 1; Nostr part 1",
-   "problem": "“About a thirteenth of the dollar’s extra share” does not explain that the comparison concerns amounts on round figures beyond what chance would put there.",
-   "fix": "Say that, under $10,000, 0.19% of amounts landed on round euro figures beyond what chance would put there, compared with 2.57% for the dollar."
+   "severity": "critical",
+   "rule": 2,
+   "where": "x part 1",
+   "problem": "“Only the euro showed a faint round-number pattern in Bitcoin amounts” is not limited to the size range or period. The following sentence attaches “Under $10,000, 2023 to November 2026” to the comparison, but the opening states the euro finding more broadly. The euro's 2020–22 results cannot be interpreted, and the study did not call its result above $10,000 a pattern.",
+   "fix": "Attach “under $10,000, 2023 to November 2026” to the opening euro finding."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 8,
-   "where": "Bluesky part 1; Nostr part 1",
-   "problem": "“Small ones elsewhere can be missed” leaves “ones” and “elsewhere” unnecessarily vague.",
-   "fix": "Say: “Small patterns in other currencies can be missed.”"
+   "rule": 2,
+   "where": "bluesky part 1; nostr part 1",
+   "problem": "The posts present the euro result without saying that it was a descriptive secondary result, rather than one of the tests used to determine the study outcome.",
+   "fix": "Add that the euro result was a side check, not one of the three tests used to decide the study's outcome."
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky part 1; Nostr part 1",
-   "problem": "The posts present the euro result without noting that it was a descriptive secondary result rather than one of the three main tests.",
-   "fix": "Identify the euro result as an additional check, not one of the three main tests."
+   "rule": 8,
+   "where": "x part 1",
+   "problem": "“Descriptive side check” does not explain what kind of check this was or how it relates to the study's main outcome.",
+   "fix": "Say: “The euro result was a side check, not one of the three tests used to decide the study's outcome.”"
   },
   {
    "id": "F7",
    "severity": "major",
    "rule": 10,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "The euro finding is the focus, but the posts omit a relevant qualification: a stricter version put the recent euro within what chance would produce while exploring, and was not rerun on the full data.",
-   "fix": "For human approval, consider adding that the stricter version was not rerun on the full data."
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "The comparison with “the dollar's extra share” does not mention that amounts round in dollars or bitcoin were set aside when measuring the euro. The study says this can move the euro estimate either way.",
+   "fix": "Add: “For the other currencies we first set aside amounts that are round in dollars or in bitcoin; this can move their figures up or down.”"
   },
   {
    "id": "F8",
    "severity": "major",
    "rule": 10,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "The dollar–euro comparison omits that amounts round in dollars or bitcoin were set aside for the other currencies, which can move their estimates up or down.",
-   "fix": "For human approval, consider adding that the other currencies were measured after setting aside amounts round in dollars or bitcoin."
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "The posts focus on the euro result without noting that a stricter measure put the recent euro pattern within the range of made-up rates in the exploratory sample. That stricter measure was not rerun on the confirmation data.",
+   "fix": "For human approval, add that a stricter check on the exploratory sample did not find the pattern, and was not rerun on the confirmation data."
   },
   {
    "id": "F9",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1; Nostr part 1",
-   "problem": "“2023 to 2026” does not specify that the measured period ends in November 2026.",
-   "fix": "Use “2023 to November 2026.”"
+   "rule": 8,
+   "where": "bluesky part 1; nostr part 1",
+   "problem": "“2023 to 2026” does not say that the reported period ended in November 2026.",
+   "fix": "Change it to “2023 to November 2026.”"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“A faint round-number pattern in Bitcoin amounts” does not explain how an amount can be round in euros or why that is informative.",
+   "fix": "Briefly explain that amounts were converted into currencies and checked for round figures such as 50 or 100; the pattern is a clue to the unit an amount was set in."
   }
  ],
  "could_not_verify": [],

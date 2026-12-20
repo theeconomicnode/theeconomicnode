@@ -8,79 +8,79 @@
  "source_sha256": "984ccee03ffd3257eee45b9eb8a68a8d14d56b17b4afd1e8f6a794a168196313",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0241,
+ "cost_usd": 0.0116,
  "usage": {
   "prompt_tokens": 22039,
-  "completion_tokens": 5245,
-  "total_tokens": 27284,
+  "completion_tokens": 4848,
+  "total_tokens": 26887,
   "prompt_tokens_details": {
    "cached_tokens": 8301,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3741,
+   "reasoning_tokens": 3352,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish yet. The posts obscure that both figures are subgroup averages, and the descriptive result was not tested separately.",
+ "verdict": "Blocks publication: the posts present an average as if it described each period, and use unexplained research shorthand.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The last block was dated 131 seconds late” and “131 seconds later than expected” omit that 131 seconds is an average across the 69 periods. Bluesky and Nostr also leave the comparison implicit.",
-   "fix": "Say: “In 69 periods from roughly 2022 to 2026, the last block was dated on average 131 seconds later than expected.”"
+   "problem": "“the last block was dated 131 seconds late” and “the last block was dated 131 seconds later than expected” omit that 131 seconds was an average. The Bluesky and Nostr versions also omit what the time was late relative to.",
+   "fix": "Say: “In 69 periods from about 2022 to 2026, the last block was dated on average 131 seconds later than expected.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 2,
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The half explored first gave -12 seconds” presents the subgroup figure as the result for the whole explored half. The −12 seconds applies to its 69 periods in roughly 2022 to 2026; the overall explored-half figure was −48 seconds.",
-   "fix": "Say: “In the 69 periods from roughly 2022 to 2026 in the half explored first, the figure was −12 seconds.”"
+   "problem": "“Descriptive only” uses unexplained research jargon for a material qualification. “69 tested periods” also risks suggesting that this period was tested separately.",
+   "fix": "Say the 69 periods were from the tested half and that the figures for 2022 to 2026 “were not tested separately.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Descriptive only” is unexplained research language. Beside “69 tested periods,” it does not plainly say that this subgroup was not tested separately.",
-   "fix": "Say: “The figures describe the data, but the eras were not tested separately.”"
+   "problem": "“the half explored first gave -12 seconds” does not explain which periods were in that half or plainly state what the negative number means.",
+   "fix": "Say that, for about 2022 to 2026, the half explored first gave an average of 12 seconds earlier than expected."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The posts give the 131-second shift without the study’s benchmark or the limit on interpreting it. The measure can rise without any clock change, and the subgroup figure does not establish a recent change in miners’ behavior.",
-   "fix": "Add: “Blocks normally come 600 seconds apart. A longer gap into the last block or a shorter gap out of it raises the measure without any clock change.”"
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“blocks run 600 apart” gives no unit and does not explain why 600 matters.",
+   "fix": "Say: “Blocks normally come 600 seconds apart; we set 600 seconds in advance as the smallest shift that would matter.”"
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 8,
    "where": "X, part 1",
-   "problem": "“Blocks run 600 apart” leaves the unit unstated and does not explain why 600 matters.",
-   "fix": "Say: “Blocks normally come 600 seconds apart.”"
+   "problem": "“so no recent change is shown” does not name what has not been shown.",
+   "fix": "Say: “These figures do not show a recent change in miners’ behavior.”"
   },
   {
    "id": "F6",
    "severity": "major",
    "rule": 8,
-   "where": "X, part 1",
-   "problem": "“No recent change is shown” does not say what might have changed. The study says the figures do not establish a recent change in miners’ behavior.",
-   "fix": "Say: “The figures do not show a recent change in miners’ behavior.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The posts do not explain why the last block’s recorded time matters to the mining reset.",
+   "fix": "Add: “The reset reads the last block’s time; dating it ahead makes the period look longer.”"
   },
   {
    "id": "F7",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 2,
    "where": "Bluesky and Nostr, part 1",
-   "problem": "“Every two weeks” is more exact than the source: the reset occurs every 2,016 blocks, roughly every two weeks.",
+   "problem": "“every two weeks” presents the reset as occurring on an exact schedule; the source says roughly every two weeks.",
    "fix": "Say “about every two weeks.”"
   }
  ],

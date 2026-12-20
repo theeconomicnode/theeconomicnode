@@ -8,71 +8,79 @@
  "source_sha256": "984ccee03ffd3257eee45b9eb8a68a8d14d56b17b4afd1e8f6a794a168196313",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0241,
+ "cost_usd": 0.0116,
  "usage": {
   "prompt_tokens": 22039,
-  "completion_tokens": 5245,
-  "total_tokens": 27284,
+  "completion_tokens": 4848,
+  "total_tokens": 26887,
   "prompt_tokens_details": {
    "cached_tokens": 8301,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3741,
+   "reasoning_tokens": 3352,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Do not publish yet. The X version misstates how changes in the gaps affect the measure; all versions need clearer standalone context.",
+ "verdict": "Blocks publication: the X version misstates how the gaps affect the measure, and uses an unexplained technical term.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 1,
    "where": "X, part 1",
-   "problem": "“A longer or shorter gap alone raises this” does not identify the two gaps and implies either direction raises the measure. The source specifies a longer gap into the last block or a shorter gap out of it.",
-   "fix": "Say: “A longer gap into the last block or a shorter gap out of it raises the measure without any clock change.”"
+   "problem": "“A longer or shorter gap alone raises this” is false without saying which gap. A longer gap into the last block raises the measure, as does a shorter gap out of it; the reverse changes do not.",
+   "fix": "Say: “A longer gap into the last block, or a shorter gap out of it, raises the measure without any clock change.”"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 8,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“In 235 tested two-week mining periods” never names Bitcoin, so the post does not clearly identify its subject on its own.",
-   "fix": "Say: “In 235 two-week Bitcoin mining periods since 2009.”"
+   "where": "X, part 1",
+   "problem": "“the last block’s timestamp” uses a technical term without explaining that it is the time written into the block.",
+   "fix": "Say “the time miners wrote into the last block.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky and Nostr, part 1",
-   "problem": "“A gap change can raise it” does not say which gap or how it must change, leaving the qualification hard to understand.",
-   "fix": "Say: “A longer gap into the last block or a shorter gap out of it raises the measure without any clock change.”"
+   "problem": "“In 235 tested two-week mining periods since 2009” does not name Bitcoin or explain that these are periods between mining resets.",
+   "fix": "Name Bitcoin and say the study examined 235 roughly two-week periods between mining resets since 2009."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The explored half, -48” does not explain that this is an average for the other 235 periods, examined first, or repeat the unit.",
-   "fix": "Say: “In the other 235 periods, which we explored first, the figure was −48 seconds.”"
+   "problem": "“the explored half, -48” is study shorthand: it does not explain which periods were explored or plainly say what the negative number means.",
+   "fix": "Say that the other half of the periods was explored first and averaged 48 seconds earlier than expected."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The posts give the 74-second estimate without the study’s scale for interpreting it: 600 seconds was the smallest average shift set in advance as meaningful, and the small shift is not evidence of coordinated manipulation.",
-   "fix": "Add: “Blocks normally come 600 seconds apart. The 74-second shift is not evidence of coordinated manipulation.”"
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“A gap change can raise it” does not identify the gaps, and “it” could be read as the block’s recorded time rather than the estimated shift.",
+   "fix": "Say: “A longer gap into the last block, or a shorter gap out of it, raises the measure without any clock change.”"
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The posts do not explain why the last block’s recorded time matters to the mining reset.",
+   "fix": "Add: “The reset reads the last block’s time; dating it ahead makes the period look longer.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 2,
    "where": "X, part 1",
-   "problem": "“Every two weeks” is more exact than the source: the reset occurs every 2,016 blocks, roughly every two weeks.",
+   "problem": "“every two weeks” presents the reset as occurring on an exact schedule; the source says roughly every two weeks.",
    "fix": "Say “about every two weeks.”"
   }
  ],
