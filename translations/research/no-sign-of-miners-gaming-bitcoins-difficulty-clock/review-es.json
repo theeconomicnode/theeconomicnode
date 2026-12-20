@@ -1,129 +1,164 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "es",
- "translation_sha256": "900f755dac2ac19de9e26cedc46ea30fa305ea8cb5d26cfbe403cadaf3d83dd1",
+ "translation_sha256": "8687f77b9921355cb791daeda217aff9562796f90ad4a83cd6991b7a32b4d36f",
  "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 119761,
- "tokens_in": 30532,
- "tokens_out": 7858,
- "cost_usd": 0.0698,
+ "bytes_sent": 120029,
+ "tokens_in": 30589,
+ "tokens_out": 9950,
+ "cost_usd": 0.0803,
  "usage": {
-  "prompt_tokens": 30532,
-  "completion_tokens": 7858,
-  "total_tokens": 38390,
+  "prompt_tokens": 30589,
+  "completion_tokens": 9950,
+  "total_tokens": 40539,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6144,
+   "reasoning_tokens": 7175,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation drops key context from the search title and description, obscures what a chart measures, and introduces ambiguities about the study’s statistical conclusions and limitations.",
+ "verdict": "Solo después de aplicar las correcciones indicadas. La traducción omite el tema en el título de búsqueda y deja ambiguos el sentido de algunos resultados, el alcance de lo que se descartó y la diferencia entre no encontrar un estudio previo y no encontrar evidencia de un efecto.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“El reajuste” omits both Bitcoin and what is being reset. The search title does not identify its subject when read on its own.",
+   "problem": "«El reajuste» omite que se trata de la dificultad de minería de Bitcoin. El título no identifica el tema cuando aparece solo.",
    "fix": "El reajuste de dificultad de Bitcoin tienta a los mineros. No hay señal de que actúen en consecuencia"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Los mineros” drops Bitcoin, “el reajuste” drops “next,” and “adelanten” narrows “move” to one direction. “No se descartan” also leaves out the explicit limit that small or isolated effects cannot be ruled out.",
-   "fix": "No hay evidencia de que los mineros de Bitcoin reduzcan su actividad o alteren el reloj para facilitar el siguiente reajuste de dificultad entre 2009 y 2026; no se pueden descartar efectos pequeños o aislados."
+   "problem": "«Facilitar el próximo reajuste» puede leerse como facilitar el reajuste en sí, no como reducir la dificultad de minar tras él. «No se descartan» tampoco expresa tan claramente como el original que los datos no permiten descartar esos efectos.",
+   "fix": "Entre 2009 y 2026, no encontramos evidencia de que los mineros de Bitcoin redujeran su actividad o adelantaran las horas registradas para que minar fuera más fácil tras el siguiente reajuste de dificultad. No se pueden descartar efectos pequeños o aislados."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Según cuánto tardaron las dos semanas anteriores” reads as though the rule measures how long two calendar weeks lasted. “Si los bloques llegaron lentos” then puts the condition in the past instead of explaining how the rule would work in a hypothetical case.",
-   "fix": "Más o menos cada dos semanas, Bitcoin hace ese trabajo más fácil o más difícil, según cuánto tardaron en llegar los bloques del período anterior. Así, si los bloques tardaran más en llegar antes de un reajuste, después sería más fácil minar para todos."
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«Las horas registradas apenas se adelantaron» puede entenderse como que quedaron registradas horas más tempranas. El hallazgo se refiere a un pequeño desplazamiento hacia horas posteriores.",
+   "fix": "<b>En 235 períodos de dos semanas desde 2009, no encontramos señales de que los mineros de Bitcoin, actuando en conjunto, hicieran más fácil la minería del período siguiente: los bloques no tardaron apreciablemente más en llegar y las horas registradas apenas se desplazaron hacia valores posteriores.</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 12,
-   "problem": "“Nuestra estimación de dónde habría estado de otro modo” reads like a reference to a location and obscures the comparison behind the 74 seconds: the recorded time versus the time estimated in the absence of the shift.",
-   "fix": "El último sello de tiempo del período marcó, en promedio, una hora 74 segundos posterior a la que estimamos que habría marcado sin ese desplazamiento, cerca de una octava parte de los 600 segundos que se considerarían relevantes."
+   "segment": 11,
+   "problem": "«Los bloques del último día llegaron alrededor de un 1.6 % más lentos que la tendencia» no deja claro que el porcentaje se refiere al tiempo que tardaron en llegar los bloques, no a una velocidad de los bloques.",
+   "fix": "Los bloques del último día tardaron en llegar alrededor de un 1.6 % más de lo que indicaba la tendencia."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 35,
-   "problem": "“Adelantado” asserts a forward shift, but the estimate is −48 s. The label needs to name a measure that can have either sign.",
-   "fix": "<tspan font-weight=\"650\">Desplazamiento del último sello de tiempo, mitad de exploración:</tspan> −48 s (−103 a +5 s)"
+   "segment": 27,
+   "problem": "«Un último día un 5 % más lento que la tendencia» no identifica con claridad qué se midió para fijar el umbral: el tiempo que tardaron en llegar los bloques del último día.",
+   "fix": "Para la desaceleración, el umbral era que los bloques del último día tardaran en llegar un 5 % más de lo que indicaba la tendencia. En igualdad de condiciones, eso reduciría la dificultad del período siguiente en cerca de un 0.36 % (el 5 % de un día de catorce)."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 41,
-   "problem": "“Adelantado” asserts a forward shift, but the estimate is −48 s. The label needs to name a measure that can have either sign.",
-   "fix": "<tspan font-weight=\"650\">Desplazamiento del último sello de tiempo, mitad de exploración:</tspan> −48 s (−103 a +5 s)"
+   "segment": 30,
+   "problem": "En el texto alternativo, «Confirmación: último día más lento» se puede leer como si se hubiera confirmado una desaceleración, cuando «Confirmación» identifica la mitad de los datos usada para la prueba. Tampoco queda claro qué fue más lento ni que el signo positivo del sello de tiempo indica una hora posterior.",
+   "fix": "Reajustes de dificultad de Bitcoin: gráfico de puntos e intervalos que muestra cada estimación como proporción del efecto mínimo relevante. En la mitad de los períodos usada para la prueba, la demora de los bloques del último día fue de +1.6 % (−0.7 % a +3.9 %) y el último sello de tiempo se desplazó hacia una hora posterior en +74 s (+18 a +132 s). En la mitad explorada primero, las cifras fueron −0.8 % y −48 s, respectivamente. Una línea discontinua marca el 100 %."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 58,
-   "problem": "“Último sello de tiempo adelantado” labels the exploration result as an advance rather than identifying the signed shift being measured.",
-   "fix": "Desplazamiento del último sello de tiempo (segundos)"
+   "segment": 36,
+   "problem": "«Confirmación: último día más lento» puede leerse como una desaceleración confirmada, en vez de una estimación de la mitad usada para la prueba. «Desplazamiento del último sello de tiempo» tampoco explica por sí solo qué significa el signo positivo.",
+   "fix": "Reajustes de dificultad de Bitcoin: gráfico de puntos e intervalos que muestra cada estimación como proporción del efecto mínimo relevante. En la mitad de los períodos usada para la prueba, la demora de los bloques del último día fue de +1.6 % (−0.7 % a +3.9 %) y el último sello de tiempo se desplazó hacia una hora posterior en +74 s (+18 a +132 s). En la mitad explorada primero, las cifras fueron −0.8 % y −48 s, respectivamente. Una línea discontinua marca el 100 %."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 67,
-   "problem": "“Llegó cada uno de los 14 días” makes the days themselves the things that arrived faster or slower. The percentages refer to how long the blocks took to arrive on each day.",
-   "fix": "Replace the opening through the colon before “día 1” with “Reajustes de dificultad de Bitcoin: gráfico de líneas que muestra cuánto más o menos tardaron en llegar los bloques en cada uno de los 14 días de un período de dificultad respecto de la tendencia de ese período, en promedio para 235 períodos:”. Replace the last sentence with “Una línea discontinua marca el nivel en que los bloques tardarían un 5 % más en llegar que lo indicado por la tendencia.”"
+   "segment": 42,
+   "problem": "«Una prueba queda “descartada”» da a entender que se desecha la prueba. El inglés usa una fórmula abreviada; la regla de decisión indica que lo descartado es un efecto promedio del tamaño especificado, no la prueba ni cualquier efecto menor.",
+   "fix": "En una prueba, se considera «descartado» un efecto promedio del tamaño fijado como relevante si todo el intervalo queda a la izquierda de ese umbral."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 73,
-   "problem": "“Llegó cada uno de los 14 días” makes the days themselves the things that arrived faster or slower. The percentages refer to how long the blocks took to arrive on each day.",
-   "fix": "Replace the opening through the colon before “día 1” with “Reajustes de dificultad de Bitcoin: gráfico de líneas que muestra cuánto más o menos tardaron en llegar los bloques en cada uno de los 14 días de un período de dificultad respecto de la tendencia de ese período, en promedio para 235 períodos:”. Replace the last sentence with “Una línea discontinua marca el nivel en que los bloques tardarían un 5 % más en llegar que lo indicado por la tendencia.”"
+   "severity": "major",
+   "segment": 63,
+   "problem": "«No se desaceleraron antes de los reajustes ni cerca del umbral» no expresa con claridad que la magnitud de la desaceleración quedó lejos del umbral. «Llegaron […] más lentos que la tendencia» tampoco identifica con precisión la duración que se compara.",
+   "fix": "La desaceleración de los bloques antes de los reajustes no se acercó al umbral. El último día del período, los bloques tardaron en llegar en promedio un 1.6 % más de lo que indicaba la tendencia de los días anteriores, en comparación con la misma medida tomada a mitad del período (rango de −0.7 % a +3.9 %)."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 139,
-   "problem": "“Los tiempos de sus bloques o de sus sellos de tiempo” obscures the distinction between when pools produce blocks and what times they record in those blocks.",
-   "fix": "¿Hay grupos de minería que, en torno al reajuste de dificultad de Bitcoin que ocurre cada dos semanas, eligen de manera distinta cuándo producir sus bloques o qué hora registrar en ellos, sin que el promedio de toda la red muestre esas diferencias?"
+   "segment": 66,
+   "problem": "«Cuánto más lentos o más rápidos llegaron los bloques» oscurece que el gráfico compara el tiempo que tardaron en llegar. «Períodos probados» tampoco identifica claramente que esos períodos se usaron para hacer la prueba.",
+   "fix": "Cuánto más o menos tardaron en llegar los bloques cada día de un período de dos semanas, respecto de la tendencia del propio período. Promedio de los 235 períodos usados en la prueba (uno de cada dos, de diciembre de 2009 a noviembre de 2026)."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 143,
-   "problem": "“Ninguna señal significativa” can be read as a claim of statistical nonsignificance. The English says there was no sign of collective restraint on a meaningful scale, not that a statistical significance test failed.",
-   "fix": "A lo largo de diecisiete años, no encontramos indicios de que, en promedio, los mineros de Bitcoin redujeran su actividad en conjunto en una magnitud relevante."
+   "severity": "major",
+   "segment": 132,
+   "problem": "«Las caídas de precio» amplía «price crashes» a cualquier baja de precio, incluso una leve. El original se refiere a caídas bruscas.",
+   "fix": "Las caídas bruscas del precio, las interrupciones y las paradas estacionales de la actividad minera añaden ruido a todos los días de un período, incluido el último."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“Acotada a ¼–4” can attach to “duración del período” rather than to the ratio. Later, “la acotación a ¼–4 no se aplicó” can imply the rule was not enforced on the confirmation half, when the English says the rule was in place but did not change any confirmation ratio.",
-   "fix": "Replace the first parenthetical with “(1 209 600 s ÷ duración del período; la razón resultante se acota a ¼–4)”. Replace the later clause with “los límites de ¼–4 no modificaron la razón en ningún período de confirmación (sí en uno de exploración)”."
+   "severity": "major",
+   "segment": 139,
+   "problem": "«Eligen […] cuándo producir sus bloques» puede sugerir que los grupos de minería deciden el momento en que se obtiene un bloque. La pregunta es si modifican el ritmo de producción o las horas que anotan en los bloques de una forma que el promedio de la red oculta.",
+   "fix": "¿Hay grupos de minería que, cerca del reajuste de dificultad de Bitcoin que ocurre cada dos semanas, cambian el ritmo al que producen bloques o la forma en que les asignan una hora, sin que el promedio de toda la red lo revele?"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 181,
-   "problem": "“Un comportamiento compensatorio de pools individuales” can suggest deliberate compensation by individual pools. The unresolved possibility is that actions by different pools cancel one another out, whether or not anyone intends that.",
-   "fix": "Queda sin resolver si las acciones de distintos grupos de minería se contrarrestan entre sí y ocultan efectos más pequeños o aislados."
+   "segment": 146,
+   "problem": "«Un último día un 5 % más lento» no deja claro que la condición del ejemplo se refiere al tiempo que tardan en llegar los bloques del último día.",
+   "fix": "Si los bloques del último día tardaran un 5 % más en llegar, en igualdad de condiciones la dificultad del período siguiente bajaría cerca de un 0.36 %, de modo que cada unidad de trabajo encontraría un poco más de bloques durante dos semanas."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 167,
+   "problem": "«Descartado» inmediatamente después de cada estimación, y «ambos se leerían como descartados» después de las cifras exploratorias, pueden dar a entender que se desecharon las estimaciones. El original está dando la clasificación de H1 y H2.",
+   "fix": "Resultados (confirmación): H1 D1 = 0.0155 (intervalo del 95 % de −0.0074 a 0.0386), con una desaceleración del 1.6 %; H1 descartada. H2 D2 = 74 s (18 a 132 s); H2 descartada. Exploración: H1 −0.0080, H2 −48 s; con esas cifras, ambas hipótesis quedarían clasificadas como «descartadas»."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 172,
+   "problem": "«La diferencia es la dispersión de las dos mitades» confunde la diferencia entre las cifras de capacidad de detección con la dispersión de los datos. El original atribuye la primera a la segunda.",
+   "fix": "Ambos pares están muy por debajo de los umbrales; la diferencia entre ellos se debe a la distinta dispersión de las dos mitades, no a un cambio de método."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 236,
+   "problem": "«Ambas mitades se leen como “descartada”» parece clasificar las mitades de los datos como descartadas. La etiqueta se aplica a las hipótesis según los resultados de cada mitad, sin convertir la exploración en una segunda prueba.",
+   "fix": "<b>Exploración frente a confirmación:</b> los resultados de cada mitad corresponden a la clasificación «descartada» tanto para H1 como para H2; la mitad de exploración no constituye una segunda prueba."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 244,
+   "problem": "«No probaron la frontera del período» y «probamos directamente la frontera del período, en ambas palancas» oscurecen la distinción metodológica: lo que se evaluó fue el comportamiento en torno al cambio de período, no el límite entre períodos en sí.",
+   "fix": "Para el trabajo previo: «no evaluaron el comportamiento en torno al cambio de período ni analizaron los sellos de tiempo». Para este estudio: «Evaluamos directamente las dos formas de intervención en torno al cambio de período, en cada reajuste elegible del 30 de diciembre de 2009 al 12 de diciembre de 2026 (cada mitad se usó para la función indicada), con umbrales fijados de antemano»."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "«No encontramos ninguna prueba […] de ralentización ni de adelanto» se puede leer como una falta de evidencia de esos efectos. El original dice que, entre los trabajos revisados, no se encontró ninguno que los hubiera puesto a prueba con datos de la cadena de bloques.",
+   "fix": "Entre los trabajos que revisamos, no encontramos ninguno que usara datos de la cadena de bloques para poner a prueba si los bloques tardaban más en llegar o si se adelantaban los sellos de tiempo en los reajustes de dificultad de Bitcoin. Este estudio sí lo pone a prueba en cada reajuste elegible del 30 de diciembre de 2009 al 12 de diciembre de 2026, con los efectos mínimos de relevancia práctica fijados de antemano."
   }
  ],
  "could_not_verify": [
-  "The rendered charts and which charts are marked page-only were not provided. The review covers the supplied chart wording, not its placement or how it appears in an embed."
+  "No se proporcionaron las imágenes renderizadas ni los metadatos que distinguen los gráficos reutilizables de los que solo aparecen en la página."
  ],
  "responses": {}
 }

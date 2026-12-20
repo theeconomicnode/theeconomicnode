@@ -1,157 +1,130 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "d7fed94c058914260d178cca59dd587da45080eb423f72020f1006740ce3a71f",
+ "translation_sha256": "ed37fe84f059ed5af1a1c58e4f8bf6ea981380885e9c5196fc32023b2721481a",
  "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 118411,
- "tokens_in": 30412,
- "tokens_out": 8261,
- "cost_usd": 0.0717,
+ "bytes_sent": 118817,
+ "tokens_in": 30496,
+ "tokens_out": 7995,
+ "cost_usd": 0.0705,
  "usage": {
-  "prompt_tokens": 30412,
-  "completion_tokens": 8261,
-  "total_tokens": 38673,
+  "prompt_tokens": 30496,
+  "completion_tokens": 7995,
+  "total_tokens": 38491,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6078,
+   "reasoning_tokens": 5994,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description lose essential context, and several passages blur what was measured, what the tests ruled out, and what remains uncertain.",
+ "verdict": "Only after the fixes below. The title and description obscure what Bitcoin adjusts, several chart labels make the measured quantity or sample unclear, and the technical summary overstates what the exploratory results rule out.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“O ajuste do Bitcoin” does not identify the mining difficulty adjustment, and “sem sinal de ação” leaves a standalone reader guessing what action the study looked for.",
-   "fix": "O ajuste de dificuldade do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela"
+   "problem": "“O ajuste do Bitcoin” does not identify mining difficulty, and “sem sinal de ação” can mean no miner activity at all rather than no sign that miners acted on the incentive.",
+   "fix": "O ajuste da dificuldade de mineração do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Mineradores” does not identify Bitcoin miners, “mexam no relógio” leaves the clock unexplained, and “para facilitar o ajuste” suggests making the adjustment itself easier. The English refers to making mining easier after the next difficulty adjustment.",
-   "fix": "De 2009 a 2026, não houve evidência de que mineradores de Bitcoin tenham reduzido o ritmo ou alterado os horários registrados nos blocos para tornar a mineração mais fácil após o ajuste de dificuldade seguinte. Não é possível descartar efeitos pequenos ou isolados."
+   "problem": "“Alterem horários” can mean changing work schedules, and “facilitar o próximo ajuste” suggests making the adjustment itself easier rather than making mining easier after it. “Não se descartam” also leaves unclear whether the study chose not to rule those effects out or could not rule them out.",
+   "fix": "De 2009 a 2026, não encontramos evidências de que mineradores de Bitcoin tenham desacelerado a mineração ou alterado os horários registrados nos blocos para torná-la mais fácil após o ajuste seguinte. Não é possível descartar efeitos pequenos ou isolados."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Se os blocos vieram devagar [...] minerar ficaria” mixes a past indicative with a conditional and can read as a supposition about what actually happened. The English is explaining a hypothetical mechanism.",
-   "fix": "Assim, se os blocos demorassem mais a chegar antes de um ajuste, a mineração ficaria mais fácil para todos depois."
+   "segment": 24,
+   "problem": "“O último dia de um período levaria mais tempo” can be read as a claim about the length of a calendar day. The comparison is between the time blocks took to arrive on the last day and on earlier days.",
+   "fix": "Se muitos mineradores diminuíssem o ritmo, os blocos do último dia de um período demorariam mais para chegar do que os dos dias anteriores."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 8,
-   "problem": "“Os blocos não ficaram mais lentos” makes the blocks themselves sound slower rather than describing how often they arrived. “Horários registrados mal foram adiantados” can also be read as moving recorded times to earlier values.",
-   "fix": "<b>Em 235 períodos de duas semanas desde 2009, não encontramos sinal de que os mineradores, em conjunto, tenham facilitado a mineração do período seguinte: o ritmo de chegada dos blocos não diminuiu de forma relevante, e os horários registrados ficaram só um pouco à frente do esperado.</b>"
+   "segment": 30,
+   "problem": "In standalone alt text, “Confirmação: último dia mais lento” can be read as confirmation that the slowdown occurred. “Confirmação” names the data used for the test, not the status of the finding; “metade de exploração” likewise needs to identify the other half of the data.",
+   "fix": "Reajustes de dificuldade do Bitcoin: gráfico de pontos e intervalos que mostra cada estimativa como parcela do menor efeito considerado relevante. Na metade dos dados usada para confirmação: desaceleração dos blocos no último dia de +1,6% (−0,7% a +3,9%) e deslocamento do último carimbo de tempo de +74 s (+18 a +132 s). Na metade explorada primeiro, os valores foram, respectivamente, −0,8% e −48 s. Uma linha tracejada marca 100%."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Os blocos do último dia vieram cerca de 1,6% mais lentos” leaves it unclear whether 1,6% refers to elapsed time or a lower production rate. The percentage refers to the longer time blocks took.",
-   "fix": "os blocos do último dia demoraram cerca de 1,6% mais para chegar do que indicava a tendência."
+   "segment": 36,
+   "problem": "“Confirmação” can be mistaken for a finding status, and “metade de exploração” does not plainly identify the comparison sample in this standalone alt text.",
+   "fix": "Reajustes de dificuldade do Bitcoin: gráfico de pontos e intervalos que mostra cada estimativa como parcela do menor efeito considerado relevante. Na metade dos dados usada para confirmação: desaceleração dos blocos no último dia de +1,6% (−0,7% a +3,9%) e deslocamento do último carimbo de tempo de +74 s (+18 a +132 s). Na metade explorada primeiro, os valores foram, respectivamente, −0,8% e −48 s. Uma linha tracejada marca 100%."
   },
   {
    "id": "F6",
    "severity": "major",
    "segment": 42,
-   "problem": "“Um teste é ‘descartado’” reads as discarding the test itself. The English uses “a test is ‘ruled out’” as shorthand; segment 169 clarifies that the result is evidence against the specified average effect.",
-   "fix": "Nesse teste, o efeito médio especificado é considerado \"descartado\" quando todo o intervalo fica à esquerda da linha tracejada."
+   "problem": "“Nesse teste” makes the rule sound specific to one test, without saying which. The English gives a rule that applies to each test and uses “ruled out” as the result label.",
+   "fix": "Em cada teste, o resultado recebe a classificação de \"descartado\" quando todo o intervalo fica à esquerda da linha tracejada."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 63,
-   "problem": "“Os blocos vieram, em média, 1,6% mais lentos” can be read as a percentage change in production rate rather than in elapsed time.",
-   "fix": "No último dia de um período, os blocos demoraram, em média, 1,6% mais para chegar do que indicava a tendência dos dias anteriores, em comparação com a mesma medida tomada no meio do período (faixa de −0,7% a +3,9%)."
+   "segment": 89,
+   "problem": "“Deslocamento médio para a frente do último carimbo de tempo por era” can be read as referring to the final timestamp of each era. Each column instead averages the shifts of the final timestamps of the individual difficulty periods in that group.",
+   "fix": "Reajustes de dificuldade do Bitcoin: gráfico de colunas que agrupa os períodos por fase e mostra, em cada grupo, o adiantamento médio do carimbo de tempo do último bloco de cada período: até 2012, 35 segundos (48 períodos); 2013–17, 73 segundos (69 períodos); 2018–21, 32 segundos (49 períodos); 2022–26, 131 segundos (69 períodos). Uma linha tracejada marca 600 segundos."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 66,
-   "problem": "“Quanto mais lentos ou mais rápidos os blocos chegaram” is a calque that obscures what the chart measures: the difference between the time the blocks took each day and the period’s trend.",
-   "fix": "Quanto tempo a mais ou a menos os blocos de cada dia do período de duas semanas levaram para chegar em relação à tendência do próprio período, na média dos 235 períodos testados (um a cada dois, de dezembro de 2009 a novembro de 2026)"
+   "segment": 100,
+   "problem": "“Último carimbo de tempo por era” leaves the standalone alt text unclear about what is averaged: one final timestamp per difficulty period, not one per era.",
+   "fix": "Reajustes de dificuldade do Bitcoin: gráfico de colunas que agrupa os períodos por fase e mostra, em cada grupo, o adiantamento médio do carimbo de tempo do último bloco de cada período: até 2012, 35 segundos (48 períodos); 2013–17, 73 segundos (69 períodos); 2018–21, 32 segundos (49 períodos); 2022–26, 131 segundos (69 períodos). Uma linha tracejada marca 600 segundos."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 67,
-   "problem": "“Cada um dos 14 dias de um período de dificuldade chegou” makes the standalone alt text sound as if the days themselves arrived. The chart shows how long that day’s blocks took relative to trend.",
-   "fix": "Replace the opening through the colon before the day-by-day values with “Reajustes de dificuldade do Bitcoin: gráfico de linhas que mostra quanto tempo a mais ou a menos os blocos de cada um dos 14 dias levaram para chegar em relação à tendência do próprio período, na média de 235 períodos:”. Replace the final sentence with “Uma linha tracejada marca um tempo 5% acima da tendência.”"
+   "segment": 132,
+   "problem": "“Tempos dos blocos” does not distinguish recorded timestamps from the elapsed times used to infer computing power. “Quedas de preço” also broadens “price crashes” to ordinary price declines.",
+   "fix": "<b>Poder computacional exato.</b> Os blocos chegam ao acaso, por isso inferimos o poder computacional a partir dos intervalos entre blocos, em vez de observá-lo diretamente. Quedas acentuadas de preço, interrupções e paradas sazonais acrescentam ruído a todos os dias de um período, inclusive ao último."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 73,
-   "problem": "“Cada um dos 14 dias de um período de dificuldade chegou” makes the standalone alt text sound as if the days themselves arrived. The chart shows how long that day’s blocks took relative to trend.",
-   "fix": "Replace the opening through the colon before the day-by-day values with “Reajustes de dificuldade do Bitcoin: gráfico de linhas que mostra quanto tempo a mais ou a menos os blocos de cada um dos 14 dias levaram para chegar em relação à tendência do próprio período, na média de 235 períodos:”. Replace the final sentence with “Uma linha tracejada marca um tempo 5% acima da tendência.”"
+   "segment": 139,
+   "problem": "“Escolhem [...] quando produzir seus blocos” suggests that pools can choose when a block is produced. The question is whether they influence block timing or choose different recorded timestamps in ways that the network average hides.",
+   "fix": "Perto do ajuste de dificuldade que ocorre a cada duas semanas, pools de mineração individuais influenciam de maneiras diferentes o ritmo de chegada de seus blocos ou registram horários diferentes neles, de formas que a média da rede não revela?"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 125,
-   "problem": "“Ambos comparados” explicitly says that block counts and timestamps are each compared with arrival times. The English leaves the scope of “compared with” open and does not specify a direct comparison between counts and times.",
-   "fix": "O que permitiria distinguir as explicações: contagens de blocos e carimbos de tempo por pool em torno de cada ajuste, em comparação com os horários de chegada dos blocos registrados de forma independente por outros nós."
+   "segment": 154,
+   "problem": "“Os blocos chegam mais lentos” can suggest that individual blocks travel more slowly rather than that more time passes between arrivals. The same ambiguity appears in the bracketed title translation.",
+   "fix": "Quando os blocos demoram mais para chegar perto do fim de um período por razões que os mineradores não controlam, as taxas sobem como depois de outras desacelerações? <span class=\"muted\">Com <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks came slower, fees were higher</a> [Quando os blocos do bitcoin demoraram mais para chegar, as taxas foram mais altas].</span>"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“Cronometram [...] seus blocos ou seus carimbos de tempo” means measuring their duration. The English asks whether pools differ in when they produce blocks or what times they record.",
-   "fix": "Há diferenças na maneira como pools de mineração individuais escolhem quando produzir blocos ou que horários registrar neles perto do ajuste que ocorre a cada duas semanas, diferenças que a média de toda a rede esconde?"
+   "severity": "critical",
+   "segment": 167,
+   "problem": "“Ambas as hipóteses seriam classificadas como descartadas” can be read as ruling out the hypotheses in full. The English says the exploratory estimates would receive the same result label under the threshold rule; it does not say the exploratory half separately tested or ruled out either hypothesis.",
+   "fix": "Exploração: H1 −0,0080, H2 −48 s; pela mesma regra, os dois resultados receberiam a classificação de \"descartado\"."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 143,
-   "problem": "“Não encontramos nenhum sinal significativo” can be read as a claim about statistical significance. “No meaningful sign” refers to substantive relevance, not a significance test.",
-   "fix": "Ao longo de dezessete anos, não encontramos, em média, nenhum sinal relevante de que os mineradores do Bitcoin tenham se contido em conjunto."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“H1 D1 = [...] descartado; H2 D2 = [...] descartado” can attach “descartado” to the estimates rather than the hypotheses. “Ambos seriam lidos como descartados” leaves the same distinction unclear for the exploratory results.",
-   "fix": "Resultados (confirmação): H1 D1 = 0,0155 (intervalo de 95% −0,0074 a 0,0386), 1,6% mais lento; H1 descartada. H2 D2 = 74 s (18 a 132 s); H2 descartada. Exploração: H1 −0,0080, H2 −48 s; pela mesma regra, ambas as hipóteses seriam classificadas como descartadas."
-  },
-  {
-   "id": "F15",
    "severity": "major",
-   "segment": 181,
-   "problem": "“Comportamento compensatório” can suggest that individual pools acted to compensate for something. The English leaves open whether actions by different pools simply canceled one another out.",
-   "fix": "Permanece em aberto se ações de pools individuais que se anulam entre si escondem efeitos menores ou isolados."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 236,
-   "problem": "“As duas metades são lidas como ‘descartada’” makes the classification apply to the data halves, suggesting that they were discarded. The English says the results from each half meet the rule for ruling out the two hypotheses.",
-   "fix": "Em ambas as metades, os resultados correspondem à classificação \"hipótese descartada\" para H1 e H2; a metade de exploração não é um segundo teste."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“Cada estudo que as usa em nossa página de medidas” makes it sound as though the studies use the definitions on that page. The English says the measures page lists each definition alongside the studies that use it.",
-   "fix": "Em nossa <a href=\"/methods/measures/\">página de medidas</a>, listamos essas definições compartilhadas e, para cada uma, todos os estudos que a usam."
+   "segment": 268,
+   "problem": "“Altura e hora do cabeçalho de cada bloco” can imply that both height and time are taken from the block header. In the English, only the time is described as a header field.",
+   "fix": "a tabela de blocos (a altura de cada bloco e o horário registrado em seu cabeçalho, ambos dados públicos da blockchain)"
   }
  ],
  "could_not_verify": [
-  "The rendered charts and their shared or page-only status were not supplied."
+  "The supplied segments do not show which charts are marked page-only or how the translated labels fit in the rendered charts.",
+  "In segment 148, the English “no meaningful average push” may refer specifically to timestamp shifts or more broadly to both mechanisms. The translation chooses the timestamp-only reading."
  ],
  "responses": {}
 }

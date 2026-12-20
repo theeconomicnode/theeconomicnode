@@ -1,52 +1,50 @@
 # Translation review: /de/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `d7d6fedc1bf1b2bd36bd45c01b4fb7782f0d3e2b7057ee7c9c7d4e0239f0baf1`; 30850 tokens in, 10265 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `b8934c0d40e53f4c628ed84458470b67be33e0b6b5e75351b42cb468b463fea6`; 30981 tokens in, 8676 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The German translation needs to restore what the headline and description say was tested, make the direction and basis of the timing comparisons clear, and distinguish descriptive results from confirmatory findings.
+Only after the fixes below. The search description drops a study limitation, and several standalone titles and labels obscure what was measured. The translation also needs to distinguish more clearly between measured timing differences and possible explanations for them.
 
 ## Findings
 
-- **F1** (major, segment 1): “Bitcoins Anpassung” does not say what is adjusted, and “kein Hinweis darauf” can refer back to the temptation itself rather than to miners acting on it.  
-  Proposed fix: Bitcoins Anpassung der Mining-Schwierigkeit bringt Miner in Versuchung. Kein Hinweis, dass sie nachgeben
-- **F2** (critical, segment 2): The standalone description omits Bitcoin, reduces “ease the next difficulty reset” to “die nächste Schwierigkeit zu senken,” and leaves the limitation vague with “kleine oder einzelne Effekte bleiben offen.” The English says those effects cannot be ruled out.  
-  Proposed fix: Kein Beleg dafür, dass Bitcoin-Miner von 2009 bis 2026 das Mining verlangsamten oder Zeitstempel auf einen späteren Zeitpunkt setzten, um das Mining nach der nächsten Schwierigkeitsanpassung zu erleichtern. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
-- **F3** (critical, segment 8): “Kaum vorverschoben” can mean moved to an earlier time. The measured shift was toward later recorded times.  
-  Proposed fix: Die Blöcke kamen nicht nennenswert langsamer, und die aufgezeichneten Zeiten lagen nur geringfügig später als erwartet.
-- **F4** (major, segment 19): “Wie lange diese Blöcke gedauert haben” describes how long the blocks lasted, rather than how long it took to produce them. This is the comparison that explains how the adjustment works.  
-  Proposed fix: wie lange es gedauert hat, diese Blöcke zu erzeugen
-- **F5** (major, segment 22): “Das macht es zu einem ungewöhnlich klaren Ort zum Hinschauen” is a literal rendering that obscures the point: the preceding facts make Bitcoin a particularly clear case in which to examine coordination.  
-  Proposed fix: Deshalb lässt sich bei Bitcoin ungewöhnlich gut untersuchen, ob sich konkurrierende Miner trotzdem koordinieren.
-- **F6** (major, segment 30): In the standalone alt text, “Bestätigung” can read as a confirmed result rather than a label for the tested half. “Explorationshälfte” does not explain which data are meant, and “langsamerer letzter Tag” does not say that it was the blocks that came more slowly.  
-  Proposed fix: Bitcoin-Schwierigkeitsanpassungen: Punkte und Intervalle zeigen die Schätzungen als Anteil am jeweils kleinsten relevanten Effekt. In der getesteten Hälfte der Zeiträume: Verlangsamung der Blockfolge am letzten Tag +1,6 % (−0,7 % bis +3,9 %); letzter Zeitstempel +74 s später als erwartet (+18 bis +132 s). In der zuerst untersuchten Hälfte lagen die entsprechenden Werte bei −0,8 % und −48 s. Eine gestrichelte Linie markiert 100 %.
-- **F7** (major, segment 36): The duplicate alt text has the same standalone ambiguity: “Bestätigung” can be read as a result, “Explorationshälfte” leaves the data subset unexplained, and “langsamerer letzter Tag” leaves the measured quantity unclear.  
-  Proposed fix: Bitcoin-Schwierigkeitsanpassungen: Punkte und Intervalle zeigen die Schätzungen als Anteil am jeweils kleinsten relevanten Effekt. In der getesteten Hälfte der Zeiträume: Verlangsamung der Blockfolge am letzten Tag +1,6 % (−0,7 % bis +3,9 %); letzter Zeitstempel +74 s später als erwartet (+18 bis +132 s). In der zuerst untersuchten Hälfte lagen die entsprechenden Werte bei −0,8 % und −48 s. Eine gestrichelte Linie markiert 100 %.
-- **F8** (major, segment 42): “Ein Test gilt als ‘ausgeschlossen’” makes it sound as though the test itself was excluded. The quoted word is the classification assigned to the result under the stated rule.  
-  Proposed fix: Das Testergebnis lautet „ausgeschlossen“, wenn das gesamte Intervall links von der gestrichelten Linie liegt.
-- **F9** (major, segment 66): “Wie viel langsamer oder schneller die Blöcke … kamen als der eigene Trend” compares the blocks to a trend without stating the quantity the trend predicts. The caption should make the comparison clear on its own.  
-  Proposed fix: Wie viel länger oder kürzer die Erzeugung der Blöcke an jedem Tag dauerte, als nach dem Trend des jeweiligen Zwei-Wochen-Zeitraums zu erwarten war, gemittelt über die 235 getesteten Zeiträume (jeder zweite Zeitraum, Dezember 2009 bis November 2026)
-- **F10** (critical, segment 79): “Mit dem Trend der fünf Tage davor verglichen, abzüglich desselben Maßes” can attach the subtraction to the trend rather than to the deviation from that trend. “Läuft in den ersten Block … hinein” also obscures where the final day’s measurement ends.  
-  Proposed fix: Replace “Der letzte Tag läuft in den ersten Block des nächsten Zeitraums hinein” with “Der letzte Tag endet mit dem ersten Block des nächsten Zeitraums.” Replace the clause starting “im Test wird er” with “im Test wird zunächst die Abweichung vom Trend der fünf Tage davor berechnet. Davon wird die entsprechende Abweichung aus der Mitte des Zeitraums abgezogen (+1,6 %).”
-- **F11** (critical, segment 86): “Die Zahlen zeigen also keine Veränderung” can read as a finding that miners’ behavior remained unchanged. The English says these untested figures do not establish that behavior changed.  
-  Proposed fix: Aus diesen Zahlen lässt sich daher nicht ableiten, dass sich das Verhalten der Miner in jüngerer Zeit verändert hat.
-- **F12** (major, segment 88): “Vorwärtsverschiebung … nach Epoche” does not tell a standalone reader whether the recorded time was earlier or later than expected, or that the estimates are grouped by time span.  
-  Proposed fix: Um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, nach Zeitabschnitt und im Vergleich zu den 600 Sekunden, die wir vorab als kleinste relevante Verschiebung festgelegt hatten
-- **F13** (major, segment 89): “Mittlere Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” leaves the direction of the shift and the role of the listed time spans unclear in the standalone alt text.  
-  Proposed fix: Replace “Säulendiagramm der mittleren Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” with “Säulendiagramm dazu, um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, aufgeschlüsselt nach Zeitabschnitten”.
-- **F14** (major, segment 100): The duplicate alt text also leaves the direction and grouping unclear with “mittlere Vorwärtsverschiebung … nach Epoche.”  
-  Proposed fix: Replace “Säulendiagramm der mittleren Vorwärtsverschiebung des letzten Zeitstempels nach Epoche” with “Säulendiagramm dazu, um wie viele Sekunden der letzte Zeitstempel eines Zeitraums im Mittel später lag als erwartet, aufgeschlüsselt nach Zeitabschnitten”.
-- **F15** (major, segment 130): “Sie kann” has no clear antecedent in the German. The preceding sentence names the results, which are plural, and the nearest feminine singular noun is “Schwierigkeitsuhr.” The limitation applies to the study.  
-  Proposed fix: Die Studie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der vorab festgelegten Schwellen ausschließen.
-- **F16** (major, segment 139): “Timen … ihre Blöcke oder Zeitstempel” is unnatural and blurs two distinct possibilities: when pools produce blocks and what times they record in them.  
-  Proposed fix: Gehen einzelne Mining-Pools rund um die Anpassung alle zwei Wochen bei der zeitlichen Planung der Blockerzeugung oder beim Setzen von Zeitstempeln anders vor, ohne dass dies im netzwerkweiten Mittel sichtbar wird?
-- **F17** (major, segment 236): “Beide Hälften lesen sich … als ‘ausgeschlossen’” makes the data halves sound like the things being excluded. It is the results that fall into that category; the exploration half is not a second test.  
-  Proposed fix: Nach den Entscheidungsregeln fallen die Ergebnisse für beide Messgrößen in beiden Datenhälften in die Kategorie „ausgeschlossen“; die Explorationshälfte ist jedoch kein zweiter Test.
-- **F18** (critical, segment 237): “Kein Ergebnis der Bestätigungsanalyse” implies that the subgroup figure did not come from the analysis of the confirmation half. It did come from that half, but it was descriptive, not a confirmatory test result.  
-  Proposed fix: Das ist ein deskriptiver Teilgruppenmittelwert ohne Intervall und ohne Test, kein Ergebnis des Bestätigungstests: Das Protokoll prüft nur die gemeinsame Schätzung über die gesamte Bestätigungshälfte.
-- **F19** (major, segment 245): “Ob Miner … Zeitstempel auf einen späteren Zeitpunkt setzen” recasts a test for timing patterns in blockchain data as a test of whether miners actually set later timestamps. The study does not identify who or what caused the shift.  
-  Proposed fix: Unter den von uns geprüften Arbeiten fanden wir keinen Test anhand von Blockchain-Daten auf eine langsamere Blockfolge oder eine Verschiebung der Zeitstempel zu späteren Zeitpunkten bei Bitcoins Schwierigkeitsanpassungen. Diese Studie liefert einen solchen Test für jede infrage kommende Anpassung vom 30. Dezember 2009 bis 12. Dezember 2026; die kleinsten relevanten Effekte wurden vorab festgelegt.
+- **F1** (major, segment 1): “Bitcoins Anpassung lockt Miner” drops what Bitcoin adjusts and can sound as if the adjustment attracts miners to Bitcoin, rather than tempting miners to act on the rule.  
+  Proposed fix: Bitcoins Anpassung der Mining-Schwierigkeit bringt Miner in Versuchung. Kein Hinweis, dass sie nachgaben
+- **F2** (critical, segment 2): “Kleine Effekte bleiben möglich” omits that isolated effects also cannot be ruled out. “Zeitstempel später setzten” can mean entering timestamps at a later moment rather than assigning later times, and “die nächste Anpassung zu erleichtern” makes the adjustment itself sound easier.  
+  Proposed fix: Kein Beleg dafür, dass Bitcoin-Miner von 2009 bis 2026 die Blockerzeugung verlangsamten oder spätere Zeiten in Blöcke eintrugen, um bei der nächsten Anpassung eine geringere Mining-Schwierigkeit zu erreichen; kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
+- **F3** (major, segment 8): “Die Blöcke wurden nicht nennenswert langsamer” blurs the measured change in how often blocks arrived. “Die aufgezeichneten Zeiten wurden kaum auf spätere Zeitpunkte gesetzt” reads as an assertion that someone deliberately set later times, although the study measured only a timing difference.  
+  Proposed fix: <b>In 235 Zeiträumen von je zwei Wochen seit 2009 fanden wir keinen Hinweis darauf, dass Bitcoin-Miner gemeinsam das Mining im nächsten Zeitraum erleichterten: Die Blöcke kamen nicht nennenswert langsamer, und die aufgezeichneten Zeiten lagen nur geringfügig später als erwartet.</b>
+- **F4** (major, segment 32): “Langsamerer letzter Tag” does not tell a German reader what was slower: the arrival of blocks, not the day itself.  
+  Proposed fix: <tspan font-weight="650">Verlangsamung der Blockfolge am letzten Tag, in der getesteten Hälfte:</tspan> +1,6 % (−0,7 % bis +3,9 %)
+- **F5** (major, segment 34): “Langsamerer letzter Tag, Explorationshälfte” obscures what was measured and uses an opaque label for the half investigated first.  
+  Proposed fix: <tspan font-weight="650">Verlangsamung der Blockfolge am letzten Tag, in der zuerst untersuchten Hälfte:</tspan> −0,8 % (−3,0 % bis +1,5 %)
+- **F6** (major, segment 38): “Langsamerer letzter Tag” does not identify the charted quantity: the change in how quickly blocks arrived on the last day.  
+  Proposed fix: <tspan font-weight="650">Verlangsamung der Blockfolge am letzten Tag, in der getesteten Hälfte:</tspan> +1,6 % (−0,7 % bis +3,9 %)
+- **F7** (major, segment 40): “Langsamerer letzter Tag, Explorationshälfte” obscures what was measured and uses an opaque label for the half investigated first.  
+  Proposed fix: <tspan font-weight="650">Verlangsamung der Blockfolge am letzten Tag, in der zuerst untersuchten Hälfte:</tspan> −0,8 % (−3,0 % bis +1,5 %)
+- **F8** (major, segment 49): “Langsamerer letzter Tag” names the day rather than the quantity measured: the slowdown in block arrivals.  
+  Proposed fix: Verlangsamung der Blockfolge am letzten Tag
+- **F9** (major, segment 55): The repeated label “Langsamerer letzter Tag” does not identify the block arrival rate as what was measured.  
+  Proposed fix: Verlangsamung der Blockfolge am letzten Tag
+- **F10** (major, segment 65): As a standalone chart title, “Keine nennenswerte Verlangsamung vor der Anpassung” leaves both what slowed and what was adjusted unspecified.  
+  Proposed fix: Vor Bitcoins Schwierigkeitsanpassungen kamen die Blöcke nicht nennenswert langsamer
+- **F11** (major, segment 85): “Der Uhrentest” is readily read in German as the name of a cognitive screening test, not a statistical test of Bitcoin block timestamps.  
+  Proposed fix: Der Test der Blockzeitstempel ergab eine kleine Abweichung.
+- **F12** (major, segment 122): “Oder einige Pools verschoben Zeitstempel, die meisten nicht” drops the second “suppose” and can read as a report of actual manipulation rather than a hypothetical example.  
+  Proposed fix: Oder nehmen wir an, dass einige wenige Pools Zeitstempel verschoben, die meisten aber nicht.
+- **F13** (major, segment 139): “Bei der zeitlichen Planung ihrer Blöcke” makes deliberate planning part of the question. The English asks about differences in block timing or assigned timestamps that the network-wide average could hide.  
+  Proposed fix: Unterscheiden sich einzelne Mining-Pools rund um die alle zwei Wochen stattfindende Schwierigkeitsanpassung darin, wann sie Blöcke erzeugen oder welche Zeitstempel sie ihnen geben, ohne dass diese Unterschiede im Durchschnitt des gesamten Netzwerks sichtbar werden?
+- **F14** (major, segment 143): “Lautet die weitere Frage, was Ökonomen ein Kollektivhandlungsproblem nennen” reads as a question about what economists call such a problem. The English introduces the collective-action problem itself as the broader economic question.  
+  Proposed fix: Wenn Sie Bitcoin nicht nutzen, geht es hier um eine allgemeinere Frage, die Ökonomen als Problem kollektiven Handelns beschreiben: Eine Gruppe gewinnt, wenn sich alle ihre Mitglieder zurückhalten, aber jedes Mitglied gewinnt mehr, wenn es sich nicht zurückhält.
+- **F15** (major, segment 172): “Denselben Richtwert” suggests that the confirmation-half calculation produced the same numerical benchmark. It produced different values for the same measure of detection capability.  
+  Proposed fix: Die eingefrorene Analyse gibt außerdem die entsprechenden Nachweisgrenzen an, berechnet aus der Streuung in der Bestätigungshälfte selbst: 3,4 % (0,033 in Logarithmen) und 80 s.
+- **F16** (major, segment 181): “Ausgleichendes Verhalten einzelner Pools” can suggest that pools act to compensate for one another. The unresolved possibility is that the effects of their actions cancel in the aggregate, whether or not anyone intended that.  
+  Proposed fix: ob sich die Effekte des Verhaltens einzelner Pools gegenseitig aufheben und so kleinere oder vereinzelte Effekte verdecken, ist offen.
+- **F17** (major, segment 237): “Betrug der mittlere Überschuss am letzten Tag … 5,1 % langsamer” attaches “slower” to the statistical excess rather than to the block sequence, obscuring what the subgroup estimate represents.  
+  Proposed fix: entsprach der mittlere Überschuss am letzten Tag in der getesteten Hälfte einer um 5,1 % langsameren Blockfolge (49 Zeiträume).
+- **F18** (major, segment 245): “Vor Bitcoins Schwierigkeitsanpassungen” narrows the comparison with prior work to events strictly before the reset. The English says “at” the resets, and the study also uses timing information across the boundary.  
+  Proposed fix: bei Bitcoins Schwierigkeitsanpassungen
 
 ## Could not verify
 
-- The supplied segments do not show which charts are configured as page-only or whether the rendered graphics provide context not present in the extracted text.
+- The supplied segments do not identify which charts are configured as page-only or show how their titles, captions, and labels are rendered together.

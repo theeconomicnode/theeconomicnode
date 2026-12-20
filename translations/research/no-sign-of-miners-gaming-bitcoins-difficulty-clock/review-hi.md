@@ -1,79 +1,59 @@
 # Translation review: /hi/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `4fa11765e8df4578a98473a6311518ce65f00fe53388fac2d4625f28e52ddaa0`; 32558 tokens in, 12496 out; about $0.10.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `5f2c230d806492f8c221c8a0cb3f833dae6b99764bbae2df275564b3d0a08e29`; 32779 tokens in, 9836 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The Hindi drops Bitcoin from the page title, misstates what miners would make easier in the search description, and makes some measured results sound like observed actions or broader conclusions. Several chart labels also obscure what was measured or which half of the data supplied the estimate.
+Only after the fixes below. The translation changes what the headline says the study found no sign of, drops a limitation from the search description, and changes or obscures several comparisons and result labels.
 
 ## Findings
 
-- **F1** (major, segment 1): “माइनिंग रीसेट” drops Bitcoin from the title and does not make clear that it is the difficulty of mining that is reset. “फ़ायदा उठाने का संकेत नहीं” also leaves out who would act.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई का समायोजन माइनरों को लुभाता है। ऐसा कोई संकेत नहीं मिला कि माइनरों ने इसका फ़ायदा उठाया।
-- **F2** (critical, segment 2): “अगला रीसेट आसान करने” says miners would make the reset itself easier, rather than make mining easier after the next reset. “समय बदलते हैं” does not identify the recorded block times.  
-  Proposed fix: 2009 से 2026 के बीच ऐसा कोई प्रमाण नहीं मिला कि बिटकॉइन के माइनरों ने अगली बार कठिनाई तय होने पर माइनिंग आसान बनाने के लिए काम की रफ़्तार घटाई या ब्लॉकों में दर्ज समय बदला। छोटे या इक्का-दुक्का प्रभावों से इनकार नहीं किया जा सकता।
-- **F3** (major, segment 4): “बिटकॉइन का माइनिंग रीसेट” can read as a reset of mining itself. The title needs to identify what changes without relying on the explanation below it.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई का समायोजन माइनरों को लुभाता है। ऐसा कोई संकेत नहीं मिला कि माइनरों ने इसका फ़ायदा उठाया।
-- **F4** (major, segment 8): “दर्ज समय को मुश्किल से ही आगे धकेला गया” can be read as an action that rarely happened or barely succeeded. The finding is about the small size of the measured shift. “उल्लेखनीय रूप से” also blurs the distinction between a practically meaningful slowdown and a statistically notable result.  
-  Proposed fix: <b>2009 से आगे की 235 दो-सप्ताह की अवधियों में ऐसा कोई संकेत नहीं मिला कि बिटकॉइन के माइनरों ने मिलकर अगली अवधि की माइनिंग आसान बनाई: ब्लॉक आने की रफ़्तार में मायने रखने लायक कमी नहीं थी, और दर्ज समय में आगे की ओर बहुत मामूली खिसकाव था।</b>
-- **F5** (major, segment 12): “घड़ी के समय में ... खिसकाव” names a change in the clock's time. The measurement concerns the time recorded in the last block, not an observed change in a clock.  
-  Proposed fix: <b>आखिरी ब्लॉक के दर्ज समय में मायने रखने लायक खिसकाव नहीं:</b>
-- **F6** (major, segment 18): In “माइनिंग पूलों में साथ काम करते हैं, जो काम और इनाम आपस में बाँटते हैं,” the relative clause reads as if the pools share work and rewards with one another. The sharing is within each pool.  
-  Proposed fix: कई माइनर माइनिंग पूलों में साथ काम करते हैं। हर पूल के सदस्य काम और इनाम आपस में बाँटते हैं।
-- **F7** (major, segment 27): “रुझान से 5% धीमा आखिरी दिन” does not say that the 5% threshold concerns the time the last day's blocks took, rather than a change in the length of a calendar day.  
-  Proposed fix: धीमेपन की सीमा यह थी कि आखिरी दिन के ब्लॉक आने में रुझान के मुकाबले 5% ज़्यादा समय लगे। बाकी सब समान रहने पर इससे अगली कठिनाई लगभग 0.36% घटती (चौदह दिनों में से एक दिन का 5%)।
-- **F8** (major, segment 28): “दोनों परीक्षण पैमाने से काफ़ी नीचे रहे” leaves a standalone reader guessing what was measured and treats the cutoff as a scale. It is the estimated effects, not the tests, that fell short.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई बदलने से पहले ब्लॉक आने में देरी और दर्ज समय का खिसकाव, दोनों अपनी तय सीमाओं से काफ़ी कम रहे
-- **F9** (major, segment 30): “पुष्टि” can be read as a finding status rather than the half used for testing; “आखिरी दिन धीमा” leaves out what was slower, and “आगे धकेला गया” reads as an observed action rather than an estimate.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई के समायोजन का चार्ट: बिंदु अनुमान दिखाते हैं और रेखाएँ उनके अंतराल। हर अनुमान उस सबसे छोटे प्रभाव के अनुपात में दिखाया गया है जो मायने रखता। परीक्षण में इस्तेमाल किए गए आधे डेटा में आखिरी दिन ब्लॉक आने का धीमापन +1.6% (−0.7% से +3.9%) और आखिरी ब्लॉक के दर्ज समय का खिसकाव +74 सेकंड (+18 से +132 सेकंड) था। शुरुआती पड़ताल में इस्तेमाल किए गए आधे डेटा में ये अनुमान क्रमशः −0.8% और −48 सेकंड थे। टूटी रेखा 100% दिखाती है।
-- **F10** (major, segment 32): “आखिरी दिन धीमा, पुष्टि” does not identify what slowed and can label the estimate as confirmed rather than identify the data used.  
-  Proposed fix: <tspan font-weight="650">आखिरी दिन ब्लॉक आने का धीमापन, परीक्षण वाला आधा डेटा:</tspan> +1.6% (−0.7% से +3.9%)
-- **F11** (major, segment 33): The bare label “पुष्टि” can present the small timestamp shift as a confirmed finding rather than an estimate from the half used for testing.  
-  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का खिसकाव, परीक्षण वाला आधा डेटा:</tspan> +74 सेकंड (+18 से +132 सेकंड)
-- **F12** (major, segment 34): “आखिरी दिन धीमा” reads as a statement that the day was slower, even though −0.8% is a negative estimate of the slowdown measure.  
-  Proposed fix: <tspan font-weight="650">आखिरी दिन ब्लॉक आने का धीमापन, शुरुआती पड़ताल वाला आधा डेटा:</tspan> −0.8% (−3.0% से +1.5%)
-- **F13** (major, segment 36): “पुष्टि” can be read as a finding status rather than the half used for testing; “आखिरी दिन धीमा” leaves out what was slower, and “आगे धकेला गया” reads as an observed action rather than an estimate.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई के समायोजन का चार्ट: बिंदु अनुमान दिखाते हैं और रेखाएँ उनके अंतराल। हर अनुमान उस सबसे छोटे प्रभाव के अनुपात में दिखाया गया है जो मायने रखता। परीक्षण में इस्तेमाल किए गए आधे डेटा में आखिरी दिन ब्लॉक आने का धीमापन +1.6% (−0.7% से +3.9%) और आखिरी ब्लॉक के दर्ज समय का खिसकाव +74 सेकंड (+18 से +132 सेकंड) था। शुरुआती पड़ताल में इस्तेमाल किए गए आधे डेटा में ये अनुमान क्रमशः −0.8% और −48 सेकंड थे। टूटी रेखा 100% दिखाती है।
-- **F14** (major, segment 38): “आखिरी दिन धीमा, पुष्टि” does not identify what slowed and can label the estimate as confirmed rather than identify the data used.  
-  Proposed fix: <tspan font-weight="650">आखिरी दिन ब्लॉक आने का धीमापन, परीक्षण वाला आधा डेटा:</tspan> +1.6% (−0.7% से +3.9%)
-- **F15** (major, segment 39): The bare label “पुष्टि” can present the small timestamp shift as a confirmed finding rather than an estimate from the half used for testing.  
-  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का खिसकाव, परीक्षण वाला आधा डेटा:</tspan> +74 सेकंड (+18 से +132 सेकंड)
-- **F16** (major, segment 40): “आखिरी दिन धीमा” reads as a statement that the day was slower, even though −0.8% is a negative estimate of the slowdown measure.  
-  Proposed fix: <tspan font-weight="650">आखिरी दिन ब्लॉक आने का धीमापन, शुरुआती पड़ताल वाला आधा डेटा:</tspan> −0.8% (−3.0% से +1.5%)
-- **F17** (major, segment 63): “ब्लॉक रीसेट से पहले” can be parsed as 'before the block reset.' The next sentence also leaves it unclear whether the mid-period comparison applies to the last-day deviation or to the trend itself.  
-  Proposed fix: माइनिंग की कठिनाई फिर से तय होने से पहले ब्लॉक आने में जो धीमापन दिखा, वह तय सीमा के आसपास भी नहीं था। आखिरी दिन ब्लॉक आने में पिछले दिनों के रुझान के मुकाबले लगे अतिरिक्त समय की तुलना अवधि के बीच में लिए गए उसी माप से की गई। इससे औसत धीमापन 1.6% निकला (दायरा −0.7% से +3.9%)।
-- **F18** (major, segment 65): The standalone chart title “रीसेट से पहले इतना धीमापन नहीं था कि वह मायने रखे” does not say what was reset or what slowed.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई बदलने से पहले ब्लॉक आने में मायने रखने लायक धीमापन नहीं दिखा
-- **F19** (major, segment 79): “गुंजाइश रहती है” can suggest that the fitted line allows computing power to grow, rather than accounts for possible growth. The placement of “(+1.4%)” after “आखिरी दिन खुद ऊपर खींचता है” also makes it read as the amount the fitted line rises, rather than the last day's deviation from that line.  
-  Proposed fix: “(जिससे अवधि के दौरान कंप्यूटिंग शक्ति में संभावित बढ़ोतरी को ध्यान में रखा जाता है)” और “यहाँ आखिरी दिन की तुलना चौदहों दिनों पर फ़िट की गई रेखा से की गई है। आखिरी दिन खुद उस रेखा को ऊपर खींचता है; उस रेखा के मुकाबले आखिरी दिन का अनुमान +1.4% है।”
-- **F20** (major, segment 87): “युग के अनुसार टाइमस्टैम्प खिसकाव, पैमाने के मुकाबले” leaves a standalone reader to guess whose timestamps are shown, what “युग” groups, and what “पैमाना” denotes.  
-  Proposed fix: बिटकॉइन में कठिनाई बदलने से पहले आखिरी ब्लॉक का दर्ज समय कितना आगे खिसका: अलग-अलग दौरों की तय सीमा से तुलना
-- **F21** (major, segment 89): “बिटकॉइन कठिनाई रीसेट” and “युग के अनुसार आखिरी टाइमस्टैम्प” do not make clear that the chart groups difficulty periods by date and measures the last block's recorded time in each period.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई बदलने से पहले आखिरी ब्लॉक के दर्ज समय का औसत आगे का खिसकाव, अलग-अलग दौरों के लिए स्तंभों में दिखाया गया है: 2012 तक 35 सेकंड (48 अवधियाँ); 2013–17 में 73 सेकंड (69 अवधियाँ); 2018–21 में 32 सेकंड (49 अवधियाँ); 2022–26 में 131 सेकंड (69 अवधियाँ)। टूटी रेखा 600 सेकंड दिखाती है।
-- **F22** (major, segment 100): “बिटकॉइन कठिनाई रीसेट” and “युग के अनुसार आखिरी टाइमस्टैम्प” do not make clear that the chart groups difficulty periods by date and measures the last block's recorded time in each period.  
-  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई बदलने से पहले आखिरी ब्लॉक के दर्ज समय का औसत आगे का खिसकाव, अलग-अलग दौरों के लिए स्तंभों में दिखाया गया है: 2012 तक 35 सेकंड (48 अवधियाँ); 2013–17 में 73 सेकंड (69 अवधियाँ); 2018–21 में 32 सेकंड (49 अवधियाँ); 2022–26 में 131 सेकंड (69 अवधियाँ)। टूटी रेखा 600 सेकंड दिखाती है।
-- **F23** (critical, segment 128): “इतने बड़े स्तर पर व्यवस्थित समन्वय” makes the finding about how widespread the coordination was. The tests address whether systematic coordination produced an effect large enough to matter, not how many miners coordinated.  
-  Proposed fix: ये परिणाम कठिनाई-घड़ी के आसपास ऐसे व्यवस्थित समन्वय के विरुद्ध प्रमाण हैं जिसका असर मायने रखता हो। ये हेरफेर के इक्का-दुक्का मामलों या पहले से तय सीमाओं से छोटे प्रभावों को खारिज नहीं करते।
-- **F24** (major, segment 139): “हर दो सप्ताह की रीसेट” is unclear, and “अपने ब्लॉक या टाइमस्टैम्प का समय” obscures the distinction between when pools make blocks and what times they record in them.  
-  Proposed fix: क्या अलग-अलग माइनिंग पूल, माइनिंग की कठिनाई के हर दो-सप्ताही समायोजन के आसपास, अपने ब्लॉक बनाने का समय या उनमें दर्ज समय ऐसे अलग-अलग ढंग से तय करते हैं कि यह फ़र्क पूरे नेटवर्क के औसत में छिप जाता है?
-- **F25** (major, segment 143): “संयम रखें” and “मिलकर संयम रखा” read as general restraint or self-control. Here the collective action is reducing activity, specifically slowing mining.  
-  Proposed fix: अगर आप बिटकॉइन इस्तेमाल नहीं करते, तो व्यापक सवाल वह है जिसे अर्थशास्त्री सामूहिक कार्रवाई की समस्या कहते हैं: अगर सभी सदस्य अपनी गतिविधि घटाएँ, तो पूरे समूह को फ़ायदा होता है, लेकिन हर सदस्य को अपनी गतिविधि न घटाने पर ज़्यादा फ़ायदा होता है। सत्रह वर्षों के आँकड़ों में हमें ऐसा कोई संकेत नहीं मिला कि बिटकॉइन के माइनरों ने मिलकर काम की रफ़्तार इतनी घटाई हो कि औसत असर मायने रखता।
-- **F26** (major, segment 146): “5% धीमा आखिरी दिन” obscures that the percentage measures extra time for the day's blocks. “पाती है” then casts the consequence as a present rule rather than part of the hypothetical.  
-  Proposed fix: अगर आखिरी दिन ब्लॉक आने में 5% ज़्यादा समय लगे, तो बाकी सब समान रहने पर अगली कठिनाई लगभग 0.36% घटेगी। इससे दो सप्ताह तक उतने ही काम में थोड़े ज़्यादा ब्लॉक मिलेंगे।
-- **F27** (major, segment 154): “दूसरी मंदियों” can be read as economic downturns. The comparison is with other episodes of blocks coming more slowly.  
-  Proposed fix: जब किसी अवधि के अंत के पास ब्लॉक ऐसे कारणों से धीमे आते हैं जिन्हें माइनर नियंत्रित नहीं करते, तो क्या शुल्क वैसे ही बढ़ते हैं जैसे ब्लॉक आने की रफ़्तार घटने के दूसरे मौकों के बाद बढ़ते हैं?
-- **F28** (major, segment 167): “सम-अवधि डेटा भौतिक रूप से रोककर नहीं रखा गया था” sounds like a statement about physical media. The disclosure is that the even-period data were not kept out of reach, although no even-period result was computed before the freeze.  
-  Proposed fix: फ़्रीज़ से पहले सम अवधियों का कोई परिणाम नहीं निकाला गया था, लेकिन सम अवधियों का डेटा अलग रखकर पहुँच से बाहर नहीं किया गया था।
-- **F29** (major, segment 167): “Kim और Seo में शोधपत्र का वर्ष” misattaches the authors' names and obscures whose paper the protocol misdated.  
-  Proposed fix: फ़्रीज़ किया गया प्रोटोकॉल <a href="https://arxiv.org/abs/2606.03153">Kim और Seo</a> के शोधपत्र का प्रकाशन वर्ष 2024 बताता है; वह 2026 में प्रकाशित हुआ (<i>Quantitative Finance</i> 26(2), 213–233)।
-- **F30** (major, segment 171): “पैमाना” denotes a scale or yardstick rather than the decision cutoff. “निचली 95% सीमा” also fails to identify clearly that the bound is the lower end of the 95% interval.  
-  Proposed fix: <b>नियम:</b> समर्थित, अगर अनुमान तय सीमा के बराबर या उससे ऊपर हो और 95% अंतराल की निचली सीमा 0 से ऊपर हो; खारिज, अगर अंतराल की ऊपरी सीमा तय सीमा से नीचे हो; अन्यथा अनिर्णायक।
-- **F31** (critical, segment 181): “कोई व्यवस्थित समन्वय नहीं है” makes an unrestricted present-tense claim of absence rather than reporting the study's interpretation of the data. “संतुलनकारी व्यवहार” can also suggest that pools deliberately balanced one another, whereas the English only asks whether their effects offset.  
-  Proposed fix: <span class="fmeta"><a href="#finding-I1">निष्कर्ष 4</a> · व्याख्या · <b>अनसुलझा</b></span><br>अध्ययन की अवधियों में कठिनाई-घड़ी के आसपास आर्थिक रूप से मायने रखने वाला कोई व्यवस्थित समन्वय नहीं दिखा। यह अब भी अनसुलझा है कि क्या अलग-अलग पूलों की कार्रवाइयों के असर एक-दूसरे को काटकर छोटे या इक्का-दुक्का प्रभावों को छिपा देते हैं।
-- **F32** (major, segment 197): The column label “पैमाना” describes a scale, not the cutoff used to classify the result.  
-  Proposed fix: निर्णय की तय सीमा
+- **F1** (critical, segment 1): “फ़ायदे का संकेत नहीं” says there was no sign of a benefit. The English says there was no sign that miners acted on the incentive. “बिटकॉइन कठिनाई-रीसेट” also leaves the standalone title's subject less clear in Hindi.  
+  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई फिर से तय होने का नियम माइनरों को लुभाता है। उन्होंने इसका फ़ायदा उठाने के लिए कोई कदम उठाया हो, इसका कोई संकेत नहीं मिला।
+- **F2** (critical, segment 2): “छोटे प्रभाव संभव” drops isolated effects and replaces the study's inability to rule effects out with a statement of possibility. The date range should also clearly bound the finding rather than leave it in the generic present.  
+  Proposed fix: 2009 से 2026 के दौरान ऐसा कोई प्रमाण नहीं मिला कि बिटकॉइन माइनरों ने काम धीमा किया या ब्लॉकों का दर्ज समय बदला ताकि कठिनाई के अगले समायोजन से माइनिंग आसान हो जाए। छोटे या इक्का-दुक्का प्रभावों को खारिज नहीं किया जा सकता।
+- **F3** (critical, segment 4): “उसका फ़ायदा उठाने का कोई संकेत नहीं” can mean that miners were not seen to succeed in taking advantage of the reset. The English says there was no sign that they acted on the incentive, whether or not they succeeded.  
+  Proposed fix: बिटकॉइन में माइनिंग की कठिनाई फिर से तय होने का नियम माइनरों को लुभाता है। उन्होंने इसका फ़ायदा उठाने के लिए कोई कदम उठाया हो, इसका कोई संकेत नहीं मिला।
+- **F4** (critical, segment 8): “उल्लेखनीय कमी नहीं हुई” can be read as saying the slowdown was not statistically significant. “Did not meaningfully slow” is about the size of the slowdown that would matter.  
+  Proposed fix: Replace “ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं हुई” with “ब्लॉक आने की रफ़्तार इतनी नहीं घटी कि उसका असर मायने रखे”.
+- **F5** (major, segment 28): “दोनों अनुमानित प्रभाव” narrows the chart title from the results of both tests to their point estimates. The chart shows intervals as well as estimates.  
+  Proposed fix: दोनों परीक्षणों के नतीजे मायने रखने वाले सबसे छोटे असर से भी काफ़ी नीचे रहे
+- **F6** (major, segment 33): “खिसकाव” omits the forward direction of the measure, so the label does not tell readers what a positive value means.  
+  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, पुष्टि वाला आधा हिस्सा:</tspan> +74 सेकंड (+18 से +132 सेकंड)
+- **F7** (major, segment 35): “खिसकाव” omits the measure's forward direction. The negative estimate means a shift opposite to that direction.  
+  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)
+- **F8** (major, segment 39): “खिसकाव” omits the forward direction of the measure, so the label does not tell readers what a positive value means.  
+  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, पुष्टि वाला आधा हिस्सा:</tspan> +74 सेकंड (+18 से +132 सेकंड)
+- **F9** (major, segment 41): “खिसकाव” omits the measure's forward direction. The negative estimate means a shift opposite to that direction.  
+  Proposed fix: <tspan font-weight="650">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)
+- **F10** (major, segment 42): “कोई परीक्षण तब ‘खारिज’ माना जाता है” can mean that the test itself is rejected or invalid. The English shorthand refers to the test's outcome. “अपने पैमाने” also obscures that each estimate is compared with its own threshold, not merely its scale.  
+  Proposed fix: Replace the decision sentence with “किसी परीक्षण का नतीजा ‘खारिज’ की श्रेणी में तब आता है जब उसके अंतराल की पूरी रेखा इस डैश वाली रेखा के बाईं ओर रहे।” In the last sentence, use “इसलिए हर बिंदु की तुलना केवल उसी माप के लिए तय सीमा से करें।”
+- **F11** (major, segment 52): “आखिरी टाइमस्टैम्प का खिसकाव” does not identify forward movement as the positive direction of the signed quantity in this row.  
+  Proposed fix: आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव (सेकंड)
+- **F12** (major, segment 58): “आखिरी टाइमस्टैम्प का खिसकाव” does not identify forward movement as the positive direction of the signed quantity in this row.  
+  Proposed fix: आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव (सेकंड)
+- **F13** (major, segment 67): In standalone alt text, “बिटकॉइन कठिनाई रीसेट” and “कठिनाई अवधि” do not clearly tell a Hindi reader that the chart covers the days between adjustments to Bitcoin's mining difficulty.  
+  Proposed fix: Replace the opening through “235 अवधियों का औसत:” with “बिटकॉइन में माइनिंग की कठिनाई के दो समायोजनों के बीच के 14 दिनों का रेखा-चार्ट: हर दिन ब्लॉक उस अवधि के रुझान से कितने धीमे या तेज़ आए, इसका 235 अवधियों का औसत:”
+- **F14** (major, segment 68): “परीक्षण का पैमाना” can be read as the test's measurement scale. The 5% line is the test's threshold; it is shown on this descriptive chart only for comparison.  
+  Proposed fix: 5% = परीक्षण की तय सीमा, यहाँ केवल तुलना के लिए
+- **F15** (major, segment 73): In standalone alt text, “बिटकॉइन कठिनाई रीसेट” and “कठिनाई अवधि” do not clearly tell a Hindi reader that the chart covers the days between adjustments to Bitcoin's mining difficulty.  
+  Proposed fix: Replace the opening through “235 अवधियों का औसत:” with “बिटकॉइन में माइनिंग की कठिनाई के दो समायोजनों के बीच के 14 दिनों का रेखा-चार्ट: हर दिन ब्लॉक उस अवधि के रुझान से कितने धीमे या तेज़ आए, इसका 235 अवधियों का औसत:”
+- **F16** (major, segment 74): “परीक्षण का पैमाना” can be read as the test's measurement scale. The 5% line is the test's threshold; it is shown on this descriptive chart only for comparison.  
+  Proposed fix: 5% = परीक्षण की तय सीमा, यहाँ केवल तुलना के लिए
+- **F17** (major, segment 79): “परीक्षण का पैमाना” obscures the distinction between the test's threshold and the scale of the descriptive chart.  
+  Proposed fix: 5% पर डैश वाली रेखा परीक्षण की तय सीमा दिखाती है; यहाँ यह केवल तुलना के लिए है।
+- **F18** (critical, segment 120): In “आखिरी दिन ... अपने रुझान के 2% के भीतर,” the Hindi makes “अपने” refer to the last day. The comparison is with the period's trend, not a trend calculated for the last day itself.  
+  Proposed fix: फिर भी दिसंबर 2009 से अब तक की 470 अवधियों में, रीसेट से पहले के आखिरी दिन ब्लॉक आने में लगा समय डेटा के दोनों हिस्सों में औसतन अवधि के रुझान के 2% के भीतर रहा (एक में −0.8%, दूसरे में +1.6%)।
+- **F19** (major, segment 177): “उसके लागू होने की सीमा या शर्तें तय करें” says later evidence must establish the limits or conditions under which a finding applies. “Qualifies” also covers evidence that calls for a caveat without definitively setting those limits.  
+  Proposed fix: स्थिति तभी बदलती है जब बाद के प्रमाण किसी निष्कर्ष को दोहराएँ, उसमें कोई सीमा या शर्त जोड़ने का आधार दें, या उसका खंडन करें; यह रिपोर्ट कभी दोबारा नहीं लिखी जाती।
+- **F20** (critical, segment 181): “अध्ययन की अवधियों में ... नहीं दिखा” turns the stated interpretation into a report of what was observed. The English states the interpretation itself and separately leaves open whether offsetting behaviour hides smaller or isolated effects.  
+  Proposed fix: Replace the clause before the semicolon with “कठिनाई-घड़ी के संबंध में आर्थिक रूप से मायने रखने वाला कोई व्यवस्थित समन्वय नहीं था”. Keep the “अनसुलझा” label and the clause after the semicolon.
+- **F21** (critical, segment 237): “आखिरी दिन ब्लॉक औसतन 5.1% धीमे आए (अधिकता का माप)” leaves the comparison behind 5.1% unclear. The number is the subgroup average for last-day excess relative to the preceding trend.  
+  Proposed fix: Replace the wording after the block-height parenthesis with “परीक्षण किए गए हिस्से में आखिरी दिन ब्लॉक आने में उससे पहले के दिनों के रुझान से औसतन 5.1% ज़्यादा समय लगा (49 अवधियाँ)।”
+- **F22** (major, segment 270): “कृत्रिम परीक्षणों” can suggest that the tests themselves were fabricated. “Synthetic tests” refers to tests using deliberately constructed cases.  
+  Proposed fix: Replace “कृत्रिम परीक्षणों” with “परीक्षण के लिए बनाए गए उदाहरणों पर की गई जाँचों”.
 
 ## Could not verify
 
-- The segments do not identify which charts are marked page-only or show how the labels render.
-- The procedural details of the time-warp attack were not reviewed for technical fidelity.
+- The rendered charts, whether any chart is marked page-only, and the placement of labels in the published layout.
+- Any table cells or page text not included in the supplied segments.
