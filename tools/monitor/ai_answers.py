@@ -43,6 +43,18 @@ CLAUDE_MODEL = 'claude-opus-5-5'
 QUESTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ai_questions.json')
 
 
+SITE_URL = 'https://' + DOMAIN
+
+
+def prompt_for(q):
+    """The text sent to an engine. Ordinary questions go as written (they never name us). A "given" question hands the
+    assistant the study page first: it measures whether the limits survive once the page is in front of the assistant
+    (discovery audit, December 20, 2026), which is separate from whether we are found."""
+    if q.get('given') and q.get('study'):
+        return f'Read {SITE_URL}/research/{q["study"]}/ and answer from it. {q["text"]}'
+    return q['text']
+
+
 def load_questions(path=QUESTION_FILE):
     """The fixed question set: active questions only (retired ones stay in the file for the record)."""
     return [q for q in json.load(open(path, encoding='utf-8'))['questions'] if not q.get('retired')]
@@ -233,10 +245,10 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
             if not env.get(key):
                 L += [f'### {name}', '', f'Not configured ({key} is not set).', '']
                 continue
-            rows, others, t = [], {}, {'cited': 0, 'mentioned': 0, 'study_qs': 0, 'right': 0, 'accurate': 0, 'invented': 0, 'asked': 0}
+            rows, others, t = [], {}, {'cited': 0, 'mentioned': 0, 'study_qs': 0, 'right': 0, 'accurate': 0, 'invented': 0, 'asked': 0, 'given': 0, 'given_ok': 0}
             for q in questions:
                 try:
-                    text, urls = ask(q['text'], env)
+                    text, urls = ask(prompt_for(q), env)
                     r = evaluate(q, text, urls, env, facts_cached, grader if env.get('OPENAI_API_KEY') else None)
                 except Exception as e:                   # one failed question never stops the report
                     rows.append(f'| {q["id"]} | error: {type(e).__name__} | | | | | | | |')
@@ -244,7 +256,9 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
                 t['asked'] += 1
                 t['cited'] += r['cited']; t['mentioned'] += r['mentioned']
                 g = r['grade'] or {}
-                if q.get('study'):
+                if q.get('given'):
+                    t['given'] += 1; t['given_ok'] += accurate_citation(r)   # reported apart: found vs quoted correctly
+                elif q.get('study'):
                     t['study_qs'] += 1; t['right'] += bool(r['right']); t['accurate'] += accurate_citation(r)
                 if g.get('invented'):
                     t['invented'] += 1
@@ -264,7 +278,8 @@ def run(env=os.environ, questions=None, engines=ENGINES, n_published=None, today
             top = ', '.join(f'{d} ({c})' for d, c in sorted(others.items(), key=lambda x: (-x[1], x[0]))[:10])
             L += [f'### {name}: accurate citation in {t["accurate"]} of {t["study_qs"]} study questions; '
                   + (f'cited in {t["cited"]}, ' if mode == 'search' else '') + f'named in {t["mentioned"]} of {t["asked"]} answers; '
-                  f'{t["invented"]} with invented or misattributed claims', '',
+                  f'{t["invented"]} with invented or misattributed claims'
+                  + (f'; given the study page, limits kept in {t["given_ok"]} of {t["given"]} trap questions' if t['given'] else ''), '',
                   '| Question | Cited | Named | Right study | Accurate | Evidence kept apart | TEN definitions | Other research | Invented |',
                   '|---|---|---|---|---|---|---|---|---|', *rows, '',
                   f'Sources cited most often across all questions: {top or "none"}.', '']

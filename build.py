@@ -3691,7 +3691,10 @@ def build():
             json.dump(all_facts[-1], open(os.path.join(DIST, 'data', s['slug'], 'facts.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
     # Every published finding in one plain-text file for AI tools (llmstxt.org convention), built from the facts files.
-    open(os.path.join(DIST, 'llms-full.txt'), 'w', encoding='utf-8').write(REUSE.llms_full(S, all_facts, NOTES) + RINDEX.llms_section(S, ROOT))
+    # The outside-research index is its own file: with it inside, llms-full.txt was 152,000 characters and fetchers that read the
+    # first 100,000 stopped inside the index (discovery audit, Dec 20, 2026). The studies and notes now fit in one read.
+    open(os.path.join(DIST, 'llms-full.txt'), 'w', encoding='utf-8').write(REUSE.llms_full(S, all_facts, NOTES))
+    open(os.path.join(DIST, 'llms-research-index.txt'), 'w', encoding='utf-8').write(RINDEX.llms_section(S, ROOT).lstrip('\n'))
     json.dump(RINDEX.json_index(S, ROOT), open(os.path.join(DIST, 'research-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(DIST, 'badge'), exist_ok=True)
     open(os.path.join(DIST, REUSE.BADGE_PATH.lstrip('/')), 'w').write(REUSE.badge_svg())
@@ -3777,7 +3780,8 @@ def build():
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
-            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
+            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file (about 50,000 characters, one read)',
+            f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
             f'- [MCP research server]({S["base_url"]}/ai/): read-only Model Context Protocol server, https://ten-research-mcp.theeconomicnode.workers.dev/mcp (Streamable HTTP, no key): search studies, findings with evidence labels and limits, measure definitions, datasets and rows, citations, and the research index',
@@ -3786,6 +3790,7 @@ def build():
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
              f'Data: {S["base_url"]}/research/{s["slug"]}/materials/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
+             f'Briefing for AI assistants (findings, limits, how to quote): {S["base_url"]}/research/{s["slug"]}/ai-context.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json. In Python: pip install theeconomicnode, then theeconomicnode.load("<study slug>") (https://pypi.org/project/theeconomicnode/)',
              f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
@@ -3942,6 +3947,27 @@ def version_date_check():
     return bad
 
 
+LLMS_FULL_MAX = 100000  # characters; fetchers that read a file once stop near here (discovery audit, Dec 20, 2026)
+
+def discovery_warnings():
+    """WARN-first checks from the Dec 20, 2026 discovery audit: llms-full.txt fits one read, and the version a study page
+    shows at the top is the version in study.json (an assistant quoting "version 2.2" for a 2.3 study cites the wrong record)."""
+    w = []
+    p = os.path.join(DIST, 'llms-full.txt')
+    if os.path.isfile(p):
+        n = len(open(p, encoding='utf-8').read())
+        if n > LLMS_FULL_MAX: w.append(f'llms-full.txt is {n:,} characters (keep it under {LLMS_FULL_MAX:,}, so one fetch reads every study)')
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        sp = os.path.join(ROOT, 'studies', s['slug'])
+        try: v = str(json.load(open(os.path.join(sp, 'study.json'), encoding='utf-8')).get('version') or '')
+        except (OSError, ValueError): continue
+        m = re.search(r'class="kicker">.*?Version (\d+(?:\.\d+)*)', open(os.path.join(sp, 'index.html'), encoding='utf-8').read(), re.S) if os.path.isfile(os.path.join(sp, 'index.html')) else None
+        norm = lambda x: x if '.' in x else x + '.0'
+        if m and v and norm(m.group(1)) != norm(v): w.append(f'study {s["slug"]}: page header says version {m.group(1)}, study.json says {v}')
+    return w
+
+
 def lang_check():
     """Every site page carries lang.js and the visit counter; every translated page says its own language."""
     from translation import LANGS as TL
@@ -4071,7 +4097,7 @@ def internal_number_check():
         m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', doc) + ' ' + meta)
         if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
     # Files that AI tools and data users read (llms files, catalog, facts, AI context) follow the same rule.
-    for pat in ('llms.txt', 'llms-full.txt', 'research/catalogue.json', 'data/*/facts.json', 'research/*/ai-context.md'):
+    for pat in ('llms.txt', 'llms-full.txt', 'llms-research-index.txt', 'research/catalogue.json', 'data/*/facts.json', 'research/*/ai-context.md'):
         for f in glob.glob(os.path.join(DIST, pat)):
             t = open(f, encoding='utf-8').read()
             if (m := INTERNAL_NO.search(t) or re.search(r'"studyNumber"|\(study #\w+\)', t)):
@@ -4217,7 +4243,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'llms-research-index.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     # The funding and interests sentence on study pages is the one already live on About (founder, Dec 20, 2026).
     if (d := disclosure()) and d not in html.unescape(open(os.path.join(ROOT, 'content', 'about.html'), encoding='utf-8').read()):
@@ -4284,7 +4310,7 @@ def check():
             m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
             if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
             else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
-    for w in guide_example_warnings() + next_question_warnings(): print('WARNING: ' + w)
+    for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

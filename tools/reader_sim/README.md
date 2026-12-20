@@ -111,3 +111,12 @@ Four more instructions, from the return, sign-up and trust audit (61 sessions, 3
 **What they cannot judge:** how many people sign up or come back. With an honest instruction ("most people never give an email address") sign-up was 0 to 1 of 12 and "come back by themselves" 0 of 12 on every version, and a warm personal-finance text with the same box scored the same. An instruction that starts the reader at the box gives 4 or 5 of 12 instead, which measures the instruction. So never report a simulated sign-up or return rate as a forecast, never choose a wording by it, and never set a target for it. Those are judged by real counts: the weekly subscriber row and the monthly report's "Return and sign-up" section.
 
 Always run the current page in the same batch as the new one: the same page scored differently between batches.
+
+## Search and AI answers (December 20, 2026)
+
+Two more briefs test whether people and assistants can find a study and quote it with its limit.
+
+- `brief_search.txt`: simulated people (newcomer, journalist, economics student, bitcoiner, skeptic, a long-prompt assistant user) search the study's three `search_card` queries. Read: does the site appear, which outside source answers instead, what makes a result clickable. On December 20, 2026: 0 of about 55 searches showed the site, including exact titles; outside sources (BitMEX 2020, Glassnode, two 2026 arXiv papers, Zenodo) answered instead. Run at release, +14 and +60 days; record the top five in `monitor/search-demand/serp-checks.json`.
+- `brief_ai_quote.txt`: an assistant is sent to the page and asked a trap question. On December 20, 2026 all six studies kept their limits, with `ai-context.md` the most reliable route. Run at each release preview and after a change to a title, description, `quote_line` or `ai-context.md`.
+
+The search tool is one engine, not Google or Bing. Fill every persona placeholder before sending.
