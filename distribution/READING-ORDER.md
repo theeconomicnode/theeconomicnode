@@ -33,6 +33,16 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - The limits stay: 60 characters, Bitcoin in the title, never more conclusive than the finding, and the standalone test (WRITING-STANDARD.md section 3). The search title is separate and follows SEARCH-METADATA.md.
 - Before a study is booked, five title versions go through the title test (`tools/reader_sim/README.md`, "Titles"), beside the current titles of published studies. A title that no reader taps, or that three or more readers name a word in, is rewritten. The same title can swing between lists, so a version counts as better only when it wins beside different neighbours.
 
+**Voice** (simulated voice read of the six published studies, December 20, 2026: twelve newcomers and six professional readers per text, 30 panels). Readers called the writing careful and dry, and most could name nothing they would recognise again. Rewording openings moved little; these did, or guard against what made things worse:
+
+- The opening paragraph starts with the concrete thing: an amount, a habit, a temptation, a common belief. A sentence about economics in general ("one of the oldest questions in economics") never comes first; if it is needed, it comes after the reader has the example. Readers' hooks were always the concrete line.
+- "What this means for you" opens with the reader, and states the limit that most changes the reading by the second sentence. Never thin the limits to sound warmer: a warmer version with fewer limits doubled the readers who left believing a cause the study did not show (3 to 6 of 12).
+- No general disclaimer in the article ("not a view on bitcoin as an investment", "not financial advice"). It was the sentence most often read as fine print. The site footer carries it once; limits in the article are about this finding.
+- "The surprising part", "The strongest counterargument" and "What we can't tell" may carry their point after a colon ("The surprising part: the yen and the pound are missing"). The other headings stay exactly as written.
+- Every study page opens with the same two sentences on who is talking, added by build.py from site.json. Professional readers' main reason not to return was not knowing who is behind a study; with the line, four of six heard "a curious person" where one had.
+- The named devices keep the same names everywhere they appear, in the article, the email, posts and video: "The finding in one sentence", "In 30 seconds", "How to read this", "What it doesn't show". Readers who came back to them recognised them; they are the signature.
+- The finding sentence is where newcomers trip most ("for the amount held", "beyond chance", "same-age coins"). Test several candidates on simulated readers before release, as with titles; plainer wording alone did not test better.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.

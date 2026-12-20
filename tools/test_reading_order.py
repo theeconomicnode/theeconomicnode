@@ -32,6 +32,23 @@ class ReadingOrder(unittest.TestCase):
         bad = GOOD.replace('<p>s</p>', '<p>' + 'word ' * 1400 + '</p>')
         self.assertTrue(any('words of article text' in e for e in rc.reading_order_errors(bad)))
 
+    def test_fixed_heading_may_carry_its_point(self):
+        ok = GOOD.replace('<h2>The surprising part</h2>', '<h2>The surprising part: the yen and the pound are missing</h2>')
+        self.assertEqual(rc.reading_order_errors(ok), [])
+        ok = GOOD.replace('<h2>The surprising part</h2>', '<h2>The surprising part: the <em>yen</em> is missing</h2>')
+        self.assertEqual(rc.reading_order_errors(ok), [])
+        bad = GOOD.replace('<h2>The surprising part</h2>', '<h2>The surprising partner</h2>')
+        self.assertTrue(any('The surprising part' in e for e in rc.reading_order_errors(bad)))
+
+    def test_general_disclaimer_in_article_warns(self):
+        self.assertEqual(rc.stock_disclaimer_warnings(GOOD), [])
+        bad = GOOD.replace('<p>m</p>', "<p>It isn't a view on bitcoin as an investment.</p>")
+        self.assertEqual(len(rc.stock_disclaimer_warnings(bad)), 1)
+        for other in ('It says nothing about bitcoin as an investment.', 'This is not <b>financial advice</b>.'):
+            self.assertEqual(len(rc.stock_disclaimer_warnings(GOOD.replace('<p>m</p>', f'<p>{other}</p>'))), 1)
+        deep = GOOD.replace('<h3 id="limits">L</h3>', '<h3 id="limits">L</h3><p>This is not financial advice.</p>')
+        self.assertEqual(rc.stock_disclaimer_warnings(deep), [])   # only the article is checked, not the closed layers
+
 
 if __name__ == '__main__':
     unittest.main()

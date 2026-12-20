@@ -88,6 +88,7 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 - Name what we don't know as readily as what we do.
 - Same message on every platform; only the length and link handling change.
 - One byline everywhere: "The Economic Node". Never a personal name, never "the founder" (founder decision, December 10, 2026).
+- The named devices keep one name in every channel (founder, December 20, 2026, after the simulated voice read): "The finding in one sentence", "In 30 seconds", "How to read this", "What it doesn't show". An email, post or video that uses one uses those words, so a returning reader recognises them. Don't rename them per channel.
 - An editorial "we": the research team speaks as "we" ("we counted", "we don't know yet"), never "I". It is recognisably the same calm voice on every page, post, email and video.
 
 ## 7. Formats
