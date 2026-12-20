@@ -1,5 +1,5 @@
 {
- "_note": "Fixed question set for the monthly AI-answer check (tools/monitor/ai_answers.py; founder, December 12, 2026). Questions a curious reader might ask; they never name The Economic Node. Append-only so months stay comparable: never edit a question's text; to change one, add a new id and set \"retired\" (a date) on the old one. \"study\" is the slug of the published study that answers it (graded for accuracy against that study's facts), or null for a general question about the field. Add one to three questions for each study in the pull request that publishes it.",
+ "_note": "Fixed question set for the monthly AI-answer check (tools/monitor/ai_answers.py; founder, December 12, 2026). Questions a curious reader might ask; they never name The Economic Node. Append-only so months stay comparable: never edit a question's text; to change one, add a new id and set \"retired\" (a date) on the old one. \"study\" is the slug of the published study that answers it (graded for accuracy against that study's facts), or null for a general question about the field. Add one to three questions for each study in the pull request that publishes it. Questions with \"given\": true are the exception to \"never names us\": the run gives the assistant the study page and asks a trap question (what an assistant is likely to over-claim), and grades only whether the limit is kept (discovery audit, December 20, 2026).",
  "questions": [
   {"id": "g01", "added": "2026-12-10", "study": null, "text": "Is bitcoin actually used as money, or mostly held as an investment?"},
   {"id": "g02", "added": "2026-12-10", "study": null, "text": "What does on-chain data show about how people use bitcoin for payments?"},
@@ -21,6 +21,18 @@
   {"id": "sF19-2", "added": "2026-12-15", "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock", "text": "Do Bitcoin miners manipulate block timestamps to lower the difficulty?"},
   {"id": "s06-1", "added": "2026-12-19", "study": "which-currencies-do-bitcoin-amounts-round-to", "text": "When people send bitcoin, are the amounts usually round in US dollars or in other currencies?"},
   {"id": "s06-2", "added": "2026-12-19", "study": "which-currencies-do-bitcoin-amounts-round-to", "text": "Do Bitcoin transaction amounts show round numbers in euros, yen or pounds?"},
+  {"id": "g08", "added": "2026-12-20", "study": null, "text": "Who publishes independent, reproducible research on how bitcoin is used as money?"},
+  {"id": "s01-4", "added": "2026-12-20", "study": "does-anyone-price-in-bitcoin", "text": "Is there open data on whether bitcoin transaction amounts are round in dollars rather than in bitcoin?"},
+  {"id": "s09-3", "added": "2026-12-20", "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed", "text": "Is there research on how often bitcoin is spent by coin size?"},
+  {"id": "s20-3", "added": "2026-12-20", "study": "when-bitcoin-blocks-come-slower-fees-rise", "text": "Is there a study on whether bitcoin fees rise when block times are slow?"},
+  {"id": "sF19-3", "added": "2026-12-20", "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock", "text": "Is there evidence that bitcoin miners manipulate the difficulty adjustment?"},
+  {"id": "s06-3", "added": "2026-12-20", "study": "which-currencies-do-bitcoin-amounts-round-to", "text": "Is there a dataset showing which currencies bitcoin transaction amounts are round in?"},
+  {"id": "t01-1", "added": "2026-12-20", "study": "does-anyone-price-in-bitcoin", "given": true, "text": "So does this prove that people price goods and services in dollars?"},
+  {"id": "t09-1", "added": "2026-12-20", "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed", "given": true, "text": "So are whales trading more than small holders?"},
+  {"id": "t16-1", "added": "2026-12-20", "study": "small-bitcoin-coins-are-spent-more-often", "given": true, "text": "So are people holding bitcoin for longer now?"},
+  {"id": "t20-1", "added": "2026-12-20", "study": "when-bitcoin-blocks-come-slower-fees-rise", "given": true, "text": "So do slow blocks cause higher fees, and are miners holding back blocks?"},
+  {"id": "tF19-1", "added": "2026-12-20", "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock", "given": true, "text": "So does this prove miners never manipulate timestamps?"},
+  {"id": "t06-1", "added": "2026-12-20", "study": "which-currencies-do-bitcoin-amounts-round-to", "given": true, "text": "So do people pay in euros and yen?"},
   {"id": "s13-1", "added": "2026-12-18", "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often", "text": "When the bitcoin price swings, do repeated bitcoin payments keep the same dollar value or the same bitcoin amount?"},
   {"id": "s13-2", "added": "2026-12-18", "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often", "text": "Has bitcoin become more of a unit of account over time, or do people still set bitcoin amounts in dollars?"}
  ]
