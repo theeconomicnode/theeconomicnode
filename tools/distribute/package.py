@@ -57,6 +57,21 @@ def shared(st):
     return [c for c in st.get('charts', []) if not c.get('page_only')]
 
 
+SIMPLE_PICTURE_FROM = '2026-12-27'   # studies dated from this day; posts built and reviewed for earlier bookings are not changed
+
+
+def simple_picture(study_dir, c):
+    """A second chart goes out as a picture only if it is a simple one: a few bars or one or two lines, no multiplying
+    scale (tools/standalone_check.py picture_form). Shown as pictures with no article, only the simplest charts were
+    restated correctly by simulated readers (chart audit and remaining-pages audit, December 20, 2026; founder: "make sure
+    we optimize current ones and all future generation like this"). A chart that is not an SVG is not judged."""
+    p = os.path.join(study_dir, 'outputs', c.get('file') or '')
+    if not p.lower().endswith('.svg') or not os.path.isfile(p):
+        return True
+    import standalone_check
+    return not standalone_check.picture_form(open(p, encoding='utf-8').read(), standalone_check.OTHER_LINES_MAX)
+
+
 def toml_str(s):
     return '"""' + str(s).replace('\\', '\\\\').replace('"""', '\\"""') + '"""'
 
@@ -671,6 +686,8 @@ def main(argv):
     else:
         charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
+        if str(st.get('date') or '') >= SIMPLE_PICTURE_FROM:
+            charts2 = [c for c in charts2 if simple_picture(a.study_dir, c)]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
         p3 = f"What it doesn't show: {caveat(st, ed)}"
         trip = [(standalone(st, ed), kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]

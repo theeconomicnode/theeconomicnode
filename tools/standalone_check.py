@@ -144,6 +144,7 @@ def check_study(d):
 
 CAPTION_MAX = 170
 CAPTION_POINTER = re.compile(r"^\W*(?:both|neither|these|those|the same|the (?:ratio|bar|line|gap|former|latter)\b(?! (?:between|of)\b))\b", re.I)
+OTHER_LINES_MAX = 3            # a shared chart that is not the key chart: three lines still read (11 of 12 restated one correctly)
 CHART_FROM = '2026-12-19'     # studies dated from this day fail; older published studies warn until their next version
 UNDEFINED_TITLE = re.compile(r"^(?:both|these|those|this|that|the same)\b|\b(?:the bar|the line|the gap|the former|the latter)\b", re.I)
 
@@ -258,7 +259,7 @@ def _geometry(svg):
 # distribution/READING-ORDER.md, "Charts"). Looked for in every line of a shared chart. A warning: a few have plain uses.
 PLOT_WORDS = re.compile(r"\b(?:sats|satoshis?|tenths?|deciles?|quintiles?|percentiles?|log(?:arithmic)?[- ]scale|annuali[sz]ed|"
                         r"beyond chance|fixed age mix|timestamp shift|the test['’]s bar|inscriptions?|basis points|bps|"
-                        r"vbytes?|sat/vB|p[- ]?value|std\.? ?dev|sigma|held[- ]out)\b|[×÷]\s?\d|\d\s?[×÷]", re.I)
+                        r"vbytes?|sat/vB|p[- ]?value|std\.? ?dev|sigma|held[- ]out|fortnights?|what[- ]ifs?)\b|[×÷]\s?\d|\d\s?[×÷]", re.I)
 SAYS_REVERSED = re.compile(r"\b(?:fewer|less|lower|smaller|slower|older|weaker|cheaper) (?:to|on) the right\b|"
                            r"\b(?:more|higher|larger|bigger|faster|newer|stronger|dearer) (?:to|on) the left\b|"
                            r"\b(?:reversed|inverted|flipped) (?:axis|scale)\b|\baxis (?:is )?(?:reversed|inverted|flipped)\b", re.I)
@@ -390,12 +391,15 @@ MULTIPLYING = re.compile(r"[×÷]\s?\d|\blog(?:arithmic)?[- ]scale\b|\beach (?:s
 KEY_BARS_MAX, KEY_LINES_MAX = 7, 2
 
 
-def key_chart_form(svg):
-    """Why a chart is not the simplest honest picture for a key chart, as a list of short reasons ([] = fine). The key
-    chart is the one that travels (register, gallery, posts, link previews). Shown as a picture with no article, a few
+def picture_form(svg, lines_max=None):
+    """Why a chart is not a simple picture, as a list of short reasons ([] = fine). Every chart that is not marked
+    "page_only" leaves the page as a picture (its card, the gallery, a post, a link preview), and the key chart is the
+    one that travels most. Shown as a picture with no article, a few
     bars with the number in the title stopped 12 of 12 simulated readers and all 12 restated it correctly; scatters,
     dot plots and charts of several lines stopped 1 to 7 (chart audit, December 20, 2026). Judged from the drawing:
-    bars are <rect>s other than the background and legend squares, lines are unfilled <polyline>/<path>s, dots <circle>s."""
+    bars are <rect>s other than the background and legend squares, lines are unfilled <polyline>/<path>s, dots <circle>s.
+    A second test (remaining-pages audit, December 20, 2026: five live charts as pictures) gave the same answer: only
+    the simplest line chart was restated correctly (11 of 12); the others 1 to 7, and one gave 9 of 12 a wrong belief."""
     m = re.search(r'viewBox="0 0 ([\d.]+)', svg)
     width = float(m.group(1)) if m else 600.0
     num = lambda a, k: float((re.search(r'\b%s="([\d.]+)' % k, a) or [0, '0'])[1])
@@ -408,15 +412,21 @@ def key_chart_form(svg):
     why = []
     if len(bars) > KEY_BARS_MAX:
         why.append(f'{len(bars)} bars or cells (at most {KEY_BARS_MAX})')
-    if len(lines) > KEY_LINES_MAX:
-        why.append(f'{len(lines)} lines (one, or two to compare)')
+    if len(lines) > (lines_max or KEY_LINES_MAX):
+        why.append(f'{len(lines)} lines (one, or two to compare)' if not lines_max else f'{len(lines)} lines (at most {lines_max})')
     if not bars and not lines and dots > KEY_BARS_MAX:
         why.append(f'a chart of {dots} dots (a scatter or a long dot plot)')
     if not bars and not lines and not dots:
         why.append('no bars or line found in the drawing')
     if MULTIPLYING.search(' '.join(ts)):
         why.append('a multiplying scale ("×2", "log scale")')
-    if not re.search(r'\d', title):
+    return why
+
+
+def key_chart_form(svg):
+    """picture_form() plus the key chart's own rule: the number in the title."""
+    why = picture_form(svg)
+    if not re.search(r'\d', chart_texts(svg)[0]):
         why.append('no number in the title')
     return why
 
@@ -499,7 +509,13 @@ def check_charts(d):
         svg = open(p, encoding='utf-8').read()
         for lvl, msg in check_mechanics(svg, c['file']):
             out.append((lvl if new else 'WARN', msg))
-        out += check_palette(svg, c['file']) + check_one_title(svg, page, c.get('figure'), c['file'])
+        out += check_palette(svg, c['file'])
+        out += check_one_title(svg, page, c.get('figure'), c['file'])
+        if not c.get('page_only') and c['file'] != kc:
+            why = picture_form(svg, OTHER_LINES_MAX)   # the key chart has its own, stricter line in the release check (36)
+            if why:
+                out.append(('WARN', f'{c["file"]}: this chart leaves the page as a picture (card, gallery, posts) and is not a simple one '
+                                    f'({"; ".join(why)}); simplify it, or mark it "page_only" so it stays beside the article'))
         if c.get('page_only'):
             if c['file'] == kc:
                 out.append(('FAIL', f'{c["file"]}: a page-only chart cannot be the key chart; pick the clearest shared chart'))

@@ -2083,8 +2083,10 @@ def chart_short_title(c):
 def chart_shown_title(st, c):
     """The one title a chart is shown under: the title drawn in its image, read from the published chart file, so the
     gallery, the chart page and the picture never carry different titles (founder approval, December 20, 2026, chart
-    audit: readers who saw a stronger title beside a chart left believing more than the study shows). The search title
-    in content/chart-titles.json stays the browser and search-result title only. Falls back to it, then to the caption."""
+    audit: readers who saw a stronger title beside a chart left believing more than the study shows). It is also the
+    browser and search-result title (founder, December 20, 2026, remaining-pages audit: a second, measure-style search
+    title drew fewer taps than the plain one, and four charts with no entry showed a caption cut mid-sentence). An entry
+    in content/chart-titles.json is used only for a chart with no title drawn in it; then the start of the caption."""
     import standalone_check
     p = os.path.join(ROOT, 'studies', st['slug'], 'outputs', c.get('file') or '')
     drawn = ''
@@ -2175,8 +2177,8 @@ def chart_pages():
         siblings[st['slug']].append((slug, chart_shown_title(st, c)))
     for st, sj, c, slug, img_name, src, generated in entries:
         url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
-        search = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
-        title = chart_shown_title(st, c)   # shown beside the picture; `search` is the browser and search-result title
+        title = chart_shown_title(st, c)   # the one title: beside the picture, in the gallery, in the browser tab and in search results
+        search = title
         alt = c.get('alt') or c.get('caption') or title
         cap = c.get('caption') or ''
         qual = sj.get('does_not_show') or ''
@@ -2221,7 +2223,7 @@ def chart_pages():
         desc = cap or alt
         if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
         desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
-        seo = search if len(search) <= 60 else search[:60].rsplit(' ', 1)[0].rstrip(',;:(')
+        seo = search   # in full: a chart title is at most 80 characters (tools/standalone_check.py) and is never cut mid-sentence
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
@@ -2552,8 +2554,14 @@ def chart_pages_check():
         if state in ('missing', 'stale'):
             print(f'WARNING: {where}: ' + ('no phone version' if state == 'missing' else 'phone version predates the current chart')
                   + f', so phones get the desktop card (run node tools/cards/phone_charts.mjs {st["slug"]})')
-        if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
-            print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
+        # One title per chart (warnings, not failures, so a booked release is never stopped by a title).
+        shown = chart_shown_title(st, c)
+        mt = re.search(r'<title>(.*?)</title>', doc, re.S)
+        if shown.endswith('…'):
+            print(f'WARNING: {where}: the chart has no title drawn in its image and none in content/chart-titles.json, '
+                  f'so its title is the start of its caption, cut off ("{shown}"); draw the title in the chart')
+        elif mt and not html.unescape(mt.group(1)).startswith(shown):
+            print(f'WARNING: {where}: the browser title does not start with the chart\'s own title ("{shown}")')
     return bad
 
 def feed_did_json():
@@ -4034,6 +4042,8 @@ def seo_check(files):
         # translated pages use their language's limits (CJK characters are about twice as wide in search results)
         lang = (re.search(r'<html lang="([^"]+)"', doc) or [None, 'en'])[1]
         tl, dl = next(((v['title'], v['desc']) for v in TR_LANGS.values() if v['html_lang'] == lang), ((10, 62), (50, 160)))
+        if re.match(r'charts/[^/]+/index\.html$', rel):
+            tl = (tl[0], 80)   # a chart page's title is the chart's own title, in full (at most 80 characters), never cut
         if not title or not (tl[0] <= len(html.unescape(title.group(1))) <= tl[1]): bad.append(f'{rel}: title missing or not {tl[0]}-{tl[1]} characters')
         if not desc or not (dl[0] <= len(html.unescape(desc.group(1))) <= dl[1]): bad.append(f'{rel}: description missing or not {dl[0]}-{dl[1]} characters')
         if h1 != 1: bad.append(f'{rel}: {h1} h1 headings (want 1)')

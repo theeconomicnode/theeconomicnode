@@ -176,6 +176,20 @@ class ChartAuditRules(unittest.TestCase):
         self.assertEqual(sc.key_chart_form(self.svg(one)), [])
         self.assertTrue(any('multiplying' in w for w in sc.key_chart_form(self.svg(bars + '<text x="48" y="99" font-size="13">×2</text>'))))
 
+    def test_picture_form_for_every_shared_chart(self):
+        # picture_form is key_chart_form without the number-in-the-title rule; other shared charts may carry three lines
+        bars = ''.join(f'<rect x="20" y="{100 + 40 * i}" width="{100 + 50 * i}" height="24" fill="#c2571a"/>' for i in range(4))
+        self.assertEqual(sc.picture_form(self.svg(bars, title='Bitcoin fees were higher')), [])
+        lines = lambda n: ''.join(f'<polyline points="0,{i} 9,9" fill="none" stroke="#2f6fb3"/>' for i in range(n))
+        self.assertTrue(sc.picture_form(self.svg(lines(3))))
+        self.assertEqual(sc.picture_form(self.svg(lines(3)), sc.OTHER_LINES_MAX), [])
+        self.assertTrue(any('4 lines' in w for w in sc.picture_form(self.svg(lines(4)), sc.OTHER_LINES_MAX)))
+
+    def test_new_stop_words(self):
+        for w in ('from one fortnight to the next', 'what happened, and two what-ifs'):
+            self.assertTrue(sc.PLOT_WORDS.search(w), w)
+        self.assertFalse(sc.PLOT_WORDS.search('what happened next, if anything'))
+
     def test_new_chart_rules_only_warn_for_a_new_study(self):
         import json, tempfile
         d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'outputs'))
