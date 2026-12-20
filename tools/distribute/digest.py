@@ -4,7 +4,7 @@ digest.py: the weekly email to newsletter subscribers. One email a week that lis
 (studies and methods notes; at most four a week at the current pace), sent only in a week with at least
 one. It replaced the per-study email (founder decision, December 10, 2026).
 
-  python3 tools/distribute/digest.py --state <dir>             send (the weekly Action runs this, Mondays 13:30 UTC)
+  python3 tools/distribute/digest.py --state <dir>             send (the weekly Action runs this, Mondays 16:00 UTC, after the Monday release)
   python3 tools/distribute/digest.py --state <dir> --dry-run   print the email; send nothing
   python3 tools/distribute/digest.py --preview                 print what next week's email would hold if sent now
 
@@ -25,6 +25,14 @@ Nothing is sent unless every one of these holds:
      check: no technical term or process wording (tools/plain_words.py, the same list as the page top) and no sentence
      over MAX_SENTENCE_WORDS words. The release check (check 27) runs the same test on each study's email fields, so a
      study that fails it is caught before release, not on a Monday.
+Layout (founder, December 20, 2026, after the simulated-reader test of the email journey; record in project files
+audits/notes-email-journey-audit-2026-12-20.md): the subject is the lead study's reader question, not a count; with two
+or more studies a short menu of their questions opens the email; studies run in reader-appeal order where
+distribution/digest-order.txt lists them (one slug a line, most appealing first), newest first otherwise, because
+subscribers read fewer than two items; "What this means for you" is the first sentence of the study's for_you field,
+with why_it_matters as the fallback; a chart caption that is only a chart title is dropped; the footer says where the
+data, method and citation are, points newcomers to Start here and the glossary, and repeats the Monday promise
+(EMAIL_PROMISE, one sentence shared with the sign-up box and the welcome email).
 State: <state>/digest/sent.json (items already sent) and <state>/digest/<YYYY-MM-DD>.md (each email as sent), on the
 distribution-log branch.
 """
@@ -34,12 +42,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
-from plain_words import AUDIT_WORDING, PLAIN_TOP_RE  # noqa: E402
+from plain_words import AUDIT_WORDING, EMAIL_TRIP_RE, PLAIN_TOP_RE  # noqa: E402
 
 SITE = q.SITE
 WINDOW_DAYS = 14
 LABEL = {'study': 'Study', 'methods-note': 'Methods note'}
 MAX_SENTENCE_WORDS = 35
+# One sentence, at most this many words, for the two supporting fields (founder, December 20, 2026: every phrase that
+# cost a simulated subscriber most sat in a long why_it_matters or does_not_show). Advisory until release check 27 uses it.
+MAX_SUPPORT_WORDS = 25
+SUPPORT_FIELDS = ('why_it_matters', 'does_not_show')
+MAX_SUBJECT_QUESTION = 70      # a longer reader question gives way to the study's title in the subject line
+ONE_LEAD = 'One new study this week from The Economic Node.'
+FOOTER_START = 'New here? Start with a question'    # reader_text() and the Substack copy cut the email footer here
+ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
+# What a subscriber is promised, in one sentence. The sign-up box and the welcome email say the same thing; once
+# site.json carries it (newsletter.email_promise) every one of them reads it from there.
+EMAIL_PROMISE = (json.load(open(os.path.join(q.ROOT, 'site.json'), encoding='utf-8')).get('newsletter') or {}).get(
+    'email_promise') or 'One short email on Mondays, only in weeks with a new study.'
 # Result labels from study.json finding_type / outcome ("supported (gradient ...)", "Confirmed, narrower than first stated").
 RESULT_LABEL = re.compile(r'\bconfirmed, narrower|\b(?:not )?supported \(|\bnull result\b|\bpredictions held\b', re.I)
 # The study.json fields that go into the email, in order (founder, December 14, 2026). The release check tests the same.
@@ -66,6 +86,109 @@ def study_email_errors(sj):
     for k in EMAIL_FIELDS:
         E += [f'{k}: {e}' for e in plain_errors(sj.get(k))]
     return E
+
+
+def sentences(text):
+    return [x for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"“])', re.sub(r'\s+', ' ', text or '').strip()) if x]
+
+
+def study_email_warnings(sj):
+    """Advisory: the two supporting fields should each be one sentence of at most MAX_SUPPORT_WORDS words, and no
+    email field should carry a phrase from plain_words.EMAIL_TRIP_PHRASES."""
+    W = []
+    for k in SUPPORT_FIELDS:
+        ss = sentences(sj.get(k))
+        if len(ss) > 1:
+            W.append(f'{k}: {len(ss)} sentences; the email works best with one')
+        W += [f'{k}: sentence of {len(x.split())} words (aim for {MAX_SUPPORT_WORDS} or fewer)' for x in ss
+              if len(x.split()) > MAX_SUPPORT_WORDS]
+    # Phrases simulated subscribers could not picture, in any field the email copies (finding_sentence included).
+    for k in EMAIL_FIELDS + ('for_you',):
+        first = (sentences(sj.get(k)) or [''])[0] if k == 'for_you' else (sj.get(k) or '')
+        W += [f'{k}: "{w}" tripped simulated subscribers; say it in everyday words'
+              for w in sorted({m.group(0).lower() for m in EMAIL_TRIP_RE.finditer(first)})]
+    return W
+
+
+def for_you_line(sj):
+    """The first sentence of the study's "What this means for you" text, when it is plain; else None."""
+    ss = sentences(sj.get('for_you'))
+    # A very short first piece is a cut at an abbreviation ("In the U.S."), not a sentence: use the fallback instead.
+    return ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) else None
+
+
+SITE_JSON = os.path.join(q.ROOT, 'site.json')
+REPLY_LINE = ('If a question about money has been nagging you, hit reply. A person reads every reply, '
+              'and a question that Bitcoin can help answer may become a study.')
+SIGN_OFF = ['Thanks for reading,', 'The editor, The Economic Node']
+
+
+def series_text(root=None):
+    """The series line, e.g. "Money question No. {n} ..." from site.json study_series.text (the same string the study
+    pages show; build.py add_series_line). Empty when the founder turns the series line off."""
+    p = os.path.join(root or q.ROOT, 'site.json')
+    sj = json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+    return ((sj.get('study_series') or {}).get('text') or '').strip()
+
+
+def series_number(reg, slug):
+    """A study's place in the order of publication (same rule as build.py series_number: published studies only, by
+    date then slug). None for a methods note or an unknown slug."""
+    studies = [x for x in reg.get('studies', []) if x.get('published') and x.get('date') and (x.get('kind') or 'study') == 'study']
+    mine = next(((x['date'], x['slug']) for x in studies if x['slug'] == slug), None)
+    return None if mine is None else 1 + sum(1 for x in studies if (x['date'], x['slug']) < mine)
+
+
+def got_wrong(sj):
+    """One plain sentence from the study's own corrections record (study.json changelog, type "correction"), or None.
+    Read from the record only, never written for the email: the newest correction whose reason (or text) is plain,
+    one sentence and short enough. Most records are technical, so the line is usually absent."""
+    for c in sorted((c for c in (sj.get('changelog') or []) if c.get('type') == 'correction'), key=lambda c: c.get('date') or '', reverse=True):
+        for f in ('why', 'text'):
+            t = re.sub(r'\s+', ' ', c.get(f) or '').strip()
+            if t and len(t.split()) <= 30 and len(sentences(t)) == 1 and not plain_errors(t):
+                return t
+    return None
+
+
+def next_question(exclude_slugs, root=None):
+    """The next booked release's reader question (the question only, never a result), or None. Same source as the
+    sign-up box in the study pages (tools/chartbook.py releases)."""
+    try:                       # an optional line: a bad booking or import problem must never stop the Monday send
+        import chartbook
+        for r in chartbook.releases(root or q.ROOT):
+            qn = (r.get('question') or '').strip()
+            if r['slug'] not in exclude_slugs and qn and not plain_errors(qn):
+                return qn
+    except Exception as e:     # noqa: BLE001
+        print(f'  note: no next question in the email ({type(e).__name__}: {e})', file=sys.stderr)
+    return None
+
+
+def title_only(caption):
+    """True for a caption that is a chart title, not a sentence: short and without a closing full stop."""
+    c = (caption or '').strip()
+    return bool(c) and len(c.split()) <= 6 and not c.endswith(('.', '?', '!'))
+
+
+def appeal_order(items, root=None):
+    """Reader-appeal order: slugs listed in distribution/digest-order.txt first, in that order; the rest newest first."""
+    p = os.path.join(root or q.ROOT, ORDER_FILE)
+    listed = ([l.strip() for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')] if os.path.isfile(p) else [])
+    rank = {slug: i for i, slug in enumerate(listed)}
+    rest = sorted(items, key=lambda x: (x['date'], x['id']), reverse=True)
+    return sorted(rest, key=lambda x: rank.get(x.get('slug'), len(rank)))
+
+
+def subject_line(items):
+    lead = items[0]
+    qn = (lead.get('question') or '').strip()
+    head = qn if qn and len(qn) <= MAX_SUBJECT_QUESTION and not plain_errors(qn) else lead['title']
+    if len(items) == 1:
+        return head
+    more = len(items) - 1
+    tail = f'{more} more finding' + ('s' if more > 1 else '')
+    return f'{head} Plus {tail}' if head.endswith(('?', '.', '!')) else f'{head}, plus {tail}'
 
 
 def _words(s):
@@ -106,7 +229,10 @@ def publications(root=None):
         kc = sj.get('key_chart') or {}
         out.append({'id': f'{kind}:{s["slug"]}:v{s.get("version") or sj.get("version") or 1}', 'kind': kind, 'title': s['title'],
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
-                    'file': os.path.join('studies', s['slug']), 'question': sj.get('reader_question'),
+                    'file': os.path.join('studies', s['slug']), 'slug': s['slug'], 'question': sj.get('reader_question'),
+                    'for_you': for_you_line(sj),
+                    'series': series_number(reg, s['slug']) if kind == 'study' else None,
+                    'got_wrong': got_wrong(sj) if kind == 'study' else None,
                     'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -121,18 +247,26 @@ def due(pubs, sent, today):
     return [p for p in pubs if p['id'] not in sent and start <= dt.date.fromisoformat(p['date']) <= today]
 
 
-def compose(items, today):
+def compose(items, today, next_q=None, email=False):
     """(subject, Markdown body). Only published fields, in a fixed layout."""
-    if len(items) == 1:
-        subject = f'New from The Economic Node: {items[0]["title"]}'
-    else:
-        subject = f'The Economic Node this week: {len(items)} new publications'
-    lead = "This week's new publication" if len(items) == 1 else "This week's new publications"
+    items = appeal_order(items)
+    subject = subject_line(items)
+    L = [f'*{q.PROMISE}*', ''] if q.PROMISE else []
     # The promise line opens every digest (founder decision, December 10, 2026); voice rules: distribution/VOICE.md.
-    L = ([f'*{q.PROMISE}*', ''] if q.PROMISE else []) + [f'{lead} from The Economic Node. Each item links to the full page.', '']
+    if len(items) == 1:
+        L += [ONE_LEAD, '']
+    else:
+        L += [f'{len(items)} new studies this week from The Economic Node. Each is one question and one answer:', '']
+        L += [f'{i}. {it.get("question") if it.get("question") and not plain_errors(it["question"]) else it["title"]}'
+              for i, it in enumerate(items, 1)] + ['']
     byline = 'By The Economic Node.'
+    stext = series_text()
     for it in items:
-        L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
+        L += ['---', '']
+        # The series line, the same words as the study page (founder approval, December 20, 2026): "Money question No. 7".
+        if stext and it.get('series'):
+            L += [f'*{stext.replace("{n}", str(it["series"]))}*', '']
+        L += [f'## [{it["title"]}]({it["url"]})', '']
         # Plain dateline: "New study" or "Updated study" (a new major version), no version numbers (founder, Dec 14, 2026).
         label = LABEL.get(it['kind'], it['kind'])
         state = f'Updated {label.lower()}' if major(it.get('version')) >= 2 else f'New {label.lower()}'
@@ -154,17 +288,30 @@ def compose(items, today):
             if it.get('chart'):
                 L += [f'![{it["chart"]["alt"]}]({it["chart"]["url"]})', '']
                 cap = it['chart'].get('caption')
-                if plain(cap) and not repeats(cap, finding):
+                if plain(cap) and not repeats(cap, finding) and not title_only(cap):
                     L += [f'*{cap}*', '']
-            if plain(it.get('why')):
+            if it.get('for_you'):
+                L += [f'**What this means for you.** {it["for_you"]}', '']
+            elif plain(it.get('why')):
                 L += [f'**Why it matters.** {it["why"]}', '']
             if plain(it.get('limitation')):
                 L += [f"**What it doesn't show.** {it['limitation']}", '']
+            if email and it.get('got_wrong'):
+                L += [f'**What we got wrong along the way.** {it["got_wrong"]}', '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
-    L += ['---', '', f'Everything we publish is listed in the research register: {SITE}/research/. '
+    if email:
+        # Warmth and return levers (founder approval, December 20, 2026): next Monday's question, a reply path that is
+        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email, never in the Substack copy.
+        L += ['---', '']
+        if next_q:
+            L += [f'**Coming up:** {next_q}', '']
+        L += [REPLY_LINE, ''] + SIGN_OFF + ['']
+    L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
+          'Each study page has its data, its method and a ready-made citation. '
+          f'Everything we publish is listed in the research register: {SITE}/research/. '
           f'Our key charts, one per study, in a monthly chartbook: {SITE}/charts/#chartbook. '
           'Text and charts CC BY 4.0. Research, not financial advice.', '',
-          f'You get this because you subscribed at {SITE}/subscribe/. One email a week, only in weeks with something new.']
+          f'You get this because you subscribed at {SITE}/subscribe/. {EMAIL_PROMISE}']
     return subject, '\n'.join(L) + '\n'
 
 
@@ -183,8 +330,8 @@ def check_text(text):
 def reader_text(body):
     """The email text a reader reads, for the plain-language check: without links, image alt text (screen readers
     describe the chart in its own terms), titles (the published page titles) and the fixed footer."""
-    t = body.split('\n---\n\nEverything we publish')[0]
-    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')))
+    t = body.split(f'\n---\n\n{FOOTER_START}')[0]
+    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')) and not re.match(r'\d+\. ', l))   # menu lines repeat below
     return q.URL_RE.sub(' ', t)
 
 
@@ -208,13 +355,17 @@ def main(argv, approval=None, send=None, today=None):
         if not items:
             print('No publications in the window: no email would be sent.')
             return 0
-        subject, body = compose(items, today)
+        subject, body = compose(items, today, next_q=next_question({i['slug'] for i in items}), email=True)
         print(f'Subject: {subject}\n\n{body}')
         for w in voice_warnings(subject + body):
             print(f'  warn  {w}')
         pe = plain_errors(reader_text(body))
         for e in pe:
             print(f'  FAIL  not plain: {e}')
+        for it in items:
+            p = os.path.join(q.ROOT, it['file'], 'study.json')
+            for w in (study_email_warnings(json.load(open(p, encoding='utf-8'))) if os.path.isfile(p) else []):
+                print(f'  warn  {it["slug"]}: {w}')
         return 0 if not check_text(subject + body) and not pe else 1
     if not a.state:
         ap.error('--state is required (or use --preview)')
@@ -239,7 +390,7 @@ def main(argv, approval=None, send=None, today=None):
     if not items:
         print('No new publications this week: no email sent.')
         return 0 if ok else 1
-    subject, body = compose(items, today)
+    subject, body = compose(items, today, next_q=next_question({i['slug'] for i in items}), email=True)
     errs = check_text(subject + body) + [f'not plain: {e}' for e in plain_errors(reader_text(body))]
     if errs:
         print('Refused, wording rules:\n  ' + '\n  '.join(errs))

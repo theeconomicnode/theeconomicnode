@@ -138,6 +138,9 @@ def main():
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
+            lint = T.lint_pairs(*T.lint_inputs(doc, path, lang)) if st != 'incomplete' else []
+            for n, m in lint[:6]: print(f'     LINT [{n}] {m}')
+            if len(lint) > 6: print(f'     ... and {len(lint) - 6} more LINT warnings (not a failure)')
             if word == 'FAIL': fail = 1
             if word == 'WAIT': soft = 1
     if os.path.isfile(os.path.join(T.TDIR, '_batch.json')):
