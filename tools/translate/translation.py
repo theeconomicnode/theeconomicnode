@@ -577,6 +577,72 @@ def _inline(s):
     code = sorted(re.findall(r'<code>(.*?)</code>', s, re.S))
     return tags, code
 
+# ---------- Dec 20, 2026 translation audit (founder approved the list): rules a program can check ----------
+# Hard errors (they were found in a real translation and no reviewer or digit check could see them):
+#  - a sat defined in words must be a hundred-millionth. The digit check cannot see number words, so a Hindi page said
+#    "one billionth" (सौ-करोड़वाँ) and passed it.
+#  - Hindi writes large numbers with the international words, never लाख/करोड़/अरब/खरब (GLOSSARY.md, Numbers).
+SAT_DEF = {
+    'es': r'cienmillon[eé]sima', 'pt-BR': r'cem milion[eé]simo|centésimo de milionésimo|cem milh|100\s?milh', 'zh-Hans': r'一亿分之一', 'ja': r'一億分の一',
+    'ko': r'일억분의 일', 'tr': r'yüz milyonda bir', 'vi': r'một phần trăm triệu|trăm triệu phần', 'hi': r'सौ मिलियन',
+    'id': r'seperseratus juta|seratus juta', 'de': r'hundertmillionstel',
+}
+HI_BANNED_NUMBER_WORDS = r'लाख|करोड़|करोड|अरब|खरब'
+
+def audit_errors(en, tr, lang):
+    """Errors for one segment from the Dec 20, 2026 translation audit (GLOSSARY.md "Core terms")."""
+    out = []
+    if re.search(r'\bsats?\b[^.]{0,40}hundred-millionth', plain(en), re.I) and not re.search(SAT_DEF[lang], plain(tr), re.I):
+        out.append(f'a hundred-millionth must be written as the glossary says ({SAT_DEF[lang]}): a sat is one hundred-millionth of a bitcoin')
+    if lang == 'hi' and re.search(HI_BANNED_NUMBER_WORDS, plain(tr)):
+        out.append('Hindi never uses लाख/करोड़/अरब/खरब (GLOSSARY.md, Numbers): write digits, or मिलियन/बिलियन')
+    return out
+
+# Warnings only (printed by `translate.py check` as LINT, never a failure: a live translation must not go offline over a
+# word list). Each pattern came from a real finding; see translations/README.md "Audit rules (Dec 20, 2026)".
+LINT = {
+    'es': [(r'\bagrup\w*', 'agrup-: batching is "lote", consolidation "consolidación"'), (r'\btú\b', 'address the reader as usted everywhere, headings included')],
+    'pt-BR': [],
+    'zh-Hans': [(r'归集|换手', 'exchange jargon: use 合并到一起 / 易手'), (r'(?<![=\w<])"(?![>\s])', 'use curly quotes “ ” in Chinese text')],
+    'ja': [(r'支出|消費', 'spent is 使われる / 使用, never 支出 or 消費 (expenditure)'), (r'小口|高齢化', '小口 reads as retail holders and 高齢化 as an ageing population: use 少額 / 古くなる'),
+           (r'盲検', '盲検 is clinical-trial vocabulary'), (r'取引(?!所)', 'transaction is トランザクション, not 取引')],
+    'ko': [(r'[가-힣]+(?:연구은|연구을)', 'particle disagrees with the final sound of the word before it'), (r'\?의', 'a study title was dropped into the sentence with no bracket'),
+           (r'거래(?!소)', 'transaction is 트랜잭션, not 거래'), (r'모으기|물량', 'retail-trading wording: coins are not collected or "volume"')],
+    'tr': [(r"\bcoin(?=[a-zçğıöşü])", "coin takes an apostrophe before a suffix (coin'ler)"), (r'el değiştir', 'el değiştirmek means changes hands (people): use hareket etmek for coins')],
+    'vi': [(r'coin[^.]{0,40}nắm giữ', 'nắm giữ is for people; for coins use chiếm'), (r'tiền thối', 'change is tiền thừa')],
+    'hi': [(r'(?<!बिट)कॉइन(?!बेस)', 'coin is सिक्का (title and body alike)'), (r'जमा करना', 'जमा करना reads as depositing or saving')],
+    'id': [(r'\b(?:hanyalah|benar-benar)\b', 'added intensifier or limiter'), (r'masa kepemilikan', 'holding period is lama dipegang')],
+    'de': [(r'\b(?:eine|einer|keine) Coin\b', 'Coin is masculine: ein Coin, einen Coin'), (r'\bAusgaben?\b', 'spent is ausgeben / das Ausgeben, never the noun Ausgabe(n) (expense)'),
+           (r'(?<![-\w])Chain\b', 'the chain is die Blockchain on every page')],
+}
+# A proof word the English does not use: hedges keep their strength (GLOSSARY.md, Hedges).
+PROOF = {'es': r'demuestr|prueba que|comprobad', 'pt-BR': r'prova que|comprovad|demonstr', 'zh-Hans': r'证明|证实', 'ja': r'証明|立証', 'ko': r'입증|증명',
+         'tr': r'kanıt', 'vi': r'chứng minh', 'hi': r'सिद्ध|प्रमाणित', 'id': r'terbukti|membuktikan|bukti', 'de': r'bewiesen|Beweis|belegt'}
+EN_PROOF = r'prov|proof|demonstrat|confirm|verif|evidence'
+COIN_WORD = {'es': r'moneda', 'pt-BR': r'moeda', 'zh-Hans': r'币', 'ja': r'コイン', 'ko': r'코인', 'tr': r'coin', 'vi': r'coin', 'hi': r'सिक्क', 'id': r'koin', 'de': r'Coin'}
+BITCOIN_WORD = r'bitcoin|ビットコイン|比特币|비트코인|बिटकॉइन'
+GLOSS_FIRST_USE = ('coinbase', 'Lightning')
+
+def lint_pairs(segs, trs, lang):
+    """Warnings for one translation: (segment number, message). Never blocks publication."""
+    out = []
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: continue
+        en, t = plain(s['en']), plain(tr)
+        out += [(i, m) for pat, m in LINT.get(lang, []) if re.search(pat, t)]
+        if re.search(PROOF[lang], t, re.I) and not re.search(EN_PROOF, en, re.I):
+            out.append((i, 'proof wording the English does not have (hedges keep their strength)'))
+        if s['kind'] in ('title', 'description') and re.search(r'\bcoins?\b', en, re.I) and re.search(COIN_WORD[lang], t, re.I) and not re.search(BITCOIN_WORD, t, re.I):
+            out.append((i, 'a title or description that says coin must also say bitcoin (the word can mean currency or a cryptocurrency)'))
+    joined = [(i, plain(tr)) for i, tr in enumerate(trs, 1) if tr is not None]
+    for w in GLOSS_FIRST_USE:
+        for i, t in joined:
+            m = re.search(w, t, re.I)
+            if m:
+                if not re.search(r'[(（\[]', t[m.end():m.end() + 60]): out.append((i, f'gloss {w} at first use on the page, in brackets'))
+                break
+    return out
+
 def check_pairs(segs, trs, lang):
     """Errors that block publication. Each error names the segment number (as in review bundles)."""
     errs = []
@@ -592,6 +658,7 @@ def check_pairs(segs, trs, lang):
             if ce != ct: errs.append(f'[{i}] inline code changed (code is never translated)')
         elif re.search(r'[<>"]', tr):
             errs.append(f'[{i}] {s["kind"]} must be plain text without < > or "')
+        errs += [f'[{i}] {e}' for e in audit_errors(s['en'], tr, lang)]
         peer = sum(len(re.findall(p, plain(tr), re.I)) for p in LANGS[lang]['peer'])
         if peer > len(re.findall(EN_PEER, plain(s['en']), re.I)):
             errs.append(f'[{i}] says "peer review", which the English does not (AI review is never called peer review)')
@@ -600,6 +667,11 @@ def check_pairs(segs, trs, lang):
             if s['kind'] == kind and not lo <= len(html.unescape(tr)) <= hi:
                 errs.append(f'[{i}] {kind} must be {lo} to {hi} characters (now {len(html.unescape(tr))})')
     return errs
+
+def lint_inputs(doc, path, lang):
+    """(segments, matched translations, language) for lint_pairs."""
+    segs = extract(doc); trs, _ = match(segs, load(tfile(path, lang)) or {'segments': []})
+    return segs, trs, lang
 
 def status(path, doc, lang):
     """(state, details). state: missing | incomplete | failing | unreviewed | blocked | ready."""
