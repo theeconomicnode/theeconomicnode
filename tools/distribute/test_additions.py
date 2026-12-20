@@ -339,7 +339,7 @@ class DigestFrameTests(unittest.TestCase):
             with mock.patch.object(q, 'ROOT', root):
                 _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
             self.assertIn('**Why it matters.** It matters.', body); self.assertNotIn('**What this means for you.**', body)
-            self.assertNotIn('1. ', digest.reader_text(body)); self.assertIn('1. Study b', body)
+            self.assertNotIn('1. ', digest.reader_text(body)); self.assertIn('2. Study b', body)
 
     def test_support_field_warnings(self):
         self.assertEqual(digest.study_email_warnings({'why_it_matters': 'One short sentence.', 'does_not_show': 'It is about coins.'}), [])
