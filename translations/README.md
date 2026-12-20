@@ -95,3 +95,5 @@ From the ten-language audit (six simulated native readers per language, plus a b
 7. **What the check does.** `translate.py check` now fails a segment that defines a sat as anything but a hundred-millionth, and a Hindi segment with लाख/करोड़/अरब/खरब (number words the digit check cannot see). It prints `LINT` warnings, which never block a page, for the word lists above, proof words, and missing first-use glosses.
 8. **Standing simulation** (`tools/translation_sim/README.md`): run the native-reader test and the blind back-translation when a language's glossary rows change and before a language's first study release. It is an audit, not a gate.
 
+
+`translations/lint-extra.json` (Dec 20, 2026) holds extra per-language lint patterns from the same audit (own-page names, words never used for coins, typography, particles). They are read by `lint_pairs` next to `LINT` in translation.py and only ever warn; an optional `en_trigger` regex on the English limits a rule to segments where it applies.

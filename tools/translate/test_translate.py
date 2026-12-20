@@ -1,6 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
-import json, os, sys, tempfile, unittest
+import json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -477,6 +477,17 @@ class TestAuditRules(unittest.TestCase):
         self.assertTrue(T.audit_errors('about 5 million', 'लगभग पचास लाख', 'hi'))
         self.assertEqual(T.audit_errors('about 5 million', 'लगभग 5 मिलियन', 'hi'), [])
     def seg(self, en, kind='text'): return [{'en': en, 'kind': kind}]
+    def test_extra_lint_patterns_and_en_trigger(self):
+        """translations/lint-extra.json: per-language patterns, optionally gated by the English segment."""
+        saved = T.TDIR; T.TDIR = os.path.join(T.ROOT, 'translations'); self.addCleanup(setattr, T, 'TDIR', saved)
+        hit = lambda en, tr, lang: [m for _, m in T.lint_pairs(self.seg(en), [tr], lang) if 'lote' in m or 'agrup' in m]
+        self.assertTrue(hit('Batching.', 'Agrupación.', 'es'))
+        self.assertEqual(hit('Grouping by age.', 'Agrupación por edad.', 'es'), [])
+        for lang, rules in (T.load(os.path.join(T.ROOT, 'translations', 'lint-extra.json')) or {}).items():
+            if lang.startswith('_'): continue
+            for r in rules:
+                re.compile(r['re']); self.assertIn(r['level'], ('fail', 'warn'))
+                if r.get('en_trigger'): re.compile(r['en_trigger'], re.S)
     def test_lint_warns_and_never_fails(self):
         self.assertTrue(T.lint_pairs(self.seg('Old coins'), ['Alte Coins ohne Ausgabe'], 'de'))
         self.assertTrue(T.lint_pairs(self.seg('Small coins are spent more often'), ['小口のコインがよく使われる'], 'ja'))

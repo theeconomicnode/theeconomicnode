@@ -634,6 +634,14 @@ def lint_pairs(segs, trs, lang):
             out.append((i, 'proof wording the English does not have (hedges keep their strength)'))
         if s['kind'] in ('title', 'description') and re.search(r'\bcoins?\b', en, re.I) and re.search(COIN_WORD[lang], t, re.I) and not re.search(BITCOIN_WORD, t, re.I):
             out.append((i, 'a title or description that says coin must also say bitcoin (the word can mean currency or a cryptocurrency)'))
+    extra = (load(os.path.join(TDIR, 'lint-extra.json')) or {}).get(lang, [])
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: continue
+        en, t = plain(s['en']), plain(tr)
+        for r in extra:
+            if r.get('en_trigger') and not re.search(r['en_trigger'], en, re.S): continue
+            m = re.search(r['re'], t)
+            if m: out.append((i, f'{r["why"]} (found "{m.group(0)[:30]}")'))
     joined = [(i, plain(tr)) for i, tr in enumerate(trs, 1) if tr is not None]
     for w in GLOSS_FIRST_USE:
         for i, t in joined:
