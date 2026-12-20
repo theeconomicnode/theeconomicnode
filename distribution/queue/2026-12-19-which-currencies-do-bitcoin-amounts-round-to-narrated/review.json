@@ -1,59 +1,60 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "93aa3305822c38ed06327df4e53731940811175afd0b74141fcbcd121aaac27e",
+ "post_sha256": "550d1cd5dd963a374a57df2b8f160a299c18db677fbd3dec0606a5735a3d8b68",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
+ "source_sha256": "fee92c7915dfcee0111e2f7673e352ce45f1fa80ebd02926e8536d4b57572398",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0278,
+ "reviewed_with": 1,
+ "cost_usd": 0.049,
  "usage": {
-  "prompt_tokens": 27037,
-  "completion_tokens": 5711,
-  "total_tokens": 32748,
+  "prompt_tokens": 25721,
+  "completion_tokens": 4652,
+  "total_tokens": 30373,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 0,
+   "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4469,
+   "reasoning_tokens": 4027,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No critical factual error was found in the supplied description. The chart accessibility text and the currency-comparison qualifications need attention.",
+ "verdict": "Revise before publication. The description broadens a comparison of excess rounding into a claim about all round amounts across the full period and all sizes.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "youtube video alt",
-   "problem": "“The study's key chart” does not say what the chart shows or give its period.",
-   "fix": "Add: “Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09%.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1, interpretation",
+   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” describes all round amounts, without the study’s comparison against chance or a size limit. It also covers 2020–22, when the euro estimate cannot be interpreted.",
+   "fix": "Replace it with: “Extra share of amounts on round figures, beyond chance, under $10,000, 2023 to November 2026: the dollar’s figure is about 13 times the euro’s.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "youtube part 1",
-   "problem": "“We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.",
-   "fix": "Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”"
+   "rule": 5,
+   "where": "YouTube part 1, chart description",
+   "problem": "The chart description calls the figures the “extra share of amounts on round figures” without saying, in that standalone description, that the comparison is against chance. It also gives the yuan’s 0.15% without explaining that it cannot be distinguished from chance.",
+   "fix": "Use the study’s caption: “Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro’s; the yuan’s is within the range of made-up exchange rates and the yen and pound show none.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 10,
-   "where": "youtube part 1",
-   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.",
-   "fix": "Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”"
+   "where": "YouTube part 1, euro finding",
+   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but the study reports that a stricter measure put the recent euro within chance on the exploratory sample and was not rerun on the untouched data. This sensitivity merits human review.",
+   "fix": "Consider adding: “A stricter version of the measure then put the recent euro within what chance would produce. The stricter version was not rerun there.”"
   }
  ],
  "could_not_verify": [
-  "The video itself was not supplied, so its narration, subtitles, chapter timing and displayed chart—including the chart's source line, units and caption—cannot be checked."
+  "The supplied source does not verify the recording’s spoken wording, voice model, duration, chapter timings or subtitles.",
+  "The supplied text does not establish whether the chart as shown in the video retains its source line, units, date range and caption."
  ],
  "responses": {}
 }
