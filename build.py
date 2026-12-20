@@ -417,7 +417,8 @@ def territories_html():
     for q in topic_questions():
         studies = [s for s in REG['studies'] if s.get('published') and topic_of(s['slug']) == q]
         themes = [t for t in topic_themes(q) if any(theme_of(s['slug']) == t for s in studies)] or topic_themes(q)
-        sub = ' · '.join(themes)
+        # reader simulation (December 20, 2026): a plain line where site.json has one, else the theme names
+        sub = (S['research_themes'].get('blurb') or {}).get(q) or ' · '.join(themes)
         if studies:
             out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p>'
                        f'<p class="go">See the research <span aria-hidden="true">→</span></p></a>')
@@ -884,7 +885,7 @@ def latest_publication():
     latest_check enforces it). Before any study is published: the status box."""
     e = html.escape
     items = [(s['date'], kind_of(s), f'/research/{s["slug"]}/', s['title'],
-              study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
+              s.get('plain') or study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
              for s in REG['studies'] if s.get('published') and s.get('date')]
     if not items:
         return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
@@ -921,13 +922,16 @@ def register_item(s):
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
     # One form for every entry (website audit, founder decision Dec 13, 2026): the register's one-sentence summary,
     # the same finding sentence the study page leads with; the key chart's caption stays with the chart.
-    caption = s.get('summary') or kc.get('caption') or ''
+    # Reader simulation (December 20, 2026): the listing shows the study's plain line (studies.json "plain": the finding
+    # with no unit, code or statistical term, never wider than the finding sentence) where there is one; the finding
+    # sentence itself leads the study page.
+    caption = s.get('plain') or s.get('summary') or kc.get('caption') or ''
     # One label (founder, Dec 13, 2026: the outcome class and version/date stay in study.json, the catalog, facts and llms
     # files and the study's own page). Since Dec 19, 2026 (UX audit, one reader-facing topic vocabulary) that label is the
     # study's public theme from explorer-themes.json, under its big question; the Charter territory and the internal
     # mechanism tags stay in the records and the study's layer 2, not in this listing.
     sj = study_json(s['slug']); q = topic_of(s['slug'])
-    meta = e(theme_of(s['slug']) or territory_name(s.get('territory')))
+    meta = e((topic_label(q) if q else '') or theme_of(s['slug']) or territory_name(s.get('territory')))
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = f'<p class="rmeta">Related: {rels}</p>' if rels else ''
     # data-territory keeps older /research/?topic=<territory> links (shared before Dec 19, 2026) working
@@ -1996,9 +2000,9 @@ def register_body():
     # Newest publication first (site UI/UX audit, founder decision Dec 13, 2026); ordered by publication date, never by
     # study number.
     pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
-    out = ['<h1>Research register</h1>',
-           '<p class="lede">Every study we have published, newest first, each with its finding in one sentence. '
-           'Results that found nothing, or less than we expected, are listed too.</p>',
+    out = ['<h1>Research</h1>',
+           '<p class="lede">Each study asks one plain question about money and answers it from Bitcoin\'s public record. '
+           'Pick whichever interests you; none needs the others. Newest first, and results that found nothing, or less than we expected, are listed too.</p>',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
@@ -2232,7 +2236,7 @@ def chart_pages():
                 + chartbook_box() +
                 f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
                 + ''.join(sections) + CHART_FILTER_JS)
-        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
+        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economy charts, free to use | {S["name"]}',
                        'description': 'Charts from our Bitcoin economics studies by topic, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
                       CHART_CSS + body))
     return pages
@@ -2316,7 +2320,7 @@ def chartbook_pages():
     eds = CHARTBOOK.editions(ROOT, REG)
     desc = 'The key chart from every Bitcoin economics study we have published, on one page and in a PDF: one dated edition a month.'
     return [({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
-              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economy chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
              chartbook_body(ed, eds, False)) for ed in eds]
 
 def chartbook_box():
@@ -2409,7 +2413,7 @@ def releases_page():
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
-             'seo_title': f'Bitcoin economics research program | {S["name"]}',
+             'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
              'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
@@ -3022,7 +3026,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = compact_top(new, s['slug'])
+                new = layer_contents(compact_top(new, s['slug']))
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3078,7 +3082,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3093,6 +3097,46 @@ def glossary_terms(doc, slug, most=8):
         if x.get('study') == slug: mine.append(x)
         elif any(n and re.search(r'(?<![\w-])' + re.escape(n) + r's?(?![\w-])', text) for n in names): used.append(x)
     return (mine + used)[:most]
+
+def layer_contents(doc):
+    """A short list of sections at the top of each deeper layer, and a link back to the article at its end (reading
+    audit, founder decision Dec 20, 2026: layer 2 is a closed block of 3,000 to 5,500 words in 10 to 14 sections with
+    no list of them). Built from the layer's own h3 headings; a heading with no id gets one from its words. English
+    page only, like the Contents line."""
+    if 'class="layer-toc"' in doc: return doc
+    for lid in ('evidence', 'materials'):
+        m = re.search(r'<details class="layer" id="%s">.*?</summary>' % lid, doc, re.S)
+        if not m: continue
+        depth, end = 1, -1                          # the layer's own closing tag, past any details inside it
+        for t in re.finditer(r'<details\b|</details>', doc[m.end():]):
+            depth += 1 if t.group(0) != '</details>' else -1
+            if depth == 0: end = m.end() + t.end(); break
+        if end < 0: continue
+        body, seen, items = doc[m.end():end], set(re.findall(r'\bid="([^"]+)"', doc)), []
+        def head(h):
+            attrs, text = h.group(1), h.group(2)
+            plain = html.unescape(re.sub(r'<span>.*?</span>|<[^>]+>', '', text)).strip()
+            i = re.search(r'\bid="([^"]+)"', attrs)
+            if i: hid = i.group(1)
+            else:
+                hid = base = lid[0] + '-' + re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')[:48]
+                n = 2
+                while hid in seen: hid, n = f'{base}-{n}', n + 1
+                seen.add(hid); attrs += f' id="{hid}"'
+            items.append((hid, plain))
+            return f'<h3{attrs}>{text}</h3>'
+        body = re.sub(r'<h3([^>]*)>(.*?)</h3>', head, body, flags=re.S)
+        if len(items) < 3: continue
+        toc = ('<!--en-only--><nav class="layer-toc" aria-label="Sections of this layer" data-audio="skip"><b>In this layer</b><ol>'
+               + ''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in items) + '</ol></nav><!--/en-only-->')
+        back = '<!--en-only--><p class="layer-back" data-audio="skip"><a href="#article">Back to the article</a></p><!--/en-only-->'
+        k = body.find('</h2>')                      # after the layer's own (visually hidden) heading
+        k = k + 5 if k >= 0 else 0
+        j = body.rfind('</details>')                # the layer's closing tag
+        if j < 0: continue
+        body = body[:k] + toc + body[k:j] + back + body[j:]
+        doc = doc[:m.end()] + body + doc[end:]
+    return doc
 
 def compact_top(doc, slug=None):
     """One slim line between "In 30 seconds" and the article (founder, Dec 14, 2026: the three-parts menu, the section
@@ -3113,7 +3157,11 @@ def compact_top(doc, slug=None):
            + (lambda g: ('<p class="deeper gloss">Words used here, in our <a href="/glossary/">glossary</a>: '
                          + ' · '.join(f'<a href="/glossary/#{html.escape(x["id"])}">{html.escape(x["term"])}</a>' for x in g) + '</p>') if g else '')(
                glossary_terms(doc, slug) if slug else [])
-           + '</details><span class="acts">' + ' · '.join(acts) + '</span></div>' + TOPBAR_CSS + '<!--/en-only-->\n')
+           + '</details><span class="acts">' + ' · '.join(acts) + '</span>'
+           # Reading audit, founder decision Dec 20, 2026: the two deeper layers were only reachable through the closed
+           # "Contents" or the end of the page, so a specialist could not tell they exist. One quiet line names them.
+           + ('<p class="spec">For specialists: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in deeper) + '</p>' if deeper else '')
+           + '</div>' + TOPBAR_CSS + '<!--/en-only-->\n')
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
 
@@ -3181,7 +3229,7 @@ def build():
         if meta.get('kind') == 'methods-note':
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
-    pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
+    pages.append(({'title': 'Research', 'seo_title': f'Studies of money, seen through Bitcoin | {S["name"]}',
                    'description': "Browse empirical studies of Bitcoin's monetary structure, economic behavior, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
@@ -3246,9 +3294,9 @@ def build():
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
                               EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', ''))))
-    pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
+    pages.append(({'title': 'Glossary of Bitcoin and money terms', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
-                   'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
+                   'seo_title': f'Glossary of Bitcoin and money terms | {S["name"]}',
                    'description': 'What our Bitcoin measures and key words mean, in plain language, exactly how we count them, their limits and how to cite each one.'},
                   GLOSSARY.body(S, ROOT, REG['studies'])))
     if MEASURES['measures']:
