@@ -415,6 +415,54 @@
    "limitations": "Header timestamps can differ from true time by up to about two hours; network-wide average.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "round-currency-net-masked",
+   "name": "Round in a currency, net of chance (mask-aware)",
+   "unit": "percentage points of eligible outputs",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-19",
+     "definition": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day's closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+     "sha256": "2763bdda189f7a4504387945fd3df283862422b6da241864b2225f574f10b6f7",
+     "formula": "Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+     "denominator": "All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+     "spec_sha256": "9a7f08963f66b0f5e0273c1d43ec55c96e017ade5f02e0f9afc2dd2a92a4fec8"
+    }
+   ],
+   "introduced_by": "which-currencies-do-bitcoin-amounts-round-to",
+   "coverage": "Blocks 610,000 to 979,414 (2020-01-01 to 2026-11-30), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "limitations": "Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency's window, which the expected count corrects for.",
+   "sensitivities": [
+    "Weekdays only and published-rate days only leave the dollar results unchanged.",
+    "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound)."
+   ],
+   "alternatives": [
+    "round-usd-net (dollars only, unmasked; Does anyone price in bitcoin?)"
+   ]
+  },
+  {
+   "id": "round-amount-size-bin-usd",
+   "name": "Size bin of a round amount (dollars)",
+   "unit": "bin",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-19",
+     "definition": "The dollar value of the round amount at the day's close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output's own dollar value.",
+     "sha256": "06a7a9ca8810392082eb60b410d037c67b7a599602c8837fbac80f3c37ab8f26",
+     "formula": "round amount × close_usd, binned <3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+     "spec_sha256": "8764caef31da299cffd9ef22b73b219d319707f5323fe3875a813b522cc41732"
+    }
+   ],
+   "introduced_by": "which-currencies-do-bitcoin-amounts-round-to",
+   "coverage": "As round-currency-net-masked.",
+   "limitations": "Numerators use the round amount's dollar value, denominators each output's own; the two differ by up to 1%.",
+   "sensitivities": [],
+   "alternatives": [
+    "size-class-output-usd"
+   ]
   }
  ]
 }

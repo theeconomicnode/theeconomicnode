@@ -81,3 +81,23 @@ class Routing(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CandidatePrompt(unittest.TestCase):
+    """A branch that adds a file to a reviewer's prompt is evaluated and hashed with it (Dec 19, 2026)."""
+    def test_reads_the_candidates_prompt_list(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as d:
+            for rel in ['tools/review_models.py', 'tools/distribute/brief-posts.md', 'distribution/VOICE.md',
+                        'distribution/WRITING-STANDARD.md']:
+                os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+                shutil.copy(os.path.join(root, rel), os.path.join(d, rel))
+            self.assertEqual(E.prompt_sha('posts', d), RM.prompt_sha('posts', root))
+            f = os.path.join(d, 'tools/review_models.py')
+            import re
+            for files, want in ((["'tools/distribute/brief-posts.md'", "'distribution/VOICE.md'"], False),
+                                (["'tools/distribute/brief-posts.md'", "'distribution/VOICE.md'", "'distribution/WRITING-STANDARD.md'"], True)):
+                src = re.sub(r"'posts': \[[^\]]*\]", "'posts': [" + ', '.join(files) + "]", open(f).read(), count=1)
+                open(f, 'w').write(src)
+                self.assertEqual('HOUSE WRITING STANDARD' in E.system_prompt('posts', d), want)
+                self.assertEqual(E.prompt_sha('posts', d) == RM.prompt_sha('posts', root), want == ('distribution/WRITING-STANDARD.md' in RM.PROMPTS['posts']))

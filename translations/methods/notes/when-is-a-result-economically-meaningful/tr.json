@@ -1,0 +1,216 @@
+{
+ "lang": "tr",
+ "source": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When is a finding big enough to matter?",
+   "tr": "Bir bulgu ne zaman önemli olacak kadar büyüktür?"
+  },
+  {
+   "kind": "description",
+   "en": "Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.",
+   "tr": "İstatistiksel olarak gerçek sonuç neden yetmez: çalışmalarımız, verileri görmeden önce en küçük önemli etkiyi ve testin neyi saptayabileceğini nasıl belirler?"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> <span class=\"muted\">14 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When is a finding big enough to matter?",
+   "tr": "Bir bulgu ne zaman önemli olacak kadar büyüktür?"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "Yüz milyonlarca işlemle, iki grup arasındaki hemen her fark \"istatistiksel olarak anlamlı\" çıkar. Bu, verilerin hiçbir fark olmadığı fikriyle bağdaştırılmasının zor olduğunu söyler. Farkın, Bitcoin'in nasıl anlaşılması gerektiğini değiştirecek kadar büyük olup olmadığını söylemez. Bu yüzden bir test çalıştırılmadan önce protokollerimizin her biri artık iki sayı daha belirliyor: önemli olacak en küçük etki ve testin saptayabileceği en küçük etki."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Yayın türü"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Yöntem notu: yöntemsel bir açıklamadır, ampirik bir bulgu değildir.</b> Nasıl çalıştığımızı açıklar. Hiçbir sonuç bildirmez, bir sonuç türü taşımaz ve çalışma olarak sayılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "Real is not the same as important",
+   "tr": "Gerçek olmak, önemli olmakla aynı şey değildir"
+  },
+  {
+   "kind": "text",
+   "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
+   "tr": "İstatistiksel bir test, gözlenen örüntünün, testin varsayımları altında belirli bir sıfır hipoteziyle bağdaştırılmasının zor olup olmadığını sorar. Yüz milyonlarca işlemle, çok küçük farklar bile istatistiksel olarak saptanabilir. Verilerimiz sıklıkla hiç örneklem değildir. Bir çalışma zincirdeki her coin'i saydığında, verinin çekildiği daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
+  },
+  {
+   "kind": "text",
+   "en": "That shifts the real question from \"is it there?\" to \"is it big enough to matter?\" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href=\"/methods/\">how our methods work</a>).",
+   "tr": "Bu, asıl soruyu \"var mı?\" sorusundan \"önemli olacak kadar büyük mü?\" sorusuna kaydırır. Bir sonucun istatistiksel olarak gerçek olmasından fazlası gerekir. Anlayışımızı kayda değer ölçüde geliştirmeli ya da neyi anlamadığımızı kayda değer ölçüde ortaya koymalıdır (<a href=\"/methods/\">yöntemlerimiz nasıl işliyor</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Two numbers fixed in advance",
+   "tr": "Önceden belirlenen iki sayı"
+  },
+  {
+   "kind": "text",
+   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
+   "tr": "11 Aralık 2026'dan itibaren her dondurulmuş protokol, doğrulama verisi incelenmeden önce şunları belirtir:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
+   "tr": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Bu büyüklüğün altında kalan bir etki, istatistiksel kanıtı ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Veriden değil, sorudan seçilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.",
+   "tr": "<b>Testin saptama kapasitesi.</b> Bu tasarımın, test ettiği her sonuç için neyi ortaya çıkarabileceği. Saptama, tasarıma ve sonuca bağlıdır; bu yüzden çalışmalar arasında karşılaştırılabilen tek bir eşik olarak değil, her test için ayrı ayrı, o teste uygun biçimde (bir aralık, bir sınır ya da önceden görülmüş etkilerin büyüklüğü) belirtilir. Bir test anlamlı etkiyi saptayamıyorsa, bir şey bulunamaması onun var olmadığının kanıtı olarak okunamaz."
+  },
+  {
+   "kind": "text",
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
+   "tr": "Bunları önceden belirlemek, testleri önceden belirlemekle aynı nedenle önemlidir (<a href=\"/methods/notes/why-we-timestamp-protocols/\">testlerimize neden zaman damgası vuruyoruz</a>): yanıt görünür hale geldiğinde, tesadüfen bulduğumuz etkinin tam da önemli olan büyüklükte olduğuna karar vermek fazla kolaydır. Bu tarihten önce dondurulan protokoller, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Fiyatları bitcoin cinsinden belirleyen var mı?] çalışmasınınki de dahil, bu iki sayıyı belirtmiyordu."
+  },
+  {
+   "kind": "text",
+   "en": "A worked example: coin size and turnover",
+   "tr": "Uygulamalı bir örnek: coin büyüklüğü ve devir hızı"
+  },
+  {
+   "kind": "text",
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bunun üç dönem arasında (2014–19, 2020–22 ve 2023–25) değişip değişmediğini soruyor. Dönem testi, anlamlı etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, bir okurun coin'lerin harcanma davranışını büyüklüğe göre nasıl tanımlaması gerektiğini değiştirmezdi."
+  },
+  {
+   "kind": "text",
+   "en": "Two of its results show the bar at work:",
+   "tr": "Sonuçlarından ikisi, eşiğin nasıl işlediğini gösteriyor:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so \"the gap has narrowed\" is a meaningful result, not just a detectable one.",
+   "tr": "<b>Eşiğin açıkça üstünde.</b> Modelden elde edilen, en büyük ile en küçük coin gruplarının devir hızı oranı 2014–19'da yaklaşık 54, 2020–22'de 38 ve 2023–25'te 6,5 idi. Test, oranı en yüksek olan dönemin oranının, en düşük olan dönemin oranının en az 2 katı olup olmadığını, aralığın alt ucuna bakarak sordu. Fark 8,3 kat çıktı, aralığı 5,9 ile 11,3 arasındaydı. Alt ucu bile 2'nin çok üzerinde; dolayısıyla \"aradaki fark daraldı\" yalnızca saptanabilir değil, ekonomik açıdan da anlamlı bir sonuçtur."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
+   "tr": "<b>Eşiğin hemen altında.</b> İkinci bir test, en büyük coin'leri (oluşturulduklarında 10.000 BTC veya daha fazla olanları) çıkarmanın 2020–22'de 100+ BTC'lik coin'lerin devir hızını en az yarı yarıya düşürüp düşürmeyeceğini sordu. Devir hızını en fazla %47,2 düşürdü. Bu büyük bir etki ve çizgiye yakın, ancak çizgi %50 idi; bu yüzden test \"desteklenmedi\" olarak bildirilir. Kıl payı kaçırılan sonuç, sonradan asla yukarı yuvarlanmaz."
+  },
+  {
+   "kind": "text",
+   "en": "Detection: when \"nothing found\" means \"could not tell\"",
+   "tr": "Saptama: \"hiçbir şey bulunamadı\" ne zaman \"belirlenemedi\" demektir"
+  },
+  {
+   "kind": "text",
+   "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
+   "tr": "İkinci sayı, farklı bir hataya karşı korur: test bir şeyi görmeyecek kadar zayıf olduğu için onun var olmadığını söylemek. Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "Detection works differently for different designs, and the protocol says which applies:",
+   "tr": "Saptama farklı tasarımlarda farklı biçimde işler ve protokol hangisinin geçerli olduğunu söyler:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>Evren sayımları.</b> Bu çalışma her coin'i sayar. Aralıkları, ayların yeniden örneklenmesinden gelir ve bir rakamın belirli aylara ne kadar bağlı olduğunu anlatır; örneklemeden kaynaklanan belirsizliği değil. Protokolü, keşifte görülen etkilerin (coin büyüklük grupları arasındaki devir hızı oranlarının yaklaşık 8 ile 100'ün üzerinde değişmesi) 2 katlık eşiği çok aştığını, dolayısıyla testin beklenen etkiyi göstermemesinin de bilgi verici olacağını belirtir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>Sınırlar.</b> Bazı nicelikler yalnızca belirli sınırlar içinde bilinir. Bu çalışmada en büyük coin'lerin stoku kesin olarak bilinmiyor, yalnızca sınırları biliniyor; bu yüzden testi bu sınırlarla karara bağlandı ve \"sınırlarla çözülemedi\" protokole önceden olası bir sonuç olarak yazıldı. Sınırlar arasına düşen bir sonuç, zorla bir hükme bağlanmaz; çözülememiş olarak bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "No automatic cut-off",
+   "tr": "Otomatik bir kesme noktası yok"
+  },
+  {
+   "kind": "text",
+   "en": "These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. \"Not informative enough to publish\" is also a legitimate outcome.",
+   "tr": "Bu sayılar okumaya yol gösterir; bir çalışmayı kendi başlarına yayımlamaz ya da reddetmez. Nihai kararda bir insan editör üç soruyu ayrı ayrı değerlendirir: sonuç istatistiksel olarak güvenilir mi, ekonomik olarak önemli olacak kadar büyük mü ve bilinenleri değiştiriyor mu? Birini geçmek hiçbir zaman diğerlerini geçmek anlamına gelmez. Özenli, iyi ölçülmüş ama önemli olamayacak kadar küçük bir sonuç, küçük olarak tanımlandığı sürece yine de yayımlanmaya değer olabilir. \"Yayımlanacak kadar bilgi verici değil\" de meşru bir sonuçtur."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Bu notun kapsamadığı şeyler"
+  },
+  {
+   "kind": "text",
+   "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
+   "tr": "Bir etkinin büyüklüğünün nasıl değerlendirildiğini açıklar. Her çalışmanın kendi eşiğini nasıl seçtiğini açıklamaz; her protokol kendi gerekçesini kendi terimleriyle verir ve çalışmanın materyalleriyle birlikte okunabilir. Eşikler, önceden yapılan değerlendirmelerle belirlenir, evrensel sabitler değildir ve bir okur makul biçimde başka bir eşiği tercih edebilir. Veri ve kod yayımlandığı için herkes kendi eşiğini uygulayabilir."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Bu not hakkında"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tür"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Yöntem notu</span> Yöntemsel açıklama, ampirik bir bulgu değil"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Yayım tarihi"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Yayımcı"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisans"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Metin <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; nottaki kod MIT. <a href=\"/licence/\">Ayrıntılar</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Dizin"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Atıf için"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When is a finding big enough to matter?. Methods note. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/",
+   "tr": "The Economic Node (2026). When is a finding big enough to matter? [Bir bulgu ne zaman önemli olacak kadar büyüktür?]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
+  }
+ ]
+}
