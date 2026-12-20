@@ -1,99 +1,101 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "642d3068e64f48f40013c3179f9826cdb99f8f0e96f2a8ac3e7b3f4c4a8d735a",
- "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "translation_sha256": "dff97b307d32d5a3de510dd4dab7e67ab6a8da23b20c61566c900859fb809156",
+ "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39772,
- "tokens_in": 9943,
- "tokens_out": 4378,
- "cost_usd": 0.0318,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 56735,
+ "tokens_in": 13726,
+ "tokens_out": 4524,
+ "cost_usd": 0.0363,
  "usage": {
-  "prompt_tokens": 9943,
-  "completion_tokens": 4378,
-  "total_tokens": 14321,
+  "prompt_tokens": 13726,
+  "completion_tokens": 4524,
+  "total_tokens": 18250,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3449,
+   "reasoning_tokens": 3488,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits a limitation in the page description, leaves another limitation incomplete, and risks misrepresenting what the studies measured.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the limits of what the studies can show, clarify what two findings measure, and correct several labels and questions that are unclear in German.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "«lesen Sie, was unsere Studien fanden» omits “and what they can't show,” dropping the description's explicit limitation.",
-   "fix": "Neu in der Bitcoin-Ökonomie? Beginnen Sie mit einer einfachen Frage, etwa ob Bitcoin ausgegeben oder gespart wird, und lesen Sie, was unsere Studien ergeben haben und was sie nicht zeigen können."
+   "problem": "“was unsere Studien fanden und was nicht” reads as what the studies found and did not find. The English instead distinguishes what they found from what they cannot show.",
+   "fix": "Neu hier? Beginnen Sie mit einer einfachen Frage über Geld, etwa ob Bitcoin ausgegeben oder gespart wird, und erfahren Sie, was unsere Studien ergeben haben und was sie nicht zeigen können."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "«sie zu umgehen» suggests bypassing the rules, whereas “bending them” asks about stretching the rules to gain an advantage.",
-   "fix": "Halten sich Miner an die Regeln, wenn es sich lohnen würde, sie zu ihren Gunsten zurechtzubiegen?"
+   "segment": 8,
+   "problem": "“Was die Chain zeigt” uses unexplained English jargon for the public Bitcoin record. A reader new to Bitcoin may not know what the topic label refers to.",
+   "fix": "Replace only the visible label “Was die Chain zeigt” with “Was das öffentliche Register von Bitcoin zeigt”."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "«in geringerem Umfang ausgegeben» suggests a lower total volume. The comparison concerns how often existing bitcoin is spent overall, as segment 25 makes clear.",
-   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Halten die Regeln” can sound like a question about whether the rules remain valid, rather than whether they are followed when breaking them pays.",
+   "fix": "Werden die Regeln auch dann eingehalten, wenn es sich lohnt, sie zu brechen?"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 36,
-   "problem": "«Die Rundung» suggests that a rounding operation was performed. The passage is about whether the recorded amounts are round, not whether someone rounded them.",
-   "fix": "Ob die Beträge rund sind, zeigt, in welcher Form sie auf der Blockchain erfasst sind, nicht aber, was jemand dachte oder was etwas kostete."
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“in geringerem Umfang ausgegeben” suggests a smaller volume of bitcoin spent. The comparison is about how often existing bitcoin is spent overall.",
+   "fix": "Kleine Bitcoin-Coins werden häufiger ausgegeben als früher Coins desselben Alters, während Bitcoin insgesamt seltener ausgegeben wird. Inwieweit das allein auf ältere Coins zurückgeht, ist ungeklärt."
   },
   {
    "id": "F5",
    "severity": "major",
    "segment": 38,
-   "problem": "«in den wichtigsten runden Einheiten von Bitcoin» can be read as referring to different units of account, such as BTC and sats, rather than to round amount levels. The same comparison is clearer in segments 9 and 32.",
-   "fix": "Kleine Beträge, die im Netzwerk von Bitcoin erfasst werden, entsprechen inzwischen häufiger runden Dollarbeträgen als den wichtigsten runden Betragsstufen in Bitcoin. Das liegt vor allem daran, dass runde Bitcoin-Beträge deutlich seltener geworden sind."
+   "problem": "“Auf welche Währungen runden Bitcoin-Beträge?” makes it sound as though the amounts are being rounded to a currency. The question is which currencies yield round numbers when the amounts are expressed in them.",
+   "fix": "Replace the bracketed translation only with “[In welchen Währungen ergeben Bitcoin-Beträge runde Zahlen?]”."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 49,
-   "problem": "«in geringerem Umfang ausgegeben» suggests a lower total volume rather than less frequent spending of existing bitcoin overall. This repeats the change in segment 24.",
-   "fix": "während Bitcoin insgesamt seltener ausgegeben wird"
+   "segment": 39,
+   "problem": "“2,7 von 100 … sind über den Zufall hinaus in US-Dollar rund” does not clearly identify 2.7 per 100 as the excess over the number expected by chance, rather than a share of individual amounts identified as non-random.",
+   "fix": "Bei Bitcoin-Beträgen unter 10.000 US-Dollar gibt es je 100 Beträge etwa 2,7 runde US-Dollar-Beträge mehr, als durch Zufall zu erwarten wären. Dieser Überschuss entfällt überwiegend auf Beträge unter 3.000 US-Dollar; Euro, Yuan, Yen und Pfund hinterlassen kaum oder keine Spur."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 54,
-   "problem": "«ihren Spielraum auszunutzen» makes “bending the rules” sound like ordinary use of discretion the rules explicitly allow.",
-   "fix": "Wenn es sich nach diesen Regeln auszahlt, sie zu ihren Gunsten zurechtzubiegen, tun Miner das dann?"
+   "segment": 52,
+   "problem": "“Halten die Regeln” can sound like a question about whether the rules remain valid, rather than whether they are followed when breaking them pays.",
+   "fix": "Werden die Regeln auch dann eingehalten, wenn es sich lohnt, sie zu brechen?"
   },
   {
    "id": "F8",
-   "severity": "major",
+   "severity": "critical",
    "segment": 56,
-   "problem": "«Die Blöcke wurden nicht nennenswert langsamer» leaves it unclear what slowed and can suggest slower processing or propagation of individual blocks. The observation is about the time between blocks.",
-   "fix": "Die Blöcke folgten nicht in nennenswert größeren Abständen aufeinander"
+   "problem": "“Die Blöcke wurden nicht nennenswert langsamer” describes the blocks themselves as not getting slower, rather than saying that the intervals between blocks did not meaningfully lengthen.",
+   "fix": "Die Abstände zwischen den Blöcken wurden nicht nennenswert größer, und die aufgezeichneten Zeitangaben wurden kaum verschoben."
   },
   {
    "id": "F9",
    "severity": "critical",
    "segment": 58,
-   "problem": "«ein einzelner Miner oder Pool allein» identifies a lone actor but does not preserve the qualification “isolated manipulation.” The sentence beginning «Ebenso wenig kann sie Effekte» also lacks «ausschließen», leaving the limitation about effects below the pre-set thresholds incomplete.",
-   "fix": "<b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der von uns vorab festgelegten Schwellen ausschließen."
+   "problem": "“ein einzelner Miner oder Pool allein manipuliert hat” preserves the single actor but not the qualification that the manipulation may have been isolated. The second sentence also leaves “ausschließen” implicit, obscuring the separate limitation about effects below the preset thresholds.",
+   "fix": "<b>Was sie nicht zeigt:</b> Sie kann weder vereinzelte Manipulationen durch einen einzelnen Miner oder Pool noch Effekte unterhalb der vorab festgelegten Schwellen ausschließen."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the German tooltip strings in segments 9–11 replace the English title attributes shown in segment 8 when the page is rendered."
+ ],
  "responses": {}
 }

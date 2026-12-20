@@ -1,44 +1,62 @@
 # Translation review: /vi/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `79aefc79d97ad0da4b32c44ea4d179cb7e2a9c79c9684a8683a80b81f618752c`; 10451 tokens in, 5962 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `973b258f9928526edb3d1f03506507071acb8c656201defdd4879f46fbb7520f`; 14244 tokens in, 7680 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the limits of what the studies can show and make clear what was compared or measured in several findings.
+Only after the fixes below. The translation needs to distinguish amounts that are round from amounts that were deliberately rounded, state that the 2.7-per-100 figure is the excess above chance, and preserve the limits and historical scope of the findings.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Các nghiên cứu tìm thấy gì, không cho thấy gì” drops “our” and changes what the studies cannot show into what they do not show. The English states a limit on what can be learned from the studies.  
-  Proposed fix: Bạn mới tìm hiểu kinh tế học Bitcoin? Hãy bắt đầu với một câu hỏi đơn giản, chẳng hạn bitcoin được chi tiêu hay cất giữ, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì.
-- **F2** (critical, segment 6): “Bản ghi đó không cho biết điều gì” loses the distinction between information the public record does not provide and information it cannot provide. It can also be read as saying the record tells us nothing at all.  
-  Proposed fix: và chúng tôi nói rõ những điều mà bản ghi đó không thể cho chúng tôi biết.
-- **F3** (major, segment 9): “Các đơn vị tròn chính của bitcoin” makes the units themselves sound round. The English refers to the main bitcoin units against which the amounts are checked for roundness.  
-  Proposed fix: Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều.
-- **F4** (major, segment 19): “Mỗi nghiên cứu tự đứng vững” can be read as a claim about the strength of each study’s evidence. Here, “stands on its own” means that the reader need not treat the preceding studies as steps in an argument.  
-  Proposed fix: Có thể đọc từng nghiên cứu độc lập với các nghiên cứu khác.
-- **F5** (major, segment 22): “Có kích cỡ nào” can refer to physical or data size. Here, coin size is the amount of bitcoin the coin contains.  
-  Proposed fix: Chúng tôi không thấy được con người, chỉ thấy các đồng coin: chúng di chuyển thường xuyên đến đâu và mỗi coin chứa bao nhiêu bitcoin.
-- **F6** (critical, segment 24): “So với các đồng cùng tuổi trước đây” attaches “previously” to the coins rather than clearly locating their spending frequency in the past. This obscures the comparison at the same coin age. “Bitcoin được chi tiêu ít hơn” can also be read as a lower total amount spent rather than a lower overall frequency.  
-  Proposed fix: Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn so với mức ghi nhận trước đây ở các coin có cùng tuổi đời. Trong khi đó, xét chung, bitcoin được chi tiêu ít thường xuyên hơn, và vẫn chưa rõ riêng việc các coin có tuổi đời cao hơn giải thích được bao nhiêu phần của mức giảm này.
-- **F7** (major, segment 32): “Các đơn vị tròn chính của bitcoin” makes the units themselves sound round, obscuring the basis for deciding whether an amount is round in bitcoin.  
-  Proposed fix: Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều.
-- **F8** (critical, segment 36): “Việc làm tròn” suggests that someone rounded the amounts. The English refers to an observed property of the recorded amounts and expressly says it tells us nothing about what anyone was thinking.  
-  Proposed fix: Số tiền có tròn hay không chỉ cho thấy số tiền đó được ghi thế nào trên chuỗi khối, chứ không cho biết ai đã nghĩ gì hay thứ gì có giá bao nhiêu.
-- **F9** (major, segment 38): “Các đơn vị tròn chính của bitcoin” makes the units themselves sound round, obscuring the basis for deciding whether an amount is round in bitcoin.  
-  Proposed fix: Trong số các khoản tiền nhỏ được ghi trên mạng Bitcoin, số tiền tròn theo đô la hiện phổ biến hơn số tiền tròn theo các đơn vị chính dùng để xác định số tròn bằng bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều.
-- **F10** (critical, segment 39): “Đo mức độ thường xuyên các số tiền tròn theo đô la và tròn theo bitcoin” can be read as measuring how often amounts are round in both currencies at once. The English names two separate frequencies.  
-  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu đo tần suất xuất hiện của số tiền tròn theo đô la và tần suất xuất hiện của số tiền tròn theo bitcoin.
-- **F11** (major, segment 43): “Người dùng nhỏ có cuối cùng phải trả nhiều hơn phần của mình không?” leaves “their share” sounding like an assigned portion. In context, the question is whether small users bear more than a fair share of fees.  
-  Proposed fix: Rốt cuộc, người dùng quy mô nhỏ có phải chịu phần phí lớn hơn mức công bằng đối với họ không?
-- **F12** (critical, segment 49): “So với các đồng cùng tuổi trước đây” does not clearly say that the comparison is with past spending frequency at the same coin age. “Bitcoin được chi tiêu ít hơn” can also be read as a lower total amount spent rather than a lower overall frequency.  
-  Proposed fix: Các coin chứa ít bitcoin được chi tiêu thường xuyên hơn so với mức ghi nhận trước đây ở các coin có cùng tuổi đời. Trong khi đó, xét chung, bitcoin được chi tiêu ít thường xuyên hơn, và vẫn chưa rõ riêng việc các coin có tuổi đời cao hơn giải thích được bao nhiêu phần của mức giảm này.
-- **F13** (major, segment 54): “Đòi hỏi … phải cư xử đúng mực” turns the English expectation that miners behave into a categorical requirement. The distinction matters because the next question is whether miners bend the rules when doing so pays.  
-  Proposed fix: Các quy tắc của Bitcoin đặt ra một kỳ vọng: những thợ đào ẩn danh, vốn cạnh tranh với nhau, sẽ hành xử đúng mực. Khi việc lách quy tắc đem lại lợi ích, liệu họ có làm vậy không?
-- **F14** (major, segment 55): “Đợt đặt lại độ khó” points to one specific reset event, while the title refers to Bitcoin’s recurring difficulty-reset mechanism.  
-  Proposed fix: Replace “Đợt đặt lại độ khó của Bitcoin” in the bracketed translation with “Cơ chế đặt lại độ khó đào của Bitcoin”.
-- **F15** (major, segment 71): “Kèm thông báo về mọi đính chính” can make correction notices sound like attachments to the weekly email and therefore subject to the new-publication condition. The English promises a notice of any correction in addition to that email schedule.  
-  Proposed fix: Mỗi tuần một email, chỉ trong những tuần có ấn phẩm mới. Ngoài ra, chúng tôi gửi thông báo mỗi khi có đính chính.
+- **F1** (major, segment 2): The standalone description tangles the findings and their limits in “xem nghiên cứu của chúng tôi tìm thấy và không thể cho thấy gì,” instead of giving each its own clear question.  
+  Proposed fix: Bạn mới ghé trang? Hãy bắt đầu với một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu hay để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì.
+- **F2** (critical, segment 6): “Chúng tôi nói rõ sổ ghi đó không cho chúng tôi biết điều gì” can read as saying that the public record tells the researchers nothing. The English says the researchers identify what the record cannot tell them.  
+  Proposed fix: và chúng tôi nói rõ những điều mà hồ sơ công khai đó không thể cho chúng tôi biết.
+- **F3** (major, segment 8): The filter label “Chuỗi cho thấy gì” leaves “Chuỗi” unidentified. A newcomer can read it as a sequence of studies rather than Bitcoin’s blockchain.  
+  Proposed fix: Chuỗi khối Bitcoin cho thấy gì
+- **F4** (major, segment 11): “Các quy tắc có được giữ” can ask whether the rules are kept in place, rather than whether they are still followed when breaking them pays.  
+  Proposed fix: Các quy tắc có còn được tuân thủ khi vi phạm lại có lợi không?
+- **F5** (major, segment 16): “Số tiền bitcoin được đặt theo đơn vị tiền tệ nào?” does not clearly distinguish the currency in which the amount is recorded from the currency used to set it.  
+  Proposed fix: <a href="#dollars">Các khoản ghi bằng bitcoin được ấn định theo đồng tiền nào?</a>
+- **F6** (major, segment 17): “Mỗi nghiên cứu tự đứng vững” can sound like an endorsement of the strength of each study. In context, the English says that the studies do not depend on one another as steps in a proof.  
+  Proposed fix: Mỗi nghiên cứu có thể được xem xét riêng, không cần dựa vào các nghiên cứu khác trong lộ trình.
+- **F7** (major, segment 20): “Các đồng coin … có kích cỡ nào” can suggest different cryptocurrencies or the physical size of coins. The English is about how much bitcoin each observed coin contains.  
+  Proposed fix: Chúng tôi không quan sát được con người, mà chỉ quan sát được các khoản bitcoin được ghi nhận riêng trên mạng: chúng được chuyển đi thường xuyên đến đâu và mỗi khoản chứa bao nhiêu bitcoin.
+- **F8** (major, segment 30): “Các đơn vị tròn chính của bitcoin” makes it sound as though the units themselves are round. The standalone finding needs to convey that the amounts are compared with the principal round-number benchmarks in bitcoin.  
+  Proposed fix: Trong các số tiền nhỏ ghi trên mạng Bitcoin, số tiền tròn khi tính bằng đô la hiện gặp nhiều hơn số tiền rơi vào các mốc tròn chính khi tính bằng bitcoin. Lý do chủ yếu là số tiền tròn theo bitcoin đã hiếm hơn nhiều.
+- **F9** (major, segment 33): “Số tiền bitcoin được đặt theo đơn vị tiền tệ nào?” does not clearly distinguish the currency in which the amount is recorded from the currency used to set it.  
+  Proposed fix: Các khoản ghi bằng bitcoin được ấn định theo đồng tiền nào?
+- **F10** (critical, segment 34): “Không phải bằng chứng” can deny any evidentiary value, whereas “not proof” says the clue is not enough to establish what anyone was thinking or what anything cost.  
+  Proposed fix: Số tiền tròn là manh mối về đồng tiền dùng để ấn định số tiền đó, nhưng không đủ để khẳng định người ta đã nghĩ gì hay bất cứ thứ gì có giá bao nhiêu.
+- **F11** (major, segment 36): “Đo mức độ thường xuyên các số tiền tròn theo đô la và tròn theo bitcoin” does not clearly express two separate frequencies and can be read as measuring amounts that are round in both currencies at once.  
+  Proposed fix: Nghiên cứu đo tần suất số tiền có giá trị tròn khi tính bằng đô la và tần suất số tiền có giá trị tròn khi tính bằng bitcoin.
+- **F12** (critical, segment 38): “Được làm tròn” describes a rounding operation. The title asks in which currencies the recorded amounts have round values, not whether someone or something rounded them.  
+  Proposed fix: [Số tiền ghi trên mạng Bitcoin có giá trị tròn khi tính theo những đồng tiền nào?]
+- **F13** (critical, segment 39): “2,7 trên mỗi 100 … là số tròn theo đô la Mỹ vượt quá mức ngẫu nhiên” can be read as the total share of round-dollar amounts, with “vượt quá mức ngẫu nhiên” as a qualifier. The figure counts only the excess over what chance would predict, and most of that excess is below $3,000.  
+  Proposed fix: Trong các khoản dưới 10.000 USD ghi trên mạng Bitcoin, cứ 100 khoản thì có thêm khoảng 2,7 khoản tròn theo đô la Mỹ so với mức dự kiến do ngẫu nhiên. Phần vượt này chủ yếu nằm ở các khoản dưới 3.000 USD; dấu vết tương tự ở euro, nhân dân tệ, yên và bảng Anh rất ít hoặc không có.
+- **F14** (critical, segment 41): “Không phải bằng chứng” can turn “not proof” into a denial that the pattern is evidence at all. The tangle “hay người hay phần mềm” also obscures the unresolved question of who or what selected the dollar.  
+  Proposed fix: Số tiền tròn theo đô la là manh mối về đồng tiền dùng để ấn định số tiền đó, nhưng không đủ để khẳng định đó là đồng tiền nào. Những số tiền này không cho thấy người gửi sống ở đâu, họ nhẩm tính bằng đồng tiền nào, hay liệu đô la là do con người hay phần mềm chọn.
+- **F15** (major, segment 44): “Người dùng nhỏ có cuối cùng phải trả nhiều hơn phần của mình không?” obscures the question of whether small users end up bearing more than a fair share of fees. “Phần của mình” can sound like an assigned amount rather than a fair share.  
+  Proposed fix: Liệu cuối cùng người dùng nhỏ lẻ có phải gánh phần phí lớn hơn mức công bằng không?
+- **F16** (critical, segment 45): “Khi các khối bitcoin xuất hiện chậm hơn, phí cao hơn” can stand alone as a general rule. “Came” and “were” frame it as a historical association.  
+  Proposed fix: [Phí đã ở mức cao hơn vào những lúc các khối Bitcoin xuất hiện chậm hơn]
+- **F17** (major, segment 48): The untranslated “pool đào” and “một pool đào” leave a general reader without a clear referent for a key limitation: deliberately unused block space might not be visible in the totals if only one mining group did it.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể cho thấy rằng các nhóm đào không bao giờ cố ý để trống một phần chỗ trong khối. Nếu chỉ một nhóm đào làm vậy, điều đó không nhất thiết thể hiện trong các số liệu tổng hợp này.
+- **F18** (major, segment 50): “Các coin nhỏ” can mean minor cryptocurrencies when this line is read on its own. The study is about coins containing small amounts of bitcoin.  
+  Proposed fix: Nghiên cứu cho thấy các khoản chứa ít bitcoin được chi tiêu thường xuyên đến đâu.
+- **F19** (major, segment 52): “Các quy tắc có được giữ” can ask whether the rules are kept in place, rather than whether they are still followed when breaking them pays.  
+  Proposed fix: Các quy tắc có còn được tuân thủ khi vi phạm lại có lợi không?
+- **F20** (major, segment 54): “Phải cư xử đúng mực” suggests proper manners or moral conduct. In context, “behave” refers to following Bitcoin’s rules.  
+  Proposed fix: Các quy tắc của Bitcoin đòi hỏi những thợ đào ẩn danh đang cạnh tranh với nhau phải làm đúng quy định.
+- **F21** (major, segment 55): “Đợt đặt lại độ khó” sounds like one particular reset. The English title refers to the recurring mechanism and the incentive it creates.  
+  Proposed fix: [Cơ chế đặt lại độ khó đào Bitcoin khiến việc lách quy tắc trở nên hấp dẫn với thợ đào. Không có dấu hiệu họ đã làm vậy]
+- **F22** (critical, segment 56): “Không chậm đi đáng kể” can be read as a statement about statistical significance. “Did not meaningfully slow” is about whether the slowdown was large enough to matter in practice.  
+  Proposed fix: nhịp xuất hiện của các khối không chậm đi đến mức có ý nghĩa thực tế
+- **F23** (major, segment 58): “Một pool đơn lẻ” leaves it unclear to a general reader that the limitation covers one mining group as well as one individual miner.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể loại trừ khả năng một thợ đào hoặc một nhóm đào tự mình thao túng, hay khả năng có tác động dưới các ngưỡng chúng tôi đặt ra từ trước.
+- **F24** (critical, segment 59): “Khi các khối bitcoin xuất hiện chậm hơn, phí cao hơn” can stand alone as a general rule. “Came” and “were” frame it as a historical association.  
+  Proposed fix: [Phí đã ở mức cao hơn vào những lúc các khối Bitcoin xuất hiện chậm hơn]
 
 ## Could not verify
 
-- The supplied segments do not identify which units count as “bitcoin’s main round units” in segments 9, 32 and 38.
+Nothing listed.

@@ -1,108 +1,122 @@
 {
  "page": "/reading-paths/",
  "lang": "zh-Hans",
- "translation_sha256": "7ca4eb304461fa1d94cadbc9d1300e29262042189491ae97c62da66b3b47d3c5",
- "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "translation_sha256": "01bec47726a97b1a521e77bd6e8a8c4dfe4e8b080cadeb2313f3b7db8f47d4ab",
+ "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38711,
- "tokens_in": 10068,
- "tokens_out": 4982,
- "cost_usd": 0.035,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 55899,
+ "tokens_in": 13852,
+ "tokens_out": 6227,
+ "cost_usd": 0.045,
  "usage": {
-  "prompt_tokens": 10068,
-  "completion_tokens": 4982,
-  "total_tokens": 15050,
+  "prompt_tokens": 13852,
+  "completion_tokens": 6227,
+  "total_tokens": 20079,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3734,
+   "reasoning_tokens": 4608,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes how readers may understand the studies’ independence, what some measurements mean, and what the evidence can rule out.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish an excess over chance from amounts individually identified as non-random, preserve the limits of what round amounts can show, and keep the fee findings tied to the periods studied.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 19,
-   "problem": "“每项研究都可以单独阅读” says each study can be read separately. The English says each study stands on its own, so a later study does not depend on an earlier one as a proven step.",
-   "fix": "<b>如何阅读一条路径。</b>编号只表示建议的阅读顺序，并不代表一系列环环相扣、已经证实的步骤。每项研究都独立成立。"
+   "segment": 17,
+   "problem": "“一条已被证明的推理链” introduces a chain of reasoning, while “都可以单独阅读” makes independence sound like a reading convenience. The English says that the order is not a sequence of established steps and that each study stands on its own.",
+   "fix": "<b>如何按路径阅读：</b>编号只是建议的阅读顺序，并不代表一连串已经证实的步骤。每项研究都独立于其他研究。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 22,
-   "problem": "“面额有多大” suggests that the coins have face values or denominations. The English refers simply to the amount each coin contains.",
-   "fix": "我们看不到人，只能看到币：这些币移动得有多频繁，每个币所含的比特币金额有多大。"
+   "segment": 20,
+   "problem": "“面额” suggests a fixed denomination. The study observes how much bitcoin each coin contains.",
+   "fix": "我们看不到人，只能看到一份份比特币：它们移动得有多频繁，以及每份包含多少比特币。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 36,
-   "problem": "“像 50 美元这样的整数” makes being a whole number the defining feature. Not every whole number is round, and the next example, 0.001 BTC, shows that a round amount need not be a whole number.",
-   "fix": "像 50 美元这样数值整齐的金额，换成比特币就显得别扭；0.001 BTC 换成美元也显得别扭。"
+   "segment": 26,
+   "problem": "“其中有多少只是因为币龄增加” leaves it unclear which finding is being explained and can sound as though the study attributes the change to individual coins aging. The unresolved question is how much of the overall decline reflects the coins as a group being older.",
+   "fix": "如今，比特币小额币被花费的频率高于过去同币龄的币，而比特币整体被花费的频率下降了。至于整体频率的下降有多少仅仅是因为现有的币整体上更老了，目前仍无定论。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 43,
-   "problem": "“小额用户” suggests users who transact in small amounts. The English does not define small users by transaction amount, and the heading uses the broader “使用规模较小的用户”.",
-   "fix": "使用规模较小的用户最终是否承担了超过其合理份额的手续费？"
+   "segment": 30,
+   "problem": "“以比特币的主要整额单位计为整额” is hard to parse on its own and makes the comparison sound like a test of whether amounts are whole numbers in a separate unit. The comparison is with the main round values on the bitcoin side.",
+   "fix": "如今，比特币网络记录的小额金额更常在换算成美元后恰好是整额，而不是落在比特币主要的整额档位上，主要是因为按比特币计的整额已少见得多。"
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 45,
-   "problem": "“手续费率涨幅最大” is more specific than “moved most”: it states an increase and, next to the 36% figure, can be read as a comparison of percentage increases. The English clause does not specify that comparison.",
-   "fix": "2016 年至 2024 年间，区块出得慢 10% 时，典型手续费率约高 36%，而最便宜的交易的手续费率变化最大。"
+   "segment": 34,
+   "problem": "“自己计价的货币” turns the currency people count in into the currency they price in. “整数” substitutes a mathematical category for roundness, which can also apply to 0.001 BTC. “只是线索，说明” can read as saying the unit has been established rather than merely suggested.",
+   "fix": "人们用自己习惯的货币算账时，往往会选整额。像 50 美元这样的整额，用比特币表示就显得别扭；0.001 BTC 用美元表示也一样。整额只能提示某个金额可能是用哪种单位定下的，既不能证明任何人在想什么，也不能证明任何东西实际要花多少钱。"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 47,
-   "problem": "“故意让部分区块空间空着” narrows “hold back space” to deliberately leaving space empty. The English states the limitation without specifying how pools withhold space.",
-   "fix": "<b>它没有说明的：</b>它无法证明矿池从不故意限制所提供的区块空间；即使单个矿池这样做，也不一定能从这些汇总数据中看出来。"
+   "severity": "major",
+   "segment": 38,
+   "problem": "“取整到哪些货币” suggests an operation that rounds the amounts. The title asks in which currencies the amounts already come out round when converted.",
+   "fix": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">2026年12月19日</span>\n<a class=\"pt\" href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Which currencies do Bitcoin amounts round to?</a>［比特币金额换算成哪些货币时恰好是整额？］"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 56,
-   "problem": "“矿工联手” makes the finding about deliberate coordination. In this sentence, “miners together” describes what miners did collectively, without itself asserting coordination.",
-   "fix": "在所考察的 2009 年以来的 235 个两周周期中，我们没有发现矿工的行为合在一起使下一周期的挖矿变得更容易的迹象：区块生成没有实质性放缓，记录的时间也几乎没有被推移。"
+   "segment": 39,
+   "problem": "“约有 2.7 笔在排除偶然因素后仍是以美元计的整额” implies that specific amounts were identified after ruling out chance. The 2.7 per 100 is the excess over the count expected by chance, not a set of individually classified amounts.",
+   "fix": "每 100 个低于 10,000 美元的比特币金额中，换算成美元后恰好是整额的数量比随机情况下预期的多约 2.7 个。这一超出预期的现象主要集中在 3,000 美元以下；按欧元、人民币、日元或英镑计算时，则几乎看不到或完全看不到这种现象。"
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 60,
-   "problem": "“手续费率涨幅最大” is more specific than “moved most”: it states an increase and, next to the 36% figure, can be read as a comparison of percentage increases. The English clause does not specify that comparison.",
-   "fix": "2016 年至 2024 年间，区块出得慢 10% 时，典型手续费率约高 36%，而最便宜的交易的手续费率变化最大。"
+   "segment": 41,
+   "problem": "“只是线索，说明某个金额是以哪种单位设定的” can be read as saying that the amounts reveal the unit, despite the following disclaimer. The English says they only provide a clue.",
+   "fix": "以美元计的整额只能提示某个金额可能是用哪种单位定下的，不能证明这一点。"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 61,
-   "problem": "“区块出得越慢时，手续费率越高” implies that fee rates rise with every further slowdown. The English reports higher fee rates when blocks came more slowly, without claiming that the relationship is monotonic.",
-   "fix": "<b>为什么列入此路径：</b>它从用户的角度考察出块时间：区块出得较慢时，手续费率较高。"
+   "severity": "major",
+   "segment": 44,
+   "problem": "“小额用户” narrows “small users” to users associated with small amounts, whereas the question leaves their scale of use broad. “超过其份额” can also sound like a fixed quota rather than more than their fair share.",
+   "fix": "使用规模较小的用户最终承担的手续费，会不会超出他们应分担的份额？"
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 62,
-   "problem": "“故意让部分区块空间空着” narrows “hold back space” to deliberately leaving space empty. The English states the limitation without specifying how pools withhold space.",
-   "fix": "<b>它没有说明的：</b>它无法证明矿池从不故意限制所提供的区块空间；即使单个矿池这样做，也不一定能从这些汇总数据中看出来。"
+   "segment": 45,
+   "problem": "Read on its own, “比特币区块出得更慢时，手续费更高” reads as a general rule. The English title reports a past association.",
+   "fix": "［研究期间，比特币区块生成较慢时，手续费较高］"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "The repeated title “比特币区块出得更慢时，手续费更高” again leaves a past association sounding like a general rule when read on its own.",
+   "fix": "［研究期间，比特币区块生成较慢时，手续费较高］"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“区块出得越慢时，手续费率越高” adds a graded relationship: the slower the blocks, the higher the fee rate. The English says only that fee rates were higher when blocks came more slowly.",
+   "fix": "<b>为什么列入此路径：</b>它从用户的角度考察区块生成的节奏：研究期间，区块生成较慢时，手续费率较高。"
   }
  ],
  "could_not_verify": [
-  "The supplied segments do not define which units count as “bitcoin’s main round units” or whether “moved most” compares absolute or relative fee-rate changes."
+  "Whether the translated tooltip strings in segments 9–11 replace the English title attribute values in segment 8 on the rendered page."
  ],
  "responses": {}
 }

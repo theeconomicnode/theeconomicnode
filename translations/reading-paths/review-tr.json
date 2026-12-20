@@ -1,64 +1,185 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "d5e415ed6e44b3f5d499756586dbea038afd7047a2aed4845351038e1224409e",
- "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "translation_sha256": "7c048fed8c5a447524771f27b425086b23269718699d122db12d36b2e314cca2",
+ "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40076,
- "tokens_in": 10315,
- "tokens_out": 3295,
- "cost_usd": 0.0268,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 57204,
+ "tokens_in": 14109,
+ "tokens_out": 7959,
+ "cost_usd": 0.0539,
  "usage": {
-  "prompt_tokens": 10315,
-  "completion_tokens": 3295,
-  "total_tokens": 13610,
+  "prompt_tokens": 14109,
+  "completion_tokens": 7959,
+  "total_tokens": 22068,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2815,
+   "reasoning_tokens": 5642,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the hypothetical payoff in the opening question, clarify that each study can be assessed independently, and state the scope and perspective of the two study summaries accurately.",
+ "verdict": "Only after the fixes below. The Turkish needs to distinguish rule compliance from rules remaining in force, state the dollar-roundness result as an excess over chance, and make several reading-path labels and study summaries clear to nonspecialist readers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Kuralları esnetmek kazandırdığında” can be read as referring to a payoff that actually occurred. “Would pay” asks whether miners follow the rules in situations where bending them would be profitable, without assuming they did so.",
-   "fix": "Kuralları esnetmenin kazanç sağlayacağı durumlarda madenciler kurallara uyuyor mu?"
+   "segment": 2,
+   "problem": "In the standalone description, “Yeni misiniz?” drops “here,” and “saklanıyor” can suggest storing or hiding bitcoin rather than saving it, the economic contrast intended here.",
+   "fix": "Bu sitede yeni misiniz? Parayla ilgili basit bir soruyla başlayın: Örneğin, bitcoin harcanıyor mu, biriktiriliyor mu? Çalışmalarımızda ne bulduğumuzu ve bu çalışmaların neyi gösteremediğini görün."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 19,
-   "problem": "“Her çalışma kendi başına durur” is a literal rendering that does not clearly convey that each study can be assessed independently of the others in the suggested sequence.",
-   "fix": "Her çalışma diğerlerinden bağımsız olarak değerlendirilebilir."
+   "segment": 7,
+   "problem": "“Bir okuma yolu bulun” can mean finding a way to read, rather than finding a guided sequence of studies.",
+   "fix": "Bir okuma rotası bulun"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 56,
-   "problem": "“235 iki haftalık dönem boyunca” can imply a single continuous span of 235 consecutive periods. The English reports results from 235 two-week periods since 2009 without saying those periods were consecutive.",
-   "fix": "Replace “2009'dan bu yana 235 iki haftalık dönem boyunca,” with “2009'dan bu yana incelenen 235 iki haftalık dönemde”."
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Kurallar geçerli kalıyor mu?” asks whether the rules remain in force. The English asks whether the rules are followed when breaking them pays.",
+   "fix": "Kuralları çiğnemenin kazanç sağladığı durumlarda da kurallara uyuluyor mu?"
   },
   {
    "id": "F4",
    "severity": "major",
+   "segment": 13,
+   "problem": "“Küçük kullanıcılar” can suggest young users rather than users who operate on a small scale. The English does not specify a particular measure of scale.",
+   "fix": "<a href=\"#fees\">Ücretler küçük ölçekli kullanıcılar için adil mi?</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Bir yol nasıl okunur” reads as an instruction to read a route, and “Her çalışma kendi başına durur” does not idiomatically convey that each study can be evaluated independently.",
+   "fix": "<b>Okuma rotası nasıl izlenir?</b> Numaralar bir okuma sırası önerir; birbirini izleyen kanıtlanmış adımları göstermez. Her çalışma kendi başına değerlendirilebilir."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "At first use, “coin'leri” can mean different cryptocurrencies to a Turkish reader, rather than separately trackable pieces of bitcoin. That obscures what the study observes instead of people.",
+   "fix": "Bitcoin esas olarak bir ödeme aracı mı, yoksa değer saklama aracı mı? İnsanları değil, yalnızca kayıtta ayrı ayrı izlenebilen bitcoin parçalarını (coin’leri) görebiliyoruz: ne sıklıkla hareket ettiklerini ve her birinin tutarını. Bu bize ipucu verir, ancak soruyu tam olarak yanıtlamaz."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 21,
+   "problem": "The standalone Turkish title uses “Büyük bitcoin coin’leri,” which does not make clear that the comparison concerns pieces of bitcoin with different amounts, not different cryptocurrencies.",
+   "fix": "[Büyük bitcoin parçaları daha hızlı hareket ediyor, ancak aradaki fark daraldı]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Büyük coin'lerdeki bitcoin” and “küçük coin'lerdeki bitcoin” can be read as referring to different cryptocurrencies. The finding compares pieces of bitcoin by size and measures spending relative to the amount held.",
+   "fix": "Elde tutulan tutar başına bakıldığında, büyük bitcoin parçalarındaki bitcoin küçük parçalardakinden çok daha sık harcanıyor; ancak aradaki fark 2014–19 döneminden bu yana keskin biçimde daraldı."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 25,
+   "problem": "The standalone title’s “Küçük bitcoin coin’leri” can suggest small cryptocurrencies rather than smaller pieces of bitcoin.",
+   "fix": "[Küçük bitcoin parçaları daha sık hareket ediyor; bitcoin ise genel olarak daha seyrek hareket ediyor]"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 26,
+   "problem": "In the finding summary, “Küçük bitcoin coin'leri” and “aynı yaştaki coin'ler” do not clearly identify the two groups as pieces of bitcoin.",
+   "fix": "Küçük bitcoin parçaları, geçmişte aynı yaştaki bitcoin parçalarının harcandığından daha sık harcanıyor; bitcoin ise genel olarak daha seyrek harcanıyor. Bunun ne kadarının yalnızca bitcoin parçalarının daha yaşlı olmasından kaynaklandığı henüz belli değil."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Coin'lerin yalnızca yaşlanıp yaşlanmadığını sorar” sounds as though the study asks whether the coins aged at all. It asks whether the change in spending frequency can be explained simply by the coins being older.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığını inceler ve bu sıklıktaki değişimin yalnızca eldeki bitcoin parçalarının daha yaşlı olmasından kaynaklanıp kaynaklanmadığını sorar."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Bitcoin'in ana yuvarlak birimleri” reads as if the units themselves were rounded. The comparison is between amounts that are round in dollars and amounts that are round under the main Bitcoin units used to judge roundness.",
+   "fix": "Bitcoin ağında kaydedilen küçük tutarlar artık dolar cinsinden, bitcoin tutarlarının yuvarlak olup olmadığını değerlendirmede kullanılan başlıca birimlere göre olduğundan daha sık yuvarlak çıkıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek görülmesi."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Saydıkları para biriminde” suggests physically counting money rather than using a currency to reckon amounts.",
+   "fix": "İnsanlar, hesaplarını yaptıkları para biriminde yuvarlak tutarlar seçme eğilimindedir."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Hangi para birimlerine yuvarlanıyor?” suggests that someone or something rounds the amounts to a currency. The title asks in which currencies the recorded amounts come out round.",
+   "fix": "[Bitcoin tutarları hangi para birimleri cinsinden yuvarlak çıkıyor?]"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Her 100 Bitcoin tutarının yaklaşık 2,7'si … yuvarlaktır” can be read as the total share of round amounts. The 2.7 per 100 is the excess above the number expected by chance, and that excess is concentrated below $3,000.",
+   "fix": "10.000 ABD dolarının altındaki Bitcoin tutarları arasında, her 100 tutarda ABD doları cinsinden yuvarlak olanların sayısı tesadüfen beklenenden yaklaşık 2,7 daha fazladır. Bu fazlalık çoğunlukla 3.000 ABD dolarının altındaki tutarlarda görülür. Euro, yuan, yen ve sterlin ya çok az iz bırakıyor ya da hiç bırakmıyor."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Küçük kullanıcılar” can be read as referring to young users rather than users who operate on a small scale.",
+   "fix": "Ücretler küçük ölçekli kullanıcılar için adil mi?"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Küçük kullanıcılar” can suggest young users, and “payından” does not clearly attach the share to those users.",
+   "fix": "Küçük ölçekli kullanıcılar sonuçta paylarına düşenden fazlasını mı ödüyor?"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 49,
+   "problem": "The repeated standalone title uses “Küçük bitcoin coin’leri,” which can suggest small cryptocurrencies rather than smaller pieces of bitcoin.",
+   "fix": "[Küçük bitcoin parçaları daha sık hareket ediyor; bitcoin ise genel olarak daha seyrek hareket ediyor]"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Kurallar geçerli kalıyor mu?” changes the section question from whether miners follow the rules to whether the rules remain in force.",
+   "fix": "Kuralları çiğnemenin kazanç sağladığı durumlarda da kurallara uyuluyor mu?"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Kullanıcı tarafından bakar” is an unnatural use of “tarafından,” which normally marks who performs an action. The study looks at block timing from the user's perspective; it is not performed by the user.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Blokların geliş zamanlarını kullanıcı açısından inceler: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
    "segment": 61,
-   "problem": "“Kullanıcı tarafından” can be read as saying the user performs the analysis. “From the user's side” identifies the perspective the study takes.",
-   "fix": "<b>Bu yolda yer almasının nedeni:</b> Blokların ne zaman geldiğine kullanıcı açısından bakar: bloklar daha yavaş geldiğinde ücret oranları daha yüksekti."
+   "problem": "The linked question repeats “küçük kullanıcılar,” which can suggest young users instead of users who operate on a small scale.",
+   "fix": "Bulgusu ve sınırlılıkları <a href=\"#fees\">Ücretler küçük ölçekli kullanıcılar için adil mi?</a> bölümünde özetlenmiştir."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the separately translated tooltip strings in segments 9–11 replace the English title attributes shown in segment 8 on the rendered Turkish page."
+ ],
  "responses": {}
 }

@@ -1,33 +1,37 @@
 # Translation review: /id/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `4a4a6e58d4d59334a35fc39acf8e9e2378b4c5be51b1af550f187a94df88c47f`; 10051 tokens in, 3649 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `992e36af110706344441e1422a38cbaaba873aa7ab92eece617a4260ec6c3d61`; 13850 tokens in, 5334 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the distinction between exploiting and breaking rules, state the rounding comparison and study limitations more precisely, and avoid making the fee-rate finding more specific than the English.
+Only after the fixes below. The Indonesian text needs to distinguish rule compliance from whether rules remain in force, describe round amounts without implying an act of rounding, and make clear that the US-dollar result counts amounts above what chance would predict.
 
 ## Findings
 
-- **F1** (major, segment 2): “Temuan studi kami dan batasannya” replaces the specific promise to explain what the studies cannot show with a general reference to limitations. “Batasannya” can also refer to the findings rather than the studies.  
-  Proposed fix: Baru mengenal ekonomi Bitcoin? Mulai dari pertanyaan sederhana, misalnya apakah bitcoin dibelanjakan atau disimpan, lalu lihat apa yang ditemukan studi kami dan apa yang tidak dapat ditunjukkan oleh studi tersebut.
-- **F2** (major, segment 5): “Melanggarnya” means breaking the rules. “Bending them” asks whether miners would exploit how the rules work, not necessarily violate them.  
+- **F1** (major, segment 2): In the standalone description, “Baru?” leaves out what the reader is new to, and “temuan studi kami dan batasnya” does not clearly say what the studies cannot show.  
+  Proposed fix: Baru di sini? Mulailah dengan pertanyaan sederhana tentang uang, misalnya apakah bitcoin dibelanjakan atau disimpan, lalu lihat temuan studi kami dan apa yang tidak dapat ditunjukkan oleh studi tersebut.
+- **F2** (major, segment 5): “Melanggarnya” changes bending the rules to outright breaking them. The English asks whether miners follow the rules when gaming them would pay.  
   Proposed fix: Apakah penambang mengikuti aturan ketika menyiasatinya akan menguntungkan?
-- **F3** (major, segment 25): “Apakah pola itu semata-mata mencerminkan usia koin yang lebih tua” recasts the question as whether coin age fully explains the pattern. The English asks whether the coins simply got older over time.  
-  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini melihat seberapa sering bitcoin yang ada dibelanjakan secara keseluruhan dan menanyakan apakah koin-koin itu sekadar bertambah tua.
-- **F4** (major, segment 36): “Pembulatan” can read as an operation performed on the recorded amounts. The English is referring to the observed pattern of which amounts are round.  
-  Proposed fix: Pola angka bulat menunjukkan bagaimana jumlah ditulis di blockchain, bukan apa yang dipikirkan orang atau berapa harga sesuatu.
-- **F5** (major, segment 38): “Satuan bulat utama bitcoin” makes the units themselves sound round or whole. The comparison is with amounts that are round when expressed in Bitcoin’s main units for assessing roundness, as made clearer in segments 9 and 32.  
-  Proposed fix: Jumlah kecil yang tercatat di jaringan Bitcoin kini lebih sering berupa angka bulat jika dinyatakan dalam dolar daripada jika dinyatakan dalam satuan utama yang menjadi patokan untuk angka bulat dalam bitcoin, terutama karena jumlah yang bulat dalam bitcoin kini jauh lebih jarang.
-- **F6** (major, segment 39): “Dan seberapa sering dalam bitcoin” leaves out the second mention of roundness and can be read as asking how often amounts are expressed in bitcoin at all.  
-  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini mengukur seberapa sering jumlah berupa angka bulat dalam dolar dan seberapa sering jumlah berupa angka bulat dalam bitcoin.
-- **F7** (major, segment 43): “Membayar lebih dari bagiannya” leaves unclear what share is meant. The question is whether small users bear more of the fees than they fairly should.  
-  Proposed fix: Apakah pengguna kecil pada akhirnya menanggung biaya melebihi porsi yang sewajarnya mereka tanggung?
-- **F8** (critical, segment 45): “Kenaikan tarif biaya terbesar” says the cheapest transactions saw the largest increase. “Moved most” states that they saw the largest change without specifying the direction in this clause.  
-  Proposed fix: Dari 2016 hingga 2024, ketika blok datang 10% lebih lambat, tarif biaya tipikal sekitar 36% lebih tinggi, dan tarif biaya untuk transaksi termurah mengalami perubahan paling besar.
-- **F9** (critical, segment 60): “Kenaikan tarif biaya terbesar” says the cheapest transactions saw the largest increase. “Moved most” states that they saw the largest change without specifying the direction in this clause.  
-  Proposed fix: Dari 2016 hingga 2024, ketika blok datang 10% lebih lambat, tarif biaya tipikal sekitar 36% lebih tinggi, dan tarif biaya untuk transaksi termurah mengalami perubahan paling besar.
-- **F10** (major, segment 61): “Waktu blok” can be read as a block’s recorded timestamp. Here “block timing” refers to how quickly blocks arrive, as the following clause makes clear.  
-  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini melihat laju kemunculan blok dari sisi pengguna: tarif biaya lebih tinggi ketika blok datang lebih lambat.
+- **F3** (major, segment 8): The topic label “Apa yang ditunjukkan rantai” reads as a literal chain and does not tell a newcomer that it refers to Bitcoin’s public record.  
+  Proposed fix: Replace only the visible button label “Apa yang ditunjukkan rantai” with “Apa yang ditunjukkan oleh catatan publik Bitcoin”.
+- **F4** (major, segment 11): “Aturan tetap berlaku” asks whether the rules remain in force, not whether miners still follow them when breaking them pays.  
+  Proposed fix: Apakah aturan tetap dipatuhi ketika melanggarnya menguntungkan?
+- **F5** (major, segment 16): In this standalone question, “jumlah bitcoin” can read as the quantity of bitcoin itself. The question is about the currency used to set the individual amounts recorded on Bitcoin.  
+  Proposed fix: <a href="#dollars">Dalam mata uang apa jumlah yang tercatat di jaringan Bitcoin ditetapkan?</a>
+- **F6** (major, segment 33): “Jumlah bitcoin” can read as the quantity of bitcoin itself rather than the individual amounts whose currency of denomination is being studied.  
+  Proposed fix: Dalam mata uang apa jumlah yang tercatat di jaringan Bitcoin ditetapkan?
+- **F7** (major, segment 38): “Ke mata uang apa jumlah Bitcoin dibulatkan?” asks which currency someone rounds the amounts into. The title asks in which currencies the recorded amounts come out round; it does not establish a rounding action.  
+  Proposed fix: [Dalam mata uang apa saja jumlah yang tercatat di jaringan Bitcoin berupa angka bulat?]
+- **F8** (critical, segment 39): “Berupa angka bulat dalam dolar AS melebihi kebetulan” does not clearly attach the chance comparison to the count. A reader can take 2.7 per 100 as the total share that is round in US dollars rather than the excess above what chance would predict. The $3,000 qualifier applies mainly to that excess.  
+  Proposed fix: Untuk setiap 100 jumlah yang tercatat di jaringan Bitcoin dengan nilai di bawah $10.000, banyaknya jumlah yang berupa angka bulat dalam dolar AS melampaui perkiraan berdasarkan kebetulan saja dengan selisih sekitar 2,7. Kelebihan ini terutama ditemukan pada nilai di bawah $3.000; untuk euro, yuan, yen, dan pound, pola serupa nyaris tidak terlihat atau sama sekali tidak terlihat.
+- **F9** (major, segment 44): “Membayar lebih dari bagiannya” sounds like paying more than an assigned share. The question is whether small users bear more than a fair share of the fees.  
+  Proposed fix: Apakah pengguna berskala kecil akhirnya menanggung porsi biaya yang lebih besar daripada yang sewajarnya mereka tanggung?
+- **F10** (major, segment 45): Read on its own, “Saat blok bitcoin datang lebih lambat, biaya lebih tinggi” can sound like a general rule. The English title reports a past observation.  
+  Proposed fix: [Biaya tercatat lebih tinggi saat blok Bitcoin muncul lebih lambat]
+- **F11** (major, segment 52): “Aturan tetap berlaku” asks whether the rules remain in force, not whether miners still follow them when breaking them pays.  
+  Proposed fix: Apakah aturan tetap dipatuhi ketika melanggarnya menguntungkan?
+- **F12** (major, segment 59): Read on its own, “Saat blok bitcoin datang lebih lambat, biaya lebih tinggi” can sound like a general rule. The English title reports a past observation.  
+  Proposed fix: [Biaya tercatat lebih tinggi saat blok Bitcoin muncul lebih lambat]
 
 ## Could not verify
 

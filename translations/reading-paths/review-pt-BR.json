@@ -1,85 +1,129 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "019ef4c3a4d80d74fd13a81cd7f766f71dbbd371fe53b3ffbc701a9a3cfa11ae",
- "source_sha256": "f8f08cabb64731b6948af956def22803bd8133a3623b1a5a5f21cd7ee7ac49d8",
+ "translation_sha256": "27666b0e760252c7ffe0712abe583cc4d3ad5ae2f846c35d2a85d5131cd377b5",
+ "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39566,
- "tokens_in": 9900,
- "tokens_out": 3671,
- "cost_usd": 0.0283,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 56562,
+ "tokens_in": 13696,
+ "tokens_out": 5837,
+ "cost_usd": 0.0429,
  "usage": {
-  "prompt_tokens": 9900,
-  "completion_tokens": 3671,
-  "total_tokens": 13571,
+  "prompt_tokens": 13696,
+  "completion_tokens": 5837,
+  "total_tokens": 19533,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3014,
+   "reasoning_tokens": 4422,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the scope of the studies’ limitations and clarify several questions whose current wording could mislead readers.",
+ "verdict": "Only after the fixes below. The description weakens a disclosure about what the studies can show, and two summaries need to distinguish an excess over chance from a raw count and a larger fee-rate increase from greater variability.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“como se o bitcoin é gasto ou guardado” reads as a malformed “as if” construction rather than introducing an example question.",
-   "fix": "Comece por uma pergunta simples, como “O bitcoin é gasto ou guardado?”,"
+   "problem": "“O que achamos” can read as the authors’ opinion and omits that the findings come from their studies. “O que não conseguimos mostrar” suggests something the authors failed to demonstrate, rather than what the studies cannot show. The phrasing “como se o bitcoin é gasto” also obscures the example question.",
+   "fix": "É sua primeira vez aqui? Comece com uma pergunta simples sobre dinheiro, por exemplo: “O bitcoin é gasto ou guardado?” Veja o que nossos estudos descobriram e o que eles não podem mostrar."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“o que achamos e o que não dá para mostrar” can sound like the authors’ opinion followed by a general claim about what cannot be shown. The English attributes both the findings and the limitation to the studies.",
-   "fix": "e veja o que nossos estudos encontraram e o que eles não conseguem mostrar."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Forçá-las” does not clearly mean bending the rules to gain an advantage and can be read as imposing them. That obscures the contrast with following the rules.",
+   "fix": "Os mineradores seguem as regras quando seria vantajoso contorná-las?"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“forçá-las” can suggest enforcing the rules, whereas “bending them” means working around them for an advantage.",
-   "fix": "Os mineradores seguem as regras quando seria vantajoso contorná-las?"
+   "segment": 8,
+   "problem": "In “O que a cadeia mostra”, “cadeia” by itself does not identify Bitcoin’s public record for a Brazilian reader unfamiliar with the topic.",
+   "fix": "Replace the button text “O que a cadeia mostra” with “O que o registro público do Bitcoin mostra”, leaving the markup unchanged."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 17,
-   "problem": "“se aproveitar das regras” can mean simply benefiting from the rules as intended. “Game” asks whether miners can exploit how the rules work.",
-   "fix": "<a href=\"#miners\">Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?</a>"
+   "segment": 11,
+   "problem": "“As regras se mantêm” can ask whether the rules stay in place unchanged, rather than whether they are observed when there is an incentive to break them.",
+   "fix": "As regras são respeitadas quando compensa violá-las?"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 36,
-   "problem": "“Ser redondo mostra como os valores são escritos na cadeia” leaves the subject unclear and uses “cadeia” alone for the blockchain, obscuring where the amounts are recorded.",
-   "fix": "O arredondamento mostra como os valores são registrados na blockchain, não o que alguém estava pensando nem quanto algo custou."
+   "segment": 16,
+   "problem": "“Valores em bitcoin” makes the amounts sound as though they were already set in bitcoin, preempting the question about which currency was used to set them.",
+   "fix": "<a href=\"#dollars\">Em que moeda são definidos os valores registrados na rede do Bitcoin?</a>"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 43,
-   "problem": "“Os usuários pequenos” is a misleading calque for users who operate on a small scale, and “mais do que a sua parte” sounds like a literal division rather than a question about a fair share of fees.",
-   "fix": "Quem usa bitcoin em pequena escala acaba arcando com uma parcela maior das taxas do que seria justo?"
+   "segment": 33,
+   "problem": "“Valores em bitcoin” implies that bitcoin is already the unit in which the amounts were set. The English asks which currency was used to set amounts recorded on the Bitcoin network.",
+   "fix": "Em que moeda são definidos os valores registrados na rede do Bitcoin?"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 53,
-   "problem": "“se aproveitar das regras” can mean simply benefiting from the rules as intended. The heading asks whether miners can exploit how the rules work.",
-   "fix": "Os mineradores podem tirar proveito de brechas nas regras do Bitcoin?"
+   "segment": 34,
+   "problem": "“Na moeda em que contam” reads like an incomplete reference to counting rather than a reference to the currency people use as the unit for their calculations.",
+   "fix": "As pessoas tendem a escolher valores redondos na moeda que usam como referência para fazer contas."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“São arredondados” suggests that someone or something rounds the recorded amounts. The title asks in which currencies those amounts come out round.",
+   "fix": "Replace only the bracketed translation with “[Em quais moedas os valores registrados na rede do Bitcoin ficam redondos?]”."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“São redondos em dólares americanos além do acaso” does not clearly say that 2.7 in 100 is the excess above the frequency expected by chance, not the total frequency or a count of individually identified nonrandom amounts. “Principalmente abaixo de US$ 3.000” describes where that excess is concentrated.",
+   "fix": "Entre os valores abaixo de US$ 10.000 registrados na rede do Bitcoin, a frequência de valores redondos em dólares americanos supera em cerca de 2,7 a cada 100 o que se esperaria ao acaso. Esse excesso se concentra principalmente abaixo de US$ 3.000; o euro, o yuan, o iene e a libra deixam pouco ou nenhum vestígio."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Os usuários pequenos” does not clearly identify people who use bitcoin on a small scale, and “mais do que a sua parte” does not clearly convey a disproportionate share of fees.",
+   "fix": "Quem usa bitcoin em pequena escala acaba arcando com uma parcela desproporcional das taxas?"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“Foram as que mais variaram” can mean that fee rates for the cheapest transactions were more volatile. The finding is that their fee rates increased the most when blocks came more slowly.",
+   "fix": "De 2016 a 2024, quando os blocos chegavam 10% mais devagar, a taxa típica por unidade de tamanho era cerca de 36% maior, e as taxas por unidade de tamanho das transações mais baratas foram as que mais subiram."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“As regras se mantêm” can suggest that the question is whether the rules remain unchanged, not whether they are observed when breaking them pays.",
+   "fix": "As regras são respeitadas quando compensa violá-las?"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Tenta os mineradores” is a literal rendering that leaves the incentive unclear in Brazilian Portuguese, and “ajam nesse sentido” does not clearly identify the action for which the study found no sign.",
+   "fix": "Replace only the bracketed translation with “[O reajuste da dificuldade de mineração do Bitcoin dá aos mineradores um incentivo para manipulá-lo. Não encontramos sinal de que tenham feito isso]”."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered Portuguese page uses the localized strings in segments 9–11 for the three button tooltips: the title attributes shown in segment 8 remain in English."
+ ],
  "responses": {}
 }

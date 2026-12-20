@@ -1,36 +1,36 @@
 # Translation review: /hi/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0984842fe455861981e0430188bd96ab9bc2fe2d1f4ed9995e24dd327fe081d1`; 10462 tokens in, 6808 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `a8b7af9f534b94cfe4f0a178384a5d764790527fc48baedcb49cd6bed9c2f3eb`; 14228 tokens in, 6324 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The Hindi needs to preserve the distinction between bending and breaking rules, state the scope and limits of the findings clearly, and make clear that correction notices are not tied to weeks with a new publication.
+Only after the fixes below. The Hindi obscures the main numerical finding about round dollar amounts, changes the strength of the fee statement, and makes several questions and limitations harder to understand.
 
 ## Findings
 
-- **F1** (major, segment 2): “अध्ययनों ने क्या पाया और क्या नहीं दिखा सकते” drops “our” and uses the subject marked with “ने” for two verbs that require different constructions. This obscures the contrast between what the studies found and what they cannot show.  
-  Proposed fix: Bitcoin के अर्थशास्त्र से अभी परिचित नहीं हैं? “क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है?” जैसे सीधे सवाल से शुरू करें और देखें कि हमारे अध्ययनों में क्या पता चला और वे क्या नहीं दिखा सकते।
-- **F2** (major, segment 5): “उन्हें तोड़ना” means breaking the rules outright. The English asks whether miners bend the rules for gain, which need not involve an outright violation.  
-  Proposed fix: क्या माइनर तब भी नियमों का पालन करते हैं जब नियमों को अपने पक्ष में मोड़ना फ़ायदेमंद हो?
-- **F3** (major, segment 19): “हर अध्ययन अपने आप में पूरा है” can imply that each study gives a complete answer. The English says that the studies stand independently, rather than forming a chain of proven steps.  
-  Proposed fix: हर अध्ययन को बाकी अध्ययनों से अलग पढ़ा जा सकता है।
-- **F4** (major, segment 22): “वे कितनी बार हिलते हैं और कितने बड़े हैं” sounds like physical motion and size. The observable quantities are how often coins are transferred and how much bitcoin they contain.  
-  Proposed fix: हम लोगों को नहीं देख सकते, सिर्फ़ कॉइन को देख सकते हैं: वे कितनी बार स्थानांतरित होते हैं और हर कॉइन में कितनी राशि है।
-- **F5** (critical, segment 38): “बिटकॉइन में गोल राशियाँ बहुत कम हो गई हैं” can mean that the amounts themselves have shrunk. The finding is that amounts that are round in bitcoin occur much less often than before.  
-  Proposed fix: मुख्यतः इसलिए कि बिटकॉइन में गोल राशियाँ अब पहले की तुलना में बहुत कम देखने को मिलती हैं।
-- **F6** (critical, segment 43): “शुल्क देना पड़ता है” turns the English description that every transaction pays a fee into an explicit requirement for block inclusion. The English does not state a protocol requirement.  
-  Proposed fix: ब्लॉक में जगह पाने के लिए हर Bitcoin लेनदेन पर शुल्क दिया जाता है, और हर ब्लॉक में जगह सीमित है।
-- **F7** (major, segment 47): In “कोई एक पूल ऐसा करे तो वह … दिखे,” “वह” can refer to the pool. The limitation is that a single pool's act of holding back space might not be detectable in the totals, not that the pool itself might not appear.  
-  Proposed fix: और अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि जगह रोकने का उसका काम इन कुल आँकड़ों में दिखे।
-- **F8** (critical, segment 56): “2009 से अब तक के 235 दो-सप्ताह के दौरों में” can read as if 235 were the total number of two-week periods from 2009 to the present. The English gives the number of periods examined, without saying that they exhaust the interval.  
-  Proposed fix: हमने 2009 से शुरू होने वाली अवधि के 235 दो-सप्ताह के दौरों की जाँच की। इनमें हमें इस बात का कोई संकेत नहीं मिला कि माइनरों ने मिलकर अगले दौर की माइनिंग को आसान बनाया: ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं आई, और दर्ज किए गए समय में बस नाममात्र का खिसकाव दिखा।
-- **F9** (major, segment 61): “ब्लॉक के समय” can mean a block's recorded timestamp, and “उपयोगकर्ता की तरफ़ से” can mean on the user's behalf. The English is about the time between block arrivals from the user's perspective.  
-  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह उपयोगकर्ता के नज़रिए से देखता है कि ब्लॉक कितने अंतराल पर आते हैं: जब ब्लॉक आने में ज़्यादा समय लगा, तब शुल्क दरें ज़्यादा थीं।
-- **F10** (major, segment 62): In “कोई एक पूल ऐसा करे तो वह … दिखे,” “वह” can refer to the pool rather than its act of holding back space. The English says that the aggregate figures may not reveal the act.  
-  Proposed fix: और अगर कोई एक पूल ऐसा करे, तो ज़रूरी नहीं कि जगह रोकने का उसका काम इन कुल आँकड़ों में दिखे।
-- **F11** (critical, segment 71): “साथ में किसी भी सुधार की सूचना” can read as saying that correction notices accompany the weekly publication email and therefore go out only in publication weeks. The English promises notice of any correction in addition to those emails.  
-  Proposed fix: जिन हफ़्तों में कोई नया प्रकाशन होता है, सिर्फ़ उन्हीं हफ़्तों में एक ईमेल भेजते हैं। किसी भी सुधार की सूचना भी भेजते हैं।
+- **F1** (major, segment 2): “जमा रहता है” can mean that bitcoin stays deposited, rather than that it is saved. “क्या नहीं दिखा सकते” leaves it unclear that the studies are what cannot show certain things.  
+  Proposed fix: नए हैं? पैसे के बारे में किसी सीधे सवाल से शुरू करें—जैसे, क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है? फिर देखें कि हमारे अध्ययनों में क्या पता चला और वे क्या नहीं दिखा सकते।
+- **F2** (major, segment 5): “नियमों को तोड़ना” means breaking the rules outright. The English asks about bending them.  
+  Proposed fix: क्या माइनर तब भी नियमों का पालन करते हैं, जब उनसे थोड़ा हटना फ़ायदेमंद हो?
+- **F3** (major, segment 8): “चेन क्या दिखाती है” leaves general readers guessing what “चेन” refers to in a topic label.  
+  Proposed fix: Replace only the visible label “चेन क्या दिखाती है” with “बिटकॉइन का सार्वजनिक रिकॉर्ड क्या दिखाता है”.
+- **F4** (major, segment 11): “नियम टिके रहते हैं” can ask whether the rules stay in force. The question is whether they are followed when breaking them pays.  
+  Proposed fix: जब नियम तोड़ना फ़ायदेमंद हो, तब भी क्या उनका पालन होता है?
+- **F5** (major, segment 20): “वे कितनी बार हिलते हैं और कितने बड़े हैं” reads as physical motion and size. The study observes transfers and the amount of bitcoin in each coin.  
+  Proposed fix: हम लोगों को नहीं देख सकते, सिर्फ़ कॉइन को: उनका स्थानांतरण कितनी बार होता है और हर कॉइन में कितनी बिटकॉइन राशि है।
+- **F6** (critical, segment 39): “लगभग 2.7 संयोग से आगे बढ़कर अमेरिकी डॉलर में गोल हैं” does not convey what 2.7 measures: the number of additional round US-dollar amounts per 100, above what chance alone would predict.  
+  Proposed fix: $10,000 से कम की हर 100 बिटकॉइन राशियों में, संयोग के आधार पर अपेक्षित संख्या से लगभग 2.7 ज़्यादा राशियाँ अमेरिकी डॉलर में गोल हैं। यह अतिरिक्त हिस्सा ज़्यादातर $3,000 से कम की राशियों में दिखता है; यूरो, युआन, येन और पाउंड में ऐसा संकेत बहुत कम या बिल्कुल नहीं दिखता।
+- **F7** (critical, segment 44): “शुल्क देना पड़ता है” says that payment is mandatory for inclusion in a block. The English says that each transaction pays a fee to get in, without stating a separate requirement.  
+  Proposed fix: हर बिटकॉइन लेनदेन पर ब्लॉक में शामिल होने के लिए शुल्क चुकाया जाता है, और हर ब्लॉक में जगह सीमित है।
+- **F8** (major, segment 52): “नियम टिके रहते हैं” suggests that the rules remain in force, rather than asking whether they are followed.  
+  Proposed fix: जब नियम तोड़ना फ़ायदेमंद हो, तब भी क्या उनका पालन होता है?
+- **F9** (major, segment 54): “ठीक ढंग से काम करें” can mean doing competent work rather than following the rules. “इनाम मिलता हो” can suggest a separate prize instead of a benefit created by the rules themselves.  
+  Proposed fix: बिटकॉइन के नियम गुमनाम और एक-दूसरे से होड़ करने वाले माइनरों से अपेक्षा करते हैं कि वे नियमों का पालन करें। जब नियमों की बनावट ऐसी हो कि उनसे थोड़ा हटने पर फ़ायदा हो, तो क्या माइनर ऐसा करते हैं?
+- **F10** (major, segment 55): “माइनिंग रीसेट” can sound like mining itself restarts. The standalone title needs to make clear that what gets reset is mining difficulty.  
+  Proposed fix: Replace only the bracketed translation with “[बिटकॉइन माइनिंग की कठिनाई नए सिरे से तय होने पर माइनरों को फ़ायदा उठाने का मौका मिलता है। माइनर ऐसा करते हों, इसका कोई संकेत नहीं]”.
+- **F11** (critical, segment 56): “2009 से अब तक के 235” can make 235 sound like the total count of two-week periods through the present, rather than the number studied. “उल्लेखनीय कमी” can also be read as a claim about detectability or statistical significance; the English says the slowdown was not large enough to matter.  
+  Proposed fix: 2009 से आगे के आँकड़ों में दो-दो हफ़्तों की 235 अवधियों का अध्ययन करने पर हमें कोई संकेत नहीं मिला कि माइनरों ने मिलकर अगले दौर की माइनिंग आसान बनाई: ब्लॉक आने की रफ़्तार में मायने रखने लायक कमी नहीं आई, और दर्ज समय में बस नाममात्र का खिसकाव दिखा।
 
 ## Could not verify
 
-Nothing listed.
+- Whether the Hindi attributes in segments 9–11 replace the English tooltip text shown in segment 8 on the rendered page.
