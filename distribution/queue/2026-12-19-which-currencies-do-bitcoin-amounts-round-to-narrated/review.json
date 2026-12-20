@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "96ca6362ebdcc9e42f4941b25a675ee07135db58c7021f28677ad9c913a36836",
+ "post_sha256": "50dd48093b41467ddaed42dafc6a9262fa7d845c1cd3ede0e0ecc0dce96e22b7",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
@@ -8,76 +8,36 @@
  "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.031,
+ "cost_usd": 0.0275,
  "usage": {
-  "prompt_tokens": 26752,
-  "completion_tokens": 7060,
-  "total_tokens": 33812,
+  "prompt_tokens": 27055,
+  "completion_tokens": 5574,
+  "total_tokens": 32629,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5429,
+   "reasoning_tokens": 4501,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication. The opening answers an unseen question, and the finding needs the study’s population and rounding qualifications.",
+ "verdict": "Publication is blocked by an incorrect description of the amounts Bitcoin transactions create. The video itself was not supplied for review.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“The dollar, by far:” opens by answering a question the reader has not seen.",
-   "fix": "Open with the study’s question: “Which currency are amounts recorded on Bitcoin’s network round in?”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“2.7% of Bitcoin amounts under $10,000” presents the figure without the study’s lower population limit: it counted amounts of at least 1,000 sats, excluding data outputs.",
-   "fix": "Specify amounts created by transactions of at least 1,000 sats, excluding data outputs."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“landed on round dollar figures, like $50 or $100” presents the result as exact roundness. The study counted amounts within 1% of a round number.",
-   "fix": "Say “landed within 1% of a round number such as 20, 50, 100 or 250.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“show how many chance alone would put there” presents the chance count as known rather than estimated. The estimate assumes amounts are spread smoothly at that scale.",
-   "fix": "Say the amounts estimate how many chance alone would put there, and that the method assumes amounts are spread smoothly at that scale."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“the round amounts it records” does not identify what “it” refers to.",
-   "fix": "Use the page’s wording: “On Bitcoin’s own record from 2020 to 2026, where amounts were round in one of the five national currencies we tested, it was mostly the dollar.”"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt",
-   "problem": "“the study’s key chart” does not describe what the chart shows or its period.",
-   "fix": "Add: “Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026.”"
+   "rule": 1,
+   "where": "youtube part 1",
+   "problem": "“Every Bitcoin transaction creates one or more amounts (of at least 1,000 sats, leaving out data-only amounts)” presents the study’s exclusions as properties of every transaction.",
+   "fix": "Write: “Bitcoin transactions create amounts, including any change back to the sender. We counted amounts of at least 1,000 sats, leaving out data-only amounts.”"
   }
  ],
  "could_not_verify": [
-  "Without the video or a transcript, the narration’s exact wording, voice, subtitles, duration and chart presentation cannot be checked."
+  "The narration’s wording, duration, voice model, subtitles, section cards and chart presentation cannot be checked without the video."
  ],
  "responses": {}
 }
