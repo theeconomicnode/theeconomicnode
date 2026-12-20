@@ -4,7 +4,7 @@ digest.py: the weekly email to newsletter subscribers. One email a week that lis
 (studies and methods notes; at most four a week at the current pace), sent only in a week with at least
 one. It replaced the per-study email (founder decision, December 10, 2026).
 
-  python3 tools/distribute/digest.py --state <dir>             send (the weekly Action runs this, Mondays 13:30 UTC)
+  python3 tools/distribute/digest.py --state <dir>             send (the weekly Action runs this, Mondays 16:00 UTC, after the Monday release)
   python3 tools/distribute/digest.py --state <dir> --dry-run   print the email; send nothing
   python3 tools/distribute/digest.py --preview                 print what next week's email would hold if sent now
 
@@ -25,6 +25,14 @@ Nothing is sent unless every one of these holds:
      check: no technical term or process wording (tools/plain_words.py, the same list as the page top) and no sentence
      over MAX_SENTENCE_WORDS words. The release check (check 27) runs the same test on each study's email fields, so a
      study that fails it is caught before release, not on a Monday.
+Layout (founder, December 20, 2026, after the simulated-reader test of the email journey; record in project files
+audits/notes-email-journey-audit-2026-12-20.md): the subject is the lead study's reader question, not a count; with two
+or more studies a short menu of their questions opens the email; studies run in reader-appeal order where
+distribution/digest-order.txt lists them (one slug a line, most appealing first), newest first otherwise, because
+subscribers read fewer than two items; "What this means for you" is the first sentence of the study's for_you field,
+with why_it_matters as the fallback; a chart caption that is only a chart title is dropped; the footer says where the
+data, method and citation are, points newcomers to Start here and the glossary, and repeats the Monday promise
+(EMAIL_PROMISE, one sentence shared with the sign-up box and the welcome email).
 State: <state>/digest/sent.json (items already sent) and <state>/digest/<YYYY-MM-DD>.md (each email as sent), on the
 distribution-log branch.
 """
@@ -40,6 +48,18 @@ SITE = q.SITE
 WINDOW_DAYS = 14
 LABEL = {'study': 'Study', 'methods-note': 'Methods note'}
 MAX_SENTENCE_WORDS = 35
+# One sentence, at most this many words, for the two supporting fields (founder, December 20, 2026: every phrase that
+# cost a simulated subscriber most sat in a long why_it_matters or does_not_show). Advisory until release check 27 uses it.
+MAX_SUPPORT_WORDS = 25
+SUPPORT_FIELDS = ('why_it_matters', 'does_not_show')
+MAX_SUBJECT_QUESTION = 70      # a longer reader question gives way to the study's title in the subject line
+ONE_LEAD = 'One new study this week from The Economic Node.'
+FOOTER_START = 'New here? Start with a question'    # reader_text() and the Substack copy cut the email footer here
+ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
+# What a subscriber is promised, in one sentence. The sign-up box and the welcome email say the same thing; once
+# site.json carries it (newsletter.email_promise) every one of them reads it from there.
+EMAIL_PROMISE = (json.load(open(os.path.join(q.ROOT, 'site.json'), encoding='utf-8')).get('newsletter') or {}).get(
+    'email_promise') or 'One short email on Mondays, only in weeks with a new study.'
 # Result labels from study.json finding_type / outcome ("supported (gradient ...)", "Confirmed, narrower than first stated").
 RESULT_LABEL = re.compile(r'\bconfirmed, narrower|\b(?:not )?supported \(|\bnull result\b|\bpredictions held\b', re.I)
 # The study.json fields that go into the email, in order (founder, December 14, 2026). The release check tests the same.
@@ -66,6 +86,55 @@ def study_email_errors(sj):
     for k in EMAIL_FIELDS:
         E += [f'{k}: {e}' for e in plain_errors(sj.get(k))]
     return E
+
+
+def sentences(text):
+    return [x for x in re.split(r'(?<=[.!?])\s+(?=[A-Z"“])', re.sub(r'\s+', ' ', text or '').strip()) if x]
+
+
+def study_email_warnings(sj):
+    """Advisory: the two supporting fields should each be one sentence of at most MAX_SUPPORT_WORDS words."""
+    W = []
+    for k in SUPPORT_FIELDS:
+        ss = sentences(sj.get(k))
+        if len(ss) > 1:
+            W.append(f'{k}: {len(ss)} sentences; the email works best with one')
+        W += [f'{k}: sentence of {len(x.split())} words (aim for {MAX_SUPPORT_WORDS} or fewer)' for x in ss
+              if len(x.split()) > MAX_SUPPORT_WORDS]
+    return W
+
+
+def for_you_line(sj):
+    """The first sentence of the study's "What this means for you" text, when it is plain; else None."""
+    ss = sentences(sj.get('for_you'))
+    # A very short first piece is a cut at an abbreviation ("In the U.S."), not a sentence: use the fallback instead.
+    return ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) else None
+
+
+def title_only(caption):
+    """True for a caption that is a chart title, not a sentence: short and without a closing full stop."""
+    c = (caption or '').strip()
+    return bool(c) and len(c.split()) <= 6 and not c.endswith(('.', '?', '!'))
+
+
+def appeal_order(items, root=None):
+    """Reader-appeal order: slugs listed in distribution/digest-order.txt first, in that order; the rest newest first."""
+    p = os.path.join(root or q.ROOT, ORDER_FILE)
+    listed = ([l.strip() for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')] if os.path.isfile(p) else [])
+    rank = {slug: i for i, slug in enumerate(listed)}
+    rest = sorted(items, key=lambda x: (x['date'], x['id']), reverse=True)
+    return sorted(rest, key=lambda x: rank.get(x.get('slug'), len(rank)))
+
+
+def subject_line(items):
+    lead = items[0]
+    qn = (lead.get('question') or '').strip()
+    head = qn if qn and len(qn) <= MAX_SUBJECT_QUESTION and not plain_errors(qn) else lead['title']
+    if len(items) == 1:
+        return head
+    more = len(items) - 1
+    tail = f'{more} more finding' + ('s' if more > 1 else '')
+    return f'{head} Plus {tail}' if head.endswith(('?', '.', '!')) else f'{head}, plus {tail}'
 
 
 def _words(s):
@@ -106,7 +175,8 @@ def publications(root=None):
         kc = sj.get('key_chart') or {}
         out.append({'id': f'{kind}:{s["slug"]}:v{s.get("version") or sj.get("version") or 1}', 'kind': kind, 'title': s['title'],
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
-                    'file': os.path.join('studies', s['slug']), 'question': sj.get('reader_question'),
+                    'file': os.path.join('studies', s['slug']), 'slug': s['slug'], 'question': sj.get('reader_question'),
+                    'for_you': for_you_line(sj),
                     'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -123,13 +193,16 @@ def due(pubs, sent, today):
 
 def compose(items, today):
     """(subject, Markdown body). Only published fields, in a fixed layout."""
-    if len(items) == 1:
-        subject = f'New from The Economic Node: {items[0]["title"]}'
-    else:
-        subject = f'The Economic Node this week: {len(items)} new publications'
-    lead = "This week's new publication" if len(items) == 1 else "This week's new publications"
+    items = appeal_order(items)
+    subject = subject_line(items)
+    L = [f'*{q.PROMISE}*', ''] if q.PROMISE else []
     # The promise line opens every digest (founder decision, December 10, 2026); voice rules: distribution/VOICE.md.
-    L = ([f'*{q.PROMISE}*', ''] if q.PROMISE else []) + [f'{lead} from The Economic Node. Each item links to the full page.', '']
+    if len(items) == 1:
+        L += [ONE_LEAD, '']
+    else:
+        L += [f'{len(items)} new studies this week from The Economic Node. Each is one question and one answer:', '']
+        L += [f'{i}. {it.get("question") if it.get("question") and not plain_errors(it["question"]) else it["title"]}'
+              for i, it in enumerate(items, 1)] + ['']
     byline = 'By The Economic Node.'
     for it in items:
         L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
@@ -154,17 +227,21 @@ def compose(items, today):
             if it.get('chart'):
                 L += [f'![{it["chart"]["alt"]}]({it["chart"]["url"]})', '']
                 cap = it['chart'].get('caption')
-                if plain(cap) and not repeats(cap, finding):
+                if plain(cap) and not repeats(cap, finding) and not title_only(cap):
                     L += [f'*{cap}*', '']
-            if plain(it.get('why')):
+            if it.get('for_you'):
+                L += [f'**What this means for you.** {it["for_you"]}', '']
+            elif plain(it.get('why')):
                 L += [f'**Why it matters.** {it["why"]}', '']
             if plain(it.get('limitation')):
                 L += [f"**What it doesn't show.** {it['limitation']}", '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
-    L += ['---', '', f'Everything we publish is listed in the research register: {SITE}/research/. '
+    L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
+          'Each study page has its data, its method and a ready-made citation. '
+          f'Everything we publish is listed in the research register: {SITE}/research/. '
           f'Our key charts, one per study, in a monthly chartbook: {SITE}/charts/#chartbook. '
           'Text and charts CC BY 4.0. Research, not financial advice.', '',
-          f'You get this because you subscribed at {SITE}/subscribe/. One email a week, only in weeks with something new.']
+          f'You get this because you subscribed at {SITE}/subscribe/. {EMAIL_PROMISE}']
     return subject, '\n'.join(L) + '\n'
 
 
@@ -183,8 +260,8 @@ def check_text(text):
 def reader_text(body):
     """The email text a reader reads, for the plain-language check: without links, image alt text (screen readers
     describe the chart in its own terms), titles (the published page titles) and the fixed footer."""
-    t = body.split('\n---\n\nEverything we publish')[0]
-    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')))
+    t = body.split(f'\n---\n\n{FOOTER_START}')[0]
+    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')) and not re.match(r'\d+\. ', l))   # menu lines repeat below
     return q.URL_RE.sub(' ', t)
 
 
@@ -215,6 +292,10 @@ def main(argv, approval=None, send=None, today=None):
         pe = plain_errors(reader_text(body))
         for e in pe:
             print(f'  FAIL  not plain: {e}')
+        for it in items:
+            p = os.path.join(q.ROOT, it['file'], 'study.json')
+            for w in (study_email_warnings(json.load(open(p, encoding='utf-8'))) if os.path.isfile(p) else []):
+                print(f'  warn  {it["slug"]}: {w}')
         return 0 if not check_text(subject + body) and not pe else 1
     if not a.state:
         ap.error('--state is required (or use --preview)')
