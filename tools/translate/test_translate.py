@@ -155,6 +155,51 @@ class TestTrivialEnglishEdits(Base):
         self.reviewed()
         self.assertEqual(T.status('/research/t/', PAGE.replace('1,234 outputs were', '1,235 outputs were'), 'es')[0], 'incomplete')
 
+class TestKeptAndSettled(Base):
+    """Founder, Dec 19, 2026: revision-log rows and "Last revised" dates don't make translations stale, and a new page is
+    first translated once its English has settled."""
+    def reviewed(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+
+    def test_text_moved_into_a_kept_block_keeps_the_review(self):
+        self.reviewed()
+        page = PAGE.replace('<ul><li>First item', '<!--tr-keep--><ul><li>First item').replace('</li></ul></li></ul>', '</li></ul></li></ul><!--/tr-keep-->')
+        doc = T.strip_keep(page)
+        self.assertEqual(T.status('/research/t/', doc, 'es')[0], 'ready')
+        T.prepare('/research/t/', doc, 'es', page)
+        self.assertEqual(T.status('/research/t/', doc, 'es')[0], 'ready')
+        self.assertIn('kept in English', T.load(T.rfile('/research/t/', 'es'))['carried_over'][0]['reason'])
+
+    def test_removed_text_still_restarts_the_review(self):
+        self.reviewed()
+        page = PAGE.replace('<ul><li>First item<ul><li>Nested item</li></ul></li></ul>', '')
+        T.prepare('/research/t/', page, 'es')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')
+
+    def test_last_revised_moving_out_of_the_line_carries(self):
+        old = '<span class="muted">Version 1.2 · Published December 10, 2026 · Last revised December 18, 2026</span>'
+        new = '<span class="muted">Version 1.2 · Published December 10, 2026</span>'
+        tr = '<span class="muted">Versión 1.2 · Publicado el 10 de diciembre de 2026 · Última revisión: 18 de diciembre de 2026</span>'
+        self.assertEqual(T.carry_tr(old, new, tr), '<span class="muted">Versión 1.2 · Publicado el 10 de diciembre de 2026</span>')
+        # a changed date in the old layout is a real change
+        self.assertIsNone(T.carry_tr(old, old.replace('December 18', 'December 20'), tr))
+
+    def test_common_words_elsewhere_dont_count_as_kept(self):
+        page = PAGE.replace('<img src', '<!--tr-keep--><p>Nested item and more</p><!--/tr-keep--><img src')
+        self.assertFalse(T.moved_to_kept([{'kind': 'text', 'en': 'Nested item'}], page))
+        self.assertTrue(T.moved_to_kept([{'kind': 'text', 'en': 'Nested item and more'}], page))
+
+    def test_new_page_waits_until_settled(self):
+        self.assertTrue(T.needs_settling('/research/new/'))
+        self.assertFalse(T.needs_settling('/about/'))
+        T.record_settled('/research/new/', 'cold read done', today='2026-12-20')
+        self.assertFalse(T.needs_settling('/research/new/'))
+        self.assertEqual(T.settled('/research/new/')['date'], '2026-12-20')
+        # a page that already has a translation keeps being maintained without a record
+        self.fill('es', ES)
+        self.assertFalse(T.needs_settling('/research/t/'))
+
 class TestAssemble(Base):
     def test_page(self):
         t = self.fill('es', ES); segs = T.extract(PAGE); trs, _ = T.match(segs, t)
@@ -285,6 +330,32 @@ SITE = ('<html lang="en-GB"><head><title>Research register | The Economic Node</
         '<p><a href="/about/">About</a> <a href="/research/a/#q1">A question</a> <a href="/">Home</a> '
         '<a href="/about/" hreflang="en" lang="en">English</a></p></main></body></html>')
 
+class TestMinimalDiffReview(Base):
+    """Founder, Dec 20, 2026: changed sentences of a reviewed page go to the next batch alone; the rest keeps its review."""
+    def test_delta_is_recorded_and_the_page_stays_ready(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': []})
+        t['segments'][3]['tr'] += ' Nueva frase.'
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'unreviewed')
+        self.assertTrue(T.record_delta('/research/t/', 'es', [4, 4], 'test'))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es'))), ([4], 0))
+
+    def test_review_stamps_the_delta_and_adds_findings(self):
+        import review as R
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'minor'}]})
+        T.record_delta('/research/t/', 'es', [4], 'test')
+        body = {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': [{'severity': 'major', 'segment': 4, 'problem': 'p', 'fix': 'f'}]})}}],
+                'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
+        new = R.write_delta_review('/research/t/', 'es', t, body, 1, [4])
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual([x['id'] for x in new], ['F2'])
+        self.assertEqual(T.delta_pending(r), ([], 1))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        self.assertEqual(r.get('round'), None)    # not a new round
+
 class TestSitePages(Base):
     def test_kept_blocks_are_not_segments(self):
         en = [s['en'] for s in T.extract(T.strip_keep(SITE))]
@@ -370,6 +441,20 @@ class TestAssembleLinks(Base):
         out = T.assemble(doc, '/research/t/', 'es', [], [], 'https://example.org', ['es'])
         self.assertIn('<a href="…">example</a>', out)
         self.assertIn('href="/research/t/data/x.csv"', out)
+
+class TestEnglishFreeze(unittest.TestCase):
+    """Dec 19, 2026: no English edit merges while the review batch of that page is out."""
+    def test_edit_to_page_with_batch_in_flight_is_frozen(self):
+        import translate
+        lost = [('/research/a/', ['es', 'ko']), ('/research/b/', ['de'])]
+        batches = {'claude/translations-a': [('/research/a/', 'es'), ('/research/c/', 'es')]}
+        self.assertEqual(translate.frozen_pages(lost, batches), [('/research/a/', 'es', 'claude/translations-a')])
+
+    def test_no_batch_or_other_page_is_not_frozen(self):
+        import translate
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {}), [])
+        self.assertEqual(translate.frozen_pages([('/research/a/', ['es'])], {'x': [('/research/a/', 'ja')]}), [])
+        self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
 
 if __name__ == '__main__':
     unittest.main()

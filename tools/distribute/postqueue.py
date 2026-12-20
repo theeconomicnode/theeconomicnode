@@ -9,6 +9,91 @@ import datetime as dt, json, os, re, struct, sys, tomllib, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
 SITE = 'https://theeconomicnode.com'
+# Founder rules set posting times in New York time: launches in the 9 to 10 AM release window, the daily post at 4 PM
+# (Dec 18, 2026). Times are computed in America/New_York and written in UTC, so they stay right across daylight saving
+# (release-process audit item 4, founder, Dec 19, 2026: fixed UTC times would drift an hour late from March 14, 2027).
+from zoneinfo import ZoneInfo
+NY = ZoneInfo('America/New_York')
+LAUNCH_TIME = dt.time(9, 45)        # the launch thread, inside the 9-10 AM release window
+VIDEO_TIME = dt.time(10, 0)         # videos and Shorts on later days
+# Founder, Dec 19, 2026 18:47Z: THREE posts a day, staggered, replacing the provisional one a day. Morning (the release
+# launch time), midday and the 4 PM post, New York time. Every platform gets all three; they are drawn from the study banks.
+DAILY_POST_TIMES = (dt.time(9, 45), dt.time(12, 30), dt.time(16, 0))
+DAILY_POST_TIME = DAILY_POST_TIMES[-1]   # the 4 PM post (unchanged: the rewritten queue already sits there)
+MAX_SLOT_POSTS_PER_DAY = len(DAILY_POST_TIMES)
+MIN_SLOT_GAP_HOURS = 2             # two slot posts the same day are at least this far apart
+
+
+# ---------- distribution-only media data (founder, Dec 19, 2026, release-process audit item 6) ----------
+# A study's social video slides ("video") and Shorts scripts ("shorts") live in distribution/media/<slug>.toml, outside
+# the signed study package, so a media fix is a post-only change that needs no re-signing. Editorial research fields stay
+# in the signed study.json. Older packages may still carry the two blocks in study.json: read as a fallback.
+MEDIA_DIR = os.path.join(ROOT, 'distribution', 'media')
+MEDIA_KEYS = ('video', 'shorts')
+
+def media_file(slug): return os.path.join(MEDIA_DIR, f'{slug}.toml')
+
+def with_media(st):
+    """study.json data with its video and shorts blocks from distribution/media/<slug>.toml when that file exists."""
+    f = media_file(st.get('slug', ''))
+    if not os.path.isfile(f): return st
+    try:
+        with open(f, 'rb') as fh: m = tomllib.load(fh)
+    except tomllib.TOMLDecodeError as e:
+        raise SystemExit(f'distribution/media/{st["slug"]}.toml: not valid TOML: {e}')
+    both = [k for k in MEDIA_KEYS if k in m and k in st]
+    if both:
+        raise SystemExit(f'{" and ".join(both)} defined both in distribution/media/{st["slug"]}.toml and in study.json: keep one')
+    out = dict(st)
+    out.update({k: m[k] for k in MEDIA_KEYS if k in m})
+    return out
+
+def _toml_val(v):
+    if isinstance(v, bool): return 'true' if v else 'false'
+    if isinstance(v, (int, float)): return str(v)
+    if isinstance(v, list): return '[' + ', '.join(_toml_val(x) for x in v) + ']'
+    return json.dumps(str(v), ensure_ascii=False)   # a JSON string is a valid TOML basic string
+
+def media_toml(slug, blocks):
+    """TOML text for distribution/media/<slug>.toml from {'video': {'slides': [...]}, 'shorts': [...]}."""
+    L = [f'# Distribution-only media data for studies/{slug}/ (outside the signed package; founder, Dec 19, 2026).',
+         '# Every caption and line must be word for word on the published page (package.py and shorts.py check it).', '']
+    v = blocks.get('video')
+    if v:
+        L += ['[video]'] + [f'{k} = {_toml_val(x)}' for k, x in v.items() if k != 'slides'] + ['']
+        for sl in v.get('slides') or []:
+            L += ['[[video.slides]]'] + [f'{k} = {_toml_val(x)}' for k, x in sl.items()] + ['']
+    for sh in blocks.get('shorts') or []:
+        L += ['[[shorts]]'] + [f'{k} = {_toml_val(x)}' for k, x in sh.items()] + ['']
+    return '\n'.join(L).rstrip('\n') + '\n'
+
+def move_media(study_dir):
+    """Moves study.json's video and shorts blocks into distribution/media/<slug>.toml (keeping study.json's own
+    formatting: one-space indent, a final newline). Returns the files written; the study must be re-signed after."""
+    p = os.path.join(study_dir, 'study.json')
+    with open(p, encoding='utf-8') as fh: raw = fh.read()
+    st = json.loads(raw)
+    blocks = {k: st[k] for k in MEDIA_KEYS if k in st}
+    if not blocks: return []
+    f = media_file(st['slug'])
+    if os.path.isfile(f): raise SystemExit(f'{f} already exists: merge the study.json blocks into it by hand')
+    os.makedirs(MEDIA_DIR, exist_ok=True)
+    with open(f, 'w', encoding='utf-8') as fh: fh.write(media_toml(st['slug'], blocks))
+    with open(f, 'rb') as fh:
+        if {k: v for k, v in tomllib.load(fh).items()} != blocks: raise SystemExit(f'{f}: round trip differs; not moved')
+    indent = 1 if raw.startswith('{\n "') else 2
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps({k: v for k, v in st.items() if k not in MEDIA_KEYS}, indent=indent, ensure_ascii=False) + '\n')
+    return [f, p]
+
+def ny(day, t):
+    """A New York wall-clock time on `day`, as an aware UTC datetime."""
+    return dt.datetime.combine(day, t, NY).astimezone(dt.timezone.utc)
+
+
+def ny_stamp(day, t):
+    """The same, as the TOML value a post's `scheduled` field takes (e.g. 2027-03-15T13:45:00Z)."""
+    return ny(day, t).strftime('%Y-%m-%dT%H:%M:00Z')
 PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
 # The closing line of every generated video description (founder decision, December 10, 2026: the promise line beside
 # the Charter tagline; conversion path: a link to subscribe). Voice rules: distribution/VOICE.md.
@@ -614,8 +699,8 @@ def check_slots(posts, releases=None):
     reserved = reserved_days(releases)
     for wk, days in sorted(slot_days(posts).items()):
         for d, ids in sorted(days.items()):
-            if len([i for i in ids if i not in FOUNDER_EXCEPTIONS]) > 1 or (len(ids) > 1 and not any(i in FOUNDER_EXCEPTIONS for i in ids)):
-                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
+            if len(ids) > MAX_SLOT_POSTS_PER_DAY:
+                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); at most {MAX_SLOT_POSTS_PER_DAY} a day')
     weeks = {}
     for p in slot_posts(posts):
         d, slot = p.scheduled.date(), p.labels.get('slot')
@@ -627,8 +712,8 @@ def check_slots(posts, releases=None):
                 if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1] and p.id not in FOUNDER_EXCEPTIONS:
                     E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
                              f'{RELEASE_WINDOW_UTC[0]:02}:00 to {RELEASE_WINDOW_UTC[1]:02}:00 UTC')
-        elif d in reserved and p.id not in FOUNDER_EXCEPTIONS:
-            E.append(f'{p.id}: {slot} on {d}, a day reserved for a release (releases.toml); move it to a free day')
+        elif d in reserved and p.id not in FOUNDER_EXCEPTIONS and p.scheduled.astimezone(NY).time() < DAILY_POST_TIMES[1]:
+            E.append(f'{p.id}: {slot} in the morning slot on {d}, a day reserved for a release (releases.toml); use the midday or 4 PM slot')
     for wk, days in sorted(weeks.items()):
         if len(days) > MAX_SLOT_DAYS_PER_WEEK:
             E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
@@ -636,17 +721,44 @@ def check_slots(posts, releases=None):
     return E
 
 
+def slot_cap(day, reserved):
+    """Posts a day can hold: all three slots, two on a release day (the morning slot is the launch)."""
+    return MAX_SLOT_POSTS_PER_DAY - (1 if day in reserved else 0)
+
+
 def free_day(posts, after, occupied_extra=(), exclude=(), releases=None):
-    """The first date on or after `after` with no slot post, no promised post (occupied_extra, e.g. earlier
-    follow-ups of the same package) and no reserved release: where smaller posts go, so there is something most days."""
-    days = slot_days(posts, exclude)
-    taken = {d for w in days.values() for d in w} | set(occupied_extra) | reserved_days(releases)
+    """The first date on or after `after` with a free slot (three a day; two on a reserved release day): where smaller
+    posts go. occupied_extra lists days already promised in the same run (a day listed twice has two promised posts)."""
+    import collections
+    reserved = reserved_days(releases)
+    count = collections.Counter(d for w in slot_days(posts, exclude).values() for d, ids in w.items() for _ in ids)
+    count.update(occupied_extra)
     d = after
     for _ in range(400):
-        if d not in taken:
+        if count[d] < slot_cap(d, reserved):
             return d
         d += dt.timedelta(days=1)
     raise RuntimeError('no free day within 400 days')
+
+
+def slot_time(posts, day, promised=(), exclude=(), releases=None):
+    """New York time of the first free slot on `day`: morning, midday, then 4 PM. A slot is taken by a post within
+    MIN_SLOT_GAP_HOURS of it, by a promised post (promised lists days; the earliest slots are used first) or, on a release day,
+    by the launch (morning)."""
+    reserved = reserved_days(releases)
+    taken = []
+    for p in slot_posts(posts):
+        if p.id not in exclude and p.scheduled.date() == day:
+            taken.append(p.scheduled.astimezone(NY).time())
+    free = []
+    for t in DAILY_POST_TIMES:
+        if day in reserved and t == DAILY_POST_TIMES[0]:
+            continue
+        if not any(abs((dt.datetime.combine(day, t) - dt.datetime.combine(day, u)).total_seconds()) < MIN_SLOT_GAP_HOURS * 3600
+                   for u in taken):
+            free.append(t)
+    k = list(promised).count(day)
+    return free[k] if k < len(free) else (free or [DAILY_POST_TIMES[-1]])[-1]
 
 
 # Just-in-time outside review (founder, Dec 17, 2026, to cut cost): a post is reviewed in the nightly run once it is
@@ -683,6 +795,41 @@ def current_review(post):
     return None, None
 
 
+# Founder, Dec 19, 2026 (release-process audit item 2): at most three outside-review rounds per post, as for translations.
+# A round is a review of a new version made after the previous version had an open critical finding. After the third,
+# the post is not reviewed again: the writer holds it (distribution/held/ with the reason) or asks the coordinator,
+# instead of looping against its send time. #6's thread took seven rounds on Dec 19, 2026.
+MAX_REVIEW_ROUNDS = 3
+
+
+def open_criticals(rec):
+    answered = (rec or {}).get('responses', {})
+    return [x for x in (rec or {}).get('findings', []) if x.get('severity') == 'critical' and x.get('id') not in answered]
+
+
+def latest_review(post):
+    """The newest review record of any version of the post, or None."""
+    recs = []
+    for f in review_files(post):
+        try:
+            recs.append(json.load(open(f, encoding='utf-8')))
+        except ValueError:
+            continue
+    # the newest record: reviewed_at (a full time, since Dec 19, 2026) or its date; on a tie, the distribution/reviews copy
+    return max(enumerate(recs), key=lambda ir: (ir[1].get('reviewed_at') or ir[1].get('date', ''), ir[0]), default=(0, None))[1]
+
+
+def review_round(post):
+    """The round the post's current text would be reviewed in (1 for a first review or after a clean one)."""
+    import hashlib
+    prev = latest_review(post)
+    if prev is None:
+        return 1
+    if prev.get('post_sha256') == hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
+        return prev.get('round', 1)
+    return prev.get('round', 1) + 1 if open_criticals(prev) else 1
+
+
 def check_review(post):
     """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
     on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
@@ -695,6 +842,10 @@ def check_review(post):
         when = ('the nightly review covers it once it is within %d days of its slot' % REVIEW_WINDOW_DAYS
                 if not in_review_window(post) else 'the nightly review workflow reviews it')
         if review_files(post):
+            if review_round(post) > MAX_REVIEW_ROUNDS:
+                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
+                            'so this version is not reviewed again and is never sent; hold the post (distribution/held/, '
+                            'with the reason) or ask the coordinator (founder, Dec 19, 2026)'], []
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})

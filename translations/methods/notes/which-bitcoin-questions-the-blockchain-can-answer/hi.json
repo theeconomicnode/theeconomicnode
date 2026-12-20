@@ -1,0 +1,331 @@
+{
+ "lang": "hi",
+ "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "जाँचें कि Bitcoin का सवाल ब्लॉकचेन से हल हो सकता है या नहीं"
+  },
+  {
+   "kind": "description",
+   "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+   "tr": "Bitcoin के सार्वजनिक रिकॉर्ड से क्या पता चल सकता है और क्या नहीं, इसका चार-भागीय नक्शा; अध्ययन से पहले हमारा उपयोग, और किसी भी ऑन-चेन दावे पर इसका प्रयोग।"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">पद्धति नोट</span> <span class=\"muted\">13 दिसंबर 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "जाँचें कि Bitcoin का सवाल ब्लॉकचेन से हल हो सकता है या नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"ऑन-चेन डेटा दिखाता है\" Bitcoin पर लिखे लेखों में सबसे आम वाक्यांशों में से एक है, और सबसे कम जाँचे जाने वालों में से भी एक। कुछ सवालों का जवाब सचमुच Bitcoin के सार्वजनिक रिकॉर्ड से मिल सकता है। कुछ सवाल सिर्फ़ ऐसे दिखते हैं कि उनका जवाब वहाँ से मिल सकता है। कोई अध्ययन डिज़ाइन करने से पहले हम उसके सवाल को चार तरह की सीमाओं में से किसी एक में वर्गीकृत करते हैं; इन चारों को मिलाकर हम अवलोकनीयता की सीमा कहते हैं। यह नोट हमारे प्रकाशित अध्ययनों के उदाहरणों के साथ इन चारों को सामने रखता है, ताकि आप किसी भी दावे को इसी तरह वर्गीकृत कर सकें।"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "प्रकाशन का प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>पद्धति नोट: यह एक पद्धतिगत व्याख्या है, कोई अनुभवजन्य निष्कर्ष नहीं।</b> यह बताता है कि हम कैसे काम करते हैं। यह कोई परिणाम नहीं बताता, इसका कोई परिणाम-प्रकार नहीं है और इसे अध्ययन के रूप में गिना नहीं जाता।"
+  },
+  {
+   "kind": "text",
+   "en": "The four kinds of limit",
+   "tr": "सीमा के चार प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+   "tr": "ब्लॉकचेन अब तक पुष्ट हुए हर Bitcoin लेनदेन की पूरी, सार्वजनिक सूची है। फुल नोड (full node) एक कंप्यूटर है जो Bitcoin के लेनदेन और ब्लॉक को नेटवर्क के नियमों के अनुसार जाँचता है; हमारे सहित कुछ फुल नोड ब्लॉकचेन की पूरी प्रति भी रखते हैं। हर लेनदेन <b>आउटपुट</b> बनाता है: बिटकॉइन की वे राशियाँ, जिनमें से हर एक किसी खर्च की शर्त से बंधी होती है और जिन्हें बाद के लेनदेन खर्च कर सकते हैं (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">आउटपुट और भुगतान एक ही चीज़ नहीं हैं</a>)। जब कोई सवाल इस रिकॉर्ड से आगे जाता है, तो उसका कारण चार समूहों में से एक में आता है:"
+  },
+  {
+   "kind": "text",
+   "en": "Kind of limit",
+   "tr": "सीमा का प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "इसका मतलब"
+  },
+  {
+   "kind": "text",
+   "en": "Can it change?",
+   "tr": "क्या यह बदल सकती है?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>1. Not on the chain at all</b>",
+   "tr": "<b>1. चेन पर बिल्कुल नहीं है</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+   "tr": "जानकारी कभी ब्लॉकचेन पर लिखी ही नहीं गई, इसलिए सिर्फ़ ब्लॉकचेन डेटा से उसे वापस नहीं पाया जा सकता।"
+  },
+  {
+   "kind": "text",
+   "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+   "tr": "चेन से नहीं। बाहरी स्रोत सबूत जोड़ सकते हैं, लेकिन उसे किसी खास ऑन-चेन गतिविधि से जोड़ने के लिए उस संबंध के समर्थन में स्वतंत्र साक्ष्य चाहिए और यह संभव नहीं भी हो सकता।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>2. On the chain, but not in our data yet</b>",
+   "tr": "<b>2. चेन पर है, पर अभी हमारे डेटा में नहीं</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+   "tr": "जवाब पूरे रिकॉर्ड से दोबारा बनाया जा सकता है, लेकिन हमने जो डेटा निकाला है उसमें वह नहीं है।"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with a new scan of the chain.",
+   "tr": "हाँ, चेन को नए सिरे से स्कैन करके।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>3. Needs data from outside the chain</b>",
+   "tr": "<b>3. चेन के बाहर से डेटा चाहिए</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+   "tr": "चेन में जवाब का आधा हिस्सा है; बाकी आधा, जैसे कीमत, कहीं और है।"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, if a reliable outside source exists and its license allows the use.",
+   "tr": "हाँ, अगर कोई भरोसेमंद बाहरी स्रोत हो और उसका लाइसेंस इस उपयोग की अनुमति देता हो।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+   "tr": "<b>4. सिद्धांत में देखा जा सकता है, अभी भरोसे से मापा नहीं जा सकता</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+   "tr": "जवाब डेटा में मौजूद है, लेकिन उपलब्ध औज़ार उसे माप की त्रुटि से अलग नहीं कर पाते।"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with better measurement.",
+   "tr": "हाँ, बेहतर माप से।"
+  },
+  {
+   "kind": "text",
+   "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+   "tr": "पहली तरह की सीमा चेन डेटा के लिए एक दीवार है। बाकी तीन ऐसे अंतर हैं जिन्हें भरा जा सकता है। ये चारों परस्पर अपवर्जी नहीं हैं: एक ही सवाल पर एक साथ कई सीमाएँ लागू हो सकती हैं, जैसा कि अंत के उदाहरण दिखाते हैं। यह जानना कि सवाल किनसे टकराता है, तय करता है कि हम उसका अध्ययन करें, उसे नए सिरे से डिज़ाइन करें या अलग रख दें।"
+  },
+  {
+   "kind": "text",
+   "en": "1. Not on the chain at all",
+   "tr": "1. चेन पर बिल्कुल नहीं है"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+   "tr": "एक लेनदेन राशियाँ और खर्च की शर्तें दर्ज करता है। वह यह दर्ज नहीं करता कि किसने भेजा, क्यों भेजा, कहाँ से भेजा, या वास्तव में क्या हाथ बदला। इसलिए लोगों, देशों और इरादों के बारे में सवाल रिकॉर्ड से बाहर हैं। कितने लोग Bitcoin इस्तेमाल करते हैं, कोई भुगतान किस देश से आया और कोई कॉइन क्यों स्थानांतरित हुआ, ये सब इसी तरह के सवाल हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "इनमें से कुछ सीमाएँ आसानी से नज़र से छूट जाती हैं, क्योंकि चेन का कोई माप ऐसा लगता है जैसे वह उनका जवाब देता हो। खर्च होते समय किसी कॉइन की उम्र सटीक होती है, पर वह यह नहीं है कि किसी ने बिटकॉइन कितने समय तक रखा: अपने ही वॉलेट के बीच कॉइन ले जाने से उम्र फिर शून्य से शुरू हो जाती है। हमारा अध्ययन <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [छोटे बिटकॉइन कॉइन ज़्यादा बार खर्च होते हैं] मापता है कि मौजूदा कॉइन कितनी बार खर्च होते हैं, और साफ़ कहता है कि वह लोगों के बारे में कुछ नहीं कहता। यह उसी तरह की एक दूसरी सीमा जोड़ता है: खोए हुए कॉइन गिनती में बने रहते हैं और उन बहुत पुराने कॉइन जैसे ही दिखते हैं जो कभी खर्च नहीं होते, और चेन उन्हें अलग छाँटने का कोई तरीका नहीं देती।"
+  },
+  {
+   "kind": "text",
+   "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+   "tr": "बाहरी सबूत कभी-कभी इसमें कुछ जोड़ सकते हैं। उदाहरण के लिए, किसी सार्वजनिक कंपनी के अपने खुलासे बता सकते हैं कि उसके पास क्या है। लेकिन ऐसे सबूत को चेन की किसी खास गतिविधि से जोड़ने के लिए उस जुड़ाव के समर्थन में स्वतंत्र साक्ष्य चाहिए, यह संभव नहीं भी हो सकता, और निजी व्यक्तियों या निजी कंपनियों के लिए यह कभी नहीं किया जाता।"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+   "tr": "हम क्या करते हैं: सीमा को अध्ययन के \"यह क्या नहीं दिखाता\" खंड में बताते हैं, और अनुमान लगाकर उस सीमा को कभी दरकिनार नहीं करते। जो सवाल सिर्फ़ इस दीवार के उस पार अर्थ रखता है, उसे कोई डेटा देखने से पहले ही नए सिरे से डिज़ाइन किया जाता है या अलग रख दिया जाता है।"
+  },
+  {
+   "kind": "text",
+   "en": "2. On the chain, but not in our data yet",
+   "tr": "2. चेन पर है, पर अभी हमारे डेटा में नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+   "tr": "फुल नोड से डेटा निकालने में समय लगता है, इसलिए हम अक्सर एक छोटे एक्सट्रैक्ट से शुरू करते हैं: दैनिक कुल, या लेनदेन का एक नमूना। कुछ जवाब इस कटौती के बाद भी बचे रहते हैं और कुछ नहीं। नमूना किसी दर का अनुमान लगाने के लिए काफ़ी है, जैसे किसी खास उम्र के कॉइन कितनी बार खर्च होते हैं। लेकिन किसी पिछली तारीख पर कॉइन का पूरा भंडार, उम्र और राशि के हिसाब से छाँटकर, दोबारा बनाने के लिए वह काफ़ी नहीं है, क्योंकि बनाए गए कॉइन और खर्च हुए कॉइन का नमूना अलग-अलग लिया जाता है और दोनों के बीच का अंतर इतना अस्थिर (noisy) है कि उस पर भरोसा नहीं किया जा सकता।"
+  },
+  {
+   "kind": "text",
+   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "उस अध्ययन ने 1% के नमूने से खोजबीन की, फिर हर तिमाही की शुरुआत में 1,000 sats या उससे ज़्यादा के हर मौजूदा कॉइन को मापने के लिए पूरी चेन दोबारा बनाई। हमारा अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई बिटकॉइन में कीमत तय करता है?] एक ऐसा अंतर दर्ज करता है जिसे वह भर नहीं सका: बिटकॉइन में राउंड राशियों की ऐसी जाँच के लिए, जो राशि के आकार के अनुसार बदलती है, ऐसा डेटा चाहिए जो अध्ययन के एक्सट्रैक्ट में नहीं है, इसलिए सवाल का वह हिस्सा किसी बाद के स्कैन तक अपरीक्षित रहता है।"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+   "tr": "हम क्या करते हैं: बताते हैं कि कोई नतीजा किस एक्सट्रैक्ट पर टिका है, और जब किसी सवाल के लिए और डेटा चाहिए, तो मौजूदा डेटा को उसकी क्षमता से आगे खींचने के बजाय स्कैन की योजना बनाते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "3. Needs data from outside the chain",
+   "tr": "3. चेन के बाहर से डेटा चाहिए"
+  },
+  {
+   "kind": "text",
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "चेन में कीमतें नहीं होतीं। डॉलर के बारे में हर सवाल के लिए बाहरी कीमत श्रृंखला चाहिए। वह अध्ययन पूछता है कि क्या डॉलर में व्यक्त करने पर राशियाँ राउंड होती हैं, इसलिए वह हर आउटपुट का मूल्य किसी बाहरी स्रोत के दैनिक क्लोजिंग भाव से निकालता है, और कम उतार-चढ़ाव वाले दिनों की उसकी जाँच किसी एक्सचेंज के हर दिन के उच्च और निम्न भाव का इस्तेमाल करती है। दोनों को पेज पर उनकी सीमाओं के साथ बाहरी डेटा के रूप में चिह्नित किया गया है।"
+  },
+  {
+   "kind": "text",
+   "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+   "tr": "शुल्क की बोली एक और उदाहरण है। पुष्टि की प्रतीक्षा कर रहे लेनदेन हर नोड के <b>mempool</b> (अपुष्ट लेनदेन का मेमोरी पूल) में रहते हैं। किसी नोड का mempool एक अस्थायी, स्थानीय दृश्य है, पूरा ऐतिहासिक रिकॉर्ड नहीं। जिन बोलियों की जगह ऊँची बोलियाँ आ गईं, और जो लेनदेन कभी पुष्ट नहीं होते, वे ब्लॉकचेन में नहीं होते, इसलिए बाद में उनका अध्ययन करने के लिए उस समय पुष्टि की प्रतीक्षा में रहे पिछले लेनदेन का अलग से संग्रहीत डेटा चाहिए।"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
+   "tr": "हम क्या करते हैं: बाहरी डेटा का उपयोग केवल वहीं करते हैं जहाँ वह Bitcoin से जुड़े किसी सवाल का जवाब देने में सचमुच काफ़ी मदद करता हो, उसका स्रोत और लाइसेंस दर्ज करते हैं, और उस पर टिके हर दावे पर <b>बाहरी डेटासेट</b> (external dataset) का लेबल लगाते हैं; इसके अलावा <b>नोड डेटा</b> (node data) और <b>प्रॉक्सी</b> (proxy; व्यवहार का अनुमान लगाने के लिए एक अप्रत्यक्ष माप) के लेबल भी हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "4. Observable in principle, not measurable reliably now",
+   "tr": "4. सिद्धांत में देखा जा सकता है, अभी भरोसे से मापा नहीं जा सकता"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "कभी-कभी जवाब डेटा में होता है, लेकिन मापने का तरीका पर्याप्त बारीक नहीं है। <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई बिटकॉइन में कीमत तय करता है?] हर आउटपुट को दिन के क्लोजिंग भाव से मिलाता है, इसलिए जिस भुगतान की राशि डॉलर में राउंड संख्या के रूप में टाइप की गई थी, वह तब छूट सकता है जब दिन के भीतर कीमत बहुत हिलती है। 2025 के सबसे शांत दिनों में छोटे आउटपुट में से 5.5% की राशि डॉलर में राउंड थी (संयोग से राउंड दिखने का अपेक्षित अनुपात घटाने के बाद); सबसे अस्थिर दिनों में 1.2%। इस अंतर का एक हिस्सा पहचान में चूक से आता है और एक हिस्सा गतिविधि में अंतर से, क्योंकि अस्थिर दिनों में बिटकॉइन में राउंड राशि वाले आउटपुट का अनुपात भी बढ़ा। दैनिक कीमतों से दोनों को पूरी तरह अलग नहीं किया जा सकता; हर घंटे या हर ब्लॉक की कीमतें उपलब्ध हों तो ऐसा किया जा सकता है।"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+   "tr": "हम क्या करते हैं: नतीजे को उसकी अनिश्चितता के साथ बताते हैं, बताते हैं कि इस सवाल को सुलझाने के लिए किस तरह के बेहतर माप की ज़रूरत होगी, और ऐसा जवाब घोषित करने के बजाय, जिसे डेटा सहारा नहीं दे सकता, सवाल को खुला रखते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "Shown, or only suspected",
+   "tr": "दिखाई गई, या सिर्फ़ आशंका"
+  },
+  {
+   "kind": "text",
+   "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+   "tr": "किसी सीमा के बारे में तर्क दिया जा सकता है या उसे प्रदर्शित किया जा सकता है। हम इस फ़र्क को बनाए रखते हैं। कुछ सीमाएँ डेटा से दिखाई जाती हैं, जैसे माप को ऐसे कृत्रिम डेटा पर चलाकर जिसका सही जवाब पता है, या किसी नमूने की पूरी चेन से तुलना करके। कुछ अन्य सीमाओं के होने की सिर्फ़ आशंका होती है, इस आधार पर कि डेटा कैसे बनता है। आशंका वाली सीमा किसी माप पर भरोसा करने से पहले परीक्षण करने का कारण है, किसी सवाल को छोड़ देने का कारण नहीं। जो भी सीमा हमें मिलती है, उसका प्रकार, और वह दिखाई गई थी या सिर्फ़ आशंका थी, इसका एक चालू आंतरिक रिकॉर्ड रखते हैं, और कोई भी नया अध्ययन डिज़ाइन करने से पहले उसे पढ़ते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "Try it on a claim",
+   "tr": "किसी दावे पर आज़माएँ"
+  },
+  {
+   "kind": "text",
+   "en": "The same four questions work on anything that says \"on-chain data shows\":",
+   "tr": "यही चार सवाल हर उस बात पर काम करते हैं जो \"ऑन-चेन डेटा दिखाता है\" कहती है:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+   "tr": "<b>\"लंबी अवधि के धारक बेच रहे हैं।\"</b> चेन दिखाती है कि पुराने कॉइन खर्च हो रहे हैं (देखा जा सकता है)। उनके मालिक बेच रहे हैं या उन्हें लंबे समय से रखे हुए थे, यह पहली तरह की सीमा है: पुराना कॉइन बिना किसी के बेचे एक ही व्यक्ति के अपने वॉलेटों के बीच स्थानांतरित हो सकता है, और उसकी उम्र यह नहीं बताती कि कोई व्यक्ति कितने समय तक उसका मालिक रहा।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+   "tr": "<b>\"किसी खास देश में Bitcoin का उपयोग बढ़ रहा है।\"</b> चेन में देश नहीं होते। यह पहली तरह की सीमा है; सर्वेक्षण या ट्रेडिंग वॉल्यूम जैसे बाहरी स्रोत सबूत जोड़ सकते हैं, लेकिन उन्हें चेन के किसी खास रिकॉर्ड से जोड़ने के लिए उस जुड़ाव के समर्थन में स्वतंत्र साक्ष्य चाहिए और यह अक्सर संभव नहीं होता।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+   "tr": "<b>\"उपयोगकर्ता घबरा गए और अगले ब्लॉक में जगह पाने के लिए ज़रूरत से ज़्यादा भुगतान कर दिया।\"</b> चुकाया गया शुल्क चेन पर है। उससे पहले की बोली लगाने की प्रक्रिया के अध्ययन के लिए संग्रहीत mempool डेटा चाहिए (तीसरी तरह की सीमा), और घबराहट की बात उपयोगकर्ताओं के इरादे से जुड़ा दावा है (पहली)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+   "tr": "<b>\"ज़्यादातर छोटे भुगतान अब डॉलर में तय होते हैं।\"</b> जिन आउटपुट की राशि डॉलर में राउंड है, उन्हें बाहरी कीमतों से मापा जा सकता है (तीसरी तरह की सीमा), लेकिन आउटपुट भुगतान नहीं हैं (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [जब कोई लेनदेन भुगतान नहीं होता]), और पहचान इस पर निर्भर है कि उस क्षण कीमत कितनी अच्छी तरह पता है (चौथी)।"
+  },
+  {
+   "kind": "text",
+   "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+   "tr": "कोई दावा इन रेखाओं में से किसी को पार करने पर भी उपयोगी हो सकता है, बशर्ते वह बताए कि उसने कौन-सी रेखा पार की और वहाँ पहुँचने के लिए क्या मान लिया।"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "यह नोट क्या शामिल नहीं करता"
+  },
+  {
+   "kind": "text",
+   "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+   "tr": "यह सीमाओं के प्रकार और उन्हें हमारे इस्तेमाल करने के तरीके को बताता है। यह सभी सीमाओं की पूरी सूची नहीं है, यह कोई परिणाम नहीं बताता, और यह उन सिस्टम का वर्णन नहीं करता जिन पर हम डेटा प्रोसेस करते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "इस नोट के बारे में"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">पद्धति नोट</span> पद्धतिगत व्याख्या, कोई अनुभवजन्य निष्कर्ष नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "प्रकाशित"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "13 दिसंबर 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "प्रकाशक"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "लाइसेंस"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "पाठ <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; नोट का कोड MIT। <a href=\"/licence/\">विवरण</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "सूचकांक"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "हर प्रकाशन के साथ <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "उद्धरण"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [जाँचें कि Bitcoin का सवाल ब्लॉकचेन से हल हो सकता है या नहीं]. पद्धति नोट. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  }
+ ]
+}
