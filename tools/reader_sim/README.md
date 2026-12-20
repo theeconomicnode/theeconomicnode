@@ -20,6 +20,8 @@ The rules that follow from this are in `distribution/READING-ORDER.md` and `tool
 - A published article whose layer 1 is rewritten.
 - A new or rewritten entrance page (home, Start here, Research, About, Subscribe), a new chart with its title and note, and a batch of social posts: same method, with the text file holding the page, the chart's text, or one post.
 - Comparing two versions: give both to the same readers (same seed).
+- Methods notes and guides: test them with the readers-with-background panel (`brief_expert.txt`, `expert_panel.py`), not the newcomer brief. In 90 newcomer reads on December 20, 2026 the notes stayed at 1 to 3 of 6 "written for me" whatever the opening, while readers with background got what they came for and trust never fell. Newcomers meet the same ideas in each study's "What it doesn't show" and in the glossary.
+- The email journey (sign-up box, welcome email, weekly email, the next one): the brief and both test texts are in project files `audits/notes-email-journey-2026-12-20/sim/` (`brief_journey_*.txt`). Rerun it when the box, the welcome email or the weekly email's layout changes.
 
 ## How to run it
 
