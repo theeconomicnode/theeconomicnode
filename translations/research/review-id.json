@@ -1,48 +1,48 @@
 {
  "page": "/research/",
  "lang": "id",
- "translation_sha256": "d57fe7eede8465efa05ade72fac84ff7ca02573e4fb19a419d5524f96fa6a3aa",
- "source_sha256": "30ee8655dfebca20b75a28b0fdcc2f03f96d7cede0c9c7bc1fbe237ac7c080cf",
+ "translation_sha256": "f57270c7b867239705481baba58e119cd68c238327bccdbae4e654a9745dce7e",
+ "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 23622,
- "tokens_in": 5707,
- "tokens_out": 1159,
- "cost_usd": 0.0115,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 41740,
+ "tokens_in": 9660,
+ "tokens_out": 1756,
+ "cost_usd": 0.0184,
  "usage": {
-  "prompt_tokens": 5707,
-  "completion_tokens": 1159,
-  "total_tokens": 6866,
+  "prompt_tokens": 9660,
+  "completion_tokens": 1756,
+  "total_tokens": 11416,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 939,
+   "reasoning_tokens": 1489,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear what serves as the basis for testing the findings and how public sources are used to check the methods notes.",
+ "verdict": "Only after the fixes below. The translation risks narrowing the kind of results listed and obscuring how the pre-established protocol was used.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 6,
-   "problem": "“Diuji terhadap protokol” makes the protocol sound like the target of the test rather than the basis for testing the findings.",
-   "fix": "Temuan empiris orisinal yang diuji berdasarkan protokol yang ditetapkan sebelum pengujian dijalankan."
+   "segment": 4,
+   "problem": "“Hasil yang tidak menemukan apa pun, atau lebih sedikit dari yang kami harapkan” makes the results themselves do the finding, and “lebih sedikit” suggests a smaller count of findings. The English also covers results that fell short in scope or magnitude.",
+   "fix": "Hasil studi yang tidak menemukan apa pun atau yang temuannya lebih terbatas daripada yang kami perkirakan juga dicantumkan."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Diperiksa terhadap sumber publik” does not clearly convey that the notes are checked by comparing their contents with public sources.",
-   "fix": "diperiksa dengan membandingkan isinya dengan sumber publik"
+   "segment": 8,
+   "problem": "“Diuji terhadap protokol” can read as a comparison of the findings with the protocol itself, rather than as testing the findings using the rules set out in that protocol.",
+   "fix": "Temuan empiris orisinal yang diuji berdasarkan protokol yang ditetapkan sebelum pengujian dimulai."
   }
  ],
  "could_not_verify": [],
