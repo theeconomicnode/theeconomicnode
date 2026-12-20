@@ -44,12 +44,22 @@ from digest import check_text, plain_errors  # noqa: E402
 
 EMAIL = os.path.join(q.ROOT, 'distribution', 'welcome-email.md')
 START = f'{q.SITE}/reading-paths/'
+PROPOSED = os.path.join(q.ROOT, 'distribution', 'welcome-email-proposed.md')   # wording waiting for the founder's preview; not sent
+SAMPLE_SLUG = 'does-anyone-price-in-bitcoin'    # the published study whose own fields fill {{SAMPLE}}
 EXPLORE_LINE = f'[Explore our findings visually]({q.SITE}/research/explore/)'
 
 
 def explorer_live(root=None):
     reg = json.load(open(os.path.join(root or q.ROOT, 'studies.json'), encoding='utf-8'))
     return EXPLORER.live(sum(1 for x in reg['studies'] if x.get('published')))
+
+
+def sample(root=None):
+    """The shortest Monday email, quoted from a published study's own fields (never written here): its question, its
+    one-sentence finding and what it doesn't show. A quote block, so the welcome email shows what a reader will get."""
+    sj = json.load(open(os.path.join(root or q.ROOT, 'studies', SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
+    parts = [sj['reader_question'], sj['finding_sentence'], "What it doesn't show: " + sj['does_not_show']]
+    return '\n\n'.join('> ' + x.strip() for x in parts)
 
 
 def load(path=EMAIL):
@@ -59,15 +69,17 @@ def load(path=EMAIL):
     if not first.startswith('Subject: '):
         raise ValueError('distribution/welcome-email.md must start with "Subject: "')
     body = body.strip() + '\n'
+    if '{{SAMPLE}}' in body:
+        body = body.replace('{{SAMPLE}}', sample())
     if explorer_live():
         button = f'[**Explore the reading paths**]({START})'
         body = body.replace(button, f'{button}\n\n{EXPLORE_LINE}', 1)
     return first[len('Subject: '):].strip(), body
 
 
-def check(subject=None, body=None):
+def check(subject=None, body=None, path=EMAIL):
     if subject is None:
-        subject, body = load()
+        subject, body = load(path)
     # The playbook's rules, except where the sentence plainly denies the thing ("We won't ... price predictions").
     sents = re.split(r'(?<=[.!?])\s+', subject + '\n' + body)
     kept = ' '.join(x for x in sents if not re.search(r"\b(?:won't|will not|never)\b", x, re.I))
@@ -92,9 +104,10 @@ def _inline(t):
     return re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
 
 
-def preview(out):
-    subject, body = load()
-    paras = ''.join(f'<p>{_inline(" ".join(b.splitlines()))}</p>' for b in body.strip().split('\n\n'))
+def preview(out, path=EMAIL):
+    subject, body = load(path)
+    paras = ''.join((f'<blockquote>{_inline(" ".join(b.splitlines())[2:])}</blockquote>' if b.startswith('> ') else f'<p>{_inline(" ".join(b.splitlines()))}</p>')
+                    for b in body.strip().split('\n\n'))
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome email preview</title>
 <style>
@@ -105,6 +118,7 @@ header{{max-width:600px;margin:0 auto;padding:26px 18px 4px;font:15px/1.5 Inter,
 header b{{color:var(--ink);font-size:20px;display:block;margin-bottom:4px}}
 .mail{{max-width:600px;margin:18px auto 40px;background:var(--card);border-top:4px solid var(--acc);padding:22px 28px;border-radius:4px}}
 .meta{{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin:0}} h1{{font-size:24px;margin:6px 0 18px}}
+blockquote{{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid var(--acc);color:var(--mute)}}
 a{{color:var(--acc)}} a.btn{{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font:600 16px Inter,system-ui,sans-serif}}
 @media (max-width:520px){{.mail{{padding:18px 16px;margin:12px 8px 30px}} body{{font-size:16px}}}}
 </style></head><body><header><b>Welcome email for new subscribers</b>
@@ -224,7 +238,11 @@ def main(argv):
     ap.add_argument('--state')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--to')
+    ap.add_argument('--proposed', action='store_true', help='check or preview the proposed wording (distribution/welcome-email-proposed.md), never send it')
     a = ap.parse_args(argv)
+    path = PROPOSED if a.proposed else EMAIL
+    if a.proposed and a.cmd in ('send', 'probe'):
+        ap.error('the proposed wording is never sent; the founder approves it first, then it replaces welcome-email.md')
     if a.cmd in ('send', 'probe'):
         if not a.state:
             ap.error('--state is required')
@@ -244,12 +262,12 @@ def main(argv):
               and (site.get('newsletter') or {}).get('welcome_email') is True)
         return run(a.state, a.dry_run or not on)
     if a.cmd == 'check':
-        errs = check()
+        errs = check(path=path)
         print('\n'.join(f'FAIL  {e}' for e in errs) or 'OK  the welcome email passes')
         return 1 if errs else 0
     if not a.out:
         ap.error('preview needs an output path')
-    print(preview(a.out))
+    print(preview(a.out, path))
     return 0
 
 

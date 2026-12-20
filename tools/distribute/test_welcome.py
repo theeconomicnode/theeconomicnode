@@ -80,3 +80,22 @@ class WelcomeTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ProposedWelcomeTest(unittest.TestCase):
+    """The proposed welcome wording waits for the founder's preview: it must pass the same checks and never be sent."""
+
+    def test_proposed_passes_and_quotes_a_real_study(self):
+        s, b = w.load(w.PROPOSED)
+        self.assertEqual(w.check(s, b), [])
+        self.assertNotIn('{{SAMPLE}}', b)
+        sj = json.load(open(os.path.join(w.q.ROOT, 'studies', w.SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
+        self.assertIn(sj['finding_sentence'], b)
+        self.assertIn(sj['does_not_show'], b)
+
+    def test_live_wording_unchanged_by_the_proposal(self):
+        self.assertNotIn('hit reply', w.load()[1])
+
+    def test_proposed_is_never_sent(self):
+        with self.assertRaises(SystemExit):
+            w.main(['send', '--proposed', '--state', tempfile.mkdtemp()])
