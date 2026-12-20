@@ -185,6 +185,20 @@ class ChartAuditRules(unittest.TestCase):
         self.assertEqual(sc.picture_form(self.svg(lines(3)), sc.OTHER_LINES_MAX), [])
         self.assertTrue(any('4 lines' in w for w in sc.picture_form(self.svg(lines(4)), sc.OTHER_LINES_MAX)))
 
+    def test_picture_form_scatter_and_value_labels(self):
+        dots = ''.join(f'<circle cx="{i}" cy="{i}" r="3" fill="#c2571a"/>' for i in range(200))
+        trend = '<polyline points="0,0 9,9" fill="none" stroke="#c2571a"/>'
+        self.assertTrue(any('scatter' in w for w in sc.picture_form(self.svg(dots + trend))))
+        bars = ''.join(f'<rect x="20" y="{100 + 40 * i}" width="{100 + 50 * i}" height="24" fill="#c2571a"/>' for i in range(2))
+        labels = '<text x="48" y="99" font-size="13">43.7×</text><text x="48" y="139" font-size="13">2020–22</text>'
+        self.assertEqual(sc.picture_form(self.svg(bars + labels)), [])
+
+    def test_size_class_title_needs_coins_not_people(self):
+        self.assertTrue(sc.SIZE_CLASS.search('coins of 10,000+ BTC did over half the spending'))
+        self.assertTrue(sc.SIZE_CLASS.search('Coins of 100 BTC or more'))
+        self.assertFalse(sc.SIZE_CLASS.search('Bitcoin fees were 36% higher'))
+        self.assertTrue(sc.NOT_PEOPLE.search('This counts coins, not people or purchases'))
+
     def test_new_stop_words(self):
         for w in ('from one fortnight to the next', 'what happened, and two what-ifs'):
             self.assertTrue(sc.PLOT_WORDS.search(w), w)

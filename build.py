@@ -2223,7 +2223,9 @@ def chart_pages():
         desc = cap or alt
         if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
         desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
-        seo = search   # in full: a chart title is at most 80 characters (tools/standalone_check.py) and is never cut mid-sentence
+        # In full. A chart title is at most 80 characters (tools/standalone_check.py); a longer one, which that check
+        # already reports, is cut at a word so that no booked release is stopped by a title (chart_pages_check warns).
+        seo = search if len(search) <= 80 else search[:80].rsplit(' ', 1)[0].rstrip(',;:(') + '…'
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
@@ -2557,10 +2559,12 @@ def chart_pages_check():
         # One title per chart (warnings, not failures, so a booked release is never stopped by a title).
         shown = chart_shown_title(st, c)
         mt = re.search(r'<title>(.*?)</title>', doc, re.S)
-        if shown.endswith('…'):
+        if len(shown) > 80:
+            print(f'WARNING: {where}: the chart title is {len(shown)} characters, so the browser title is cut; keep it to 80')
+        elif shown.endswith('…'):
             print(f'WARNING: {where}: the chart has no title drawn in its image and none in content/chart-titles.json, '
                   f'so its title is the start of its caption, cut off ("{shown}"); draw the title in the chart')
-        elif mt and not html.unescape(mt.group(1)).startswith(shown):
+        elif mt and not re.sub(r'\s+', ' ', html.unescape(mt.group(1))).startswith(shown):
             print(f'WARNING: {where}: the browser title does not start with the chart\'s own title ("{shown}")')
     return bad
 

@@ -144,6 +144,9 @@ def check_study(d):
 
 CAPTION_MAX = 170
 CAPTION_POINTER = re.compile(r"^\W*(?:both|neither|these|those|the same|the (?:ratio|bar|line|gap|former|latter)\b(?! (?:between|of)\b))\b", re.I)
+MANY_DOTS = 60                 # more marks than three yearly lines carry: a scatter, whatever is drawn through it
+SIZE_CLASS = re.compile(r'\d[\d,.]*\s?\+\s?BTC|\d[\d,.]*\s?BTC or more|\bwhales?\b', re.I)
+NOT_PEOPLE = re.compile(r'not (?:people|holders|owners|persons)|coins, not', re.I)
 OTHER_LINES_MAX = 3            # a shared chart that is not the key chart: three lines still read (11 of 12 restated one correctly)
 CHART_FROM = '2026-12-19'     # studies dated from this day fail; older published studies warn until their next version
 UNDEFINED_TITLE = re.compile(r"^(?:both|these|those|this|that|the same)\b|\b(?:the bar|the line|the gap|the former|the latter)\b", re.I)
@@ -418,7 +421,9 @@ def picture_form(svg, lines_max=None):
         why.append(f'a chart of {dots} dots (a scatter or a long dot plot)')
     if not bars and not lines and not dots:
         why.append('no bars or line found in the drawing')
-    if MULTIPLYING.search(' '.join(ts)):
+    if dots > MANY_DOTS and not any('dots' in w for w in why):
+        why.append(f'{dots} dots (a scatter, even with a line through it)')
+    if any(MULTIPLYING.search(t) for t in ts):   # each label by itself: "43.7×" before "2020–22" is a value, not a scale
         why.append('a multiplying scale ("×2", "log scale")')
     return why
 
@@ -516,6 +521,12 @@ def check_charts(d):
             if why:
                 out.append(('WARN', f'{c["file"]}: this chart leaves the page as a picture (card, gallery, posts) and is not a simple one '
                                     f'({"; ".join(why)}); simplify it, or mark it "page_only" so it stays beside the article'))
+        if not c.get('page_only'):
+            t_, sub_, _ = chart_texts(svg)
+            head = f'{t_} {sub_}'
+            if SIZE_CLASS.search(head) and not NOT_PEOPLE.search(head):
+                out.append(('WARN', f'{c["file"]}: the title names a size class of coins ("{SIZE_CLASS.search(head).group(0)}") and neither title nor subtitle '
+                                    'says it counts coins, not people; 9 of 12 readers took such a picture for wealthy holders'))
         if c.get('page_only'):
             if c['file'] == kc:
                 out.append(('FAIL', f'{c["file"]}: a page-only chart cannot be the key chart; pick the clearest shared chart'))
