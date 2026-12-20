@@ -1,101 +1,120 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "es",
- "translation_sha256": "9e099b524af5b5b74734333bbca2f708e9bf9fe9cbb480e66d7ec1ffc65d1529",
+ "translation_sha256": "9e82461d4bfa004d01bd955a565760a77a3f46e32f644786baefa59cc60b6d1e",
  "source_sha256": "bbf05eb211b959824c42709c82ea0d1b3a5b5a5bf26579415ebae31e39cdf4f1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 141158,
- "tokens_in": 38719,
- "tokens_out": 6574,
- "cost_usd": 0.0716,
+ "bytes_sent": 141384,
+ "tokens_in": 38766,
+ "tokens_out": 7263,
+ "cost_usd": 0.0751,
  "usage": {
-  "prompt_tokens": 38719,
-  "completion_tokens": 6574,
-  "total_tokens": 45293,
+  "prompt_tokens": 38766,
+  "completion_tokens": 7263,
+  "total_tokens": 46029,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5464,
+   "reasoning_tokens": 5524,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La descripción pierde el tema del estudio cuando se lee por separado, varios textos de gráficos sustituyen expresiones claras por jerga sin explicar y algunos pasajes dejan ambiguo qué se midió o a qué se refieren las cifras.",
+ "verdict": "Solo después de aplicar las correcciones indicadas. El título y la descripción deben distinguir la frecuencia de movimiento de la cantidad movida o de la velocidad de una transacción. También hay que aclarar la referencia a la emisión acumulada y hacer comprensibles por sí solos varios textos alternativos de los gráficos.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 1,
-   "problem": "«Rotan más» introduce un término que el título no explica. Fuera de la página, no comunica con la misma claridad que las monedas grandes se mueven más rápido.",
-   "fix": "Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido"
+   "problem": "«Se mueven más» puede significar que se mueve una mayor cantidad de bitcoin. El título se refiere a la frecuencia de movimiento, no al volumen.",
+   "fix": "Las monedas grandes de bitcoin se mueven con más frecuencia, pero la brecha se ha reducido"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "«Una moneda» omite «bitcoin», por lo que la descripción aislada no identifica su tema. «Las grandes rotaron mucho más» tampoco deja claro, sin la definición del artículo, que el gasto era más frecuente.",
-   "fix": "¿Permite el tamaño de una moneda de bitcoin predecir con qué frecuencia se mueve? Entre 2014 y 2025, las monedas grandes se gastaron mucho más a menudo en relación con el saldo de cada grupo, pero la brecha bajó de unas 54 veces a 6.5 veces en 2023–25."
+   "problem": "«Se gastaron mucho más» puede leerse como un mayor volumen gastado, no como una mayor frecuencia en relación con el saldo. Además, «de 54 veces» omite el matiz de «about».",
+   "fix": "¿Predice el tamaño de una moneda de bitcoin la frecuencia con que se mueve? En 2014–2025, el bitcoin de las monedas grandes se gastó con mucha más frecuencia en relación con su saldo, pero la brecha se redujo de unas 54 veces a 6.5 veces en 2023–25."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 23,
-   "problem": "«Las franjas intermedias perdieron ritmo» introduce un rótulo de clasificación sin decir qué agrupan las franjas ni qué se hizo menos frecuente.",
-   "fix": "Año a año: las monedas medianas de bitcoin se gastaron menos a menudo y la brecha se redujo"
+   "segment": 4,
+   "problem": "«Se mueven más rápido» puede sugerir que las transacciones tardan menos. El hallazgo se refiere a la frecuencia con que se mueve el bitcoin, no al tiempo que tarda en moverse.",
+   "fix": "Las monedas grandes de bitcoin se mueven con más frecuencia, pero la brecha se ha reducido"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "«Las celdas más oscuras indican una rotación más alta» sustituye la indicación directa del original por un término que el lector tiene que interpretar sin la definición del artículo.",
-   "fix": "Cuántas veces al año se gastó el bitcoin de cada grupo de tamaño, en relación con el saldo del grupo, de 2014 a 2025 y en 2026 hasta el 8 de diciembre; cuanto más oscura la celda, más frecuente fue el gasto"
+   "severity": "critical",
+   "segment": 23,
+   "problem": "«Las franjas de tamaño intermedio se gastaron menos» puede indicar una caída del importe gastado. «The middle slowed» indica una caída del ritmo de gasto en relación con el saldo.",
+   "fix": "Año a año: bajó el ritmo de gasto de las monedas medianas y se redujo la brecha"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 25,
-   "problem": "«Las celdas más oscuras indican una rotación más alta» repite el término técnico en lugar de explicar qué significa el color: que el bitcoin se gastó más a menudo.",
-   "fix": "Las celdas más oscuras indican que el bitcoin de ese grupo se gastó más a menudo en relación con su saldo."
+   "segment": 56,
+   "problem": "«Rotación anual por tamaño de moneda» no explica por sí solo qué representan los puntos: el bitcoin gastado al año en relación con el saldo medio, no un recuento de monedas.",
+   "fix": "Gráfico de puntos del gasto anual de monedas de bitcoin por tamaño, expresado en múltiplos del saldo medio de cada franja. Se comparan tres periodos; en 2023–25, los puntos de todos los tamaños están mucho más juntos."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 37,
-   "problem": "«Las celdas más oscuras indican una rotación más alta» repite el término técnico en lugar de explicar qué significa el color: que el bitcoin se gastó más a menudo.",
-   "fix": "Las celdas más oscuras indican que el bitcoin de ese grupo se gastó más a menudo en relación con su saldo."
+   "segment": 65,
+   "problem": "El texto alternativo repite «rotación anual por tamaño de moneda» sin explicar qué mide cada punto.",
+   "fix": "Gráfico de puntos del gasto anual de monedas de bitcoin por tamaño, expresado en múltiplos del saldo medio de cada franja. Se comparan tres periodos; en 2023–25, los puntos de todos los tamaños están mucho más juntos."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 76,
-   "problem": "«Las más grandes […] bajaron de 44 al año […] a 17» puede leerse como una caída del número de monedas. Las cifras corresponden a la frecuencia anual de gasto en relación con el saldo.",
-   "fix": "Y en el grupo de las monedas más grandes, de 100 BTC o más, la frecuencia de gasto en relación con el saldo bajó a 17 veces al año, frente a 44 en 2014–19 y 74 en 2020–22."
+   "segment": 98,
+   "problem": "«Gráfico de pendientes de la rotación» no aclara la unidad de las cifras. Además, «el ajuste entre la rotación» de las dos franjas extremas puede sugerir que solo se ajustaron esas dos franjas, cuando la recta se ajustó a las ocho.",
+   "fix": "Gráfico de líneas en escala logarítmica del gasto anual de monedas de bitcoin por tamaño en tres periodos, expresado en múltiplos del saldo medio de cada franja. Para las monedas de 100 BTC o más, los valores son 43.7, 74.4 y 16.8; para las más pequeñas, 0.66, 0.65 y 1.95. Las líneas se acercan en 2023-25: al ajustar una recta a las ocho franjas, el cociente entre la mayor y la menor es de 54 veces, 38 veces y, por último, 6.5 veces."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 96,
-   "problem": "«Las tasas de rotación» introduce jerga en un título reutilizable. Sin la definición del artículo, no queda claro que lo que se acercó fue la frecuencia de gasto.",
-   "fix": "Las monedas grandes y pequeñas de bitcoin se gastaron a ritmos más parecidos"
+   "segment": 108,
+   "problem": "«Gráfico de pendientes de la rotación» deja sin explicar la unidad, y «el ajuste entre la rotación» de las franjas extremas puede confundirse con un ajuste hecho solo con esas dos franjas.",
+   "fix": "Gráfico de líneas en escala logarítmica del gasto anual de monedas de bitcoin por tamaño en tres periodos, expresado en múltiplos del saldo medio de cada franja. Para las monedas de 100 BTC o más, los valores son 43.7, 74.4 y 16.8; para las más pequeñas, 0.66, 0.65 y 1.95. Las líneas se acercan en 2023-25: al ajustar una recta a las ocho franjas, el cociente entre la mayor y la menor es de 54 veces, 38 veces y, por último, 6.5 veces."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 153,
-   "problem": "«Cuanto mayor es el billete» puede entenderse como una comparación de dimensiones físicas. La comparación del Banco Central Europeo se refiere a la denominación.",
-   "fix": "encontró que, cuanto mayor era la denominación del billete, más probable era que se guardara como reserva de valor"
+   "segment": 125,
+   "problem": "«Gráfico de piruletas de la rotación anual» no permite a un lector general latinoamericano saber qué muestran los puntos ni en qué unidad se expresan las cifras.",
+   "fix": "Gráfico con un punto al final de una línea para cada periodo. En las monedas de bitcoin de 100 BTC o más, el gasto anual equivalió a 43.7 veces el saldo medio en 2014-19, 74.4 en 2020-22, 16.8 en 2023-25 y 18.0 en 2026 hasta el 8 de diciembre. Los datos de ese último periodo se reservaron hasta la prueba."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 128,
+   "problem": "El texto alternativo repite «gráfico de piruletas de la rotación anual» sin explicar la representación ni la unidad de las cifras.",
+   "fix": "Gráfico con un punto al final de una línea para cada periodo. En las monedas de bitcoin de 100 BTC o más, el gasto anual equivalió a 43.7 veces el saldo medio en 2014-19, 74.4 en 2020-22, 16.8 en 2023-25 y 18.0 en 2026 hasta el 8 de diciembre. Los datos de ese último periodo se reservaron hasta la prueba."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 249,
+   "problem": "«La emisión en el bloque 979 414» se puede leer como lo emitido en ese único bloque. La prueba usa como referencia la emisión acumulada hasta esa altura de bloque.",
+   "fix": "T0: stock reconstruido entre el 99.9 % y el 100 % de la emisión acumulada hasta el bloque 979 414"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 298,
+   "problem": "«Agentes identificados mediante agrupamiento» puede sugerir que se estableció la identidad de los agentes. «Clustered agents» se refiere a agentes inferidos mediante agrupamiento, no a titulares identificados.",
+   "fix": "los agentes con mayores tenencias, inferidos mediante agrupamiento, presentaban una mayor velocidad de circulación"
   }
  ],
- "could_not_verify": [
-  "No se proporcionaron los gráficos renderizados, por lo que no pude comprobar cómo se combinan visualmente los rótulos repartidos entre varios segmentos."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
