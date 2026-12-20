@@ -1,44 +1,59 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
- "post_sha256": "73453dfb7c0f95fa15d817aa1a70e76f6e507cd02988c8d201495765b75c7cbd",
+ "post_sha256": "0a0935a6cca63952c005b79780ff580b832b341b84ac53fd10b7cd17466ddb04",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "1df837672b3225ac242f155695a407bb6694ca0d4da39676d98a4fc54ab84ab3",
+ "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0205,
+ "reviewed_with": 3,
+ "cost_usd": 0.0208,
  "usage": {
-  "prompt_tokens": 22291,
-  "completion_tokens": 3755,
-  "total_tokens": 26046,
+  "prompt_tokens": 27382,
+  "completion_tokens": 6986,
+  "total_tokens": 34368,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3191,
+   "reasoning_tokens": 5232,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The research claims are supported. The description repeats its explanation of the chance estimate.",
+ "verdict": "The main figures and population are supported. Revise the private outcome label and make the chart description informative on its own.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 10,
    "where": "YouTube part 1",
-   "problem": "The explanation that amounts “3% to 5% from the round number” estimate chance appears twice.",
-   "fix": "Remove the second parenthetical explanation, keeping the first."
+   "problem": "“Show how many chance alone would put there” appears twice and presents the chance count as known rather than estimated from nearby amounts.",
+   "fix": "Say once that amounts 3% to 5% from a round number estimate how many chance alone would put within 1%; the method assumes amounts are spread smoothly at that scale."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“Result: Confirmed” is an unexplained study outcome label, and “four separate tests” does not say what was compared.",
+   "fix": "Remove the outcome label and say that the order of the five currencies shows what was observed."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt",
+   "problem": "“The study’s key chart” does not describe the chart’s subject, units or period.",
+   "fix": "Describe the extra share of Bitcoin transaction amounts on round figures under $10,000 for the five currencies, from 2023 to November 2026."
   }
  ],
  "could_not_verify": [
-  "The video’s duration, narration, subtitles, voice model and human approval are not established by the supplied study.",
-  "The video itself is not supplied, so its chart’s displayed source, units, date range and caption cannot be checked."
+  "The supplied source does not establish the actual audio, subtitles, runtime, chart rendering, end card or Phonon attribution."
  ],
  "responses": {}
 }
