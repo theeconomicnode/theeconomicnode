@@ -278,15 +278,15 @@ def chart_warnings(b):
     items += [(f'{slug}/announcement part {i}', x.get('chart')) for i, x in enumerate((b.get('announcement') or {}).get('part', []), 1)]
     W = []
     for w, chart in items:
-        if not isinstance(chart, str) or not chart.endswith('.svg'):
+        if not isinstance(chart, str) or '.' not in chart:   # "bar" and the like name a card spec, not a file
             continue
-        f = os.path.join(sd, 'outputs', chart)
-        if not os.path.isfile(f):
-            continue   # check() reports a missing file
         if meta.get(chart, {}).get('page_only'):
             W.append(f'{w}: chart {chart} is marked page_only in study.json: it stays beside the article; attach the key chart, '
                      'a simple chart or a plain-sentence card (tools/STUDY-PACKAGE.md)')
             continue
+        f = os.path.join(sd, 'outputs', chart)
+        if not chart.lower().endswith('.svg') or not os.path.isfile(f):
+            continue   # only a drawing can be judged; check() reports a missing file
         why = sc.picture_form(open(f, encoding='utf-8').read(), None if chart == key else sc.OTHER_LINES_MAX)
         if why:
             W.append(f'{w}: chart {chart} is not a simple picture ({"; ".join(why)}); a post shows it with no article beside '
