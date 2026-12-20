@@ -107,6 +107,19 @@ class ReaderTests(unittest.TestCase):
         self.assertNotIn('@example.org', text)                          # aggregates only
         self.assertIn('Top countries: United States 60 (60%), Germany 25 (25%)', text)
         self.assertIn('Emails sent this month: 1; delivered 10, opened 6 (60%), clicked 2 (20%)', text)   # e0 is December
+        self.assertIn('#### Return and sign-up', text)
+        self.assertIn('Came back by email: 2 of 4 subscribers', text)
+
+    def test_signup_places_and_guess_taps(self):
+        self.assertEqual(R.signup_places({'/research/a/#mid': 2, '/research/a/': 1, '/subscribe/': 3, 'unknown': 1}),
+                         {'mid': 2, 'end': 1, 'other': 4})
+        L = '\n'.join(R.return_and_signup({'pages': [('guess-a-1', 5), ('/research/a/', 9), ('guess-a-2', 3)]},
+                                          {'new_pages': {'/research/a/#mid': 2}, 'returning': 1, 'active': 4},
+                                          [{'date': '2027-01-04', 'deliveries': 10, 'opens': 5, 'clicks': 1}]))
+        self.assertIn('box inside a study article 2, box at the end of a study article 0, other pages 0', L)
+        self.assertIn('guess-a-1 5; guess-a-2 3', L)
+        self.assertIn('Email of 2027-01-04: delivered 10, opened 5 (50%), clicked 1 (10%)', L)
+        self.assertIn('not connected (Buttondown)', '\n'.join(R.return_and_signup(None, None, None)))
 
     def test_monthly_snapshot(self):
         import json, tempfile

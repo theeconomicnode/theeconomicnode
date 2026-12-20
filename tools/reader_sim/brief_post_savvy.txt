@@ -1,0 +1,20 @@
+Role-play test of social media posts. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools.
+
+The file holds several unrelated posts, labelled POST A, POST B and so on, as they would appear at different times in a feed on X or Nostr, between bitcoin news, price talk and arguments.
+Simulate these readers one after another, each independently. They already know Bitcoin and follow many bitcoin accounts. They are on a phone. Use only what that person would know.
+S1: 38-year-old software engineer; has held bitcoin since 2017 and runs a node; reads X and Nostr daily; allergic to hype and to explanations that talk down
+S2: 31-year-old Bitcoin developer; knows outputs, fees and mining in depth; notices any loose technical wording at once; reposts only what is exactly right
+S3: 27-year-old economics PhD student; knows monetary economics, knows Bitcoin in outline; sceptical of bitcoin claims; wants to see how something was measured
+S4: 44-year-old financial journalist who covers crypto; scans for one quotable, checkable fact with its limit; distrusts promoters
+S5: 52-year-old small-business owner who buys a little bitcoin each month; follows many bitcoin accounts; likes facts to repeat to friends; not technical
+S6: 23-year-old trader; scrolls fast, follows price and news accounts; stops only for something new or surprising
+
+Be honest and realistic, not kind. Each reader gives a post about two seconds unless it stops them. They do not follow this account; the post was reposted by someone they follow. Judge each post separately, as if the others did not exist.
+
+Write a JSON array, one object per reader AND post, to the output file named below, and nothing else in it. Each object:
+{"reader":"S#", "post":"A", "stopped": true|false (did the first line stop the scroll), "read_all": true|false, "reason":"<why they stopped or scrolled on, 12 words max>", "sayback":"<what they think it said, one sentence, or empty if they scrolled past>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure" (would they now believe something the post did not say), "new_to_them": true|false (did it tell them something they did not already know), "talks_down": true|false (did the wording feel too basic or patronising for them), "imprecise":"<verbatim words they would call loose or wrong, or empty>", "would_repost": true|false, "would_follow": true|false, "tapped_link": true|false, "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site"|"an advert"|"", "writer_3_words":"<three adjectives for whoever wrote it, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

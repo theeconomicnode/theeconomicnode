@@ -22,7 +22,7 @@ Answering a finding: fix the translation (the next batch reviews the new text), 
 "responses": {"F2": "rejected: <reason>"} to review-<lang>.json. Critical and major findings block publication until
 one or the other is done.
 """
-import argparse, datetime as dt, json, os, subprocess, sys, time, urllib.error, urllib.request, uuid
+import argparse, datetime as dt, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -40,6 +40,7 @@ STANDARD = os.path.join(T.ROOT, 'distribution', 'WRITING-STANDARD.md')
 MAX_BYTES = 400_000
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
+FLAG_MAX_SHARE = 0.6  # a round 2-3 review sends only the flagged and edited segments, unless they are more than this share of the page
 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
 
@@ -55,13 +56,16 @@ def bundle(path, doc, lang):
     rows = [f'[{i}] ({s["kind"]})\nEN: {s["en"]}\nTR: {tr}' for i, (s, tr) in enumerate(zip(segs, trs), 1)]
     return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t
 
-def bundle_delta(path, doc, lang, nums):
+def bundle_delta(path, doc, lang, nums, followup=False):
     """Minimal-diff review: only the numbered segments that changed since the page's last review (same numbering as the
     whole page), plus the page title for orientation. The rest of the page was reviewed before and is not sent."""
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
     rows = [f'[{i}] ({segs[i - 1]["kind"]})\nEN: {segs[i - 1]["en"]}\nTR: {trs[i - 1]}' for i in nums if 0 < i <= len(segs)]
-    return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\nMINIMAL-DIFF REVIEW: the rest of this page was already reviewed. '
-            f'Review ONLY the segments below, which changed since then. Keep their numbers in your findings.\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t, rows
+    intro = ('FOLLOW-UP REVIEW: the rest of this page was reviewed before and had no finding in the segments left out. Review ONLY the '
+             'segments below, which were flagged last round or edited since. ' if followup else
+             'MINIMAL-DIFF REVIEW: the rest of this page was already reviewed. Review ONLY the segments below, which changed since then. ')
+    return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\n{intro}'
+            f'Keep their numbers in your findings.\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t, rows
 
 def cached_messages(system, user, cache=True):
     """Chat messages with one explicit cache breakpoint after the fixed system text, and the request-level options that
@@ -97,7 +101,42 @@ def rounds_done(path, lang, t):
     r = T.load(T.rfile(path, lang)) or {}
     return r.get('round', 1) if r.get('source_sha256') == source_sha(t) else 0
 
-def write_review(path, lang, t, res, brief_sha, size):
+def old_translation(path, lang, want):
+    """The translation file as it was when its review was written (the version whose hash the review records), from git
+    history, or None."""
+    f = os.path.relpath(T.tfile(path, lang), T.ROOT)
+    log = subprocess.run(['git', 'log', '--format=%H', '-n', '60', '--', f], cwd=T.ROOT, capture_output=True, text=True)
+    for c in log.stdout.split():
+        s = subprocess.run(['git', 'show', f'{c}:{f}'], cwd=T.ROOT, capture_output=True, text=True)
+        if s.returncode: continue
+        try: old = json.loads(s.stdout)
+        except ValueError: continue
+        if T.tr_hash(old) == want: return old
+    return None
+
+def flagged_scope(path, doc, lang, t):
+    """Round 2-3 reviews send only what the last review flagged or what has been edited since (founder, Dec 20, 2026,
+    to cut cost: in the Dec 19 test a flagged-segments check cost $0.21 against $0.54 for the whole page). Returns the
+    1-based segment numbers, or None when the whole page must go: no earlier review of this English, a minimal-diff
+    page, the reviewed text is not in git, nothing changed, or the segments are most of the page anyway. Segments that
+    were neither flagged nor edited had no finding and keep their review."""
+    r = T.load(T.rfile(path, lang))
+    if not r or r.get('source_sha256') != source_sha(t) or r.get('carried_over') or r.get('translation_sha256') == T.tr_hash(t): return None
+    old = old_translation(path, lang, r['translation_sha256'])
+    if not old: return None
+    segs = T.extract(doc); trs, _ = T.match(segs, t); otrs, _ = T.match(segs, old)
+    nums = {i for i, (a, b) in enumerate(zip(trs, otrs), 1) if a != b}
+    resp = r.get('responses') or {}
+    for f in r.get('findings') or []:
+        if f.get('severity') not in T.BLOCK_SEVERITIES or re.match(r'(rejected|limitation):\s*\S', resp.get(f.get('id'), '')): continue
+        try: n = int(f.get('segment'))
+        except (TypeError, ValueError): return None   # a finding about the whole page: send the whole page
+        if not 0 < n <= len(segs): return None        # a finding that points at no segment: send the whole page
+        nums.add(n)
+    if not nums or len(nums) > FLAG_MAX_SHARE * len(segs): return None
+    return sorted(nums)
+
+def write_review(path, lang, t, res, brief_sha, size, scope=None):
     rnd = rounds_done(path, lang, t) + 1
     msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
     try: out = json.loads(msg)
@@ -112,11 +151,20 @@ def write_review(path, lang, t, res, brief_sha, size):
            'usage': u,   # raw usage incl. cached-token details, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [],
            'responses': {}}
+    if scope:
+        rec['scope_segments'] = scope   # round 2-3: only these segments were sent; the rest had no finding and was not edited
+        old = T.load(T.rfile(path, lang))   # the earlier review, still on disk until it is overwritten below
+        for x in (old or {}).get('findings') or []:   # keep the audit trail of answered findings on the segments not sent
+            ans = (old.get('responses') or {}).get(x.get('id'), '')
+            if re.match(r'(rejected|limitation):\s*\S', ans) and x.get('segment') not in scope:
+                nid = f'{x["id"]}@r{rnd - 1}'
+                rec['findings'].append({**x, 'id': nid}); rec['responses'][nid] = ans
     f = T.rfile(path, lang)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(rec, ensure_ascii=False, indent=1) + '\n')
     md = [f'# Translation review: {T.tr_path(path, lang)}', '',
           f'Outside AI review, not peer review. Round {rnd} of at most {MAX_ROUNDS}. Reviewer {MODEL} (OpenAI), {rec["date"]}; brief sha256 `{brief_sha}`; '
           f'translation sha256 `{rec["translation_sha256"]}`; {rec["tokens_in"]} tokens in, {rec["tokens_out"]} out; about ${cost:.2f}.', '',
+          *([f'Segments reviewed this round: {scope} (flagged last round or edited since; the others had no finding and were not changed).', ''] if scope else []),
           '## Verdict', '', rec['verdict'], '', '## Findings', '']
     md += [f'- **{x["id"]}** ({x["severity"]}, segment {x["segment"]}): {x["problem"]}  \n  Proposed fix: {x["fix"]}' for x in findings] or ['None.']
     md += ['', '## Could not verify', ''] + ([f'- {x}' for x in rec['could_not_verify']] or ['Nothing listed.'])
@@ -200,16 +248,20 @@ def submit(a, key):
         for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
         work = [w for w in work if (w[0], w[2]) not in skip]
     for path, doc, lang in work:
-        user, t = bundle(path, doc, lang); size = len(user.encode()) + len(system.encode())
+        user, t = bundle(path, doc, lang)
         done = rounds_done(path, lang, t)
+        scope = None if getattr(a, 'full_round', False) or not done else flagged_scope(path, doc, lang, t)
+        if scope: user = bundle_delta(path, doc, lang, scope, followup=True)[0]
+        size = len(user.encode()) + len(system.encode())
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} rounds (limit {MAX_ROUNDS}). Restore the last reviewed text and '
                   'decline the remaining findings with reasons, drop it from this pull request, or use --extra-round for a critical fix.'); continue
         if size > MAX_BYTES: print(f'Not sent: {T.tr_path(path, lang)} is {size:,} bytes (limit {MAX_BYTES:,})'); continue
         cid = f'r{len(items)}'
         lines.append(request_line(cid, system, user))
-        items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size})
-        print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (round {done + 1}, about {size // 4:,} tokens)')
+        items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size, **({'scope': scope} if scope else {})})
+        print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (round {done + 1}, '
+              + (f'{len(scope)} flagged or edited segments, ' if scope else '') + f'about {size // 4:,} tokens)')
     dwork = delta_pending_pages()
     if getattr(a, 'changed_since', None):
         dwork = [w for w in dwork if (os.path.relpath(os.path.dirname(T.tfile(w[0], w[2])), T.TDIR), w[2]) in mine]
@@ -265,7 +317,7 @@ def collect(a, key):
             new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'])
             print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
                   f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
-        rec = write_review(it['page'], it['lang'], t, res['response']['body'], st['brief_sha256'], it['bytes'])
+        rec = write_review(it['page'], it['lang'], t, res['response']['body'], st['brief_sha256'], it['bytes'], it.get('scope'))
         blocking = sum(1 for x in rec['findings'] if x['severity'] in T.BLOCK_SEVERITIES)
         print(f'Reviewed {T.tr_path(it["page"], it["lang"])} (round {rec["round"]}): {len(rec["findings"])} findings, '
               f'{blocking} critical or major, about ${rec["cost_usd"]:.3f}')
@@ -276,6 +328,7 @@ def main():
     ap.add_argument('cmd', choices=['submit', 'collect'])
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
+    ap.add_argument('--full-round', action='store_true', help='send the whole page in round 2-3 instead of only its flagged and edited segments')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
     a = ap.parse_args()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
