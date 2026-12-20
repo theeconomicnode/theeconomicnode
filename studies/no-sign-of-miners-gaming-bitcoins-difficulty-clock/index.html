@@ -179,85 +179,21 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than the pace of the days before it would predict. We had set 5% in advance as the smallest slowdown that would matter.</li>
-<li><b>No meaningful clock-pushing:</b> the time written into the period's last block (its timestamp) was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.</li>
-<li><b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.</li>
-<li><b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.</li>
+<li><b>No meaningful slowdown before the reset:</b> we tested 235 two-week periods from December 2009 to late November 2026. Picture blocks (batches of transactions) that the earlier days' pace says should take 100 minutes. On the last day before a reset they took about 101.6 minutes on average, 1.6% longer. We had set 5% in advance as the smallest slowdown that would matter.</li>
+<li><b>No meaningful clock-pushing:</b> the time written into a period's last block (its timestamp) averaged 74 seconds later than our estimate of where it would otherwise have been. That is about an eighth of the 600 seconds that would matter, and not evidence of coordinated manipulation.</li>
+<li><b>Rules fixed first:</b> of 470 periods in all, we explored every other one first. Then we fixed the rules and ran the test once, on the other 235.</li>
+<li><b>What it doesn't show:</b> what any one miner or pool (a group of miners sharing work and rewards) did. One pool acting alone, or several canceling each other out, would not show.</li>
 </ul>
+<p>Below: why so small a trace is a surprise, and what an average over all miners can hide.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
-<h2>Why miners might be tempted</h2>
-<p>Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.</p>
-<p>Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.</p>
-<p>That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.</p>
-<p>The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.</p>
-<p>The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?</p>
 
-<h2>Two ways to lean on the clock</h2>
-<p>Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.</p>
-<p>The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.</p>
-<p>Pushed to the extreme by miners with most of the computing power, this second lever becomes the "time-warp" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.</p>
-<p>Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.</p>
-<figure class="fig" id="chart-thresholds">
-<p class="ctitle">Both tests land well short of the bar</p>
-<p class="csub">Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" width="600" height="318" role="img">
-<line x1="78.2" x2="78.2" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
-<text x="78.2" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-50%</text>
-<line x1="233.8" x2="233.8" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
-<text x="233.8" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
-<line x1="389.3" x2="389.3" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
-<text x="389.3" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">50%</text>
-<line x1="544.9" x2="544.9" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="544.9" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100%</text>
-<text x="538.9" y="312" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100% = smallest meaningful effect</text>
-<text x="16" y="28" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
-<line x1="186.7" x2="480.0" y1="52" y2="52" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="332.5" cy="52" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
-<text x="16" y="94" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
-<line x1="243.3" x2="302.2" y1="118" y2="118" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="272.0" cy="118" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
-<text x="16" y="160" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
-<line x1="39.0" x2="327.3" y1="184" y2="184" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-<circle cx="182.6" cy="184" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
-<text x="16" y="226" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
-<line x1="180.2" x2="236.5" y1="250" y2="250" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-<circle cx="208.7" cy="250" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
-</svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 361" width="420" height="361" role="img">
-<line x1="57.9" x2="57.9" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
-<text x="57.9" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">-50%</text>
-<line x1="162.6" x2="162.6" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
-<text x="162.6" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">0%</text>
-<line x1="267.3" x2="267.3" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
-<text x="267.3" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">50%</text>
-<line x1="372.1" x2="372.1" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="372.1" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">100%</text>
-<text x="366.1" y="354" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100% = smallest meaningful effect</text>
-<text x="16" y="31" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
-<line x1="130.9" x2="328.4" y1="58" y2="58" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="229.1" cy="58" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
-<text x="16" y="106" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
-<line x1="169.0" x2="208.6" y1="133" y2="133" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="188.3" cy="133" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
-<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
-<line x1="31.5" x2="225.6" y1="208" y2="208" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-<circle cx="128.1" cy="208" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
-<text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
-<line x1="126.5" x2="164.5" y1="283" y2="283" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-<circle cx="145.8" cy="283" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
-</svg>
-</div>
-<p class="read"><b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is "ruled out" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Test</th><th scope="col">Half</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Share of the smallest meaningful effect</th></tr></thead><tbody><tr><th scope="row">Slower last day</th><td>Confirmation</td><td>+1.6%</td><td>−0.7% to +3.9%</td><td>32%</td></tr><tr><th scope="row">Last timestamp pushed (seconds)</th><td>Confirmation</td><td>+74</td><td>+18 to +132</td><td>12%</td></tr><tr><th scope="row">Slower last day</th><td>Exploration</td><td>−0.8%</td><td>−3.0% to +1.5%</td><td>−16%</td></tr><tr><th scope="row">Last timestamp pushed (seconds)</th><td>Exploration</td><td>−48</td><td>−103 to +5</td><td>−8%</td></tr></tbody></table></div></details>
-<p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
-</figure>
+<h2>What this means for you</h2>
+<p>The question behind this is much older than Bitcoin. Suppose a group would gain if all its members held back, but each member gains more by not holding back. Do they hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.</p>
+<p>If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. A proposed rule change would close one such attack, in which miners with most of the computing power misdate blocks to drive difficulty down. This study does not test that attack.</p>
 
-<h2>No meaningful slowdown before the reset</h2>
-<p>Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.</p>
-<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.</p>
 <figure class="fig" id="chart-phase">
 <p class="ctitle">No meaningful slowdown before the reset</p>
 <p class="csub">How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)</p>
@@ -318,14 +254,15 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="376.7" y="104.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">last day +1.4%</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.</p>
+<p class="read"><b>How to read this:</b> each dot is one day of the two-week period, averaged over the 235 tested periods. Above 0 means blocks came slower than the period's trend, a straight line through its fourteen days. A slowdown by miners together before the reset would lift the last dot. It sits at +1.4% (the test, measured differently, gives 1.6%). The dashed line at 5% is for scale.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Day of period</th><th scope="col">Against trend</th></tr></thead><tbody><tr><th scope="row">1</th><td>+1.17%</td></tr><tr><th scope="row">2</th><td>−0.30%</td></tr><tr><th scope="row">3</th><td>−0.12%</td></tr><tr><th scope="row">4</th><td>+0.96%</td></tr><tr><th scope="row">5</th><td>−0.45%</td></tr><tr><th scope="row">6</th><td>−0.69%</td></tr><tr><th scope="row">7</th><td>−0.63%</td></tr><tr><th scope="row">8</th><td>−0.44%</td></tr><tr><th scope="row">9</th><td>−0.54%</td></tr><tr><th scope="row">10</th><td>+0.02%</td></tr><tr><th scope="row">11</th><td>−0.11%</td></tr><tr><th scope="row">12</th><td>+0.10%</td></tr><tr><th scope="row">13</th><td>−0.31%</td></tr><tr><th scope="row">14</th><td>+1.37%</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
 </figure>
 
-<h2>A small push in the clock</h2>
-<p>The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
-<p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.</p>
+<h2>The surprising part</h2>
+<p>The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).</p>
+<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.</p>
+
 <figure class="fig" id="chart-eras">
 <p class="ctitle">The timestamp shift by era, against the bar</p>
 <p class="csub">Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter</p>
@@ -372,44 +309,34 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="350.2" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">69 periods</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.</p>
+<p class="read"><b>How to read this:</b> each column is the average for one stretch of years in the tested half of the periods. The dashed line is 600 seconds, the smallest push we had set in advance as one that would matter. Every column sits far below it. The columns were not tested one by one, and the other half of the periods gave different figures (−12 seconds for 2022–26).</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Era</th><th scope="col">Periods</th><th scope="col">Timestamp shift (s)</th><th scope="col">Exploration half (s)</th></tr></thead><tbody><tr><th scope="row">To 2012</th><td>48</td><td>+35</td><td>−19</td></tr><tr><th scope="row">2013–17</th><td>69</td><td>+73</td><td>−52</td></tr><tr><th scope="row">2018–21</th><td>49</td><td>+32</td><td>−120</td></tr><tr><th scope="row">2022–26</th><td>69</td><td>+131</td><td>−12</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
 </figure>
 
-<h2>The surprising part</h2>
-<p>The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).</p>
-
 <h2>The strongest counterargument</h2>
 <p>An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it".</p>
-<p>The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.</p>
-<p>A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.</p>
-<p>What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.</p>
+<p>The small timestamp shift need not be anyone changing a clock, either. Mining software or pool conventions at the end of a period could produce it. That leaves the open question: who might act when the average hides it?</p>
 
-<h2>What it means</h2>
-<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.</p>
-<p>The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.</p>
+<h2>How we measured, in short</h2>
+<p>Take one two-week period. Bitcoin resets how hard mining is every 2,016 blocks, which is about fourteen days of 144 blocks each. For the slowdown test, we timed the last day's 144 blocks and compared that with the pace of the five days before it. Then we subtracted the same comparison made in the middle of the period, where no reset is near.</p>
+<p>For the clock test, we compared the gap into the period's last block with the gap out of it. A time written later than the true time makes the first gap longer and the second shorter. We did this for each of the 235 tested periods and averaged.</p>
+<p>The full method, and a chart that sets both results against the smallest effects that would matter, are in <a href="#how-we-measured">Methods and full results</a>.</p>
 
 <h2>What we can't tell</h2>
-<p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.</p>
+<p>Three limits matter most:</p>
 <ul>
 <li><b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.</li>
-<li><b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.</li>
+<li><b>Small or isolated effects.</b> The test cannot rule out isolated manipulation by one miner or pool, or effects below the 5% and the 600 seconds we set in advance.</li>
 <li><b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.</li>
-<li><b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.</li>
 </ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
 
-<h2>Where this came from, and what comes next</h2>
-<p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.</p>
-<p>That leaves the more interesting question: who might act when the average hides it?</p>
+<h2>What comes next</h2>
 <div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
 <!-- next-questions -->
 <ul><li>Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?</li><li>What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?</li></ul>
 <!-- /next-questions --></div>
-
-<h2>What this means for you</h2>
-<p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.</p>
-<p>The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.</p>
 
 <h2>Questions</h2>
 <div class="qa"><h3>Would slowing down actually pay?</h3><p>Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.</p></div>
@@ -461,6 +388,101 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.</li>
 <li><b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.</li>
 </ul>
+<h3 id="background">Why miners might be tempted</h3>
+<p>Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.</p>
+<p>Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.</p>
+<p>That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.</p>
+<p>The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.</p>
+<p>The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?</p>
+<h3 id="how-we-measured">Two ways to lean on the clock</h3>
+<p>Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.</p>
+<p>The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.</p>
+<p>Pushed to the extreme by miners with most of the computing power, this second lever becomes the "time-warp" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.</p>
+<p>Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.</p>
+<figure class="fig" id="chart-thresholds">
+<p class="ctitle">Both tests land well short of the bar</p>
+<p class="csub">Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" width="600" height="318" role="img">
+<line x1="78.2" x2="78.2" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="78.2" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-50%</text>
+<line x1="233.8" x2="233.8" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<text x="233.8" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<line x1="389.3" x2="389.3" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="389.3" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">50%</text>
+<line x1="544.9" x2="544.9" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="544.9" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100%</text>
+<text x="538.9" y="312" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100% = smallest meaningful effect</text>
+<text x="16" y="28" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
+<line x1="186.7" x2="480.0" y1="52" y2="52" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="332.5" cy="52" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="94" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
+<line x1="243.3" x2="302.2" y1="118" y2="118" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="272.0" cy="118" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="160" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
+<line x1="39.0" x2="327.3" y1="184" y2="184" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="182.6" cy="184" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+<text x="16" y="226" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
+<line x1="180.2" x2="236.5" y1="250" y2="250" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="208.7" cy="250" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 361" width="420" height="361" role="img">
+<line x1="57.9" x2="57.9" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="57.9" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">-50%</text>
+<line x1="162.6" x2="162.6" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<text x="162.6" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">0%</text>
+<line x1="267.3" x2="267.3" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="267.3" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">50%</text>
+<line x1="372.1" x2="372.1" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="372.1" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">100%</text>
+<text x="366.1" y="354" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100% = smallest meaningful effect</text>
+<text x="16" y="31" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
+<line x1="130.9" x2="328.4" y1="58" y2="58" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="229.1" cy="58" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="106" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
+<line x1="169.0" x2="208.6" y1="133" y2="133" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="188.3" cy="133" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
+<line x1="31.5" x2="225.6" y1="208" y2="208" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="128.1" cy="208" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+<text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
+<line x1="126.5" x2="164.5" y1="283" y2="283" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="145.8" cy="283" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is "ruled out" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Test</th><th scope="col">Half</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Share of the smallest meaningful effect</th></tr></thead><tbody><tr><th scope="row">Slower last day</th><td>Confirmation</td><td>+1.6%</td><td>−0.7% to +3.9%</td><td>32%</td></tr><tr><th scope="row">Last timestamp pushed (seconds)</th><td>Confirmation</td><td>+74</td><td>+18 to +132</td><td>12%</td></tr><tr><th scope="row">Slower last day</th><td>Exploration</td><td>−0.8%</td><td>−3.0% to +1.5%</td><td>−16%</td></tr><tr><th scope="row">Last timestamp pushed (seconds)</th><td>Exploration</td><td>−48</td><td>−103 to +5</td><td>−8%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
+</figure>
+<h3 id="slowdown-in-full">No meaningful slowdown before the reset</h3>
+<p>Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.</p>
+<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.</p>
+<h3 id="clock-in-full">A small push in the clock</h3>
+<p>The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
+<p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.</p>
+<h3 id="chart-notes">Chart notes in full</h3>
+<p class="read"><b>No meaningful slowdown before the reset.</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.</p>
+<p class="read"><b>The timestamp shift by era, against the bar.</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.</p>
+<h3 id="counterargument-in-full">The strongest counterargument, in full</h3>
+<p>An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it".</p>
+<p>The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.</p>
+<p>A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.</p>
+<p>What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.</p>
+<h3 id="interpretation">What it means, in full</h3>
+<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.</p>
+<p>The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.</p>
+<p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.</p>
+<p>The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.</p>
+<h3 id="limits">All the limits</h3>
+<p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.</p>
+<ul>
+<li><b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.</li>
+<li><b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.</li>
+<li><b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.</li>
+<li><b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.</li>
+</ul>
+<h3 id="where-this-came-from">Where this came from</h3>
+<p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.</p>
+<p>That leaves the more interesting question: who might act when the average hides it?</p>
 <h3>What this adds to earlier work</h3>
 <p><a href="https://arxiv.org/abs/1902.03899">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href="https://arxiv.org/abs/2606.03153">Kim and Seo</a> modelled miners who delay starting ("mining gaps") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href="https://arxiv.org/abs/2610.22451">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href="https://bips.dev/54">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.</p>
 <p>Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.</p>
