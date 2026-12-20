@@ -26,6 +26,14 @@ text past the chart's edges, judged from each text's position and anchor. Shared
 the chart ("set in advance", "main test", "Population B"; "the bar" fails), on more than two ranges written into labels as
 "(a to b)" (draw them instead), and on "points" or "pts" with no "percentage" to say what kind of points. A page-only chart can't
 be the key chart.
+CHART RULES FROM THE DECEMBER 20, 2026 CHART AUDIT (STUDY-PACKAGE.md "Chart rules from the reader tests"). All warn; they
+were added as warnings and are raised to failures only by a recorded decision:
+  words inside the plot that simulated newcomers stopped at ("sats", "tenth", "log scale", "annualised", "beyond chance",
+  "Fixed age mix", "timestamp shift", "inscriptions", "×2"), looked for in every label of a shared chart, not only its title;
+  a number axis that runs backwards (high values on the left, or at the bottom), or a note that has to say so ("fewer to
+  the right"): a chart reads in the direction of its title;
+  a colour that is not in tools/chart_palette.py;
+  a chart whose title on the page differs from the title drawn in its image: one title per chart.
 """
 import json, os, re, sys
 
@@ -238,6 +246,171 @@ def _geometry(svg):
     return out
 
 
+# Words inside the plot that simulated newcomers stopped at (chart audit and reader tests, December 20, 2026;
+# distribution/READING-ORDER.md, "Charts"). Looked for in every line of a shared chart. A warning: a few have plain uses.
+PLOT_WORDS = re.compile(r"\b(?:sats|satoshis?|tenths?|deciles?|quintiles?|percentiles?|log(?:arithmic)?[- ]scale|annuali[sz]ed|"
+                        r"beyond chance|fixed age mix|timestamp shift|the test['’]s bar|inscriptions?|basis points|bps|"
+                        r"vbytes?|sat/vB|p[- ]?value|std\.? ?dev|sigma)\b|[×÷]\s?\d", re.I)
+SAYS_REVERSED = re.compile(r"\b(?:fewer|less|lower|smaller|slower|older|weaker|cheaper) (?:to|on) the right\b|"
+                           r"\b(?:more|higher|larger|bigger|faster|newer|stronger|dearer) (?:to|on) the left\b|"
+                           r"\b(?:reversed|inverted|flipped) (?:axis|scale)\b|\baxis (?:is )?(?:reversed|inverted|flipped)\b", re.I)
+_TICK = re.compile(r"^[−+-]?\$?\d[\d,]*(?:\.\d+)?\s?(?:%|[kKmM]|bn|pp)?$")
+
+
+def _tick_value(t):
+    """The number a tick label stands for, or None when the label is not a bare number ("2013–16", "100 BTC or more")."""
+    t = t.strip()
+    if not _TICK.match(t):
+        return None
+    v = float(re.sub(r"[^\d.]", '', t.replace(',', '')) or 0)
+    mult = {'k': 1e3, 'm': 1e6}.get(t[-1].lower(), 1e9 if t.endswith('bn') else 1)
+    return (-v if t[0] in '−-' else v) * mult
+
+
+def _placed_text(svg):
+    """(x, y, anchor, text) of every <text> with no <tspan> lines, shifted by the translate() of the groups around it."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(svg)
+    except ET.ParseError:
+        return []
+    out = []
+
+    def num(v):
+        try:
+            return float(str(v).split()[0])
+        except (TypeError, ValueError, IndexError):
+            return 0.0
+
+    def walk(el, dx, dy, anchor):
+        m = re.match(r'\s*translate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+))?', el.get('transform') or '')
+        if m:
+            dx += float(m.group(1)); dy += float(m.group(2) or 0)
+        anchor = el.get('text-anchor') or anchor
+        if el.tag.split('}')[-1] == 'text':
+            if not len(el) and 'rotate' not in (el.get('transform') or ''):
+                out.append((num(el.get('x')) + dx, num(el.get('y')) + dy, anchor, (el.text or '').strip()))
+            return
+        for ch in el:
+            walk(ch, dx, dy, anchor)
+    walk(root, 0.0, 0.0, 'start')
+    return out
+
+
+def reversed_axes(svg):
+    """Names of number axes that run backwards: 'across' when the tick values fall from left to right, 'up' when they
+    grow downwards. An axis is three or more bare-number labels on one line (across) or in one right-aligned column (up).
+    Years in a column are left alone: a table of years reads from the top down."""
+    rows, cols = {}, {}
+    for x, y, anchor, t in _placed_text(svg):
+        v = _tick_value(t)
+        if v is None:
+            continue
+        rows.setdefault(round(y), []).append((x, v))
+        if anchor == 'end':
+            cols.setdefault(round(x), []).append((y, v))
+    bad = []
+    for pts in rows.values():
+        vals = [v for _, v in sorted(pts)]
+        if len(vals) >= 3 and all(a > b for a, b in zip(vals, vals[1:])):
+            bad.append('across')
+    for pts in cols.values():
+        vals = [v for _, v in sorted(pts)]
+        if len(vals) >= 3 and all(a < b for a, b in zip(vals, vals[1:])) and not all(v == int(v) and 1990 <= v <= 2100 for v in vals):
+            bad.append('up')
+    return sorted(set(bad))
+
+
+def check_direction(svg, name='chart'):
+    """A chart reads in the direction of its title (chart audit, December 20, 2026): no number axis that runs backwards,
+    and no note that has to tell the reader it does."""
+    out = []
+    for ax in reversed_axes(svg):
+        out.append(('WARN', f'{name}: the number axis {"across" if ax == "across" else "going up"} runs backwards '
+                            f'({"high values on the left" if ax == "across" else "high values at the bottom"}); '
+                            'draw it the usual way round, so the chart reads in the direction of its title'))
+    m = SAYS_REVERSED.search(' '.join(chart_texts(svg)[2]))
+    if m:
+        out.append(('WARN', f'{name}: "{m.group(0)}" tells the reader an axis runs backwards; turn the axis round instead'))
+    return out
+
+
+def check_palette(svg, name='chart'):
+    """Every colour in a published chart comes from tools/chart_palette.py (one colour system; chart audit, December 20, 2026)."""
+    import chart_palette
+    ok = {c.lower() for c in chart_palette.ALL}
+
+    def six(c):
+        c = c.lower()
+        return '#' + ''.join(ch * 2 for ch in c[1:]) if len(c) == 4 else c[:7]
+    used = {six(c) for c in re.findall(r'(?:fill|stroke|stop-color|color)\s*[=:]\s*"?\s*(#[0-9a-fA-F]{3,8})\b', svg)}
+    odd = sorted(used - ok)
+    if odd:
+        return [('WARN', f'{name}: colour{"s" if len(odd) > 1 else ""} {", ".join(odd[:4])} not in tools/chart_palette.py; '
+                         'use its series colours, or chart_palette.ordered(n) for ordered groups')]
+    return []
+
+
+def _norm_title(t):
+    import html as _h
+    t = _h.unescape(re.sub(r'<[^>]+>', '', t or '')).lower().replace('’', "'").replace('–', '-').replace('—', '-')
+    return re.sub(r'\s+', ' ', re.sub(r"[^\w%$'+-]+", ' ', t)).strip()
+
+
+def page_chart_title(page, figure):
+    """The title the study page prints over a chart: <p class="ctitle"> inside <figure id="...">, or ''."""
+    m = re.search(r'(?is)<figure\b[^>]*\bid="' + re.escape(figure or '\0') + r'"[^>]*>(.*?)</figure>', page or '')
+    t = re.search(r'(?is)<p class="ctitle"[^>]*>(.*?)</p>', m.group(1)) if m else None
+    import html as _h
+    return re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', '', t.group(1)))).strip() if t else ''
+
+
+def check_one_title(svg, page, figure, name='chart'):
+    """One title per chart (chart audit, December 20, 2026): the title on the page is the title drawn in the image, which
+    is also the heading in the chart gallery. Simulated readers who saw a stronger title on one of them left with a
+    stronger belief than the study supports."""
+    on_page, in_image = page_chart_title(page, figure), chart_texts(svg)[0]
+    if on_page and in_image and _norm_title(on_page) != _norm_title(in_image):
+        return [('WARN', f'{name}: the page titles this chart "{on_page}" and its image says "{in_image}"; '
+                         'use one title for both, never stronger than the picture')]
+    return []
+
+
+MULTIPLYING = re.compile(r"[×÷]\s?\d|\blog(?:arithmic)?[- ]scale\b|\beach (?:step|gridline)[^.]{0,40}\b(?:multipl|times|doubl)", re.I)
+KEY_BARS_MAX, KEY_LINES_MAX = 7, 2
+
+
+def key_chart_form(svg):
+    """Why a chart is not the simplest honest picture for a key chart, as a list of short reasons ([] = fine). The key
+    chart is the one that travels (register, gallery, posts, link previews). Shown as a picture with no article, a few
+    bars with the number in the title stopped 12 of 12 simulated readers and all 12 restated it correctly; scatters,
+    dot plots and charts of several lines stopped 1 to 7 (chart audit, December 20, 2026). Judged from the drawing:
+    bars are <rect>s other than the background and legend squares, lines are unfilled <polyline>/<path>s, dots <circle>s."""
+    m = re.search(r'viewBox="0 0 ([\d.]+)', svg)
+    width = float(m.group(1)) if m else 600.0
+    num = lambda a, k: float((re.search(r'\b%s="([\d.]+)' % k, a) or [0, '0'])[1])
+    bars = [a for a in re.findall(r'<rect\b([^>]*)>', svg)
+            if num(a, 'width') < width * 0.98 and not (num(a, 'width') == num(a, 'height') and num(a, 'width') <= 20)
+            and not re.search(r'fill="none"', a)]
+    lines = [a for a in re.findall(r'<(?:polyline|path)\b([^>]*)>', svg) if re.search(r'fill="none"', a) and 'stroke=' in a]
+    dots = len(re.findall(r'<circle\b', svg))
+    title, _, ts = chart_texts(svg)
+    why = []
+    if len(bars) > KEY_BARS_MAX:
+        why.append(f'{len(bars)} bars or cells (at most {KEY_BARS_MAX})')
+    if len(lines) > KEY_LINES_MAX:
+        why.append(f'{len(lines)} lines (one, or two to compare)')
+    if not bars and not lines and dots > KEY_BARS_MAX:
+        why.append(f'a chart of {dots} dots (a scatter or a long dot plot)')
+    if not bars and not lines and not dots:
+        why.append('no bars or line found in the drawing')
+    if MULTIPLYING.search(' '.join(ts)):
+        why.append('a multiplying scale ("×2", "log scale")')
+    if not re.search(r'\d', title):
+        why.append('no number in the title')
+    return why
+
+
 def check_mechanics(svg, name='chart'):
     """Checks that apply to every chart, shared or page-only: one typeface, nothing drawn past the edges."""
     out = []
@@ -290,6 +463,11 @@ def check_chart(svg, name='chart'):
         out.append(('WARN', f'{name}: {len(rng)} labels write out a range ("{rng[0][:40]}"); draw ranges, do not write them'))
     if BARE_POINTS.search(allt) and not re.search(r'percentage', allt, re.I):
         out.append(('WARN', f'{name}: "points" with no unit; say "percentage points" once'))
+    pw = sorted({m.group(0).lower() for t in ts for m in PLOT_WORDS.finditer(t)})
+    if pw:
+        out.append(('WARN', f'{name}: words in the chart that readers new to Bitcoin stopped at ({", ".join(pw[:6])}); '
+                            'use the words from the article, or say it in the title'))
+    out += check_direction(svg, name)
     return out
 
 
@@ -301,6 +479,8 @@ def check_charts(d):
         return []
     new = str(sj.get('date') or '') >= CHART_FROM
     out = []
+    ip = os.path.join(d, 'index.html')
+    page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.isfile(ip) else ''
     kc = (sj.get('key_chart') or {}).get('file')
     for c in sj.get('charts', []) or []:
         p = os.path.join(d, 'outputs', c.get('file', ''))
@@ -309,6 +489,7 @@ def check_charts(d):
         svg = open(p, encoding='utf-8').read()
         for lvl, msg in check_mechanics(svg, c['file']):
             out.append((lvl if new else 'WARN', msg))
+        out += check_palette(svg, c['file']) + check_one_title(svg, page, c.get('figure'), c['file'])
         if c.get('page_only'):
             if c['file'] == kc:
                 out.append(('FAIL', f'{c["file"]}: a page-only chart cannot be the key chart; pick the clearest shared chart'))

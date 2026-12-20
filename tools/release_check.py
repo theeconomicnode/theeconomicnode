@@ -126,6 +126,14 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      when the article carries a general disclaimer (any mention of "bitcoin as an investment", "financial advice" or
      "investment advice").
      The site footer carries it once; limits in the article are about this finding.
+ 35. Main chart note (founder approval, Dec 20, 2026, chart audit; distribution/READING-ORDER.md "Charts"): WARN when
+     the note under the article's first chart passes 60 words. Aim for about 40, starting with what to look at.
+ 36. Key chart form (same approval; tools/STUDY-PACKAGE.md "Chart rules from the reader tests"): WARN when the key
+     chart is not the simplest honest picture, a few bars or one line with the number in the title: more than 7 bars or
+     cells, more than two lines, a scatter or long dot plot, a multiplying scale, or no number in the title
+     (tools/standalone_check.py key_chart_form). The same standalone check now also warns, inside check "standalone
+     reused texts", on words in the plot that newcomers stopped at, a number axis that runs backwards, a colour outside
+     tools/chart_palette.py and a page chart title that differs from the title in the image.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -371,6 +379,32 @@ def rhythm_warnings(page):
     long = [n for n in words if n > RHYTHM_GAP]
     if long: w.append(f'{len(long)} run(s) of text without a chart longer than {RHYTHM_GAP} words (longest {max(long)})')
     return w, charts, total
+
+NOTE_WORDS, NOTE_AIM = 60, 40
+
+def chart_note_warnings(page):
+    """Main chart note (founder approval, Dec 20, 2026, chart audit; distribution/READING-ORDER.md item 4 and "Charts"):
+    the note under the article's first chart is at most 60 words, and best about 40 that start with what to look at.
+    About half of simulated readers read only its first sentence. A warning only."""
+    m = re.search(r'(?is)<figure\b.*?</figure>', layer1_html(page))
+    note = re.search(r'(?is)<p class="read"[^>]*>(.*?)</p>', m.group(0)) if m else None
+    if not note:
+        return [], 0
+    n = len(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)^\s*<b>[^<]*:</b>', '', note.group(1))).split())
+    return ([f'the note under the main chart is {n} words: at most {NOTE_WORDS}, best about {NOTE_AIM}, starting with what to look at; '
+             'the rest belongs in "Methods and full results"'] if n > NOTE_WORDS else []), n
+
+def key_chart_form_warnings(d, meta):
+    """Key chart form (founder approval, Dec 20, 2026, chart audit; STUDY-PACKAGE "Chart rules from the reader tests"):
+    the chart that travels is the simplest honest picture, a few bars or one line with the number in the title. A warning
+    only: where the finding cannot be drawn that way, say why in the pull request and test the chart as a picture with no
+    article (tools/reader_sim/brief_chart.txt)."""
+    kf = str((meta.get('key_chart') or {}).get('file') or '')
+    p = os.path.join(d, 'outputs', kf)
+    if not kf.endswith('.svg') or not os.path.isfile(p):
+        return []
+    import standalone_check
+    return standalone_check.key_chart_form(open(p, encoding='utf-8').read())
 
 ORDER_SINCE = '2026-12-27'   # studies booked through Dec 26 were approved before the rule: WARN, rebuilt by their release owner
 ORDER_WORDS = 1300
@@ -966,6 +1000,12 @@ def main(d):
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
+    cn, cn_n = chart_note_warnings(page)
+    out('WARN' if cn else 'PASS', 'main chart note' + (': ' + '; '.join(cn) if cn else f': {cn_n} words'))
+    kw = key_chart_form_warnings(d, meta)
+    out('WARN' if kw else 'PASS', 'key chart form' + (f': outputs/{(meta.get("key_chart") or {}).get("file")} is not the simplest picture of the finding ('
+        + '; '.join(kw) + '): aim for a few bars or one line with the number in the title, and test it as a picture with no article' if kw
+        else ': a few bars or one line, with the number in the title'))
     oe = reading_order_errors(page)
     out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
         'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))

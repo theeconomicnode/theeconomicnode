@@ -111,6 +111,75 @@ class Charts(unittest.TestCase):
         self.assertTrue(any('percentage points' in m for l, m in r))
 
 
+class ChartAuditRules(unittest.TestCase):
+    """Chart rules from the December 20, 2026 chart audit: all warnings."""
+    HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="Inter, system-ui, sans-serif">'
+            '<rect width="600" height="400" fill="#ffffff"/><text x="16" y="34" font-size="22">%s</text>'
+            '<text x="16" y="60" font-size="16">Bitcoin fee rates, 2016 to 2024</text>')
+    FOOT = '<text x="16" y="390" font-size="13">Source: The Economic Node.</text></svg>'
+
+    def svg(self, body, title='Bitcoin fees were 36% higher'):
+        return self.HEAD % title + body + self.FOOT
+
+    def ticks(self, labels, y=380):
+        return ''.join(f'<text x="{100 + 100 * i}" y="{y}" font-size="13" text-anchor="middle">{t}</text>' for i, t in enumerate(labels))
+
+    def test_reversed_axis_and_note(self):
+        self.assertEqual(sc.reversed_axes(self.svg(self.ticks(['+20%', '+10%', '0', '−10%', '−20%']))), ['across'])
+        self.assertEqual(sc.reversed_axes(self.svg(self.ticks(['−20%', '−10%', '0', '+10%', '+20%']))), [])
+        self.assertEqual(sc.reversed_axes(self.svg(self.ticks(['2013–16', '2017–20', '2021–24']))), [])
+        col = lambda vals: ''.join(f'<text x="48" y="{100 + 50 * i}" font-size="13" text-anchor="end">{v}</text>' for i, v in enumerate(vals))
+        self.assertEqual(sc.reversed_axes(self.svg(col(['0', '10', '20']))), ['up'])
+        self.assertEqual(sc.reversed_axes(self.svg(col(['20', '10', '0']))), [])
+        self.assertEqual(sc.reversed_axes(self.svg(col(['2014', '2015', '2016']))), [])   # a column of years reads downwards
+        r = sc.check_direction(self.svg('<text x="16" y="80" font-size="13">Blocks per day (fewer to the right)</text>'))
+        self.assertTrue(any(l == 'WARN' and 'fewer to the right' in m for l, m in r))
+
+    def test_words_inside_the_plot_warn(self):
+        r = sc.check_chart(self.svg('<text x="300" y="200" font-size="13">1,000 sats</text><text x="48" y="150" font-size="13">×2</text>'))
+        hit = [m for l, m in r if l == 'WARN' and 'stopped at' in m]
+        self.assertTrue(hit and 'sats' in hit[0] and '×2' in hit[0])
+        r = sc.check_chart(self.svg('<text x="300" y="200" font-size="13">how long the coins sat unspent</text>'))
+        self.assertFalse(any('stopped at' in m for l, m in r))
+
+    def test_palette(self):
+        self.assertEqual(sc.check_palette(self.svg('<rect x="1" y="1" width="9" height="9" fill="#c2571a"/><line stroke="#D0D7DE"/>')), [])
+        r = sc.check_palette(self.svg('<rect x="1" y="1" width="9" height="9" fill="#ff00aa"/>'))
+        self.assertTrue(r and r[0][0] == 'WARN' and '#ff00aa' in r[0][1])
+
+    def test_one_title(self):
+        page = '<figure class="fig" id="chart-a"><p class="ctitle">Bitcoin fees were 36% higher</p></figure><figure id="chart-b"><p class="ctitle">Fees soared</p></figure>'
+        self.assertEqual(sc.check_one_title(self.svg(''), page, 'chart-a'), [])
+        r = sc.check_one_title(self.svg(''), page, 'chart-b')
+        self.assertTrue(r and r[0][0] == 'WARN' and 'Fees soared' in r[0][1])
+        self.assertEqual(sc.check_one_title(self.svg(''), page, 'chart-missing'), [])
+        self.assertEqual(sc.check_one_title(self.svg(''), page, None), [])
+
+    def test_key_chart_form(self):
+        bars = ''.join(f'<rect x="20" y="{100 + 40 * i}" width="{100 + 50 * i}" height="24" fill="#c2571a"/>' for i in range(4))
+        self.assertEqual(sc.key_chart_form(self.svg(bars)), [])
+        self.assertTrue(any('number in the title' in w for w in sc.key_chart_form(self.svg(bars, title='Bitcoin fees were higher'))))
+        dots = ''.join(f'<circle cx="{i}" cy="{i}" r="3" fill="#c2571a"/>' for i in range(40))
+        self.assertTrue(any('dots' in w for w in sc.key_chart_form(self.svg(dots))))
+        lines = ''.join(f'<polyline points="0,{i} 9,9" fill="none" stroke="#2f6fb3"/>' for i in range(3))
+        self.assertTrue(any('3 lines' in w for w in sc.key_chart_form(self.svg(lines))))
+        one = '<polyline points="0,0 9,9" fill="none" stroke="#c2571a"/>' + dots[:200]
+        self.assertEqual(sc.key_chart_form(self.svg(one)), [])
+        self.assertTrue(any('multiplying' in w for w in sc.key_chart_form(self.svg(bars + '<text x="48" y="99" font-size="13">×2</text>'))))
+
+    def test_new_chart_rules_only_warn_for_a_new_study(self):
+        import json, tempfile
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'outputs'))
+        svg = self.svg('<rect x="1" y="1" width="9" height="30" fill="#ff00aa"/>' + self.ticks(['3', '2', '1']))
+        open(os.path.join(d, 'outputs', 'm.svg'), 'w').write(svg)
+        open(os.path.join(d, 'index.html'), 'w').write('<figure id="chart-m"><p class="ctitle">Another title</p></figure>')
+        json.dump({'date': '2027-01-05', 'charts': [{'file': 'm.svg', 'figure': 'chart-m', 'caption': 'Bitcoin fees were higher in 2024.', 'alt': 'Bitcoin fee chart'}]},
+                  open(os.path.join(d, 'study.json'), 'w'))
+        r = sc.check_charts(d)
+        for part in ('chart_palette', 'runs backwards', 'page titles this chart'):
+            self.assertEqual([l for l, m in r if part in m], ['WARN'], part)
+
+
 class PageOnly(unittest.TestCase):
     def test_page_only_chart_skips_standalone_text_but_cannot_be_key(self):
         import json, tempfile

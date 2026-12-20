@@ -2080,6 +2080,19 @@ def chart_short_title(c):
         seg = seg[:72].rsplit(' ', 1)[0].rstrip(',;:') + '…'
     return seg
 
+def chart_shown_title(st, c):
+    """The one title a chart is shown under: the title drawn in its image, read from the published chart file, so the
+    gallery, the chart page and the picture never carry different titles (founder approval, December 20, 2026, chart
+    audit: readers who saw a stronger title beside a chart left believing more than the study shows). The search title
+    in content/chart-titles.json stays the browser and search-result title only. Falls back to it, then to the caption."""
+    import standalone_check
+    p = os.path.join(ROOT, 'studies', st['slug'], 'outputs', c.get('file') or '')
+    drawn = ''
+    if p.endswith('.svg') and os.path.isfile(p):
+        drawn = standalone_check.chart_texts(open(p, encoding='utf-8').read())[0].strip()
+    drawn = drawn[:1].upper() + drawn[1:]
+    return drawn or CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
+
 def chart_entries():
     """[(study entry, study.json, chart, page slug, image file name, image source path, generated)] for every reusable chart
     of every published study. The page slug is the study slug plus the chart's file stem, so it never changes when a
@@ -2159,10 +2172,11 @@ def chart_pages():
     # is a near-empty template that Google treats as thin or orphaned (indexing audit, December 17, 2026).
     siblings = collections.defaultdict(list)
     for st, sj, c, slug, *_ in entries:
-        siblings[st['slug']].append((slug, CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']))
+        siblings[st['slug']].append((slug, chart_shown_title(st, c)))
     for st, sj, c, slug, img_name, src, generated in entries:
         url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
-        title = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
+        search = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
+        title = chart_shown_title(st, c)   # shown beside the picture; `search` is the browser and search-result title
         alt = c.get('alt') or c.get('caption') or title
         cap = c.get('caption') or ''
         qual = sj.get('does_not_show') or ''
@@ -2207,7 +2221,7 @@ def chart_pages():
         desc = cap or alt
         if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
         desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
-        seo = title if len(title) <= 60 else title[:60].rsplit(' ', 1)[0].rstrip(',;:(')
+        seo = search if len(search) <= 60 else search[:60].rsplit(' ', 1)[0].rstrip(',;:(')
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
