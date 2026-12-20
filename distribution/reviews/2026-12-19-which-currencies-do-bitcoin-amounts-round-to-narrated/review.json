@@ -1,60 +1,44 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "52d34917b8a135efa441219e8bc4342d451d6bf7fddd44f21bd13e1d1bd91e9b",
+ "post_sha256": "ed4edea5e809a53adacb4e92208214484362dc46aa2f8ed30d3f1ecfca923e83",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "6f6993c5f15d4af6949ef407a36d716099dde286a056bf9bfbaa507a1136e2aa",
+ "source_sha256": "51b874f15897e47f70d7c23520e7c6d6f4e7fd4092dcca1a3e458727efa7b6e3",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0254,
+ "reviewed_with": 2,
+ "cost_usd": 0.0132,
  "usage": {
-  "prompt_tokens": 26591,
-  "completion_tokens": 4840,
-  "total_tokens": 31431,
+  "prompt_tokens": 27287,
+  "completion_tokens": 5083,
+  "total_tokens": 32370,
   "prompt_tokens_details": {
-   "cached_tokens": 8301,
+   "cached_tokens": 8285,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4315,
+   "reasoning_tokens": 4238,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Human review is needed on the interpretation of “mostly the dollar.” The description would also benefit from the study’s finding about the concentration in smaller amounts.",
+ "verdict": "Revise before publication. One interpretation of the rounding results is broader than the reported measurement supports.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” can be read as a claim about all round amounts. The source also uses this shorthand, but its reported comparison measures the extra share beyond chance. Flag the distinction for human approval.",
-   "fix": "Use the source’s measured comparison: “In 2023 to 2026 the dollar’s extra share was about 13 times the euro’s.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "The description reports the finding for amounts under $10,000 but omits the study’s prominent finding that 97% of the extra round-dollar amounts were under $3,000.",
-   "fix": "Add: “97% of the extra round-dollar amounts were under $3,000.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "youtube part 1",
-   "problem": "“Bitcoin transactions create amounts” and “We counted amounts” put the definition and method before the finding, without naming the wider economic question.",
-   "fix": "Lead with the finding, then add: “Which money people count in is one of the basic questions in economics.”"
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1",
+   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” describes a majority of all round amounts. The page also uses this wording, but its reported comparison measures the extra share beyond chance, not the share of all round amounts attributable to each currency.",
+   "fix": "Say: “From 2020 to November 2026, about 2.7 in every 100 Bitcoin amounts under $10,000 were round in dollars beyond chance. In 2023 to 2026 the dollar’s extra share was about 13 times the euro’s.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration reproduces the specified published sections word for word, uses the stated voice model, or matches the listed chapters and subtitles; no recording or transcript was supplied.",
-  "Whether the chart as displayed in the video retains its source line, labels and caption; the video itself was not supplied."
+  "The actual narration, its claimed verbatim wording and AI voice, the subtitles and duration, or the chart as displayed.",
+  "Whether the study summary is available in the podcast."
  ],
  "responses": {}
 }
