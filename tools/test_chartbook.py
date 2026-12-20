@@ -27,6 +27,21 @@ class Editions(unittest.TestCase):
         self.assertEqual([i[0] for i in ids], ['2027-01', '2026-12'])
         self.assertEqual(ids[0][2], dt.date(2027, 1, 31))
 
+    def test_every_study_before_this_month_is_in_an_edition(self):
+        # Founder, Dec 19, 2026 (release-process audit item 14; PR 590 fixed a December cut-off that left a study out):
+        # on any day, every study published before the current month is in the newest edition, and December 2026's
+        # live edition also holds every study published so far that month. A study published this month (from
+        # January 2027) waits for its month's edition, issued on the 1st of the next month.
+        day = dt.date(2026, 12, 16)
+        while day <= dt.date(2028, 1, 10):
+            ids = CB.edition_ids(day)
+            newest_cutoff = ids[0][2]
+            month_start = day.replace(day=1)
+            covered = day if day <= CB.FIRST[2] else month_start - dt.timedelta(days=1)
+            self.assertGreaterEqual(newest_cutoff, covered, day)
+            self.assertEqual(len({i[0] for i in ids}), len(ids), day)   # one edition per month
+            day += dt.timedelta(days=1)
+
     def test_cutoff_new_and_versions(self):
         with tempfile.TemporaryDirectory() as root:
             study(root, 'a', '2', snap=('1', '2027-01-10'))
