@@ -120,3 +120,12 @@ Two more briefs test whether people and assistants can find a study and quote it
 - `brief_ai_quote.txt`: an assistant is sent to the page and asked a trap question. On December 20, 2026 all six studies kept their limits, with `ai-context.md` the most reliable route. Run at each release preview and after a change to a title, description, `quote_line` or `ai-context.md`.
 
 The search tool is one engine, not Google or Bing. Fill every persona placeholder before sending.
+
+## Shorts, narrated video and podcast (December 20, 2026)
+
+The video and audio audit (35 sessions, 840 reads) used the same rule: mix old and new forms in the SAME feed, rotated so each form meets each finding once. Videos and episodes are written out as scripts (what is on screen, what the voice says, second by second; a podcast as its transcript with a time stamp on each paragraph).
+
+- `brief_video.txt` (Shorts, 20 to 60 s) and `brief_video_savvy.txt`; `brief_video_long.txt` and `brief_video_long_savvy.txt` (the narrated YouTube video); `brief_audio.txt` and `brief_audio_savvy.txt` (a podcast episode: listing line, then transcript).
+- Read: still watching after 3 s (Shorts) or 10 s (video); say-back right; wrong belief (coins read as holders, amounts as people); seconds watched or minutes listened; who finished; the AI-voice reaction; words lost by ear; would follow or subscribe. Savvy: new to them, talks down, imprecise.
+- A new form passes when it beats the current one in the same feeds with no more wrong beliefs, and the limit line plays within the first 40 seconds. A notice or title card as the first thing seen or heard did worse than anything else tried (3 of 24 stayed).
+- What it showed and the rules: `distribution/PLAYBOOK.md` 12b (Shorts, two cuts, podcast opening); project files `audits/video-audio-audit-2026-12-20/`.
