@@ -16,7 +16,12 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo('America/New_York')
 LAUNCH_TIME = dt.time(9, 45)        # the launch thread, inside the 9-10 AM release window
 VIDEO_TIME = dt.time(10, 0)         # videos and Shorts on later days
-DAILY_POST_TIME = dt.time(16, 0)    # the one supporting post a day (discovery, bank, fills), 4 PM New York
+# Founder, Dec 19, 2026 18:47Z: THREE posts a day, staggered, replacing the provisional one a day. Morning (the release
+# launch time), midday and the 4 PM post, New York time. Every platform gets all three; they are drawn from the study banks.
+DAILY_POST_TIMES = (dt.time(9, 45), dt.time(12, 30), dt.time(16, 0))
+DAILY_POST_TIME = DAILY_POST_TIMES[-1]   # the 4 PM post (unchanged: the rewritten queue already sits there)
+MAX_SLOT_POSTS_PER_DAY = len(DAILY_POST_TIMES)
+MIN_SLOT_GAP_HOURS = 2             # two slot posts the same day are at least this far apart
 
 
 # ---------- distribution-only media data (founder, Dec 19, 2026, release-process audit item 6) ----------
@@ -694,8 +699,8 @@ def check_slots(posts, releases=None):
     reserved = reserved_days(releases)
     for wk, days in sorted(slot_days(posts).items()):
         for d, ids in sorted(days.items()):
-            if len([i for i in ids if i not in FOUNDER_EXCEPTIONS]) > 1 or (len(ids) > 1 and not any(i in FOUNDER_EXCEPTIONS for i in ids)):
-                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
+            if len(ids) > MAX_SLOT_POSTS_PER_DAY:
+                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); at most {MAX_SLOT_POSTS_PER_DAY} a day')
     weeks = {}
     for p in slot_posts(posts):
         d, slot = p.scheduled.date(), p.labels.get('slot')
@@ -707,8 +712,8 @@ def check_slots(posts, releases=None):
                 if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1] and p.id not in FOUNDER_EXCEPTIONS:
                     E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
                              f'{RELEASE_WINDOW_UTC[0]:02}:00 to {RELEASE_WINDOW_UTC[1]:02}:00 UTC')
-        elif d in reserved and p.id not in FOUNDER_EXCEPTIONS:
-            E.append(f'{p.id}: {slot} on {d}, a day reserved for a release (releases.toml); move it to a free day')
+        elif d in reserved and p.id not in FOUNDER_EXCEPTIONS and p.scheduled.astimezone(NY).time() < DAILY_POST_TIMES[1]:
+            E.append(f'{p.id}: {slot} in the morning slot on {d}, a day reserved for a release (releases.toml); use the midday or 4 PM slot')
     for wk, days in sorted(weeks.items()):
         if len(days) > MAX_SLOT_DAYS_PER_WEEK:
             E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
@@ -716,17 +721,44 @@ def check_slots(posts, releases=None):
     return E
 
 
+def slot_cap(day, reserved):
+    """Posts a day can hold: all three slots, two on a release day (the morning slot is the launch)."""
+    return MAX_SLOT_POSTS_PER_DAY - (1 if day in reserved else 0)
+
+
 def free_day(posts, after, occupied_extra=(), exclude=(), releases=None):
-    """The first date on or after `after` with no slot post, no promised post (occupied_extra, e.g. earlier
-    follow-ups of the same package) and no reserved release: where smaller posts go, so there is something most days."""
-    days = slot_days(posts, exclude)
-    taken = {d for w in days.values() for d in w} | set(occupied_extra) | reserved_days(releases)
+    """The first date on or after `after` with a free slot (three a day; two on a reserved release day): where smaller
+    posts go. occupied_extra lists days already promised in the same run (a day listed twice has two promised posts)."""
+    import collections
+    reserved = reserved_days(releases)
+    count = collections.Counter(d for w in slot_days(posts, exclude).values() for d, ids in w.items() for _ in ids)
+    count.update(occupied_extra)
     d = after
     for _ in range(400):
-        if d not in taken:
+        if count[d] < slot_cap(d, reserved):
             return d
         d += dt.timedelta(days=1)
     raise RuntimeError('no free day within 400 days')
+
+
+def slot_time(posts, day, promised=(), exclude=(), releases=None):
+    """New York time of the first free slot on `day`: morning, midday, then 4 PM. A slot is taken by a post within
+    MIN_SLOT_GAP_HOURS of it, by a promised post (promised lists days; the earliest slots are used first) or, on a release day,
+    by the launch (morning)."""
+    reserved = reserved_days(releases)
+    taken = []
+    for p in slot_posts(posts):
+        if p.id not in exclude and p.scheduled.date() == day:
+            taken.append(p.scheduled.astimezone(NY).time())
+    free = []
+    for t in DAILY_POST_TIMES:
+        if day in reserved and t == DAILY_POST_TIMES[0]:
+            continue
+        if not any(abs((dt.datetime.combine(day, t) - dt.datetime.combine(day, u)).total_seconds()) < MIN_SLOT_GAP_HOURS * 3600
+                   for u in taken):
+            free.append(t)
+    k = list(promised).count(day)
+    return free[k] if k < len(free) else (free or [DAILY_POST_TIMES[-1]])[-1]
 
 
 # Just-in-time outside review (founder, Dec 17, 2026, to cut cost): a post is reviewed in the nightly run once it is
