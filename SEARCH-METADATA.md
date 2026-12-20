@@ -18,6 +18,7 @@ After the December 18 SEO audit the founder froze these rules. Apply them to eve
 Three qualifications:
 - Never force a popular keyword into a title if it makes the research sound broader than it is.
 - Don't rewrite published study packages repeatedly for marginal SEO gains, especially where a change needs re-signing. (The three search-title changes of December 18, 2026, done at the founder's choice, are the last for now.)
+- Founder exception, December 20, 2026 (newcomer framing): the search titles of the home, Research, About, glossary, charts, chartbook and research program pages were changed once to name money or the economy in place of the field label "Bitcoin economics", and four study search titles lost their specialist terms. Bitcoin stays in every title. The freeze above applies again from here.
 - Don't judge progress on clicks alone while the domain is new. Track indexing, impressions, queries and relevant outside citations over time.
 
 What the checks enforce: `tools/release_check.py` check 22 fails a search title over 60 characters, with the brand, ending in a filler word ("…? Evidence") or using promotional or overclaiming words ("proves", "debunks", "shocking"), and a search description with method wording or those words; it warns when a study page links to no glossary definition or methods note. `build.py --check` covers rule 5 (titles, canonicals, JSON-LD, sitemap, robots.txt). Rules 1, 2, 6, 7 and 8 stay human judgement. Next performance review: January 15, 2027 (four weeks after the audit), from the Search Console report.
