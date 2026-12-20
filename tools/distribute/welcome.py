@@ -44,7 +44,6 @@ from digest import check_text, plain_errors  # noqa: E402
 
 EMAIL = os.path.join(q.ROOT, 'distribution', 'welcome-email.md')
 START = f'{q.SITE}/reading-paths/'
-PROPOSED = os.path.join(q.ROOT, 'distribution', 'welcome-email-proposed.md')   # wording waiting for the founder's preview; not sent
 SAMPLE_SLUG = 'does-anyone-price-in-bitcoin'    # the published study whose own fields fill {{SAMPLE}}
 EXPLORE_LINE = f'[Explore our findings visually]({q.SITE}/research/explore/)'
 
@@ -80,9 +79,9 @@ def load(path=EMAIL):
     return first[len('Subject: '):].strip(), body
 
 
-def check(subject=None, body=None, path=EMAIL):
+def check(subject=None, body=None):
     if subject is None:
-        subject, body = load(path)
+        subject, body = load()
     # The playbook's rules, except where the sentence plainly denies the thing ("We won't ... price predictions").
     sents = re.split(r'(?<=[.!?])\s+', subject + '\n' + body)
     kept = ' '.join(x for x in sents if not re.search(r"\b(?:won't|will not|never)\b", x, re.I))
@@ -107,8 +106,8 @@ def _inline(t):
     return re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
 
 
-def preview(out, path=EMAIL):
-    subject, body = load(path)
+def preview(out):
+    subject, body = load()
     paras = ''.join((f'<blockquote>{_inline(" ".join(b.splitlines())[2:])}</blockquote>' if b.startswith('> ') else f'<p>{_inline(" ".join(b.splitlines()))}</p>')
                     for b in body.strip().split('\n\n'))
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -241,11 +240,7 @@ def main(argv):
     ap.add_argument('--state')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--to')
-    ap.add_argument('--proposed', action='store_true', help='check or preview the proposed wording (distribution/welcome-email-proposed.md), never send it')
     a = ap.parse_args(argv)
-    path = PROPOSED if a.proposed else EMAIL
-    if a.proposed and a.cmd in ('send', 'probe'):
-        ap.error('the proposed wording is never sent; the founder approves it first, then it replaces welcome-email.md')
     if a.cmd in ('send', 'probe'):
         if not a.state:
             ap.error('--state is required')
@@ -265,12 +260,12 @@ def main(argv):
               and (site.get('newsletter') or {}).get('welcome_email') is True)
         return run(a.state, a.dry_run or not on)
     if a.cmd == 'check':
-        errs = check(path=path)
+        errs = check()
         print('\n'.join(f'FAIL  {e}' for e in errs) or 'OK  the welcome email passes')
         return 1 if errs else 0
     if not a.out:
         ap.error('preview needs an output path')
-    print(preview(a.out, path))
+    print(preview(a.out))
     return 0
 
 

@@ -78,23 +78,21 @@ class WelcomeTest(unittest.TestCase):
                 w.ensure_email(d, lambda s, b: {'id': 'E', 'status': 'about_to_send'})
 
 
-class ProposedWelcomeTest(unittest.TestCase):
-    """The proposed welcome wording waits for the founder's preview: it must pass the same checks and never be sent."""
+class SampleWelcomeTest(unittest.TestCase):
+    """The welcome email quotes a real published study and says a person reads every reply (founder, Dec 20, 2026)."""
 
-    def test_proposed_passes_and_quotes_a_real_study(self):
-        s, b = w.load(w.PROPOSED)
+    def test_quotes_a_real_study(self):
+        s, b = w.load()
         self.assertEqual(w.check(s, b), [])
         self.assertNotIn('{{SAMPLE}}', b)
         sj = json.load(open(os.path.join(w.q.ROOT, 'studies', w.SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
         self.assertIn(sj['finding_sentence'], b)
         self.assertIn(sj['does_not_show'], b)
 
-    def test_live_wording_unchanged_by_the_proposal(self):
-        self.assertNotIn('hit reply', w.load()[1])
-
-    def test_proposed_is_never_sent(self):
-        with self.assertRaises(SystemExit):
-            w.main(['send', '--proposed', '--state', tempfile.mkdtemp()])
+    def test_reply_path_and_unnamed_editor(self):
+        b = w.load()[1]
+        self.assertIn('A person reads every reply', b)
+        self.assertIn('The editor, The Economic Node', b)
 
 
 if __name__ == '__main__':
