@@ -48,7 +48,7 @@ A title is tested inside a list, because that is how it is met: on the Research 
 2. Read three things per version: how many of twelve would tap it, the word readers name as the one that put them off, and what they expect the article to say.
 3. A version counts as better only when it wins in more than one list: taps are relative, since a reader taps one or two titles of six, and the same title can move a lot beside different neighbours. The observer's "expect_ok" flag is noisy; read the expectations.
 
-What it showed on the six published studies, and the rules that follow, are in `distribution/READING-ORDER.md` ("Titles"). The test never overrides the evidence boundary: the title most readers tapped was a question about what people think, which the study cannot answer, and it was not used.
+What it showed on the six published studies, and the rules that follow, are in `distribution/READING-ORDER.md` ("Titles"). The wording rules from the larger test of 68 study ideas are in the same file ("Reader questions and title wording"); the tool for that test is the question screen in the research repository (`tools/ranking/question_screen.py`). The test never overrides the evidence boundary: the title most readers tapped was a question about what people think, which the study cannot answer, and it was not used.
 
 ## Voice read (December 20, 2026)
 

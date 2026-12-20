@@ -33,6 +33,17 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - The limits stay: 60 characters, Bitcoin in the title, never more conclusive than the finding, and the standalone test (WRITING-STANDARD.md section 3). The search title is separate and follows SEARCH-METADATA.md.
 - Before a study is booked, five title versions go through the title test (`tools/reader_sim/README.md`, "Titles"), beside the current titles of published studies. A title that no reader taps, or that three or more readers name a word in, is rewritten. The same title can swing between lists, so a version counts as better only when it wins beside different neighbours.
 
+**Reader questions and title wording** (tested on 68 study ideas and the 26 published, booked and open titles: each as a plain question inside lists of ten, read by twelve simulated newcomers twice and by six informed readers; twelve ideas in three wordings). The same idea moved from 1 of 24 taps to 12 with a different wording, so the wording is settled before the study is written, not after. This adds to "Titles" above:
+
+- Every study carries one reader question from the moment it is proposed: the question a newcomer would ask, which the study can answer. The title is built from it. The research repository's question screen (`ranking/README.md`, "Question screen and reader lanes") tests it in at least two wordings.
+- An everyday verb the reader does themselves: "pay", "spend", "lose", "send", "cost". "Does anyone actually use bitcoin to pay for things?" drew 16 of 24.
+- A comparison the reader already knows (a card payment, a bank transfer, cash, gold) or a claim they have heard, named plainly ("People say bitcoin is ...; is it?").
+- Something that can be counted. Questions with "how many", "how often" or "how much" drew no doubt; "Is bitcoin becoming ..." and "Is bitcoin safer ..." drew doubt from a third of readers or more.
+- No metaphor and no insider noun. Besides the words listed under "Titles": "block space", "node", "custody", "holders", "fixed supply", "quantum" and "claims" each cost the title most of its taps.
+- A wording counts only when it holds in two lists beside different neighbours. Never test beside one very strong title: it takes the taps from every other title in the list.
+- A study that keeps the informed readers and loses the newcomers in two or more wordings is not reworded further. Its title is written for the reader who follows Bitcoin, and it is not the lead item of a week.
+- The wording never widens the finding. A question about what people think, want or intend is not used when the record shows only coins and amounts.
+
 **Voice** (simulated voice read of the six published studies, December 20, 2026: twelve newcomers and six professional readers per text, 30 panels). Readers called the writing careful and dry, and most could name nothing they would recognise again. Rewording openings moved little; these did, or guard against what made things worse:
 
 - The opening paragraph starts with the concrete thing: an amount, a habit, a temptation, a common belief. A sentence about economics in general ("one of the oldest questions in economics") never comes first; if it is needed, it comes after the reader has the example. Readers' hooks were always the concrete line.
