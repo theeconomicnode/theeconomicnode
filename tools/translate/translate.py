@@ -39,8 +39,8 @@ def delta(a):
     for lang in a.lang:
         f = T.tfile(path, lang)
         if not os.path.isfile(f): continue
-        if a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
-        if a.close_fixed and not (a.segments or a.since): continue
+        if a.close_fixed and not (a.segments or a.since):
+            print(f'{lang}: marked fixed: {T.close_fixed(path, lang) or "nothing (no minimal-diff review is pending)"}'); continue
         if a.segments: segs = [int(x) for x in a.segments.split(',')]
         elif a.since:
             r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
@@ -51,7 +51,9 @@ def delta(a):
         else: sys.exit('give --segments or --since')
         n = len(T.load(f)['segments']); bad = [x for x in segs if not 0 < x <= n]
         if bad: print(f'{lang}: segment number(s) {bad} outside 1..{n}; nothing recorded'); continue
-        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if T.record_delta(path, lang, segs, a.reason) else 'nothing to record (no review or no change)'))
+        ok = T.record_delta(path, lang, segs, a.reason)
+        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if ok else 'nothing to record (no review or no change)'))
+        if ok and a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

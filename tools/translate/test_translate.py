@@ -362,6 +362,7 @@ class TestFixedFindingsClose(Base):
         import review as R
         t = self.fill('es', ES)
         self.save({'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'major', 'problem': 'p'}]})
+        self.assertEqual(T.close_fixed('/research/t/', 'es'), [])               # no pending delta: nothing is marked
         T.record_delta('/research/t/', 'es', [4], 'test')
         self.assertEqual(T.close_fixed('/research/t/', 'es'), ['F1'])
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')      # review of the edit still to come

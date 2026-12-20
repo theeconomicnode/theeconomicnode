@@ -502,7 +502,7 @@ def close_fixed(path, lang, today=None):
     closes a finding only once the minimal-diff review of the edited segments has come back (status: delta_pending is
     empty); new findings from that review stay open as usual (founder, Dec 20, 2026). Returns the ids marked."""
     r = load(rfile(path, lang)); ids = []
-    if not r: return ids
+    if not r or not delta_pending(r)[0]: return ids   # nothing waits for a minimal-diff review, so nothing can be marked fixed
     resp = r.setdefault('responses', {})
     for f in r.get('findings', []):
         if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f['id'], '')):
