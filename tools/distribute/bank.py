@@ -257,6 +257,43 @@ def card_values(spec):
     return ' '.join(vals + [str(x) for x in spec.get('x', [])] + [spec.get('title', ''), spec.get('subtitle', ''), spec.get('note', '')])
 
 
+def chart_warnings(b):
+    """Warnings: a bank post attaches only a chart that passes the picture line (tools/STUDY-PACKAGE.md, chart audit and
+    social voice audit, December 20, 2026). A chart in a post is seen with no article beside it, so it must be a simple
+    picture (tools/standalone_check.py picture_form) and must not be one the study marks "page_only". Warnings only: they
+    are not part of the bank text rules or the standards stamp. Fix by attaching the key chart, another simple chart, or a
+    plain-sentence card (PLAYBOOK 7f)."""
+    import json
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import standalone_check as sc
+    slug = b.get('slug', '')
+    sd = study_dir(slug)
+    try:
+        sj = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    meta = {c.get('file'): c for c in sj.get('charts', []) or []}
+    key = (sj.get('key_chart') or {}).get('file')
+    items = [(f'{slug}/{p.get("id")}', p.get('chart')) for p in b.get('post', [])]
+    items += [(f'{slug}/announcement part {i}', x.get('chart')) for i, x in enumerate((b.get('announcement') or {}).get('part', []), 1)]
+    W = []
+    for w, chart in items:
+        if not isinstance(chart, str) or not chart.endswith('.svg'):
+            continue
+        f = os.path.join(sd, 'outputs', chart)
+        if not os.path.isfile(f):
+            continue   # check() reports a missing file
+        if meta.get(chart, {}).get('page_only'):
+            W.append(f'{w}: chart {chart} is marked page_only in study.json: it stays beside the article; attach the key chart, '
+                     'a simple chart or a plain-sentence card (tools/STUDY-PACKAGE.md)')
+            continue
+        why = sc.picture_form(open(f, encoding='utf-8').read(), None if chart == key else sc.OTHER_LINES_MAX)
+        if why:
+            W.append(f'{w}: chart {chart} is not a simple picture ({"; ".join(why)}); a post shows it with no article beside '
+                     'it: attach the key chart, a simple chart or a plain-sentence card (tools/STUDY-PACKAGE.md)')
+    return W
+
+
 def check(b, page=None, ann=None):
     """Errors for one bank (a list of strings)."""
     E, slug = [], b.get('slug', '')
@@ -535,7 +572,7 @@ def main(argv):
         errs, warns = [e for b in banks for e in check(b)], []
         for b in banks:
             e, w = check_rules(b)
-            errs += e; warns += w
+            errs += e; warns += w + chart_warnings(b)
         for e in errs:
             print('ERROR', e)
         for w in warns:
