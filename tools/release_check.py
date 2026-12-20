@@ -371,7 +371,9 @@ def adds_errors(meta, page):
         # published before the standard: the line moves with the page's next English edit, so its translations are
         # re-reviewed once (translations/README.md, "Finish the English before translating")
         return ['WARN published before Dec 12, 2026 with the line in layer 1: move it to layer 2 at the next English edit']
-    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)</details>', page or '')
+    # the layer runs to the next layer (or the end of the article), not to the first </details>: a "Show the numbers"
+    # table inside the methods layer is a <details> of its own
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)(?=<details class="layer"|</main>|$)', page or '')
     if not m: return ['no methods layer (layer 2) to hold it']
     h = re.search(rf'<h3[^>]*>\s*{re.escape(ADDS_H3)}\s*</h3>(.*?)(?=<h3\b|</section>|$)', m.group(1), re.S)
     if not h: return [f'layer 2 has no <h3>{ADDS_H3}</h3> section']
