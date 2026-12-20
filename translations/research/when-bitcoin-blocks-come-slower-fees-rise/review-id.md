@@ -1,72 +1,60 @@
 # Translation review: /id/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `85fab310f5a4d5458747fb6ecf0ee91ef2fa6748a0f0888df9611202b6a3c3c6`; 30194 tokens in, 9239 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `bafbe4071d2df7d56af5504477cffb68359b38969401756f66fbfdcb8009ab29`; 30245 tokens in, 10377 out; about $0.08.
 
 ## Verdict
 
-Layak diterbitkan sebagai terjemahan hanya setelah perbaikan di bawah ini. Deskripsi menghilangkan unsur konsentrasi penambangan, dan beberapa bagian mengaburkan arah estimasi, ukuran statistik, atau aturan pengujian.
+Only after the fixes below. The Indonesian text is not yet faithful enough to publish as a labelled translation: several passages change what the estimates refer to, how a decision rule works, or how strongly the study supports a conclusion. Some standalone texts also need clearer wording.
 
 ## Findings
 
-- **F1** (major, segment 1): Tanpa penanda waktu, «Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» dapat dibaca sebagai kaidah umum. Judul Inggris menyatakan temuan untuk periode yang telah diteliti.  
-  Proposed fix: Dalam periode studi, biaya lebih tinggi saat blok Bitcoin muncul lebih jarang
-- **F2** (critical, segment 2): «Keterisian dan pool» menghilangkan konsentrasi penambangan dan tidak menyebutkan apa yang terisi. «Di ujung murah» juga tidak menjelaskan kelompok mana yang mengalami perubahan terbesar.  
-  Proposed fix: Pada 2016–2024, tarif biaya Bitcoin naik saat blok datang lebih lambat dan turun saat blok datang lebih cepat. Perubahan terbesar terjadi pada transaksi dengan tarif terendah. Belum diketahui apakah blok yang penuh atau penambangan yang terkonsentrasi pada sedikit pool memperkuat respons tersebut.
-- **F3** (major, segment 4): «Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» tidak mempertahankan cakupan waktu lampau pada pernyataan temuan.  
-  Proposed fix: Dalam periode studi, biaya lebih tinggi saat blok Bitcoin muncul lebih jarang
-- **F4** (major, segment 8): «Tarif biaya yang umum» dapat berarti tarif yang paling sering dikenakan, bukan tarif tipikal yang dimaksud sumber.  
-  Proposed fix: Ganti «tarif biaya yang umum» dengan «tarif biaya tipikal».
-- **F5** (major, segment 11): «Tarif biaya yang umum» dapat membuat pembaca mengira bahwa kenaikan sekitar 36% merujuk pada tarif yang paling sering muncul.  
-  Proposed fix: Ganti «tarif biaya yang umum» dengan «tarif biaya tipikal».
-- **F6** (major, segment 12): «Di ujung murah pasar» dan «di ujung mahal» tidak menjelaskan secara wajar, dalam ringkasan yang dapat dikutip terpisah, bahwa perbandingannya menurut tingkat tarif biaya transaksi.  
-  Proposed fix: <b>Tarif biaya transaksi termurah berubah paling besar:</b> tarif biaya sekitar 79% lebih tinggi pada kelompok bertarif terendah (<dfn>interval 95%</dfn>: 46% hingga 104%) dan sekitar 16% lebih tinggi pada kelompok bertarif tertinggi (<dfn>interval 95%</dfn>: 8% hingga 24%).
-- **F7** (major, segment 19): Dalam definisi tarif biaya, «sat per satuan ruang blok» mengganti label satuan «sats», yang menurut glosarium harus dipertahankan.  
-  Proposed fix: Ganti «diukur dalam sat per satuan ruang blok» dengan «diukur dalam sats per satuan ruang blok».
-- **F8** (major, segment 22): «Periode kesulitan dua minggu» dapat dibaca sebagai masa ketika penambangan sulit, bukan selang antara dua penyesuaian tingkat kesulitan penambangan.  
-  Proposed fix: Jumlah blok per hari pada setiap periode dua minggu antara penyesuaian tingkat kesulitan penambangan, 2016–2024
-- **F9** (major, segment 23): «Periode kesulitan» tidak jelas jika teks alternatif dibaca sendiri, dan «periode berkisar dari sekitar 104 hingga 175 blok per hari» mengaitkan rentang itu dengan periode, bukan jumlah blok per hari.  
-  Proposed fix: Pasokan blok Bitcoin dan tarif biaya: grafik garis jumlah blok per hari pada setiap periode dua minggu antara penyesuaian tingkat kesulitan penambangan, dari 2016 hingga 2024. Laju blok berkisar dari sekitar 104 hingga 175 blok per hari, dengan target 144 blok per hari.
-- **F10** (major, segment 25): «Periode kesulitan» tidak jelas jika teks alternatif dibaca sendiri, dan «periode berkisar dari sekitar 104 hingga 175 blok per hari» mengaitkan rentang itu dengan periode, bukan jumlah blok per hari.  
-  Proposed fix: Pasokan blok Bitcoin dan tarif biaya: grafik garis jumlah blok per hari pada setiap periode dua minggu antara penyesuaian tingkat kesulitan penambangan, dari 2016 hingga 2024. Laju blok berkisar dari sekitar 104 hingga 175 blok per hari, dengan target 144 blok per hari.
-- **F11** (major, segment 30): «Bagaimana tarif biaya yang umum berubah» dapat dibaca sebagai perubahan tarif yang paling sering dikenakan, bukan perubahan tarif tipikal.  
-  Proposed fix: Ganti «bagaimana tarif biaya yang umum berubah» dengan «bagaimana tarif biaya tipikal berubah».
-- **F12** (major, segment 34): «241 pasangan periode kesulitan berturut-turut» tidak menjelaskan kepada pembaca teks alternatif apa yang membatasi tiap periode.  
-  Proposed fix: Ganti «241 pasangan periode kesulitan berturut-turut» dengan «241 pasangan periode berturut-turut yang masing-masing dibatasi oleh penyesuaian tingkat kesulitan penambangan».
-- **F13** (major, segment 40): «241 pasangan periode kesulitan berturut-turut» tidak menjelaskan kepada pembaca teks alternatif apa yang membatasi tiap periode.  
-  Proposed fix: Ganti «241 pasangan periode kesulitan berturut-turut» dengan «241 pasangan periode berturut-turut yang masing-masing dibatasi oleh penyesuaian tingkat kesulitan penambangan».
-- **F14** (major, segment 46): Frasa harfiah «blok yang lebih lambat berjalan bersama biaya yang lebih tinggi» mengaburkan hubungan yang terlihat di grafik: blok datang lebih jarang dan biaya lebih tinggi.  
-  Proposed fix: Titik-titik membentuk pola yang menanjak dari kiri bawah ke kanan atas: laju kedatangan blok yang lebih rendah berkaitan dengan biaya yang lebih tinggi.
-- **F15** (major, segment 52): «Ujung murah pasar biaya naik paling besar» tidak jelas sebagai judul grafik yang berdiri sendiri: yang naik paling besar adalah tarif pada kelompok bertarif terendah, bukan bagian pasarnya.  
-  Proposed fix: Kenaikan tarif biaya terbesar terjadi pada kelompok bertarif terendah
-- **F16** (major, segment 53): «Seberapa lebih tinggi» dan «tiga titik pasar biaya» mengaburkan apa yang dibandingkan dalam grafik.  
-  Proposed fix: Besarnya kenaikan tarif biaya saat blok datang 10% lebih lambat, pada tiga tingkat tarif di pasar biaya transaksi, 2016–2024
-- **F17** (major, segment 54): Dalam teks alternatif, «sepersepuluh termurah» dan «sepersepuluh termahal» tidak menyebutkan apa yang dibagi menjadi sepersepuluh. Pembaca dapat mengiranya sebagai sepersepuluh dari jumlah transaksi, bukan dari ruang blok.  
-  Proposed fix: Pasokan blok Bitcoin dan tarif biaya: diagram titik dengan interval 95% yang menunjukkan besarnya kenaikan tarif biaya saat blok datang 10% lebih lambat. Untuk sepersepuluh ruang blok dengan tarif terendah: +79% (46% hingga 104%); untuk tarif median: +36% (21% hingga 46%); untuk sepersepuluh ruang blok dengan tarif tertinggi: +16% (8% hingga 24%).
-- **F18** (major, segment 58): Dalam teks alternatif, «sepersepuluh termurah» dan «sepersepuluh termahal» tidak menyebutkan apa yang dibagi menjadi sepersepuluh. Pembaca dapat mengiranya sebagai sepersepuluh dari jumlah transaksi, bukan dari ruang blok.  
-  Proposed fix: Pasokan blok Bitcoin dan tarif biaya: diagram titik dengan interval 95% yang menunjukkan besarnya kenaikan tarif biaya saat blok datang 10% lebih lambat. Untuk sepersepuluh ruang blok dengan tarif terendah: +79% (46% hingga 104%); untuk tarif median: +36% (21% hingga 46%); untuk sepersepuluh ruang blok dengan tarif tertinggi: +16% (8% hingga 24%).
-- **F19** (critical, segment 68): «Kalaupun ada perbedaan, responsnya lebih lemah» menyatakan bahwa jika ada perbedaan, arahnya pasti lebih lemah. Sumber hanya menyatakan arah kedua estimasi; salah satu interval masih mencakup respons yang lebih kuat.  
-  Proposed fix: Kedua estimasi mengarah pada respons yang lebih lemah ketika penambangan lebih terkonsentrasi, berlawanan dengan prediksi pembatasan ruang.
-- **F20** (major, segment 91): «Dengan menghitung hasil dalam dua skenario pengelompokan blok» menambahkan cara penghitungan yang tidak dinyatakan dalam kalimat sumber. «Pengelompokan blok» juga dapat dikira sebagai pembagian blok menurut keterisian, bukan penetapan blok ke penambang.  
-  Proposed fix: Kami menetapkan batas untuk ketidakpastian itu, bukan menebak pool mana yang menemukan blok-blok tersebut.
-- **F21** (major, segment 101): «Dua skenario pengelompokan blok» dapat terbaca sebagai dua cara membagi blok ke dalam kelompok analisis. Yang divariasikan adalah penetapan blok yang pool-nya tidak diketahui kepada penambang.  
-  Proposed fix: Ganti «dalam dua skenario pengelompokan blok» dengan «dengan dua skenario penetapan blok yang pool-nya tidak diketahui kepada penambang».
-- **F22** (major, segment 107): «Belakangan» dapat menunjuk ke waktu menjelang saat ini, bukan ke laju blok pada periode studi. «Paling besar untuk transaksi termurah» juga dapat terbaca sebagai tarif tertinggi, bukan selisih tarif terbesar.  
-  Proposed fix: Pada tahun-tahun yang diteliti, tarif biaya lebih tinggi saat blok datang lebih lambat, dengan selisih terbesar pada transaksi termurah.
-- **F23** (major, segment 111): «Dalam sat per virtual byte» mengganti label satuan «sats», yang menurut glosarium harus dipertahankan.  
-  Proposed fix: Ganti «dalam sat per virtual byte» dengan «dalam sats per virtual byte».
-- **F24** (major, segment 113): «Blok ditemukan secara kebetulan» dapat menyiratkan bahwa blok ditemukan tanpa sengaja. Sumber menyatakan bahwa penemuan blok bersifat acak dan lajunya bergantung pada daya komputasi.  
-  Proposed fix: Penemuan blok bersifat acak, dengan laju yang ditentukan oleh besarnya daya komputasi yang digunakan untuk menambang.
-- **F25** (major, segment 136): «Hasil ujung murah (H1b), hipotesis yang ditetapkan sebelumnya» menyamakan hasil empiris yang membatasi kesimpulan dengan hipotesis yang diuji.  
-  Proposed fix: Kalimat tentang keterisian dihapus karena H2 tidak didukung. Kesimpulannya tetap mengenai hubungan tersebut, dengan satu kualifikasi yang didukung oleh hasil uji H1b yang telah ditetapkan sebelumnya: respons lebih kuat pada kelompok bertarif terendah.
-- **F26** (critical, segment 139): «Interval selisih kemiringan menurut keterisian relatif» membuat «relatif» menerangkan keterisian. Yang dinyatakan secara relatif adalah selisih kemiringan, dengan nilai mutlak kemiringan untuk tarif biaya median sebagai penyebut.  
-  Proposed fix: Ganti «interval selisih kemiringan menurut keterisian relatif» dengan «interval selisih kemiringan menurut keterisian, yang dinyatakan sebagai bagian dari nilai mutlak kemiringan untuk tarif biaya median».
-- **F27** (major, segment 151): «Kemiringan periode yang lebih penuh dikurangi periode yang lebih longgar» tidak menyebutkan bahwa yang dikurangkan adalah dua kemiringan. «Kemiringan median» juga dapat dibaca sebagai median dari sejumlah kemiringan.  
-  Proposed fix: Selisih antara kemiringan untuk periode yang lebih penuh dan kemiringan untuk periode yang lebih longgar, sebagai bagian dari kemiringan untuk tarif biaya median: -49% (-144% sampai +14%).
-- **F28** (major, segment 163): «Periode dikelompokkan pada median» tidak jelas menyatakan bahwa median pangsa blok penuh adalah ambang yang membagi periode menjadi dua kelompok.  
-  Proposed fix: H2: kemiringan(lebih penuh) − kemiringan(lebih longgar) sebagai bagian dari |kemiringan untuk tarif biaya median|. Periode dibagi menjadi dua kelompok dengan median pangsa blok penuh dalam jendela pengujian sebagai ambang (sebuah blok dihitung penuh jika bobotnya ≥ 3.998.000 WU). Didukung jika batas atas ≤ −25%; kelas lain ditetapkan dalam protokol.
-- **F29** (major, segment 185): «Dua skenario pengelompokan blok» dapat terbaca sebagai dua cara membagi blok ke dalam kelompok analisis. Yang divariasikan adalah penetapan blok yang pool-nya tidak diketahui kepada penambang.  
-  Proposed fix: Ganti «dalam dua skenario pengelompokan blok» dengan «dengan dua skenario penetapan blok yang pool-nya tidak diketahui kepada penambang».
+- **F1** (major, segment 1): «Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» can read as a general rule. The English title describes what happened in the period studied.  
+  Proposed fix: Dalam periode yang diteliti, biaya Bitcoin lebih tinggi ketika blok muncul lebih jarang
+- **F2** (major, segment 2): «Blok melambat» can suggest that individual blocks slowed down, «paling besar di ujung murah» does not clearly say what changed most, and «Keterisian dan konsentrasi pool» leaves a standalone reader to infer both the terms and the unresolved question.  
+  Proposed fix: Pada 2016–2024, tarif biaya Bitcoin naik saat blok muncul lebih jarang dan turun saat blok muncul lebih sering. Perubahan terbesar terjadi pada kelompok tarif rendah. Belum jelas apakah respons ini lebih kuat ketika blok lebih penuh atau ketika penambangan terkonsentrasi pada beberapa kelompok penambang.
+- **F3** (major, segment 4): «Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» can read as a general rule rather than a finding about the period studied.  
+  Proposed fix: Dalam periode yang diteliti, biaya Bitcoin lebih tinggi ketika blok muncul lebih jarang
+- **F4** (critical, segment 12): «Pada tingkat tarif terendah» and «pada tingkat tarif tertinggi» make the 79% and 16% estimates refer to the minimum and maximum rates. The English refers to the low and high ends of the market, not the individual extremes.  
+  Proposed fix: <b>Tarif biaya transaksi termurah berubah paling besar:</b> pada bagian pasar dengan tarif rendah, tarif biaya sekitar 79% lebih tinggi (<dfn>interval 95%</dfn>: 46% hingga 104%); pada bagian pasar dengan tarif tinggi, sekitar 16% lebih tinggi (<dfn>interval 95%</dfn>: 8% hingga 24%).
+- **F5** (major, segment 22): «Periode kesulitan dua minggu» can read as a two-week spell of trouble rather than the interval between adjustments to mining difficulty.  
+  Proposed fix: Jumlah blok per hari untuk setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan, 2016–2024
+- **F6** (major, segment 23): In standalone alt text, «periode kesulitan dua minggu» does not tell an Indonesian reader that the periods are defined by adjustments to mining difficulty.  
+  Proposed fix: Replace «pada setiap periode kesulitan dua minggu» with «pada setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan».
+- **F7** (major, segment 25): In standalone alt text, «periode kesulitan dua minggu» does not tell an Indonesian reader that the periods are defined by adjustments to mining difficulty.  
+  Proposed fix: Replace «pada setiap periode kesulitan dua minggu» with «pada setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan».
+- **F8** (major, segment 34): «241 pasangan periode kesulitan berturut-turut» leaves an unexplained calque in standalone alt text and does not make clear that the two periods in each pair are consecutive.  
+  Proposed fix: Replace «diagram sebar 241 pasangan periode kesulitan berturut-turut, 2016 hingga 2024» with «diagram sebar 241 pasangan dari 2016 hingga 2024, masing-masing terdiri atas dua periode berturut-turut yang batasnya ditentukan oleh penyesuaian tingkat kesulitan penambangan».
+- **F9** (major, segment 40): «241 pasangan periode kesulitan berturut-turut» leaves an unexplained calque in standalone alt text and does not make clear that the two periods in each pair are consecutive.  
+  Proposed fix: Replace «diagram sebar 241 pasangan periode kesulitan berturut-turut, 2016 hingga 2024» with «diagram sebar 241 pasangan dari 2016 hingga 2024, masing-masing terdiri atas dua periode berturut-turut yang batasnya ditentukan oleh penyesuaian tingkat kesulitan penambangan».
+- **F10** (major, segment 52): «Ujung murah pasar biaya» is an opaque literal rendering in a standalone chart title. The English identifies the low-rate part of the fee market as the group with the largest rise.  
+  Proposed fix: Kenaikan tarif biaya terbesar terjadi pada kelompok tarif rendah
+- **F11** (critical, segment 68): «Responsnya cenderung lebih lemah» states a tendency in the response itself. «If anything» is more guarded: if the estimates point in a direction, it is toward a weaker response.  
+  Proposed fix: Dalam kedua cara pengukuran, arah estimasi berlawanan dengan prediksi pembatasan: kalaupun ada perbedaan, estimasinya mengarah pada respons yang lebih lemah ketika penambangan lebih terkonsentrasi.
+- **F12** (major, segment 91): «Dengan menghitung hasil dalam dua skenario penetapan blok tanpa label kepada penambang» adds a description of the method and makes it sound as though only blocks without labels were covered. The English here says only that the uncertainty was bounded rather than guessed at.  
+  Proposed fix: Kami menetapkan batas untuk ketidakpastian itu, alih-alih menebak.
+- **F13** (major, segment 101): «Dua skenario penetapan blok tanpa label kepada penambang» narrows the English «two assignment scenarios» to unlabelled blocks. The study's definition also includes blocks whose labels could not be matched.  
+  Proposed fix: Replace «dalam dua skenario penetapan blok tanpa label kepada penambang» with «dalam dua skenario pengelompokan blok menurut penambang».
+- **F14** (major, segment 107): «Dengan selisih terbesar» can be read as the largest absolute difference. The English does not claim an absolute difference, and the study's comparison of market groups is proportional.  
+  Proposed fix: Pada tahun-tahun yang diteliti, tarif biaya lebih tinggi ketika blok muncul lebih jarang, terutama pada transaksi termurah.
+- **F15** (major, segment 112): «Berubah sama sekali» can be read as «change completely». The question asks why the pace changes at all, not why it changes completely.  
+  Proposed fix: Mengapa laju blok bisa berubah?
+- **F16** (critical, segment 136): «Hasil ujung murah (H1b) yang didukung dan telah ditetapkan sebelumnya» makes it sound as though the result itself was fixed in advance rather than the hypothesis or test.  
+  Proposed fix: dan kesimpulannya adalah hubungan itu, dengan kualifikasi dari hasil H1b: pengujian mendukung hipotesis yang ditetapkan sebelumnya bahwa respons lebih kuat pada kelompok tarif rendah.
+- **F17** (critical, segment 139): «Sebagai bagian dari kemiringan median» adds a denominator that is not specified in this sentence and implies division by the signed median slope. The technical rule specifies its absolute value.  
+  Proposed fix: Replace «interval selisih kemiringan menurut keterisian (sebagai bagian dari kemiringan median)» with «interval selisih relatif kemiringan antara kelompok blok lebih penuh dan kelompok blok lebih longgar».
+- **F18** (major, segment 144): «Penaikan biaya» can mean a general rise in fees. «Fee-bumping» is the specific act of raising the fee on a transaction awaiting confirmation.  
+  Proposed fix: Replace «penaikan biaya» with «kenaikan biaya pada transaksi yang masih menunggu konfirmasi agar lebih cepat dikonfirmasi».
+- **F19** (critical, segment 163): «Periode dikelompokkan pada median» does not clearly state that the median is the threshold used to split periods into two groups. That split is part of the H2 decision rule.  
+  Proposed fix: Replace «dengan periode dikelompokkan pada median pangsa blok penuh dalam jendela pengujian» with «dengan periode dibagi menjadi kelompok lebih penuh dan lebih longgar menggunakan median pangsa blok penuh dalam jendela pengujian sebagai ambang».
+- **F20** (critical, segment 179): «Imbal hasil harga yang hilang» can mean a lost return rather than a missing data value. The rule excludes pairs for which the price-return value is unavailable.  
+  Proposed fix: Pasangan yang tidak memiliki data imbal hasil harga atau memiliki persentil tarif biaya bernilai nol dibuang.
+- **F21** (critical, segment 180): «Bagian blok dalam satu periode» can mean a portion of a block rather than the proportion of all blocks in the period. The weight threshold applies to each block counted in that proportion.  
+  Proposed fix: <b>Pangsa blok penuh:</b> proporsi blok dalam satu periode yang masing-masing berbobot ≥ 3.998.000 WU; ambang pemisah antara kelompok lebih penuh dan lebih longgar ditetapkan pada median pangsa tersebut dalam jendela pengujian (0,095).
+- **F22** (major, segment 182): «Bobot blok terpakai» can be read as the weight of blocks that were used, rather than the amount of block capacity actually occupied. This distinction explains why the measure is driven by demand and was excluded from interpretation.  
+  Proposed fix: <b>Dikecualikan dari interpretasi:</b> total bobot ruang yang terpakai di dalam blok per hari sebagai ukuran pasokan (ditentukan oleh permintaan sehingga tidak informatif), dicatat pada tahap eksplorasi.
+- **F23** (major, segment 185): «Dua skenario penetapan blok tanpa label kepada penambang» narrows the English «two assignment scenarios» to unlabelled blocks, omitting blocks with labels that could not be matched.  
+  Proposed fix: Replace «dalam dua skenario penetapan blok tanpa label kepada penambang» with «dalam dua skenario pengelompokan blok menurut penambang».
 
 ## Could not verify
 
-- Materi yang diberikan tidak menyertakan metadata untuk memeriksa grafik mana yang hanya tampil pada halaman studi dan tidak digunakan secara terpisah.
+- Which charts are formally marked page-only, and which generic text segments are reused outside the page, because the chart and reuse metadata were not supplied.

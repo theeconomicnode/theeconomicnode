@@ -1,325 +1,200 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "vi",
- "translation_sha256": "ec6b1456baf2e2536f784f83218108316d8d2f5f8fbec533cb1a106513627abe",
+ "translation_sha256": "cd873546a9f03826ddd54b19a89433a8da240a9193ffee9a271a0e4cd30e02e6",
  "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-20",
  "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 131958,
- "tokens_in": 32082,
- "tokens_out": 10565,
- "cost_usd": 0.0849,
+ "bytes_sent": 133151,
+ "tokens_in": 32305,
+ "tokens_out": 9577,
+ "cost_usd": 0.0802,
  "usage": {
-  "prompt_tokens": 32082,
-  "completion_tokens": 10565,
-  "total_tokens": 42647,
+  "prompt_tokens": 32305,
+  "completion_tokens": 9577,
+  "total_tokens": 41882,
   "prompt_tokens_details": {
    "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5745,
+   "reasoning_tokens": 6944,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the historical association from a general rule, identify what the fee and chart figures measure, and preserve the scope of the uncertainty and fee-floor limitations.",
+ "verdict": "Only after the fixes below. The translation preserves the main numerical results and most of the qualifications, but several standalone texts can be misread as reporting percentage-based fees, and some passages change what was measured, what was tested, or what the study can conclude.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 1,
-   "problem": "“Khi khối bitcoin đến chậm hơn, phí cao hơn” reads as a general rule when the title appears on its own. The English reports what was observed.",
-   "fix": "Phí ghi nhận cao hơn khi tốc độ tạo khối Bitcoin thấp hơn"
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “tỷ lệ phí” can read as a percentage charged rather than a fee per unit of block space. “Mức tập trung khai thác” also drops the reference to mining pools, and “chưa rõ” leaves it unclear whether the measures themselves or their effects remain unresolved.",
+   "fix": "Từ 2016 đến 2024, mức phí trên mỗi đơn vị không gian khối Bitcoin tăng khi khối được tạo chậm hơn và giảm khi khối được tạo nhanh hơn; mức thay đổi lớn nhất ở phân khúc phí thấp. Chưa rõ mức độ đầy của khối hay mức độ tập trung giữa các nhóm khai thác có làm thay đổi phản ứng này hay không."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Mức đầy, độ tập trung pool” does not tell a reader seeing the description on its own what is full or what activity is concentrated. “Pool” is unexplained mining jargon.",
-   "fix": "Từ năm 2016 đến năm 2024, tỷ lệ phí Bitcoin (phí trên mỗi đơn vị dung lượng khối) tăng khi số khối được tạo mỗi ngày giảm và giảm khi số khối tăng. Tỷ lệ phí thay đổi nhiều nhất ở phân khúc phí thấp. Vai trò của mức độ đầy của khối và của việc khai thác tập trung vào một số ít nhóm vẫn chưa rõ."
+   "segment": 8,
+   "problem": "In the standalone finding, “tỷ lệ phí điển hình” can be read as a typical percentage charge. The 36% is the relative increase in the fee per unit of block space, not a change in a percentage-based charge.",
+   "fix": "<b>Từ 2016 đến 2024, khi số khối Bitcoin được tạo mỗi ngày giảm 10%, mức phí điển hình trên mỗi đơn vị không gian khối cao hơn khoảng 36%; mức phí này thay đổi nhiều nhất ở nhóm giao dịch có phí thấp nhất trên mỗi đơn vị không gian.</b>"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“Khi khối bitcoin đến chậm hơn, phí cao hơn” can be read as a general rule, rather than the historical finding expressed by “came” and “were.”",
-   "fix": "Phí ghi nhận cao hơn khi tốc độ tạo khối Bitcoin thấp hơn"
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Mỗi khối chứa một lượng giới hạn” does not identify what is limited. Following “gửi bitcoin,” it can be read as a limit on the amount of bitcoin a block can carry rather than on the space available for transactions.",
+   "fix": "Mỗi khối chỉ có một lượng không gian giới hạn để chứa giao dịch"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 8,
-   "problem": "In a standalone finding, “các khối” does not identify what was counted, and “tỷ lệ phí” can be read as a percentage rather than a price per unit of block space.",
-   "fix": "<b>Từ năm 2016 đến năm 2024, khi số khối Bitcoin được tạo mỗi ngày thấp hơn 10%, mức phí điển hình trên mỗi đơn vị dung lượng khối cao hơn khoảng 36%. Mức phí trên mỗi đơn vị dung lượng thay đổi nhiều nhất ở nhóm giao dịch có tỷ lệ phí thấp nhất.</b>"
+   "segment": 54,
+   "problem": "“Một phần mười dung lượng khối” in the standalone alt text can mean a tenth of total block capacity, including unused space. The comparison is based on the space used in each block, ranked by fee per unit of space.",
+   "fix": "Biểu đồ chấm về mức phí Bitcoin trên mỗi đơn vị không gian khối, kèm các khoảng ước lượng 95%, khi khối được tạo chậm hơn 10%: một phần mười không gian đã dùng trong mỗi khối có mức phí thấp nhất +79% (46% đến 104%), trung vị +36% (21% đến 46%), một phần mười có mức phí cao nhất +16% (8% đến 24%)."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 12,
-   "problem": "“Ở đầu rẻ của thị trường” and “ở đầu đắt” are literal calques that do not clearly label the low and high ends of the fee-rate distribution.",
-   "fix": "<b>Tỷ lệ phí thay đổi nhiều nhất ở nhóm giao dịch có tỷ lệ phí thấp nhất:</b> cao hơn khoảng 79% ở phân khúc phí thấp (<dfn>khoảng ước lượng 95%</dfn>: 46% đến 104%) và cao hơn khoảng 16% ở phân khúc phí cao (<dfn>khoảng ước lượng 95%</dfn>: 8% đến 24%)."
+   "segment": 55,
+   "problem": "“Dung lượng khối” can be read as total capacity rather than the space used to calculate the low-fee tenth.",
+   "fix": "Một phần mười không gian đã dùng có phí theo dung lượng thấp nhất"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 13,
-   "problem": "“Pool khai thác” leaves a general reader with an unexplained English term in a reusable summary bullet.",
-   "fix": "Replace “một vài pool khai thác lớn” with “một vài nhóm khai thác lớn (mining pools)”."
+   "segment": 57,
+   "problem": "“Dung lượng khối” can be read as total capacity rather than the space used to calculate the high-fee tenth.",
+   "fix": "Một phần mười không gian đã dùng có phí theo dung lượng cao nhất"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Từng pool riêng lẻ giữ lại không gian khối” is opaque without the surrounding discussion. The limitation concerns whether an individual mining group might withhold room for transactions.",
-   "fix": "<b>Hành vi, không phải ý định:</b> nghiên cứu này không thể cho biết bất kỳ thợ đào nào có ý định gì, và không loại trừ khả năng một nhóm khai thác riêng lẻ giữ lại chỗ dành cho giao dịch trong các khối Bitcoin."
+   "segment": 58,
+   "problem": "“Một phần mười dung lượng khối” in the standalone alt text can mean a tenth of total block capacity. The fee-rate comparison uses space actually occupied in each block.",
+   "fix": "Biểu đồ chấm về mức phí Bitcoin trên mỗi đơn vị không gian khối, kèm các khoảng ước lượng 95%, khi khối được tạo chậm hơn 10%: một phần mười không gian đã dùng trong mỗi khối có mức phí thấp nhất +79% (46% đến 104%), trung vị +36% (21% đến 46%), một phần mười có mức phí cao nhất +16% (8% đến 24%)."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Nguồn cung khối” leaves the chart title without a plain identification of what varies: the rate at which Bitcoin blocks are produced.",
-   "fix": "Số khối Bitcoin được tạo mỗi ngày dao động qua các chu kỳ"
+   "segment": 59,
+   "problem": "“Dung lượng khối” can be read as total capacity rather than the space used to calculate the low-fee tenth.",
+   "fix": "Một phần mười không gian đã dùng có phí theo dung lượng thấp nhất"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Chu kỳ độ khó hai tuần” does not tell a cold reader that each period falls between mining-difficulty adjustments.",
-   "fix": "Số khối Bitcoin mỗi ngày trong từng chu kỳ hai tuần giữa các lần điều chỉnh độ khó khai thác, 2016–2024"
+   "segment": 61,
+   "problem": "“Dung lượng khối” can be read as total capacity rather than the space used to calculate the high-fee tenth.",
+   "fix": "Một phần mười không gian đã dùng có phí theo dung lượng cao nhất"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Các chu kỳ dao động” makes the periods themselves the thing that varies. The range is for blocks per day, and “mục tiêu 144” leaves its unit implicit.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ đường cho thấy số khối mỗi ngày trong từng chu kỳ hai tuần giữa các lần điều chỉnh độ khó khai thác, từ năm 2016 đến năm 2024, so với mục tiêu 144 khối mỗi ngày; số khối mỗi ngày dao động từ khoảng 104 đến 175 tùy chu kỳ."
+   "segment": 83,
+   "problem": "“Điều mà việc hạn chế dự đoán” makes the act of restricting space sound like the source of the prediction. The weaker response is opposite to what the hypothesis of space restriction predicts.",
+   "fix": "(phản ứng yếu hơn, ngược chiều với dự đoán của giả thuyết hạn chế không gian khối)"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Các chu kỳ dao động” makes the periods themselves the thing that varies. The range is for blocks per day, and “mục tiêu 144” leaves its unit implicit.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ đường cho thấy số khối mỗi ngày trong từng chu kỳ hai tuần giữa các lần điều chỉnh độ khó khai thác, từ năm 2016 đến năm 2024, so với mục tiêu 144 khối mỗi ngày; số khối mỗi ngày dao động từ khoảng 104 đến 175 tùy chu kỳ."
+   "segment": 91,
+   "problem": "“Bằng hai kịch bản gán khối (cận dưới và cận trên)” adds a claim about how the uncertainty is bounded. It can be read as saying those two scenarios bound the actual uncertainty in pool attribution, whereas the methods describe them as conditional assignments.",
+   "fix": "Chúng tôi đặt giới hạn cho sự bất định đó thay vì đoán."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 32,
-   "problem": "“Khối chậm hơn” can refer to the speed of individual blocks rather than how frequently blocks were produced. The chart title also leaves Bitcoin unnamed.",
-   "fix": "Khi tốc độ tạo khối Bitcoin thấp hơn, phí ghi nhận cao hơn"
+   "segment": 96,
+   "problem": "“Tập trung hơn vào một số ít pool” makes a small number of pools sound like a condition of the test. The English asks whether the effect grows as mining-pool concentration increases.",
+   "fix": "và liệu tác động có mạnh hơn khi mức độ tập trung giữa các nhóm khai thác tăng hay không."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 34,
-   "problem": "“Chu kỳ độ khó” leaves the comparison periods unexplained, and “các điểm dốc lên” does not clearly describe the upward trend across the points.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ phân tán của 241 cặp chu kỳ điều chỉnh độ khó khai thác liền kề, từ năm 2016 đến năm 2024. Trục ngang biểu thị thay đổi về số khối mỗi ngày: càng sang phải, số khối mỗi ngày càng ít, tức khối đến chậm hơn. Trục dọc biểu thị thay đổi của tỷ lệ phí trung vị. Các điểm có xu hướng đi lên về phía phải: khi khối đến chậm hơn, tỷ lệ phí trung vị tăng."
+   "segment": 98,
+   "problem": "“Mức độ chặt của thị trường” can suggest how tightly the market was regulated. Here “tight” refers to how scarce available block space was relative to demand.",
+   "fix": "Với những ai quan tâm đến năng lực xử lý giao dịch của Bitcoin, đây là thước đo mức độ eo hẹp của nguồn cung không gian khối so với nhu cầu trong những năm này: những thay đổi nhỏ về nguồn cung cũng có tác động lớn."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 36,
-   "problem": "“Khối nhanh hơn” describes the blocks as faster, rather than their rate of arrival.",
-   "fix": "← Các khối đến nhanh hơn"
+   "segment": 101,
+   "problem": "“Tập trung hơn vào một số ít pool” narrows the prediction to an apparent small-group condition; the tested prediction was a stronger response at higher pool concentration.",
+   "fix": "rằng phản ứng mạnh hơn khi mức độ tập trung giữa các nhóm khai thác cao hơn"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 37,
-   "problem": "“Khối chậm hơn” describes the blocks as slower, rather than their rate of arrival.",
-   "fix": "Các khối đến chậm hơn →"
+   "segment": 104,
+   "problem": "“Khi mức sàn phí có tác dụng” means whenever the floor has an effect. “When the fee floor binds” refers to the more specific condition in which fees are at the floor.",
+   "fix": "Khi phí chạm mức sàn, bao nhiêu không gian khối không được dùng, và ai trả cao hơn mức sàn?"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 40,
-   "problem": "“Chu kỳ độ khó” leaves the comparison periods unexplained, and “các điểm dốc lên” does not clearly describe the upward trend across the points.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ phân tán của 241 cặp chu kỳ điều chỉnh độ khó khai thác liền kề, từ năm 2016 đến năm 2024. Trục ngang biểu thị thay đổi về số khối mỗi ngày: càng sang phải, số khối mỗi ngày càng ít, tức khối đến chậm hơn. Trục dọc biểu thị thay đổi của tỷ lệ phí trung vị. Các điểm có xu hướng đi lên về phía phải: khi khối đến chậm hơn, tỷ lệ phí trung vị tăng."
+   "segment": 108,
+   "problem": "“Một thị trường thắt chặt” can suggest a market undergoing a tightening process, rather than a market with little spare supply relative to demand.",
+   "fix": "Nghiên cứu này cho thấy nguồn cung eo hẹp so với nhu cầu trong một thị trường cụ thể, chứ không đưa ra quy luật cho các thị trường khác."
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 42,
-   "problem": "“Khối nhanh hơn” describes the blocks as faster, rather than their rate of arrival.",
-   "fix": "← Các khối đến nhanh hơn"
+   "segment": 136,
+   "problem": "“Mức độ tập trung hoạt động khai thác vào một số ít pool” makes the unresolved result sound specific to mining concentrated among a small number of pools. The unresolved question concerns the response to mining-pool concentration as measured.",
+   "fix": "Vẫn chưa rõ mức độ đầy của khối hay mức độ tập trung giữa các nhóm khai thác có làm thay đổi phản ứng đó hay không."
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 43,
-   "problem": "“Khối chậm hơn” describes the blocks as slower, rather than their rate of arrival.",
-   "fix": "Các khối đến chậm hơn →"
+   "severity": "critical",
+   "segment": 140,
+   "problem": "“Sau khi đã xem các phiên 1–3” can mean after watching the sessions, rather than after seeing what the exploratory analyses showed. That distinction matters to the disclosure that the thresholds were not set blind.",
+   "fix": "được đặt sau khi chúng tôi đã xem kết quả của các phiên khám phá 1–3."
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 52,
-   "problem": "“Đầu rẻ của thị trường phí tăng nhiều nhất” can mean that the low-fee segment itself grew. The chart shows that its fee rates rose the most.",
-   "fix": "Tỷ lệ phí Bitcoin ở phân khúc phí thấp tăng nhiều nhất"
+   "severity": "critical",
+   "segment": 144,
+   "problem": "“Một số yếu tố chủ yếu tác động ở đầu rẻ” presents the low-fee effect as established. The English keeps it within the scope of possible, untested mechanisms.",
+   "fix": "trong đó một số yếu tố có thể tác động chủ yếu ở phân khúc phí thấp."
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Khoảng tin cậy 95%” gives the ranges a statistical designation that the English “95% intervals” avoids. “Một phần mười rẻ nhất” and “một phần mười đắt nhất” also leave the reader guessing what is divided into tenths.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ chấm kèm các khoảng ước lượng 95%, cho biết tỷ lệ phí cao hơn bao nhiêu khi số khối mỗi ngày thấp hơn 10%: một phần mười dung lượng khối có tỷ lệ phí thấp nhất +79% (46% đến 104%), trung vị +36% (21% đến 46%), một phần mười dung lượng khối có tỷ lệ phí cao nhất +16% (8% đến 24%)."
+   "severity": "major",
+   "segment": 149,
+   "problem": "“Tỷ lệ phí trung vị của khối” describes a median within an individual block. The reported slope uses the period-level median of the individual blocks’ median fee rates.",
+   "fix": "Giai đoạn 2016–2024, giữa hai chu kỳ độ khó liên tiếp, trung vị theo chu kỳ của các tỷ lệ phí trung vị từng khối thay đổi -2,89 điểm log trên mỗi điểm log thay đổi của số khối mỗi ngày (-3,62 đến -1,82), sau khi kiểm soát lợi suất giá."
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 55,
-   "problem": "“Một phần mười rẻ nhất” does not identify the denominator. The group is a tenth of block space, not a tenth of transactions by count.",
-   "fix": "Một phần mười dung lượng khối có tỷ lệ phí thấp nhất"
+   "severity": "critical",
+   "segment": 181,
+   "problem": "“Không cách nào xử lý được” can mean there is no way to handle mislabelled tags or pools under common control. The English states only that neither of the two assignment scenarios handles them.",
+   "fix": "và cả hai kịch bản đều không xử lý trường hợp thẻ bị gắn nhầm hoặc nhiều nhóm khai thác nằm dưới cùng một quyền kiểm soát."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 57,
-   "problem": "“Một phần mười đắt nhất” does not identify the denominator. The group is a tenth of block space, not a tenth of transactions by count.",
-   "fix": "Một phần mười dung lượng khối có tỷ lệ phí cao nhất"
+   "segment": 184,
+   "problem": "“Tăng khi hoạt động khai thác tập trung hơn vào một số ít pool” adds a small-group condition to the reported relationship in the cited work. The English says the fee spreads and excess fees rise with pool concentration.",
+   "fix": "và chênh lệch phí cùng \"phí vượt mức\" tăng khi mức độ tập trung giữa các nhóm khai thác tăng"
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 58,
-   "problem": "“Khoảng tin cậy 95%” gives the ranges a statistical designation that the English “95% intervals” avoids. “Một phần mười rẻ nhất” and “một phần mười đắt nhất” also leave the reader guessing what is divided into tenths.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ chấm kèm các khoảng ước lượng 95%, cho biết tỷ lệ phí cao hơn bao nhiêu khi số khối mỗi ngày thấp hơn 10%: một phần mười dung lượng khối có tỷ lệ phí thấp nhất +79% (46% đến 104%), trung vị +36% (21% đến 46%), một phần mười dung lượng khối có tỷ lệ phí cao nhất +16% (8% đến 24%)."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 59,
-   "problem": "“Một phần mười rẻ nhất” does not identify the denominator. The group is a tenth of block space, not a tenth of transactions by count.",
-   "fix": "Một phần mười dung lượng khối có tỷ lệ phí thấp nhất"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 61,
-   "problem": "“Một phần mười đắt nhất” does not identify the denominator. The group is a tenth of block space, not a tenth of transactions by count.",
-   "fix": "Một phần mười dung lượng khối có tỷ lệ phí cao nhất"
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 71,
-   "problem": "“Khoảng tin cậy 95%” adds a statistical designation not stated in the English. In standalone alt text, “cận dưới và cận trên của độ tập trung” can also be mistaken for bounds on true concentration rather than the two assignment scenarios.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ chấm kèm các khoảng ước lượng 95%, biểu thị mức thay đổi của phản ứng của phí so với phản ứng thông thường, với vùng tô bóng từ -25% đến +25%. Biểu đồ cho thấy kết quả khi khối đầy hơn và kết quả theo hai kịch bản đo độ tập trung khai thác (thấp và cao). Các khoảng này chưa đủ để kết luận về cả hai câu hỏi."
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 77,
-   "problem": "“Khoảng tin cậy 95%” adds a statistical designation not stated in the English. In standalone alt text, “cận dưới và cận trên của độ tập trung” can also be mistaken for bounds on true concentration rather than the two assignment scenarios.",
-   "fix": "Nguồn cung khối Bitcoin và tỷ lệ phí: biểu đồ chấm kèm các khoảng ước lượng 95%, biểu thị mức thay đổi của phản ứng của phí so với phản ứng thông thường, với vùng tô bóng từ -25% đến +25%. Biểu đồ cho thấy kết quả khi khối đầy hơn và kết quả theo hai kịch bản đo độ tập trung khai thác (thấp và cao). Các khoảng này chưa đủ để kết luận về cả hai câu hỏi."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 85,
-   "problem": "“Nó không cho thấy rằng” says what the analysis did not show, but omits the explicit limitation in “It cannot show.”",
-   "fix": "Nghiên cứu này không thể cho thấy rằng các nhóm khai thác không bao giờ giữ lại dung lượng khối; nếu chỉ một nhóm làm vậy, điều đó cũng không nhất thiết thể hiện trong các số liệu tổng hợp này."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 91,
-   "problem": "“Dùng các kịch bản … để mô tả phần bất định” says the scenarios describe uncertainty, but does not say how: they show how the concentration measure varies under alternative assignments rather than guessing who mined the unlabelled blocks.",
-   "fix": "Thay vì đoán, chúng tôi dùng hai kịch bản gán khối để cho thấy độ tập trung đo được có thể dao động ra sao giữa hai kịch bản."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 96,
-   "problem": "“Mức tập trung của pool” can be read as a property of an individual pool. The test concerns how much mining activity is concentrated among pools.",
-   "fix": "Replace “liệu hiệu ứng có lớn hơn khi mức tập trung của pool cao hơn hay không” with “liệu tác động có mạnh hơn khi hoạt động khai thác tập trung hơn vào một số ít nhóm hay không”."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 101,
-   "problem": "“Dự đoán có thể kiểm chứng” drops that the prediction was operationalized for the test, and “độ tập trung của pool” can suggest a property of an individual pool rather than concentration across pools.",
-   "fix": "Replace the final clause beginning “và kiểm định” with “và dùng hai kịch bản gán khối cho thợ đào để kiểm định một dự đoán cụ thể của giả thuyết hạn chế dung lượng khối: phản ứng mạnh hơn khi hoạt động khai thác tập trung hơn vào một số ít nhóm. Kết quả chưa đủ để kết luận về câu hỏi đó.”"
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 104,
-   "problem": "“Và không thể giảm thêm” adds an absolute claim that fees cannot fall further. The English asks what happens when the effective fee floor is binding, without asserting that lower fees are impossible.",
-   "fix": "Khi mức sàn phí có tác dụng, bao nhiêu dung lượng khối không được sử dụng, và ai trả phí cao hơn mức sàn?"
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 107,
-   "problem": "“Mức phí” can refer to the total fee rather than the fee rate. “Gần đây” also introduces a reference to recent time that is not in the English; the comparison is within the years studied.",
-   "fix": "Trong những năm được nghiên cứu, tỷ lệ phí cao hơn khi các khối được tạo ra chậm hơn; chênh lệch lớn nhất ở nhóm giao dịch có tỷ lệ phí thấp nhất."
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“Độ tập trung của pool khai thác” can be read as concentration within a pool, not the concentration of mining activity across pools.",
-   "fix": "Replace “độ tập trung của pool khai thác” with “mức độ tập trung hoạt động khai thác vào một số ít nhóm”."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“Khoảng lấy mẫu tổng thể” is an opaque calque that obscures the limitation that these are not intervals from sampling a population. “Độ dài khối” can also be mistaken for Bitcoin block length rather than the length of resampling blocks.",
-   "fix": "Replace “chúng không phải khoảng lấy mẫu tổng thể” with “đây không phải là các khoảng ước lượng dựa trên việc lấy mẫu từ một tổng thể”; replace “các biến thể về độ dài khối và mức đầy” with “các biến thể về độ dài đoạn lấy mẫu lại và cách xác định khối đầy”."
-  },
-  {
-   "id": "F36",
-   "severity": "critical",
-   "segment": 151,
-   "problem": "“Độ dốc trung vị” reads as the median of a set of slopes. The denominator is the slope for the median fee rate.",
-   "fix": "Replace “tính theo tỷ lệ so với độ dốc trung vị” with “tính theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị”."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 152,
-   "problem": "“Cận dưới +44% … cận trên +28%” can be read as two bounds on the same slope change. They are separate estimates under the two concentration assignment scenarios.",
-   "fix": "Theo kịch bản cận dưới của độ tập trung: +44% (-13% đến +148%); theo kịch bản cận trên: +28% (+12% đến +199%, ngược chiều với dự đoán của giả thuyết hạn chế dung lượng khối); nhìn chung chưa phân định theo quy tắc đã định trước."
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 166,
-   "problem": "“Âm = dự đoán về việc hạn chế” does not clearly say that a negative estimate is in the direction predicted by the restriction hypothesis, not itself a prediction that restriction occurs.",
-   "fix": "Replace “(âm = dự đoán về việc hạn chế)” with “(giá trị âm là cùng chiều với dự đoán của giả thuyết hạn chế dung lượng khối)”."
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 173,
-   "problem": "“Năm đã căn giữa” reads like a formatting operation and does not identify the centered year variable in the interaction.",
-   "fix": "Replace “thêm nguồn cung × năm đã căn giữa” with “thêm tương tác nguồn cung × biến năm đã được định tâm”."
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 184,
-   "problem": "“Tăng theo độ tập trung của pool” can be read as a result about concentration within a pool. The cited result is about concentration of mining among pools.",
-   "fix": "Replace “tăng theo độ tập trung của pool” with “tăng khi hoạt động khai thác tập trung hơn vào một số ít nhóm”."
-  },
-  {
-   "id": "F41",
    "severity": "major",
    "segment": 185,
-   "problem": "“Dự đoán có thể kiểm chứng” drops that the prediction was operationalized for the test, and “độ tập trung của pool” can suggest a property of an individual pool rather than concentration across pools.",
-   "fix": "Replace the final clause beginning “và kiểm định” with “và dùng hai kịch bản gán khối cho thợ đào để kiểm định một dự đoán cụ thể của giả thuyết hạn chế dung lượng khối: phản ứng mạnh hơn khi hoạt động khai thác tập trung hơn vào một số ít nhóm. Kết quả chưa đủ để kết luận về câu hỏi đó.”"
+   "problem": "“Tập trung hơn vào một số ít pool” narrows the prediction to an apparent small-group condition; the prediction tested was that the response strengthens as pool concentration increases.",
+   "fix": "rằng phản ứng mạnh hơn khi mức độ tập trung giữa các nhóm khai thác cao hơn"
   }
  ],
  "could_not_verify": [
-  "The segments do not identify which charts are marked page-only, so the standalone review could not apply that exemption."
+  "The rendered charts, including whether any axis labels or units are visible in the images but absent from the numbered segments.",
+  "Which charts are explicitly marked as page-only and which texts are reused separately beyond the supplied title, description, labels and alt text."
  ],
  "responses": {}
 }
