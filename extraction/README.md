@@ -4,7 +4,7 @@ These are the programs that read the Bitcoin blockchain from our own full node a
 
 Each file is published exactly as it ran, unchanged, so its SHA-256 fingerprint matches the `provenance.scan_script_sha256` that the study recorded in its `study.json` before publication.
 
-They were published on December 13, 2026, after the studies that used them, so that the extraction can be checked and rebuilt, not only the tests that run on its output.
+The first two were published on December 13, 2026, and `p006_scan.py` on December 20, 2026, each after the study that used it, so that the extraction can be checked and rebuilt, not only the tests that run on its output.
 
 ## What you need
 
@@ -12,7 +12,7 @@ They were published on December 13, 2026, after the studies that used them, so t
 - Python 3 and a read-only RPC login for the node (`--cookie` takes a file with one `user:password` line; `--rpc` takes the node's address).
 - A daily USD close price file. We used Bitview's daily close, which is not ours to relicense, so it is not included; each study records its fingerprint in `study.json`, `provenance.price_file_sha256`, where the study used it.
 
-A full pass over the chain takes many hours. Both programs are restartable: finished 2,000-block batches are skipped on a rerun.
+A full pass over the chain takes many hours. Every program here is restartable: finished 2,000-block batches are skipped on a rerun.
 
 ## econ_scan.py (study: Does anyone price in bitcoin?)
 
@@ -24,7 +24,7 @@ python3 -I econ_scan.py --price price_close.json --cookie <RPC login file> --wor
 
 Compare `econ/econ_shape.csv` with the study's `data/econ_shape.csv`, which should match for the same days (up to December 9, 2026); the study's `code/rebuild.py` turns that table into every published result.
 
-## cohort_scan_q.py (study: Small bitcoin coins are spent more often)
+## cohort_scan_q.py (study: On Bitcoin, small coins are spent more often)
 
 Counts every output created and spent, by the 1,000-block bin it was created in (split at each calendar-quarter start), its size decade, coinbase flag and spend month.
 
@@ -34,6 +34,16 @@ python3 agg16.py build p016_cohort quarter_age_size.csv
 ```
 
 The second line uses the study's `code/agg16.py` (with `study016c.py` beside it) to turn the bin-level tables into the published file; the result should match the study's `data/quarter_age_size.csv`. The bin-level tables themselves are not published, because some of their cells describe a single output. The price file only sets a USD class that this study's published tables do not use. `--snapshot` is optional: it checks the unspent stock against a separate UTXO snapshot.
+
+## p006_scan.py (study: Which currencies do Bitcoin amounts round to?)
+
+Reads every transaction in blocks 610,000 to 979,414 that is not in the 1-in-100 exploration sample, and writes, per UTC day, a histogram of output amounts in fine size bins. It writes totals only: no transaction ids, no addresses and no single amounts.
+
+```
+python3 -I p006_scan.py --price price_close.json --cookie <RPC login file> --start 610000 --end 979414 --workers 4 --out p006
+```
+
+The study's `code/study006.py` bins those daily histograms by currency, and `code/p006-export.py` writes the two published tables from them (`data/daily006_x.csv.gz` and `data/daily006_n.csv.gz`); `code/rebuild.py` turns those tables into every published result. The export step also needs the daily exchange-rate file, which the study names with its fingerprint in `study.json` (`fx_file`). The study's data note was written before this program was published and still says it is not; that sentence is corrected with the study's next version.
 
 ## collect013_odd.py (study: Repeated bitcoin amounts keep their dollar value more often)
 

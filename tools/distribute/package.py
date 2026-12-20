@@ -38,6 +38,7 @@ published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
+import html as html_mod
 import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,7 +89,12 @@ def page_text(study_dir):
         return ''
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     import narration
-    return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
+    html = open(page, encoding='utf-8').read()
+    # the article, plus "Methods and full results": since the reading-order rebuild (Dec 20, 2026) the full method,
+    # interpretation, limits and further charts sit there word for word, and a post may still quote them
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)(?=<details class="layer"|</main>|$)', html)
+    methods = html_mod.unescape(' '.join(re.sub(r'(?s)<(script|style|svg)\b.*?</\1>|<[^>]+>', ' ', m.group(1)).split())) if m else ''
+    return ' '.join(t for _, t in narration.extract(html)) + ' ' + methods
 
 
 EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
@@ -150,7 +156,7 @@ def discovery(st, text):
 
 def discovery_parts(st, url, ed, d, with_link=True):
     first = f'{d["number"]}\n\n{d["sentence"]}'
-    second = f'What this does not show: {caveat(st, ed)}' + (f'\n\n{url}' if with_link else '')
+    second = f"What it doesn't show: {caveat(st, ed)}" + (f'\n\n{url}' if with_link else '')
     return [first, second]
 
 
@@ -296,14 +302,14 @@ def claims(st, entry, ed=None, chart=None):
 def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
-            f'**What this does not show.** {caveat(st, ed)}\n\n'
+            f"**What it doesn't show.** {caveat(st, ed)}\n\n"
             f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
             f'responses: {url}\n\nText and charts: CC BY 4.0. Not financial advice.')
     summary = entry.get('summary') or st['short_answer']
-    return {'title': entry['title'], 'summary': f'{summary} What it does not show: {caveat(st, ed)}', 'body': body}
+    return {'title': entry['title'], 'summary': f"{summary} What it doesn't show: {caveat(st, ed)}", 'body': body}
 
 
 def discovery_card(st, entry, url, ed, d, out_dir):
@@ -351,12 +357,9 @@ def postable(study_dir, c, url):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     svg = open(src, encoding='utf-8').read()
-    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
-           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
-    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
-    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
-    h += STRIP_H
-    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    # card.svg_card keeps a small margin round the drawing and refuses a picture with a label past its edge
+    doc, size = C.svg_card(svg, link_strip(study_dir), STRIP_H)
+    C.render(doc, size, os.path.join(out_dir, name))
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 
 
@@ -420,7 +423,7 @@ def lead(st):
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
     out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
-        out.append(f'What it does not show: {st["does_not_show"]}')
+        out.append(f'What it doesn\'t show: {st["does_not_show"]}')
     return '\n\n'.join(out)
 
 
@@ -669,7 +672,7 @@ def main(argv):
         charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
-        p3 = f'What this does not show: {caveat(st, ed)}'
+        p3 = f"What it doesn't show: {caveat(st, ed)}"
         trip = [(standalone(st, ed), kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]
         rows = []
         for t in [x for x in trip if x]:
@@ -897,7 +900,8 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            title = f'{head}: {entry["title"]}'
+            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
+            title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
             title = title if len(title) <= 100 else entry['title'][:100]
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
