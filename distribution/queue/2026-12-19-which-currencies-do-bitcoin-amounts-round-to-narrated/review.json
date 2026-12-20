@@ -1,59 +1,53 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "93aa3305822c38ed06327df4e53731940811175afd0b74141fcbcd121aaac27e",
+ "post_sha256": "44df6ea95cf5672d6b4194d49bee248dc1111e2fcde990645f8e8d142ab95caa",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-20",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
+ "source_sha256": "7cc73824548c4988be8f055df996122d3eea79777ba426ccdc8217a478a1f9f2",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0278,
+ "reviewed_with": 1,
+ "cost_usd": 0.0268,
  "usage": {
-  "prompt_tokens": 27037,
-  "completion_tokens": 5711,
-  "total_tokens": 32748,
+  "prompt_tokens": 26818,
+  "completion_tokens": 5366,
+  "total_tokens": 32184,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 0,
+   "cache_write_tokens": 8301,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4469,
+   "reasoning_tokens": 4915,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No critical factual error was found in the supplied description. The chart accessibility text and the currency-comparison qualifications need attention.",
+ "verdict": "The description needs revision before publication. Its statement that most round amounts were in dollars is broader than the excess-over-chance comparison reported in the results.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "youtube video alt",
-   "problem": "“The study's key chart” does not say what the chart shows or give its period.",
-   "fix": "Add: “Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09%.”"
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1",
+   "problem": "“Where amounts were round in one of the five national currencies we tested, it was mostly the dollar” describes a majority of all round amounts. The page uses similar wording, but its reported comparison measures extra round amounts beyond chance, with dollar-round and bitcoin-round amounts set aside for the other currencies; it does not establish that majority.",
+   "fix": "Replace the sentence with: “In 2023 to 2026 the dollar’s extra share was about 13 times the euro’s.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "youtube part 1",
-   "problem": "“We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.",
-   "fix": "Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "“The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.",
-   "fix": "Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”"
+   "where": "YouTube part 1",
+   "problem": "The description gives the result for “amounts under $10,000” but omits the study’s finding that the extra round-dollar amounts were concentrated below $3,000.",
+   "fix": "Add: “97% of the extra round-dollar amounts were under $3,000.”"
   }
  ],
  "could_not_verify": [
-  "The video itself was not supplied, so its narration, subtitles, chapter timing and displayed chart—including the chart's source line, units and caption—cannot be checked."
+  "Whether the narration is verbatim, uses Phonon, and matches the stated duration, chapters, subtitles and visual presentation.",
+  "Whether the chart as displayed in the video retains its source, units, date range and caption.",
+  "Whether Phonon is an open-source text-to-speech model."
  ],
  "responses": {}
 }
