@@ -417,7 +417,8 @@ def territories_html():
     for q in topic_questions():
         studies = [s for s in REG['studies'] if s.get('published') and topic_of(s['slug']) == q]
         themes = [t for t in topic_themes(q) if any(theme_of(s['slug']) == t for s in studies)] or topic_themes(q)
-        sub = ' · '.join(themes)
+        # reader simulation (December 20, 2026): a plain line where site.json has one, else the theme names
+        sub = (S['research_themes'].get('blurb') or {}).get(q) or ' · '.join(themes)
         if studies:
             out.append(f'<a class="card linked" href="/research/?topic={topic_id(q)}#findings"><h3>{e(topic_label(q))}</h3><p>{e(sub)}</p>'
                        f'<p class="go">See the research <span aria-hidden="true">→</span></p></a>')
@@ -884,7 +885,7 @@ def latest_publication():
     latest_check enforces it). Before any study is published: the status box."""
     e = html.escape
     items = [(s['date'], kind_of(s), f'/research/{s["slug"]}/', s['title'],
-              study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
+              s.get('plain') or study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
              for s in REG['studies'] if s.get('published') and s.get('date')]
     if not items:
         return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
@@ -921,13 +922,16 @@ def register_item(s):
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
     # One form for every entry (website audit, founder decision Dec 13, 2026): the register's one-sentence summary,
     # the same finding sentence the study page leads with; the key chart's caption stays with the chart.
-    caption = s.get('summary') or kc.get('caption') or ''
+    # Reader simulation (December 20, 2026): the listing shows the study's plain line (studies.json "plain": the finding
+    # with no unit, code or statistical term, never wider than the finding sentence) where there is one; the finding
+    # sentence itself leads the study page.
+    caption = s.get('plain') or s.get('summary') or kc.get('caption') or ''
     # One label (founder, Dec 13, 2026: the outcome class and version/date stay in study.json, the catalog, facts and llms
     # files and the study's own page). Since Dec 19, 2026 (UX audit, one reader-facing topic vocabulary) that label is the
     # study's public theme from explorer-themes.json, under its big question; the Charter territory and the internal
     # mechanism tags stay in the records and the study's layer 2, not in this listing.
     sj = study_json(s['slug']); q = topic_of(s['slug'])
-    meta = e(theme_of(s['slug']) or territory_name(s.get('territory')))
+    meta = e((topic_label(q) if q else '') or theme_of(s['slug']) or territory_name(s.get('territory')))
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = f'<p class="rmeta">Related: {rels}</p>' if rels else ''
     # data-territory keeps older /research/?topic=<territory> links (shared before Dec 19, 2026) working
@@ -1997,8 +2001,8 @@ def register_body():
     # study number.
     pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
     out = ['<h1>Research</h1>',
-           '<p class="lede">Every study we have published, newest first, each with its finding in one sentence. '
-           'Results that found nothing, or less than we expected, are listed too.</p>',
+           '<p class="lede">Each study asks one plain question about money and answers it from Bitcoin\'s public record. '
+           'Pick whichever interests you; none needs the others. Newest first, and results that found nothing, or less than we expected, are listed too.</p>',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
