@@ -33,7 +33,7 @@ import narration as N  # noqa: E402
 ROOT, S = N.ROOT, N.S
 W, H, FPS = 1080, 1920, 30
 TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
-TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026, rule 2
+TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026
 HARD_MAX_S = 90        # measured after synthesis
 WPS = 2.6              # about 155 words a minute, the narration's pace
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
@@ -54,13 +54,7 @@ def load(study_dir):
     return sj, text
 
 
-def plain_line(slug):
-    """The study's plain one-line answer from the register (studies.json `plain`), or ''."""
-    try:
-        with open(os.path.join(ROOT, 'studies.json'), encoding='utf-8') as fh:
-            return next((s.get('plain') or '' for s in json.load(fh).get('studies', []) if s.get('slug') == slug), '').strip()
-    except OSError:
-        return ''
+plain_line = N.plain_line   # kept as a module name: tests patch it
 
 
 def seconds(lines, outro=OUTRO):
@@ -104,7 +98,7 @@ def scripts(sj, page_text):
                     lines.append((f"What it doesn't show: {dns}", f'study.json does_not_show (on the page): \'{dns}\''))
                 else:   # one limit always rides along: the study's first limitation, when it fits the length
                     l0 = next(iter(sj.get('limitations') or []), '')
-                    if l0 and seconds([x for x, _ in lines] + [l0], outro) <= target:
+                    if l0 and l0 in page_text and seconds([x for x, _ in lines] + [l0], outro) <= target:
                         lines.append((f"What it doesn't show: {l0}", f'study.json limitations[0]: \'{l0}\''))
             elif plain:
                 lines = [(plain, f'studies.json plain: \'{plain}\''), (ans, fs)]
@@ -118,9 +112,9 @@ def scripts(sj, page_text):
                 lines.append((f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\''))
         elif v2:   # comparison, "But what don't we know?", ONE limit (21 of 24 stayed, against 3 for the verbatim list)
             dns = (sj.get('does_not_show') or '').strip()
-            one = dns if dns and dns in page_text else next(iter(sj.get('limitations') or []), '')
+            one = dns if dns and dns in page_text else next((l for l in sj.get('limitations') or [] if l in page_text), '')
             if not one:
-                sys.exit('study.json has no does_not_show or limitations: the "limits" Short needs one')
+                sys.exit('study.json has no does_not_show or published limitation: the "limits" Short needs one')
             lines = [(hook, f'study.json hook (on the page): \'{hook}\''), (BUT_WHAT, 'fixed connector'),
                      (one, "study.json does_not_show (on the page)" if one == dns else 'study.json limitations[0]')]
         else:

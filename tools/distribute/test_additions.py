@@ -584,9 +584,6 @@ class ReachScorecard(unittest.TestCase):
         self.assertIn('| x | after | 1 (too few) | 3 | 100 | 3.0% |', text)
         self.assertIn('Not connected', text)
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class HookShortTests(unittest.TestCase):
     """Video/audio audit Dec 20, 2026 (rules 1 to 4): a study with a published hook gets comparison-first Shorts, 40 s at most,
@@ -613,3 +610,6 @@ class HookShortTests(unittest.TestCase):
             sc = shorts.scripts(dict(self.SJ), 'X did not rise. It cannot rule out small cases.')
         self.assertEqual(sc['finding']['lines'][0][0], 'Does X rise?')
         self.assertEqual(sc['finding']['outro'], shorts.OUTRO)
+
+if __name__ == '__main__':
+    unittest.main()
