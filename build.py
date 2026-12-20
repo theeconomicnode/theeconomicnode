@@ -859,7 +859,7 @@ def feed():
     items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
-               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
+               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
     items.sort(reverse=True)
     updated = (items[0][0] if items else S['launch_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
@@ -2028,8 +2028,10 @@ def register_body():
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
-    if REG['corrections']:
-        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul><!--/tr-keep-->'
+    # page_only entries (founder, Dec 20, 2026: the signing-key note) appear on /corrections/ only, not here or in the feed
+    listed = [c for c in REG['corrections'] if not c.get('page_only')]
+    if listed:
+        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in listed) + '</ul><!--/tr-keep-->'
                    '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
