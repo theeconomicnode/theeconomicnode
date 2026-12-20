@@ -1996,7 +1996,7 @@ def register_body():
     # Newest publication first (site UI/UX audit, founder decision Dec 13, 2026); ordered by publication date, never by
     # study number.
     pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
-    out = ['<h1>Research register</h1>',
+    out = ['<h1>Research</h1>',
            '<p class="lede">Every study we have published, newest first, each with its finding in one sentence. '
            'Results that found nothing, or less than we expected, are listed too.</p>',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
@@ -2232,7 +2232,7 @@ def chart_pages():
                 + chartbook_box() +
                 f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
                 + ''.join(sections) + CHART_FILTER_JS)
-        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
+        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economy charts, free to use | {S["name"]}',
                        'description': 'Charts from our Bitcoin economics studies by topic, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
                       CHART_CSS + body))
     return pages
@@ -2316,7 +2316,7 @@ def chartbook_pages():
     eds = CHARTBOOK.editions(ROOT, REG)
     desc = 'The key chart from every Bitcoin economics study we have published, on one page and in a PDF: one dated edition a month.'
     return [({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
-              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economy chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
              chartbook_body(ed, eds, False)) for ed in eds]
 
 def chartbook_box():
@@ -2409,7 +2409,7 @@ def releases_page():
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
-             'seo_title': f'Bitcoin economics research program | {S["name"]}',
+             'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
              'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
@@ -3181,7 +3181,7 @@ def build():
         if meta.get('kind') == 'methods-note':
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
-    pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
+    pages.append(({'title': 'Research', 'seo_title': f'Studies of money, seen through Bitcoin | {S["name"]}',
                    'description': "Browse empirical studies of Bitcoin's monetary structure, economic behavior, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
@@ -3246,9 +3246,9 @@ def build():
                   RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
                               EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', ''))))
-    pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
+    pages.append(({'title': 'Glossary', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
-                   'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
+                   'seo_title': f'Glossary of Bitcoin and money terms | {S["name"]}',
                    'description': 'What our Bitcoin measures and key words mean, in plain language, exactly how we count them, their limits and how to cite each one.'},
                   GLOSSARY.body(S, ROOT, REG['studies'])))
     if MEASURES['measures']:
