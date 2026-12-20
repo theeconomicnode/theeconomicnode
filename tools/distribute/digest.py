@@ -117,6 +117,54 @@ def for_you_line(sj):
     return ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) else None
 
 
+SITE_JSON = os.path.join(q.ROOT, 'site.json')
+REPLY_LINE = ('If a question about money has been nagging you, hit reply. A person reads every reply, '
+              'and a question that Bitcoin can help answer may become a study.')
+SIGN_OFF = ['Thanks for reading,', 'The editor, The Economic Node']
+
+
+def series_text(root=None):
+    """The series line, e.g. "Money question No. {n} ..." from site.json study_series.text (the same string the study
+    pages show; build.py add_series_line). Empty when the founder turns the series line off."""
+    p = os.path.join(root or q.ROOT, 'site.json')
+    sj = json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+    return ((sj.get('study_series') or {}).get('text') or '').strip()
+
+
+def series_number(reg, slug):
+    """A study's place in the order of publication (same rule as build.py series_number: published studies only, by
+    date then slug). None for a methods note or an unknown slug."""
+    studies = [x for x in reg.get('studies', []) if x.get('published') and x.get('date') and (x.get('kind') or 'study') == 'study']
+    mine = next(((x['date'], x['slug']) for x in studies if x['slug'] == slug), None)
+    return None if mine is None else 1 + sum(1 for x in studies if (x['date'], x['slug']) < mine)
+
+
+def got_wrong(sj):
+    """One plain sentence from the study's own corrections record (study.json changelog, type "correction"), or None.
+    Read from the record only, never written for the email: the newest correction whose reason (or text) is plain,
+    one sentence and short enough. Most records are technical, so the line is usually absent."""
+    for c in sorted((c for c in (sj.get('changelog') or []) if c.get('type') == 'correction'), key=lambda c: c.get('date') or '', reverse=True):
+        for f in ('why', 'text'):
+            t = re.sub(r'\s+', ' ', c.get(f) or '').strip()
+            if t and len(t.split()) <= 30 and len(sentences(t)) == 1 and not plain_errors(t):
+                return t
+    return None
+
+
+def next_question(exclude_slugs, root=None):
+    """The next booked release's reader question (the question only, never a result), or None. Same source as the
+    sign-up box in the study pages (tools/chartbook.py releases)."""
+    try:                       # an optional line: a bad booking or import problem must never stop the Monday send
+        import chartbook
+        for r in chartbook.releases(root or q.ROOT):
+            qn = (r.get('question') or '').strip()
+            if r['slug'] not in exclude_slugs and qn and not plain_errors(qn):
+                return qn
+    except Exception as e:     # noqa: BLE001
+        print(f'  note: no next question in the email ({type(e).__name__}: {e})', file=sys.stderr)
+    return None
+
+
 def title_only(caption):
     """True for a caption that is a chart title, not a sentence: short and without a closing full stop."""
     c = (caption or '').strip()
@@ -183,6 +231,8 @@ def publications(root=None):
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
                     'file': os.path.join('studies', s['slug']), 'slug': s['slug'], 'question': sj.get('reader_question'),
                     'for_you': for_you_line(sj),
+                    'series': series_number(reg, s['slug']) if kind == 'study' else None,
+                    'got_wrong': got_wrong(sj) if kind == 'study' else None,
                     'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -197,7 +247,7 @@ def due(pubs, sent, today):
     return [p for p in pubs if p['id'] not in sent and start <= dt.date.fromisoformat(p['date']) <= today]
 
 
-def compose(items, today):
+def compose(items, today, next_q=None, email=False):
     """(subject, Markdown body). Only published fields, in a fixed layout."""
     items = appeal_order(items)
     subject = subject_line(items)
@@ -210,8 +260,13 @@ def compose(items, today):
         L += [f'{i}. {it.get("question") if it.get("question") and not plain_errors(it["question"]) else it["title"]}'
               for i, it in enumerate(items, 1)] + ['']
     byline = 'By The Economic Node.'
+    stext = series_text()
     for it in items:
-        L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
+        L += ['---', '']
+        # The series line, the same words as the study page (founder approval, December 20, 2026): "Money question No. 7".
+        if stext and it.get('series'):
+            L += [f'*{stext.replace("{n}", str(it["series"]))}*', '']
+        L += [f'## [{it["title"]}]({it["url"]})', '']
         # Plain dateline: "New study" or "Updated study" (a new major version), no version numbers (founder, Dec 14, 2026).
         label = LABEL.get(it['kind'], it['kind'])
         state = f'Updated {label.lower()}' if major(it.get('version')) >= 2 else f'New {label.lower()}'
@@ -241,7 +296,16 @@ def compose(items, today):
                 L += [f'**Why it matters.** {it["why"]}', '']
             if plain(it.get('limitation')):
                 L += [f"**What it doesn't show.** {it['limitation']}", '']
+            if email and it.get('got_wrong'):
+                L += [f'**What we got wrong along the way.** {it["got_wrong"]}', '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
+    if email:
+        # Warmth and return levers (founder approval, December 20, 2026): next Monday's question, a reply path that is
+        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email, never in the Substack copy.
+        L += ['---', '']
+        if next_q:
+            L += [f'**Coming up:** {next_q}', '']
+        L += [REPLY_LINE, ''] + SIGN_OFF + ['']
     L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
           'Each study page has its data, its method and a ready-made citation. '
           f'Everything we publish is listed in the research register: {SITE}/research/. '
@@ -291,7 +355,7 @@ def main(argv, approval=None, send=None, today=None):
         if not items:
             print('No publications in the window: no email would be sent.')
             return 0
-        subject, body = compose(items, today)
+        subject, body = compose(items, today, next_q=next_question({i['slug'] for i in items}), email=True)
         print(f'Subject: {subject}\n\n{body}')
         for w in voice_warnings(subject + body):
             print(f'  warn  {w}')
@@ -326,7 +390,7 @@ def main(argv, approval=None, send=None, today=None):
     if not items:
         print('No new publications this week: no email sent.')
         return 0 if ok else 1
-    subject, body = compose(items, today)
+    subject, body = compose(items, today, next_q=next_question({i['slug'] for i in items}), email=True)
     errs = check_text(subject + body) + [f'not plain: {e}' for e in plain_errors(reader_text(body))]
     if errs:
         print('Refused, wording rules:\n  ' + '\n  '.join(errs))
