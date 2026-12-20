@@ -463,6 +463,34 @@ class TestAssembleLinks(Base):
         self.assertIn('<a href="…">example</a>', out)
         self.assertIn('href="/research/t/data/x.csv"', out)
 
+class TestAuditRules(unittest.TestCase):
+    """Dec 20, 2026 translation audit: number words the digit check cannot see, and word lists that only warn."""
+    SAT = 'Coins of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin).'
+    def test_sat_must_be_a_hundred_millionth(self):
+        self.assertEqual(T.audit_errors(self.SAT, '1.000 sats o más (un sat es la cienmillonésima parte de un bitcoin).', 'es'), [])
+        self.assertEqual(T.audit_errors(self.SAT, 'bitcoin का सौ मिलियनवाँ हिस्सा', 'hi'), [])
+        self.assertTrue(T.audit_errors(self.SAT, '(एक sat बिटकॉइन का सौ-करोड़वाँ हिस्सा है)', 'hi'))   # one billionth, the real Hindi error
+        self.assertTrue(T.audit_errors(self.SAT, '(un sat es la milésima parte de un bitcoin)', 'es'))
+    def test_other_hundred_millionth_is_not_a_sat(self):
+        self.assertEqual(T.audit_errors('a hundred-millionth of the supply', 'una parte', 'es'), [])
+    def test_hindi_number_words_are_banned(self):
+        self.assertTrue(T.audit_errors('about 5 million', 'लगभग पचास लाख', 'hi'))
+        self.assertEqual(T.audit_errors('about 5 million', 'लगभग 5 मिलियन', 'hi'), [])
+    def seg(self, en, kind='text'): return [{'en': en, 'kind': kind}]
+    def test_lint_warns_and_never_fails(self):
+        self.assertTrue(T.lint_pairs(self.seg('Old coins'), ['Alte Coins ohne Ausgabe'], 'de'))
+        self.assertTrue(T.lint_pairs(self.seg('Small coins are spent more often'), ['小口のコインがよく使われる'], 'ja'))
+        self.assertEqual(T.lint_pairs(self.seg('Small coins are spent more often'), ['少額のコインがよく使われる'], 'ja'), [])
+    def test_proof_word_only_without_english_proof(self):
+        self.assertTrue(T.lint_pairs(self.seg('This is not firmly established'), ['kesin olarak kanıtlanmış değil'], 'tr'))
+        self.assertEqual(T.lint_pairs(self.seg('The test confirmed it'), ['test bunu kanıtladı'], 'tr'), [])
+    def test_title_with_coin_must_say_bitcoin(self):
+        self.assertTrue(T.lint_pairs(self.seg('Small coins move more', 'title'), ['Moedas pequenas se movem mais'], 'pt-BR'))
+        self.assertEqual(T.lint_pairs(self.seg('Small coins move more', 'title'), ['Moedas pequenas de bitcoin se movem mais'], 'pt-BR'), [])
+    def test_first_use_gloss(self):
+        self.assertTrue(T.lint_pairs(self.seg('A coinbase transaction'), ['Una transacción coinbase'], 'es'))
+        self.assertEqual(T.lint_pairs(self.seg('A coinbase transaction'), ['Una transacción coinbase (la que crea bitcoin nuevo)'], 'es'), [])
+
 class TestEnglishFreeze(unittest.TestCase):
     """Dec 19, 2026: no English edit merges while the review batch of that page is out."""
     def test_edit_to_page_with_batch_in_flight_is_frozen(self):
