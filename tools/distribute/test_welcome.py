@@ -78,10 +78,6 @@ class WelcomeTest(unittest.TestCase):
                 w.ensure_email(d, lambda s, b: {'id': 'E', 'status': 'about_to_send'})
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class ProposedWelcomeTest(unittest.TestCase):
     """The proposed welcome wording waits for the founder's preview: it must pass the same checks and never be sent."""
 
@@ -99,3 +95,7 @@ class ProposedWelcomeTest(unittest.TestCase):
     def test_proposed_is_never_sent(self):
         with self.assertRaises(SystemExit):
             w.main(['send', '--proposed', '--state', tempfile.mkdtemp()])
+
+
+if __name__ == '__main__':
+    unittest.main()

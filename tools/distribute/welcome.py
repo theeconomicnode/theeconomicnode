@@ -58,6 +58,9 @@ def sample(root=None):
     """The shortest Monday email, quoted from a published study's own fields (never written here): its question, its
     one-sentence finding and what it doesn't show. A quote block, so the welcome email shows what a reader will get."""
     sj = json.load(open(os.path.join(root or q.ROOT, 'studies', SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
+    miss = [k for k in ('reader_question', 'finding_sentence', 'does_not_show') if not (sj.get(k) or '').strip()]
+    if miss:
+        raise ValueError(f'the welcome email sample study {SAMPLE_SLUG} has no {", ".join(miss)}: pick another SAMPLE_SLUG')
     parts = [sj['reader_question'], sj['finding_sentence'], "What it doesn't show: " + sj['does_not_show']]
     return '\n\n'.join('> ' + x.strip() for x in parts)
 

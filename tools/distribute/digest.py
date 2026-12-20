@@ -154,11 +154,14 @@ def got_wrong(sj):
 def next_question(exclude_slugs, root=None):
     """The next booked release's reader question (the question only, never a result), or None. Same source as the
     sign-up box in the study pages (tools/chartbook.py releases)."""
-    import chartbook
-    for r in chartbook.releases(root or q.ROOT):
-        qn = (r.get('question') or '').strip()
-        if r['slug'] not in exclude_slugs and qn and not plain_errors(qn):
-            return qn
+    try:                       # an optional line: a bad booking or import problem must never stop the Monday send
+        import chartbook
+        for r in chartbook.releases(root or q.ROOT):
+            qn = (r.get('question') or '').strip()
+            if r['slug'] not in exclude_slugs and qn and not plain_errors(qn):
+                return qn
+    except Exception as e:     # noqa: BLE001
+        print(f'  note: no next question in the email ({type(e).__name__}: {e})', file=sys.stderr)
     return None
 
 
@@ -293,7 +296,7 @@ def compose(items, today, next_q=None, email=False):
                 L += [f'**Why it matters.** {it["why"]}', '']
             if plain(it.get('limitation')):
                 L += [f"**What it doesn't show.** {it['limitation']}", '']
-            if it.get('got_wrong'):
+            if email and it.get('got_wrong'):
                 L += [f'**What we got wrong along the way.** {it["got_wrong"]}', '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     if email:
@@ -301,7 +304,7 @@ def compose(items, today, next_q=None, email=False):
         # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email, never in the Substack copy.
         L += ['---', '']
         if next_q:
-            L += [f'**Next Monday:** {next_q}', '']
+            L += [f'**Coming up:** {next_q}', '']
         L += [REPLY_LINE, ''] + SIGN_OFF + ['']
     L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
           'Each study page has its data, its method and a ready-made citation. '
