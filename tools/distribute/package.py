@@ -38,6 +38,7 @@ published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
+import html as html_mod
 import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,7 +89,12 @@ def page_text(study_dir):
         return ''
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
     import narration
-    return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
+    html = open(page, encoding='utf-8').read()
+    # the article, plus "Methods and full results": since the reading-order rebuild (Dec 20, 2026) the full method,
+    # interpretation, limits and further charts sit there word for word, and a post may still quote them
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)(?=<details class="layer"|</main>|$)', html)
+    methods = html_mod.unescape(' '.join(re.sub(r'(?s)<(script|style|svg)\b.*?</\1>|<[^>]+>', ' ', m.group(1)).split())) if m else ''
+    return ' '.join(t for _, t in narration.extract(html)) + ' ' + methods
 
 
 EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
