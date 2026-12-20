@@ -107,7 +107,8 @@ def study_email_warnings(sj):
 def for_you_line(sj):
     """The first sentence of the study's "What this means for you" text, when it is plain; else None."""
     ss = sentences(sj.get('for_you'))
-    return ss[0] if ss and not plain_errors(ss[0]) else None
+    # A very short first piece is a cut at an abbreviation ("In the U.S."), not a sentence: use the fallback instead.
+    return ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) else None
 
 
 def title_only(caption):
@@ -260,7 +261,7 @@ def reader_text(body):
     """The email text a reader reads, for the plain-language check: without links, image alt text (screen readers
     describe the chart in its own terms), titles (the published page titles) and the fixed footer."""
     t = body.split(f'\n---\n\n{FOOTER_START}')[0]
-    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')))
+    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')) and not re.match(r'\d+\. ', l))   # menu lines repeat below
     return q.URL_RE.sub(' ', t)
 
 

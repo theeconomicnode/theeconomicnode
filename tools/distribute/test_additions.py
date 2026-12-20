@@ -332,6 +332,15 @@ class DigestFrameTests(unittest.TestCase):
                 subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
             self.assertEqual(subject, 'Study a'); self.assertIn('One new study this week', body); self.assertNotIn('1. ', body)
 
+    def test_menu_is_not_plain_checked_and_abbreviation_cut_falls_back(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'finding_sentence': 'F.', 'why_it_matters': 'It matters.', 'for_you': 'In the U.S. Treasury market this is known.'})
+            study_root(root, slug='b', date='2027-01-13', extra={'finding_sentence': 'G.'})
+            with mock.patch.object(q, 'ROOT', root):
+                _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertIn('**Why it matters.** It matters.', body); self.assertNotIn('**What this means for you.**', body)
+            self.assertNotIn('1. ', digest.reader_text(body)); self.assertIn('1. Study b', body)
+
     def test_support_field_warnings(self):
         self.assertEqual(digest.study_email_warnings({'why_it_matters': 'One short sentence.', 'does_not_show': 'It is about coins.'}), [])
         w = digest.study_email_warnings({'why_it_matters': 'One. Two. Three.', 'does_not_show': ' '.join(['word'] * 30) + '.'})
