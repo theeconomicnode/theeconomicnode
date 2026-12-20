@@ -40,7 +40,7 @@
     {
       "kind": "text",
       "en": "<b>This guide is for readers comfortable running a few computer commands.</b> You don't need to do this to understand our research. It is here for anyone who wants to check how our published results were produced. <b>Try it now.</b> Open a study's materials page and look at its published code, data and outputs: that is everything another reader would need to reproduce the results. No command line? You can still check. You don't have to run anything to see how a study was built: each study's materials page links its code, data and published outputs, and the section \"We run the same check\" below says how we rerun every study automatically. If you do want to run it yourself, you can ask an AI assistant to walk you through the steps below (see <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a>).",
-      "tr": "<b>本指南适合能够自如运行几条电脑命令的读者。</b>理解我们的研究并不需要这样做。它是为想核查我们已发布结果如何得出的读者准备的。<b>现在就试试。</b>打开某项研究的材料页面，查看其已发布的代码、数据和输出结果：另一位读者复现结果所需的一切就是这些。不用命令行？你仍然可以核查。要了解一项研究是如何构建的，不必运行任何东西：每项研究的材料页面都链接了其代码、数据和已发布的输出结果，下文“我们也做同样的检查”一节说明了我们如何自动重新运行每项研究。如果你确实想自己运行，可以请 AI 助手带你完成下面的步骤（见<a href=\"/methods/notes/asking-an-ai-about-a-study/\">与 AI 聊聊某项研究</a>）。"
+      "tr": "<b>本指南适合能够自如运行几条电脑命令的读者。</b>理解我们的研究并不需要这样做。它是为想核查我们已发布结果如何得出的读者准备的。<b>现在就试试。</b>打开某项研究的材料页面，查看其已发布的代码、数据和输出结果：另一位读者复现结果所需的一切就是这些。不用命令行？你仍然可以核查。要了解一项研究是如何构建的，不必运行任何东西：每项研究的材料页面都链接了其代码、数据和已发布的输出结果，下文“我们也做同样的检查”一节说明了我们如何自动重新运行每项研究。如果你确实想自己运行，可以请 AI 助手带你完成下面的步骤（见<a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [与 AI 聊聊某项研究]）。"
     },
     {
       "kind": "text",
@@ -125,7 +125,7 @@
     {
       "kind": "text",
       "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-      "tr": "该研究中有一项检查无法仅凭已发布的文件重新运行。平静日检查需要一组每日最高价和最低价序列，而我们无权再分发这些数据。它的冻结输出结果原样发布（<code>data/calm_day_results.json</code>），代码也已发布（<code>code/study01_a2.py</code>），所用价格文件的指纹也有记录，因此任何拥有该序列的人都可以重新运行它。"
+      "tr": "该研究中有一项检查无法仅凭已发布的文件重新运行。平静日检查需要一条同时包含每日最高价和最低价的价格序列，而我们无权再分发这些数据。它的冻结输出结果原样发布（<code>data/calm_day_results.json</code>），代码也已发布（<code>code/study01_a2.py</code>），所用价格文件的指纹也有记录，因此任何拥有该序列的人都可以重新运行它。"
     },
     {
       "kind": "text",
@@ -145,7 +145,7 @@
     {
       "kind": "text",
       "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
-      "tr": "首先检查你的 Python 版本，如果研究列出了软件包，也检查 <code>requirements.txt</code> 中的软件包版本：库的版本不同，可能会改变图表文件的写出方式，却不改变任何一个数字。如果某个数字不同，请<a href=\"/challenge/\">告诉我们</a>你运行了什么、得到了什么。经确认的错误会在一个新的、注明日期的版本中更正，旧版本仍然可以获取。"
+      "tr": "首先检查你的 Python 版本，如果研究在 <code>requirements.txt</code> 中列出了软件包版本，也检查这些版本：库的版本不同，可能会改变图表文件的写出方式，却不改变任何一个数字。如果某个数字不同，请<a href=\"/challenge/\">告诉我们</a>你运行了什么、得到了什么。经确认的错误会在一个新的、注明日期的版本中更正，旧版本仍然可以获取。"
     },
     {
       "kind": "text",
