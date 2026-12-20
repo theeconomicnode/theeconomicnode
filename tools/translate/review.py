@@ -36,6 +36,7 @@ STATE = os.path.join(T.TDIR, '_batch.json')
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
+STANDARD = os.path.join(T.ROOT, 'distribution', 'WRITING-STANDARD.md')
 MAX_BYTES = 400_000
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
@@ -43,14 +44,24 @@ MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
 
 def system_prompt():
-    """The fixed part of every request: the brief, then the glossary. It is identical across requests and comes first,
-    so OpenAI can cache it (prompt caching works on an identical prefix); the page-specific text follows in the user message."""
-    return (open(BRIEF, encoding='utf-8').read() + '\n\n===== GLOSSARY =====\n' + open(GLOSSARY, encoding='utf-8').read())
+    """The fixed part of every request: the brief, the writing standard (founder, Dec 19, 2026: the translation reviewer
+    gets it), then the glossary. It is identical across requests and comes first, so OpenAI can cache it (prompt caching
+    works on an identical prefix); the page-specific text follows in the user message."""
+    return (open(BRIEF, encoding='utf-8').read() + '\n\n===== HOUSE WRITING STANDARD (distribution/WRITING-STANDARD.md) =====\n' + open(STANDARD, encoding='utf-8').read()
+            + '\n\n===== GLOSSARY =====\n' + open(GLOSSARY, encoding='utf-8').read())
 
 def bundle(path, doc, lang):
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
     rows = [f'[{i}] ({s["kind"]})\nEN: {s["en"]}\nTR: {tr}' for i, (s, tr) in enumerate(zip(segs, trs), 1)]
     return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t
+
+def bundle_delta(path, doc, lang, nums):
+    """Minimal-diff review: only the numbered segments that changed since the page's last review (same numbering as the
+    whole page), plus the page title for orientation. The rest of the page was reviewed before and is not sent."""
+    t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
+    rows = [f'[{i}] ({segs[i - 1]["kind"]})\nEN: {segs[i - 1]["en"]}\nTR: {trs[i - 1]}' for i in nums if 0 < i <= len(segs)]
+    return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\nMINIMAL-DIFF REVIEW: the rest of this page was already reviewed. '
+            f'Review ONLY the segments below, which changed since then. Keep their numbers in your findings.\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t, rows
 
 def cached_messages(system, user, cache=True):
     """Chat messages with one explicit cache breakpoint after the fixed system text, and the request-level options that
@@ -139,6 +150,44 @@ def pending(build_first=True):
             elif st in ('incomplete', 'failing'): print(f'Not sent for review (fix the mechanical check first): {T.tr_path(path, lang)}')
     return todo
 
+def delta_pending_pages():
+    """Pages with a recorded minimal-diff review waiting: [(path, doc, lang, segment numbers, delta reviews done)]."""
+    out = []
+    for path in T.pages_with_translations():
+        doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+        if doc is None: continue
+        for lang in T.LANGS:
+            st, _ = T.status(path, doc, lang)
+            if st not in ('ready', 'blocked'): continue
+            nums, done = T.delta_pending(T.load(T.rfile(path, lang)))
+            if nums: out.append((path, doc, lang, nums, done))
+    return out
+
+def write_delta_review(path, lang, t, res, size, nums):
+    """Add the findings of a minimal-diff review to the page's review. It is not a new round; the page keeps its round,
+    hashes and earlier findings. Open critical or major findings block the language as usual."""
+    f = T.rfile(path, lang); r = T.load(f)
+    msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
+    try: out = json.loads(msg)
+    except ValueError: out = {'verdict': 'Reviewer did not return JSON; treated as blocking.', 'findings': [
+        {'severity': 'critical', 'segment': 0, 'problem': 'unparseable review output', 'fix': 'rerun the review'}]}
+    n0 = len(r.get('findings') or []); today = dt.date.today().isoformat()
+    new = [{'id': f'F{n0 + i}', 'severity': str(x.get('severity', 'major')).lower(), 'segment': x.get('segment'), 'problem': x.get('problem', ''),
+            'fix': x.get('fix', ''), 'delta_review': today} for i, x in enumerate(out.get('findings') or [], 1)]
+    cost = u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1]
+    r.setdefault('findings', []).extend(new)
+    r.setdefault('delta_reviews', []).append({'date': today, 'segments': nums, 'model': MODEL, 'tokens_in': u.get('prompt_tokens'),
+                                              'tokens_out': u.get('completion_tokens'), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
+                                              'findings': [x['id'] for x in new]})
+    for e in r.get('carried_over') or []:
+        if e.get('delta') and not e.get('delta_reviewed') and set(e['delta']) <= set(nums): e['delta_reviewed'] = today
+    with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    md = ['', f'## Minimal-diff review, {today}', '', f'Segments {nums} only; the rest of the page keeps the review above. {MODEL} (OpenAI), about ${cost:.2f}.', '',
+          out.get('verdict', ''), '']
+    md += [f'- **{x["id"]}** ({x["severity"]}, segment {x["segment"]}): {x["problem"]}  \n  Proposed fix: {x["fix"]}' for x in new] or ['None.']
+    with open(f[:-5] + '.md', 'a', encoding='utf-8') as fh: fh.write('\n'.join(md) + '\n')
+    return new
+
 def submit(a, key):
     if os.path.isfile(STATE):
         print(f'A review batch is already pending ({T.load(STATE)["batch"]}); collect it first.'); return
@@ -161,6 +210,18 @@ def submit(a, key):
         lines.append(request_line(cid, system, user))
         items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size})
         print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (round {done + 1}, about {size // 4:,} tokens)')
+    dwork = delta_pending_pages()
+    if getattr(a, 'changed_since', None):
+        dwork = [w for w in dwork if (os.path.relpath(os.path.dirname(T.tfile(w[0], w[2])), T.TDIR), w[2]) in mine]
+    for path, doc, lang, nums, done in dwork:
+        if done >= MAX_ROUNDS and not a.extra_round:
+            print(f'Not sent: {T.tr_path(path, lang)} has had {done} minimal-diff reviews (limit {MAX_ROUNDS}); decline the findings with reasons.'); continue
+        user, t, rows = bundle_delta(path, doc, lang, nums)
+        if not rows: continue
+        size = len(user.encode()) + len(system.encode()); cid = f'r{len(items)}'
+        lines.append(request_line(cid, system, user))
+        items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size, 'delta': nums})
+        print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (minimal-diff review of segments {nums}, about {size // 4:,} tokens)')
     if not items: print('Nothing to review: every complete translation has a review of its current text.'); return
     if a.dry_run: return
     if not key: print('No key (secret OPENAI_TRANSLATION_KEY not set); nothing sent.'); return
@@ -200,6 +261,10 @@ def collect(a, key):
             print(f'No result for {T.tr_path(it["page"], it["lang"])}; it will be resubmitted.'); continue
         if not t or T.tr_hash(t) != it['translation_sha256']:
             print(f'Translation changed since it was sent: {T.tr_path(it["page"], it["lang"])}; its new text will be reviewed next.'); continue
+        if it.get('delta'):
+            new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'])
+            print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
+                  f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
         rec = write_review(it['page'], it['lang'], t, res['response']['body'], st['brief_sha256'], it['bytes'])
         blocking = sum(1 for x in rec['findings'] if x['severity'] in T.BLOCK_SEVERITIES)
         print(f'Reviewed {T.tr_path(it["page"], it["lang"])} (round {rec["round"]}): {len(rec["findings"])} findings, '
