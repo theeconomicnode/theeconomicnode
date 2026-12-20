@@ -1,99 +1,136 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "0d5c7753a84b8685d14b6b663f85efeb1d8d739665f34cb2c0eb4400397a77be",
- "source_sha256": "3820f6e5b5f6092b36da1866eca858cfb1187cb64fe32a3143e9d90687567479",
+ "translation_sha256": "f82bb85c31bdb4a7f2640fb32dfcc6525b897653fb715ccb0888fa669413fa80",
+ "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 110369,
- "tokens_in": 27903,
- "tokens_out": 5119,
- "cost_usd": 0.0535,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 123521,
+ "tokens_in": 30519,
+ "tokens_out": 6103,
+ "cost_usd": 0.061,
  "usage": {
-  "prompt_tokens": 27903,
-  "completion_tokens": 5119,
-  "total_tokens": 33022,
+  "prompt_tokens": 30519,
+  "completion_tokens": 6103,
+  "total_tokens": 36622,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4245,
+   "cached_tokens": 8121,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4074,
+   "reasoning_tokens": 4421,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The most serious errors label two unresolved results as supported observations. The headlines, summary, and chart descriptions also need corrections so readers can tell what was measured and what the study found.",
+ "verdict": "Only after the fixes below. The translation labels two unresolved classifications as supported observations. It also drops Bitcoin from both copies of the headline and obscures parts of the search description and several chart labels.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Con bloques más lentos» omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived less frequently.",
-   "fix": "Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas"
+   "problem": "“Con bloques más lentos” omits Bitcoin, so the title does not identify its subject on its own. It also makes the individual blocks sound slow, rather than saying that blocks arrived less frequently.",
+   "fix": "Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "«Bajaron con más, más las baratas» leaves the faster arrival rate implicit and obscures the finding that fee rates changed most at the cheap end of the market. The description also omits Bitcoin.",
-   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios más pronunciados se dieron en el extremo barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
+   "problem": "The description omits Bitcoin. “Bajaron con más, más las baratas” does not clearly say that rates fell when blocks arrived more frequently and that the lowest rates changed the most. “Ocupación y concentración de pools” does not tell a standalone reader what the two unresolved questions concern.",
+   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Las tasas más bajas fueron las que más cambiaron. Quedó sin resolver si el efecto era más fuerte con bloques más llenos o cuando unos pocos pools de minería (grupos de mineros) encontraban la mayoría de los bloques."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 4,
-   "problem": "«Con bloques más lentos» omits Bitcoin and describes the blocks themselves as slower rather than saying they arrived less frequently.",
-   "fix": "Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas"
+   "problem": "“Con bloques más lentos” drops Bitcoin from the headline and makes the comparison sound like one about the speed of individual blocks, not the rate at which blocks arrived.",
+   "fix": "Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 34,
-   "problem": "«Dispersión de 241 pares» can be read as a description of the spread of the data rather than identifying the figure as a scatter plot.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. Cuando los bloques llegaron con mayor frecuencia, la tasa de comisión mediana bajó; cuando llegaron con menor frecuencia, subió."
+   "segment": 32,
+   "problem": "In the standalone chart title, “Bloques más lentos” can be read as slower individual blocks rather than fewer blocks arriving per day.",
+   "fix": "Cuando llegaron menos bloques al día, las comisiones fueron más altas"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 40,
-   "problem": "«Dispersión de 241 pares» can be read as a description of the spread of the data rather than identifying the figure as a scatter plot.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. Cuando los bloques llegaron con mayor frecuencia, la tasa de comisión mediana bajó; cuando llegaron con menor frecuencia, subió."
+   "segment": 34,
+   "problem": "“Menos bloques (más lentos)” and “los bloques llegaron más lentos” attach slowness to the blocks. The horizontal axis measures a change in arrival frequency, not the speed of an individual block.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: diagrama de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. El eje horizontal muestra el cambio en el número de bloques al día, con menos bloques al día hacia la derecha; el eje vertical muestra el cambio en la tasa de comisión mediana. Los puntos siguen una tendencia ascendente hacia la derecha: cuando los bloques llegaron con menor frecuencia, la tasa de comisión mediana subió."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 137,
-   "problem": "«Si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta sigue sin resolver» reads like an incomplete conditional. The English states that it remains unresolved whether either factor changes the response.",
-   "fix": "Sigue sin resolverse si la ocupación de los bloques o la concentración de los pools de minería modifican esa respuesta."
+   "segment": 36,
+   "problem": "“Bloques más rápidos” sounds like a label for individual blocks. This side of the axis shows an increase in blocks per day.",
+   "fix": "← Más bloques al día"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 152,
-   "problem": "«Observación · Respaldado» changes both the claim type and its status. The English labels the fullness result as a classification and says it is unresolved.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">Hallazgo 3</a> · Clasificación · <b>Sin resolver</b></span>"
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Bloques más lentos” sounds like a label for individual blocks. This side of the axis shows a decrease in blocks per day.",
+   "fix": "Menos bloques al día →"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 153,
-   "problem": "«Observación · Respaldado» changes both the claim type and its status. The English labels the concentration result as a classification and says it is unresolved, as the translated body of the entry also states.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-N2\">Hallazgo 4</a> · Clasificación · <b>Sin resolver</b></span>"
+   "severity": "major",
+   "segment": 40,
+   "problem": "“Menos bloques (más lentos)” and “los bloques llegaron más lentos” attach slowness to the blocks. The horizontal axis measures a change in arrival frequency, not the speed of an individual block.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: diagrama de dispersión de 241 pares de periodos de dificultad consecutivos, de 2016 a 2024. El eje horizontal muestra el cambio en el número de bloques al día, con menos bloques al día hacia la derecha; el eje vertical muestra el cambio en la tasa de comisión mediana. Los puntos siguen una tendencia ascendente hacia la derecha: cuando los bloques llegaron con menor frecuencia, la tasa de comisión mediana subió."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 239,
-   "problem": "«Los bloques llegaron más despacio, las comisiones fueron más altas» is presented as a quotation from the revised headline but does not appear in the translated headline. The revision log should quote the wording readers actually see.",
-   "fix": "El titular ahora dice lo que ocurrió en los años estudiados («llegaban con menor frecuencia, las comisiones eran más altas») en lugar de enunciar una regla general."
+   "segment": 42,
+   "problem": "“Bloques más rápidos” sounds like a label for individual blocks. This side of the axis shows an increase in blocks per day.",
+   "fix": "← Más bloques al día"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Bloques más lentos” sounds like a label for individual blocks. This side of the axis shows a decrease in blocks per day.",
+   "fix": "Menos bloques al día →"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“El extremo barato del mercado de comisiones subió más” says that a market segment rose without clearly naming what rose. The standalone title should make clear that the lowest fee rates rose the most.",
+   "fix": "Las tasas de comisión más bajas fueron las que más subieron"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta sigue sin resolver” can read as a malformed conditional. The limitation is that whether either factor changes the response remains unresolved.",
+   "fix": "Sigue sin resolverse si la ocupación de los bloques o la concentración de los pools de minería cambian esa respuesta."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 151,
+   "problem": "“Observación · Respaldado” changes both the claim type and the result. The English labels the block-fullness result an unresolved classification, not a supported observation.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">Hallazgo 3</a> · Clasificación · <b>Sin resolver</b></span><br>Pendiente de los periodos más llenos menos la de los menos llenos, como proporción de la pendiente de la mediana: -49 % (de -144 % a +14 %)."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Observación · Respaldado” changes both the claim type and the result. The English labels the mining-concentration result an unresolved classification, and the translated body itself still says “en conjunto sin resolver”.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N2\">Hallazgo 4</a> · Clasificación · <b>Sin resolver</b></span><br>Cambio de la pendiente a lo largo del rango intercuartílico de concentración, como proporción de la pendiente: límite inferior +44 % (de -13 % a +148 %), límite superior +28 % (de +12 % a +199 %, opuesto a la predicción de restricción); en conjunto sin resolver según la regla fijada de antemano."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "In segment 166, “only if both are opposite or no material interaction” is ambiguous about whether one bound can be classified as opposite and the other as showing no material interaction. The Spanish permits that combination; the full P020 rule was not supplied to verify it."
+ ],
  "responses": {}
 }
