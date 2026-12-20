@@ -1,94 +1,60 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "tr",
- "translation_sha256": "151d01ad5a1cc62b3041fd66edf4f0130d8619564e67a439bba6706a23f72382",
+ "translation_sha256": "334bd99805b1b8febb82f2b82ed4554e11112bf992237faa31cae8246b4f0a65",
  "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 38043,
- "tokens_in": 9631,
- "tokens_out": 4612,
- "cost_usd": 0.0327,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 55945,
+ "tokens_in": 13523,
+ "tokens_out": 1967,
+ "cost_usd": 0.0234,
  "usage": {
-  "prompt_tokens": 9631,
-  "completion_tokens": 4612,
-  "total_tokens": 14243,
+  "prompt_tokens": 13523,
+  "completion_tokens": 1967,
+  "total_tokens": 15490,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3536,
+   "reasoning_tokens": 1384,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should identify the downloadable citation files explicitly, preserve the distinction between a guide and an empirical finding, and clarify the wording on finding status, DOI timing, and the comparison between rounding increments.",
+ "verdict": "Only after the fixes below. The search description should say that BibTeX and RIS files are provided, and the body should preserve the distinction between observed round amounts and rounding activity, and between qualifying a finding and narrowing its scope.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“BibTeX, RIS ve bulgu bağlantılarıyla” names BibTeX and RIS but leaves out that they are supplied as files.",
-   "fix": "Bitcoin üzerine bir çalışma hakkında mı yazıyorsunuz? Çalışmanın kendisini, verilerini veya numaralı bulgularından birini kaynak gösterme: hazır atıflar, BibTeX ve RIS dosyaları, bulgu bağlantıları."
+   "problem": "“hazır atıflar, BibTeX, RIS ve bulgu bağlantılarıyla” omits “files,” leaving standalone readers to guess what BibTeX and RIS refer to and what the guide provides.",
+   "fix": "Bitcoin üzerine bir çalışma hakkında mı yazıyorsunuz? Çalışmayı, verilerini veya numaralı bir bulguyu nasıl kaynak göstereceğinizi öğrenin. Rehberde hazır atıflar, BibTeX ve RIS dosyaları ile bulgulara bağlantılar yer alıyor."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Aynı çekinceleri” limits “the same qualifications” to reservations. The English also covers conditions and limits that define the scope of a finding without necessarily expressing doubt.",
-   "fix": "aynı sürümü, aynı sayıları ve bulguların kapsamını belirleyen aynı koşul ve çekinceleri."
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“bitcoin tutarlarının yuvarlanmasındaki düşüş” can read as a decline in the act of rounding amounts. The finding concerns how often amounts were round when expressed in bitcoin, not whether anyone rounded them.",
+   "fix": "Bu çalışmanın numaralı bulgularından biri, bitcoin cinsinden yuvarlak tutarlara daha seyrek rastlanmasıdır. Bu bulgunun <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">kendi bağlantısı</a> vardır."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 7,
-   "problem": "In “araştırmamızın nasıl kullanılacağı, ampirik bir bulgu değildir,” the subject of “is not an empirical finding” is how to use the research. The English applies that classification to the guide itself.",
-   "fix": "<b>Bu bir rehberdir: Araştırmamızı nasıl kullanacağınızı açıklar; ampirik bir bulgu değildir.</b>"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“Koşul veya çekince eklendi” and “bulguya koşul veya çekince eklerse” can read as edits to the original finding. The English says that later research can qualify the finding, changing its current assessment while leaving the original wording intact.",
-   "fix": "Bir bulgunun <b>durumu</b> (desteklendi, kapsamı daraltıldı veya geçerliliği koşula bağlandı, aksi yönde sonuç elde edildi vb.) çalışmanın sürümünden farklıdır. Sürüm, yayımlanan rapordaki sayıları ve bulguları ilk yayımlandıkları hâliyle sabitler; bunlar asla değişmez. Durum ise güncel değerlendirmedir. Sonraki bir çalışma aynı bulguyu yeniden elde ederse, bulgunun hangi durumlarda geçerli olduğunu sınırlandırırsa veya bulguyla çelişen bir sonuç verirse bu değerlendirme değişir."
-  },
-  {
-   "id": "F5",
    "severity": "critical",
-   "segment": 31,
-   "problem": "“Yükleme yapılır yapılmaz” promises that the DOIs appear immediately upon deposit. “Once its deposit is made” makes deposit a prerequisite without promising immediate display.",
-   "fix": "Yeni bir çalışmanın DOI'leri, çalışma Zenodo'ya yüklendikten sonra, genellikle yayımdan sonraki bir gün içinde görünür;"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“10.000 sat'lık adımlarda yuvarlak olma” and “1.000 sat'lık adımlardaki sıklık” obscure what is counted: outputs whose amounts fall on multiples of each increment, not outputs subjected to a rounding operation.",
-   "fix": "Çalışma, küçük çıktıların dolar cinsinden yuvarlak bir tutara denk gelme sıklığının 10.000 sat'ın katlarına denk gelme sıklığından daha yüksek olduğunu, ancak 1.000 sat'ın katlarına denk gelme sıklığından daha yüksek olmadığını bulur."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Kaynak bilgisiyle birlikte” can mean supplying source information separately. The English specifies that the attribution stays attached to the chart when it is embedded.",
-   "fix": "grafikleri, kaynak atıflarını da koruyarak sayfaya gömmenin"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Tüm yayımlarla birlikte” uses “yayım” for acts of publication rather than “yayın” for the published works listed in the register.",
-   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+   "segment": 25,
+   "problem": "“kapsamı sınırlandırıldı” and “bulgunun kapsamını sınırlandırırsa” restrict “qualified” and “qualifies” to a narrowing of scope. A later study can also qualify a finding by adding a caveat without narrowing its scope.",
+   "fix": "Use “(desteklendi, çekince eklendi, çelişen sonuç bulundu vb.)” for the status examples and “Durum ise güncel değerlendirmedir ve sonraki bir çalışma bulguyu yeniden üretirse, bulguya bir çekince getirirse veya bulguyla çelişirse değişir.” for the sentence about status changes."
   }
  ],
  "could_not_verify": [
-  "The sample BibTeX entries and the Python snippet and its output are referenced but not included in the supplied segments."
+  "Whether the Turkish study pages display the interface label “Cite this study” as written in segments 8 and 13.",
+  "The BibTeX and dataset entries, Python snippet and output referred to in segments 16, 20 and 26–27 were not supplied for comparison."
  ],
  "responses": {}
 }

@@ -1,18 +1,23 @@
 # Translation review: /id/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `febe13df0195bf51a2e2e906c8f1e8a0c525d4349b9cd6a93342383eb9092d1c`; 9232 tokens in, 2464 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `b46ccb71739a7f5b732cb5b4748b540c676d0f02dd118e53916098c48f9698b2`; 13121 tokens in, 3319 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should make clear that downloading RIS is an alternative to copying the citation and that a later study can contradict a finding without disproving it.
+Only after the fixes below. The translation should clarify which citation format to select, when to cite the dataset, and how the publisher handles corrections to its citation information.
 
 ## Findings
 
-- **F1** (major, segment 8): “Unduh berkas <b>RIS</b> dari tempat yang sama” omits “instead,” so readers may take the download to be an additional step rather than an alternative to copying the citation.  
-  Proposed fix: Memakai Zotero, Mendeley, atau EndNote? Sebagai gantinya, unduh berkas <b>RIS</b> dari tempat yang sama.
-- **F2** (critical, segment 25): “Dibantah” and “membantah temuan itu” suggest a rebuttal. The English says the later study conflicts with the finding, not that it establishes the finding is wrong.  
-  Proposed fix: Replace “dibantah” with “bertentangan dengan hasil studi selanjutnya”. Revise the sentence explaining status to: “Status adalah penilaian saat ini dan berubah jika studi selanjutnya mereplikasi temuan itu, memberi catatan pembatas pada temuan itu, atau menghasilkan hasil yang bertentangan dengan temuan itu.”
+- **F1** (major, segment 8): In the instructions for selecting a citation style, “polos” can read as a description of appearance rather than the simple citation format offered alongside APA and Chicago.  
+  Proposed fix: pilih format sitasi (sederhana, APA, atau Chicago)
+- **F2** (major, segment 13): “Bentuk polos” does not clearly identify the simple citation format as one of the three options in the citation panel.  
+  Proposed fix: memuat sitasi dalam tiga format (sederhana, APA, dan Chicago), tombol untuk menyalinnya, dan dua berkas:
+- **F3** (major, segment 21): “Angka-angkanya sendiri” can be read as referring to someone's own figures. The English says to use the dataset citation when working directly with the figures in that dataset.  
+  Proposed fix: Gunakan entri ini saat Anda memakai langsung angka dalam dataset, misalnya untuk membuat grafik baru, melakukan regresi, atau membandingkannya dengan sumber lain.
+- **F4** (major, segment 37): “Kesalahan pada cara kami dapat dikutip diperbaiki seperti kesalahan lainnya” can suggest that the publisher fixes errors readers make when citing it. The English says that corrections to the publisher's own citation information are handled like other corrections.  
+  Proposed fix: Jika berkas sitasi salah atau ada yang kurang, <a href="/contact/">beri tahu kami</a>: koreksi atas informasi sitasi yang kami sediakan ditangani dengan cara yang sama seperti koreksi lainnya.
 
 ## Could not verify
 
-- The citation examples introduced in segments 16 and 20 and the Python example and its output introduced in segments 26–27 were not supplied.
+- The live citation controls and their displayed labels were not provided.
+- The BibTeX entry, dataset citation entry, Python snippet, and sample output introduced in segments 16, 20, 26, and 27 were not provided.

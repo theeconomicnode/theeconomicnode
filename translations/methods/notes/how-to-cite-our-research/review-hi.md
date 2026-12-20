@@ -1,23 +1,29 @@
 # Translation review: /hi/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `abb18f4758eeda4850522ed5bc7a1439e74a254643d24124303706f9fab67b69`; 9691 tokens in, 4581 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `905304d8834d20e67149f8dd53f550ccbbf7fa496b8fb61d8ca01c2d91f4be50`; 13571 tokens in, 4351 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation should distinguish a decline from a lower frequency, preserve the distinction between contradictory evidence and refutation, and identify what is deposited before the DOIs appear.
+Only after the fixes below. The Hindi version needs to distinguish a finding tested for confirmation from a finding that confirms a prediction, preserve the disclosure about journal peer review, and make the comparison between dollar rounding and sat multiples unambiguous.
 
 ## Findings
 
-- **F1** (major, segment 5): “वही सीमाएँ व स्पष्टीकरण” turns “the same qualifications” into limits and explanations. The English refers to the conditions and limits that qualify the study’s claims, not to explanatory material in general.  
-  Proposed fix: वही संस्करण, वही संख्याएँ और दावों पर लागू वही शर्तें और सीमाएँ।
-- **F2** (critical, segment 23): “बिटकॉइन में गोल राशियों का कम बार मिलना” says that round amounts occur less often, but does not say that their frequency declined. It can be read as a comparison with another currency or benchmark rather than as a decline.  
-  Proposed fix: उस अध्ययन में, बिटकॉइन में गोल राशियाँ मिलने की दर में गिरावट उसके क्रमांकित निष्कर्षों में से एक है, जिसका <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">अपना लिंक</a> है।
-- **F3** (critical, segment 25): “खंडित” and “उसका खंडन करता है” suggest that the finding has been refuted. “Contradicted” and “contradicts” say that a later study produced a conflicting result, not that it definitively disproved the original finding.  
-  Proposed fix: Replace “खंडित” with “जिसके विपरीत परिणाम मिले” and “या उसका खंडन करता है” with “या उसके विपरीत परिणाम देता है”.
-- **F4** (major, segment 31): In “वे जमा होते ही दिखने लगते हैं”, “वे” refers to the DOIs, making it sound as though the DOIs are deposited. The English says that the DOIs appear once the study is deposited.  
-  Proposed fix: नया अध्ययन जमा होते ही उसके DOI दिखने लगते हैं, आमतौर पर प्रकाशन के एक दिन के भीतर; तब तक, उद्धरण में संस्करण वाला वेब पता ही स्थिर संदर्भ है।
+- **F1** (major, segment 2): In the standalone description, “निष्कर्ष लिंक” is an opaque label. It does not plainly tell readers that the links take them directly to individual findings.  
+  Proposed fix: बिटकॉइन पर किसी अध्ययन के बारे में लिख रहे हैं? उस अध्ययन, उसके डेटा या उसके किसी एक क्रमांकित निष्कर्ष का हवाला देने के लिए यहाँ तैयार उद्धरण, BibTeX और RIS फ़ाइलें, और सीधे निष्कर्षों तक ले जाने वाले लिंक हैं।
+- **F2** (major, segment 8): “शिक्षाविद” can mean an education specialist. The English tells readers that they do not need to be part of academia at all.  
+  Proposed fix: <b>इसके लिए आपका अकादमिक जगत से होना ज़रूरी नहीं है।</b>
+- **F3** (major, segment 11): “उपनाम” can mean a nickname or alias. BibTeX would try to split the organization’s name into a first name and a family name.  
+  Proposed fix: BibTeX में <code>{{The Economic Node}}</code> के दोहरे ब्रेस नाम को पहले नाम और पारिवारिक नाम में बाँटने से रोकते हैं।
+- **F4** (critical, segment 24): “पुष्टिकारक” describes a finding that corroborates something. The English label says how the finding was tested, not whether it supported the prediction.  
+  Proposed fix: जिस निष्कर्ष को <b>पुष्टि के लिए जाँचा गया</b> है, उसकी जाँच एक पूर्वानुमान और निर्णय-नियमों के आधार पर की गई थी। पूर्वानुमान और निर्णय-नियम, दोनों पुष्टि-परीक्षण चलाने से पहले तय किए गए थे।
+- **F5** (major, segment 31): “उसका डेटा डाउनलोड” can read as the act of downloading, rather than the downloadable data that the Internet Archive preserves.  
+  Proposed fix: DOI से अलग, हर प्रकाशित अध्ययन का पृष्ठ, उसकी शोध सामग्री का पृष्ठ, डाउनलोड के लिए उपलब्ध उसका डेटा और उसकी कोड फ़ाइलें प्रकाशन के बाद <a href="https://web.archive.org/">Internet Archive</a> में सहेजी जाती हैं, और सार्वजनिक रिपॉज़िटरी <a href="https://www.softwareheritage.org/">Software Heritage</a> को भेजी जाती है।
+- **F6** (major, segment 33): “10,000 sat के गुणजों की तुलना में डॉलर में अधिक बार गोल होती हैं” compares dollar roundness with multiples themselves. The English compares how often the same group of small outputs meets each criterion.  
+  Proposed fix: अध्ययन में पाया गया कि छोटे आउटपुट की राशियों में डॉलर में गोल राशियाँ 10,000 sat के गुणज वाली राशियों से अधिक बार मिलीं, लेकिन 1,000 sat के गुणज वाली राशियों से अधिक बार नहीं मिलीं।
+- **F7** (critical, segment 34): “ये समीक्षाएँ पत्रिका की peer review नहीं हैं” distinguishes the review processes, but “उद्धरण से ऐसा आभास नहीं मिलना चाहिए” then refers only to that distinction. The warning is that the citation must not suggest that the studies underwent journal peer review.  
+  Proposed fix: ये समीक्षाएँ किसी शोध पत्रिका की सहकर्मी समीक्षा नहीं हैं, और उद्धरण से यह आभास नहीं होना चाहिए कि अध्ययनों की ऐसी समीक्षा हुई है।
 
 ## Could not verify
 
-- The sample citation entries introduced in segments 16 and 20 and the Python snippet and sample output referenced in segments 26–27 were not supplied.
-- In segment 34, the English “They” does not unambiguously identify whether it refers to the studies or to the adversarial reviews. The translation explicitly chooses the reviews.
+- The BibTeX and dataset entries introduced in segments 16 and 20, and the Python example and output introduced in segments 26–27, were not supplied.
+- The live Hindi interface was not supplied, so I could not verify whether the “Cite this study” label in segments 8 and 13 matches the label readers see.
