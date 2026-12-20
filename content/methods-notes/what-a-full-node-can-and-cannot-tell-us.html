@@ -1,6 +1,8 @@
-<!--{"title":"What Bitcoin's own records can and can't tell us","description":"What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.","path":"/methods/notes/what-a-full-node-can-and-cannot-tell-us/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"What Bitcoin's records can't tell us | The Economic Node"}-->
-<h1>What Bitcoin's own records can and can't tell us</h1>
-<p class="lede">Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.</p>
+<!--{"title":"Where does our data come from, and what can't it show?","description":"What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.","path":"/methods/notes/what-a-full-node-can-and-cannot-tell-us/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"What Bitcoin's records can't tell us | The Economic Node"}-->
+<h1>Where does our data come from, and what can't it show?</h1>
+<p class="lede">All our studies start from one source: Bitcoin's public record of every confirmed transaction, read from our own complete copy of it. That record shows exactly how much bitcoin moved and what fee was paid, and roughly when. It does not show who moved it or why. So our studies describe coins and transactions, never people.</p>
+<p class="eg"><b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.</p>
+<p>Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.</p>
 
 <h2>What the node records exactly</h2>
 <p>A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:</p>
@@ -44,3 +46,5 @@
 
 <h2>What this note does not cover</h2>
 <p>It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.</p>
+
+<p class="next"><b>Read this next:</b> <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.</p>

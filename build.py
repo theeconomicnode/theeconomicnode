@@ -651,11 +651,11 @@ def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
             f'<br><small>{html.escape(summary)}</small></li>')
 
-NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
-              'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+              'it explains how we work. It is not one of our studies and reports no new finding.</p></aside>\n')
 # Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
-NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
-                  'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+                  'it shows how to use what we publish. It is not one of our studies and reports no new finding.</p></aside>\n')
 
 def note_type(meta):
     """The one-line type statement for a methods note, by series."""
@@ -667,7 +667,7 @@ def note_page(meta, body):
     'About this note' block at the end. Every methods note gets the same frame."""
     kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
-    m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
+    m = re.search(r'<p class="lede">.*?</p>\n(?:<p class="eg">.*?</p>\n)?', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
     body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
