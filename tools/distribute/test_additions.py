@@ -231,6 +231,53 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn('21.5% → 6.7%', doc)
         self.assertIn('What this does not show: C.', alt)
 
+    def test_card_never_cuts_text(self):
+        """Chart design audit, Dec 20, 2026 (items 16, 17): a card shrinks text to a floor and then refuses; the phone
+        share shape is 1080x1350 with no lettering under 32px; one optional boundary line sits under the title."""
+        sys.path.insert(0, os.path.join(HERE, '..', 'cards'))
+        import card, tempfile
+        base = {'number': '6.7%', 'sentence': 'S.', 'caveat': 'C.', 'title': 'T', 'url': 'https://theeconomicnode.com/research/s/'}
+        doc, size, _ = card.discovery_card({**base, 'shape': 'phone'})
+        self.assertEqual(size, (1080, 1350))
+        self.assertIn('data-min-type="32"', doc)
+        self.assertIn('data-fit="text"', doc)
+        with self.assertRaises(SystemExit):
+            card.discovery_card({**base, 'shape': 'square'})
+        spec = json.load(open(os.path.join(HERE, '..', 'cards', 'example-bar.json'), encoding='utf-8'))
+        doc, size, _ = card.chart_card({**spec, 'shape': 'phone', 'boundary': 'This counts coins, not people or purchases.'})
+        self.assertEqual(size, (1080, 1350))
+        self.assertIn('This counts coins, not people or purchases.', doc)
+        self.assertNotIn('font-size="17"', doc)                       # phone lettering is scaled above the minimum
+        self.assertEqual(card.SERIES[:2], ['#c2571a', '#2f6fb3'])        # the one shared palette (tools/chart_palette.py)
+        chrome = card.find_chrome()
+        if not chrome:
+            self.skipTest('no Chrome: the fit check runs where cards are rendered')
+        with tempfile.TemporaryDirectory() as d:
+            ok = os.path.join(d, 'ok.png')
+            card.render(*card.discovery_card(base)[:2], ok)
+            self.assertTrue(os.path.isfile(ok))
+            for bad in ({**base, 'sentence': 'word ' * 150}, {**base, 'shape': 'phone', 'caveat': 'word ' * 200}):
+                out = os.path.join(d, 'bad.png')
+                with self.assertRaises(SystemExit):
+                    card.render(*card.discovery_card(bad)[:2], out)
+                self.assertFalse(os.path.exists(out))                 # refused: no picture with cut-off text is written
+            svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><text x="590" y="100" font-size="20">'
+                   'a label that runs far past the right edge</text></svg>')
+            with self.assertRaises(SystemExit):
+                card.render(*card.svg_card(svg), os.path.join(d, 'svg.png'))
+
+    def test_palette(self):
+        sys.path.insert(0, os.path.join(HERE, '..'))
+        import chart_palette as P
+        self.assertEqual(len(P.ordered(3)), 3)
+        self.assertEqual(P.ordered(8)[0], '#f6dcc9')
+        for n in range(2, 9):                                           # light to dark, every step darker than the last
+            lum = [sum(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in P.ordered(n)]
+            self.assertEqual(lum, sorted(lum, reverse=True))
+        with self.assertRaises(ValueError):
+            P.ordered(9)
+        self.assertNotIn(P.BRAND_ORANGE, P.SERIES)                      # the brand orange is never a mark colour
+
 
 class DatasetMirrorTests(unittest.TestCase):
     def _root(self, root):

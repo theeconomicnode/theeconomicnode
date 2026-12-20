@@ -357,12 +357,9 @@ def postable(study_dir, c, url):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     svg = open(src, encoding='utf-8').read()
-    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
-           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
-    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
-    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
-    h += STRIP_H
-    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    # card.svg_card keeps a small margin round the drawing and refuses a picture with a label past its edge
+    doc, size = C.svg_card(svg, link_strip(study_dir), STRIP_H)
+    C.render(doc, size, os.path.join(out_dir, name))
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 
 
