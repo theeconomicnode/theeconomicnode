@@ -760,7 +760,8 @@ def soundbites(ep):
     if len(chs) < 2 or not os.path.isfile(vtt): return []
     secs = lambda x: sum(float(p) * 60 ** i for i, p in enumerate(reversed(x.replace(',', '.').split(':'))))
     ends = [secs(m) for m in re.findall(r'--> (\d[\d:.,]+)', open(vtt, encoding='utf-8').read())]
-    want = [i for t in SOUNDBITE_CHAPTERS for i, (_, c) in enumerate(chs) if c == t] or [1]
+    # a fixed heading may carry its point after a colon ("The surprising part: the yen is missing"; STUDY-PACKAGE "Article order")
+    want = [i for t in SOUNDBITE_CHAPTERS for i, (_, c) in enumerate(chs) if c == t or c.startswith(t + ':')] or [1]
     out = []
     for i in want[:2]:
         start, title = chs[i]
@@ -1666,6 +1667,8 @@ BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
              # heights for the use bar, per-chart controls and footer links, and long identifiers that wrap.
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
+             # Who is talking, under a study headline (voice audit, Dec 20, 2026): quiet, smaller than the opening paragraph.
+             '.standfirst{font-family:var(--sans,system-ui,sans-serif);font-size:15px;line-height:1.45;margin:0 0 14px;max-width:38em}'
              # Mobile audit (Dec 19, 2026): header links never break inside ("Start / here" at 360px), the Cite and Ask
              # your AI link-buttons keep their padding, citations wrap, and a table wider than the screen shows a shadow
              # at the edge that still has columns to scroll to.
@@ -2902,6 +2905,16 @@ def lift_lede(doc):
     doc = doc[:m.start(2)] + doc[m.end(2):]
     return re.sub(r'(</h1>)', lambda h: h.group(1) + '\n' + m.group(2).strip(), doc, count=1)
 
+def add_standfirst(doc):
+    """Who is talking, under a study page's headline and before its opening paragraph (voice audit, founder approval
+    Dec 20, 2026; site.json study_standfirst). English page only and skipped by the narration, so it adds no translation
+    segment and no audio. Called last, after the byline and the listen box, which look for the opening paragraph right
+    after the headline. Never a personal name (BYLINE)."""
+    text = ((S.get('study_standfirst') or {}).get('text') or '').strip()
+    if not text or 'class="standfirst' in doc: return doc
+    line = f'\n<!--en-only--><p class="standfirst muted" data-audio="skip">{html.escape(text, quote=False)}</p><!--/en-only-->'
+    return re.sub(r'(<h1[ >].*?</h1>)', lambda m: m.group(1) + line, doc, count=1, flags=re.S)
+
 def standard_version_line(doc):
     """The same version line on every study page: "Version 1.0 · Published December 17, 2026", then " · Last revised <date>"
     when there is one. A whole version number gets ".0", and a first-publication date always says "Published"."""
@@ -2916,7 +2929,7 @@ def add_study_markup(entry, dest):
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
     doc = lift_lede(open(page_f, encoding='utf-8').read())
     if 'citation_title' in doc or '</head>' not in doc:
-        if (bl := add_shared(add_byline(doc), entry['slug'])) != doc:
+        if (bl := add_standfirst(add_shared(add_byline(doc), entry['slug']))) != doc:
             open(page_f, 'w', encoding='utf-8').write(bl)
         return
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
@@ -2926,6 +2939,7 @@ def add_study_markup(entry, dest):
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
     doc = add_shared(doc, entry['slug'])
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
+    doc = add_standfirst(doc)
     open(page_f, 'w', encoding='utf-8').write(doc)
 
 VERSIONS = os.path.join(ROOT, 'versions')

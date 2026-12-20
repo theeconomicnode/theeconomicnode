@@ -50,6 +50,12 @@ A title is tested inside a list, because that is how it is met: on the Research 
 
 What it showed on the six published studies, and the rules that follow, are in `distribution/READING-ORDER.md` ("Titles"). The wording rules from the larger test of 68 study ideas are in the same file ("Reader questions and title wording"); the tool for that test is the question screen in the research repository (`tools/ranking/question_screen.py`). The test never overrides the evidence boundary: the title most readers tapped was a question about what people think, which the study cannot answer, and it was not used.
 
+## Voice read (December 20, 2026)
+
+The stop-point test shows where readers leave and what they wrongly believe. The voice read asks how the writing sounds and whether a reader would come back: three words for the writer, what it sounds like (a curious person, a textbook, a company, a lawyer, a news site), the sentence that read as fine print, whether they would read another article or subscribe, and what they would recognise again. `brief_voice.txt` is for the twelve newcomers ({READERS} from `personas.py`), `brief_voice_pro.txt` for a fixed panel of six professional readers; the text file is the article top as far as most people read, about 600 words. Run both on every new study beside the stop-point test, one fresh session per brief.
+
+What counts: a sentence three or more readers mark as fine print is cut or moved if it is not a limit about this finding; "a textbook" from most newcomers means the opening starts with a general statement. It never blocks a preview. Simulated newcomers almost never subscribe after one article, so compare versions, not levels. The rules that follow are in `distribution/READING-ORDER.md` ("Voice").
+
 ## Expert panel (December 20, 2026)
 
 The newcomer readers test the article. The expert panel tests the two closed sections, "Methods and full results" and "Research materials, code and data", and whether the article's numbers survive a comparison with them. Five fixed readers (`personas.py --experts`): a monetary economist checking a citation, a quant who wants to rerun the study, a data journalist on deadline, a journal referee and a Bitcoin protocol developer.
