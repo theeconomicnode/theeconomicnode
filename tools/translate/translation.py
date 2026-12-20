@@ -497,6 +497,28 @@ def carry_review(path, lang, old, new, carried, trs, unused):
     r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
 
+def record_delta(path, lang, segments, reason, today=None):
+    """Minimal-diff review (founder, Dec 20, 2026). Claude translated only the changed sentences of an already reviewed
+    page: the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
+    1-based numbers of the changed segments. review.py sends just those segments in the next batch and then stamps
+    `delta_reviewed`; the rest of the page keeps its existing review. Returns False if there is no review to move."""
+    t = load(tfile(path, lang)); r = load(rfile(path, lang))
+    if not (t and r) or not segments: return False
+    r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
+                                             'date': today or __import__('datetime').date.today().isoformat(),
+                                             'segments': len(segments), 'delta': sorted(set(segments)), 'reason': reason})
+    r['translation_sha256'] = tr_hash(t)
+    r['source_sha256'] = sha(json.dumps([x['en'] for x in t['segments']], ensure_ascii=False))
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    return True
+
+def delta_pending(r):
+    """1-based segment numbers waiting for a minimal-diff review, and how many delta reviews this review already had."""
+    ent = (r or {}).get('carried_over') or []
+    todo = sorted({n for e in ent if e.get('delta') and not e.get('delta_reviewed') for n in e['delta']})
+    done = sum(1 for e in ent if e.get('delta_reviewed'))
+    return todo, done
+
 # ---------- mechanical checks ----------
 
 def _numbers(text, lang, en_text='', months=False):
