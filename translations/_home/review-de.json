@@ -1,35 +1,43 @@
 {
  "page": "/_home/",
  "lang": "de",
- "translation_sha256": "861e9367556de8b03d2ff486743ab13600a7dfbd16143bf26e632749b3c63688",
- "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
+ "translation_sha256": "94e413eba3f73405dd62fbb8fe93c4d5223933fedf525f2d7ba47e0c074408ab",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 20439,
- "tokens_in": 4784,
- "tokens_out": 932,
- "cost_usd": 0.0094,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 38752,
+ "tokens_in": 8792,
+ "tokens_out": 1216,
+ "cost_usd": 0.0149,
  "usage": {
-  "prompt_tokens": 4784,
-  "completion_tokens": 932,
-  "total_tokens": 5716,
+  "prompt_tokens": 8792,
+  "completion_tokens": 1216,
+  "total_tokens": 10008,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 864,
+   "reasoning_tokens": 1050,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The German translation is faithful enough to publish as a labelled translation. No critical or major problems were found.",
- "findings": [],
+ "verdict": "Only after the fix below. The German introduction should make clear that no central authority runs Bitcoin, not that no one bears responsibility for it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "„ohne eine verantwortliche Instanz“ can suggest a lack of accountability. “With no one in charge” describes who runs the system, not who is answerable for it.",
+   "fix": "Replace „Bitcoin ist ein Geldsystem ohne eine verantwortliche Instanz“ with „Bitcoin ist ein Geldsystem ohne zentrale Leitung“."
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

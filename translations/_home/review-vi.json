@@ -1,35 +1,64 @@
 {
  "page": "/_home/",
  "lang": "vi",
- "translation_sha256": "6bc1394fe3365e54e19eac5d28ebd40a5373b80f04e897e90230500cd2556817",
- "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 3,
+ "translation_sha256": "420d70e9e65c4fc639d826f0fb7963d863d97f6d330f078660894969e281ce06",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 20909,
- "tokens_in": 4895,
- "tokens_out": 809,
- "cost_usd": 0.0089,
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 39273,
+ "tokens_in": 8907,
+ "tokens_out": 1853,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 4895,
-  "completion_tokens": 809,
-  "total_tokens": 5704,
+  "prompt_tokens": 8907,
+  "completion_tokens": 1853,
+  "total_tokens": 10760,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 7974,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 743,
+   "reasoning_tokens": 1446,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Vietnamese translation is faithful enough to publish as a labelled translation. No critical or major issues were found in the supplied segments.",
- "findings": [],
+ "verdict": "Only after the fixes below. The translation overstates how much of money’s activity is hard to observe, shifts two of the homepage’s research questions, and omits the glossary’s familiar term “blockchain” from the standalone description.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“chuỗi khối công khai” omits “blockchain” from the glossary’s bilingual term, making the subject harder to identify for readers who encounter the description on its own and know only the more familiar English term.",
+   "fix": "chuỗi khối (blockchain) công khai"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“phần lớn những gì nó làm” says that most of what money does is hard to observe. “Much of what it does” does not claim a majority.",
+   "fix": "Tiền thường lưu thông qua các ngân hàng và ngân hàng trung ương, và nhiều điều về cách tiền vận hành rất khó quan sát."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“được tích trữ” suggests stockpiling, which narrows the English question about whether bitcoin is spent or simply saved.",
+   "fix": "Bitcoin được chi tiêu hay để dành?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“tính toán bằng bitcoin hay bằng đô la” sounds like a question about doing calculations. “Count in” asks which currency people use as their unit of account.",
+   "fix": "Mọi người lấy bitcoin hay đô la làm đơn vị tính?"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }
