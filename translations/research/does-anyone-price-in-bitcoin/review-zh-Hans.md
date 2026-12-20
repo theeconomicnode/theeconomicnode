@@ -1,34 +1,50 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2774f952c927ba189a40546ef7f6bf2d2b5b176ef605cdff7233af4788588922`; 35933 tokens in, 9177 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `bbaee23e656de411b15cac74e0ec5c5765ea8e5340723e5c8a54a9ce3bfd4920`; 38461 tokens in, 9621 out; about $0.09.
 
 ## Verdict
 
-仅在完成下列修正后，才适合标注为译文发布。需要纠正对波动分组结果、代币协议解释和复跑记录的表述，并明确几处数字的单位或统计口径。
+Only after the fixes below. Several passages confuse amounts that look round with an act of rounding, obscure what a chart percentage measures, or blur the distinction between research findings and issues raised in review.
 
 ## Findings
 
-- **F1** (major, segment 28): “154.5 百万个”把小数和中文数量单位生硬地拼接在一起，容易误读简单交易中的输出总数。  
-  Proposed fix: 来源：The Economic Node，主分析运行。2025 年全年；简单交易中的输出共 154,500,000 个。
-- **F2** (critical, segment 37): “也随波动幅度略有上升”把原文对最平静组和波动最大组的比较写成了随波动幅度递增的趋势。原句只给出两端的比较。  
-  Proposed fix: 按比特币计为整额的占比在波动最大的日子也略高：最平静的一组为 1.9%，波动最大的一组为 2.8%。
-- **F3** (critical, segment 72): “数量跃升的时间与代币协议相关活动的时间相吻合”读起来像是研究核实了两套活动时间并确认它们吻合。原文只说跃升的时点与代币协议这一解释相符，且这些数据无法识别相关输出。  
-  Proposed fix: 这些跃升的时点与代币协议这一解释相符，但这些数据无法识别哪些输出与代币协议有关。
-- **F4** (critical, segment 114): “没有重跑”额外作出了未曾复跑的断言。原文只说在所述步骤中运行了一次检验；第 281–282 段另有复跑记录。  
-  Proposed fix: 随后，我们运行了一次检验。
-- **F5** (major, segment 155): “平静日的区间”没有明确指向平静日检验得出的统计区间，在本文中容易被读成界定平静日的价格波幅区间。原文随后排除的几类误差，指的是统计区间未涵盖的误差。  
-  Proposed fix: 平静日检验的统计区间是通过按日重抽样得出的。这些区间不涵盖价格来源、时点或设定方面的误差。
-- **F6** (major, segment 255): “60.0 百万个”生硬且易误读。这个数字是每年的输出数量上限，并非整个期间的上限。  
-  Proposed fix: （每年 60,000,000 个，2026 年按 343 天折算）
-- **F7** (major, segment 263): “约 1.28 十亿个”把小数和中文数量单位生硬地拼接在一起，容易误读前人研究所覆盖的非零输出数量。  
-  Proposed fix: 它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。
-- **F8** (critical, segment 265): “约 90% 的链上转账金额”和“在具有经济意义的转账金额中，约 75%”都可能被理解为按单笔金额的条目计数。原文的两个百分比均以转账金额的总量为分母：前者是全部链上转账总额，后者是有经济意义的转账总额。  
-  Proposed fix: 链上转账总额中，约 90% 与具有经济意义的交易无关；具有经济意义的转账总额中，约 75% 与交易所或类似中介有关。
-- **F9** (major, segment 266): “大额输出按比特币计为整额的情况多得多”容易被读成输出的绝对数量更多，而“far more often”说的是比例更高。  
-  Proposed fix: 不同金额档之间的对比也是一项新的测量：大额输出按比特币计为整额的比例要高得多，尽管其中一部分可能来自固定的 sats 步长。
-- **F10** (critical, segment 338): “观察不到价格”把“no prices observed”所说的未观察到价格，改成了无法观察到价格。这是比原文更强的表述。  
-  Proposed fix: 新来源与已有的提醒一致（输出不等于支付；本研究未观察到价格）。
+- **F1** (major, segment 5): “看起来是按哪种单位取整” suggests that someone rounded the amounts. The English asks which currency makes the recorded amounts look round, not whether anyone rounded them.  
+  Proposed fix: 那么，如今网络上记录的金额，用美元表示时看起来是整额，还是用比特币表示时看起来是整额？
+- **F2** (critical, segment 17): “按各判据计为整额的小额输出……占比” can read as a share of all outputs in simple transactions. The denominator is small outputs in simple transactions. “各判据” also introduces an unexplained reference in a standalone chart subtitle.  
+  Proposed fix: 2014–2026 年，简单交易中低于 100 美元的小额输出里，金额为整额的比例，按年统计（2026 年截至12月9日）
+- **F3** (major, segment 21): “主运行” is an opaque software calque in a standalone source line. It does not clearly identify the principal analysis as the source of the chart.  
+  Proposed fix: 来源：The Economic Node，2026年12月10日的主要分析结果。2026 年仅涵盖1月1日至12月9日。
+- **F4** (major, segment 24): “不是支付或发送者的标签” obscures the classification boundary: transaction shape tells readers how the transaction is structured, not whether it represents a payment or who sent it.  
+  Proposed fix: 这种分类只依据交易结构，不判断交易是否包含支付，也不识别发送者：
+- **F5** (major, segment 29): “主运行” does not clearly identify the principal analysis as the source of the chart.  
+  Proposed fix: 来源：The Economic Node，主要分析结果。2025 年全年；简单交易中的输出共 154.5 百万个。
+- **F6** (major, segment 39): “平静日” reads like an unexplained category label in the standalone title. It does not tell readers that the relevant condition is low volatility in Bitcoin's price.  
+  Proposed fix: 比特币价格波动最小的日子，链上金额按美元计为整额的比例最高
+- **F7** (major, segment 66): “仅按平静日统计” uses an unexplained category label in a standalone chart title. It should make clear what is calm, while preserving that “all days” means a pooled comparison, not a lead on every individual day.  
+  Proposed fix: 自 2025 年起，无论按全部日期统计，还是只统计比特币价格波动较小的日子，美元整额占比都领先
+- **F8** (major, segment 72): “主运行” obscures the source of the chart, and “2026 年为部分年份” does not clearly say that the data cover only part of that year.  
+  Proposed fix: 来源：The Economic Node，2026年12月10日的主要分析和平静日检验结果。*2026 年数据仅涵盖1月1日至12月9日。
+- **F9** (major, segment 81): “定期支付” implies payments made on a regular schedule. “Recurring payments” also includes payments that recur at irregular intervals.  
+  Proposed fix: 重复发生的支付，其金额是以美元计保持不变，还是以 sats 计保持不变？
+- **F10** (critical, segment 83): “取整测量几乎不支持” makes the measure sound like it observes an act of rounding and shifts “gives that little support” toward virtually no support.  
+  Proposed fix: 如果你听说现在的价格是用比特币定的，这项衡量金额是否为整额的指标对这种说法的支持很弱。
+- **F11** (major, segment 86): “链上小额输出很少提供……迹象” reads as a statement about how often individual outputs signal use as a unit of account. The English describes how little evidence the aggregate measure provides.  
+  Proposed fix: 单看这一项指标，链上小额输出的整体情况并未显示出多少比特币被用作记账单位的迹象。
+- **F12** (major, segment 99): “比特币金额以哪种货币取整？” asks which currency is used to perform a rounding operation. The cited title asks which currencies the amounts are round in. The English title is also missing, contrary to the glossary rule for citing the project's own pages.  
+  Proposed fix: <b>在此基础上的研究：</b><a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to? [比特币金额按哪些货币计为整额？]</a>。
+- **F13** (major, segment 120): “与 10,000 sats 的比较” can be read as a comparison with the amount 10,000 sats itself. The limitation concerns a comparison of shares using exact multiples of 10,000 sats as the Bitcoin criterion.  
+  Proposed fix: 美元领先的结论仅限于以 10,000 sats 的整数倍判定比特币整额时的比较，而且每次都并列说明 1,000 sats 判据的结果。
+- **F14** (major, segment 274): “每项发现” uses the label for the study's research findings where the English refers to issues raised by reviewers. It also drops the folder name “reviews”.  
+  Proposed fix: 我们已回应一次 AI 红队审查和两轮外部 AI 审查（AI 审查，不是同行评审）；审查发现的每个问题及我们的回应都在 reviews 文件夹中。
+- **F15** (major, segment 288): “25 项发现” can be read as 25 research findings. The number counts issues raised by the AI red team.  
+  Proposed fix: 已完成（2026年12月10日）：审查发现 25 个问题，均已回应（见“研究材料、代码和数据”）
+- **F16** (major, segment 290): “15 项发现” can be read as 15 research findings. The number counts issues raised in the first outside AI review.  
+  Proposed fix: 已完成（2026年12月10日）：审查发现 15 个问题，均已回应（见“研究材料、代码和数据”）
+- **F17** (major, segment 292): “12 项发现” can be read as 12 research findings. The number counts issues raised in the second outside AI review.  
+  Proposed fix: 已完成（2026年12月10日）：审查发现 12 个问题，均已回应（见“研究材料、代码和数据”）
+- **F18** (major, segment 301): “25 项发现” and “每项发现” use the research-finding label for issues raised in review, obscuring both what the count refers to and what the authors responded to.  
+  Proposed fix: <b>审查：</b><a href="/research/does-anyone-price-in-bitcoin/materials/#reviews">技术材料审查、AI 红队审查（发现 25 个问题）和两轮外部 AI 审查</a>，均未经编辑，并附有我们对审查发现的每个问题的回应。
 
 ## Could not verify
 
-- 第 99 段未提供链接目标页面的正式标题，无法核实该链接文字是否属于须保留英文标题并在方括号内附译名的站内引用。
+Nothing listed.

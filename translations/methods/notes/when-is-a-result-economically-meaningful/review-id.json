@@ -1,0 +1,95 @@
+{
+ "page": "/methods/notes/when-is-a-result-economically-meaningful/",
+ "lang": "id",
+ "translation_sha256": "6fac75612b32448b6e57300635be8fa07b7c24ca0a18ed99aecb6e449937075c",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34107,
+ "tokens_in": 8215,
+ "tokens_out": 4499,
+ "cost_usd": 0.0307,
+ "usage": {
+  "prompt_tokens": 8215,
+  "completion_tokens": 4499,
+  "total_tokens": 12714,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3624,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve what the tests compare and what their results support, and to state the code licence unambiguously.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“studi kami menetapkan” turns the description into a statement that the studies set these quantities, dropping the English promise to explain how they do so.",
+   "fix": "Mengapa hasil yang nyata secara statistik belum cukup: bagaimana studi kami menetapkan, sebelum melihat data, efek terkecil yang berarti dan apa yang dapat dideteksi oleh uji."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Itu hanya berarti” adds an exclusive claim about what statistical significance tells us. The English states what it tells us, then rules out one specific inference: that the difference is large enough to matter.",
+   "fix": "Hal itu menunjukkan bahwa data sulit diselaraskan dengan anggapan bahwa tidak ada perbedaan sama sekali."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“kesenjangan laju perputaran antarkelompok ukuran koin” identifies the factor-of-2 comparison specifically as a gap in turnover rates. The English says “the size gap” without naming that metric.",
+   "fix": "Uji periodenya menetapkan efek yang berarti sebesar <b>faktor 2</b> untuk kesenjangan antarkelompok ukuran koin dan untuk perubahan antarperiode."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“tidak mendukung dugaan bahwa perputaran turun setidaknya separuh” restates the unsupported proposition without the condition that the very largest coins are removed. It can be read as a claim about an observed decline in turnover rather than the effect of removing those coins.",
+   "fix": "Efek itu besar dan mendekati ambang, tetapi ambangnya 50%, sehingga hasil uji dilaporkan tidak mendukung prediksi bahwa menyingkirkan koin-koin terbesar akan memangkas perputaran setidaknya separuh."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“rasio laju perputaran antarkelompok ukuran koin” identifies the ratios of roughly 8 to over 100 as turnover-rate ratios. The English shorthand “size ratios” does not specify that metric.",
+   "fix": "(rasio antarkelompok ukuran koin sekitar 8 hingga lebih dari 100)"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“seandainya uji ini tidak menemukan efek yang berarti” narrows “a failure” to not finding an economically meaningful effect. The English does not specify that particular kind of failure here.",
+   "fix": "sehingga seandainya uji itu tidak berhasil, hasilnya akan memberikan informasi."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“kode dalam catatan MIT” can be read as “code in the MIT note.” The English identifies MIT as the licence for the code in this note.",
+   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied excerpts do not establish whether “the size gap” in segment 17 and “size ratios” in segment 24 specifically refer to turnover rates or to another measure of how quickly coins are spent."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, description limit leaves no room to add 'bagaimana'; the body explains how the studies set the threshold.",
+  "F2": "rejected: round 3, 'Itu hanya berarti' states what significance tells us and the next sentence rules out the inference about size; the English contrast is preserved.",
+  "F3": "rejected: round 3, the factor-of-2 comparison in the cited study is between turnover rates by coin size, so naming the metric is accurate, not an added claim.",
+  "F4": "rejected: round 3, the sentence is about the test of removing the largest coins and its 47.2% bound, so it does not read as an observed decline; the figures are unchanged.",
+  "F5": "rejected: round 3, the size ratios (about 8 to over 100) in that study are turnover-rate ratios, so naming the metric is accurate; numbers unchanged.",
+  "F6": "rejected: round 3, 'a failure' in context means the test finding no effect that clears the threshold; the narrowing is the intended meaning.",
+  "F7": "rejected: round 3, 'kode dalam catatan MIT' is the standard footer wording and licence 'MIT' is clear next to 'Teks CC BY 4.0'."
+ }
+}

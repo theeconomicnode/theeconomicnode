@@ -68,7 +68,17 @@ def scan(dist):
     return out
 
 
-REUSED = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary')
+# The rule behind the table (EVIDENCE-WORDS.md): a word for a person or a decision needs evidence about people or decisions.
+# These only WARN, in a study's reused fields and chart captions (tools/standalone_check.py): the reviewer decides, since
+# some studies do show it and "payment" can be the right word for a measured format.
+NOUNS = re.compile(r"\b(?:people|users|holders|savers|buyers|sellers|spenders|payments?|payment-(?:like|shaped)|purchases?)\b", re.I)
+
+
+def noun_hits(s):
+    return [m.group(0) for m in NOUNS.finditer(s or '')]
+
+
+REUSED = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary', 'short_answer')
 
 
 def scan_studies(root='studies'):
@@ -82,6 +92,8 @@ def scan_studies(root='studies'):
         if not os.path.exists(p): continue
         sj = json.load(open(p, encoding='utf-8'))
         for f in REUSED:
+            if f == 'short_answer' and str(sj.get('date') or '') < '2026-12-20':
+                continue   # checked from the day the rule began (standalone_check.SHORT_FROM); older studies at their next version
             if isinstance(sj.get(f), str):
                 for h, why in hits_in(sj[f]): out.append((f'studies/{d}/study.json [{f}]', h, why))
     return out
