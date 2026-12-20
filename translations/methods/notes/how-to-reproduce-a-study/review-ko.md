@@ -1,17 +1,15 @@
 # Translation review: /ko/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `375eb1f948db82e639fbd576769edf98dd85692becb83cbaeecb3ae7caa64a3f`; 8455 tokens in, 1998 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `af74cb271252d8c91e2d4bb3fbd0c3a5027b6c072055a0c9aa85e66d8527826d`; 12341 tokens in, 2381 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. Segment 8 replaces the English reference to another The Economic Node page with Korean instead of retaining the English wording and adding the Korean translation in square brackets.
+Yes. The supplied Korean segments are faithful enough to publish as a labelled translation. No critical or major discrepancies were found.
 
 ## Findings
 
-- **F1** (major, segment 8): The link text «연구에 대해 AI와 대화하기» omits the English reference «chatting with an AI about a study». The glossary requires references to the project's own pages to retain the English and add the translation in square brackets.  
-  Proposed fix: (<a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [연구에 대해 AI와 대화하기] 참고)
+None.
 
 ## Could not verify
 
-- The linked page's formal title is not shown separately from the English link text in segment 8.
-- The script and sample console output introduced in segments 18–19 were not supplied for review.
+- The script introduced in segment 18 and the sample terminal output introduced in segment 19 were not supplied, so their preservation could not be checked.

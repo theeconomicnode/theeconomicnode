@@ -1,18 +1,16 @@
 # Translation review: /ja/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `cc8aaa2da3dfbea7b57410d5384552abe6c6c3e87a1ed8396698cb53a8dc4f45`; 8895 tokens in, 2119 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `301f81bbd980b661457a20d046e296a35464d5ea50e1e3beda7a819fb8f1ad04`; 12786 tokens in, 1599 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to restore the English title in one internal citation and preserve the distinction between practical assurance and a guarantee in the fingerprint check.
+Only after the fix below. The passage for readers who do not use the command line should make clear that they can still check the study materials without running anything.
 
 ## Findings
 
-- **F1** (major, segment 8): The citation replaces “chatting with an AI about a study” with “研究についての AI との対話.” The glossary requires retaining the English title and adding the Japanese translation in square brackets.  
-  Proposed fix: （<a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [研究についてAIと対話する] を参照）。
-- **F2** (critical, segment 22): “SHA-256 が実用上保証する範囲で” describes a guarantee, whereas “to the practical assurance provided by SHA-256” qualifies how confidently a matching fingerprint identifies the same table.  
-  Proposed fix: 指紋が一致すれば、SHA-256 による照合に基づき、実用上は手元のテーブルが検定に使われたものと同じだと判断できます。
+- **F1** (major, segment 8): 「コマンドラインを使えませんか。それでも確認できます。」 can sound like a suggestion to use the command line. The English is reassuring readers that they can check without it.  
+  Proposed fix: コマンドラインを使わなくても確認できます。
 
 ## Could not verify
 
-- The script and sample terminal output introduced in segments 18–19 were not included in the supplied segments.
+- The script and sample output introduced in segments 18–19 were not included, so any text within those blocks could not be reviewed.

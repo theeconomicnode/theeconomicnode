@@ -1,20 +1,18 @@
 # Translation review: /zh/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `6d8b1872b01a4256035890a85376084847b58afdbe8d9c47d0d663c2bd02b657`; 8196 tokens in, 2389 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `e07181b1d03d551f70eb1fe4f5e9a6c462654dffb53449d14ef2ab4aa77a8ba4`; 12087 tokens in, 2002 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation should retain the English title of the linked note and clarify which price data and package versions readers need to check.
+Only after the fixes below. The translation preserves the guide’s instructions and limitations, but two passages could mislead readers about what the checks establish and what the guide helps them reuse.
 
 ## Findings
 
-- **F1** (major, segment 8): “与 AI 聊聊某项研究” replaces the English title of the linked note. The glossary requires the English title to remain identifiable, followed by the Chinese translation in square brackets.  
-  Proposed fix: （见 <a href="/methods/notes/asking-an-ai-about-a-study/">chatting with an AI about a study</a> [与 AI 聊聊某项研究]）。
-- **F2** (major, segment 25): “一组每日最高价和最低价序列” can be read as requiring several series. The English specifies one price series containing both daily highs and daily lows.  
-  Proposed fix: 平静日检查需要一条同时包含每日最高价和最低价的价格序列，而我们无权再分发该序列。
-- **F3** (major, segment 29): “如果研究列出了软件包” makes the instruction depend on whether packages are listed. The English makes it depend on whether package versions are listed.  
-  Proposed fix: 首先检查你的 Python 版本；如果该研究在 <code>requirements.txt</code> 中列出了软件包版本，也检查这些版本：
+- **F1** (major, segment 10): “它们各自确立不同的事情” makes the checks sound as though they set different things in place. The English says each check supports a different conclusion.  
+  Proposed fix: 有三种不同的核查方式，每种核查能说明的问题都不同：
+- **F2** (major, segment 34): “复用我们研究的指南” can be read as an instruction to reuse a guide that the authors study. The English describes a guide to reusing the authors’ research.  
+  Proposed fix: <span class="badge b-guide">指南</span> 介绍如何复用我们的研究，不属于实证发现
 
 ## Could not verify
 
-- The script and sample output introduced in segments 18 and 19 were not included in the supplied material.
+- The script introduced in segment 18 and the console output introduced in segment 19 were not included in the supplied segments.
