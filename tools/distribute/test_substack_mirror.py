@@ -20,6 +20,30 @@ class FakeApi:
         self.published.append(i); return {'canonical_url': f'https://x.substack.com/p/{i}', 'send': send}
 
 
+class Connect(unittest.TestCase):
+    def test_unavailable_is_retried_then_works(self):
+        import types
+        calls = []
+        class Api:
+            def __init__(self, **kw):
+                calls.append(1)
+                if len(calls) < 3:
+                    raise RuntimeError('Requested publication is unavailable: x')
+        sub = types.ModuleType('substack'); sub.Api = Api
+        old, oldw, oldt = sys.modules.get('substack'), M.UNAVAILABLE_WAITS, M.time.sleep
+        sys.modules['substack'] = sub; M.UNAVAILABLE_WAITS = (1, 1, 1); M.time.sleep = lambda s: None
+        try:
+            self.assertIsInstance(M.connect('abc', 'https://x.substack.com'), Api)
+            self.assertEqual(len(calls), 3)
+        finally:
+            M.UNAVAILABLE_WAITS, M.time.sleep = oldw, oldt
+            sys.modules.pop('substack') if old is None else sys.modules.__setitem__('substack', old)
+
+    def test_unavailable_detector(self):
+        self.assertTrue(M.unavailable(RuntimeError('Requested publication is unavailable: u')))
+        self.assertFalse(M.unavailable(RuntimeError('Just a moment')))
+
+
 class Mirror(unittest.TestCase):
     def test_prepare_swaps_svg_for_png_card_and_keeps_text(self):
         title, md = M.prepare(DIGEST)
