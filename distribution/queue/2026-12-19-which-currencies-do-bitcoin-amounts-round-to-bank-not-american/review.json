@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american",
+ "post_sha256": "0d49f32779e0c83358d6f436c8db59a312e9b6334a92fee1798f78b41d0434c9",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0256,
+ "usage": {
+  "prompt_tokens": 29782,
+  "completion_tokens": 4291,
+  "total_tokens": 34073,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3584,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The post presents the clue less carefully than the study does.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Some amounts are close to round dollar figures, which hints they were set in dollars” treats the existence of close amounts as the clue. Some would be close by luck; the study found a pattern across amounts and says no single amount can be traced to a currency.",
+   "fix": "Replace with: “From 2020 to 2026, Bitcoin amounts showed a pattern around round dollar figures, a clue that some were set in dollars.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“Bitcoin's record shows amounts, not people” does not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A round dollar figure might suggest an American user. But Bitcoin's record shows amounts, not people.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
