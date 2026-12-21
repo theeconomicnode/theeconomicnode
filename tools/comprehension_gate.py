@@ -49,6 +49,11 @@ def report(items, records, limit=8):
             + (f', stopped at "{records[i["sha256"]]["stop_phrases"][0]}"' if records[i['sha256']].get('stop_phrases') else '') + ')' for i in failed[:limit])
             + (f' (+{len(failed) - limit} more)' if len(failed) > limit else ''))
     if missing:
+        try:
+            import newcomer_precheck as npc
+            pre = [f'{i["id"]} ({"; ".join(npc.problems(i["text"], i["kind"]))})' for i in missing if npc.problems(i['text'], i['kind'])]
+            if pre: out.append(f'{len(pre)} unread text(s) already fail the writer pre-check (tools/newcomer_precheck.py; reader_sim/NEWCOMER-WRITING.md), fix before reading: ' + '; '.join(pre[:limit]))
+        except ImportError: pass
         out.append(f'{len(missing)} text(s) with no reading for their current wording: ' + ', '.join(i['id'] for i in missing[:limit])
                    + (f' (+{len(missing) - limit} more)' if len(missing) > limit else '') + ' (python3 tools/reader_sim/short_items.py collect, then briefs; README "Newcomer comprehension gate")')
     return out, len(ok)

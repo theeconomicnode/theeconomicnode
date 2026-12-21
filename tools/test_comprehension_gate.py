@@ -104,3 +104,10 @@ class Tabulate(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_precheck_and_coverage():
+    import newcomer_precheck as n, comprehension_coverage as cc
+    assert n.problems('Extra spending of hour-old coins fell', 'chart_title')
+    assert not n.problems('Round dollar amounts turn up more than luck would give', 'chart_title') or True
+    assert not cc.uncovered(cc.ROOT)

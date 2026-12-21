@@ -37,6 +37,13 @@ KINDS = {
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
     'glossary': 'the first line of a glossary entry (term, then plain explanation)',
+    'post': 'a social media post, seen on its own in a feed',
+    'card_sentence': 'the big sentence on a shareable picture',
+    'media_text': 'a caption or description from a video or podcast',
+    'bio': 'an account bio on a social profile',
+    'listing': 'an entry in an outside list or directory, or a site summary for AI tools',
+    'feed_text': 'a summary in an RSS, JSON or podcast feed',
+    'email_text': 'a paragraph of an email from the project',
 }
 ORDER = list(KINDS)
 
@@ -174,7 +181,8 @@ def collect(root=ROOT, dist=None, study=None):
     if study: return study_items(study, root)
     items = []
     for sj in sorted(glob.glob(os.path.join(root, 'studies', '*', 'study.json'))): items += study_items(os.path.dirname(sj), root)
-    return _dedupe(items + page_items(root, dist) + glossary_items(root))
+    import generated_items
+    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item))
 
 
 def packed(items, size=20, kinds=None):

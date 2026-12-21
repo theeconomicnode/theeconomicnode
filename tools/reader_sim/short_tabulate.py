@@ -78,6 +78,29 @@ def tabulate(folder, date=None):
     return rec, problems
 
 
+def log_first_pass(records_path, rec, old, folder, date, dry):
+    """Append this run's pass rate per content type to content/comprehension-log.json. First pass = an item id with no earlier
+    record (a re-read of reworded text is a second pass). Writers read the log to see which types still miss (NEWCOMER-WRITING.md)."""
+    kinds = {}
+    for b in batches(folder):
+        try:
+            for it in json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8')): kinds[it['sha256']] = it['kind']
+        except OSError: pass
+    seen = {r.get('id') for r in old.values()}
+    by = {}
+    for h, r in rec.items():
+        k = by.setdefault(kinds.get(h, '?'), {'n': 0, 'passed': 0, 'first_n': 0, 'first_passed': 0})
+        k['n'] += 1; k['passed'] += r['passed']
+        if r['id'] not in seen: k['first_n'] += 1; k['first_passed'] += r['passed']
+    if not by: return
+    path = os.path.join(os.path.dirname(records_path) or '.', 'comprehension-log.json')
+    log = json.load(open(path, encoding='utf-8')) if os.path.isfile(path) else []
+    log.append({'date': date or dt.date.today().isoformat(), 'by_kind': by})
+    tot = lambda f: sum(v[f] for v in by.values())
+    print(f'first-pass rate: {tot("first_passed")}/{tot("first_n")}; by type: ' + ', '.join(f'{k} {v["first_passed"]}/{v["first_n"]}' for k, v in sorted(by.items())))
+    if not dry: _dump(log, path)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -92,6 +115,7 @@ def main():
     rec, problems = tabulate(a.folder, a.date)
     for p in problems: print('PROBLEM ' + p)
     allr = json.load(open(a.records, encoding='utf-8')) if os.path.isfile(a.records) else {}
+    log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
     allr.update(rec)
     if not a.dry_run and rec:
         os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
