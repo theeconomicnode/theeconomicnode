@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "用免费工具亲自探索我们的数据"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "你可以下载一项研究背后的数字吗？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "用免费工具亲自探索我们的数据"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "你可以下载一项研究背后的数字吗？"
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "想亲自查看一项研究背后的数字，或者试着回答自己的问题？我们发布的每项研究都附有其所依据的数据，可免费用于任何目的，无需注册。本说明以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 为例，介绍如何加载这些数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中所示的所有工具都是免费的开源工具（Python、DuckDB 和 R），每个示例都在已发布的文件上运行过。"
+   "en": "Yes. The numbers behind every study are free to download and use for any purpose, with no sign-up. You can open them in an ordinary spreadsheet, such as Excel or Google Sheets. If you only want to know what a study found, read the study itself. This guide is for readers who want to work with the numbers.",
+   "tr": "可以。每项研究背后的数字都可免费下载，用于任何目的，无需注册。你可以用普通的电子表格打开它们，例如 Excel 或 Google Sheets。如果你只想知道某项研究发现了什么，请阅读该研究本身。本指南适合想亲自处理这些数字的读者。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the file behind <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.",
+   "tr": "<b>例如：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]背后的文件，每天有一行。在电子表格中，选出 2025 年小额的那些行，把三列相加，再做一次简单的计算，就得到 3.9%，与该研究报告的数字相同。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>指南：如何使用我们的研究，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+   "en": "<b>About this page:</b> it shows how to use what we publish. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明如何使用我们发布的内容。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "想亲自查看一项研究背后的数字，或者试着回答自己的问题？我们发布的每项研究都附有其所依据的数据，可免费用于任何目的，无需注册。本说明介绍如何加载这些数据、如何用几行代码重现已发布的发现，以及如何进一步深入，并以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]为例。文中所示的所有工具都是免费的开源工具（Python、DuckDB 和 R），每个示例都在已发布的文件上运行过。"
   },
   {
    "kind": "text",
@@ -69,8 +79,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
-   "tr": "每项研究的数据都位于一个固定的、带版本号的地址：<code>/data/&lt;study&gt;/v1/</code>。对 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 而言，该文件夹包含："
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> that folder holds:",
+   "tr": "每项研究的数据都位于一个固定的、带版本号的地址：<code>/data/&lt;study&gt;/v1/</code>。对 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]而言，该文件夹包含："
   },
   {
    "kind": "text",
@@ -209,8 +219,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>局限随数据一起存在。</b>该表格统计的是输出（包括找零），按每日收盘价计价，并且无法观测 Lightning 支付或通过托管服务完成的支付。该研究中“本研究无法说明什么”一节列出的每一项局限，都适用于你用这些数据做的任何分析或制作的其他内容。"
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>局限随数据一起存在。</b>该表格统计的是输出（包括找零），按每日收盘价计价，并且无法观测通过闪电网络（Lightning）或托管账户内部完成的支付。该研究“本研究未显示的”一节列出的每一项局限，都适用于你用这些数据做的任何分析或制作的其他内容。"
   },
   {
    "kind": "text",
@@ -221,6 +231,11 @@
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
    "tr": "CC0 意味着不要求引用。如果你发布基于这些数据构建的内容，引用数据集及其版本可以让读者准确找到你所用的内容；每个研究页面上的引用文件都包含单独的数据集条目。如果你发现数据中有问题，或者重现某个结果却得到不同的答案，请<a href=\"/challenge/\">告诉我们</a>：经确认的错误会在一个新的、注明日期的版本中更正。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its data file is the one used in every example on this page.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]本页每个示例所用的数据文件就是它的数据文件。"
   },
   {
    "kind": "text",
@@ -246,6 +261,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -284,8 +309,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [用免费工具亲自探索我们的数据]. 指南. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Can you download the numbers behind a study?. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). 你可以下载一项研究背后的数字吗？. 指南. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }
