@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "fa52484f2fdd792628bf1ab4ae34d57901e662ae8ec2dd3ce21aeed97a3731e3",
+ "post_sha256": "9c3892226afbfc1d78ba2eec49ab42ac065ecaa301abf58853caa9f5851ad9f3",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,40 +8,32 @@
  "source_sha256": "3ed819be7c48b951dd73a912a03ce1ee9e859bdd5176cce814fedadcf0cba724",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0385,
+ "cost_usd": 0.0365,
  "usage": {
-  "prompt_tokens": 26424,
-  "completion_tokens": 2412,
-  "total_tokens": 28836,
+  "prompt_tokens": 26436,
+  "completion_tokens": 2009,
+  "total_tokens": 28445,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2048,
+   "reasoning_tokens": 1806,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post needs revision before publication. It presents transactions as payments and leaves the finding’s measure and period misleading.",
+ "verdict": "The finding and its caveat are supported. The X version needs shortening to fit.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin handles payments like that: a new group” describes the groups as payments. The study measured transactions, which are not necessarily payments.",
-   "fix": "Replace the first two sentences with: “Think of a bus with limited seats. Bitcoin records transactions in groups with limited room.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“a fee to get on” followed by “the fee was higher” suggests the total fare paid for a transaction, rather than the price of space. The finding also has no period: the study found no clear middle-market response in 2025–26.",
-   "fix": "Replace the first three sentences with: “Think of a bus with limited seats. Bitcoin records transactions in groups with limited room. From 2016 to 2024, when those groups came less often, the price of space was higher.”"
+   "severity": "minor",
+   "rule": 8,
+   "where": "X part 1",
+   "problem": "The post is 294 characters, exceeding X’s 280-character limit. One sentence that can be shortened is: “Bitcoin records transactions in groups like that, each with limited room.”",
+   "fix": "Replace that sentence with: “Bitcoin records transactions in groups with limited room.”"
   }
  ],
  "could_not_verify": [],

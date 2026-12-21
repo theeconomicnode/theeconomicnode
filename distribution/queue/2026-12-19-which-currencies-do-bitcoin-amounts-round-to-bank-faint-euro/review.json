@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-faint-euro",
- "post_sha256": "330501f9c8ed371d2659ebb08578ccb8ac949460c9653a909aa4d3ab72e9b609",
+ "post_sha256": "3c5c477bce2888126e8412d529f314553a20db4114284531c4f66839abe0b54f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,36 +8,69 @@
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0292,
+ "cost_usd": 0.0299,
  "usage": {
-  "prompt_tokens": 29930,
-  "completion_tokens": 5678,
-  "total_tokens": 35608,
+  "prompt_tokens": 29807,
+  "completion_tokens": 5987,
+  "total_tokens": 35794,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5078,
+   "reasoning_tokens": 4794,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post’s finding is supported. The shared card’s alt text omits the period, although the accompanying post supplies it.",
+ "verdict": "Hold for correction. The post claims results for exact amounts and leaves the study period unclear.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Exactly $50” and “exactly €50” turn a finding across amounts close to several round figures into claims about those two exact amounts. The study does not report either result.",
+   "fix": "Replace the first two sentences with: “From 2023 to 2026, Bitcoin amounts were close to round dollar figures more often than expected; the euro pattern was much fainter.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Turn up” and “barely do” present the comparison as a general rule. The faint euro pattern was found for 2023 to 2026, not for all time.",
+   "fix": "Add “From 2023 to 2026” and use the past tense for the finding."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“People all over the world count in dollars” asserts what people count in. The study says people everywhere use dollar-denominated apps, but the record cannot show what people think in.",
+   "fix": "Replace it with: “People everywhere use apps that show dollars, and the record doesn't show where anyone lives.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 2,
    "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "The card says the euro’s pattern was “about a thirteenth of the dollar’s pattern” without saying the comparison covers 2023 to 2026.",
-   "fix": "Add “2023 to 2026” to the card and reflect it in the alt text."
+   "problem": "“About a thirteenth of the dollar's pattern” omits the period for that comparison, making the figure appear to apply generally.",
+   "fix": "Add “from 2023 to 2026” to the comparison."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin amounts worth exactly $50” opens with the finding rather than an everyday picture or an expectation and its turn.",
+   "fix": "Open with: “A friend sends you ‘$100 of bitcoin’.” Then use the corrected finding."
   }
  ],
  "could_not_verify": [
-  "The images were not supplied, so the card artwork cannot be checked against its alt text."
+  "Separate results for amounts worth exactly $50 or exactly €50.",
+  "The claim that people all over the world count in dollars."
  ],
  "responses": {}
 }

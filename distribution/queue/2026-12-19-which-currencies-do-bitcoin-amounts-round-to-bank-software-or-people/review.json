@@ -1,57 +1,68 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "b8520e0c947a2f9861f4e4be94d13aebec37691344522c135578ae4bae0eb6a9",
+ "post_sha256": "b7fcca30422542e2ba8251cb1539a1d1c7dbb56174297c6fdf04d37ca886f8c6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0518,
+ "reviewed_with": 2,
+ "cost_usd": 0.0299,
  "usage": {
-  "prompt_tokens": 29099,
-  "completion_tokens": 4538,
-  "total_tokens": 33637,
+  "prompt_tokens": 29807,
+  "completion_tokens": 5987,
+  "total_tokens": 35794,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4036,
+   "reasoning_tokens": 4794,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The post describes recorded amounts as amounts sent and sets up a misleading contrast between a person's choice and software conversion.",
+ "verdict": "Hold for correction. The post presents a pooled, near-round finding as if it established a result for exactly $50 and for all time.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
+   "rule": 1,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some amounts sent in Bitcoin” presents the finding as about amounts sent. The study measured amounts recorded on the network, including change and transfers between a person's own wallets.",
-   "fix": "Replace “amounts sent in Bitcoin” with “amounts recorded on Bitcoin's network”."
+   "problem": "“Round in dollars, like exactly $50, more often than luck explains” suggests the study established the finding for exact amounts such as $50. It counted amounts close to several round figures together.",
+   "fix": "Replace the first sentence with: “From 2020 to 2026, Bitcoin amounts were close to round dollar figures more often than expected.”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 3,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Did a person pick $50? ... But a shop's payment software can also turn a $50 bill into bitcoin” treats a person choosing an amount and software converting it as alternatives. Both can happen. Roundness can also occur by chance; it is a clue, not proof that an amount was set in dollars.",
-   "fix": "Replace the contrast with: “A round dollar amount is a clue, not proof. A person, an app or a payment service may have chosen the dollar; Bitcoin's record can't tell which.”"
+   "problem": "“Are round in dollars ... more often” states a general rule without the period studied.",
+   "fix": "Add “From 2020 to 2026” and use the past tense for the finding."
   },
   {
    "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“An app or a payment service may have chosen the dollar figure” suggests the software chose the numerical amount. The source raises the possibility that software chose the currency in which the amount was set.",
+   "fix": "Replace “chosen the dollar figure” with “set the amount in dollars”."
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some amounts ... come out as round dollar sums” does not convey the study's finding that the round-dollar pattern was stronger than expected.",
-   "fix": "Replace the opening with: “From 2020 to 2026, small amounts recorded on Bitcoin's network were round in dollars more often than expected.”"
+   "problem": "“Some amounts recorded on Bitcoin's network” opens with the finding rather than an everyday picture or an expectation and its turn.",
+   "fix": "Open with: “A friend sends you ‘$100 of bitcoin’.” Then use the corrected finding."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "A separate result for amounts worth exactly $50.",
+  "Whether an app or payment service chose a particular numerical dollar figure."
+ ],
  "responses": {}
 }

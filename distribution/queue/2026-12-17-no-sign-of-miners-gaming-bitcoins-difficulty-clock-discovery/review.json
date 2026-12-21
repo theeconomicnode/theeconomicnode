@@ -1,32 +1,49 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "c2711c65b67576c12697c679b375d1dce5b2b51b84f1edc544a01a57ed239c55",
+ "post_sha256": "75679f369cca3e9093c4bf804aae17f14b1cf4b3db665b700575e4e96a9e8f55",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0196,
+ "reviewed_with": 1,
+ "cost_usd": 0.0422,
  "usage": {
-  "prompt_tokens": 27250,
-  "completion_tokens": 6322,
-  "total_tokens": 33572,
+  "prompt_tokens": 25881,
+  "completion_tokens": 3263,
+  "total_tokens": 29144,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5855,
+   "reasoning_tokens": 2892,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post reflects the study’s finding and includes a relevant limit.",
- "findings": [],
+ "verdict": "Blocks publication: the post omits a material limit and states the finding too broadly.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We found no sign that miners as a whole did” omits that the finding is an average and concerns a slowdown large enough to matter. The post text has no limit sentence, although the card mentions a small effect could be missed.",
+   "fix": "Replace part 1 with: “Imagine a job where working slowly brings an easier target. Bitcoin has a similar rule for the people who run its mining computers. From 2009 to 2026, we found no sign miners together slowed down enough to matter on average. A small effect could be missed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin's miners, the computers that keep it running” describes miners as computers, then asks whether they acted “on purpose.” The source describes miners as businesses that run computers.",
+   "fix": "Say “Bitcoin's miners, who run the computers” instead."
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }
