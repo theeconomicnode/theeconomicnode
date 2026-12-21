@@ -3099,7 +3099,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_series_line(add_mid_box(add_who_answers(add_layer_citation(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj), s), s, sj), s['slug']), s)
+                new = add_series_line(add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug']), s)
                 new = layer_contents(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3431,6 +3431,29 @@ def add_method_notes(doc, sj):
     m = (re.search(r'<h3 id="at-a-glance">.*?</div><!--/en-only-->', doc, re.S)
          or re.search(r'<details class="layer" id="evidence">.*?</summary>.*?</h2>', doc, re.S))
     return doc[:m.end()] + block + doc[m.end():] if m else doc
+
+# The key for our own labels (expert-reader audit, founder approval Dec 20, 2026: simulated experts did not know "ruled
+# out", "frozen protocol", "confirmed, narrower" or "territory", and no public page defined the outcome words). The
+# definitions live in glossary.json, taken from where each is already fixed; this line only links to them. Glossary ids
+# in the order shown; an entry that is not shown today (its study is not published) is left out.
+LABEL_KEY = ('research-outcome', 'supported-unresolved', 'confirmed-narrower', 'frozen-protocol', 'smallest-effect',
+             'interval-95', 'territory')
+
+def label_key_block():
+    shown = {x['id']: x for x in GLOSSARY.entries(ROOT, REG['studies'])}
+    picks = [shown[i] for i in LABEL_KEY if i in shown]
+    if not picks: return ''
+    return ('<!--en-only--><p class="spec label-key" data-audio="skip">What our labels mean: '
+            + ' · '.join(f'<a href="/glossary/#{html.escape(x["id"])}">{html.escape(x["term"].lower() if x["id"] != "interval-95" else x["term"])}</a>'
+                         for x in picks) + '</p><!--/en-only-->')
+
+def add_label_key(doc):
+    """Puts the links under the "Research outcome" line of "Methods and full results". English-only, so it adds no
+    translation segment. Once."""
+    if 'class="spec label-key"' in doc: return doc
+    m = re.search(r'<p class="outcome">.*?</p>', doc, re.S)
+    block = label_key_block() if m else ''
+    return doc[:m.end()] + '\n' + block + doc[m.end():] if block else doc
 
 CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
 
