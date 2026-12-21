@@ -87,6 +87,7 @@ def subs(text):
                 .replace('{{latest_publication}}', latest_publication())
                 .replace('{{home_signup}}', home_signup())
                 .replace('{{studies_published}}', studies_published())
+                .replace('{{about_changes}}', about_changes())
                 .replace('{{trust_summary}}', trust_summary())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
                 .replace('{{territories}}', territories_html())
@@ -308,6 +309,29 @@ def follow_box(slug):
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
             f'<a href="/subscribe/">our other channels</a>.</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
+
+def change_counts():
+    """(changes listed, studies with a change log, changes that affected a conclusion) across published studies, counted
+    as the Corrections page counts them: a study's first release is not a change."""
+    n_all = n_studies = n_aff = 0
+    for s in (x for x in REG['studies'] if x.get('published')):
+        log = study_json(s['slug']).get('changelog') or []
+        if not log: continue
+        fr = first_release(log)
+        changes = [c for k, c in enumerate(log) if k != fr]
+        n_all += len(changes); n_studies += 1
+        n_aff += sum(1 for c in changes if c.get('affects_conclusion'))
+    return n_all, n_studies, n_aff
+
+def about_changes():
+    """About, "What if it is wrong?": the count of listed changes, computed so the line cannot go stale, kept in English
+    on translated pages like other count lines. Also opens a folded section when a link points at it (/about/#check)."""
+    n_all, _, n_aff = change_counts()
+    line = (f'{n_all} change{"" if n_all == 1 else "s"} so far. ' +
+            ('None of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.'))
+    js = ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
+    return f'<!--tr-keep:inline--><p class="muted qa-count">{line}</p><!--/tr-keep-->' + js
 
 def studies_published():
     """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
@@ -651,11 +675,11 @@ def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
             f'<br><small>{html.escape(summary)}</small></li>')
 
-NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
-              'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+              'it explains how we work. It is not one of our studies and reports no new finding.</p></aside>\n')
 # Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
-NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
-                  'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+                  'it shows how to use what we publish. It is not one of our studies and reports no new finding.</p></aside>\n')
 
 def note_type(meta):
     """The one-line type statement for a methods note, by series."""
@@ -667,7 +691,7 @@ def note_page(meta, body):
     'About this note' block at the end. Every methods note gets the same frame."""
     kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
-    m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
+    m = re.search(r'<p class="lede">.*?</p>\n(?:<p class="eg">.*?</p>\n)?', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
     body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
