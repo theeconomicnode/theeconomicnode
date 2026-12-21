@@ -5,7 +5,7 @@
 [[chart]]
 file = "count.svg"
 type = "d3-lines"
-title = "Small bitcoin coins are spent more than coins idle as long were in 2013–16"
+title = "Small bitcoin coins are spent more than equally old coins were"
 source = "outputs/series.json"
 rows = ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
 columns = ["{label}", "count_small.{row}.R", "count_mid.{row}.R", "count_large.{row}.R"]
@@ -15,7 +15,7 @@ notes = "Extra spends per coin each year: coins spent per year, actual minus wha
 [[chart]]
 file = "mix.svg"
 type = "d3-area"
-title = "More bitcoin is now in coins not spent for four years or more"
+title = "Coins unspent for four years or more now hold more bitcoin"
 source = "outputs/series.json"
 rows = ["2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
 columns = ["{label}", "value_mix.{row}.<1q", "value_mix.{row}.2-3q", "value_mix.{row}.1-2y", "value_mix.{row}.2-4y", "value_mix.{row}.4-8y", "value_mix.{row}.8y+"]
@@ -37,7 +37,7 @@ notes = "Bitcoin spent each year from existing coins, as a share of those coins 
 [[chart]]
 file = "spec.svg"
 type = "tables"
-title = "Older coins would account for 37% to 60% of the fall in bitcoin spent"
+title = "Coins getting older may explain 37% to 60% of falling spending"
 source = "data/results016c-q.json"
 rows = "sensitivity.specs"
 columns = ["bands", "min_size", "base", "share_accounted"]
