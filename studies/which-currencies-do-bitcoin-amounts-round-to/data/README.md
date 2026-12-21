@@ -1,4 +1,4 @@
-# Data for "Which currencies do Bitcoin amounts round to?"
+# Data for "Dollars, euros or yen: which shows up most in Bitcoin?"
 
 Aggregates only: counts per UTC day, currency (or placebo) and size bin. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 
