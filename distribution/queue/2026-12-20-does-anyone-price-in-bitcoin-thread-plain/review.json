@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "43b9c7e8a6f9cdfcbd5c0ecd502385a6085e3798f5a72119db70c2afe37b4a1e",
+ "post_sha256": "b9ccda3fd25138aa1d0017d9c4e12dca1fd02bf602faf5737db7629ff8189e25",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,53 +8,42 @@
  "source_sha256": "5a91d725f756422c16a1f691bc594ad8de2131fc0279e5d6e298f81d4bc27479",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0506,
+ "cost_usd": 0.045,
  "usage": {
-  "prompt_tokens": 33211,
-  "completion_tokens": 3479,
-  "total_tokens": 36690,
+  "prompt_tokens": 33235,
+  "completion_tokens": 2344,
+  "total_tokens": 35579,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2961,
+   "reasoning_tokens": 2049,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The post overstates both what was measured and what the pattern says about how amounts were chosen.",
+ "verdict": "The finding and its qualification are supported, but the first part uses a comparison the house rules say newcomers struggle with.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Exactly $20 or exactly $50. That happens more often than luck can explain” presents an excess of exact values. The study measured amounts near a range of round dollar figures, not an excess of exact $20 or $50 values.",
-   "fix": "Replace the first two sentences with: “$50 is a familiar round amount. In bitcoin it can look awkward. In 2025, small amounts in Bitcoin’s record were close to round dollar figures more often than expected.” Cut “We found this in the 2025 record.”"
+   "problem": "“More often than luck would give” is a prohibited shorthand for the comparison.",
+   "fix": "Replace the sentence with: “In 2025, small amounts appeared more often close to round dollar figures than a little further away.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some of them were probably picked in dollars first, not in bitcoin” claims more certainty about how amounts were chosen than the study supports. The pattern is consistent with dollar choice, but does not establish it.",
-   "fix": "Replace that sentence and “It is a hint, not proof” with: “The pattern suggests some amounts may have been chosen in dollars, but it can’t show what people intended.”"
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening gives examples but lacks the required everyday comparison or expectation and turn.",
-   "fix": "Open with: “$50 is a familiar round amount. In bitcoin it can look awkward.”"
+   "problem": "“Some small amounts in Bitcoin's record…” opens with the observation rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A round $50 in dollars becomes an awkward-looking number in bitcoin.” Then use the revised finding sentence above."
   }
  ],
- "could_not_verify": [
-  "Whether amounts worth exactly $20 or $50 occurred more often than expected in 2025.",
-  "Whether particular amounts were chosen in dollars rather than bitcoin."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

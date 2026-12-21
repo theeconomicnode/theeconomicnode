@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-faint-euro",
- "post_sha256": "3c5c477bce2888126e8412d529f314553a20db4114284531c4f66839abe0b54f",
+ "post_sha256": "780317d208e1d81e4242cfeee6f19aa70bd084c00266aa668dd4822ec39828d3",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,69 +8,52 @@
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0299,
+ "cost_usd": 0.0297,
  "usage": {
-  "prompt_tokens": 29807,
-  "completion_tokens": 5987,
-  "total_tokens": 35794,
+  "prompt_tokens": 29873,
+  "completion_tokens": 5918,
+  "total_tokens": 35791,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4794,
+   "reasoning_tokens": 5101,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for correction. The post claims results for exact amounts and leaves the study period unclear.",
+ "verdict": "Hold for revision. The comparison figure is presented without its measured population, and the opening uses a prohibited phrase.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Exactly $50” and “exactly €50” turn a finding across amounts close to several round figures into claims about those two exact amounts. The study does not report either result.",
-   "fix": "Replace the first two sentences with: “From 2023 to 2026, Bitcoin amounts were close to round dollar figures more often than expected; the euro pattern was much fainter.”"
+   "problem": "“About a thirteenth as strong” applies to amounts under $10,000, but the post presents it as a comparison across Bitcoin's recorded amounts generally.",
+   "fix": "Replace “much fainter: about a thirteenth as strong” with “much fainter”."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Turn up” and “barely do” present the comparison as a general rule. The faint euro pattern was found for 2023 to 2026, not for all time.",
-   "fix": "Add “From 2023 to 2026” and use the past tense for the finding."
+   "problem": "“More often than luck would give” is a prohibited comparison that is difficult for newcomers to interpret.",
+   "fix": "Replace the first sentence with: “From 2023 to 2026, amounts close to round dollar figures like $50 showed up unusually often in Bitcoin's record.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“People all over the world count in dollars” asserts what people count in. The study says people everywhere use dollar-denominated apps, but the record cannot show what people think in.",
-   "fix": "Replace it with: “People everywhere use apps that show dollars, and the record doesn't show where anyone lives.”"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“About a thirteenth of the dollar's pattern” omits the period for that comparison, making the figure appear to apply generally.",
-   "fix": "Add “from 2023 to 2026” to the comparison."
-  },
-  {
-   "id": "F5",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin amounts worth exactly $50” opens with the finding rather than an everyday picture or an expectation and its turn.",
-   "fix": "Open with: “A friend sends you ‘$100 of bitcoin’.” Then use the corrected finding."
+   "problem": "“From 2023 to 2026, amounts in Bitcoin's record” leads with the finding rather than an everyday picture or expectation and its turn.",
+   "fix": "Use: “A bitcoin amount can look messy but be close to a round dollar figure. From 2023 to 2026, round dollar figures appeared unusually often in Bitcoin's record; round euro figures left a much fainter pattern. The record doesn't show where anyone lives.”"
   }
  ],
  "could_not_verify": [
-  "Separate results for amounts worth exactly $50 or exactly €50.",
-  "The claim that people all over the world count in dollars."
+  "The euro-to-dollar pattern ratio across all recorded Bitcoin amounts in 2023–26, rather than amounts under $10,000."
  ],
  "responses": {}
 }

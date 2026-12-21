@@ -2,17 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.03 (one call shared by 2 posts on the same source).
 
-Hold for correction. The post claims results for exact amounts and leaves the study period unclear.
+Hold for revision. The comparison figure is presented without its measured population, and the opening uses a prohibited phrase.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr and X, part 1): “Exactly $50” and “exactly €50” turn a finding across amounts close to several round figures into claims about those two exact amounts. The study does not report either result.  
-  Fix: Replace the first two sentences with: “From 2023 to 2026, Bitcoin amounts were close to round dollar figures more often than expected; the euro pattern was much fainter.”
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 1): “Turn up” and “barely do” present the comparison as a general rule. The faint euro pattern was found for 2023 to 2026, not for all time.  
-  Fix: Add “From 2023 to 2026” and use the past tense for the finding.
-- **F3** (critical, rule 3, Bluesky, Nostr and X, part 1): “People all over the world count in dollars” asserts what people count in. The study says people everywhere use dollar-denominated apps, but the record cannot show what people think in.  
-  Fix: Replace it with: “People everywhere use apps that show dollars, and the record doesn't show where anyone lives.”
-- **F4** (critical, rule 2, Bluesky and Nostr, part 1 image alt): “About a thirteenth of the dollar's pattern” omits the period for that comparison, making the figure appear to apply generally.  
-  Fix: Add “from 2023 to 2026” to the comparison.
-- **F5** (minor, rule 0, Bluesky, Nostr and X, part 1): “Bitcoin amounts worth exactly $50” opens with the finding rather than an everyday picture or an expectation and its turn.  
-  Fix: Open with: “A friend sends you ‘$100 of bitcoin’.” Then use the corrected finding.
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “About a thirteenth as strong” applies to amounts under $10,000, but the post presents it as a comparison across Bitcoin's recorded amounts generally.  
+  Fix: Replace “much fainter: about a thirteenth as strong” with “much fainter”.
+- **F2** (major, rule 8, Bluesky, Nostr and X, part 1): “More often than luck would give” is a prohibited comparison that is difficult for newcomers to interpret.  
+  Fix: Replace the first sentence with: “From 2023 to 2026, amounts close to round dollar figures like $50 showed up unusually often in Bitcoin's record.”
+- **F3** (minor, rule 0, Bluesky, Nostr and X, part 1): “From 2023 to 2026, amounts in Bitcoin's record” leads with the finding rather than an everyday picture or expectation and its turn.  
+  Fix: Use: “A bitcoin amount can look messy but be close to a round dollar figure. From 2023 to 2026, round dollar figures appeared unusually often in Bitcoin's record; round euro figures left a much fainter pattern. The record doesn't show where anyone lives.”

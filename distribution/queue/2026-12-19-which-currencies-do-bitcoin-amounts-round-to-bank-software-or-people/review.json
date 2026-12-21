@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "b7fcca30422542e2ba8251cb1539a1d1c7dbb56174297c6fdf04d37ca886f8c6",
+ "post_sha256": "51817bbd6b5aaac8b67497392180b08ac1a7bda7e034a1ee5b60c8f601a80bc4",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,61 +8,42 @@
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0299,
+ "cost_usd": 0.0297,
  "usage": {
-  "prompt_tokens": 29807,
-  "completion_tokens": 5987,
-  "total_tokens": 35794,
+  "prompt_tokens": 29873,
+  "completion_tokens": 5918,
+  "total_tokens": 35791,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4794,
+   "reasoning_tokens": 5101,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for correction. The post presents a pooled, near-round finding as if it established a result for exactly $50 and for all time.",
+ "verdict": "The finding and its limitation are supported, but the opening needs a plainer comparison.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Round in dollars, like exactly $50, more often than luck explains” suggests the study established the finding for exact amounts such as $50. It counted amounts close to several round figures together.",
-   "fix": "Replace the first sentence with: “From 2020 to 2026, Bitcoin amounts were close to round dollar figures more often than expected.”"
+   "problem": "“More often than luck would give” is a prohibited comparison that is difficult for newcomers to interpret.",
+   "fix": "Replace the first sentence with: “From 2020 to 2026, amounts close to round dollar figures showed up unusually often in Bitcoin's record.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Are round in dollars ... more often” states a general rule without the period studied.",
-   "fix": "Add “From 2020 to 2026” and use the past tense for the finding."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“An app or a payment service may have chosen the dollar figure” suggests the software chose the numerical amount. The source raises the possibility that software chose the currency in which the amount was set.",
-   "fix": "Replace “chosen the dollar figure” with “set the amount in dollars”."
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some amounts recorded on Bitcoin's network” opens with the finding rather than an everyday picture or an expectation and its turn.",
-   "fix": "Open with: “A friend sends you ‘$100 of bitcoin’.” Then use the corrected finding."
+   "problem": "“From 2020 to 2026, amounts in Bitcoin's record” leads with the finding rather than an everyday picture or expectation and its turn.",
+   "fix": "Use: “A bitcoin amount can look messy but be close to a round dollar figure. From 2020 to 2026, round dollar figures showed up unusually often in Bitcoin's record. The record can't show whether a person or software set an amount in dollars.”"
   }
  ],
- "could_not_verify": [
-  "A separate result for amounts worth exactly $50.",
-  "Whether an app or payment service chose a particular numerical dollar figure."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
