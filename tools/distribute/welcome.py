@@ -29,7 +29,8 @@ welcome email is made by itself.
 Checks: the main link goes to Start here (/reading-paths/); no link to the research explorer until it launches; the
 playbook's wording rules (postqueue.FORBIDDEN, no addresses or ids; a phrase inside a plain denial such as "we won't
 send price predictions" passes); never "founder" or a personal name; no chain wording
-between studies (the reading-path rule).
+between studies (the reading-path rule); the weekly digest's plain-language test (no technical or process wording,
+no sentence over 35 words).
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, sys
 
@@ -39,16 +40,28 @@ sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
 import reading_paths as rp  # noqa: E402
 import explorer as EXPLORER  # noqa: E402
-from digest import check_text  # noqa: E402
+from digest import check_text, plain_errors  # noqa: E402
 
 EMAIL = os.path.join(q.ROOT, 'distribution', 'welcome-email.md')
 START = f'{q.SITE}/reading-paths/'
+SAMPLE_SLUG = 'does-anyone-price-in-bitcoin'    # the published study whose own fields fill {{SAMPLE}}
 EXPLORE_LINE = f'[Explore our findings visually]({q.SITE}/research/explore/)'
 
 
 def explorer_live(root=None):
     reg = json.load(open(os.path.join(root or q.ROOT, 'studies.json'), encoding='utf-8'))
     return EXPLORER.live(sum(1 for x in reg['studies'] if x.get('published')))
+
+
+def sample(root=None):
+    """The shortest Monday email, quoted from a published study's own fields (never written here): its question, its
+    one-sentence finding and what it doesn't show. A quote block, so the welcome email shows what a reader will get."""
+    sj = json.load(open(os.path.join(root or q.ROOT, 'studies', SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
+    miss = [k for k in ('reader_question', 'finding_sentence', 'does_not_show') if not (sj.get(k) or '').strip()]
+    if miss:
+        raise ValueError(f'the welcome email sample study {SAMPLE_SLUG} has no {", ".join(miss)}: pick another SAMPLE_SLUG')
+    parts = [sj['reader_question'], sj['finding_sentence'], "What it doesn't show: " + sj['does_not_show']]
+    return '\n\n'.join('> ' + x.strip() for x in parts)
 
 
 def load(path=EMAIL):
@@ -58,6 +71,8 @@ def load(path=EMAIL):
     if not first.startswith('Subject: '):
         raise ValueError('distribution/welcome-email.md must start with "Subject: "')
     body = body.strip() + '\n'
+    if '{{SAMPLE}}' in body:
+        body = body.replace('{{SAMPLE}}', sample())
     if explorer_live():
         button = f'[**Explore the reading paths**]({START})'
         body = body.replace(button, f'{button}\n\n{EXPLORE_LINE}', 1)
@@ -79,6 +94,8 @@ def check(subject=None, body=None):
     if re.search(r'\bfounder\b', subject + body, re.I):
         E.append('public copy never says "founder" (use "a human editor" if needed)')
     E += [f'chain wording "{m.group(0)}" (reading-path rule)' for m in rp.CHAIN.finditer(body)]
+    # The same plain-language test as the weekly digest (founder, December 20, 2026): the welcome is a newcomer's first email.
+    E += [f'not plain: {e}' for e in plain_errors(re.sub(r'\]\([^)]+\)', ']', body))]
     return E
 
 
@@ -91,7 +108,8 @@ def _inline(t):
 
 def preview(out):
     subject, body = load()
-    paras = ''.join(f'<p>{_inline(" ".join(b.splitlines()))}</p>' for b in body.strip().split('\n\n'))
+    paras = ''.join((f'<blockquote>{_inline(" ".join(b.splitlines())[2:])}</blockquote>' if b.startswith('> ') else f'<p>{_inline(" ".join(b.splitlines()))}</p>')
+                    for b in body.strip().split('\n\n'))
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome email preview</title>
 <style>
@@ -102,6 +120,7 @@ header{{max-width:600px;margin:0 auto;padding:26px 18px 4px;font:15px/1.5 Inter,
 header b{{color:var(--ink);font-size:20px;display:block;margin-bottom:4px}}
 .mail{{max-width:600px;margin:18px auto 40px;background:var(--card);border-top:4px solid var(--acc);padding:22px 28px;border-radius:4px}}
 .meta{{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin:0}} h1{{font-size:24px;margin:6px 0 18px}}
+blockquote{{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid var(--acc);color:var(--mute)}}
 a{{color:var(--acc)}} a.btn{{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font:600 16px Inter,system-ui,sans-serif}}
 @media (max-width:520px){{.mail{{padding:18px 16px;margin:12px 8px 30px}} body{{font-size:16px}}}}
 </style></head><body><header><b>Welcome email for new subscribers</b>
