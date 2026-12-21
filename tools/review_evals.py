@@ -14,6 +14,14 @@ Arms: "baseline" = this checkout's routing (tools/review_models.json) and prompt
 --models entry (or, without --models, the candidate checkout's own routing), each with the candidate checkout's prompts.
 All arms go in one Batch API job (half price) on the same cases, so they share conditions.
 
+Cost savers (founder, Dec 20, 2026: evals were $13.7 of the $105.7 billed Dec 10-20, about half of it repeat baselines):
+  --job auto        tests only the jobs whose prompt files or routing differ between this checkout (main) and the
+                    candidate checkout; a posts-brief edit no longer also runs the translation eval
+  baseline reuse    when --out holds earlier results for the same job, model, effort, prompt hash and eval set, the
+                    baseline arm is not sent again: its scores are the mean of those earlier baseline runs (the reference
+                    is then steadier than one run, since one sol baseline scored recall 0.70 to 0.80 on the same cases).
+                    Pass --fresh-baseline to send it anyway (e.g. after the eval set or the scoring changes).
+
 Scores (fixed Dec 17, 2026, before any run):
   posts         recall = share of "block" cases (posts that were really rewritten or held after a critical finding) that
                 the arm blocks (any critical finding); false blocks = share of "pass" cases it blocks
@@ -112,15 +120,81 @@ def est_tokens(s):
     return int(len(s.encode()) / 3.2)
 
 
+def changed_jobs(cand_root):
+    """Jobs whose prompt files or routing (model, effort) differ between this checkout and cand_root."""
+    out = []
+    try:
+        cr = json.load(open(os.path.join(cand_root, 'tools', 'review_models.json'), encoding='utf-8'))['jobs']
+    except (OSError, ValueError, KeyError):
+        return ['posts', 'translations']
+    for job in ('posts', 'translations'):
+        base = RM.route(job)
+        c = cr.get(job) or {}
+        if (prompt_sha(job, ROOT) != prompt_sha(job, cand_root) or c.get('model') != base['model']
+                or (c.get('effort') or 'high') != (base.get('effort') or 'high')):
+            out.append(job)
+    return out
+
+
+def set_sha(setdir):
+    """Hash of the eval set's case files, so an edited set under the same folder name never reuses old baseline scores."""
+    import hashlib
+    h = hashlib.sha256()
+    for rel in ('posts/cases.jsonl', 'translations/cases.jsonl'):
+        p = os.path.join(setdir, rel)
+        h.update(rel.encode() + b'\0' + (open(p, 'rb').read() if os.path.isfile(p) else b'') + b'\0')
+    return h.hexdigest()
+
+
+def cached_baseline(out_dir, job, arm, set_name, set_hash=None):
+    """Mean score of earlier baseline runs with the same job, model, effort, prompt hash and eval set, or None."""
+    import glob
+    if not out_dir or not os.path.isdir(out_dir):
+        return None
+    runs = []
+    for f in sorted(glob.glob(os.path.join(out_dir, '2*.json'))):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        m = d.get('meta') or {}
+        if m.get('set') != set_name or (set_hash and m.get('set_sha256') and m['set_sha256'] != set_hash):
+            continue   # runs before Dec 20, 2026 carry no set hash and count by folder name
+        for r in d.get('arms') or []:
+            if (r.get('arm') == 'baseline' and r.get('job') == job and r.get('model') == arm['model']
+                    and r.get('effort') == arm['effort'] and r.get('prompt_sha256') == arm['prompt_sha256']
+                    and 'recall' in r and not r.get('cached_baseline') and not r.get('unusable')):   # only clean runs stand in
+                runs.append(r)
+    if not runs:
+        return None
+    n = len(runs)
+    return {'recall': sum(r['recall'] for r in runs) / n, 'false_rate': sum(r['false_rate'] for r in runs) / n,
+            'unusable': round(sum(r.get('unusable', 0) for r in runs) / n), 'runs': n}
+
+
 def plan(args):
     roots = {'baseline': ROOT}
     arms = []
-    jobs = ['posts', 'translations'] if args.job == 'both' else [args.job]
+    cand_root = os.path.abspath(args.candidate_root or ROOT)
+    if args.job == 'auto' and (args.models or args.effort or cand_root == os.path.abspath(ROOT)):
+        jobs = ['posts', 'translations']   # a model or effort test, or a reference run of main: nothing to diff, test both
+        print('Reference or model/effort run: both jobs.')
+    elif args.job == 'auto':
+        jobs = changed_jobs(cand_root)
+        print('Jobs changed since main: ' + (', '.join(jobs) or 'none'))
+    else:
+        jobs = ['posts', 'translations'] if args.job == 'both' else [args.job]
+    set_name = os.path.basename(os.path.normpath(args.set))
     for job in jobs:
         base = RM.route(job)
-        arms.append({'job': job, 'arm': 'baseline', 'model': base['model'], 'effort': base.get('effort') or 'high', 'root': ROOT,
-                     'prompt_sha256': prompt_sha(job, ROOT)})
-        cand_root = os.path.abspath(args.candidate_root or ROOT)
+        arm = {'job': job, 'arm': 'baseline', 'model': base['model'], 'effort': base.get('effort') or 'high', 'root': ROOT,
+               'prompt_sha256': prompt_sha(job, ROOT)}
+        cb = None if getattr(args, 'fresh_baseline', False) else cached_baseline(args.out, job, arm, set_name, set_sha(args.set))
+        if cb:
+            arm['cached'] = cb
+            print(f'  {job} baseline: reusing the mean of {cb["runs"]} earlier run(s) (recall {cb["recall"]:.2f}, '
+                  f'false {cb["false_rate"]:.3f}); not sent again')
+        arms.append(arm)
         roots['candidate'] = cand_root
         cr = json.load(open(os.path.join(cand_root, 'tools', 'review_models.json'), encoding='utf-8'))['jobs'][job]
         models = [m for m in (args.models or '').split(',') if m] or [cr['model']]
@@ -134,6 +208,8 @@ def plan(args):
 def build(args, arms):
     lines, items, est = {}, [], 0.0   # lines per model: the Batch API takes one model per batch
     for a in arms:
+        if a.get('cached'):
+            continue   # the baseline stands in from earlier runs
         system = system_prompt(a['job'], a['root'])
         _, reqs = requests_for(a['job'], args.set)
         pin, pout = RM.price(a['model'])
@@ -202,6 +278,11 @@ def score(arms, items, results, setdir):
     per = {a['arm'] + '|' + a['job']: {'job': a['job'], 'arm': a['arm'], 'model': a['model'], 'effort': a['effort'],
                                       'prompt_sha256': a['prompt_sha256'], 'cases': {}, 'unusable': 0, 'cost_usd': 0.0}
            for a in arms}
+    for a in arms:
+        if a.get('cached'):
+            c = a['cached']
+            per[a['arm'] + '|' + a['job']].update({'recall': c['recall'], 'false_rate': c['false_rate'], 'unusable': c['unusable'],
+                                                   'cached_baseline': c['runs']})
     for it in items:
         r = per[it['arm'] + '|' + it['job']]
         res = results.get(it['id'])
@@ -240,6 +321,8 @@ def score(arms, items, results, setdir):
             r['cases'][cid] = {'recall': len(hit) / len(c['gold_segments']), 'gold': len(c['gold_segments']), 'caught': len(hit),
                                'false_alarms': len(fa), 'clean': len(c['clean_segments']), 'flagged': len(fl)}
     for r in per.values():
+        if r.get('cached_baseline'):
+            continue
         cs = r['cases'].values()
         if r['job'] == 'posts':
             blk = [c for c in cs if c['label'] == 'block']
@@ -279,7 +362,8 @@ def report(per, meta):
          '| Job | Arm | Model | Effort | Recall | False rate | Unusable | Cost (batch) | Verdict |', '|---|---|---|---|---|---|---|---|---|']
     for r in sorted(per.values(), key=lambda r: (r['job'], r['arm'] != 'baseline', r['arm'])):
         L.append(f'| {r["job"]} | {r["arm"].split(":")[0]} | {r["model"]} | {r["effort"]} | {r["recall"]:.2f} | {r["false_rate"]:.3f} | '
-                 f'{r["unusable"]} | ${r["cost_usd"]:.3f} | {r.get("verdict", "reference")} |')
+                 f'{r["unusable"]} | ${r["cost_usd"]:.3f} | {r.get("verdict", "reference")}'
+                 + (f' (mean of {r["cached_baseline"]} earlier run(s), not re-sent)' if r.get('cached_baseline') else '') + ' |')
     for r in per.values():
         if r.get('errors'):
             L.append(f'\n{r["job"]} {r["model"]}: request errors, e.g. ' + ' | '.join(r['errors']))
@@ -324,7 +408,7 @@ def stamp(per, cand_root, result_rel, date):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--set', required=True, help='evals/reviewers/<version> in a research checkout')
-    ap.add_argument('--job', choices=['posts', 'translations', 'both'], required=True)
+    ap.add_argument('--job', choices=['posts', 'translations', 'both', 'auto'], required=True)
     ap.add_argument('--candidate-root', help='checkout whose prompts (and routing, without --models) are tested; default this one')
     ap.add_argument('--ref', default='main', help='name of the candidate branch, for the record')
     ap.add_argument('--models', help='comma-separated candidate models (each its own arm)')
@@ -335,6 +419,7 @@ def main(argv):
     ap.add_argument('--max-usd', type=float, default=8.0)
     ap.add_argument('--wait-min', type=float, default=320)
     ap.add_argument('--resume', help='a pending-*.json written by an earlier run that timed out')
+    ap.add_argument('--fresh-baseline', action='store_true', help='send the baseline arm even when earlier runs can stand in')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
     key = os.environ.get('OPENAI_API_KEY', '').strip()
@@ -344,7 +429,13 @@ def main(argv):
         a.job, a.ref = st['job'], st['ref']
     else:
         arms = plan(a)
+        if not arms:
+            print('Nothing to test: no prompt or routing change on the candidate. Nothing sent.')
+            return 0
         lines, items, est = build(a, arms)
+        if not lines:
+            print('Nothing to send.')
+            return 0
         print(f'{len(arms)} arm(s), {sum(map(len, lines.values()))} request(s) in {len(lines)} batch(es), estimated ${est:.2f} at batch prices')
         for x in arms:
             print(f'  {x["job"]} {x["arm"]}: prompt {x["prompt_sha256"][:12]}')
@@ -383,7 +474,7 @@ def main(argv):
         print(f'Collected batch {bid}: {n} result(s).')   # read by the monthly API cost check
     batch = ','.join(batches)
     per = score(arms, items, results, a.set)
-    meta = {'date': date, 'job': a.job, 'set': os.path.basename(os.path.normpath(a.set)), 'batch': batch, 'ref': a.ref}
+    meta = {'date': date, 'job': a.job, 'set': os.path.basename(os.path.normpath(a.set)), 'set_sha256': set_sha(a.set), 'batch': batch, 'ref': a.ref}
     md = report(per, meta)
     print(md)
     for r in per.values():

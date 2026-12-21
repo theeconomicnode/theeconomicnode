@@ -1,0 +1,19 @@
+Role-play test of ONE web page. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+The file is the page as a phone shows it, top to bottom. Text in [square brackets] is a link or button the reader could tap. Lines starting with # are headings. "▸" marks a closed fold-out.
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They are on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. "Patience" is the starting budget: it shrinks when a passage is hard, dense with figures or jargon, or gives them nothing they care about, and it stretches when the text keeps rewarding them. Real phone readers mostly do not finish pages; many leave within seconds.
+
+How each reader arrived: {ARRIVE}
+
+Each reader scrolls from the top and stops at the first point where they either tap something or leave. Anything below that point is unread.
+
+Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "last_read":"<verbatim copy of the last line or sentence this reader read, max 120 characters, copied exactly>", "action":"tapped"|"left", "tapped":"<exact text of the link or button they tapped, or empty>", "reason":"found_what_i_wanted"|"curious"|"too_hard"|"bored"|"not_for_me"|"no_trust"|"confused_where_to_go"|"out_of_time", "reason_detail":"<12 words max>", "sayback":"<in their words: what is this site or page, and what would they get from it>", "sayback_correct": true|false, "for_me": true|false (do they feel it is written for someone like them), "looking_for":"<what they hoped to find here, 8 words max>", "found_it": true|false, "trip":"<the one exact phrase from the page that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}
