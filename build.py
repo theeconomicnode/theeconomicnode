@@ -1354,9 +1354,9 @@ def measure_users(mid):
 def measures_body():
     """/methods/measures/: one public list of the measures our studies use, with stable ids and versioned definitions."""
     e = html.escape
-    out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
-           'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
-           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
+    out = ['<h1>Measures</h1><p class="lede">What exactly does a number in one of our studies count? This page gives the exact definition of each measure, '
+           'for people who want to check or reuse a number. For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
+           '<p>Each measure has a stable name and definition. When a definition '
            'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
