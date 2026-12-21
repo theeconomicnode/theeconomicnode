@@ -1,49 +1,75 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "b43c32575c3e278fd3d082b9404294d9dc901781020e3baba2dcc6f62eb2d8a5",
+ "post_sha256": "dc42ade0ae7b9b8ef2d3dc5729dde8afc7490873c971dd5fac61869719ebda38",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0093,
+ "reviewed_with": 2,
+ "cost_usd": 0.0137,
  "usage": {
-  "prompt_tokens": 26920,
-  "completion_tokens": 5779,
-  "total_tokens": 32699,
+  "prompt_tokens": 26156,
+  "completion_tokens": 5695,
+  "total_tokens": 31851,
   "prompt_tokens_details": {
-   "cached_tokens": 8285,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3948,
+   "reasoning_tokens": 4580,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise for standalone clarity. The figures are supported, but both thread parts need more context.",
+ "verdict": "Hold for revision. The first parts need the limit on what the record shows; the X version also leaves out a material alternative result.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“per 100 expected” gives a number whose comparison is not explained for a cold reader.",
-   "fix": "Add: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "The opening connects the waiting rule to a “bump of coins” but gives no limit on whether the record shows anyone waited. The caveat appears only in part 2.",
+   "fix": "Replace part 1 with: “An old rule of thumb: wait an hour before trusting a Bitcoin transaction. In 2015–18, coins about an hour old were spent unusually often. By 2022–25, the bump had shrunk to a seventh, or close to nothing another way. Bitcoin's record cannot show that anyone waited an hour.”"
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "x, part 1",
+   "problem": "“The bump had shrunk to about a seventh” presents the amount remaining as settled. A second way of working it out leaves close to nothing.",
+   "fix": "Replace the last sentence with: “By 2022–25 the bump was about a seventh, or close to nothing another way.”"
+  },
+  {
+   "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Extra spending at about an hour old fell by 2022–25” does not give the earlier comparison period or say explicitly what was spent. The part must stand alone.",
-   "fix": "Say: “On Bitcoin in 2015–18, about 26 more hour-old coins were spent per 100 expected; by 2022–25, about 4, or close to none on a second way of working it out.” Explain “expected” in the part as well."
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Once” does not tell a cold reader which earlier years are compared with 2022–25.",
+   "fix": "Replace “once” with “in 2015–18”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and nostr, part 2",
+   "problem": "“Bitcoin's record shows coins, not people” gives a limit but not the finding it limits. This is not a pointer-only part.",
+   "fix": "After moving the limit into part 1, replace part 2 with “The study, with its data and limits:” and keep the study link."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "x, part 2",
+   "problem": "“Bitcoin's record shows coins, not people” gives a limit but not the finding it limits.",
+   "fix": "After moving the limit into part 1, cut part 2."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The discovery cards themselves were not supplied, so their visible text and source cannot be checked against the alt text."
+ ],
  "responses": {}
 }

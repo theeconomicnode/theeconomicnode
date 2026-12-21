@@ -1,12 +1,16 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.01 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.01 (one call shared by 2 posts on the same source).
 
-The description reports the finding and its main limitation accurately. The title and opening could better explain the six-block convention.
+Hold for revision. The description misdefines six confirmations, and the title uses unexplained Bitcoin terminology.
 
 ## Findings
 
-- **F1** (major, rule 8, video title): “six blocks” does not tell a cold reader why that number matters.  
-  Fix: Write: “Does Bitcoin require the old rule of thumb: wait about an hour?”
-- **F2** (major, rule 8, youtube part 1): The opening asks whether transactions “still need 6 confirmations” but does not directly say that six was a rule of thumb, not a Bitcoin rule.  
-  Fix: Add: “It is an old rule of thumb, and no rule of Bitcoin ever required it.”
+- **F1** (critical, rule 1, youtube, part 1): “Six new blocks after the one that records a transaction” is incorrect: the recording block itself counts as the first confirmation.  
+  Fix: Cut the first paragraph. The next paragraph states the rule of thumb in plain words.
+- **F2** (critical, rule 8, youtube, part 1): “6 confirmations (six new blocks after the one that records a transaction)” explains one unfamiliar term using another: “blocks” is not explained.  
+  Fix: Cut the first paragraph.
+- **F3** (critical, rule 8, video title): “Six blocks” assumes knowledge of Bitcoin blocks without explaining them.  
+  Fix: Replace the title with: “Must you wait an hour before trusting a Bitcoin transaction?”
+- **F4** (major, rule 8, youtube, part 1): “Once” does not identify the earlier years against which the 2022–25 result is compared.  
+  Fix: Replace “once” with “in 2015–18”.
