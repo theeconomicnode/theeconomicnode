@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-video",
+ "post_sha256": "3b44bb22d3b3e0c129881daadfefa86bfab9dfcf6ea8fccaae1f00e9cc4b1dad",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e170f1161cbcbfe5cc9aa26c636407b942696c238cd74f407b2cbabb126cbd9",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0063,
+ "usage": {
+  "prompt_tokens": 25573,
+  "completion_tokens": 7545,
+  "total_tokens": 33118,
+  "prompt_tokens_details": {
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3799,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the finding needs the measured ages and plain definitions, and the separate Bluesky parts need to stand alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and video finding",
+   "problem": "“coins” is not explained as separately spendable pieces of bitcoin, and the text does not explain how age in blocks is counted.",
+   "fix": "Explain that coins are separately spendable pieces of bitcoin and that their age is the number of blocks between creation and spending."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and video finding",
+   "problem": "“coins at six blocks old” presents the ratio as a result for age six alone, although the measure combines ages six and seven.",
+   "fix": "Write “coins at six or seven blocks old.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“six confirmations” and “frozen protocol” are unexplained technical terms.",
+   "fix": "Explain confirmations as the transaction’s block plus later blocks, and replace “frozen protocol” with “protocol fixed in advance.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and video finding",
+   "problem": "“our main measure” is a private label and does not explain the comparison behind the finding.",
+   "fix": "Explain that spending at ages six and seven was compared with what nearby ages predict, allowing for spending at other ages."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and X part 1",
+   "problem": "“Extra spending of coins” does not name Bitcoin, so the finding depends on context outside the text.",
+   "fix": "Name Bitcoin in the finding."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 2",
+   "problem": "“The full study” does not identify its subject or offer the finding when this part appears alone.",
+   "fix": "Name Bitcoin and summarize the decline in extra spending before the study link."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "The size of the remaining pattern depends on the comparison: on the second way of predicting it was about 0.01 of its earlier size.",
+   "fix": "Add: “On a second way of predicting, it was close to nothing (0.01).”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“six blocks” does not explain why that number matters to a cold reader.",
+   "fix": "Use a title such as “Bitcoin’s extra spending near a common six-block wait shrank.”"
+  }
+ ],
+ "could_not_verify": [
+  "The actual video charts, source lines, labels and captions cannot be checked from the video alt alone."
+ ],
+ "responses": {}
+}

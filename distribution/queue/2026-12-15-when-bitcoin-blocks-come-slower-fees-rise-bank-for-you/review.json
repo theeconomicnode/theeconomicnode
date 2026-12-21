@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you",
+ "post_sha256": "ebe7876708cfb0be7ca5b0d83083fc8f43fc8baa4b86cb877e8404846f10b263",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "3ed819be7c48b951dd73a912a03ce1ee9e859bdd5176cce814fedadcf0cba724",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0185,
+ "usage": {
+  "prompt_tokens": 25228,
+  "completion_tokens": 2363,
+  "total_tokens": 27591,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1664,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked. The post applies a block-level finding to individual fee payers, and the claim table uses an obsolete quotation and omits a condition on the 79% figure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most” applies the finding to individual fee payers and to the minimum rate. The study measured fee rates within blocks, including the cheapest-tenth point, not what particular people paid or the minimum rate.",
+   "fix": "Replace with: “From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin fee rate” is used without explaining how a fee rate differs from a total fee.",
+   "fix": "Add: “A fee rate is the fee offered for each unit of room. It is not what anyone paid in total.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“That’s a past pattern, not a forecast” is useful, but the post does not tell readers that the final test used years already explored.",
+   "fix": "Consider adding: “We explored these same years before setting the final test.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Claim table",
+   "problem": "The table attributes “expect to pay more, especially if you usually pay the minimum” to the current “What this means for you” section. The changelog says that wording was replaced because it overstated a historical association.",
+   "fix": "Replace the claim and quotation with: “In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee.”"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Claim table",
+   "problem": "“cheap end about 79% higher” omits that the estimate is for 10% fewer blocks a day; it can be read as applying to any slowdown.",
+   "fix": "Use: “From 2016 to 2024, when blocks came 10% slower, fee rates for the cheapest tenth of each block’s room were about 79% higher.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
