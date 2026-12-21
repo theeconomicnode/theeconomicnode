@@ -1,14 +1,12 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.01 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.03 (one call shared by 2 posts on the same source).
 
-The comparison is supported, but its evidence status and limits need clearer treatment.
+Revise before publication: the finding uses a study-specific label without saying what was measured.
 
 ## Findings
 
-- **F1** (major, rule 3, bluesky, nostr and x part 1): “showed a smaller jump” presents the directional difference without saying it was observed rather than tested.  
-  Fix: Add: “That they showed less is something we saw, not something we tested.”
-- **F2** (major, rule 8, bluesky, nostr and x part 1): “mid-size ones (0.001–0.1)” leaves the unit of the range implicit.  
-  Fix: Write “mid-size coins (0.001 to 0.1 bitcoin).”
-- **F3** (major, rule 10, bluesky and nostr part 1): The comparison is confined to the one-hour bump; unlike the X version, these versions do not mention that it says nothing about longer waits.  
-  Fix: Add: “This comparison is only about the one-hour bump: it says nothing about longer waits.”
+- **F1** (major, rule 8, bluesky, nostr and x part 1): “a smaller one-hour bump” does not tell a newcomer that the comparison concerns spending at about an hour old versus nearby ages.  
+  Fix: Replace the finding sentence with: “On Bitcoin in 2015–18, coins of 1 bitcoin or more had less extra spending at about an hour old than mid-size coins, compared with nearby ages.”
+- **F2** (major, rule 8, bluesky and nostr part 1 image alt): The card’s “smaller one-hour bump” does not say what was measured.  
+  Fix: On the card and in its alt text, say: “On Bitcoin in 2015–18, the biggest coins showed less extra spending at about an hour old than mid-size coins, compared with nearby ages.”
