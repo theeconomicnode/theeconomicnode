@@ -2,16 +2,16 @@
  "id": "20",
  "slug": "when-bitcoin-blocks-come-slower-fees-rise",
  "kind": "study",
- "title": "When bitcoin blocks came slower, fees were higher",
- "version": "1",
+ "title": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+ "version": "1.1",
  "date": "2026-12-15",
  "reader_question": "When blocks come slower than usual, do bitcoin fees rise, and is that just competition for space?",
  "question": "Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?",
- "short_answer": "Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled.",
- "finding_sentence": "From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.",
- "does_not_show": "It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
- "why_it_matters": "Block space behaves like a scarce good with a price that responds sharply to supply.",
- "for_you": "In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions. That is a pattern, not a forecast of what your next transaction will cost. The wider question is an old one: when the supply of something scarce tightens, how much higher is its price? From 2016 to 2024, fee rates were much higher when block space was scarcer. Bitcoin's block space is unusual: the size of each block is capped by rule, and the rules pull the pace of blocks back to a fixed target, so higher prices bring no lasting extra space. This shows one tight market, not a rule for other markets.",
+ "short_answer": "From 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the median fee rate was about 36% higher, most at the cheap end. Whether fullness or pool concentration changes that response was not settled.",
+ "finding_sentence": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.",
+ "does_not_show": "It cannot show that groups of miners never hold space back; one group doing so might not show up in these totals.",
+ "why_it_matters": "From 2016 to 2024, space in Bitcoin's blocks behaved like a scarce good: in periods when less of it arrived, fee rates were clearly higher.",
+ "for_you": "In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.",
  "discovery": {
   "number": "+36%",
   "sentence": "From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
@@ -165,36 +165,36 @@
  ],
  "charts": [
   {
-   "file": "supply.svg",
-   "figure": "chart-supply",
-   "caption": "Block supply drifts from period to period",
-   "alt": "Bitcoin block supply and fee rates: line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."
+   "file": "ends.svg",
+   "figure": "chart-ends",
+   "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher",
+   "alt": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%)."
   },
   {
    "file": "scatter.svg",
    "figure": "chart-scatter",
-   "caption": "Slower blocks, higher fees",
-   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the median fee rate up; points slope up to the right: when blocks came slower the median fee rate rose."
+   "caption": "When bitcoin blocks came slower, fees were higher",
+   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive two-week periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the typical (median) fee rate up; the points slope up to the right: with fewer blocks a day the typical fee rate was higher."
   },
   {
-   "file": "ends.svg",
-   "figure": "chart-ends",
-   "caption": "The cheap end of the fee market rose most",
-   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals of how much higher the fee rate was when blocks came 10% slower: cheapest tenth +79% (46% to 104%), median +36% (21% to 46%), dearest tenth +16% (8% to 24%)."
+   "file": "supply.svg",
+   "figure": "chart-supply",
+   "caption": "Bitcoin's pace of blocks drifted from one two-week period to the next",
+   "alt": "Bitcoin block supply and fee rates: line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."
   },
   {
    "file": "open.svg",
    "figure": "chart-open",
-   "caption": "Fullness and concentration: neither question is settled",
+   "caption": "Fuller blocks, mining concentration: effect on bitcoin fees not settled",
    "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
    "page_only": true
   }
  ],
  "key_chart": {
-  "file": "scatter.svg",
-  "figure": "chart-scatter",
-  "caption": "Faster blocks, cheaper fees",
-  "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the median fee rate up; points slope up to the right: when blocks came slower the median fee rate rose."
+  "file": "ends.svg",
+  "figure": "chart-ends",
+  "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher",
+  "alt": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%)."
  },
  "themes": {
   "question": "The economics of Bitcoin transactions",
@@ -344,6 +344,30 @@
    "alternative": "Drop each year 2016–2024 in turn",
    "result": "holds",
    "note": "Both bounds positive in every case (+17% to +119%)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Demand moving with the pace of blocks beyond the price return (transaction demand, volatility, regime changes)",
+   "result": "not tested",
+   "note": "Not tested. The price return is the only control, so the slope is an association; the direction of any bias is not known."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Protocol changes inside the window, such as SegWit (2017), which changed how much a block holds",
+   "result": "not tested",
+   "note": "Not tested. Dropping each year in turn, 2017 included, leaves the slope between -2.41 and -3.11, but a lasting change in capacity is not modelled."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Selection instead of bidding at the cheap end: wallet fee defaults and repricing, exchange batching, fee-bumping and package selection",
+   "result": "not tested",
+   "note": "Not tested. Lower-fee transactions dropping out of confirmed blocks can raise a block's 10th percentile even if nobody changes a bid, so these could produce part of the cheap-end contrast."
+  },
+  {
+   "finding": "N2",
+   "alternative": "Pool labels that are wrong, or pools under common control",
+   "result": "not tested",
+   "note": "Not tested. Concentration comes from self-written labels under two assignment scenarios; neither handles mislabelled blocks or common control, so true concentration could be higher."
   }
  ],
  "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
@@ -428,11 +452,52 @@
    "why": "Newcomer re-audit of the site (December 20, 2026): the wider economic question is named near the top of each study, and the paragraph on it no longer uses the same opening on every study.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
+  },
+  {
+   "date": "2026-12-20",
+   "version": "1",
+   "type": "editorial",
+   "text": "Added: a shorter opening paragraph; methods headings in words, with the protocol name in the text below; a \"Show the numbers\" table under each chart, from the published data files; row and column labels in the number tables, for screen readers; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\".",
+   "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
+   "affects_conclusion": false,
+   "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1",
+   "type": "revision",
+   "text": "Headline changed from \"When bitcoin blocks came slower, fees were higher\" to \"Bitcoin sometimes ran slow. Did its fees go up when it did?\". The page address, finding, numbers and charts are unchanged.",
+   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "affects_conclusion": false,
+   "affects": "Headline only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "correction",
+   "text": "The article now says what \"10% slower\" means (10% fewer blocks a day), says the test was fixed shortly before it was run, after the same years had been explored, and gives one possible reason for the cheap-end result as untested. The article was rewritten in shorter sentences with a new opening; the finding sentence no longer carries numbers and the exact version opens \"Methods and full results\". The three-bar chart is now the main chart, chart axes are in words, and the methods and materials layers gained a study card, a table of the three slopes and a data-source section.",
+   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and two independent fact reviews of the new text.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
+   "updated": "Article reworded; it now says the figures are for 10% fewer blocks a day. No number or finding changed."
   }
  ],
  "connections": [],
  "depends_on": [],
  "search_description": "When bitcoin blocks came 10% slower, the typical fee rate was about 36% higher, 2016–2024, most for the cheapest transactions. Why is not settled.",
+ "search_card": {
+  "queries": [
+   "do bitcoin fees rise when blocks come slower than 10 minutes",
+   "bitcoin block interval versus fee rate study",
+   "do miners hold back block space to raise fees"
+  ],
+  "nearest_answers": [],
+  "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
+ },
+ "quote_line": {
+  "finding": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.",
+  "limit": "It cannot show that groups of miners never hold space back; one group doing so might not show up in these totals."
+ },
  "literature_search": {
   "date": "2026-12-13",
   "where": [
@@ -449,6 +514,27 @@
   "not_included": []
  },
  "search_title": "Do bitcoin transaction fees rise when blocks come slower?",
- "doi": "10.5281/zenodo.25260716",
- "concept_doi": "10.5281/zenodo.25260715"
+ "concept_doi": "10.5281/zenodo.25260715",
+ "at_a_glance": {
+  "question": "When Bitcoin's blocks came more slowly from one two-week period to the next, were fee rates higher, and by how much?",
+  "data": "Per-block statistics for every block from 1 to 979,892 (December 2026), read from a full node with Bitcoin Core's getblockstats; test window 2016–2024; daily BTC/USD close for the price control",
+  "sample": "241 pairs of consecutive 2,016-block difficulty periods, 2016–2024; 26 more pairs in 2025–26 are described separately",
+  "measure": "Slope b in Δlog fee rate(q) = a + b·Δlog(blocks per day) + c·(log price return), by least squares, at the 10th, 50th and 90th percentile fee rate",
+  "result": "Median fee rate: b = -2.89 (95% moving-block bootstrap interval -3.62 to -1.82). Cheap end minus dear end: -4.10 (95% interval -5.11 to -2.53)",
+  "set_in_advance": "Four hypotheses with their decision rules, frozen by an internal commit shortly before the single run and after three exploration sessions on the same blocks. Not blind, not held out; the Bitcoin timestamp was made after the run",
+  "verdicts": [
+   "H1, fee rates respond to block supply: supported",
+   "H1b, the response is stronger at the cheap end: supported",
+   "H2, stronger when blocks are fuller: unresolved",
+   "H3, changes with mining-pool concentration: unresolved"
+  ],
+  "main_threat": "An association, not a causal estimate: demand for block space may move together with the pace of blocks, and only the price return is controlled"
+ },
+ "hook": "Think of a ferry that aims for a set number of sailings a day but does not always manage it.",
+ "supersedes": [
+  {
+   "version": "1",
+   "doi": "10.5281/zenodo.25260716"
+  }
+ ]
 }

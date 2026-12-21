@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "55eb3b2c751514ae9931ce926ed32cdc4fd710d7bf854eb57ca1b50c2bd023b1",
- "source_sha256": "e01b5c7a4032388d389345e46232134df78307b8469479f70f80084a221c120f",
+ "translation_sha256": "b6787d54ef7ba77678b26b5ce4eeca3f79009db2a1e029ca474187dc74d61703",
+ "source_sha256": "3cbc06805d8534e0a72ad8f6eeb84c06176c6148f610251b24d8f8c3da7de010",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -120,98 +120,12 @@
    "segment": 143,
    "problem": "The detached 「0.50 ドル以上」 leaves it unclear what the threshold applies to. The English starts the set of round-dollar reference figures at $0.50 and separately says that outputs below $0.50 are never tagged but remain in the denominator.",
    "fix": "冒頭の定義を次のように置き換えます：基準とする切りのいいドル額は、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額のうち、0.50 ドル以上のものです。出力のドル換算額が基準額の ±1% 以内（対数尺度で対称）に入るかどうかを判定します。"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 2,
-   "problem": "「予測を検定しました」 introduces a formal statistical-test claim. The English says the blocks were examined against predictions that had been fixed before the data was opened.",
-   "fix": "2010 年以降の全ブロックを対象に、データを開く前に固定した予測に照らして調べました。",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 11,
-   "problem": "「支払われる金額が一つか二つ」 can be read as a count of payments. The sample is defined by the number of outputs, which can include change or transfers between the same person's wallets.",
-   "fix": "シンプルなトランザクション（出力が一つか二つのもの）",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "「価格変動が最も小さい日」 narrows the result to the days with the very smallest price swings. The English says calm days; “most” describes how apparent dollar rounding was, not how calm the days were.",
-   "fix": "ビットコインの価格変動が小さかった日には、記録された金額の中でドルで切りのいいものが最も目立ちました",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 66,
-   "problem": "「ドルで切りのいい金額の割合が上回っています」 leaves the comparison unstated. On its own, the chart title does not tell the reader that the dollar-round share led the bitcoin-round share.",
-   "fix": "2025年以降、全日をまとめた集計でも、ビットコインの価格変動が小さい日に限った集計でも、ドルで切りのいい金額の割合がビットコインで切りのいい金額の割合を上回っています",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 72,
-   "problem": "In 「2026年12月10日の主分析と、価格変動の小さい日に限ったチェック」, the date reads as modifying only the main run. The English dates the calm-day check as well.",
-   "fix": "出典：The Economic Node、主分析と価格変動の小さい日に限ったチェック（いずれも2026年12月10日）。*2026年のデータは通年ではありません（1月1日から12月9日まで）。",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 83,
-   "problem": "「ビットコインを基準に金額を考えていない」 changes counting in bitcoin into thinking in bitcoin, making the rounding evidence sound as though it rebuts a claim about people's mental habits.",
-   "fix": "ビットコインを単位に金額を数える人は誰もいないという話を聞いたなら、それも言い過ぎです。",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 84,
-   "problem": "「ビットコインで切りのいい金額はこの十年で少なくなりました」 can mean that the number of such amounts fell. The finding is that they became less common as a share of small on-chain amounts.",
-   "fix": "どちらの指標で見ても、オンチェーンの少額のうちビットコインで切りのいい金額が占める割合は、この十年で低下しました。",
-   "delta_review": "2026-12-20"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 86,
-   "problem": "「物やサービスの価値を表す単位」 narrows the standalone question to goods and services. The English asks about bitcoin's use as a unit of account generally, including for amounts such as balances and debts.",
-   "fix": "ビットコインは、金額を表す基準となる単位として使われていますか？",
-   "delta_review": "2026-12-20"
   }
  ],
  "could_not_verify": [
   "Segment 129 says dollars «first lead in 2025» but also says they led on calm days in 2020–22. The translation reads «first» as the start of the lasting lead, consistent with the rule described in segments 65 and 243; the English sentence alone does not make that distinction explicit."
  ],
- "responses": {
-  "F1": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F2": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F3": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F4": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F5": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F6": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F8": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F10": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F11": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F12": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F13": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F14": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F15": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F16": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F17": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F18": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F19": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F20": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review",
-  "F21": "fixed: text edited 2026-12-20; the edited segments go to the next minimal-diff review"
- },
+ "responses": {},
  "carried_over": [
   {
    "from_translation_sha256": "7a1f62273e8105f66fec9a57b395a7e7389b3017d5a5abe6dc8ccb43fa0d6e16",
@@ -235,50 +149,7 @@
     106,
     108
    ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review",
-   "delta_reviewed": "2026-12-20"
-  },
-  {
-   "from_translation_sha256": "134f58e1471c9b05a511fd8cdcc66b67422a2f0675b095a740094ca3f8b6096d",
-   "date": "2026-12-20",
-   "segments": 17,
-   "delta": [
-    2,
-    5,
-    11,
-    14,
-    21,
-    29,
-    39,
-    66,
-    72,
-    83,
-    84,
-    86,
-    100,
-    106,
-    108,
-    133,
-    144
-   ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed review findings in these segments and only they go to the next outside review",
-   "delta_reviewed": "2026-12-20"
-  },
-  {
-   "from_translation_sha256": "f1cd9c6b4fc5c0069b9477607cc1b5fdb1539e7e21bdfcd06e2d5846489087d9",
-   "date": "2026-12-20",
-   "segments": 8,
-   "delta": [
-    2,
-    11,
-    39,
-    66,
-    72,
-    83,
-    84,
-    86
-   ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review; Claude fixed the findings of the first minimal-diff review in these segments and only they go to the next outside review"
+   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
   },
   {
    "from_translation_sha256": "134f58e1471c9b05a511fd8cdcc66b67422a2f0675b095a740094ca3f8b6096d",
@@ -290,45 +161,74 @@
     84
    ],
    "reason": "Founder approval, December 20, 2026 (newcomer re-audit): the English gained one sentence in the opening paragraph, a reordered first \"In 30 seconds\" bullet and a reworded paragraph in \"What this means for you\"; Claude translated the three changed segments; only those go to the outside review (minimal-diff review)"
-  }
- ],
- "delta_reviews": [
+  },
   {
+   "from_translation_sha256": "ac1ef11c6c9bc62c71eb98d8e2d3a4a215cb642c78a52c99208d82c1c49e7f61",
    "date": "2026-12-20",
-   "segments": [
-    2,
+   "segments": 1,
+   "delta": [
+    5
+   ],
+   "reason": "Reading audit Dec 20: lede shortened (one sentence dropped), no other English change"
+  },
+  {
+   "from_translation_sha256": "2d7605cfc8681822d0ecf7b99a25415831d2bed3593cc1b8dafb5a00e53cc769",
+   "date": "2026-12-20",
+   "segments": 2,
+   "delta": [
     5,
+    12
+   ],
+   "reason": "Reading audit Dec 20: lede shortened by one sentence; one sentence added to the 2025 bullet in the top section"
+  },
+  {
+   "from_translation_sha256": "8f0926ff77bc5a475db45cd550fcd0c926948f2581b713d88d3e06530a453731",
+   "date": "2026-12-20",
+   "segments": 30,
+   "delta": [
     11,
     14,
-    21,
+    15,
+    19,
+    20,
+    24,
+    28,
     29,
+    32,
+    36,
+    37,
+    38,
     39,
-    66,
-    72,
-    83,
-    84,
-    86,
-    100,
-    106,
-    108,
-    133,
-    144
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    229,
+    232,
+    234,
+    259,
+    264,
+    267,
+    268,
+    270,
+    272,
+    278,
+    286
    ],
-   "model": "gpt-6.2-sol",
-   "tokens_in": 10640,
-   "tokens_out": 6093,
-   "cost_usd": 0.0411,
-   "verdict": "Only after the fixes below. The changed segments need corrections to the description of the test, the transaction sample, the calm-day result, and the distinction between recorded amounts and how people use bitcoin as a unit of account.",
-   "findings": [
-    "F14",
-    "F15",
-    "F16",
-    "F17",
-    "F18",
-    "F19",
-    "F20",
-    "F21"
-   ]
+   "reason": "Reading order rebuild Dec 20: article shortened and reordered; only new or reworded sentences translated"
+  },
+  {
+   "from_translation_sha256": "e371ca9ead9f8c6272ad9ec42ce4794f6dae31b0d82c6b142cc5d41f4361afcf",
+   "date": "2026-12-21",
+   "segments": 3,
+   "delta": [
+    1,
+    4,
+    65
+   ],
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
   }
  ]
 }
