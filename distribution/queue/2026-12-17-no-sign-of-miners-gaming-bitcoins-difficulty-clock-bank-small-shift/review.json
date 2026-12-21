@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-small-shift",
+ "post_sha256": "a68b41910d05e6c2354674e4cfdf89c20b1631a616586520adb02a04c4a65522",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 27151,
+  "completion_tokens": 6826,
+  "total_tokens": 33977,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5633,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The post generalizes a result that was not present in the other half of the data and confuses the measure with an actual late date.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The last Bitcoin block before each mining reset is dated slightly late, on average” makes a general rule from the tested periods; the explored periods had a negative average. “Block” and “mining reset” are also unexplained.",
+   "fix": "Replace the post with: “A late stamp doesn't tell you who was slow. In tested periods from 2009 to 2026, the last batch of Bitcoin transactions before mining got easier or harder was dated slightly later than expected, on average. The delay was not there in periods explored first.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A longer wait before it, a shorter one after it, or software habits could each do that” implies those waits make the block’s date late. The source says they can move the measure without any clock change.",
+   "fix": "Replace the sentence with: “A longer wait before or a shorter wait after could make the date look late.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“One Bitcoin block before each mining reset is dated slightly late” asserts a late date at every reset and omits the tested-half scope and the average.",
+   "fix": "Revise the card and alt to say: “In the tested periods from 2009 to 2026, the last block before a Bitcoin mining reset was dated slightly late on average. We don't know why.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
