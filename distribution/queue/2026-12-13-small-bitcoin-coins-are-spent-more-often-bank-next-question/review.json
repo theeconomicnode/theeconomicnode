@@ -1,55 +1,39 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-next-question",
- "post_sha256": "1a4452da40e873de3a29793f04a66803c102796fd9e8c8e1cc93835a2c889c60",
+ "post_sha256": "5a5acd181b250e0e993421c1db19be8e028182a87be0e4698f4dd516adfbfd7d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "952a78c394b0c7473dfdb48c24885f328d99cad6cf81f2ebd43781574f3b5963",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0223,
+ "reviewed_with": 1,
+ "cost_usd": 0.041,
  "usage": {
-  "prompt_tokens": 24223,
-  "completion_tokens": 4086,
-  "total_tokens": 28309,
+  "prompt_tokens": 33119,
+  "completion_tokens": 1584,
+  "total_tokens": 34703,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4428,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3056,
+   "reasoning_tokens": 1344,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The post leaves the study’s key term unexplained, broadens its population, and omits a qualification about the finding’s strength.",
+ "verdict": "The post text reflects the study, but the Bluesky and Nostr cards omit a comparison that changes the finding’s meaning.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "bluesky, nostr and x, part 1",
-   "problem": "“Small bitcoin coins” uses the study’s special meaning of “coin” without explaining it. “Spent” also includes moves between one owner’s wallets, not just payments.",
-   "fix": "Explain that coins are separate pieces of bitcoin and that moves between one owner’s own wallets count as spending."
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
    "rule": 2,
-   "where": "bluesky, nostr and x, part 1",
-   "problem": "“Small bitcoin coins (under 0.01 BTC)” presents the finding as applying to all coins below that size. The study excludes coins under 1,000 sats and measures coins existing at the start of each three-month period.",
-   "fix": "Say: “In 2023–25, coins of 1,000 sats to under 0.01 BTC that existed at the start of each three-month period were spent more often than coins of the same age in 2013–16.”"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 2,
-   "where": "bluesky, nostr and x, part 1",
-   "problem": "The post states the finding without the source’s qualification that it passed its test narrowly and is not firmly established. “We don’t know why yet” addresses the cause, not the strength of the finding.",
-   "fix": "Add: “The small-coin result passed the test we set, but narrowly, and it is not firmly established.”"
+   "where": "Bluesky and Nostr, part 1 image alt/card",
+   "problem": "“Small coins on Bitcoin moved more often than in 2013–16” omits the comparison by coin age. The study does not establish that unadjusted claim.",
+   "fix": "Change the card text to: “In 2023–25, small coins on Bitcoin moved more often than in 2013–16, comparing old coins with old and new with new, and we don't yet know why.”"
   }
  ],
  "could_not_verify": [],

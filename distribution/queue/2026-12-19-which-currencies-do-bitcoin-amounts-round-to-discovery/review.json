@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-discovery",
+ "post_sha256": "44a990dbf43a6a201d5abbcc07a3ad9a38434a7f3a71fbb5bad0b638874fecae",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0479,
+ "usage": {
+  "prompt_tokens": 29289,
+  "completion_tokens": 3720,
+  "total_tokens": 33009,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3422,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for the unsupported claim about most amounts. The X version also exceeds the standard character limit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Most amounts were not round” is not established by the source. The 2.7 figure is the extra share of round-dollar amounts, not the total share that was round.",
+   "fix": "Cut “Most amounts were not round.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1",
+   "problem": "The post is 289 characters, exceeding X’s standard 280-character limit.",
+   "fix": "Cut “Most amounts were not round.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether most Bitcoin amounts in the study were not round."
+ ],
+ "responses": {}
+}
