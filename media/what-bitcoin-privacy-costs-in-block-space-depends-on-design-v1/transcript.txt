@@ -2,21 +2,21 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # How much space do privacy-style Bitcoin transactions fill?
 
-Bitcoin's record of transactions is public. Anyone can follow coins (separate pieces of bitcoin) from one transaction to the next. Some software makes that harder. It builds one shared transaction that hands back coins of exactly equal amounts, so the amounts alone no longer tell which is which. But a transaction like that takes room, and room on Bitcoin is limited. We measured how much.
+Bitcoin's record of transactions is public. Anyone can follow coins (separate pieces of bitcoin) from one transaction to the next. Some transactions can make that harder. They create several coins of exactly the same amount, so the amount alone no longer tells which is which. We call these designs privacy-style. They take up room too, and room is limited. How much does each design use?
 
 ## The finding in one sentence
 
-From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room for each equal coin created: from about half a simple transaction to about seven.
+How much space a privacy-style Bitcoin transaction took from 2019 to 2026 depended on its design: per equal coin, from about half a simple transaction to about seven.
 
 ## In 30 seconds
 
-Very different amounts of room. Take a simple Bitcoin transaction: one or two coins in, one or two out. Call the room it takes 1. For each equal coin, the leanest design took about half of that. The middle one took about a third more. The bulkiest took about 7.
+Per equal coin (one at a transaction's most common amount), the leanest design used about half a simple Bitcoin transaction's room and the bulkiest about seven times it.
 
-The same order every year. The three designs never swapped places in any year we tested.
+The order held: these three privacy-style Bitcoin designs ranked the same in every year compared, though all three were tested together only in 2022 to 2024.
 
-A jump in 2024 is not settled. One design became more common that year. We could not show that its share doubled, or rule that out.
+2024 is not settled: one design, JoinMarket-like, made up a larger share of Bitcoin transactions than two years before. Our test could not say whether it doubled.
 
-What it doesn't show: how much privacy any design gives. We sorted transactions by their shape, not by who built them or why, so some may be look-alikes that were never built for privacy.
+What it doesn't show: how much privacy any design gives. We sorted transactions by shape, so some may be look-alikes never built for privacy.
 
 Below: why the bulkiest design looks lean by another count, how look-alikes could change the picture, and how we measured.
 
@@ -24,39 +24,41 @@ Below: why the bulkiest design looks lean by another count, how look-alikes coul
 
 If you have heard that privacy on Bitcoin costs extra, here is the part we could check: room. We did not measure what anyone paid, or how much privacy anyone got.
 
-Think of posting a parcel. The price depends on how big it is, not on what is inside. Bitcoin's fees work in a similar way. A fee pays for the room a transaction takes in Bitcoin's record, not for the amount of bitcoin it moves.
+Think of a parcel priced by its size. The price depends on how big it is, not on what the contents are worth. Bitcoin's network fees work in a similar way: a fee pays for the room a transaction takes, not for the amount of bitcoin it moves.
 
 Room in Bitcoin's record is limited and shared, and at the same price for room, a design that takes more room costs more in fees. Transactions join the record in blocks (batches added about every ten minutes), and each block has limited room. The usual name for that room is block space.
 
-One caution for the next headline you read. A jump in privacy-style transactions is not, by itself, a jump in privacy use. Other activity can take the same shapes.
+A jump in privacy-style transactions is not, by itself, a jump in privacy use. Other activity can take the same shapes.
 
-Here is what we found. From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half.
+Here is what we found. From 2019 to 2026, the bulkiest of three privacy-style Bitcoin designs used the room of about seven simple transactions per equal coin, and the leanest about half of one.
 
 ## The surprising part: the bulkiest design looks lean by another count
 
-The leanest design was not the newest. The five-in, five-out Whirlpool-like design took about half the room of a simple transaction for each equal coin. The very large Wasabi-2-like design, built later, took about seven.
+So far we counted room for each equal coin: a transaction's whole size, divided by its coins at one amount, the most common one. A very large transaction can have many other coins going in and out. Our count charges all of that room to the coins at one amount.
 
-But a large transaction can do more than hand back equal coins. The Wasabi-2-like ones have many more coins going in and out than equal coins created. That fits many small coins being combined inside them, though the record alone cannot show it. That work takes room too, and our count charges all of it to the equal coins.
+Take the Whirlpool-like design. Five coins go in, five equal coins come out, and each used about half a simple transaction's room. The JoinMarket-like design used about a third more than one simple transaction. The very large Wasabi-2-like design used about seven.
 
-Count per coin going in or out instead, and the same transactions look compact. Each coin took about 0.84 times the room it takes in a simple transaction. Which number counts as "the cost" depends on the question.
+Now ask a different question. How much room is there for each coin going in or out, whatever its amount? On that count, the same very large transactions look compact. In an average tested year, a coin going in or out of one used about 0.84 times the room of a coin going in or out of a simple transaction.
 
-The gaps were not a one-year accident either. The order of the three designs never changed in any year we tested.
+Neither count is the price of privacy. They answer different questions.
+
+The order on the first count was not a one-year accident. It was the same in every year we could compare.
 
 ## The strongest counterargument: some may be look-alikes
 
-Some of these transactions may not be privacy transactions at all. Exchanges and services sometimes pay out batches of equal amounts. Transactions that store data, such as images, can take the same shapes. If many look-alikes sit in a group, its figure describes them, not privacy software.
+Some of these transactions may not be privacy transactions at all. Exchanges and services sometimes pay out batches of equal amounts. Transactions that store data, such as images, can take the same shapes. If many look-alikes sit in a group, its figure describes them too, not only privacy software.
 
-Our rules leave round amounts out of the JoinMarket-like group, and data-storing transactions out of the simple ones. When we changed the sorting rules, the order of the three designs stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the order could not be tested under them.
+Our rules leave transactions with round equal amounts out of the JoinMarket-like group. They also leave out of the simple group any transaction that looks like it stores data. When we changed the sorting rules, the order of the three designs stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the three-way order could not be tested under them.
 
-Transactions labelled by the software that built them would settle it, and we did not use any. So the open question is how many of these transactions are what they look like.
+A sample of transactions labeled by the software that built them would help check our sorting. We did not use one. So the open question is how many of these transactions are what they look like.
 
 ## How we measured, in short
 
-We sorted transactions by shape. Take the Whirlpool-like design: five coins in, five equal coins out. For each year, we added up the room its transactions took and divided by the equal coins they created. Equal coins are the ones at a transaction's most common amount.
+We sorted transactions by shape. Take the Whirlpool-like design: five coins in, five equal coins out. For each year, we added up the room its transactions took and divided by the equal coins they created. Equal coins are the ones at a transaction's single most common amount.
 
-Then we divided by the room an average simple transaction took that year. A result of 1 means one equal coin took as much room as one simple transaction. Last, we averaged the years, and years with more transactions counted for more.
+Then we divided by the room an average simple transaction took that year. A result of 1 means one equal coin took as much room as one simple transaction. Last, we averaged the years. A year counted for more when that design had more transactions in it.
 
-We fixed how to sort and test them before looking at the data the test was run on.
+We fixed how to sort and test before looking at the transactions the test was run on.
 
 The full method is in Methods and full results.
 
@@ -66,35 +68,35 @@ Three limits matter most:
 
 Shapes, not people or tools. We picked transactions out by how they look. The record does not show who built them, which software they used, or why.
 
-Not privacy, and not anyone's bill. We measured the room each design took, not the privacy it gave. Fees paid to a coordinating service or to other participants are not in the record, so we did not count them.
+Not privacy, and not anyone's bill. We measured the room each design took, not the privacy it gave. Fees paid outside Bitcoin's record, such as a service's own charge, are not counted.
 
-What happened in 2024. Leaving out transactions that store data, one design's share of transactions was about 1.68 times its 2022 share. Our test needed a clear doubling, and the result neither shows one nor rules one out. We cannot tell whether the change came from people moving between tools, new users, or other activity with the same shape.
+What happened in 2024. We left out transactions our rule flagged as storing data. The JoinMarket-like share was then about 1.68 times its 2022 share. Our test asked for a clear doubling, and the result neither shows one nor rules one out. We cannot tell whether the change came from people moving between tools, new users, or other activity with the same shape.
 
 The 2024 test and the full list of limits are in Methods and full results.
 
 ## What comes next
 
-The large design leaves the first question. Its transactions seem to do two jobs at once: hand back equal coins, and combine small ones. Each such shared transaction is called a round. Our count charges a round's whole room to its equal coins.
+The very large design leaves the first question. It has many more coins going in and out than equal coins. Combining many small coins would look like that, but the record alone does not show that this is what happened.
 
 Next questions (these feed our list of future studies):
 
-Who pays the room cost of a large privacy round: the people mixing, or the people combining small coins inside it?
+What are the many other coins in very large privacy-style transactions doing, and can the record show whether small coins are being combined?
 
-Do privacy rounds slow down or change shape when fees rise, and does that differ by design?
+Do privacy-style transactions become rarer or change shape when fees rise, and does that differ by design?
 
 ## Questions
 
 ## What is a coin here?
 
-A separate piece of bitcoin, of any size, not one whole bitcoin. A transaction uses up some coins and creates new ones. An equal coin is one of the coins a transaction creates at its most common amount.
+A separate piece of bitcoin, of any size, not one whole bitcoin. A transaction uses up some coins and creates new ones. An equal coin is one of the coins a transaction creates at its single most common amount. If a transaction repeats several amounts, only that one counts.
 
 ## What is a simple transaction?
 
-Our yardstick: a transaction with one or two coins in and one or two out, leaving out ones that store data such as images. We used the average room such transactions took in the same year. It is a group picked by shape, not a verified payment.
+Our yardstick: a transaction with one or two coins in and one or two out, leaving out ones that look like they store data such as images. We used the average room such transactions took in the same year. It is a group picked by shape, not a verified payment.
 
 ## What do the three names mean?
 
-Each design is named after the software known for that shape: Whirlpool, JoinMarket and Wasabi 2. "Like" matters. Other software can make the same shapes, so a name is not proof of which program anyone used.
+Each design is named after software known for that shape: Whirlpool, JoinMarket and Wasabi 2 (the links go to research that describes them). "Like" matters. Other software can make the same shapes, so a name is not proof of which program anyone used.
 
 ## Does this say which privacy tool is best?
 
@@ -102,7 +104,7 @@ No. It measures how much block space each shape uses, not how much privacy it gi
 
 ## Does this say who used these tools, or why?
 
-No. We count shapes on the chain, never people, wallets or services.
+No. We count shapes in Bitcoin's record, never people, wallets or services.
 
 ## Will these numbers change?
 
