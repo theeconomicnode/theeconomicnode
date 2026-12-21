@@ -1,48 +1,62 @@
 {
  "page": "/research/",
  "lang": "ja",
- "translation_sha256": "c63e0074b540eb2f15ce62576f008497b805e723a9875a278a2dba7daa9c741c",
- "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 2,
+ "translation_sha256": "9fa2aea45a201f58c547bde29373d486627888ced0a6604bd5479d4b7cf9546d",
+ "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 42418,
- "tokens_in": 9854,
- "tokens_out": 2465,
- "cost_usd": 0.0222,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52338,
+ "tokens_in": 12289,
+ "tokens_out": 1722,
+ "cost_usd": 0.0209,
  "usage": {
-  "prompt_tokens": 9854,
-  "completion_tokens": 2465,
-  "total_tokens": 12319,
+  "prompt_tokens": 12289,
+  "completion_tokens": 1722,
+  "total_tokens": 14011,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2128,
+   "reasoning_tokens": 1304,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The standalone description needs a plain-language explanation of transaction costs, and the methods-note criteria need to make clear that a protocol, data and code are separately optional.",
+ "verdict": "Only after the fixes below. The title and heading name a research register rather than research, and two passages need clarification about which results are listed and what methods notes may include.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "「トランザクションコスト」 leaves the cost being studied unclear to a general reader seeing the description on its own. The English phrase is understandable without knowing specialist Bitcoin vocabulary.",
-   "fix": "ビットコインの通貨構造、経済行動、取引にかかる費用（トランザクションコスト）、利用の変化に関する実証研究を、知見・データ・コードとともに閲覧できます。"
+   "segment": 1,
+   "problem": "The standalone title 「研究登録簿」 means “Research register,” not “Research.” It adds a label that is not in the English title.",
+   "fix": "研究"
   },
   {
    "id": "F2",
    "severity": "major",
+   "segment": 3,
+   "problem": "The heading 「研究登録簿」 means “Research register,” not “Research.” The English calls the page a register in segment 6, but not in this heading.",
+   "fix": "研究"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「予想より小さかった結果」 reads as results with a smaller numerical size or effect. The English says the studies found less than expected, without specifying what was smaller.",
+   "fix": "新しい順に並べ、何も見つからなかった場合や、予想したほどの結果が得られなかった場合も、その結果を掲載しています。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
    "segment": 26,
-   "problem": "「プロトコル、データ、コードを含むのは」 can read as a condition on including all three together. The English says that a note may include any of these items, but only if the note itself says so.",
-   "fix": "プロトコル、データ、コードのいずれについても、ノート自体にその旨が明記されている場合に限り、含めます。"
+   "problem": "「プロトコル、データ、コードを含むのは」 can be read as applying the disclosure condition only when all three are included. The English applies it to any of the three.",
+   "fix": "プロトコル、データ、コードは、いずれもノート自体に含まれていることが明記されている場合に限り、掲載します。"
   }
  ],
  "could_not_verify": [],
