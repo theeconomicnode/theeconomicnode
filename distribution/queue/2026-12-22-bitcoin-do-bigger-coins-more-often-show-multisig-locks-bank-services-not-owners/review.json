@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners",
+ "post_sha256": "676fee2854fd488fcbf7a50a1cbe1a981075d10d02c8d25d96ded4571efdefe6",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "9573f5fe1a1c5285297b57b9a8ec740059e8013426046b3ce6ce45d5cd7847cb",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0109,
+ "usage": {
+  "prompt_tokens": 27698,
+  "completion_tokens": 7551,
+  "total_tokens": 35249,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6144,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold. The finding has no period and states an unverified key requirement as fact.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mid-sized Bitcoin coins needed several keys to spend more often than tiny ones” gives an undated general finding. In 2023–25, hidden locks could reverse the observed size comparison; the study also counted visible lock patterns rather than verifying how many keys were needed.",
+   "fix": "From 2017 to 2022, mid-sized Bitcoin coins showed locks naming several keys more often than tiny ones."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The pattern may not be about people” opens with a pattern the reader has not been told about.",
+   "fix": "Open with: “A service can move coins for many customers at once.” Then give the dated finding and its limit."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
