@@ -331,14 +331,10 @@ def change_counts():
     return n_all, n_studies, n_aff
 
 def about_changes():
-    """About, "What if it is wrong?": the count of listed changes, computed so the line cannot go stale, kept in English
-    on translated pages like other count lines. Also opens a folded section when a link points at it (/about/#check)."""
-    n_all, _, n_aff = change_counts()
-    line = (f'{n_all} change{"" if n_all == 1 else "s"} so far. ' +
-            ('None of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.'))
-    js = ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
-          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
-    return f'<!--tr-keep:inline--><p class="muted qa-count">{line}</p><!--/tr-keep-->' + js
+    """About page: opens a folded section when a link points at it (/about/#check). (The old "N changes so far" count line was
+    removed on the founder's instruction, Dec 21, 2026: overdisclosure.)"""
+    return ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+            'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
 
 def studies_published():
     """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
@@ -2400,7 +2396,11 @@ def chartbook_redirect():
 
 # /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
 # research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
-REMOVED_PAGES = {'search': '/research/'}
+# A chart page whose chart became page-only keeps its address the same way: the yearly interval chart of the
+# six-confirmations study was a shared chart in version 1.0 (December 21, 2026) and is page-only from version 1.1, where the
+# plain bar chart replaced it as the key chart; the kept copy of version 1.0 still links the old chart page.
+REMOVED_PAGES = {'search': '/research/',
+                 'charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-years': '/charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bars/'}
 
 def removed_page_redirects():
     for old, new in REMOVED_PAGES.items():
@@ -4063,7 +4063,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
