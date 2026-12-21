@@ -18,27 +18,25 @@ From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer bloc
 
 ## In 30 seconds
 
-From 2016 to 2024, Bitcoin's fee rates were higher when blocks came slower. Picture two weeks in which Bitcoin produces 9 blocks for every 10 it produced in the two weeks before. That is what we mean by 10% slower. On average, a typical fee rate of 100 in the first two weeks went with about 136 in the second. A fee rate is the fee offered for each unit of room. It is not what anyone paid in total.
+From 2016 to 2024, fee rates were higher when blocks came slower. In two weeks with 9 blocks for every 10 in the two before, a typical fee rate of 100 went, on average, with about 136. A fee rate is the fee offered per unit of room, not what anyone paid in total.
 
-The cheapest rates rose most. From 2016 to 2024, when blocks came 10% slower, fee rates for the cheapest tenth of each block's room were about 79% higher. For the dearest tenth, about 16%.
+The cheapest rates rose most: about 79% higher for the cheapest tenth of each block's room, 16% for the dearest. No range reaches zero.
 
-Two things we could not settle. Is the effect stronger when blocks are already full? Is it stronger when a few large groups of miners produce most of the blocks? The data did not settle either.
+Two things we could not settle: whether the effect is stronger when blocks are already full, and when a few large miner groups make most blocks.
 
-What it doesn't show: why. This cannot say what any miner intended, and it does not rule out that some miners hold back room.
+What it doesn't show: why. It can't say what any miner intended, and does not rule out miners holding back room.
 
-These are estimates. Each has a range, which shows how far the figure shifts when we redo the sum on different stretches of those years. No range for these three figures reaches zero. The ranges are in the table under the first chart. How these ranges were made.
-
-Below: one possible reason the cheap end rose most, and why the data cannot yet tell ordinary competition from miners holding back room.
+Below: why the cheap end may have moved most, and what the data cannot tell.
 
 ## What this means for you
 
-In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.
+If you have ever wondered why a Bitcoin fee moves, this is one piece of it. In the years we studied, 2016 to 2024, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.
 
-It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.
+It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. Each block is capped in size, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.
 
 ## The surprising part
 
-The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. The cheap end is the fee rate at the cheapest-tenth point of each block.
+The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate for the cheapest tenth of each block's room.
 
 Why would that be? One possible reason: when room is short, the lowest bids may be the first left out, so those senders may bid up. Higher bidders may have got in anyway. We did not test that.
 
@@ -62,7 +60,7 @@ The full method, the extra checks, and why 2025 and 2026 are reported separately
 
 Three limits matter most:
 
-Fee rates, not people. A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.
+Fee rates, not people. A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (why a transaction is not a payment).
 
 Other influences. The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.
 
@@ -84,7 +82,7 @@ Do fees rise while blocks are left partly empty, once the passage of time is all
 
 ## What is a fee rate?
 
-The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.
+The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.
 
 ## Why does the pace of blocks change at all?
 
