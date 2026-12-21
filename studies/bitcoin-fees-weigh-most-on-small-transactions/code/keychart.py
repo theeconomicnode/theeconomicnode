@@ -27,7 +27,7 @@ SHARE_READ = 'How to read: each bar is one size of transaction. A longer bar mea
 SHARE_NOTE = 'Bitcoin, 2021. Transactions by recorded value, not people or payments. Source: theeconomicnode.com'
 SIZES = (('small', 'Under $100'), ('mid', '$100 to under $10,000'), ('large', '$10,000 or more'))
 
-YARD_T = ('Small Bitcoin transactions: down 16% sized in dollars, up 144% sized in bitcoin',
+YARD_T = ('Small vs large Bitcoin transactions: −16% sized in dollars, +144% in bitcoin',
           'Change in the count of small transactions relative to large ones, about a year after two fee surges')
 YARD_READ = ('How to read: left of the line, small transactions fell relative to large ones. Right of it, they grew. '
              'The title gives the 2020–21 surge.')
