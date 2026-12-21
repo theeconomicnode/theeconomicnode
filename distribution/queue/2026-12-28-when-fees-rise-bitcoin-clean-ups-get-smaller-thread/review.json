@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-thread",
+ "post_sha256": "90bb377f243fa095d4cdae18e5acde2dab3f0535b0c3e0f52d5763cfc8cb961f",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "58e849efd4015cc31b0e5615070aec1016a91cacd0608c9b473deba379d0193b",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 25685,
+  "completion_tokens": 3087,
+  "total_tokens": 28772,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2769,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. The second parts need editing for standalone clarity and the house thread format.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“also rarer” refers to the finding in part 1, which a reader of part 2 alone cannot see.",
+   "fix": "Cut “also.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "The second part adds another finding; the social voice rules reserve it for a pointer and link.",
+   "fix": "On Bluesky and Nostr, replace part 2 with “The study, with its data and limits:” and the study link. Cut X part 2."
+  }
+ ],
+ "could_not_verify": [
+  "The attached chart’s source line, labels, units and caption cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
