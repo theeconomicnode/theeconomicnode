@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""v1charts.py: the five charts of study #9 v1, drawn only from frozen results.
+"""v1charts.py: the six charts of study #9 v1, drawn only from frozen results.
 
     python3 code/v1charts.py <output folder>
 
 Inputs data/p009c_results.json (frozen P009c, run once Dec 12, 2026) and tests.json from rebuild.py (in the output folder)
-(frozen P09 yearly turnover, 2014-2025). Writes eras.svg, heatmap.svg, slope.svg, largest.svg, heldout.svg (file theme)
+(frozen P09 yearly turnover, 2014-2025). Writes gap.svg, eras.svg, heatmap.svg, slope.svg, largest.svg, heldout.svg (file theme)
 and eras.csv. The page uses page_svg() for the same charts with the site's colour variables.
 Standard library only; output is byte-for-byte reproducible.
 """
@@ -213,7 +213,7 @@ def heldout_svg(r, th, W=600, bare=False, desc=''):
 
 
 def gap_svg(r, th, W=600, bare=False, desc=''):
-    """Three bars: the fitted top-to-bottom gap (implied 100+ BTC over smallest-size turnover, P009c H2) in each period."""
+    """Two bars (2014-19 and 2023-25): the fitted top-to-bottom gap (implied 100+ BTC over smallest-size turnover, P009c H2) in each period."""
     vals = [(lab, r['H2']['implied_b8_b1_by_era'][e]) for e, lab in (ERAS[0], ERAS[2])]  # 2020-22 depends on how the gap is counted: layer 2
     T = 0 if bare else 76
     H = T + 12 + 2 * 52 + 20 + (0 if bare else 26)
