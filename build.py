@@ -2400,7 +2400,11 @@ def chartbook_redirect():
 
 # /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
 # research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
-REMOVED_PAGES = {'search': '/research/'}
+# A chart page whose chart became page-only keeps its address the same way: the yearly interval chart of the
+# six-confirmations study was a shared chart in version 1.0 (December 21, 2026) and is page-only from version 1.1, where the
+# plain bar chart replaced it as the key chart; the kept copy of version 1.0 still links the old chart page.
+REMOVED_PAGES = {'search': '/research/',
+                 'charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-years': '/charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bars/'}
 
 def removed_page_redirects():
     for old, new in REMOVED_PAGES.items():
@@ -4063,7 +4067,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
