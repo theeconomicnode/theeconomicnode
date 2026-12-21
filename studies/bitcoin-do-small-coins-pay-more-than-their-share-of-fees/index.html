@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="On Bitcoin in five tested years, 2018–25, the share of fees assigned to coins under 0.01 bitcoin was about 60 to 140 times their share of bitcoin held.">
+<title>On Bitcoin, small coins carry far more fees than value</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · January 28, 2027</span></p>
+<h1>On Bitcoin, small coins carry far more fees than value</h1>
+<p class="muted">On Bitcoin, fees split by value across the coins each transaction spends, set against the bitcoin those coins held, by coin size, 2015 to 2026.</p>
+
+<div id="article">
+<p class="lede">Bitcoin pays the miners who keep its record in two ways: newly created bitcoin, and fees. A fee belongs to a whole transaction, and it is set by the room that transaction takes in a block and the going price for that room, not by the amount it moves. Bitcoin is held as separate amounts, called <dfn>coins</dfn>; one person's balance can be many coins. So if each fee is shared out across the coins a transaction spends, with bigger coins taking a bigger part, how much lands on the small ones?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>On Bitcoin in five tested years, 2018–25, the share of fees assigned to coins under 0.01 bitcoin was about 60 to 140 times their share of bitcoin held.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>A small slice of value, a big slice of fees:</b> in 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin, on average across the year, yet carried about 57 of every 100 bitcoin paid in fees. These are coins, not people: big holders own small coins too.</li>
+<li><b>Every year we tested:</b> on Bitcoin, the same held in all five years we chose to test, 2018 to 2025: small coins always carried a far bigger slice of fees than of value.</li>
+<li><b>From the whole record:</b> every Bitcoin coin and fee from 2009 to December 20, 2026.</li>
+<li><b>What it doesn't show:</b> who owns the small coins, or who bore the fees. A fee belongs to a transaction; we split it across the coins spent.</li>
+</ul>
+<p>Below: what the gap means for reading Bitcoin's fees, how it changed from 2015 to 2026, the strongest objection, and the limits of the record.</p>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study of where Bitcoin's fees are assigned has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>What this means for you</h2>
+<p>A charge for recording transactions does not have to fall in proportion to the value being recorded. This study can't say who paid any fee; it shows how fees, shared out by value, line up against the value held in coins of each size. Measured this way, coins under 0.01 bitcoin were assigned far more than their share of fees, compared with the bitcoin held in those coins. That is a difference in where fees fall by coin size, not evidence that small holders paid more.</p>
+<p>It also helps when reading how Bitcoin is funded: the fee part of miners' pay is assigned far more to coins under 0.01 bitcoin than their share of the bitcoin held in coins that size. The study measures that difference; it does not identify the people or services behind the transactions. This is a dated picture of where fees were assigned from 2015 to 2026, not a forecast of anyone's next fee, and not advice.</p>
+
+<figure class="fig" id="chart-panels">
+<p class="ctitle">On Bitcoin, small coins carry far more fees than value</p>
+<p class="csub">On Bitcoin, coins under 0.01 bitcoin: top, part of all fees; bottom, part of all value; each year 2015 to Dec 20, 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
+<text x="48" y="22" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Share of all fees carried</text>
+<line x1="48" x2="576" y1="158.0" y2="158.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="42" y="162.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="48" x2="576" y1="114.7" y2="114.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="118.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="48" x2="576" y1="71.3" y2="71.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="75.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="48" x2="576" y1="28.0" y2="28.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="32.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<polyline points="48.0,131.5 96.0,132.8 144.0,126.4 192.0,123.1 240.0,106.1 288.0,107.6 336.0,89.8 384.0,88.6 432.0,52.7 480.0,40.9 528.0,34.2 576.0,47.6" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 4"/>
+<circle cx="48.0" cy="131.5" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="96.0" cy="132.8" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="144.0" cy="126.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="192.0" cy="123.1" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="240.0" cy="106.1" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="288.0" cy="107.6" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="336.0" cy="89.8" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="384.0" cy="88.6" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="432.0" cy="52.7" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="480.0" cy="40.9" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="528.0" cy="34.2" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="576.0" cy="47.6" r="4" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<text x="48" y="216" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Share of all bitcoin held</text>
+<line x1="48" x2="576" y1="352.0" y2="352.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="42" y="356.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.0%</text>
+<line x1="48" x2="576" y1="308.7" y2="308.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="312.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.2%</text>
+<line x1="48" x2="576" y1="265.3" y2="265.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="269.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.4%</text>
+<line x1="48" x2="576" y1="222.0" y2="222.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="42" y="226.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.6%</text>
+<polyline points="48.0,335.3 96.0,325.0 144.0,307.3 192.0,296.2 240.0,290.5 288.0,280.9 336.0,276.5 384.0,266.8 432.0,258.6 480.0,248.0 528.0,263.3 576.0,259.9" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 4"/>
+<circle cx="48.0" cy="335.3" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="96.0" cy="325.0" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="144.0" cy="307.3" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="192.0" cy="296.2" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="240.0" cy="290.5" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="288.0" cy="280.9" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="336.0" cy="276.5" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="384.0" cy="266.8" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="432.0" cy="258.6" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="480.0" cy="248.0" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="528.0" cy="263.3" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="576.0" cy="259.9" r="4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<text x="48.0" y="370.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2015</text>
+<text x="96.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2016</text>
+<text x="144.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2017</text>
+<text x="192.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2018</text>
+<text x="240.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2019</text>
+<text x="288.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2020</text>
+<text x="336.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2021</text>
+<text x="384.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2022</text>
+<text x="432.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2023</text>
+<text x="480.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2024</text>
+<text x="528.0" y="370.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2025</text>
+<text x="576.0" y="370.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2026*</text>
+<text x="48" y="390.0" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">One dot per year. *2026: to Dec 20 (hollow dot).</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 473" width="420" height="473" role="img">
+<text x="55" y="24" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">Share of all fees carried</text>
+<line x1="55" x2="393" y1="180.0" y2="180.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="49" y="184.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="55" x2="393" y1="130.3" y2="130.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="134.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<line x1="55" x2="393" y1="80.7" y2="80.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="84.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">40%</text>
+<line x1="55" x2="393" y1="31.0" y2="31.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="35.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">60%</text>
+<polyline points="55.0,149.6 85.7,151.2 116.5,143.8 147.2,139.9 177.9,120.5 208.6,122.2 239.4,101.8 270.1,100.5 300.8,59.3 331.5,45.7 362.3,38.2 393.0,53.5" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 4"/>
+<circle cx="55.0" cy="149.6" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="85.7" cy="151.2" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="116.5" cy="143.8" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="147.2" cy="139.9" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="177.9" cy="120.5" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="208.6" cy="122.2" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="239.4" cy="101.8" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="270.1" cy="100.5" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="300.8" cy="59.3" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="331.5" cy="45.7" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="362.3" cy="38.2" r="5" fill="var(--c0, #c2571a)"/>
+<circle cx="393.0" cy="53.5" r="5" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<text x="55" y="245" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">Share of all bitcoin held</text>
+<line x1="55" x2="393" y1="401.0" y2="401.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="49" y="405.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.0%</text>
+<line x1="55" x2="393" y1="351.3" y2="351.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="355.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.2%</text>
+<line x1="55" x2="393" y1="301.7" y2="301.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="305.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.4%</text>
+<line x1="55" x2="393" y1="252.0" y2="252.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="49" y="256.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.6%</text>
+<polyline points="55.0,381.8 85.7,370.1 116.5,349.8 147.2,337.0 177.9,330.5 208.6,319.5 239.4,314.4 270.1,303.3 300.8,294.0 331.5,281.8 362.3,299.4 393.0,295.5" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 4"/>
+<circle cx="55.0" cy="381.8" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="85.7" cy="370.1" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="116.5" cy="349.8" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="147.2" cy="337.0" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="177.9" cy="330.5" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="208.6" cy="319.5" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="239.4" cy="314.4" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="270.1" cy="303.3" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="300.8" cy="294.0" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="331.5" cy="281.8" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="362.3" cy="299.4" r="5" fill="var(--c1, #2f6fb3)"/>
+<circle cx="393.0" cy="295.5" r="5" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<text x="55.0" y="421.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2015</text>
+<text x="85.7" y="438.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<text x="116.5" y="421.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<text x="147.2" y="438.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2018</text>
+<text x="177.9" y="421.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<text x="208.6" y="438.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<text x="239.4" y="421.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<text x="270.1" y="438.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2022</text>
+<text x="300.8" y="421.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<text x="331.5" y="438.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<text x="362.3" y="421.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<text x="393.0" y="438.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026*</text>
+<text x="55" y="461.0" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">One dot per year. *2026: to Dec 20 (hollow dot).</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> two panels, each on its own scale. The top shows the share of all fees carried by coins under 0.01 bitcoin; the bottom shows the share of all bitcoin held in them, averaged across each year's blocks. One dot per year; the dotted line only joins them. 2026 is part of a year. Coins are not owners.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Share of bitcoin held (average over the year)</th><th>Share of fees assigned (split by value)</th></tr></thead><tbody><tr><td>2015</td><td>0.08%</td><td>12.3%</td></tr><tr><td>2016</td><td>0.12%</td><td>11.6%</td></tr><tr><td>2017</td><td>0.21%</td><td>14.6%</td></tr><tr><td>2018</td><td>0.26%</td><td>16.1%</td></tr><tr><td>2019</td><td>0.28%</td><td>24.0%</td></tr><tr><td>2020</td><td>0.33%</td><td>23.3%</td></tr><tr><td>2021</td><td>0.35%</td><td>31.5%</td></tr><tr><td>2022</td><td>0.39%</td><td>32.0%</td></tr><tr><td>2023</td><td>0.43%</td><td>48.6%</td></tr><tr><td>2024</td><td>0.48%</td><td>54.1%</td></tr><tr><td>2025</td><td>0.41%</td><td>57.1%</td></tr><tr><td>2026 (to Dec 20)</td><td>0.42%</td><td>50.9%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/outputs/shares.csv">The Economic Node, fee and held shares by year</a>. Both shares on one scale: <a href="#chart-shares">in Methods and full results</a>.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>In 2018, coins under 0.01 bitcoin were assigned 16% of all fees while holding 0.26% of the bitcoin. By 2025 they were assigned 57% while holding 0.41%. Their share of the bitcoin held stayed under half a percent, while their share of fees more than tripled, so the ratio rose from about 63 to about 140.</p>
+<p>That rise is between two chosen years, not a steady climb. The ratio was 159 in 2015 and about 120 in 2026 to December 20, but those are figures shown for description only: 2015 was set aside before the test because fees were under 1% of miners' pay, and 2026 is part of a year. Only the five chosen years were tested. The test checked each chosen year on its own and did not set out to measure a trend.</p>
+<p>Fees themselves were a small part of what Bitcoin paid its miners: between 1% and 7% in the five tested years. The rest was newly created bitcoin. This study does not measure who bears the cost of that new bitcoin.</p>
+
+<figure class="fig" id="chart-feeshare">
+<p class="ctitle">Fees were a small part of what Bitcoin paid its miners, 2015 to 2026</p>
+<p class="csub">Fees as a share of everything miners claimed (fees plus new bitcoin), 2015 to Dec 20, 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
+<line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="522" y1="131.0" y2="131.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="135.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
+<line x1="44" x2="522" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<text x="44.0" y="264.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2015</text>
+<text x="87.5" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2016</text>
+<text x="130.9" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2017</text>
+<text x="174.4" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2018</text>
+<text x="217.8" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2019</text>
+<text x="261.3" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2020</text>
+<text x="304.7" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2021</text>
+<text x="348.2" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2022</text>
+<text x="391.6" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2023</text>
+<text x="435.1" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2024</text>
+<text x="478.5" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2025</text>
+<text x="522.0" y="264.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2026</text>
+<text x="283.0" y="282.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Year</text>
+<polyline points="44.0,239.1 87.5,221.7 130.9,101.6 174.4,204.2 217.8,213.4 261.3,182.9 304.7,175.6 348.2,227.7 391.6,171.3 435.1,171.0 478.5,234.2 522.0,238.6" fill="none" stroke="var(--c2, #5b8c3a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="239.1" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="87.5" cy="221.7" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="130.9" cy="101.6" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="174.4" cy="204.2" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="217.8" cy="213.4" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="261.3" cy="182.9" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="304.7" cy="175.6" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="348.2" cy="227.7" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="391.6" cy="171.3" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="435.1" cy="171.0" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="478.5" cy="234.2" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="522.0" cy="238.6" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<text x="530" y="242.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">Fees</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 354" width="420" height="354" role="img">
+<line x1="50" x2="331" y1="282.0" y2="282.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="286.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="50" x2="331" y1="150.0" y2="150.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="154.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10%</text>
+<line x1="50" x2="331" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<text x="50.0" y="302.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2015</text>
+<text x="75.5" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<text x="101.1" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<text x="126.6" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2018</text>
+<text x="152.2" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<text x="177.7" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<text x="203.3" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<text x="228.8" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2022</text>
+<text x="254.4" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<text x="279.9" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<text x="305.5" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<text x="331.0" y="319.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026</text>
+<text x="190.5" y="340.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Year</text>
+<polyline points="50.0,274.1 75.5,254.1 101.1,116.3 126.6,234.0 152.2,244.6 177.7,209.6 203.3,201.2 228.8,261.0 254.4,196.3 279.9,195.9 305.5,268.5 331.0,273.5" fill="none" stroke="var(--c2, #5b8c3a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="274.1" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="75.5" cy="254.1" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="101.1" cy="116.3" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="126.6" cy="234.0" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="152.2" cy="244.6" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="177.7" cy="209.6" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="203.3" cy="201.2" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="228.8" cy="261.0" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="254.4" cy="196.3" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="279.9" cy="195.9" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="305.5" cy="268.5" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<circle cx="331.0" cy="273.5" r="4" fill="var(--c2, #5b8c3a)" fill-opacity="1"/>
+<text x="340" y="277.5" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Fees</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> on Bitcoin from 2015 to December 20, 2026, fees never reached a fifth of what miners claimed, and in most years they were under a tenth. The rest was newly created bitcoin. 2026 is part of a year.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Fees as a share of miners' pay</th></tr></thead><tbody><tr><td>2015</td><td>0.6%</td></tr><tr><td>2016</td><td>2.1%</td></tr><tr><td>2017</td><td>12.6%</td></tr><tr><td>2018</td><td>3.6%</td></tr><tr><td>2019</td><td>2.8%</td></tr><tr><td>2020</td><td>5.5%</td></tr><tr><td>2021</td><td>6.1%</td></tr><tr><td>2022</td><td>1.6%</td></tr><tr><td>2023</td><td>6.5%</td></tr><tr><td>2024</td><td>6.5%</td></tr><tr><td>2025</td><td>1.0%</td></tr><tr><td>2026 (to Dec 20)</td><td>0.6%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/outputs/shares.csv">The Economic Node, fees as a share of miners' pay by year</a>.</p>
+</figure>
+
+<h2>The strongest counterargument</h2>
+<p>This is just how fees work, the objection goes: fees pay for room in a block, not for value, so small coins will always carry more for their value. Room is likely part of the story, but not all of it. Fee rates change by the hour, transactions differ in type and in how many coins they spend, and wallets and services choose which coins to spend and when. This study measured how big the gap was in each year, not which of these drove it, how much each explains, or whether the result is fair.</p>
+<p>A second objection: small coins are not small holders. Exchanges and large holders also create and spend small coins, as change (the remainder a transaction sends back) or when they gather many small coins into one. That habit could shape the pattern itself, not just who is behind it. The record shows coins, not owners, so this study can't say whose pockets the fees came from.</p>
+
+<h2>How we measured, in short</h2>
+<p>Take a made-up transaction in 2024 that spends two coins, worth 0.002 and 0.03 bitcoin, and pays a fee. We split the fee by value: about 6% goes to the 0.002 coin, which counts as under 0.01 bitcoin, and about 94% to the larger one, which doesn't. A coin counts as spent when a transaction uses it, even if the bitcoin only moves between one owner's own coins. For each year, we added up the fees assigned to coins under 0.01 bitcoin and compared that share with their share of all bitcoin held, averaged over every block of the year. The full method is in <a href="#how-we-measured">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<p>Three limits matter most:</p>
+<ul>
+<li><b>Coins, not people.</b> A coin's size is not anyone's wealth. Large holders and services also move small coins.</li>
+<li><b>Fees belong to transactions.</b> We split each fee across the coins a transaction spends, by value. Splitting it equally makes the gap bigger, not smaller, but no split shows who actually paid.</li>
+<li><b>Spending against holding.</b> The fee side counts coins as they are spent; the holding side counts coins as they sit. A coin made and spent in the same block can be assigned part of a fee but never counts as held, and small coins that move often are assigned parts of many fees while counting as held only briefly. So the gap partly reflects how often small coins move. It compares fees with bitcoin held; it is not a fee bill per person or per bitcoin owned.</li>
+</ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<p>This study asked where Bitcoin's fees are assigned by coin size, measured against the bitcoin those coins hold. Its open questions are about who is behind the small coins and what happens as new bitcoin shrinks.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>On Bitcoin, how much of the fees assigned to small coins comes from transactions by exchanges and other services that move coins for many people?</li><li>As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Do small Bitcoin holders pay most of its fees?</h3><p>The study can't say. It shows that, with each fee split by value, coins under 0.01 bitcoin were assigned a far bigger share of fees than their share of the bitcoin held. A coin is not a holding, and large holders and services also move small coins.</p></div>
+<div class="qa"><h3>Does this mean Bitcoin's security is paid for by small users?</h3><p>This study can't answer that. It doesn't identify who paid any fee. And fees were only 1% to 7% of what Bitcoin paid its miners in the years tested; the rest was newly created bitcoin, and this study does not measure who bears that cost.</p></div>
+<div class="qa"><h3>Will the published figures on Bitcoin's fees change?</h3><p>The archived results, to December 20, 2026, stay as published. A rerun that adds later entries in Bitcoin's record would be reported separately as a dated update, with this version kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every block from 0 to 980,955 (block time to December 20, 2026), read once by a frozen full-chain pass from our own node, plus the node's UTXO set dumped at height 980,955. For each UTC year Y: the numerator is the share of the year's fees attributed to spent coins (inputs) under 0.01 BTC (1,000,000 sats), each transaction's fee split across its inputs in proportion to input value; the denominator is the time-weighted share of the UTXO set's value held in coins under 0.01 BTC (each output weighted by the number of year-Y blocks at whose end it was unspent). R = numerator / denominator. Pass rule for a year, fixed in advance: R at least 3 and the 5th percentile of a block bootstrap (blocks of the year resampled with replacement, denominator fixed, 10,000 replications, seed 20261217) above 1.5. Primary years 2018, 2020, 2022, 2024 and 2025; at least 4 of 5 = supported. Result: 5 of 5 passed (R 62.6, 70.9, 81.4, 112.6, 139.6). Sensitivities (a) equal-input fee split, (b) immature coinbase excluded from the denominator, (c) band edge at 0.001 or 0.1 BTC, (d) year-end denominator all stayed above 1.5 in every primary year; the stress test (e), which drops the 1% of fee-paying blocks with the highest total fees from both the small-coin fees and all fees (holdings unchanged), did too and is not part of the pass rule. The interval is a block-concentration sensitivity interval, not a sampling interval: the pass reads the whole population, so it does not measure uncertainty about the fee split or about future years.</p>
+<p><b>Two changes from the frozen text, both timestamped before the run.</b> (1) Year of a block: the frozen text dates each block by its own timestamp; the code amendment assigns each year a range of heights (the last block at or before midnight UTC on December 31, by running maximum of timestamps), so that every block sits in exactly one year even when timestamps run out of order. We checked every New Year boundary from 2017–18 to 2025–26 against the public block timestamps: in each one the timestamps run in order, so no block changes year and the results are the same under either rule. (2) The frozen text asked for the suppressed-cell accounting to be checked on real data in the short validation run; the amendment moved that check into the full pass, which was blocked from producing results unless it passed. It passed there, not before the run. The single-count check counts all outputs over the whole record (created = spent + still unspent + 2 removed by the early duplicate-transaction rule), with same-block spends as a subset of spent outputs; it is a whole-record identity plus an outpoint hash sum, not a separate proof for each year-end snapshot.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Supported.</b> All five primary years pass, by a wide margin: the lowest primary-year R is 63 against a bar of 3, and the lowest sensitivity in any primary year is 27.7. The outcome says the gap is large and robust to how fees are split, where the size edge sits, and how holdings are counted. It does not say the gap is unfair or who bears it.</p>
+<p><b>Eligibility.</b> A year counts only if fees were at least 1% of miners' pay, at least 1,000 coins under 0.01 bitcoin were spent, and at least 10,000 were held at the year end. Years outside the five chosen in advance are shown for description only: meeting the numbers there is not a test. An ineligible year neither passes nor fails; 2015 is ineligible (fees 0.6% of miners' pay) and 2026 is partial.</p>
+<p><b>Evidence status.</b> The test was fixed after exploring a 1-in-100 sample of transactions from every year. The final pass then read the whole record, that sample included, so this is a full count checked against a rule set in advance, not a test on data nobody had seen. What a later test can add is whether the pattern lasts in blocks mined after the freeze.</p>
+<h3>Definitions and full results</h3>
+<p>Coin: an unspent transaction output; its size is its value in sats, banded by number of digits (band b holds values with b+1 digits; bands 0 to 5 are under 1,000,000 sats). Zero-value outputs carry no value: they are counted in the output totals, are left out of value shares and band counts, and get no fee under the value split. Fees: sum of input values minus output values for each non-coinbase transaction, computed from the record. Fee shares in sats are rounded down per input; the leftover sats of each transaction go to its largest input (equal split: to its first input). That can only move sats away from small coins, and at most about 0.3% of the small-coin fee total in any primary year (2025 is the largest), so it slightly lowers R. Miners' pay: everything the coinbase claimed, that is computed fees plus the new bitcoin claimed, an accounting split, not an observed split of what each miner meant to collect. Coin age: blocks since the coin was created (262,800 blocks is roughly five years), not anyone's holding period.</p>
+<p><b>Pass-level checks (all passed; <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/validation.json">validation output</a>).</b> 980,956 of 980,956 blocks read and the end block unchanged; at every year end, 2009 to 2026, the held value from the time-weighted counts matched, to the sat, the value created minus spent in the same pass (an internal check), and at the end height it matched the node's own list of unspent coins (the independent check); every output counted exactly once (3,765,676,505 created = 3,604,677,394 spent + 160,999,109 still unspent + 2 overwritten under the early duplicate-transaction rule, with 499,486,575 created and spent in the same block); both historical duplicate-transaction events found; issued minus claimed subsidy, the genesis output and unspendable outputs reconciled to zero every year; no fee allocation failed.</p>
+<p><b>Results by year.</b> Primary test years are marked; for other years, "meets the rule" is descriptive only, and "n/a" means the year is not eligible.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Held share (time-weighted)</th><th>Fee share (assigned)</th><th>R</th><th>Block-concentration interval (5th, 50th, 95th)</th><th>Eligible</th><th>Rule</th></tr></thead><tbody><tr><td>2015</td><td>0.077%</td><td>12.25%</td><td>158.7</td><td>155.2, 159.0, 161.4</td><td>no</td><td>n/a (not eligible)</td></tr><tr><td>2016</td><td>0.124%</td><td>11.62%</td><td>93.4</td><td>91.1, 93.5, 95.1</td><td>yes</td><td>meets the rule (descriptive)</td></tr><tr><td>2017</td><td>0.206%</td><td>14.57%</td><td>70.7</td><td>70.3, 70.7, 71.1</td><td>yes</td><td>meets the rule (descriptive)</td></tr><tr><td>2018 (primary test)</td><td>0.258%</td><td>16.13%</td><td>62.6</td><td>62.0, 62.6, 63.3</td><td>yes</td><td>passes</td></tr><tr><td>2019</td><td>0.284%</td><td>23.96%</td><td>84.4</td><td>84.1, 84.4, 84.7</td><td>yes</td><td>meets the rule (descriptive)</td></tr><tr><td>2020 (primary test)</td><td>0.328%</td><td>23.28%</td><td>70.9</td><td>70.7, 70.9, 71.2</td><td>yes</td><td>passes</td></tr><tr><td>2021</td><td>0.349%</td><td>31.50%</td><td>90.4</td><td>90.0, 90.4, 90.7</td><td>yes</td><td>meets the rule (descriptive)</td></tr><tr><td>2022 (primary test)</td><td>0.393%</td><td>32.01%</td><td>81.4</td><td>81.1, 81.4, 81.7</td><td>yes</td><td>passes</td></tr><tr><td>2023</td><td>0.431%</td><td>48.60%</td><td>112.8</td><td>111.9, 112.8, 113.5</td><td>yes</td><td>meets the rule (descriptive)</td></tr><tr><td>2024 (primary test)</td><td>0.480%</td><td>54.06%</td><td>112.6</td><td>111.8, 112.7, 113.4</td><td>yes</td><td>passes</td></tr><tr><td>2025 (primary test)</td><td>0.409%</td><td>57.12%</td><td>139.6</td><td>139.1, 139.6, 140.1</td><td>yes</td><td>passes</td></tr><tr><td>2026 (partial, to Dec 20)</td><td>0.425%</td><td>50.94%</td><td>119.9</td><td>119.3, 119.9, 120.4</td><td>no</td><td>n/a (not eligible)</td></tr></tbody></table></div>
+<p><b>Sensitivities (R; (a) to (d) must stay above 1.5 in every primary year; (e) is a stress test outside the rule).</b> The direction holds in every case; the size does not: in 2025 the ratio runs from 33.2 with the line at 0.1 bitcoin to 505.7 with the line at 0.001 bitcoin.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>R</th><th>(a) equal split</th><th>(b) immature coinbase out</th><th>(c) edge 0.001 BTC</th><th>(c) edge 0.1 BTC</th><th>(d) year-end holdings</th><th>(e) top 1% blocks out</th></tr></thead><tbody><tr><td>2018</td><td>62.6</td><td>102.0</td><td>62.6</td><td>75.1</td><td>27.7</td><td>67.0</td><td>66.5</td></tr><tr><td>2020</td><td>70.9</td><td>103.5</td><td>70.9</td><td>79.4</td><td>30.8</td><td>72.5</td><td>71.9</td></tr><tr><td>2022</td><td>81.4</td><td>113.9</td><td>81.4</td><td>155.2</td><td>29.1</td><td>80.3</td><td>81.7</td></tr><tr><td>2024</td><td>112.6</td><td>131.1</td><td>112.6</td><td>361.3</td><td>32.3</td><td>125.5</td><td>114.5</td></tr><tr><td>2025</td><td>139.6</td><td>159.5</td><td>139.6</td><td>505.7</td><td>33.2</td><td>138.2</td><td>139.3</td></tr></tbody></table></div>
+<p><b>Concentration (descriptive).</b> In 2025 the top 1% of blocks by fees carried 6.6% of the year's fees, and the top 10 days 7.0%. Coins 5 years old or more (262,800 blocks since they were created) were assigned 0.37% of 2025's fees.</p>
+
+<h3>What was fixed before the run</h3>
+<ul>
+<li><b>December 17, 2026:</b> exploration on the 1-in-100 discovery sample; protocol text frozen and timestamped on Bitcoin (<a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/materials/#protocol">protocol and manifest</a>).</li>
+<li><b>December 20, 2026:</b> analysis code fixed in two amendments (the frozen protocol had no analysis code; the first also set the year-by-height rule and moved the suppressed-cell check into the full pass, both described above; the second only sets how worker processes start), each timestamped before the run.</li>
+<li><b>December 20 to 21, 2026:</b> one full pass; the analysis ran once, through the run gate, after every pass-level check passed, finishing at 11:59 UTC on December 21.</li>
+</ul>
+<h3 id="how-we-measured">What we counted</h3>
+<p>Bitcoin's record lists every coin ever created and when it was spent. A transaction spends one or more coins and creates new ones; the fee is whatever the coins spent add up to beyond the new coins. We gave each spent coin a part of the fee in proportion to its value, so a transaction that spends one large coin and one tiny one puts almost all of the fee on the large one. In this run that split gave a lower ratio than the equal split we also checked; it is not a general lower bound.</p>
+<p>For holdings, we did not take a snapshot on one day. We counted how much bitcoin sat in coins of each size at the end of every block in the year, and averaged across blocks. Then we compared, year by year, the share of fees assigned to coins under 0.01 bitcoin with their share of bitcoin held. That compares a flow (fees on coins as they are spent) with a stock (coins as they sit): a coin created and spent in the same block can be assigned part of a transaction fee, but never counts as held, and coins that never move count as held all year.</p>
+<h3>Both shares on one scale</h3>
+<p>The same two series as the first chart, drawn on one scale, so the gap between them shows directly.</p>
+<figure class="fig" id="chart-shares">
+<p class="ctitle">On Bitcoin, small coins carry far more fees than value</p>
+<p class="csub">On Bitcoin, coins under 0.01 bitcoin: part of all fees, and part of all value, each year 2015 to Dec 20, 2026</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
+<line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="522" y1="169.3" y2="169.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="173.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="522" y1="92.7" y2="92.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="96.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="44" x2="522" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<text x="44.0" y="264.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2015</text>
+<text x="87.5" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2016</text>
+<text x="130.9" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2017</text>
+<text x="174.4" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2018</text>
+<text x="217.8" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2019</text>
+<text x="261.3" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2020</text>
+<text x="304.7" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2021</text>
+<text x="348.2" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2022</text>
+<text x="391.6" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2023</text>
+<text x="435.1" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2024</text>
+<text x="478.5" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2025</text>
+<text x="522.0" y="264.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2026</text>
+<text x="283.0" y="282.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Year</text>
+<polyline points="44.0,199.0 87.5,201.5 130.9,190.1 174.4,184.2 217.8,154.2 261.3,156.8 304.7,125.3 348.2,123.3 391.6,59.7 435.1,38.8 478.5,27.0 522.0,50.7" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="199.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="87.5" cy="201.5" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="130.9" cy="190.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="174.4" cy="184.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="217.8" cy="154.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="261.3" cy="156.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="304.7" cy="125.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="348.2" cy="123.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="391.6" cy="59.7" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="435.1" cy="38.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="478.5" cy="27.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="522.0" cy="50.7" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<polyline points="44.0,245.7 87.5,245.5 130.9,245.2 174.4,245.0 217.8,244.9 261.3,244.7 304.7,244.7 348.2,244.5 391.6,244.3 435.1,244.2 478.5,244.4 522.0,244.4" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="245.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="87.5" cy="245.5" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="130.9" cy="245.2" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="174.4" cy="245.0" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="217.8" cy="244.9" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="261.3" cy="244.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="304.7" cy="244.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="348.2" cy="244.5" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="391.6" cy="244.3" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="435.1" cy="244.2" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="478.5" cy="244.4" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="522.0" cy="244.4" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<text x="530" y="54.7" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">Fees</text>
+<text x="530" y="248.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">Bitcoin held</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 354" width="420" height="354" role="img">
+<line x1="50" x2="331" y1="282.0" y2="282.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="286.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="50" x2="331" y1="194.0" y2="194.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="198.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<line x1="50" x2="331" y1="106.0" y2="106.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="110.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">40%</text>
+<line x1="50" x2="331" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">60%</text>
+<text x="50.0" y="302.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2015</text>
+<text x="75.5" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016</text>
+<text x="101.1" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2017</text>
+<text x="126.6" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2018</text>
+<text x="152.2" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<text x="177.7" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<text x="203.3" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<text x="228.8" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2022</text>
+<text x="254.4" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<text x="279.9" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<text x="305.5" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<text x="331.0" y="319.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026</text>
+<text x="190.5" y="340.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Year</text>
+<polyline points="50.0,228.1 75.5,230.9 101.1,217.9 126.6,211.0 152.2,176.6 177.7,179.6 203.3,143.4 228.8,141.1 254.4,68.2 279.9,44.1 305.5,30.7 331.0,57.8" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="228.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="75.5" cy="230.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="101.1" cy="217.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="126.6" cy="211.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="152.2" cy="176.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="177.7" cy="179.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="203.3" cy="143.4" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="228.8" cy="141.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="254.4" cy="68.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="279.9" cy="44.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="305.5" cy="30.7" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="331.0" cy="57.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<polyline points="50.0,281.7 75.5,281.5 101.1,281.1 126.6,280.9 152.2,280.8 177.7,280.6 203.3,280.5 228.8,280.3 254.4,280.1 279.9,279.9 305.5,280.2 331.0,280.1" fill="none" stroke="var(--c1, #2f6fb3)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="281.7" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="75.5" cy="281.5" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="101.1" cy="281.1" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="126.6" cy="280.9" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="152.2" cy="280.8" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="177.7" cy="280.6" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="203.3" cy="280.5" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="228.8" cy="280.3" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="254.4" cy="280.1" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="279.9" cy="279.9" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="305.5" cy="280.2" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<circle cx="331.0" cy="280.1" r="4" fill="var(--c1, #2f6fb3)" fill-opacity="1"/>
+<text x="340" y="61.8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Fees</text>
+<text x="340" y="284.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Bitcoin held</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> on Bitcoin from 2015 to December 20, 2026, the top line is the share of all fees assigned to coins under 0.01 bitcoin when each fee is split by value across the coins spent; the bottom line, near zero, is their share of all bitcoin held, averaged over the year. Coins are not owners. 2026 is part of a year.</p>
+<p class="src">Source: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/outputs/shares.csv">The Economic Node, fee and held shares by year</a>.</p>
+</figure>
+<h3>Small coins were assigned tens of times their share</h3>
+<p>In the five years fixed in advance, coins under 0.01 bitcoin were assigned 16.1% of fees while holding 0.26% of the bitcoin in 2018 (R 62.6); 23.3% of fees while holding 0.33% of the bitcoin in 2020 (R 70.9); 32.0% of fees while holding 0.39% of the bitcoin in 2022 (R 81.4); 54.1% of fees while holding 0.48% of the bitcoin in 2024 (R 112.6); 57.1% of fees while holding 0.41% of the bitcoin in 2025 (R 139.6). The bar was 3. Each year also passed the check on how much a few fee-heavy blocks could move the ratio.</p>
+<p>The years we did not test show the same direction: the ratio was between 71 and 113 in 2016, 2017, 2019, 2021 and 2023. In 2015 it was 159, but the protocol set that year aside (fees under 1% of miners' pay), and 2026 is part of a year. The table starts in 2015 because earlier years had too few fees and coins for a meaningful share; the pass still read every block from 2009 for the holdings.</p>
+<h3>Why the size edge matters less than it seems</h3>
+<p>We fixed the line at 0.01 bitcoin in advance and checked one size either side. With the line at 0.001 bitcoin the ratio was higher in every tested year; at 0.1 bitcoin it was lower, between 28 and 33 in the tested years, still far above the bar. Counting holdings at the year end instead of on average, leaving out freshly mined coins that can't yet be spent, and taking out the 1% of blocks with the highest total fees moved the ratio, sometimes by a lot (2024 rose from 112.6 to 125.5 on year-end holdings), but never below the bar. These checks show the direction is robust, not that the size is stable.</p>
+<h3 id="limits">What we can't tell</h3>
+<p>The biggest limit is that a coin is not a person, and a fee belongs to a transaction, not to a coin. Exchanges, payment services and large holders create and spend small coins too, for change, for payouts, and when they gather many small coins into one. The study can't say whose money paid the fees, what any one payment cost, or whether small holders, as people, paid more than their share.</p>
+<p>It also doesn't explain the gap. Coin selection by wallets, batching and fee timing by services, changes in transaction types, and how quickly small coins are spent could all shape both its level and its change over time; none was isolated here. A fixed line at 0.01 bitcoin also stood for very different amounts of money in 2015 and 2025, so the years are not comparisons of equivalent small transfers.</p>
+<p>The study covers only the fee part of miners' pay, and it does not measure who bears the cost of the new bitcoin that made up the rest. It says nothing about whether the pattern is fair, or what would happen if fees ever had to pay for most of Bitcoin's security. Analyses that would separate turnover from fees per bitcoin spent, or break the gap down by transaction type and size, are open questions for later work, not part of this result.</p>
+<h3 id="what-this-adds">What this adds to earlier work</h3>
+<p>Earlier work sizes the fee part of Bitcoin's security bill and debates who should pay it. <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/">The Cambridge Centre for Alternative Finance (2026)</a> finds fees were 0.67% of miners' revenue in the 90 days to October 4, 2026 (our figure for 2026 to December 20 is 0.65%); it does not split fees by who pays them. <a href="https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/">Buterin (2016)</a> frames the choice between paying for security through new issuance, a charge on holding, and through fees, a charge on transacting. <a href="https://maltemoeser.de/paper/transaction-fees.pdf">Möser and Böhme (2015)</a> traced Bitcoin fees from 2011 to 2014 and found they followed fixed conventions and the size of a transaction in bytes, not the amount moved. In the work we read, we found no comparison of the fees assigned to coins of each size with the bitcoin those coins held, measured across every block of each year. That is what this study adds: fee shares by coin size set against time-weighted holdings, over Bitcoin's whole record from our own node, with a confirmatory test fixed in advance for five years. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample</td><td>Done (December 17, 2026)</td></tr>
+<tr><td>Protocol frozen in a <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/materials/#protocol">manifest timestamped on Bitcoin</a></td><td>Done (December 17, 2026)</td></tr>
+<tr><td>Analysis code fixed in amendments, timestamped before the run</td><td>Done (December 20, 2026)</td></tr>
+<tr><td>Full pass and frozen analysis, run once through the run gate</td><td>Done (December 21, 2026): all pass-level checks passed; supported</td></tr>
+<tr><td>Rebuild of the charts and their tables from the run output</td><td>Done (December 21, 2026)</td></tr>
+<tr><td>Prior work read and compared</td><td>Read and compared (December 21, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 21, 2026): methods and editorial reviews, each answered point by point</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/results_f113.json">results_f113.json</a> and <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/publication_f113.json">publication_f113.json</a> exactly as the frozen analysis wrote them, the <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/RUN.json">run record</a> and the <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/validation.json">validation output</a>.</li>
+<li><b>Code (MIT):</b> two kinds. <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/materials/#code">The frozen pass and analysis code</a> produced the results, byte for byte as fingerprinted in the <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/materials/#protocol">timestamped manifests</a>; with them and a full Bitcoin node, the pass can be rerun from the chain. <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/code/rebuild.py">The rebuild script</a> needs only the results files. It redraws the three charts and the yearly shares table; the other tables are printed from the same results files by the page generator. It derives each displayed fee share as R times the held share, so it is a redraw, not an independent recount of fees.</li>
+<li><b>Reviews:</b> <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). On Bitcoin, small coins carry far more fees than value: fee incidence by coin size on Bitcoin, 2015 to 2026. Study, version 1.0. https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
