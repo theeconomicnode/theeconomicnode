@@ -711,11 +711,12 @@ def note_page(meta, body):
 
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
-PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
-                'study or methods note, narrated by an AI-generated voice (Phonon, an open-source '
-                'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
-                'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
-                'Research, not financial advice.')
+# Dec 21, 2026 (founder: everything public in the new voice). Reader test, 12 simulated newcomers: 5 would try an episode with
+# this wording, 0 with the earlier one, which led with the voice model and "the audio adds nothing to it".
+PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Is Bitcoin used as money? What does it cost to use, and who pays? Each episode takes one question like these '
+                "and answers it from Bitcoin's public record. We say what we found and what the record can't tell us. "
+                'No price predictions. No advice to buy or sell. Each episode is one of our published studies or methods notes, '
+                'read aloud in full by an AI-generated voice. The page is the authoritative version.')
 
 def episode_for(path):
     return next((e for e in EPISODES if e['source'] == path), None)
