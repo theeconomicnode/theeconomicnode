@@ -50,7 +50,7 @@ jobs:
       - name: Test the translation tools (no network)
         run: python3 -m unittest tools/translate/test_translate.py -v
       - name: Mechanical check (numbers, links, formatting, missing or stale text)
-        run: python3 tools/translate/translate.py check
+        run: python3 tools/translate/translate.py check --base "origin/${{ github.base_ref }}"
       - name: English-edit guard (which translations this branch would take offline, and the rough review cost)
         run: python3 tools/translate/translate.py impact --base "origin/${{ github.base_ref }}"
       - name: English-freeze gate (fails while a review batch is out on a page this branch edits)
