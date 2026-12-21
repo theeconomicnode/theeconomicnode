@@ -4,16 +4,16 @@
  "title": "Is anything priced in bitcoin, or is it all dollars?",
  "version": "1.3",
  "date": "2026-12-10",
- "reader_question": "Are small bitcoin amounts more often round in dollars or round in bitcoin?",
+ "reader_question": "Are bitcoin amounts under $100 more often round in dollars or round in bitcoin?",
  "question": "Among small on-chain outputs, are amounts now more often round in dollars than round in bitcoin, and has bitcoin rounding declined?",
- "short_answer": "In 2025, small amounts were round in dollars more often than in ten-dollar bitcoin steps, but not more than in one-dollar steps. A hint, not proof; the chain shows amounts, not intentions.",
- "search_description": "From 2025, small amounts were round in dollars more often than in ten-dollar bitcoin steps, not one-dollar steps. Rounding isn't proof of pricing.",
- "finding_sentence": "From 2025, amounts under a hundred dollars were more often round in dollars than in bitcoin steps of about ten dollars, mainly because round bitcoin amounts became much rarer.",
+ "short_answer": "In 2025, amounts under $100 in one- or two-amount transactions were round in dollars more often than in ten-dollar bitcoin steps, but not one-dollar steps. Only a hint: the chain shows amounts, not intentions.",
+ "search_description": "In 2025, small bitcoin amounts were round in dollars more often than in ten-dollar bitcoin steps, but not one-dollar steps. Rounding isn't proof of pricing.",
+ "finding_sentence": "In 2025, small bitcoin amounts (under $100) were round in dollars more often than in ten-dollar bitcoin steps, but not more than in one-dollar steps.",
  "does_not_show": "No result here shows that goods or services are priced in dollars, or in bitcoin.",
- "for_you": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer bitcoin test (multiples of 0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in bitcoin, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
+ "for_you": "This study can't tell you what anything is priced in. Small on-chain amounts are rarely round in bitcoin at the ten-dollar step, and less often than ten years ago, but rounding can't confirm that prices are set in bitcoin. It can't rule out that people count in bitcoin either: by the finer bitcoin test (multiples of 0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin began without that history, so which unit an amount is set in was not settled in advance (background, not a result of this study). This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
  "discovery": {
   "number": "21.5% → 6.7%",
-  "sentence": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
+  "sentence": "Less than before: the yearly share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
  },
  "finding_type": "confirmed-narrower",
  "outcome": "Predictions held, narrower: pre-specified check on previously explored data (protocol class: confirmed, narrower)",
@@ -86,10 +86,10 @@
  "limitations": [
   "No result here shows that goods or services are priced in dollars, or in bitcoin.",
   "Outputs, not payments: change outputs are included and cannot be separated.",
-  "The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.",
+  "The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested, and the dollar and bitcoin tests are not equally strict (the dollar share is adjusted for chance, the bitcoin share is raw).",
   "At 1,000 sats, bitcoin rounding still leads; the dollar lead holds only at 10,000 sats.",
-  "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.",
-  "Lightning and custodial payments are not visible one by one on the chain."
+  "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover. Price-source differences, the lag between a wallet's price and block inclusion, and outputs moving across the $100 cutoff as the price changes could also shift the shares; none is tested.",
+  "Lightning and custodial payments are not visible one by one on the chain, so what happened off the chain is unknown."
  ],
  "related": [
   {
@@ -188,33 +188,33 @@
  "key_chart": {
   "file": "trend.svg",
   "figure": "chart-time",
-  "caption": "The title compares averages before the pandemic and recently. In the last full year, round dollars beat bitcoin amounts round to about $10, but not those round to about $1.",
-  "alt": "Line chart, 2014 to 2026: the share of small amounts that are round in bitcoin falls from about a third to under 3%, while round dollars stay between 2% and 5%."
+  "caption": "The title's numbers are yearly averages at one-dollar steps. In the last full year, round dollars beat ten-dollar bitcoin steps, but not one-dollar steps.",
+  "alt": "Line chart, 2014 to 2026 (2026 partial): bitcoin amounts round to ten dollars fall from 31% to 0.9% and those round to one dollar from 37% to 2.5%, while round dollars stay between 1.7% and 5.1%."
  },
  "charts": [
   {
    "file": "trend.svg",
    "figure": "chart-time",
-   "caption": "The title compares averages before the pandemic and recently. In the last full year, round dollars beat bitcoin amounts round to about $10, but not those round to about $1.",
-   "alt": "Line chart, 2014 to 2026: the share of small amounts that are round in bitcoin falls from about a third to under 3%, while round dollars stay between 2% and 5%."
+   "caption": "The title's numbers are yearly averages at one-dollar steps. In the last full year, round dollars beat ten-dollar bitcoin steps, but not one-dollar steps.",
+   "alt": "Line chart, 2014 to 2026 (2026 partial): bitcoin amounts round to ten dollars fall from 31% to 0.9% and those round to one dollar from 37% to 2.5%, while round dollars stay between 1.7% and 5.1%."
   },
   {
    "file": "size.svg",
    "figure": "chart-size",
-   "caption": "Among amounts over ten thousand dollars, 10.9% were round bitcoin amounts and 0.4% round dollar amounts. Only amounts under a hundred dollars favored dollars.",
+   "caption": "Among amounts over ten thousand dollars, 10.9% were round in ten-dollar bitcoin steps and 0.4% in dollars. Dollars led only under a hundred dollars.",
    "alt": "Bar chart for 2025, by size of amount. Under $100: 3.9% round in dollars, 2.0% in ten-dollar bitcoin steps, 5.6% in one-dollar steps. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."
   },
   {
    "file": "calm.svg",
    "figure": "chart-calm",
-   "caption": "On calm days more amounts were round in dollars: 5.5% on the calmest days and 1.2% on the most volatile.",
+   "caption": "On calm days more amounts were round in dollars: 5.5% where the price moved least and 1.2% where it moved most.",
    "alt": "Bar chart for 2025 of amounts under $100, by how far the price moved that day. Calmest days (under 2%): 5.5% round in dollars, 1.9% in ten-dollar bitcoin steps. 2% to 4%: 4.1% and 2.1%. 4% to 8%: 2.0% and 2.1%. Over 8%: 1.2% and 2.8%."
   },
   {
    "file": "gap.svg",
    "figure": "chart-gap",
-   "caption": "On calm days, round dollar amounts and round bitcoin amounts were about even before 2025, so a rule we set in advance dates the dollar lead from 2025.",
-   "alt": "Bar chart, 2018 to 2026: small amounts were round in dollars more often than in ten-dollar bitcoin steps only in 2021, 2022, 2025 (1.9 in 100 more) and 2026 (1.4 more)."
+   "caption": "In the last full year, round dollars led ten-dollar bitcoin steps on all days and calm days, but one-dollar steps led round dollars on all days.",
+   "alt": "Bar chart, 2018 to 2026 (2026 partial): on all days, small amounts were round in dollars more often than in ten-dollar bitcoin steps only in 2021, 2022, 2025 (1.9 in 100 more) and 2026 (1.4 more). On calm days the lead was 3.0 in 2025; 2023 and 2024 were too close to call."
   }
  ],
  "mentions": [
@@ -353,7 +353,7 @@
    "id": "F2",
    "kind": "observation",
    "status": "supported",
-   "text": "The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.",
+   "text": "The share of small simple outputs round to 1,000 sats, averaged over yearly shares, was 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial).",
    "basis": {
     "evidence": "confirmatory",
     "test": "T5"
@@ -363,7 +363,7 @@
    "id": "F3",
    "kind": "observation",
    "status": "supported",
-   "text": "The decline holds without the July–September 2015 spam months and when the comparison starts in 2016.",
+   "text": "The decline holds with July–September 2015 excluded (a calendar window, not identified spam) and when the comparison starts in 2016.",
    "basis": {
     "evidence": "confirmatory",
     "test": "A1"
@@ -383,7 +383,7 @@
    "id": "I4",
    "kind": "inference",
    "status": "supported",
-   "text": "The lasting dollar lead starts in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
+   "text": "Within the observed years, the dollar lead that lasts starts in 2025 on all days and on calm days alike (our implemented dating rule); on calm days dollars were also ahead in 2020–22, and 2023–24 were too close to call.",
    "basis": {
     "evidence": "confirmatory",
     "test": "A2"
@@ -403,7 +403,7 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "supported",
-   "text": "Small on-chain outputs are round in dollars more often than in bitcoin, consistent with amounts chosen in dollars; this is not evidence of prices set in dollars.",
+   "text": "At ten-dollar bitcoin steps, small on-chain outputs were round in dollars more often than in bitcoin in 2025; at one-dollar steps bitcoin led. This is not evidence of amounts chosen in dollars or of prices set in dollars.",
    "basis": {
     "evidence": "interpretive"
    }
@@ -412,7 +412,7 @@
    "id": "I3",
    "kind": "interpretation",
    "status": "unresolved",
-   "text": "The bitcoin rounding of large outputs is consistent with custody, exchange and treasury movements, not evidence of pricing; the data cannot tell these apart.",
+   "text": "Custody, exchange and treasury movements are possible sources of the bitcoin rounding of large outputs, among others; none is identified here, and it is not evidence of pricing.",
    "basis": {
     "evidence": "interpretive"
    }
@@ -429,7 +429,7 @@
    "finding": "F1",
    "alternative": "sample definition: calm days only (daily price range within about 3%)",
    "result": "holds",
-   "note": "2025: 4.97% in dollars against 1.96% at 10,000 sats; 95% interval of the difference +2.70 to +3.30 points."
+   "note": "2025: 4.97% in dollars against 1.95% at 10,000 sats; 95% interval of the difference +2.70 to +3.30 points."
   },
   {
    "finding": "F1",
@@ -729,11 +729,21 @@
    "date": "2026-12-21",
    "version": "1.3",
    "type": "revision",
-   "text": "Wording and chart titles only, after a full reading re-pass: a finding sentence that gives the years and the $100 limit; \"In 30 seconds\" shortened to about 120 words with its figures kept; bitcoin amounts written as 0.0001 and 0.00001 bitcoin in the article and on the charts instead of sats; four chart titles that state a figure; the longer \"In 30 seconds\" text kept word for word in \"Methods and full results\".",
+   "text": "Wording and chart titles only, after a full reading re-pass: a finding sentence that gives the years and the $100 limit; \"In 30 seconds\" shortened to about 120 words with its figures kept; bitcoin amounts written as 0.0001 and 0.00001 bitcoin in the article and on the charts instead of sats; four chart titles that state a figure; the first of the older \"In 30 seconds\" bullets kept word for word in \"Methods and full results\" (the other bullets were rewritten; the earlier wording is in the version history).",
    "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording and chart titles only; no number, finding or qualification changed.",
    "updated": "Finding sentence, summary points and chart titles reworded. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.3",
+   "type": "revision",
+   "text": "Wording, scope and links only, after two outside AI reviews (methods and editorial) of the re-passed page: the finding sentence no longer says why bitcoin rounding fell and names the year and the two bitcoin steps; \"In 30 seconds\" says which averages and steps are meant and what the shares count; \"What this means for you\" and the questions say plainly that rounding can't show what anything is priced in; the long-run change in the gap is described as arithmetic, not a cause; the calm-day check is labeled an implementation variant of the amendment's A2, with its three differences listed (population, price input, dating rule); \"tied\" years are described as inconclusive; mechanisms such as inscriptions, volatility and wallet defaults are labeled hypotheses; price-source, timing and $100-cutoff effects were added to the limits; four chart titles, subtitles, captions and alt texts name their scope; the 2019 calm-day gap label (−2.3), the 2020 net dollar share (3.938%) and the 2025 calm-day 10,000-sat share (1.95%) were corrected from full precision; both 2026 bars of the gap chart are labeled to December 8; this log no longer claims all older summary bullets were kept.",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording, labels and three display roundings. No test result, finding or frozen number changed.",
+   "updated": "Wording, scope and labels reworded; three display roundings corrected. No test result or finding changed."
   }
  ],
  "connections": [],
@@ -791,7 +801,7 @@
   }
  ],
  "at_a_glance": {
-  "question": "Are small amounts recorded on Bitcoin's blockchain round in dollars more often than they are round in bitcoin, and has rounding in bitcoin declined?",
+  "question": "Are amounts under $100 recorded on Bitcoin's blockchain round in dollars more often than they are round in bitcoin, and has rounding in bitcoin declined?",
   "data": "Every block from 0 to 979,414 (December 9, 2026), read from a full node; outputs of 1,000 sats or more valued at the daily US dollar close (Bitview), August 16, 2010 to December 9, 2026; calm days from Kraken's daily price range",
   "sample": "All eligible outputs, not a sample, by year, transaction shape and size. Headline group, small outputs (under $100) in simple transactions: 70,736,591 in 2025",
   "measure": "Net round-dollar share = (outputs within 1% of a round dollar figure − half the outputs in the bands 3–5% away) ÷ all outputs; round-bitcoin share = exact multiples of 10,000 sats (or 1,000 sats) ÷ all outputs",
@@ -802,7 +812,7 @@
    "T3, dollars ahead of 1,000-sat rounding: fail",
    "T5 and A1, 1,000-sat rounding lower in 2022–26 than 2015–19: pass",
    "T6, large outputs round in bitcoin more than in dollars: pass",
-   "A2, same crossover year on calm days: 2025 (class C1)",
+   "A2, same crossover year on calm days, as implemented in our code: 2025 (class C1)",
    "Outcome: confirmed, narrower"
   ],
   "main_threat": "The two measures are built differently: the dollar test is relative (within 1%) and the bitcoin test is a fixed step (10,000 sats), which fewer small outputs can meet as the price rises. Outputs are not payments: change, purchases and service defaults all count"
@@ -817,7 +827,7 @@
   "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
  },
  "quote_line": {
-  "finding": "From 2025, amounts under a hundred dollars were more often round in dollars than in bitcoin steps of about ten dollars, mainly because round bitcoin amounts became much rarer.",
+  "finding": "In 2025, small bitcoin amounts (under $100) were round in dollars more often than in ten-dollar bitcoin steps, but not more than in one-dollar steps.",
   "limit": "No result here shows that goods or services are priced in dollars, or in bitcoin."
  },
  "doi": "10.5281/zenodo.25476632"
