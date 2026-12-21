@@ -2,15 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02.
 
-The description largely reflects the study, but the title and parts of the explanation need clarification. The supplied material does not include the video itself.
+The description accurately conveys the main finding and its limits, but the claim table misquotes the source. The video title also needs to say what was measured.
 
 ## Findings
 
-- **F1** (major, rule 8, video title): “Dollars, euros or yen: which shows up most in Bitcoin?” does not say that the question is about amounts rounding to currency figures. A cold reader could take it as a question about currency use more broadly.  
-  Fix: Use: “Which currency do Bitcoin amounts round to most?”
-- **F2** (major, rule 8, youtube part 1): In “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there,” “there” could mean either the 3%–5% bands or the amounts near the round number.  
-  Fix: Say that amounts 3% to 5% from a round number show how many chance alone would put within 1% of it.
-- **F3** (major, rule 10, youtube part 1): The post says amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that doing so can move their estimates up or down. That is useful context for “about 13 times the euro’s.”  
-  Fix: Add: “Setting aside dollar-round amounts can move the other currencies’ estimates either way.”
-- **F4** (major, rule 10, youtube part 1, chart description): The chart lists the yuan at 0.15% and the euro at 0.19%, but the description does not explain why the euro is read as a faint pattern and the yuan is not.  
-  Fix: Add that the yuan’s 0.15% was not a pattern the study could pick out: 3 of its 16 made-up exchange rates gave as much.
+- **F1** (critical, rule 10, Claim table): The support attributes the quoted passage beginning “Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts...” to the page summary, but that passage is not a verbatim quote from the supplied page or study.json. Its substance is supported.  
+  Fix: Replace the quotation with the actual study.json short answer, beginning: “Under $10,000, about 2.7 in every 100 Bitcoin amounts were round in US dollars more than luck would give”.
+- **F2** (major, rule 8, Video title): “Which shows up most in Bitcoin?” does not tell a cold reader that the question concerns round-number patterns in recorded amounts, rather than currency use across Bitcoin.  
+  Fix: Use the study’s reader question: “Which currency are amounts recorded on Bitcoin's network round in?”
+- **F3** (minor, rule 0, YouTube part 1): The description starts with the question and counting method before reaching the finding. The house voice calls for the finding in the first one or two sentences.  
+  Fix: Place the study’s finding immediately after the opening question: “From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.”

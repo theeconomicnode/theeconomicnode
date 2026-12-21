@@ -1,70 +1,61 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "f4cce40b6ec429809d855ec5cd0fce141cd6c6a88fd29c50f6c8ad840f63f83b",
+ "post_sha256": "c8b5c6a1e5a2d05976bd3c48ff8c73578aca020c59927644144a95ad852506cb",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "a1b40a6ed1e9d1918bc1c1f238f91a530e22958d55876ce5b47ed4c29cf9c34a",
+ "source_sha256": "3f56bcc8af88e8bf152fd473c85f618e6903fefdebdeed3c278fee67d639ac0b",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0248,
+ "cost_usd": 0.0235,
  "usage": {
-  "prompt_tokens": 28815,
-  "completion_tokens": 4138,
-  "total_tokens": 32953,
+  "prompt_tokens": 28732,
+  "completion_tokens": 3639,
+  "total_tokens": 32371,
   "prompt_tokens_details": {
-   "cached_tokens": 8285,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3466,
+   "reasoning_tokens": 3072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description largely reflects the study, but the title and parts of the explanation need clarification. The supplied material does not include the video itself.",
+ "verdict": "The description accurately conveys the main finding and its limits, but the claim table misquotes the source. The video title also needs to say what was measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "video title",
-   "problem": "“Dollars, euros or yen: which shows up most in Bitcoin?” does not say that the question is about amounts rounding to currency figures. A cold reader could take it as a question about currency use more broadly.",
-   "fix": "Use: “Which currency do Bitcoin amounts round to most?”"
+   "severity": "critical",
+   "rule": 10,
+   "where": "Claim table",
+   "problem": "The support attributes the quoted passage beginning “Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts...” to the page summary, but that passage is not a verbatim quote from the supplied page or study.json. Its substance is supported.",
+   "fix": "Replace the quotation with the actual study.json short answer, beginning: “Under $10,000, about 2.7 in every 100 Bitcoin amounts were round in US dollars more than luck would give”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "In “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there,” “there” could mean either the 3%–5% bands or the amounts near the round number.",
-   "fix": "Say that amounts 3% to 5% from a round number show how many chance alone would put within 1% of it."
+   "where": "Video title",
+   "problem": "“Which shows up most in Bitcoin?” does not tell a cold reader that the question concerns round-number patterns in recorded amounts, rather than currency use across Bitcoin.",
+   "fix": "Use the study’s reader question: “Which currency are amounts recorded on Bitcoin's network round in?”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "The post says amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that doing so can move their estimates up or down. That is useful context for “about 13 times the euro’s.”",
-   "fix": "Add: “Setting aside dollar-round amounts can move the other currencies’ estimates either way.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1, chart description",
-   "problem": "The chart lists the yuan at 0.15% and the euro at 0.19%, but the description does not explain why the euro is read as a faint pattern and the yuan is not.",
-   "fix": "Add that the yuan’s 0.15% was not a pattern the study could pick out: 3 of its 16 made-up exchange rates gave as much."
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "The description starts with the question and counting method before reaching the finding. The house voice calls for the finding in the first one or two sentences.",
+   "fix": "Place the study’s finding immediately after the opening question: “From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses the named AI voice, reproduces the published text word for word apart from the opening and closing, and has the stated chapters, duration and subtitles.",
-  "Whether a human editor approved the narration; the source records approval of the study, not the video.",
-  "Whether the chart as displayed retains its source line, labels, units, date range and caption; the chart image was not supplied.",
-  "Whether Phonon is an open-source text-to-speech model."
+  "Whether the narration reproduces the named published sections word for word, apart from its opening and closing; the video audio or script was not supplied.",
+  "Whether the video uses Phonon, includes subtitles for every sentence, and has the stated duration and chapter timings.",
+  "Whether the chart as displayed in the video retains its source line, labels, units and caption; only its description was supplied."
  ],
  "responses": {}
 }
