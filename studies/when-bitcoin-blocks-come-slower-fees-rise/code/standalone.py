@@ -82,10 +82,10 @@ def restate(svg, title, subtitle, note):
 # What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
-SPEC = {'supply.svg': ("Bitcoin's blocks per day drift from one fortnight to the next", 'Blocks per day in each two-week period, 2016–2024', "Dashed line: the 144 blocks a day Bitcoin's rules aim for. Source: theeconomicnode.com", []),
- 'scatter.svg': ('When bitcoin blocks came faster, fees were lower', 'Change in blocks per day (across) and in the typical fee rate (up), between two-week periods, 2016–2024', 'Each dot is one pair of periods; 3 beyond the edges are drawn at the edge. Source: theeconomicnode.com', []),
- 'ends.svg': ('The cheapest bitcoin fees moved most when blocks sped up', '% change in fee rate for 1% more blocks per day, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', []),
- 'open.svg': ('Fuller blocks, mining concentration: effect on bitcoin fees not settled', 'Change in how strongly fees respond, as a share of the usual response, 2016–2024', 'Lines show the 95% range. Source: theeconomicnode.com', [])}
+SPEC = {'supply.svg': ("Bitcoin's pace of blocks drifted from one two-week period to the next", 'Blocks per day in each two-week period, 2016–2024', "Dashed line: the 144 blocks a day Bitcoin's rules aim for. Blocks, not people. Source: The Economic Node.", []),
+ 'scatter.svg': ('When bitcoin blocks came slower, fees were higher', 'How blocks per day changed (across) and how the typical fee rate changed (up) between two-week periods, 2016–2024', 'Each dot is one pair of periods; 3 beyond the edges are drawn at the edge. Orange line: the average pattern. Blocks and fee rates, not people. Source: The Economic Node.', []),
+ 'ends.svg': ('With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher', 'How much higher fee rates were in two-week periods with 10% fewer blocks a day than the period before, 2016–2024', "Thin lines: the 95% range. Cheap and dear end: what the cheapest and dearest 10% of each block's space paid. Blocks and fee rates, not people. Source: The Economic Node.", []),
+ 'open.svg': ('Fuller blocks, mining concentration: effect on bitcoin fees not settled', 'Change in how strongly fees respond, as a share of the usual response, 2016–2024', 'Lines show the 95% range. Blocks and fee rates, not people. Source: The Economic Node.', [])}
 
 
 def apply(out):

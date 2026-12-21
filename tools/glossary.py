@@ -110,9 +110,12 @@ def body(S, root, reg_studies):
     data, shown = load(root), entries(root, reg_studies)
     topics = [t for t in data.get('topics', []) if any(x['topic'] == t['id'] for x in shown)]
     label = {t['id']: t['label'] for t in data.get('topics', [])}
-    out = ['<div class="gl">', '<p class="kicker-top">Glossary</p>', '<h1>TEN operational definitions</h1>',
-           '<p class="lede">What our measures and key words mean, in plain language, and exactly how we count them. Cite any '
-           'entry by its link.</p>',
+    out = ['<div class="gl">', '<h1>Glossary</h1>',
+           '<p class="lede">What the words in our studies mean, in plain language, and exactly how we count each measure. '
+           'These are TEN\'s operational definitions: cite any entry by its link.</p>',
+           # Kept in English only: its text is the list of basic words, so each new word would restart every translation.
+           (lambda w: '<!--en-only--><p>New to Bitcoin? Start with the basic words: ' + ', '.join(w) + '.</p><!--/en-only-->' if w else '')(
+               [f'<a href="#{e(x["id"])}">{e(x["term"].split(" (")[0].lower())}</a>' for x in shown if x.get('topic') == 'words']),
            '<p class="muted small">A measure\'s wording never changes in place: a changed definition becomes a new, dated '
            'version in our <a href="/methods/measures/">measures registry</a>.</p>',
            '<div class="tools"><input type="search" id="gl-q" placeholder="Search terms, such as turnover or fee" '
@@ -167,7 +170,10 @@ function run(){var s=q.value.trim().toLowerCase(),hits=terms.filter(ok),big=term
  az.forEach(function(a){var on=hits.some(function(t){return t.dataset.l===a.dataset.l});a.classList.toggle('off',!on);a.setAttribute('aria-disabled',String(!on))});
  more.hidden=!big||hits.length<=lim;more.textContent='Show '+Math.min(B,hits.length-lim)+' more of '+(hits.length-lim);
  var sc=R.querySelector('.sclear');if(sc)sc.hidden=!q.value;R.querySelector('#gl-count').textContent=hits.length+(hits.length==1?' entry':' entries');R.querySelector('#gl-empty').classList.toggle('none',hits.length>0)}
-q.addEventListener('input',function(){lim=B;run()});chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;lim=B;run()})});
+function save(){var u=new URLSearchParams(location.search),t=q.value.trim();if(g!=='all')u.set('topic',g);else u.delete('topic');
+ if(t)u.set('q',t);else u.delete('q');var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}
+(function(){var u=new URLSearchParams(location.search);if(chips.some(function(c){return c.dataset.g===u.get('topic')}))g=u.get('topic');if(u.get('q'))q.value=u.get('q')})();
+q.addEventListener('input',function(){lim=B;run();save()});chips.forEach(function(c){c.addEventListener('click',function(){g=c.dataset.g;lim=B;run();save()})});
 more.addEventListener('click',function(){lim+=B;run()});
 az.forEach(function(a){a.addEventListener('click',function(ev){if(a.classList.contains('off')){ev.preventDefault();return}
  var i=terms.filter(ok).findIndex(function(t){return t.dataset.l===a.dataset.l});if(i>=lim){lim=i+B;run()}})});

@@ -24,8 +24,13 @@
   },
   {
    "kind": "text",
-   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
-   "tr": "सैकड़ों मिलियन लेनदेन के साथ, दो समूहों के बीच लगभग हर अंतर \"सांख्यिकीय रूप से महत्वपूर्ण\" निकल आता है। इसका मतलब बस इतना है कि डेटा को \"कोई अंतर नहीं\" वाली बात से मिलाना कठिन है। यह नहीं बताता कि अंतर इतना बड़ा है या नहीं कि किसी को Bitcoin के बारे में अपनी समझ बदलनी चाहिए। इसलिए परीक्षण चलाने से पहले हमारा हर प्रोटोकॉल अब दो और संख्याएँ तय करता है: सबसे छोटा प्रभाव जो मायने रखेगा, और सबसे छोटा प्रभाव जिसे परीक्षण पहचान सकता है।"
+   "en": "With hundreds of millions of transactions to count, even a tiny difference can pass a statistics test. Passing only says the difference is hard to explain by luck alone. It does not say the difference is big enough to matter. So before each test, we write down how big a difference would have to be to matter, and whether the test is able to spot one that size.",
+   "tr": "सैकड़ों मिलियन लेनदेन गिनने हों तो बहुत छोटा अंतर भी सांख्यिकीय परीक्षण पास कर सकता है। पास होने का मतलब केवल इतना है कि अंतर को अकेले संयोग से समझाना कठिन है। इसका मतलब यह नहीं कि अंतर इतना बड़ा है कि मायने रखे। इसलिए हर परीक्षण से पहले हम लिख लेते हैं कि अंतर को मायने रखने के लिए कितना बड़ा होना ज़रूरी होता, और क्या परीक्षण उस आकार के अंतर को पकड़ सकता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.",
+   "tr": "<b>उदाहरण के लिए:</b> एक अध्ययन ने पहले से तय किया कि किसी अंतर को गिने जाने के लिए कम से कम दोगुना बदलना होगा। मापा गया बदलाव लगभग आठगुना था, इसलिए वह गिना गया। एक दूसरे परीक्षण में कसौटी कम से कम 50% की कमी थी, और परिणाम अधिकतम 47.2% था। उस मामूली चूक को \"पूरी नहीं हुई\" के रूप में दर्ज किया गया।"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>पद्धति नोट: एक पद्धतिगत व्याख्या, कोई अनुभवजन्य निष्कर्ष नहीं।</b> यह बताता है कि हम कैसे काम करते हैं। यह कोई परिणाम नहीं बताता, इसका कोई परिणाम-प्रकार नहीं होता और इसे अध्ययन के रूप में नहीं गिना जाता।"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>इस पृष्ठ के बारे में:</b> यह बताता है कि हम कैसे काम करते हैं। यह हमारे अध्ययनों में से नहीं है और कोई नया निष्कर्ष नहीं बताता।"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "सैकड़ों मिलियन लेनदेन के साथ, दो समूहों के बीच लगभग हर अंतर \"सांख्यिकीय रूप से महत्वपूर्ण\" निकल आता है। इसका मतलब बस इतना है कि डेटा को \"कोई अंतर नहीं\" वाली बात से मिलाना कठिन है। यह नहीं बताता कि अंतर इतना बड़ा है या नहीं कि किसी को Bitcoin के बारे में अपनी समझ बदलनी चाहिए। इसलिए परीक्षण चलाने से पहले हमारा हर प्रोटोकॉल अब दो और संख्याएँ तय करता है: सबसे छोटा प्रभाव जो मायने रखेगा, और सबसे छोटा प्रभाव जिसे परीक्षण पहचान सकता है।"
   },
   {
    "kind": "text",
@@ -74,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
-   "tr": "इन्हें पहले से तय करना उसी कारण से मायने रखता है जिस कारण परीक्षणों को पहले से तय करना मायने रखता है (<a href=\"/methods/notes/why-we-timestamp-protocols/\">हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं</a>): जवाब दिखने के बाद यह तय कर लेना बहुत आसान है कि जो प्रभाव हमें मिल गया, वही ठीक उतना बड़ा है जितना मायने रखता है। उस तारीख़ से पहले फ़्रीज़ किए गए प्रोटोकॉल, जिनमें <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई bitcoin में कीमतें तय करता है?] का भी प्रोटोकॉल शामिल है, ये दो संख्याएँ नहीं बताते थे।"
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, did not state these two numbers.",
+   "tr": "इन्हें पहले से तय करना उसी कारण से मायने रखता है जिस कारण परीक्षणों को पहले से तय करना मायने रखता है (<a href=\"/methods/notes/why-we-timestamp-protocols/\">हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं</a>): जवाब दिखने के बाद यह तय कर लेना बहुत आसान है कि जो प्रभाव हमें मिल गया, वही ठीक उतना बड़ा है जितना मायने रखता है। उस तारीख़ से पहले फ़्रीज़ किए गए प्रोटोकॉल, जिनमें <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ bitcoin में आँका जाता है, या सब कुछ डॉलर में?] का भी प्रोटोकॉल शामिल है, ये दो संख्याएँ नहीं बताते थे।"
   },
   {
    "kind": "text",
@@ -84,8 +94,8 @@
   },
   {
    "kind": "text",
-   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
-   "tr": "हमारा अध्ययन <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [बड़े bitcoin कॉइन ज़्यादा तेज़ी से स्थानांतरित होते हैं, लेकिन अंतर घटा है] पूछता है कि अलग-अलग आकार के कॉइन में रखा bitcoin कितनी तेज़ी से खर्च होता है, और क्या यह इन तीन अवधियों के बीच बदला: 2014–19, 2020–22 और 2023–25। इसके अवधि-परीक्षण ने आकार के अनुसार खर्च होने की दर के अंतर और अवधियों के बीच बदलाव, दोनों के लिए सार्थक प्रभाव <b>2 गुना</b> तय किया। प्रोटोकॉल इसका कारण एक पंक्ति में देता है: इससे छोटे अंतर इस बात को नहीं बदलते कि पाठक को अलग-अलग आकार के कॉइन के खर्च होने के ढंग का वर्णन कैसे करना चाहिए।"
+   "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
+   "tr": "हमारा अध्ययन <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin पर बड़े कॉइन ज़्यादा तेज़ी से खर्च होते हैं, पर अंतर घटा है] पूछता है कि अलग-अलग आकार के कॉइन में रखा bitcoin कितनी तेज़ी से खर्च होता है, और क्या यह इन तीन अवधियों के बीच बदला: 2014–19, 2020–22 और 2023–25। इसके अवधि-परीक्षण ने आकार के अनुसार खर्च होने की दर के अंतर और अवधियों के बीच बदलाव, दोनों के लिए सार्थक प्रभाव <b>2 गुना</b> तय किया। प्रोटोकॉल इसका कारण एक पंक्ति में देता है: इससे छोटे अंतर इस बात को नहीं बदलते कि पाठक को अलग-अलग आकार के कॉइन के खर्च होने के ढंग का वर्णन कैसे करना चाहिए।"
   },
   {
    "kind": "text",
@@ -119,13 +129,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>पूरी समष्टि की गिनती।</b> वह अध्ययन हर कॉइन गिनता है। इसके अंतराल महीनों की पुनर्प्रतिचयन (resampling) से आते हैं, और वे बताते हैं कि कोई आँकड़ा खास महीनों पर कितना निर्भर है, नमूना लेने से पैदा हुई अनिश्चितता नहीं। इसका प्रोटोकॉल दर्ज करता है कि अन्वेषण में देखे गए प्रभाव (कॉइन के आकार के अनुसार टर्नओवर के अनुपात लगभग 8 से 100 से अधिक तक) 2 गुना से कहीं ज़्यादा हैं, इसलिए विफलता जानकारी देने वाली होती।"
+   "en": "<b>Population counts.</b> The coin-size study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>पूरी समष्टि की गिनती।</b> सिक्का-आकार अध्ययन हर सिक्का गिनता है। इसके अंतराल महीनों की पुनर्प्रतिचयन (resampling) से आते हैं, और वे बताते हैं कि कोई आँकड़ा खास महीनों पर कितना निर्भर है, नमूना लेने से पैदा हुई अनिश्चितता नहीं। इसका प्रोटोकॉल दर्ज करता है कि अन्वेषण में देखे गए प्रभाव (आकार के अनुपात लगभग 8 से 100 से अधिक तक) 2 गुना से कहीं ज़्यादा हैं, इसलिए विफलता जानकारी देने वाली होती।"
   },
   {
    "kind": "text",
-   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
-   "tr": "<b>सीमाएँ (bounds)।</b> कुछ मात्राएँ केवल सीमाओं के भीतर ज्ञात होती हैं। उस अध्ययन में सबसे बड़े कॉइन का स्टॉक सटीक रूप से ज्ञात नहीं, केवल सीमाओं के भीतर ज्ञात है, इसलिए उसके परीक्षण का परिणाम उन्हीं सीमाओं से तय हुआ, और \"सीमाओं के आधार पर निर्णय नहीं हो सका\" को एक संभावित परिणाम के रूप में पहले से प्रोटोकॉल में लिखा गया था। जो परिणाम सीमाओं के बीच आता है, उसे अनसुलझा बताया जाता है, उसे ज़बरदस्ती किसी फ़ैसले में नहीं ढाला जाता।"
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In the same study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>सीमाएँ (bounds)।</b> कुछ मात्राएँ केवल सीमाओं के भीतर ज्ञात होती हैं। उसी अध्ययन में सबसे बड़े सिक्कों का स्टॉक सटीक रूप से ज्ञात नहीं, केवल सीमाओं के भीतर ज्ञात है, इसलिए उसके परीक्षण का परिणाम उन्हीं सीमाओं से तय हुआ, और \"सीमाओं के आधार पर निर्णय नहीं हो सका\" को एक संभावित परिणाम के रूप में पहले से प्रोटोकॉल में लिखा गया था। जो परिणाम सीमाओं के बीच आता है, उसे अनसुलझा बताया जाता है, उसे ज़बरदस्ती किसी फ़ैसले में नहीं ढाला जाता।"
   },
   {
    "kind": "text",
@@ -146,6 +156,11 @@
    "kind": "text",
    "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
    "tr": "यह समझाता है कि प्रभाव के आकार को कैसे आँका जाता है। यह नहीं समझाता कि हर अध्ययन अपनी विशेष सीमा कैसे चुनता है; हर प्रोटोकॉल अपना कारण अपने ढंग से देता है, और उसे अध्ययन की सामग्री के साथ पढ़ा जा सकता है। सीमाएँ पहले से तय किए गए निर्णय हैं, जो आकलन पर निर्भर करते हैं, सार्वभौमिक स्थिरांक नहीं, और कोई पाठक उचित रूप से अलग सीमा पसंद कर सकता है। डेटा और कोड प्रकाशित हैं, इसलिए कोई भी अपनी सीमा लागू कर सकता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> Both examples on this page come from it.",
+   "tr": "<b>इसे आगे पढ़ें:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin पर बड़े सिक्के ज़्यादा तेज़ी से खर्च होते हैं, पर अंतर घटा है] इस पृष्ठ के दोनों उदाहरण इसी से आए हैं।"
   },
   {
    "kind": "text",
@@ -171,6 +186,16 @@
    "kind": "text",
    "en": "December 14, 2026",
    "tr": "14 दिसंबर 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "अद्यतन"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 दिसंबर 2026"
   },
   {
    "kind": "text",

@@ -54,8 +54,8 @@ PRIORITIES = ('essential', 'high', 'optional')
 MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
 GAP_DAYS = 2          # suggested spacing between a study's supporting posts
 SIMILAR = 0.5         # word-overlap (Jaccard) above which two posts count as the same post rewritten
-POST_TIME = dt.time(14, 50)
-FILL_TODAY_BEFORE = dt.time(12, 30)   # a post filled for today needs its outside review and merge before POST_TIME
+POST_TIME = q.DAILY_POST_TIME        # New York time (4 PM daily post, founder Dec 18, 2026)
+FILL_TODAY_BEFORE = dt.time(13, 40)  # New York time: a post filled for today needs its review and merge before POST_TIME
 CARRIED = ('announcement', 'discovery')   # candidates another post of the package already carries
 NUM = re.compile(r'(?<![\w.])\$?\d[\d,]*(?:\.\d+)?%?')
 STOP = set('a an the of in and or to is are was were be been that this it its as at by for on with from than not no but '
@@ -118,9 +118,180 @@ def announcement(slug):
     return '\n'.join(part.get('text', '') for part in th[-1].data.get('parts', [])) if th else ''
 
 
+# Founder, Dec 19, 2026 (release-process audit, items 1 and 5): a bank is written before its study's release, and the
+# writing rules can change after that. Two checks keep it current. (1) Every post a bank can queue, and every part of its
+# announcement, gets the same text rules as a queued post (tools/distribute/check.py: plain words, standalone openers,
+# context-free parts, present-tense rules, banned and evidence-boundary wording), so a stale bank fails on the release
+# pull request, not on release morning. (2) A bank for a study not yet released carries `standard = "<hash>"`, the hash of
+# the writing rules it was last read against (STANDARD_FILES). When any of them changes, the stamp no longer matches and
+# the bank must be re-read against the new rules and restamped: `python3 tools/distribute/bank.py stamp <bank>`.
+STANDARD_FILES = ('distribution/WRITING-STANDARD.md', 'distribution/VOICE.md', 'distribution/EVIDENCE-WORDS.md',
+                  'distribution/PLAYBOOK.md#3-7')   # PLAYBOOK: sections 3 to 7f only (what a post may say, voice, formats)
+
+
+def standard_hash(root=None):
+    """Short hash of the writing rules a bank is checked against (STANDARD_FILES)."""
+    import hashlib
+    root = root or q.ROOT
+    h = hashlib.sha256()
+    for spec in STANDARD_FILES:
+        path, _, sect = spec.partition('#')
+        try:
+            with open(os.path.join(root, path), encoding='utf-8') as f:
+                text = f.read()
+        except OSError:
+            text = ''
+        if sect:
+            m = re.search(r'^## 3\. .*?(?=^## 8\. )', text, re.S | re.M)
+            text = m.group(0) if m else text
+        h.update(path.encode() + b'\0' + text.encode() + b'\0')
+    return h.hexdigest()[:12]
+
+
+def upcoming(slug, today=None):
+    """True until the study's launch is packaged: its release day is still ahead, or it is today and package.py has not
+    queued the launch thread yet."""
+    today = today or dt.date.today()
+    try:
+        with open(os.path.join(study_dir(slug), 'study.json'), encoding='utf-8') as f:
+            d = dt.date.fromisoformat(json.load(f).get('date'))
+    except OSError:
+        return False
+    except (ValueError, TypeError):
+        return True   # no valid date yet (not booked): the launch is ahead
+    if d != today:
+        return d > today
+    return not os.path.isdir(os.path.join(q.QUEUE, f'{d}-{slug}-thread'))
+
+
+class _Draft:
+    """A bank post or announcement shaped like a queued post, so check.py's text rules apply to it unchanged."""
+    def __init__(self, pid, bluesky_parts, x_parts, kind='study'):
+        self.id, self.kind = pid, kind
+        self.scheduled = dt.datetime.now(dt.timezone.utc)
+        self._p = {'bluesky': [{'text': t} for t in bluesky_parts], 'x': [{'text': t} for t in x_parts]}
+        self.platforms = [k for k, v in self._p.items() if v]
+
+    def parts(self, platform):
+        return self._p.get(platform, [])
+
+
+def text_rules(pid, bluesky_parts, x_parts, alts=()):
+    """(errors, warnings) of check.py's post text rules for one bank post or the announcement, plus postqueue's content
+    rules (banned, caution and evidence-boundary wording; addresses, keys, IPs) on the texts and the graphics' alt text."""
+    import check as C
+    d = _Draft(pid, [t for t in bluesky_parts if t.strip()], [t for t in x_parts if t.strip()])
+    E2, W2 = C.check_parts_standalone(d)
+    E = C.check_plain(d) + C.check_standalone(d) + C.check_context_free(d) + E2
+    W = C.warn_grade(d) + W2
+    seen = set()
+    for t in list(bluesky_parts) + list(x_parts) + [a for a in alts if a]:
+        t = re.sub(r'https?://\S+', ' ', t)
+        for rx, why in ((q.ADDRESS_RE, 'looks like a Bitcoin address; aggregates only, never addresses'),
+                        (q.XPUB_RE, 'looks like an extended public key'), (q.IPV4_RE, 'looks like an IP address'),
+                        (q.HEX64_RE, 'looks like a transaction id or hash')):
+            for m in rx.finditer(t):
+                E.append(f'"{m.group(0)[:20]}": {why}')
+        for pat, why in q.FORBIDDEN:
+            for m in re.finditer(pat, t, re.I):
+                if ('E', m.group(0).lower()) not in seen:
+                    seen.add(('E', m.group(0).lower())); E.append(f'"{m.group(0)}": {why}')
+        for pat, why in q.CAUTION:
+            for m in re.finditer(pat, t, re.I):
+                if ('W', m.group(0).lower()) not in seen:
+                    seen.add(('W', m.group(0).lower())); W.append(f'"{m.group(0)}": {why}')
+    return [f'{pid}: {e}' for e in E], [f'{pid}: {w}' for w in W]
+
+
+def _alts(x):
+    return [x.get('alt', ''), (x.get('card') or {}).get('alt', '')]
+
+
+def check_rules(b, today=None, force_ahead=False):
+    """(errors, warnings): the post text rules on everything the bank can queue, and the standards stamp. They block only
+    while the study's launch is still to be packaged (upcoming); for a launched study the announcement is history and its
+    remaining posts are checked again, as errors, by check.py when bank.py queues them, so here they only warn.
+    package.py passes force_ahead=True: it is packaging the launch, so the rules block whatever the queue holds."""
+    E, W, slug = [], [], b.get('slug', '')
+    ahead = force_ahead or upcoming(slug, today)
+    for p in b.get('post', []):
+        if p.get('use') in CARRIED or (p.get('type') in NOT_STANDALONE and not p.get('reshare_of')):
+            continue
+        e, w = text_rules(f'{slug}/{p.get("id")}', [p.get('text', '')], [p.get('x_text', '')], _alts(p))
+        E += e; W += w
+    an = b.get('announcement') or {}
+    if an.get('part') and ahead:
+        e, w = text_rules(f'{slug}/announcement', [x.get('text', '') for x in an['part']],
+                          [x.get('x_text') or x.get('text', '') for x in an['part']],
+                          [a for x in an['part'] for a in _alts(x)])
+        E += e; W += w
+    if not ahead:
+        return [], W + [e + ' (not blocking: the study has launched; check.py blocks it if it is queued)' for e in E]
+    want = standard_hash()
+    if not b.get('standard'):
+        E.append(f'{slug}: no standards stamp; read the bank against the current writing rules '
+                 f'({", ".join(f.split("#")[0] for f in STANDARD_FILES)}), then run: python3 tools/distribute/bank.py stamp {os.path.relpath(b["_path"], q.ROOT)}')
+    elif b['standard'] != want:
+        E.append(f'{slug}: the writing rules changed since this bank was last read (stamp {b["standard"]}, now {want}); '
+                 f're-read every post against them, fix the bank, then run: python3 tools/distribute/bank.py stamp {os.path.relpath(b["_path"], q.ROOT)}')
+    return E, W
+
+
+def stamp(path):
+    """Writes standard = "<current hash>" at the top of a bank file (after its slug line)."""
+    s = open(path, encoding='utf-8').read()
+    line = f'standard = "{standard_hash()}"   # writing rules this bank was last read against (bank.py stamp)'
+    s, n = re.subn(r'^standard\s*=.*$', line, s, count=1, flags=re.M)
+    if not n:
+        s, n = re.subn(r'^(\s*"?slug"?\s*=.*)$', lambda m: m.group(1) + '\n' + line, s, count=1, flags=re.M)
+    if not n:
+        s = line + '\n' + s   # top-level keys come before the first table, so the top of the file is always valid
+    open(path, 'w', encoding='utf-8').write(s)
+    if load(path).get('standard') != standard_hash():
+        raise SystemExit(f'{path}: the stamp was not written; add standard = "{standard_hash()}" by hand at the top')
+    return line
+
+
 def card_values(spec):
     vals = [str(v) for s in spec.get('series', []) for v in s.get('values', [])]
     return ' '.join(vals + [str(x) for x in spec.get('x', [])] + [spec.get('title', ''), spec.get('subtitle', ''), spec.get('note', '')])
+
+
+def chart_warnings(b):
+    """Warnings: a bank post attaches only a chart that passes the picture line (tools/STUDY-PACKAGE.md, chart audit and
+    social voice audit, December 20, 2026). A chart in a post is seen with no article beside it, so it must be a simple
+    picture (tools/standalone_check.py picture_form) and must not be one the study marks "page_only". Warnings only: they
+    are not part of the bank text rules or the standards stamp. Fix by attaching the key chart, another simple chart, or a
+    plain-sentence card (PLAYBOOK 7f)."""
+    import json
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import standalone_check as sc
+    slug = b.get('slug', '')
+    sd = study_dir(slug)
+    try:
+        sj = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    meta = {c.get('file'): c for c in sj.get('charts', []) or []}
+    key = (sj.get('key_chart') or {}).get('file')
+    items = [(f'{slug}/{p.get("id")}', p.get('chart')) for p in b.get('post', [])]
+    items += [(f'{slug}/announcement part {i}', x.get('chart')) for i, x in enumerate((b.get('announcement') or {}).get('part', []), 1)]
+    W = []
+    for w, chart in items:
+        if not isinstance(chart, str) or '.' not in chart:   # "bar" and the like name a card spec, not a file
+            continue
+        if meta.get(chart, {}).get('page_only'):
+            W.append(f'{w}: chart {chart} is marked page_only in study.json: it stays beside the article; attach the key chart, '
+                     'a simple chart or a plain-sentence card (tools/STUDY-PACKAGE.md)')
+            continue
+        f = os.path.join(sd, 'outputs', chart)
+        if not chart.lower().endswith('.svg') or not os.path.isfile(f):
+            continue   # only a drawing can be judged; check() reports a missing file
+        why = sc.picture_form(open(f, encoding='utf-8').read(), None if chart == key else sc.OTHER_LINES_MAX)
+        if why:
+            W.append(f'{w}: chart {chart} is not a simple picture ({"; ".join(why)}); a post shows it with no article beside '
+                     'it: attach the key chart, a simple chart or a plain-sentence card (tools/STUDY-PACKAGE.md)')
+    return W
 
 
 def check(b, page=None, ann=None):
@@ -259,7 +430,7 @@ def render_graphic(b, p, url, folder):
     return None
 
 
-def write_post(b, p, when, slot, launch):
+def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
     url = f'{q.SITE}/research/{slug}/'
@@ -269,7 +440,7 @@ def write_post(b, p, when, slot, launch):
     platforms = ['bluesky', 'nostr'] + (['x'] if p.get('x_text') else [])
     img = render_graphic(b, p, url, folder)
     L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
-         f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, POST_TIME).strftime("%Y-%m-%dT%H:%M:00Z")}',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at or POST_TIME)}',
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
          f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
@@ -305,13 +476,14 @@ def queue_initial(b, after=None, extra_taken=()):
             and p.get('type') not in NOT_STANDALONE]
     todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
     posts, _ = q.load_all()
-    promised = set(extra_taken)
+    promised = list(extra_taken)
     nxt = after or dt.date.fromisoformat(launch) + dt.timedelta(days=3)
     out = []
     for p in todo:
         when = q.free_day(posts, nxt, occupied_extra=promised)
-        promised.add(when)
-        out.append((write_post(b, p, when, 'follow-up', launch), when))
+        at = q.slot_time(posts, when, promised)
+        promised.append(when)
+        out.append((write_post(b, p, when, 'follow-up', launch, at), when))
         nxt = when + dt.timedelta(days=GAP_DAYS)
     return out
 
@@ -331,38 +503,47 @@ def release(count=1, after=None, state=None, exclude=()):
     cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
     nxt = after or (dt.date.today() + dt.timedelta(days=1))
-    promised, out = set(), []
+    promised, out = [], []
     for _, launch, _, b, p in cands[:count]:
         when = q.free_day(posts, nxt, occupied_extra=promised)
-        promised.add(when)
-        out.append((write_post(b, p, when, 'update', launch), when))
+        at = q.slot_time(posts, when, promised)
+        promised.append(when)
+        out.append((write_post(b, p, when, 'update', launch, at), when))
         nxt = when + dt.timedelta(days=GAP_DAYS)
     return out
 
 
 def first_fill_day(now):
-    """Today while there is still time before the posting window, otherwise tomorrow (`now` in UTC)."""
-    return now.date() if now.time() < FILL_TODAY_BEFORE else now.date() + dt.timedelta(days=1)
+    """Today (in New York) while there is still time before the posting window, otherwise tomorrow (`now` aware)."""
+    local = now.astimezone(q.NY)
+    return local.date() if local.time() < FILL_TODAY_BEFORE else local.date() + dt.timedelta(days=1)
 
 
 def fill(days=14, state=None, now=None):
     """Keeps something on the calendar between releases (founder decision, December 11, 2026): releases reserve posts,
     one per free day (no slot post, no reserved release day) over the next `days` days, until the banks run out.
-    Today counts too while there is still time to review and merge before the posting window (FILL_TODAY_BEFORE, UTC):
-    the morning session runs at about 09:50 UTC, so a free today (e.g. a release day whose release is on hold) is not
+    Today counts too while there is still time to review and merge before the posting window (FILL_TODAY_BEFORE, New
+    York): the morning session runs at about 09:50 UTC, so a free today (e.g. a release day whose release is on hold) is not
     left empty."""
     now = now or dt.datetime.now(dt.timezone.utc)
     today, first = now.date(), first_fill_day(now)
-    horizon, out = today + dt.timedelta(days=days), []
+    horizon, out, recent = today + dt.timedelta(days=days), [], []
     while True:
         posts, _ = q.load_all()
         d = q.free_day(posts, first)
         if d > horizon:
             return out
-        got = release(1, after=d, state=state)
+        # three posts a day: do not put one study's posts back to back; try the other studies first (variety)
+        got = release(1, after=d, state=state, exclude=set(recent[-2:])) or release(1, after=d, state=state)
         if not got or got[0][1] != d:
             return out
         out += got
+        recent.append(study_of(got[0][0]))
+
+
+def study_of(pid):
+    """The study slug in a bank post id: <launch day>-<slug>-bank-<id>."""
+    return pid[11:].split('-bank-')[0]
 
 
 def plan(state=None):
@@ -380,6 +561,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('banks', nargs='*')
+    stp = sub.add_parser('stamp'); stp.add_argument('banks', nargs='+')
     qq = sub.add_parser('queue'); qq.add_argument('bank')
     fl = sub.add_parser('fill'); fl.add_argument('--days', type=int, default=14); fl.add_argument('--state')
     r = sub.add_parser('release'); r.add_argument('--count', type=int, default=1); r.add_argument('--after'); r.add_argument('--state')
@@ -387,11 +569,20 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.cmd == 'check':
         banks = [load(x) for x in a.banks] if a.banks else all_banks()
-        errs = [e for b in banks for e in check(b)]
+        errs, warns = [e for b in banks for e in check(b)], []
+        for b in banks:
+            e, w = check_rules(b)
+            errs += e; warns += w + chart_warnings(b)
         for e in errs:
             print('ERROR', e)
+        for w in warns:
+            print('warn ', w)
         print(f'{len(banks)} bank(s) checked: {"FAILED" if errs else "passed"}')
         return 1 if errs else 0
+    if a.cmd == 'stamp':
+        for x in a.banks:
+            print(f'{x}: {stamp(x)}')
+        return 0
     if a.cmd == 'queue':
         b = load(a.bank)
         if (errs := check(b)):

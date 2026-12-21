@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "ビットコインに関する問いにブロックチェーンから答えられるかを確かめる"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "ビットコインのどの問いに、公開記録は答えられるのか？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "ビットコインに関する問いにブロックチェーンから答えられるかを確かめる"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "ビットコインのどの問いに、公開記録は答えられるのか？"
   },
   {
    "kind": "text",
-   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われる言い回しの一つであると同時に、その裏付けが確かめられることが最も少ない言い回しの一つでもあります。ビットコインの公開記録から本当に答えられる問いもあれば、答えられるように見えるだけの問いもあります。研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。この四種類の限界をまとめて「観測可能性の境界」と呼んでいます。このノートでは、公開済みの研究からの例とともに四つを示し、あなたがどんな主張も同じように分類できるようにします。"
+   "en": "Bitcoin's public record shows how much bitcoin moved and what fee was paid. It does not show who moved it, why, or from which country, because that was never written down. So when you read \"the data shows\", ask one thing first: is the claim about coins and transactions, or about people? This note gives four checks, with examples.",
+   "tr": "ビットコインの公開記録が示すのは、どれだけのビットコインが動き、どれだけの手数料が支払われたかです。だれが、なぜ、どの国から動かしたのかは、もともと書き込まれていないため、示されません。ですから「データが示している」と読んだときは、まず一つだけ尋ねてください。その主張は、コイン（ビットコインの一つひとつの断片）とトランザクションについてのものですか、それとも人についてのものですか。このノートでは、四つの確認項目を例とともに示します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> \"How often is bitcoin spent?\" can be answered from the record. \"How many people use Bitcoin?\" cannot, because the record lists transactions and amounts, not people.",
+   "tr": "<b>たとえば：</b>「ビットコインはどれくらい頻繁に使われて（動かされて）いるか」は、記録から答えられます。「ビットコインを使っている人は何人か」は、記録にあるのはトランザクションと金額であって人ではないため、答えられません。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>このページについて：</b>私たちのやり方を説明するページです。研究ではなく、新しい知見は報告しません。"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われる言い回しの一つであると同時に、その裏付けが確かめられることが最も少ない言い回しの一つでもあります。ビットコインの公開記録から本当に答えられる問いもあれば、答えられるように見えるだけの問いもあります。研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。この四種類の限界をまとめて「観測可能性の境界」と呼んでいます。このノートでは、公開済みの研究からの例とともに四つを示し、あなたがどんな主張も同じように分類できるようにします。"
   },
   {
    "kind": "text",
@@ -139,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "こうした限界の中には、チェーンの指標が答えているように見えるために見落としやすいものがあります。コインが使われたときの年齢は正確ですが、それは誰かがビットコインを保有していた期間ではありません。自分のウォレット間でコインを動かすと、年齢はゼロからやり直しになります。私たちの研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [小口のビットコインのコインはより頻繁に使われている]は、既存のコインがどれだけ頻繁に使われるかを測るもので、この測定からは人について何もわからないと明記しています。さらに同じ種類の二つ目の限界も挙げています。失われたコインは集計に残り、決して使われないとても古いコインとまったく同じに見え、チェーンにはそれらを選び出す手段がありません。"
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is known exactly in blocks, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "こうした限界のなかには、チェーン上の指標が答えているように見えるために、見落としやすいものがあります。コインが使われた時点での年齢はブロック数で正確にわかりますが、それはだれかがビットコインを保有していた期間ではありません。自分のウォレット間でコインを動かすと、年齢はゼロに戻ります。私たちの研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか] は、既存のコインがどれくらい頻繁に使われるかを測り、人については何も述べないと明記しています。同種の第二の限界も加えています。失われたコインは集計に残り、一度も使われない非常に古いコインとまったく同じに見え、チェーンにはそれを選び出す手段がありません。"
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "その研究は 1% のサンプルで探索した後、チェーン全体を再構築し、各四半期の初めに存在した 1,000 sats 以上のすべてのコインを測定しました。私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]は、埋められなかった隙間を一つ記録しています。ビットコイン建ての金額が切りのよい値かどうかを、金額の大きさに応じた検定で調べるには、その研究の抽出データに含まれていないデータが必要です。そのため、問いのその部分は後のスキャンまで未検定のままです。"
+   "en": "The small-coins study above explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "先ほどの少額コインの研究は、1%のサンプルで探索したあと、チェーン全体を再構築して、各四半期の初めに存在する1,000 sats（satはビットコインの一億分の一）以上のコインをすべて測りました。私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] は、埋められなかった空白を一つ記録しています。金額の大きさに応じて変わる、ビットコインで切りのよい金額の検定には、その研究の抽出データにないデータが必要で、問いのその部分は後日のスキャンまで検定されないままです。"
   },
   {
    "kind": "text",
@@ -179,8 +189,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "チェーンには価格がありません。ドルについての問いには、どれも外部の価格系列が必要です。その研究は金額がドルで切りがよいかを問うため、各出力を外部の情報源による日次の終値で評価し、平穏日のチェックでは取引所の各日の高値と安値を使っています。どちらもページ上で外部データであることを、その限界とともに明示しています。"
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. The round-amounts study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "チェーンには価格がありません。ドルに関する問いにはどれも、外部の価格系列が必要です。切りのよい金額の研究は、金額がドルで切りのよい額かどうかを問うため、外部の出どころから得た日次の終値ですべての出力をドルに換算しており、穏やかな日の確認には、取引所の各日の高値と安値を使っています。どちらも、ページ上で外部データと明示し、その限界も示しています。"
   },
   {
    "kind": "text",
@@ -199,8 +209,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "答えがデータの中にあっても、測る道具が粗すぎることがあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]は各出力をその日の終値に対応させるため、日中に価格が大きく動くと、ドルで切りのよい金額として入力された支払いを見落とすことがあります。2025年のうち価格変動が最も小さい日々には、小額の出力の 5.5% がドルで切りがよい金額でした（偶然の分を差し引いた値）。最も変動の大きい日には 1.2% でした。この差の一部は検出漏れで、一部は異なる活動によるものです。変動の大きい日にはビットコインで切りのよい金額の出力の割合も上がっていたからです。日次の価格では、この二つを完全には切り分けられません。一時間ごと、あるいはブロックごとの価格があれば、この二つを切り分けられる可能性があります。"
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "答えがデータの中にあっても、測定の道具が粗すぎることがあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] は、各出力をその日の終値に対応させているため、価格がその日のうちに大きく動いたときは、切りのよいドル額で設定された支払いを見逃すことがあります。2025年の最も穏やかな日には、少額の出力の5.5%がドルで切りのよい額でした（偶然の分を差し引いた値）。最も変動の大きい日には1.2%でした。この差の一部は検出の見逃しで、一部は活動の違いです。変動の大きい日には、ビットコインで切りのよい割合も上がったからです。日次の価格では、この二つを完全には切り分けられません。一時間ごとや一ブロックごとの価格なら、切り分けられるかもしれません。"
   },
   {
    "kind": "text",
@@ -264,6 +274,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> It measures how often bitcoin is spent, and says plainly that it cannot speak about people.",
+   "tr": "<b>次に読む：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか] ビットコインがどれくらい頻繁に使われるかを測り、人については何も述べられないと明記しています。"
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "このノートについて"
   },
@@ -286,6 +301,16 @@
    "kind": "text",
    "en": "December 13, 2026",
    "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新日"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -324,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [ビットコインに関する問いにブロックチェーンから答えられるかを確かめる]. 方法ノート. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+   "en": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Which Bitcoin questions can the public record answer? [ビットコインのどの問いに、公開記録は答えられるのか]. 方法ノート. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ]
 }

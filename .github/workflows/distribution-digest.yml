@@ -3,7 +3,7 @@ name: "Distribution: weekly digest email"
 # (tools/distribute/digest.py; founder decision, December 10, 2026). Same switches and approval rule as every post.
 on:
   schedule:
-    - cron: '30 13 * * 1'     # Mondays 13:30 UTC (morning in the Americas, afternoon in Europe)
+    - cron: '0 16 * * 1'      # Mondays 16:00 UTC, about an hour after the Monday release (14:45 UTC), so that study is in the email
   workflow_dispatch:
     inputs:
       dry_run:
