@@ -19,8 +19,11 @@ import csv, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
 
-THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', c2='#5b8c3a', grid='#d0d7de'),
-          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', c2='var(--c2, #5b8c3a)', grid='currentColor')}
+# Periods are ordered, so they share one colour, light to dark, the latest strongest (tools/chart_palette.py, ordered(4)
+# without its palest step); the period set aside is dashed grey. On the page the same orange is stepped by opacity.
+THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', e1='#dc8a55', e2='#c2571a', e3='#8a3a0e', grid='#d0d7de', op={}),
+          'page': dict(bg='', ink='currentColor', muted='currentColor', e1='var(--c0, #c2571a)', e2='var(--c0, #c2571a)', e3='var(--c0, #c2571a)',
+                       grid='currentColor', op={'e1': 0.55, 'e2': 0.78})}
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 SRC = 'Source: The Economic Node, from its own Bitcoin node.'
 ERAS = ['2013-16', '2017-19', '2020-22', '2023-25']
@@ -31,7 +34,7 @@ BANDS = ['<0.01', '0.01-0.1', '0.1-1', '1-10', '10-100', '100+']
 BLAB = {'<0.01': 'Under 0.01', '0.01-0.1': '0.01–0.1', '0.1-1': '0.1–1', '1-10': '1–10', '10-100': '10–100', '100+': '100+'}
 USD = ['<100', '100-1k', '1k-10k', '10k-100k', '100k-1M', '1M+']
 ULAB = {'<100': 'Under $100', '100-1k': '$100–1k', '1k-10k': '$1k–10k', '10k-100k': '$10k–100k', '100k-1M': '$100k–1m', '1M+': '$1m+'}
-COL = {'2013-16': 'muted', '2017-19': 'c2', '2020-22': 'c1', '2023-25': 'c0'}
+COL = {'2013-16': 'muted', '2017-19': 'e1', '2020-22': 'e2', '2023-25': 'e3'}
 
 BANDS_T = ('On Bitcoin, mid-sized coins revealed multisig locks most often',
            "Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025")
@@ -107,7 +110,7 @@ def lines_svg(title, sub, xlabels, series, top, ids, W=600, desc='', theme='file
         s.append(f'<text x="{(L + W - R) / 2:.1f}" y="{y(0) + z(36) + (z(15) if stag else 0):.1f}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{xname}</text>')
     ends = []
     for lab, vals, ck, dashed in series:
-        c = th[ck]; op = 0.7 if ck == 'muted' else 1
+        c = th[ck]; op = 0.7 if ck == 'muted' else th['op'].get(ck, 1)
         pts = ' '.join(f'{x(i):.1f},{y(v):.1f}' for i, v in enumerate(vals))
         s.append(f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="2" stroke-linejoin="round"'
                  + (' stroke-dasharray="5 4"' if dashed else '') + '/>')
@@ -138,7 +141,7 @@ def dollars_svg(title, sub, rows, **kw):
 
 
 def taproot_svg(title, sub, rows, **kw):
-    ser = [(rows[0][0], rows[0][1], 'c0', False), (rows[1][0], rows[1][1], 'muted', True)]
+    ser = [(rows[0][0], rows[0][1], 'e3', False), (rows[1][0], rows[1][1], 'muted', True)]
     return lines_svg(title, sub, [BLAB[b] for b in BANDS], ser, 30, ('tT', 'dT'), note=kw.pop('note', '') or TAP_N,
                      xname='Coin size, bitcoin', **kw)
 
