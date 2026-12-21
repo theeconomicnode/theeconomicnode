@@ -45,7 +45,14 @@ class Regroup(unittest.TestCase):
         self.mat = self.out[self.out.index('id="materials"'):]
 
     def test_nothing_is_lost_or_added(self):
-        self.assertEqual(WORDS(self.src), WORDS(self.out))
+        lead = re.sub(r'<!--en-only--><p class="layer-lead">.*?</p><!--/en-only-->', '', self.out)   # the plain lead is the one added text
+        self.assertEqual(WORDS(self.src), WORDS(lead))
+
+    def test_plain_lead_is_english_only_and_first(self):
+        for part, lid in ((self.ev, 'evidence'), (self.mat, 'materials')):
+            m = re.search(r'<!--en-only--><p class="layer-lead">(.*?)</p><!--/en-only-->', part)
+            self.assertTrue(m and m.group(1).strip(), lid)
+            self.assertLess(part.index('class="layer-lead"'), part.index('class="layer-toc'))
 
     def test_open_blocks_before_folds(self):
         self.assertLess(self.ev.index('id="at-a-glance"'), self.ev.index('id="outcome"'))
