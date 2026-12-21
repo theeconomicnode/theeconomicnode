@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
+ "post_sha256": "40ad7c1a6e01ed1b8da00b3a9d1cf925d7c82d1bcec34d0305bb1f7eeff3447b",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "3ed819be7c48b951dd73a912a03ce1ee9e859bdd5176cce814fedadcf0cba724",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0277,
+ "usage": {
+  "prompt_tokens": 26948,
+  "completion_tokens": 5706,
+  "total_tokens": 32654,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5069,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold: the post relies on unexplained concepts, and the card expands a finding about the middle of the market to fee rates generally.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Fee rates” and “block speed” rely on concepts the newcomer has not been given.",
+   "fix": "Use: “A price already at its floor can't show much. Bitcoin handles transactions in batches. In 2025–26, the price of space for transactions in the middle of the market mostly sat at the lowest level commonly paid. Its response to the pace of batches was unclear. Too uncertain to count.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1 image and alt text",
+   "problem": "“Bitcoin's fee rates mostly sat there” extends the floor finding to fee rates generally. The study reports it for the middle of the market.",
+   "fix": "Change the card and its alt text to: “In 2025–26 Bitcoin's middle fee rates mostly sat there.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
