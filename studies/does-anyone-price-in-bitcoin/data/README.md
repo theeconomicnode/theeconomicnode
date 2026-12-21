@@ -1,4 +1,4 @@
-# Data for "Does anyone price in bitcoin?"
+# Data for "Is anything priced in bitcoin, or is it all dollars?"
 
 Aggregates only: counts per UTC day, transaction shape and size class. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 
