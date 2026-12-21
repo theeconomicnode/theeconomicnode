@@ -5,10 +5,10 @@
  "title": "Bitcoin's miners could slow it down together. Did they?",
  "version": "1.1",
  "date": "2026-12-17",
- "reader_question": "Do Bitcoin miners slow down, or record later times, to make mining easier every two weeks?",
+ "reader_question": "Before Bitcoin adjusts how hard mining is, do miners slow down together to make it easier?",
  "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
- "short_answer": "In the 235 tested periods, no economically meaningful slowdown or timestamp push on average: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
- "finding_sentence": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+ "short_answer": "In the 235 periods we tested, the last day before each adjustment ran only slightly slower than usual, and block times were not pushed late enough to matter.",
+ "finding_sentence": "In half of Bitcoin's two-week periods from 2009 to 2026, miners showed no meaningful sign of slowing down together, or of writing later times on blocks, to make mining easier.",
  "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
  "why_it_matters": "Miners could all gain by slowing down together, yet in the periods we tested we found no meaningful sign, on average, that they did.",
  "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. We found no sign, on average, that miners together bent it, though one group acting alone would not show. Nor does this say an attack on the rule is impossible. A proposed rule change would close one, where miners with most of the computing power misdate blocks. This study does not test that. The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. Do people hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners did. This is one case, not evidence about other markets.",
@@ -204,28 +204,28 @@
   {
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
-   "caption": "The slowdown reached 32% and the time push 12% of the smallest effects we set in advance as worth reporting.",
-   "alt": "Bitcoin last-day slowdown and last-block time push, each as a share of the smallest effect set in advance as one that would matter. Tested half: slower last day +1.6% (−0.7% to +3.9%), 32% of that size; last block dated +74 seconds later (+18 to +132), 12%. Other half: −0.8% and −48 seconds. A dashed line marks 100%.",
+   "caption": "Slowdown reached 32%, and late block times 12%, of the size we set in advance as mattering.",
+   "alt": "Bitcoin last-day slowdown and late last-block time, each as a share of the size set in advance as one that would matter. Tested half: slower last day +1.6% (−0.7% to +3.9%), 32% of that size; last block dated +74 seconds (+18 to +132), 12%. Other half: −0.8% and −48 seconds. A dashed line marks 100%.",
    "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Across 235 two-week periods since 2009, blocks ran 1.4% slower than trend on the last day before a reset; a 5% slowdown would matter.",
-   "alt": "Bitcoin blocks, last day before a reset: line chart of how much slower or faster each of the 14 days of a two-week period came than the period's trend, averaged over 235 periods. Day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower, the size that would matter."
+   "caption": "Across 235 two-week periods, blocks came 1.4% slower than usual on the last day before mining was adjusted.",
+   "alt": "Bitcoin blocks by day of a two-week period: line chart of how much slower or faster than usual blocks came on each of 14 days, averaged over 235 periods. Every day stayed within 1.4% of usual. A dashed line marks 5% slower, the size we set as meaningful."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "In each era since 2009, the last block before a reset was dated 32 to 131 seconds later than expected on average; 600 seconds would matter.",
-   "alt": "Bitcoin last-block times, by era: column chart of how many seconds later than expected the last block of a two-week period was dated, on average, in the tested half. To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds, the size that would matter."
+   "caption": "In every era, the time written on the last block of a two-week period ran only 32 to 131 seconds later than expected, on average.",
+   "alt": "Bitcoin last-block times by era, tested half: columns show seconds later than expected for the last block of a two-week period. To 2012: 35 seconds (48 periods). 2013–17: 73 (69). 2018–21: 32 (49). 2022–26: 131 (69). A dashed line marks 600 seconds, the size that would matter."
   }
  ],
  "key_chart": {
   "file": "phase.svg",
   "figure": "chart-phase",
-  "caption": "Across 235 two-week periods since 2009, blocks ran 1.4% slower than trend on the last day before a reset; a 5% slowdown would matter.",
-  "alt": "Bitcoin blocks, last day before a reset: line chart of how much slower or faster each of the 14 days of a two-week period came than the period's trend, averaged over 235 periods. Day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower, the size that would matter."
+  "caption": "Across 235 two-week periods, blocks came 1.4% slower than usual on the last day before mining was adjusted.",
+  "alt": "Bitcoin blocks by day of a two-week period: line chart of how much slower or faster than usual blocks came on each of 14 days, averaged over 235 periods. Every day stayed within 1.4% of usual. A dashed line marks 5% slower, the size we set as meaningful."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -507,7 +507,7 @@
    "affects": "Wording and chart titles only; no number, finding or conclusion changed."
   }
  ],
- "search_title": "Do Bitcoin miners slow down to make mining easier?",
+ "search_title": "Do Bitcoin miners slow down before mining is adjusted?",
  "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
  "supersedes": [
   {
@@ -530,7 +530,7 @@
   "main_threat": "An average over all miners and 17 years: offsetting behaviour by single pools or in single eras can hide inside it. One era (2018–2021) averaged 5.1% on the H1 measure, above the bar, with no interval and no test"
  },
  "quote_line": {
-  "finding": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+  "finding": "In half of Bitcoin's two-week periods from 2009 to 2026, miners showed no meaningful sign of slowing down together, or of writing later times on blocks, to make mining easier.",
   "limit": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering."
  },
  "doi": "10.5281/zenodo.25475286"
