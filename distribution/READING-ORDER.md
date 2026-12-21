@@ -67,6 +67,15 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - What the test can and cannot reach: a fixed yardstick text, a warm personal-finance post with no Bitcoin in it, scored 3.8 of 5 for warmth, 8 of 12 would read another and 3 of 12 would sign up. No study article will pass that, so the pass marks for the voice read are set against it (`tools/reader_sim/README.md`, "Voice read").
 - Posts do not take the "we checked" voice wholesale. On four unsent posts it raised correct say-backs (27 to 36 of 48), stopped no more readers and raised wrong beliefs (4 to 11 of 48). Posts keep the rules under "Social posts": an everyday comparison first, one number, no unit up front.
 
+**Methods notes and guides** (tested on the eleven notes and guides, six readers each, before and after). Newcomers arrive at a note with one question and leave within the first screen if it is not answered. With the four changes below, readers who could say what the page is about went from 77% to 91%, "written for someone like me" from 32% to 44%, and "found what I came for" from 23% to 35%. So every note and guide has:
+
+- A title that is the plain question the reader has ("How can you check our numbers yourself?"), and a first paragraph that answers it in everyday words, with no term that needs explaining. The technical framing follows as the second paragraph.
+- One worked example straight after the first paragraph, before any method ("you hold bitcoin worth $100 in one piece and pay a shop $30…"). It is exactly true to the note, and an analogy is used only where it is an accurate comparison (VOICE.md).
+- The plain label "About this page: it explains how we work" (or "it shows how to use what we publish") ". It is not one of our studies and reports no new finding." The older label, "not an empirical finding", was the phrase readers most often left at.
+- One "Read this next" link to a study at the end, with one sentence on why that study.
+
+The title rules above apply to note titles too. Technical words further down a note (outputs, spending condition, Merkle tree, null hypothesis) still stop newcomers who read on; explain them where they first appear or leave them to the later sections.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
