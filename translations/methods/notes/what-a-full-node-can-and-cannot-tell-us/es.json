@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
-   "tr": "Lo que los registros de Bitcoin pueden y no pueden decirnos"
+   "en": "Where does our data come from, and what can&#x27;t it show?",
+   "tr": "¿De dónde vienen nuestros datos y qué no pueden mostrar?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "What Bitcoin's own records can and can't tell us",
-   "tr": "Lo que los propios registros de Bitcoin pueden y no pueden decirnos"
+   "en": "Where does our data come from, and what can't it show?",
+   "tr": "¿De dónde vienen nuestros datos y qué no pueden mostrar?"
   },
   {
    "kind": "text",
-   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
-   "tr": "Todos nuestros estudios parten de datos leídos de nuestro propio nodo completo de Bitcoin: una copia completa de la cadena de bloques, verificada según las reglas de Bitcoin. Eso da un registro inusualmente completo de una economía. También es un registro inusualmente estrecho. Esta nota expone lo que el nodo registra con exactitud, lo que solo se puede inferir a partir de él y lo que nunca puede ver."
+   "en": "All our studies start from one source: Bitcoin's public record of every confirmed transaction, read from our own complete copy of it. That record shows exactly how much bitcoin moved and what fee was paid, and roughly when. It does not show who moved it or why. So our studies describe coins and transactions, never people.",
+   "tr": "Todos nuestros estudios parten de una sola fuente: el registro público de Bitcoin de cada transacción confirmada, leído desde nuestra propia copia completa. Ese registro muestra con exactitud cuánto bitcoin se movió y qué comisión se pagó, y aproximadamente cuándo. No muestra quién lo movió ni por qué. Por eso nuestros estudios describen monedas (cada pieza separada de bitcoin) y transacciones, nunca personas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.",
+   "tr": "<b>Por ejemplo:</b> el registro muestra que un importe de bitcoin se movió un día determinado y qué comisión se pagó por ello. No muestra si fue una compra, un regalo o alguien que movía su propio bitcoin de una billetera a otra."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Nota metodológica: una explicación metodológica, no un hallazgo empírico.</b> Explica cómo trabajamos. No presenta ningún resultado, no tiene asignado ningún tipo de resultado y no se cuenta como estudio."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Acerca de esta página:</b> explica cómo trabajamos. No es uno de nuestros estudios y no informa ningún hallazgo nuevo."
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "Todos nuestros estudios parten de datos leídos de nuestro propio nodo completo de Bitcoin: una copia completa de la cadena de bloques, verificada según las reglas de Bitcoin. Eso da un registro inusualmente completo de una economía. También es un registro inusualmente estrecho. Esta nota expone lo que el nodo registra con exactitud, lo que solo se puede inferir a partir de él y lo que nunca puede ver."
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>Tenencia.</b> La edad de una moneda cuando se gasta es exacta. Eso no equivale al tiempo durante el cual alguien mantuvo bitcoin en su poder: una moneda puede moverse entre billeteras propias, lo que reinicia su edad, sin que nadie venda."
+   "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>Tenencia.</b> La edad de una moneda cuando se gasta se conoce con exactitud en bloques. Cuánto tiempo alguien tuvo bitcoin no es lo mismo: una moneda puede moverse entre las propias billeteras de una persona, lo que reinicia su edad, sin que nadie venda."
   },
   {
    "kind": "text",
@@ -124,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Algunas preguntas no se pueden responder en absoluto desde el nodo. La cadena no tiene precios: para saber si un importe era redondo en dólares, nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?] valora cada salida al precio de cierre diario de una fuente externa. Ese precio es un <b>conjunto de datos externo</b>, y el estudio lo dice, junto con los límites que conlleva: un cierre diario pasa por alto algunos importes redondos en dólares los días en que el precio se mueve mucho."
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Algunas preguntas no se pueden responder en absoluto con el nodo. La cadena no tiene precios: para saber si un importe era redondo en dólares, nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?] valora cada salida a un precio de cierre diario de una fuente externa. Ese precio es un <b>conjunto de datos externo</b>, y el estudio lo dice, incluidos los límites que conlleva: un cierre diario pasa por alto algunos importes redondos en dólares en los días en que el precio se mueve mucho."
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Nuestras publicaciones de datos son solo agregados: recuentos y sumas por día, clase de tamaño o forma de transacción. No contienen direcciones, ni identificadores de transacción, ni importes individuales. La tabla diaria de <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?], por ejemplo, tiene una fila por cada combinación de día UTC, forma de transacción y clase de tamaño en dólares, y su <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describe cada columna. Cualquiera con su propio nodo completo puede reconstruir los mismos agregados a partir de los mismos bloques; por eso damos rangos de bloques y no solo fechas."
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Nuestras publicaciones de datos son solo agregados: recuentos y sumas por día, clase de tamaño o forma de transacción. No contienen direcciones, identificadores de transacción ni importes individuales. La tabla diaria de <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?], por ejemplo, tiene una fila por día UTC, forma de transacción y clase de tamaño en dólares, y su <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describe cada columna. Cualquiera que tenga su propio nodo completo puede reconstruir los mismos agregados a partir de los mismos bloques, por lo que damos rangos de bloques y no solo fechas."
   },
   {
    "kind": "text",
@@ -176,6 +186,11 @@
    "kind": "text",
    "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
    "tr": "Describe los tipos de evidencia que aporta un nodo completo. No describe en detalle cómo funciona nuestra extracción de datos y nunca describe la máquina en la que se ejecuta."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.",
+   "tr": "<b>Lea esto a continuación:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [En Bitcoin, las monedas grandes se mueven más rápido, pero la brecha se ha reducido] Reconstruyó a partir de este registro cada importe de bitcoin sin gastar y dice lo que el registro no pudo decirle."
   },
   {
    "kind": "text",
@@ -201,6 +216,16 @@
    "kind": "text",
    "en": "December 14, 2026",
    "tr": "14 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Actualizado"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 de diciembre de 2026"
   },
   {
    "kind": "text",
@@ -239,8 +264,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Lo que los propios registros de Bitcoin pueden y no pueden decirnos]. Nota metodológica. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "en": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show? [¿De dónde vienen nuestros datos y qué no pueden mostrar?]. Nota metodológica. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }
