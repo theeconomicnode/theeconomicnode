@@ -1,51 +1,67 @@
 {
  "post": "2026-12-29-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
- "post_sha256": "b69293028664e51aec14d6b733bf1260a984e3f44b546a0d4ea3fe3a2eb7a746",
+ "post_sha256": "1991c2b24b17fab4e49f8076b1bb56b6563f262ea36fc84680df9886c581c712",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0f87569d585a66858bace976c05c3586881fdd222166d6f46aa82f867cb0657c",
+ "source_sha256": "e594329db131c0f31a7f5228b1dffbbab7454c762237e3ca20b67280767df3c8",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0154,
+ "reviewed_with": 3,
+ "cost_usd": 0.012,
  "usage": {
-  "prompt_tokens": 27318,
-  "completion_tokens": 6896,
-  "total_tokens": 34214,
+  "prompt_tokens": 27722,
+  "completion_tokens": 8827,
+  "total_tokens": 36549,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6147,
+   "reasoning_tokens": 7169,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision: the first part assigns the pooled figure to a wider period than the study tested.",
+ "verdict": "Hold: the first part uses unexplained research language, and both image descriptions contain scope problems.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“Since 2019” presents the 19-in-20 figure as covering the period since 2019. It pools 2019–20 and 2023–26; 2021 and 2022 were not tested.",
-   "fix": "Use: “Pay with a banknote and you get change. Bitcoin addresses are where bitcoin is received. In 2019–20 and 2023–26, change from old-style addresses went back to the same kind about 19 times in 20. The record shows addresses, not people.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“inferred change” uses research language without explaining that the change was a guess.",
+   "fix": "Replace part 1 with: “Like cash, Bitcoin transactions can return change. In 2019–20 and 2023–26, what looked like change from Bitcoin's original kind of address went back to that kind 19 times in 20, even after a cheaper kind arrived. This shows addresses, not who is behind them.”"
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“In each year from 2019 to 2026” implies results for 2021 and 2022, which the study did not test.",
+   "fix": "Change “In each year from 2019 to 2026” to “In each year tested from 2019 to 2026”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 2 image alt",
+   "problem": "“Bitcoin transactions a week from old-style addresses ... fell from about 69,400 ... to about 8,800” presents selected counts as counts of all such transactions. The figures are for transactions whose change could be told apart.",
+   "fix": "Replace the alt with: “Bitcoin transactions from old-style addresses whose change could be told apart: two bars of the average number per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025.”"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "bluesky, nostr and x part 2",
-   "problem": "“Bitcoin transactions from old-style addresses … became eight times rarer” begins a substantive standalone part without an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “A shop may see fewer cash purchases every year.”"
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "Part 2 adds another finding rather than serving only as a pointer to the study.",
+   "fix": "On Bluesky and Nostr, replace part 2 with “The study, with its data and limits:” and the study link. On X, cut part 2."
   }
  ],
  "could_not_verify": [
-  "The images were not supplied, so their visible source lines, units, date ranges and captions cannot be checked."
+  "The chart images themselves were not supplied, so their source lines, labels and captions cannot be checked."
  ],
  "responses": {}
 }

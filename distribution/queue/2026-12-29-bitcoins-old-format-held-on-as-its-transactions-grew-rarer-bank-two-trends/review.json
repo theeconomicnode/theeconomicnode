@@ -1,49 +1,60 @@
 {
  "post": "2026-12-29-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-two-trends",
- "post_sha256": "149c62601eeca25ac330b8eecf6980ba1e82dddacbb40554c0f4d7e0328c0d4a",
+ "post_sha256": "cfbe6aaeed42dbd5ce899b03ef005900c64b2cac04726994b4f170a682f0f12a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f2ff84bc8d71ddcae8098dd2a383fa770b5b30689521a344aa922634b5af65f1",
+ "source_sha256": "e594329db131c0f31a7f5228b1dffbbab7454c762237e3ca20b67280767df3c8",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0074,
+ "reviewed_with": 3,
+ "cost_usd": 0.012,
  "usage": {
-  "prompt_tokens": 28830,
-  "completion_tokens": 9033,
-  "total_tokens": 37863,
+  "prompt_tokens": 27722,
+  "completion_tokens": 8827,
+  "total_tokens": 36549,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7449,
+   "reasoning_tokens": 7169,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The comparisons are supported. Minor wording changes would make the weekly comparison and opening clearer.",
+ "verdict": "Hold: the post presents period averages as weekly results and applies the fourfold figure more broadly than the source supports.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 8,
+   "severity": "critical",
+   "rule": 4,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Each week, Bitcoin transactions ... fell” can suggest a fall every week rather than a comparison of the periods.",
-   "fix": "Write: “In 2023–25, each week saw about an eighth as many Bitcoin transactions from the original kind of address as in 2019–20.”"
+   "problem": "“Each week, Bitcoin transactions ... fell to an eighth” reads as a claim about individual weeks. The figure compares average weekly counts across the two periods.",
+   "fix": "Replace the first sentence with: “Bitcoin transactions from the original kind of address averaged about an eighth as many a week in 2023–25 as in 2019–20.”"
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Those from a newer kind rose fourfold” presents the figure as applying to transactions from the newer address kind generally. The source gives it for one kind of transaction.",
+   "fix": "Replace the sentence with: “One kind of transaction from newer addresses became about four times as common.”"
+  },
+  {
+   "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens with the figures rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “A fall in transactions does not show that they moved to a newer kind of address.”"
+   "problem": "“Each week, Bitcoin transactions ...” opens with the result rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “When something cheaper arrives, an old practice can end in two ways.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The source does not give the fourfold comparison for all transactions from the newer address kind.",
+  "The chart image itself was not supplied, so its source line, labels and caption cannot be checked."
+ ],
  "responses": {}
 }
