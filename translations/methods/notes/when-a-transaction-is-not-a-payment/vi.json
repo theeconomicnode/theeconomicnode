@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "When a transaction is not a payment",
-   "tr": "Khi một giao dịch không phải là thanh toán"
+   "en": "Why isn&#x27;t every Bitcoin transaction a payment?",
+   "tr": "Vì sao không phải giao dịch Bitcoin nào cũng là thanh toán?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "When a transaction is not a payment",
-   "tr": "Khi một giao dịch không phải là thanh toán"
+   "en": "Why isn't every Bitcoin transaction a payment?",
+   "tr": "Vì sao không phải giao dịch Bitcoin nào cũng là thanh toán?"
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Chuỗi Bitcoin ghi lại các giao dịch và đầu ra (output), không ghi lại các khoản thanh toán. Một khoản thanh toán có thể tạo ra hai đầu ra, một giao dịch có thể trả tiền cho một trăm người, và nhiều giao dịch không trả cho ai cả. Mọi thước đo xây dựng từ dữ liệu trên chuỗi đều thừa hưởng khoảng cách này, vì vậy các nghiên cứu của chúng tôi dùng \"đầu ra\" và \"giao dịch\" ở chỗ người khác có thể dùng \"thanh toán\" hoặc \"con người\". Ghi chú này giải thích lý do, dựa trên dữ liệu đã công bố của nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [Có ai định giá bằng bitcoin không?]</a> của chúng tôi."
+   "en": "Bitcoin's public record shows bitcoin moving, but not why. Paying someone often leaves two amounts on the record: the payment and the change coming back, like change from a banknote. One transaction can pay a hundred people at once, and moving bitcoin between your own wallets pays nobody. So counting transactions is not counting payments, and our studies never treat it that way.",
+   "tr": "Bản ghi công khai của Bitcoin cho thấy bitcoin được chuyển đi, nhưng không cho biết vì sao. Trả tiền cho ai đó thường để lại hai số tiền trên bản ghi: khoản thanh toán và phần tiền thừa quay về, giống như tiền thừa khi đưa một tờ tiền lớn. Một giao dịch có thể trả cho một trăm người cùng lúc, còn chuyển bitcoin giữa các ví của chính mình thì không trả cho ai. Vì vậy đếm giao dịch không phải là đếm thanh toán, và các nghiên cứu của chúng tôi không bao giờ coi như vậy."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> you hold bitcoin worth $100 in one piece and pay a shop $30. The record shows two new amounts: $30 to the shop and about $70 back to you. Nothing on the record says which of the two was the payment.",
+   "tr": "<b>Ví dụ:</b> bạn có bitcoin trị giá 100 đô la ở dạng một mảnh duy nhất và trả cho một cửa hàng 30 đô la. Bản ghi cho thấy hai số tiền mới: 30 đô la cho cửa hàng và khoảng 70 đô la quay về bạn. Không có gì trên bản ghi cho biết số nào trong hai số đó là khoản thanh toán."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Ghi chú phương pháp: một lời giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú này giải thích cách chúng tôi làm việc. Nó không báo cáo kết quả nào, không được gán loại kết quả nào và không được tính là một nghiên cứu."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Về trang này:</b> trang giải thích cách chúng tôi làm việc. Đây không phải một nghiên cứu của chúng tôi và không báo cáo phát hiện mới nào."
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "Chuỗi Bitcoin (chain, tức chuỗi khối) ghi lại giao dịch và đầu ra, không ghi thanh toán. Một khoản thanh toán có thể tạo ra hai đầu ra, một giao dịch có thể trả cho một trăm người, và nhiều giao dịch không trả cho ai cả. Mọi thước đo xây từ dữ liệu trên chuỗi đều thừa hưởng khoảng cách này, nên các nghiên cứu của chúng tôi nói \"đầu ra\" và \"giao dịch\" ở chỗ người khác có thể nói \"thanh toán\" hay \"người\". Ghi chú này giải thích vì sao, dựa trên dữ liệu đã công bố của nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?]."
   },
   {
    "kind": "text",
@@ -75,7 +85,7 @@
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "Và một số khoản thanh toán hoàn toàn không nằm trên chuỗi: các khoản thanh toán qua Lightning hoặc trong các tài khoản lưu ký chỉ hiện ra qua những giao dịch cấp vốn hoặc tất toán cho chúng."
+   "tr": "Và một số khoản thanh toán không nằm trên chuỗi: các khoản thanh toán qua Lightning (mạng thanh toán xây trên Bitcoin) hoặc trong các tài khoản lưu ký chỉ hiện ra qua những giao dịch cấp vốn hoặc tất toán cho chúng."
   },
   {
    "kind": "text",
@@ -84,8 +94,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "Tỷ lệ pha trộn giữa các kiểu này không cố định. Bảng theo ngày của nghiên cứu đó phân loại mọi đầu ra đủ điều kiện (từ 1.000 sats trở lên, không phải đầu ra mang dữ liệu, không nằm trong giao dịch coinbase) theo hình dạng của giao dịch chứa nó: <b>đơn giản</b> (một hoặc hai đầu ra, không phải hợp nhất), <b>lô</b> (mười đầu ra trở lên), <b>hợp nhất</b> (một đầu ra từ ba đầu vào trở lên) và <b>khác</b>. Cộng bảng đã công bố đó theo năm:"
+   "en": "The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "Cơ cấu của các dạng này không cố định. Bảng theo ngày của nghiên cứu về số tiền tròn phân loại mọi đầu ra đủ điều kiện (từ 1.000 sats trở lên, không phải đầu ra chỉ mang dữ liệu, không nằm trong giao dịch coinbase (giao dịch đầu tiên của mỗi khối, trả phần thưởng cho thợ đào)) theo hình dạng giao dịch của nó: <b>đơn giản</b> (một hoặc hai đầu ra, không phải hợp nhất), <b>lô</b> (từ mười đầu ra trở lên), <b>hợp nhất</b> (một đầu ra từ ba đầu vào trở lên) và <b>khác</b>. Cộng bảng đã công bố đó theo năm:"
   },
   {
    "kind": "text",
@@ -160,7 +170,7 @@
   {
    "kind": "text",
    "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
-   "tr": "Chúng tôi viết <b>đầu ra</b> và <b>giao dịch</b>, không bao giờ viết \"thanh toán\" hay \"con người\", trừ khi bằng chứng đi xa hơn những gì chuỗi ghi lại."
+   "tr": "Chúng tôi viết <b>đầu ra</b> và <b>giao dịch</b>, không bao giờ viết \"thanh toán\" hay \"người\", trừ khi bằng chứng đi xa hơn những gì chuỗi ghi lại."
   },
   {
    "kind": "text",
@@ -204,6 +214,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.",
+   "tr": "<b>Đọc tiếp:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?] Các con số của nghiên cứu này là những con số dùng trong bảng ở trang này, và nghiên cứu đếm số tiền, không đếm thanh toán."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "Về ghi chú này"
   },
@@ -226,6 +241,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "ngày 12 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Đã cập nhật"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "ngày 20 tháng 12 năm 2026"
   },
   {
    "kind": "text",
@@ -264,8 +289,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
-   "tr": "The Economic Node (2026). When a transaction is not a payment [Khi một giao dịch không phải là thanh toán]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+   "en": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment?. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment?. [Vì sao không phải giao dịch Bitcoin nào cũng là thanh toán?]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ]
 }
