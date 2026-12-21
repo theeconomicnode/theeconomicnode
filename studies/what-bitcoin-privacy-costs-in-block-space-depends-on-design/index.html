@@ -178,7 +178,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Very different amounts of room.</b> Take a simple Bitcoin transaction: one or two coins in, one or two out. Call the room it takes 1. For each equal coin, the leanest design took about half of that. The middle one took a bit more than 1. The bulkiest took about 7.</li>
+<li><b>Very different amounts of room.</b> Take a simple Bitcoin transaction: one or two coins in, one or two out. Call the room it takes 1. For each equal coin, the leanest design took about half of that. The middle one took about a third more. The bulkiest took about 7.</li>
 <li><b>The same order every year.</b> The three designs never swapped places in any year we tested.</li>
 <li><b>A jump in 2024 is not settled.</b> One design became more common that year. We could not show that its share doubled, or rule that out.</li>
 <li><b>What it doesn't show:</b> how much privacy any design gives. We sorted transactions by their shape, not by who built them or why, so some may be look-alikes that were never built for privacy.</li>
@@ -196,8 +196,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Here is what we found. From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half.</p>
 
 <figure class="fig" id="chart-room">
-<p class="ctitle">Per equal coin, one Bitcoin design took the room of about 7 simple transactions</p>
-<p class="csub">Room taken by three privacy-style transaction designs for each equal coin created, 2019 to 2026</p>
+<p class="ctitle">Per equal coin, one privacy-style design took the room of about 7 simple transactions</p>
+<p class="csub">Room taken by three privacy-style transaction designs for each equal coin created, 2019 to 2026, each in its tested years</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
 <text x="16" y="22" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Whirlpool-like:</tspan> five coins in, five equal coins out</text>
 <rect x="16" y="33" width="38.2" height="28" rx="3" fill="var(--c1, #2f6fb3)"/>
@@ -221,19 +221,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="319.0" y="219" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">7.07 times</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each bar is one design, and a longer bar means more room for each equal coin. Equal coins are the same-amount coins a transaction creates. Each design is named after the software that made its shape common. We matched shapes, not software.</p>
+<p class="read"><b>How to read this:</b> each bar is one design, and a longer bar means more room for each equal coin. Equal coins are the same-amount coins a transaction creates. Each design is named after the software known for that shape. We matched shapes, not software.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Design</th><th>Room for each equal coin (simple transactions)</th><th>95% interval</th></tr></thead><tbody><tr><td>Whirlpool-like: five coins in, five equal coins out</td><td>0.55</td><td>0.54 to 0.56</td></tr><tr><td>JoinMarket-like: a few equal coins, plus leftovers</td><td>1.34</td><td>1.29 to 1.38</td></tr><tr><td>Wasabi-2-like: very large, many coins in and out</td><td>7.07</td><td>6.86 to 7.28</td></tr></tbody></table></div><p class="src">All tested years combined, with busier years counting for more.</p></details>
 <p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/cost.csv">The Economic Node, cost table</a>. Shapes of transactions, not people or tools.</p>
 </figure>
 
 <h2>The surprising part: the bulkiest design looks lean by another count</h2>
 <p>The leanest design was not the newest. The five-in, five-out Whirlpool-like design took about half the room of a simple transaction for each equal coin. The very large Wasabi-2-like design, built later, took about seven.</p>
-<p>But a large transaction can do more than hand back equal coins. The Wasabi-2-like ones take in many more coins than they hand back in equal amounts. That fits many small coins being combined inside them, though the record alone cannot show it. That work takes room too, and our count charges all of it to the equal coins.</p>
+<p>But a large transaction can do more than hand back equal coins. The Wasabi-2-like ones have many more coins going in and out than equal coins created. That fits many small coins being combined inside them, though the record alone cannot show it. That work takes room too, and our count charges all of it to the equal coins.</p>
 <p>Count per coin going in or out instead, and the same transactions look compact. Each coin took about 0.84 times the room it takes in a simple transaction. Which number counts as "the cost" depends on the question.</p>
 <p>The gaps were not a one-year accident either. The order of the three designs never changed in any year we tested.</p>
 
 <figure class="fig" id="chart-room-year">
-<p class="ctitle">The gaps between three privacy-style Bitcoin designs held in every year tested</p>
+<p class="ctitle">Three privacy-style Bitcoin designs kept the same order in every year tested</p>
 <p class="csub">Room for each equal coin created, counted in simple transactions, by design and year</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" role="img">
 <line x1="30" x2="482" y1="236.0" y2="236.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
@@ -326,7 +326,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="295.0" y="36.9" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">Wasabi-2-like</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is one design, shown only in the years we chose for testing it before the test was run. The three lines never cross. The Whirlpool-like line crept up from 0.43 to 0.71. It ends in 2024, the year the main server that organized such transactions closed. 2026 runs to mid-December.</p>
+<p class="read"><b>How to read this:</b> each line is one design, shown only in the years we chose for testing it before the test was run. The three lines never cross. The Whirlpool-like line crept up from 0.43 to 0.71. It ends in 2024, the last year we set for testing this shape. All three were tested together only in 2022 to 2024. 2026 runs to mid-December.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Year</th><th scope="col">Whirlpool-like</th><th scope="col">JoinMarket-like</th><th scope="col">Wasabi-2-like</th></tr></thead><tbody><tr><th scope="row">2019</th><td>0.43</td><td>1.46</td><td>not tested</td></tr><tr><th scope="row">2020</th><td>0.46</td><td>1.32</td><td>not tested</td></tr><tr><th scope="row">2021</th><td>0.52</td><td>1.78</td><td>not tested</td></tr><tr><th scope="row">2022</th><td>0.59</td><td>1.47</td><td>5.99</td></tr><tr><th scope="row">2023</th><td>0.62</td><td>1.39</td><td>7.14</td></tr><tr><th scope="row">2024</th><td>0.71</td><td>1.22</td><td>6.65</td></tr><tr><th scope="row">2025</th><td>not tested</td><td>1.27</td><td>7.60</td></tr><tr><th scope="row">2026 (to mid-December)</th><td>not tested</td><td>1.60</td><td>7.53</td></tr></tbody></table></div><p class="src">Room for each equal coin, in simple transactions of the same year.</p></details>
 <p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/by_year.csv">The Economic Node, yearly table</a>. Shapes of transactions, not people or tools.</p>
 </figure>
@@ -347,7 +347,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <ul>
 <li><b>Shapes, not people or tools.</b> We picked transactions out by how they look. The record does not show who built them, which software they used, or why.</li>
 <li><b>Not privacy, and not anyone's bill.</b> We measured the room each design took, not the privacy it gave. Fees paid to a coordinating service or to other participants are not in the record, so we did not count them.</li>
-<li><b>What happened in 2024.</b> One design's share of all transactions was about 1.68 times its 2022 share. Our test needed a clear doubling, and the result neither shows one nor rules one out. We cannot tell whether the change came from people moving between tools, new users, or other activity with the same shape.</li>
+<li><b>What happened in 2024.</b> Leaving out transactions that store data, one design's share of transactions was about 1.68 times its 2022 share. Our test needed a clear doubling, and the result neither shows one nor rules one out. We cannot tell whether the change came from people moving between tools, new users, or other activity with the same shape.</li>
 </ul>
 <p>The 2024 test and the full list of limits are in <a href="#limits">Methods and full results</a>.</p>
 
@@ -361,7 +361,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>Questions</h2>
 <div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin, of any size, not one whole bitcoin. A transaction uses up some coins and creates new ones. An equal coin is one of the coins a transaction creates at its most common amount.</p></div>
 <div class="qa"><h3>What is a simple transaction?</h3><p>Our yardstick: a transaction with one or two coins in and one or two out, leaving out ones that store data such as images. We used the average room such transactions took in the same year. It is a group picked by shape, not a verified payment.</p></div>
-<div class="qa"><h3>What do the three names mean?</h3><p>Each design is named after the software that made its shape common: Whirlpool, JoinMarket and Wasabi 2. "Like" matters. Other software can make the same shapes, so a name is not proof of which program anyone used.</p></div>
+<div class="qa"><h3>What do the three names mean?</h3><p>Each design is named after the software known for that shape: Whirlpool, JoinMarket and Wasabi 2. "Like" matters. Other software can make the same shapes, so a name is not proof of which program anyone used.</p></div>
 <div class="qa"><h3>Does this say which privacy tool is best?</h3><p>No. It measures how much block space each shape uses, not how much privacy it gives.</p></div>
 <div class="qa"><h3>Does this say who used these tools, or why?</h3><p>No. We count shapes on the chain, never people, wallets or services.</p></div>
 <div class="qa"><h3>Will these numbers change?</h3><p>The results through mid-December 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
@@ -449,7 +449,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Room is scarce:</b> each <dfn>block</dfn> (a batch of transactions added to Bitcoin's public record about every ten minutes) has limited room, or <dfn>block space</dfn>. Fees pay for room, not for the amount moved.</li>
 <li><b>Very different costs:</b> in three transaction shapes associated with privacy tools, which pay out several equal amounts, from 2019 to 2026 each payout at a transaction's most common amount (our <dfn>mixed coin</dfn>) used 0.55, 1.34 or 7.07 times the room of an <dfn>ordinary payment</dfn> (our benchmark: the average room used that year by transactions that spend one or two coins and pay out one or two amounts, leaving out ones that store data such as images).</li>
 <li><b>Shapes, not people:</b> groups are picked out by how transactions look, not by which tool made them. The study does not measure privacy gained or what anyone paid.</li>
-<li><b>2024 is unsettled:</b> one shape's share of all transactions in 2024 was about 1.68 times its 2022 share. Our test, set in advance, needed a clear doubling. The result neither shows one nor rules one out.</li>
+<li><b>2024 is unsettled:</b> leaving out transactions that store data, one shape's share of transactions in 2024 was about 1.68 times its 2022 share. Our test, set in advance, needed a clear doubling. The result neither shows one nor rules one out.</li>
 </ul>
 <h3 id="cost-charts">Three designs, very different costs</h3>
 <figure class="fig" id="chart-cost">
@@ -515,7 +515,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/cost.csv">The Economic Node, cost table</a>.</p>
 </figure>
 <p>The Whirlpool-like design was the most compact: about half an ordinary payment per mixed coin. Its rounds are small and regular, with five coins in and five out. The JoinMarket-like design used a little more than one ordinary payment per mixed coin. The Wasabi-2-like design used about seven.</p>
-<p>The Wasabi-2-like figure is high partly because those rounds take in many more coins than they pay out in equal amounts. That fits small coins being combined inside them, though the chain alone cannot show it. Measured per coin going in or out instead, the same rounds are compact: about 0.84 of an ordinary payment's room per coin. Which number counts as "the cost" depends on the question. We lead with room per mixed coin because it measures the block space used for each equal-value payout the transaction produces.</p>
+<p>The Wasabi-2-like figure is high partly because those rounds have many more coins going in and out than equal coins created. That fits small coins being combined inside them, though the chain alone cannot show it. Measured per coin going in or out instead, the same rounds are compact: about 0.84 of an ordinary payment's room per coin. Which number counts as "the cost" depends on the question. We lead with room per mixed coin because it measures the block space used for each equal-value payout the transaction produces.</p>
 <figure class="fig" id="chart-year">
 <p class="ctitle">Bitcoin privacy designs kept the same cost order every year</p>
 <p class="csub">Block space per mixed coin, in ordinary payments, by design and year</p>
@@ -614,10 +614,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="291.0" y="45.6" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--c2, #2a9d6f)">Wasabi-2-like</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is one design, shown only in the years we set in advance for testing it (not the years the software was in use). The scale is stretched the same way as the chart above. The three lines never cross. 2026 runs to mid-December.</p>
+<p class="read"><b>How to read this:</b> each line is one design, shown only in the years we set in advance for testing it (not the years the software was in use). The scale is stretched the same way as the chart above. The three lines never cross. All three were tested together only in 2022 to 2024. 2026 runs to mid-December.</p>
 <p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/by_year.csv">The Economic Node, yearly table</a>.</p>
 </figure>
-<p>The order never changed in any year. The Whirlpool-like figure crept up from 0.43 to 0.71 ordinary payments. Its series ends in 2024, the year its main coordinator closed. The gaps between the designs were far larger than the smallest difference we had decided in advance would matter.</p>
+<p>The order never changed in any year. The Whirlpool-like figure crept up from 0.43 to 0.71 ordinary payments. Its series ends in 2024, the last year we set for testing this shape. The gaps between the designs were far larger than the smallest difference we had decided in advance would matter.</p>
 <h3 id="fees">What it cost in fees</h3>
 <p>At the same fee per unit of room, a transaction that needs more room costs more. Mining fees for these transactions were small next to the amounts mixed. For the JoinMarket-like design they came to about 0.2 to 3.3 <dfn>sats</dfn> (hundred-millionths of a bitcoin) per 10,000 sats mixed, depending on the year. These are network fees for whole transactions. They are not each participant's bill, and fees paid to coordinators or to other participants are not visible this way and are not counted.</p>
 <h3 id="rise-2024">2024: a rise in one shape, not settled</h3>
@@ -731,7 +731,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="read"><b>How to read this:</b> each column is one year's count of transactions with this shape, including inscription-like ones. The test used the two orange years, after removing those. 2026 runs to mid-December.</p>
 <p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/t1j_counts.csv">The Economic Node, count table</a>.</p>
 </figure>
-<p>After removing inscription-like transactions, the 2024 count falls from 115,939 to 45,815. The filtered count is the one used in the test. After that filter, the shape's 2024 share was 1.68 times its 2022 share. In 2024 it made up about 1.68 times as large a part of all transactions as in 2022. The range that sampling uncertainty allows runs from 1.3 to 2.3 times. That range sits above 1, where nothing would have changed, but excluding 1 was not our decision rule. Our test asked for a clear doubling, so the lower end had to be 2 or more. The range reaches both below and above 2. So the test neither establishes a doubling nor rules one out.</p>
+<p>After removing inscription-like transactions, the 2024 count falls from 115,939 to 45,815. The filtered count is the one used in the test. After that filter, the shape's 2024 share was 1.68 times its 2022 share. In 2024 it made up about 1.68 times as large a part of transactions, leaving out those that store data, as in 2022. The range that sampling uncertainty allows runs from 1.3 to 2.3 times. That range sits above 1, where nothing would have changed, but excluding 1 was not our decision rule. Our test asked for a clear doubling, so the lower end had to be 2 or more. The range reaches both below and above 2. So the test neither establishes a doubling nor rules one out.</p>
 <figure class="fig" id="chart-share">
 <p class="ctitle">Bitcoin's JoinMarket-like share rose in 2024, but not clearly doubled</p>
 <p class="csub">Share of JoinMarket-like transactions in 2024 as a multiple of their 2022 share</p>
