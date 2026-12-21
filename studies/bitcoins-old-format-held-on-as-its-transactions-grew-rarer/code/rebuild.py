@@ -245,7 +245,7 @@ def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
 
 # The two plain bar charts of the article (reading-order rebuild, December 21, 2026). Titles, subtitles and notes are
 # final here, so standalone.py does not restate them.
-SHARE_T = ('Change from old-style Bitcoin addresses went back to them 19 times in 20',
+SHARE_T = ('Change from old-style Bitcoin addresses went to that same kind 19 times in 20',
            "Share of change sent back to old-style addresses (Bitcoin's original kind), in transactions sent from them, by year")
 SHARE_NOTE = ('Bitcoin transactions whose change could be told apart. 2021–22 not tested. *January to November. '
               'This counts transactions, not people. Source: theeconomicnode.com')
