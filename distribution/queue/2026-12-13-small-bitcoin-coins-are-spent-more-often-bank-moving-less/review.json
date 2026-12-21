@@ -1,41 +1,51 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
- "post_sha256": "c48af7b90448b8979b5f6b8f9360656a38bbe2a27d2c1ce4dc5575481b23b505",
+ "post_sha256": "8a0390ba0ad88921fe7ae2a16244949ef58cc64f2c16ba860486c0cf4b0003e6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0259,
+ "reviewed_with": 1,
+ "cost_usd": 0.0149,
  "usage": {
-  "prompt_tokens": 34110,
-  "completion_tokens": 3553,
-  "total_tokens": 37663,
+  "prompt_tokens": 34125,
+  "completion_tokens": 5070,
+  "total_tokens": 39195,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2976,
+   "reasoning_tokens": 4442,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported, but one sentence presents the period’s pattern as a general rule.",
+ "verdict": "Blocks publication: the post presents the slowdown as covering all bitcoin movement, which the study did not measure.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Older coins are spent less often” states a present-tense general rule rather than describing the pattern studied.",
-   "fix": "Change “are spent” to “were spent.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“More of all bitcoin was moved each year” extends the finding to all bitcoin movement. The study measured spending from coins that already existed, not all movement.",
+   "fix": "Replace the sentence with: “Bitcoin that already existed moved less in 2023–25 than in 2016–17.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Bitcoin's record shows what moves, not what anyone wants” opens with a limitation rather than an everyday comparison or an expectation and turn.",
+   "fix": "Open instead: “Cash moves; savings can sit still for years.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether all bitcoin movement was lower in 2023–25 than in 2016–17."
+ ],
  "responses": {}
 }
