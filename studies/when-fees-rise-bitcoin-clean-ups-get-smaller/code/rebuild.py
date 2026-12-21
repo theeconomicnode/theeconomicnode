@@ -127,7 +127,7 @@ def range_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
 
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: shown for comparison, not the point of the chart
-BARS_T = ('On days with twice the fee rate, a Bitcoin merge gathered about 10% fewer coins',
+BARS_T = ('Since 2020, on days with twice the fee rate, a Bitcoin merge gathered about 10% fewer coins',
           'Change that went with twice the day\'s fee rate, comparing similar days, 2020 to 2026')
 BARS_READ = ('How to read: a merge is a transaction with three or more coins in and one coin out. '
              'Orange: coins gathered per merge. Grey: number of merges, which changed little.')
@@ -208,7 +208,7 @@ def page_svg(name, W, cls):
 
 
 MARGINS_T = ('Clean-ups got smaller, not clearly fewer', 'Change when fees double, other things held fixed, by era')
-SHARES_T = ('Clean-ups take a fifth to half of block space', 'Share of block space and of fees used by merges, by era')
+SHARES_T = ('Merge-shaped transactions took a fifth to half of the room transactions used', 'Share of block space and fees used by merge-shaped transactions, by era')
 SMALL_T = ('Small coins: the test fell short', 'Change in the share of merged coins under 10,000 sats when fees double')
 
 
