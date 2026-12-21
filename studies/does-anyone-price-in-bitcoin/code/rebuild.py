@@ -71,8 +71,12 @@ write_csv('calm.csv', ['daily_price_range', 'pct_round_dollars_net', 'pct_round_
 # Calm-day check (A2) per year: net round-dollar share minus 10,000-sat share, percentage points, all days and calm days.
 PER_YEAR = json.load(open(os.path.join(HERE, '..', 'data', 'calm_day_results.json')))['primary']['calm']['per_year']
 pp = lambda v: f'{100 * v:.2f}'
-gap = [[y, '2026-12-09' if y == 2026 else '', pp(r['D_all'] - r['B_all']), pp(r['D_calm'] - r['B_calm']), pp(r['ci_lo']),
+# Both 2026 bars come from the A2 series, which covers the days Kraken matched (to December 8, 342 days).
+gap = [[y, '2026-12-08' if y == 2026 else '', pp(r['D_all'] - r['B_all']), pp(r['D_calm'] - r['B_calm']), pp(r['ci_lo']),
         pp(r['ci_hi']), r['status']] for y, r in ((y, PER_YEAR[str(y)]) for y in range(2018, 2027))]
+# Chart labels are rounded once, from full precision (not from the two-decimal table above).
+gap_full = [(100 * (PER_YEAR[str(y)]['D_all'] - PER_YEAR[str(y)]['B_all']), 100 * (PER_YEAR[str(y)]['D_calm'] - PER_YEAR[str(y)]['B_calm']))
+            for y in range(2018, 2027)]
 write_csv('gap.csv', ['year', 'partial_year_end', 'gap_pp_all_days', 'gap_pp_calm_days', 'calm_ci_lo_pp', 'calm_ci_hi_pp',
                       'calm_status'], gap)
 
@@ -116,7 +120,7 @@ def trend_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts among small bitcoin outputs, 2014 to 2026</title>'
          f'<desc id="d">Share of outputs under $100 in simple transactions that are round in dollars (net of chance), '
-         f'multiples of 10,000 sats, and multiples of 1,000 sats, by year. 2026 runs to December 9.</desc>',
+         f'multiples of 0.0001 bitcoin, and multiples of 0.00001 bitcoin, by year. 2026 runs to December 9.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts among small outputs</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs under $100 in simple transactions, by year</text>']
@@ -151,7 +155,7 @@ def size_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts by output size, 2025</title>'
          f'<desc id="d">Share of outputs in simple transactions in 2025 that are round in dollars (net of chance), '
-         f'multiples of 10,000 sats, and multiples of 1,000 sats, for outputs under $100, $100 to $10,000, and over $10,000.</desc>',
+         f'multiples of 0.0001 bitcoin, and multiples of 0.00001 bitcoin, for outputs under $100, $100 to $10,000, and over $10,000.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts by output size, 2025</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs in simple transactions, by value at the daily close</text>']
@@ -184,7 +188,7 @@ def calm_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts by the day\'s price range, 2025</title>'
          f'<desc id="d">Share of outputs under $100 in simple transactions in 2025 that are round in dollars (net of chance) '
-         f'and multiples of 10,000 sats, on days grouped by how far the price moved between the day\'s high and low.</desc>',
+         f'and multiples of 0.0001 bitcoin, on days grouped by how far the price moved between the day\'s high and low.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Dollar rounding shows most on calm days</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Small outputs (under &#36;100) in simple transactions, 2025,</text>',
@@ -220,8 +224,8 @@ def gap_svg():
     C_ALL, C_CALM = '#9aa3ad', '#59636e'
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Dollars minus 10,000 sats, small outputs, 2018 to 2026</title>'
-         f'<desc id="d">Net round-dollar share minus the share that are multiples of 10,000 sats, in percentage points, for '
-         f'outputs under $100 in simple transactions, by year, on all days and on calm days. 2026 runs to December 9.</desc>',
+         f'<desc id="d">Net round-dollar share minus the share that are multiples of 0.0001 bitcoin, in percentage points, for '
+         f'outputs under $100 in simple transactions, by year, on all days and on calm days. 2026 runs to December 8.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Since 2025, dollars lead on all days and calm days</text>'.replace('font-size="22"', 'font-size="20"'),
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Round in dollars minus multiples of 10,000 sats, small</text>',
@@ -234,10 +238,10 @@ def gap_svg():
     s.append(f'<text x="{f1(mid - 8)}" y="{T - 4}" {FONT} font-size="15" fill="{MUTED}" text-anchor="end">&#8592; bitcoin ahead</text>')
     s.append(f'<text x="{f1(mid + 8)}" y="{T - 4}" {FONT} font-size="15" fill="{MUTED}">dollars ahead &#8594;</text>')
     top = T + 6
-    for row in gap:
+    for row, full in zip(gap, gap_full):
         yr = str(row[0]) + ('*' if row[0] == 2026 else '')
         s.append(f'<text x="20" y="{f1(top + rowh / 2 + 4)}" {FONT} font-size="16" font-weight="650" fill="{INK}">{yr}</text>')
-        for k, (colour, v) in enumerate(((C_ALL, float(row[2])), (C_CALM, float(row[3])))):
+        for k, (colour, v) in enumerate(((C_ALL, full[0]), (C_CALM, full[1]))):
             y0 = top + 4 + k * 22
             x0, x1 = sorted((mid, x(v)))
             s.append(f'<rect x="{f1(x0)}" y="{f1(y0)}" width="{f1(max(x1 - x0, 2))}" height="18" fill="{colour}"/>')
@@ -248,7 +252,7 @@ def gap_svg():
                 s.append(f'<text x="{f1(x0 - 6)}" y="{f1(y0 + 14)}" {FONT} font-size="15" fill="{INK}" text-anchor="end">{lab}</text>')
         top += rowh
     s.append(f'<line x1="{f1(mid)}" x2="{f1(mid)}" y1="{T + 2}" y2="{f1(top)}" stroke="{INK}" stroke-width="1.5"/>')
-    s.append(f'<text x="20" y="{H - 14}" {FONT} font-size="13" fill="{MUTED}">*2026 to December 9. Source: The Economic Node, own full node; Kraken.</text>')
+    s.append(f'<text x="20" y="{H - 14}" {FONT} font-size="13" fill="{MUTED}">*2026 to December 8. Source: The Economic Node, own full node; Kraken.</text>')
     s.append('</svg>')
     return '\n'.join(s) + '\n'
 
