@@ -8,7 +8,7 @@
  "reader_question": "When a cheaper Bitcoin format arrived, did old-format transactions switch, or just become fewer?",
  "question": "In Bitcoin's legacy single-key two-output transaction population, does the old change format persist (2019-20 and 2023-26), does the change format move distinguishably at the Bitcoin Core 0.20.0 default change, and does the identifiable population contract?",
  "short_answer": "In 2019–20 and 2023–26, Bitcoin transactions from old-style addresses (the original kind, starting with 1) sent their change back to an old-style address 94.7% of the time, where the change could be identified. Per week there were about an eighth as many such transactions in 2023–25 as in 2019–20, and the share showed no detectable step when Bitcoin Core made a newer kind its default for change in June 2020. The record shows addresses, not who is behind them, so it cannot say who made these transactions or why they kept the old style.",
- "finding_sentence": "Since 2019, Bitcoin transactions from old-style addresses (the original kind) kept sending their change back to that same kind, 19 times in 20, even as they became eight times rarer.",
+ "finding_sentence": "Where change could be told apart, Bitcoin's old-style addresses (the original kind) sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.",
  "does_not_show": "The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style.",
  "why_it_matters": "An old standard can show up far less often even while it remains the norm in the transactions that still use it.",
  "for_you": "If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So it costs more to move. Had transactions like these spent from the newer kind instead, their fees would have been about two fifths lower in total. That is a comparison, not money anyone lost. The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash payments every year. Yet each one that remains still gets its change in coins and notes. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.",
@@ -17,7 +17,7 @@
   "sentence": "In 2019 to 2020 we identified about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 it was about 8,800, about an eighth as many."
  },
  "surprise": {
-  "text": "In June 2020 Bitcoin Core, a widely used program, began sending its own change to the newer kind of address. In the four weeks that followed, transactions from old-style addresses (the original kind) showed no jump toward the newer kind.",
+  "text": "In June 2020 Bitcoin Core, a widely used program, began sending its own change to the newer kind of address. In the four weeks that followed, transactions from old-style addresses (the original kind) showed no jump away from the old style.",
   "chart": "weekly.svg"
  },
  "counterargument": "The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change would stay old-style for years. The fall in numbers would then be those systems being retired. Nothing here counts who runs what, so we cannot rule this out.",
@@ -233,7 +233,7 @@
   {
    "file": "count.svg",
    "figure": "chart-count",
-   "caption": "Each week in 2023 to 2025 there were about an eighth as many Bitcoin transactions from the original kind of address as in 2019 to 2020: about 8,800 against 69,400.",
+   "caption": "Each week in 2023 to 2025 there were about an eighth as many Bitcoin transactions from the original kind of address as in 2019 to 2020 among those whose change could be told apart: about 8,800 against 69,400.",
    "alt": "Bitcoin transactions from old-style addresses whose change could be told apart: two bars of the average number per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025."
   },
   {
@@ -307,7 +307,7 @@
  "search_title": "Did old Bitcoin addresses switch format, or just grow rarer?",
  "search_description": "Since 2019, Bitcoin transactions from old-style addresses (the original kind) kept sending change to that kind, 19 times in 20, yet became eight times rarer.",
  "quote_line": {
-  "finding": "Since 2019, Bitcoin transactions from old-style addresses (the original kind) kept sending their change back to that same kind, 19 times in 20, even as they became eight times rarer.",
+  "finding": "Where change could be told apart, Bitcoin's old-style addresses (the original kind) sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.",
   "limit": "The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style."
  },
  "themes": {

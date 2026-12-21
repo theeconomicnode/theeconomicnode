@@ -173,13 +173,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>Since 2019, Bitcoin transactions from old-style addresses (the original kind) kept sending their change back to that same kind, 19 times in 20, even as they became eight times rarer.</b></p>
+<p><b>Where change could be told apart, Bitcoin's old-style addresses (the original kind) sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>The change stayed old-style:</b> <dfn>old-style addresses</dfn> are Bitcoin's original kind and start with a 1. Picture 20 transactions sent from them. In about 19, the change went back to old-style addresses.</li>
+<li><b>The change stayed old-style:</b> <dfn>old-style addresses</dfn> are Bitcoin's original kind and start with a 1. Picture 20 of them whose change we could tell apart. In about 19, the change went back to old-style addresses.</li>
 <li><b>There were far fewer of them:</b> each week in 2023–25 saw about an eighth as many as in 2019–20.</li>
 <li><b>No jump when popular software switched:</b> in June 2020 Bitcoin Core, a widely used program, began sending its own change to the newer kind. We could detect no jump in these transactions.</li>
 <li><b>What it doesn't show:</b> who made these transactions, or why they kept the old style. Fewer transactions does not mean fewer users. We could tell the change apart in at most one transaction in ten.</li>
@@ -264,7 +264,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-count">
 <p class="ctitle">Bitcoin transactions from old-style addresses became 8 times rarer</p>
-<p class="csub">Transactions per week sent from old-style addresses (Bitcoin's original kind), average for 2019–20 and 2023–25</p>
+<p class="csub">Transactions per week sent from old-style addresses whose change could be told apart, average for 2019–20 and 2023–25</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254" role="img">
 <line x1="62" x2="584" y1="220.0" y2="220.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="56" y="224.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
@@ -300,12 +300,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>The surprising part: popular software switched, and no jump followed</h2>
-<p>A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in popular software looked like the thing most likely to move the numbers. In June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a widely used program, began sending its own change to the newer kind of address. In the four weeks that followed, transactions from old-style addresses (the original kind) showed no jump toward the newer kind. The share going there even slipped a little.</p>
+<p>A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in popular software looked like the thing most likely to move the numbers. In June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a widely used program, began sending its own change to the newer kind of address. In the four weeks that followed, transactions from old-style addresses (the original kind) showed no jump away from the old style. The share going there even slipped a little.</p>
 <p>That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift would not show in four weeks.</p>
 
 <figure class="fig" id="chart-weekly">
 <p class="ctitle">No detectable step when Bitcoin Core switched its default change format</p>
-<p class="csub">Weekly share of leftover change sent to a newer format, 2019 to 2020</p>
+<p class="csub">Weekly share of change sent to any other kind of address, 2019 to 2020</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280" role="img">
 <rect x="386.5" y="40" width="43.0" height="200" fill="currentColor" fill-opacity="0.10"/>
 <rect x="429.5" y="40" width="21.5" height="200" fill="currentColor" fill-opacity="0.24"/>
@@ -345,7 +345,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="318.5" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jul 2020</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the line is the share of change going to newer kinds of address, week by week. The dashed line on the right marks June 2020, when Bitcoin Core switched. The line does not jump after it. Single weeks bounce around, so we compared the four weeks after the switch with the eight weeks before.</p>
+<p class="read"><b>How to read this:</b> the line is the share of change going to any other kind of address, week by week. The dashed line on the right marks June 2020, when Bitcoin Core switched. The line does not jump after it. Single weeks bounce around, so we compared the four weeks after the switch with the eight weeks before.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Comparison</th><th>Rise in non-legacy share (percentage points)</th><th>Ordinary windows with a change at or above the test</th></tr></thead><tbody><tr><td>Bitcoin Core 0.20.0, release in early June 2020 (the test)</td><td>−0.15</td><td>74% of 46</td></tr><tr><td>Ordinary windows in 2019 to 2020: typical / largest</td><td>+0.27 / +1.90</td><td></td></tr><tr><td>Separate (non-overlapping) windows, 2019 to 2020, for reference</td><td>largest +1.27</td><td>83% of 6</td></tr><tr><td>Separate windows, 2023 to 2026, for reference</td><td>largest +4.72</td><td>53% of 17</td></tr><tr><td>Bitcoin Core 0.19.0, frozen comparison week 2019-W48 (the release fell in W47), for reference</td><td>−0.01</td><td>67% of 46</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
 </figure>
@@ -420,7 +420,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>Transactions paying from Bitcoin's original kind of address almost always sent their leftover change back to that same kind, 19 times in 20, but such transactions became eight times rarer.</b></p>
 <ul>
 <li><b>The old format held on:</b> Bitcoin's original addresses start with a 1. When a transaction paid only from such addresses, its <dfn>change</dfn>, the leftover returned to the payer, went back to the same original kind of address 94.7% of the time in 2019–20 and 2023–26. That share comes from the 6 to 10% of these transactions where we could tell which amount was the change.</li>
-<li><b>No step at the 2020 default change:</b> in June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a widely used wallet, began sending its own change to a newer, cheaper kind of address by default. In these transactions, the share of change going to newer kinds moved by −0.15 percentage points: no detectable step. 34 of 46 ordinary four-week stretches moved as much or more.</li>
+<li><b>No step at the 2020 default change:</b> in June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a widely used wallet, began sending its own change to a newer, cheaper kind of address by default. In these transactions, the share of change going to any other kind moved by −0.15 percentage points: no detectable step. 34 of 46 ordinary four-week stretches moved as much or more.</li>
 <li><b>Far fewer such transactions:</b> per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.</li>
 <li><b>Fees, under an assumption:</b> had they spent coins held at the newer kind of address instead, their fees in total would have been 40.4 to 43.1 percent lower. A comparison, not money lost.</li>
 </ul>
@@ -544,11 +544,11 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Years after the cheaper formats arrived, these transactions still overwhelmingly sent their change back to the old format. The share was 95.6% in 2019, 95.2% in 2020, 92.8% in 2023, 90.5% in 2024, 91.3% in 2025 and 89.1% in January to November 2026. Across both tested periods together it was 94.7%, out of 8.7 million change amounts, far above the 80% mark. Busier years count for more in that combined figure, which is why each year is shown too. The share slipped by about 6.5 percentage points between 2019 and 2026, though not every year (2025 was slightly above 2024). Remember that these are the transactions where a round amount gave the change away, not all old-format activity.</p>
 
 <h3 id="default-change">No detectable step when the default changed</h3>
-<p>The most direct way a format changes is that wallet software changes what it does automatically. <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, the reference software that many nodes and some wallets run, did that in version 0.20.0, published on June 3, 2020. Its <a href="https://bitcoincore.org/en/releases/0.20.0/">release notes</a> say its wallet "creates native segwit change outputs" by default. That means it sends its own change to the newer, cheaper kind of address. An early look at 2018 had suggested a jump in newer-format change after an earlier Bitcoin Core release, <a href="https://bitcoincore.org/en/releases/0.16.0/">0.16.0</a>. So we tested one thing. Did the share of change going to newer kinds of address rise clearly more in the four weeks after the 2020 release than in ordinary four-week stretches of 2019 and 2020?</p>
+<p>The most direct way a format changes is that wallet software changes what it does automatically. <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, the reference software that many nodes and some wallets run, did that in version 0.20.0, published on June 3, 2020. Its <a href="https://bitcoincore.org/en/releases/0.20.0/">release notes</a> say its wallet "creates native segwit change outputs" by default. That means it sends its own change to the newer, cheaper kind of address. An early look at 2018 had suggested a jump in newer-format change after an earlier Bitcoin Core release, <a href="https://bitcoincore.org/en/releases/0.16.0/">0.16.0</a>. So we tested one thing. Did the share of change going to any other kind of address rise clearly more in the four weeks after the 2020 release than in ordinary four-week stretches of 2019 and 2020?</p>
 <p>It did not rise. It moved by −0.15 percentage points. 34 of 46 ordinary four-week stretches moved as much or more. So the rise we tested for did not happen, and the 2018 jump was not repeated. That does not mean defaults never matter. Bitcoin Core is one wallet among many, and people upgrade when they choose. A smaller or slower effect among those who upgraded could have been lost in the total. Our test was also demanding. The release had to beat every ordinary stretch, so a real but modest rise of 2 to 4 points might have failed it. In fact the share fell slightly.</p>
 
 <p><b>Chart note in full</b> (the weekly chart is <a href="#chart-weekly">in the article</a>; its subtitle there is shorter: Weekly share of identified change outputs in a non-legacy format, in transactions paying only from old-format addresses, January 2019 to December 2020):</p>
-<p class="read"><b>How to read this:</b> the line is the share of change going to newer kinds of address, week by week. The shaded weeks are what the test compared: the eight weeks before the June 2020 release (lighter) against the four weeks from the release week (darker). The dashed lines mark the Bitcoin Core releases of November 2019 and June 2020; the November 2019 line sits one week after that release, where our analysis placed it. Single weeks jump around and are not read one by one.</p>
+<p class="read"><b>How to read this:</b> the line is the share of change going to any other kind of address, week by week. The shaded weeks are what the test compared: the eight weeks before the June 2020 release (lighter) against the four weeks from the release week (darker). The dashed lines mark the Bitcoin Core releases of November 2019 and June 2020; the November 2019 line sits one week after that release, where our analysis placed it. Single weeks jump around and are not read one by one.</p>
 
 <p>We also asked whether the small shift toward newer formats came in one big jump. It did not. No single four-week stretch accounted for even a third of it (the largest accounted for 21% in 2019 to 2020 and 13% in 2023 to 2026). That does not prove the shift was smooth, only that no one jump dominated.</p>
 

@@ -250,7 +250,7 @@ SHARE_T = ('Change from old-style Bitcoin addresses went back to them 19 times i
 SHARE_NOTE = ('Bitcoin transactions whose change could be told apart. 2021–22 not tested. *January to November. '
               'This counts transactions, not people. Source: theeconomicnode.com')
 COUNT_T = ('Bitcoin transactions from old-style addresses became 8 times rarer',
-           "Transactions per week sent from old-style addresses (Bitcoin's original kind), average for 2019–20 and 2023–25")
+           "Transactions per week sent from old-style addresses whose change could be told apart, average for 2019–20 and 2023–25")
 COUNT_NOTE = ('Bitcoin transactions whose change could be told apart. This counts transactions, not people. '
               'Source: theeconomicnode.com')
 
