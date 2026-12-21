@@ -1,0 +1,107 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
+ "post_sha256": "5a3e018d2cbeb9d7dbebd79b62ab67005fcc23812210bbbb9068ccfd72d1f024",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e170f1161cbcbfe5cc9aa26c636407b942696c238cd74f407b2cbabb126cbd9",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0063,
+ "usage": {
+  "prompt_tokens": 25573,
+  "completion_tokens": 7545,
+  "total_tokens": 33118,
+  "prompt_tokens_details": {
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3799,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: the comparison needs plain-language definitions and the measured ages. The attached chart is marked page-only.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“coins” is a study term, but the post does not explain that these are separately spendable pieces of bitcoin.",
+   "fix": "At first use, write “coins (separately spendable pieces of bitcoin).”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“15.5 points” uses an unexplained statistical unit.",
+   "fix": "Write “15.5 percentage points (a difference between percentages).”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“extra spending at six blocks old” presents the comparison as measuring age six alone. The figure combines coins aged six and seven blocks.",
+   "fix": "Write “extra spending at six or seven blocks old.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“mid-size coins” does not tell a cold reader which coins the largest coins were compared with.",
+   "fix": "Replace “mid-size coins” with “coins of 100,000 to 10 million sats.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The comparison follows “you might expect the biggest coins to wait six blocks most” without saying that the result says nothing about longer waits.",
+   "fix": "Add: “This says nothing about longer waits.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The negative difference is an observation; the study did not set a directional test for weaker bunching in advance.",
+   "fix": "Add: “That it was clearly negative is an observation, not something we tested.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image",
+   "problem": "The attached value-band chart is marked “page_only” in the study and should remain beside the explanation on the study page.",
+   "fix": "Remove the page-only chart, or prepare a shared chart with a standalone title, labels, caption and source."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "The alt text gives “-15.5 points” but omits the 2015–2018 period and does not explain the comparison or unit in full.",
+   "fix": "Describe the 2015–2018 comparison between coins of 1 BTC or more and coins of 100,000 to 10 million sats, in percentage points."
+  },
+  {
+   "id": "F9",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The supplied image alt indicates an image on X, but X posts are text only by house rule.",
+   "fix": "Remove the X image."
+  }
+ ],
+ "could_not_verify": [
+  "The chart’s actual labels, source line, caption and plotted marks cannot be checked from alt text alone."
+ ],
+ "responses": {}
+}
