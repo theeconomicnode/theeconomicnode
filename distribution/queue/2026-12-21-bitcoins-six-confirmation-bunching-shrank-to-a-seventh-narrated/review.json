@@ -1,68 +1,35 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "49aabe137002bd09d96b1989d5af51129739324ee1afa02a6605f5d3d64349ad",
+ "post_sha256": "d5bc3742681706602508f7633dd9f973452731b8011ec2a13bbb09613d39b056",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0137,
+ "reviewed_with": 3,
+ "cost_usd": 0.0084,
  "usage": {
-  "prompt_tokens": 26156,
-  "completion_tokens": 5695,
-  "total_tokens": 31851,
+  "prompt_tokens": 26492,
+  "completion_tokens": 4794,
+  "total_tokens": 31286,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4580,
+   "reasoning_tokens": 4146,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The description misdefines six confirmations, and the title uses unexplained Bitcoin terminology.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "youtube, part 1",
-   "problem": "“Six new blocks after the one that records a transaction” is incorrect: the recording block itself counts as the first confirmation.",
-   "fix": "Cut the first paragraph. The next paragraph states the rule of thumb in plain words."
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "youtube, part 1",
-   "problem": "“6 confirmations (six new blocks after the one that records a transaction)” explains one unfamiliar term using another: “blocks” is not explained.",
-   "fix": "Cut the first paragraph."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 8,
-   "where": "video title",
-   "problem": "“Six blocks” assumes knowledge of Bitcoin blocks without explaining them.",
-   "fix": "Replace the title with: “Must you wait an hour before trusting a Bitcoin transaction?”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 8,
-   "where": "youtube, part 1",
-   "problem": "“Once” does not identify the earlier years against which the 2022–25 result is compared.",
-   "fix": "Replace “once” with “in 2015–18”."
-  }
- ],
+ "verdict": "The description and title are consistent with the supplied study. The video itself was not supplied for review.",
+ "findings": [],
  "could_not_verify": [
-  "The video and transcript were not supplied, so the exact narration, voice attribution, chapter timings, subtitles and visible chart presentation cannot be checked.",
-  "The source does not establish the description's claim that a human editor approved every narrated word or the video's CC BY 4.0 license."
+  "The actual narration, its word-for-word match to the published page, the duration, subtitles and chart shown in the video.",
+  "Whether the study summary is available in the project's podcast."
  ],
  "responses": {}
 }
