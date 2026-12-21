@@ -1,0 +1,19 @@
+Role-play voice test of ONE piece of text. Use the Read tool once on the file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+Simulate these readers one after another, each independently. They are knowledgeable professionals, not newcomers. They read on a laptop, critically.
+E1: 52-year-old academic monetary economist; has refereed for journals; has never used Bitcoin; distrusts hype and sloppy causal language
+E2: 34-year-old on-chain analyst at a crypto research firm; knows Bitcoin's transaction format and fee market well; impatient with hand-holding, hunts for method flaws
+E3: 45-year-old financial journalist at a general newspaper; needs a quotable, safe sentence and to know who is behind a source
+E4: 38-year-old long-time bitcoin holder who reads Bitcoin newsletters daily; suspicious of anything that sounds anti-Bitcoin or naive
+E5: 29-year-old data scientist at a payments company; numerate, neutral on Bitcoin; judges whether numbers are presented honestly
+E6: 60-year-old retired central-bank economist; sceptical of Bitcoin; reads carefully, dislikes marketing tone
+
+Be honest and realistic, not kind.
+
+The text is the first part of an article, as far as most people read. Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"<the reader's label>", "last_read":"<verbatim copy of the last sentence or heading this reader read, max 120 characters>", "writer_3_words":"<three adjectives this reader would use for whoever wrote it, comma-separated>", "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site", "trust":1-5, "warmth":1-5, "best_sentence":"<verbatim sentence they liked most, max 140 characters, or empty>", "fine_print":"<verbatim sentence that felt most like fine print, a disclaimer or the writer covering themselves, max 140 characters, or empty>", "hedges_feel":"about right"|"too many"|"too few", "would_read_another":true|false (would they read another article by the same publication if it appeared in front of them?), "would_subscribe":true|false (would they give an email address for one email a week?), "why_not":"<10 words max, if either is false>", "recognise":"<one thing about the style they would recognise again, or 'nothing'>", "sayback":"<their one-sentence memory of the finding>", "sayback_correct":true|false}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

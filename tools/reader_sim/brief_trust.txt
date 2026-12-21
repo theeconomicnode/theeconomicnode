@@ -1,0 +1,15 @@
+Role-play trust test of ONE web article top. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+The file is the first part of an article as a phone shows it. Text in [square brackets] is a link.
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They have never heard of this site. A friend sent the link. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. People are wary of anything about bitcoin from a source they do not know. Do not reward text for being careful or well meant; count only what this person would actually feel and do.
+
+Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "last_read":"<verbatim last sentence or heading read, max 120 characters>", "who_is_behind":"<in their words: who wrote this and who pays for it, or 'no idea'>", "who_correct": true|false (true if they got: a small independent project, one person runs and pays for it, that person owns bitcoin), "trust":1-5, "believes_finding":"yes"|"probably"|"unsure"|"no", "suspects_agenda": true|false (do they suspect the site is trying to sell or promote bitcoin), "raised_trust":"<exact phrase that most raised trust, or empty>", "lowered_trust":"<exact phrase that most lowered trust, or empty>", "tapped_trust_link":"<exact link text they would tap to check who this is, or empty>", "would_read_another": true|false, "would_tell_someone": true|false (would they repeat the finding to someone as a fact), "warmth":1-5}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}
