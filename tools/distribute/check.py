@@ -395,7 +395,7 @@ def _unread(post):
         c = si.post_text(t)
         if len(c) < 3 or si.sha(c) in seen: continue
         seen.add(si.sha(c))
-        if not (recs.get(si.sha(c)) or {}).get('passed'): out.append(c[:70])
+        if not cg.record_ok(recs.get(si.sha(c)) or {'passed': False}): out.append(c[:70])
     return out
 
 

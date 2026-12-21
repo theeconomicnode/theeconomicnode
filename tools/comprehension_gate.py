@@ -30,12 +30,23 @@ def load_records(path=None):
     except (OSError, ValueError): return {}
 
 
+def record_ok(r):
+    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts; see
+    short_tabulate.level). Records made before levels existed use passed."""
+    return (r.get('level') != 'fail') if 'level' in r else bool(r.get('passed'))
+
+
+def flagged(items, records):
+    """Borderline items: they do not block, but the writer should rework them (4 of 6, or one misread more than the kind allows)."""
+    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor')]
+
+
 def status(items, records):
     """-> (missing, failed, ok): items with no record for their current hash, with a failed record, and passing."""
     missing, failed, ok = [], [], []
     for it in items:
         r = records.get(it['sha256'])
-        (ok if r and r.get('passed') else failed if r else missing).append(it)
+        (ok if r and record_ok(r) else failed if r else missing).append(it)
     return missing, failed, ok
 
 
@@ -81,8 +92,9 @@ def main(argv=None):
     if lst:
         for i in items:
             r = recs.get(i['sha256'])
-            print(f'{"PASS" if r and r["passed"] else "FAIL" if r else "none"}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
+            print(f'{(("PASS" if r["passed"] else r.get("level", "fail").upper()) if r else "none")}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
     problems, n_ok = report(items, recs)
+    for i in flagged(items, recs): print(f'FLAG  {recs[i["sha256"]]["level"]} ({recs[i["sha256"]]["readers_ok"]}/{recs[i["sha256"]]["n"]}): {i["id"]}: {i["text"][:80]}')
     lvl = 'WARN' if warn else 'FAIL'
     for p in problems: print(f'{lvl}  {p}')
     print(f'COMPREHENSION GATE: {n_ok} of {len(items)} short texts have a passing newcomer reading' + ('' if not problems else f'; {lvl} (see above)'))
