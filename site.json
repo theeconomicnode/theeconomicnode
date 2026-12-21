@@ -36,9 +36,9 @@
     "buttondown_username": "theeconomicnode",
     "welcome_email": true,
     "email_promise": "One short email on Mondays, only in weeks with a new study.",
-    "box_events": false,
-    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). Off until the Privacy page says that such taps are counted; that sentence is translated text and goes in a Monday site pull request. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
-    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). The sign-up box wording follows in the Monday site pull request, because it is translated text.",
+    "box_events": true,
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
