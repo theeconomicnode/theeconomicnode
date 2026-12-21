@@ -1,59 +1,68 @@
 {
  "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-narrated",
- "post_sha256": "d7eed81b4e4ef1358fc338e4817a605618f50d1faf9074596d70784a00db0695",
+ "post_sha256": "bc394f8b697ae8b2b2d9abf1f169ee3baa03e99dd5d5512c4abaa9d7db61fc85",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "70446aff4e240f39d2cba163e040ff7cbbdf816114b9718c0aa558ff9efbf378",
+ "source_sha256": "6a000f5f3f53ebb823a3620028b1fb19cd5d869101d2b4ab696b4698554c5468",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0069,
+ "reviewed_with": 1,
+ "cost_usd": 0.0256,
  "usage": {
-  "prompt_tokens": 32868,
-  "completion_tokens": 7300,
-  "total_tokens": 40168,
+  "prompt_tokens": 28862,
+  "completion_tokens": 4454,
+  "total_tokens": 33316,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5463,
+   "reasoning_tokens": 3880,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision: the title presents a period finding as a general rule.",
+ "verdict": "Hold for revisions. The description needs a clearer account of the comparison, and the title presents a period finding as a general rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
-   "where": "Video title",
-   "problem": "“Unusually high Bitcoin fees are most common on quiet days” presents the result as true for all time, rather than for the period studied.",
-   "fix": "Use “Unusually high Bitcoin fees were most common on quiet days, 2022 to 2026.”"
+   "where": "YouTube part 1",
+   "problem": "“Bitcoin fees far above the day's typical rate” uses an unexplained fee-rate concept. A newcomer cannot tell what is being compared.",
+   "fix": "Replace “fees far above the day's typical rate” with “fees far above what most transactions paid that day.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube description, part 1",
-   "problem": "“The day's typical rate” assumes familiarity with Bitcoin fee rates.",
-   "fix": "Use “the day's typical fee for a transaction of the same size.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“In a rush, or on quiet days?” and “on quiet days” suggest days with little activity. The study classified days by fees relative to their recent level; it did not establish how much room was available on those days.",
+   "fix": "Replace “on quiet days” in the finding with “when fees were near or below their recent level.”"
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "critical",
    "rule": 8,
-   "where": "YouTube description, part 1",
-   "problem": "“Quiet days” and “fee-spike days” do not say that the comparison is against recent fees.",
-   "fix": "Use “days when fees were near or below their recent level” and “days when fees were much higher than their recent level.”"
+   "where": "Video title",
+   "problem": "“Unusually high Bitcoin fees are most common on quiet days” states a general present-tense rule, although the study covers 2022 to 2026.",
+   "fix": "“Unusually high Bitcoin fees were most common on quiet days, 2022 to 2026”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "“When were Bitcoin fees unusually high: in a rush, or on quiet days?” poses alternatives rather than opening with an expectation and its turn.",
+   "fix": "“You might expect very high Bitcoin fees in a rush. They were more common on quiet days.”"
   }
  ],
  "could_not_verify": [
-  "The video, narration and subtitles were not supplied, so their wording and the visible chart cannot be checked."
+  "The video itself was not supplied, so its narration, subtitles, voice model, runtime and chapter timings cannot be checked.",
+  "The video chart's visible source, units, date range and caption cannot be checked from the supplied video alt text."
  ],
  "responses": {}
 }
