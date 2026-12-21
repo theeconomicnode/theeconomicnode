@@ -3121,7 +3121,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug'])
+                new = add_mid_box(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), s['slug'])
                 new = layer_contents(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3242,6 +3242,58 @@ def add_who_answers(doc, entry, sj=None):
     if 'id="who-answers"' in doc: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + who_answers_block(entry, sj) + doc[m.end():]
+
+def _ledger_row(sha):
+    """The protocol-ledger row for a protocol fingerprint, or None."""
+    import csv
+    f = os.path.join(LEDGER, 'freezes.csv')
+    if not sha or not os.path.isfile(f): return None
+    with open(f, encoding='utf-8') as fh: return next((r for r in csv.DictReader(fh) if r.get('sha256') == sha), None)
+
+def check_claim_block(entry, sj=None):
+    """"Check this claim", the first thing in "Research materials, code and data" (founder approval Dec 21, 2026, for every
+    study and every language): where to check this study's numbers, from fields that already exist (study.json protocol,
+    provenance and changelog, the protocol ledger). It states no finding and rewords none. Fixed labels are translated
+    (about fifteen short segments, the same on every study); every value (dates, block numbers, fingerprints, version, a
+    study's own timestamp note) is kept as it is (<!--tr-keep:inline-->), so a new revision never takes a translation
+    offline. "Before" or "after" the first run is said only where the protocol ledger records it."""
+    e = html.escape; sj = sj if sj is not None else study_json(entry['slug'])
+    pr = sj.get('protocol') or {}; pv = sj.get('provenance') or {}; base = f'/research/{entry["slug"]}/materials/'
+    def kv(label, value): return f'<dt>{label}</dt><dd><!--tr-keep:inline-->{value}<!--/tr-keep--></dd>'
+    def when(v):
+        v = str(v).replace('Z', ''); d, _, t = v.partition('T')
+        return e(long_date(d)) + (f', {e(t[:5])}' if t else '') + ' UTC'
+    rows = []
+    if pr.get('file'):
+        led = _ledger_row(pr.get('sha256')); stamp = pr.get('timestamped_utc') or (led or {}).get('block_time_utc')
+        if stamp:
+            rows.append(kv('Bitcoin timestamp of the plan', when(stamp)))
+            rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get((led or {}).get('stamp_vs_run'))
+            if rel: rows.append(f'<dt>Timestamp compared with the first test run</dt><dd>{rel}</dd>')
+        elif pr.get('timestamp_note'):
+            rows.append(kv('Bitcoin timestamp of the plan', e(pr['timestamp_note'].strip())))
+        if pr.get('frozen_utc'): rows.append(kv('Plan frozen (our own record)', when(pr['frozen_utc'])))
+        if pr.get('sha256'): rows.append(kv('Plan fingerprint (SHA-256)', f'<code>{e(pr["sha256"][:16])}…</code>'))
+        rows.append(f'<dt>The plan, in full</dt><dd><a href="{base}#protocol">Protocol and proofs</a> · <a href="/methods/timestamps/">Timestamp record</a></dd>')
+    if pv.get('extraction_date'): rows.append(kv('Data read from the blockchain on', e(long_date(pv['extraction_date']))))
+    br = pv.get('block_range')
+    if isinstance(br, list) and len(br) == 2: rows.append(kv('Blocks read', f'{br[0]:,} to {br[1]:,}'))
+    ds = pv.get('data_sha256')
+    if isinstance(ds, str): rows.append(kv('Data fingerprint (SHA-256)', f'<code>{e(ds[:16])}…</code>'))
+    rows.append(f'<dt>The data and code</dt><dd><a href="{base}#data">Data files</a> · <a href="{base}#code">Code</a></dd>')
+    rows.append(kv('Version', e(str(sj.get('version') or entry.get('version') or ''))))
+    if entry.get('date'): rows.append(kv('Published', e(long_date(entry['date']))))
+    lr = last_revised(sj, entry.get('date'))
+    if lr: rows.append(kv('Last revised', e(long_date(lr))))
+    rows.append('<dt>Changes since publication</dt><dd><a href="#revisions">What changed</a></dd>')
+    return ('<h3 id="check-claim">Check this claim</h3><div class="glance who-answers" data-audio="skip"><dl>'
+            + ''.join(rows) + '</dl></div>')
+
+def add_check_claim(doc, entry, sj=None):
+    """Puts the box first in the materials layer, before "Who answers for this study". Once."""
+    if 'id="check-claim"' in doc: return doc
+    m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
+    return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
 
 def next_question(slug=None):
     """The next booked release with a reader question, other than the page's own study (on its release day a study is
