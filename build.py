@@ -710,11 +710,12 @@ def note_page(meta, body):
 
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
-PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
-                'study or methods note, narrated by an AI-generated voice (Phonon, an open-source '
-                'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
-                'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
-                'Research, not financial advice.')
+# Dec 21, 2026 (founder: everything public in the new voice). Reader test, 12 simulated newcomers: 5 would try an episode with
+# this wording, 0 with the earlier one, which led with the voice model and "the audio adds nothing to it".
+PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Is Bitcoin used as money? What does it cost to use, and who pays? Each episode takes one question like these '
+                "and answers it from Bitcoin's public record. We say what we found and what the record can't tell us. "
+                'No price predictions. No advice to buy or sell. Each episode is one of our published studies or methods notes, '
+                'read aloud in full by an AI-generated voice. The page is the authoritative version.')
 
 def episode_for(path):
     return next((e for e in EPISODES if e['source'] == path), None)
@@ -886,7 +887,7 @@ def feed():
     items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
-               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
+               'Correction to a published study', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
     items.sort(reverse=True)
     updated = (items[0][0] if items else S['launch_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
@@ -2610,6 +2611,17 @@ def feed_did_json():
     return json.dumps({'@context': ['https://www.w3.org/ns/did/v1'], 'id': f['did'],
                        'service': [{'id': '#bsky_fg', 'type': 'BskyFeedGenerator', 'serviceEndpoint': f['endpoint']}]}, indent=1) + '\n'
 
+MEDIA_KIT_ONE_LINER = ('The Economic Node is an independent research project that uses Bitcoin\'s public record to study how money, '
+                       'prices and incentives work. Understanding money through Bitcoin, one finding at a time.')
+MEDIA_KIT_BIO = ('The Economic Node is an independent research project in Bitcoin economics. Each study asks one plain question about money, '
+                 'prices or incentives, answers it from Bitcoin\'s public record, and publishes the data and code so anyone can check the result. '
+                 'It has no product to sell and no token. A human editor approves every study before it is published. theeconomicnode.com')
+MEDIA_KIT_BOILERPLATE = ('The Economic Node is an independent research project that studies Bitcoin as an economic system. '
+                         'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down and dated before the test is run. '
+                         'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed. '
+                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the founder holds bitcoin, which we say openly. '
+                         'It sells no products and has no token. theeconomicnode.com/independence/')
+
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
     our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
@@ -2625,6 +2637,14 @@ def media_kit_body():
            'charts you are free to use, and how to credit us and reach us.</p>',
            '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
+           '<h2 id="boilerplate">Copy and paste</h2>',
+           '<p>Plain descriptions of The Economic Node, ready to use in a story, a program or a speaker note.</p>',
+           '<h3>One line</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_ONE_LINER)}</pre>',
+           '<h3>Short bio</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_BIO)}</pre>',
+           '<h3>Boilerplate paragraph</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_BOILERPLATE)}</pre>',
            '<h2 id="findings">Key findings</h2>']
     if not pub:
         out.append('<p>No studies have been published yet.</p>')
@@ -2675,22 +2695,20 @@ def media_kit_body():
             'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
             '<h2 id="about">Who we are</h2>',
             # Order of claims (founder decision, Dec 15, 2026, competitor map): no product to sell first, then the dated
-            # cross-era record with its nulls, then writing for general readers; fixed-in-advance methods are the proof
-            # underneath, not the lead (others now freeze protocols too). PLAYBOOK section 13, "Describing TEN".
-            '<p>The Economic Node practices empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
-            'observable history, structure and behavior.</p>',
-            '<p><b>Nothing to sell.</b> The Economic Node does not sell the financial, exchange, custody or analytics products it investigates, '
-            'and it has no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
+            # record with its nulls, then writing for general readers; fixed-in-advance methods are the proof underneath,
+            # not the lead (others now freeze protocols too). House voice, Dec 20-21, 2026: plain words, no method jargon.
+            '<p>The Economic Node is an independent research project. We use Bitcoin\'s public record to ask plain questions about money, '
+            'prices and incentives, and we publish what we find, including when we find nothing.</p>',
+            '<p><b>Nothing to sell.</b> We do not sell the financial, exchange, custody or analytics products we study, '
+            'and we have no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
             'and <a href="/about/">About</a> page.</p>',
-            '<p><b>A dated record across Bitcoin\'s history.</b> We read the public Bitcoin ledger from our own full node and publish what it shows '
-            'about money, behavior and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
-            'with what they can and cannot rule out, and every correction is listed.</p>',
-            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
-            'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
-            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
-            'shows when), and the aggregate '
-            'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
-            'analytics and not investment advice.</p>',
+            '<p><b>A dated record.</b> We work from the public Bitcoin record, in aggregate, and compare it across periods of Bitcoin\'s history. '
+            'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed.</p>',
+            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the limits '
+            'that change its reading kept in view. A human editor approves every publication before release.</p>',
+            '<p><b>Easy to check.</b> Each study\'s test plan is written down and dated before the test is run (see the <a href="/methods/timestamps/">dated record of our plans</a>), '
+            'and we publish the aggregate data and the code that recalculate every result. We are not a source of market signals, '
+            'not a conventional on-chain analytics firm and not a source of investment advice.</p>',
             '<h2 id="contact">Media inquiries</h2>',
             '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
             'We answer in writing, as The Economic Node, and reply within 48 hours.</p>',
@@ -3800,11 +3818,10 @@ def build():
                   for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
-            f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
-            'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            'Three publication labels: studies (original empirical findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
+            f'> {S["tagline"]}. Studies of Bitcoin as an economic system, built on aggregate counts from the public Bitcoin record and published with the data and code to reproduce them. Not market signals, not investment advice.', '',
+            'Three publication labels: studies (our own research findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
-            f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
+            f'- [How our methods work]({S["base_url"]}/methods/): test plans written down and dated before each test is run (some also anchored to the Bitcoin chain); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
@@ -3820,7 +3837,7 @@ def build():
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
-            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file (kept under 100,000 characters so one fetch reads every study)',
+            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory or interpretive), status, limitations and our definitions of each measure, in one plain-text file (kept under 100,000 characters so one fetch reads every study)',
             f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
