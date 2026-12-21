@@ -7,8 +7,8 @@
  "date": "2026-12-17",
  "reader_question": "Before Bitcoin adjusts how hard mining is, do miners slow down together to make it easier?",
  "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
- "short_answer": "Every two weeks Bitcoin adjusts how hard mining is. Across 235 periods, transaction batches came only slightly slower than usual on the day before, and their times were not pushed late enough to matter.",
- "finding_sentence": "In 235 of Bitcoin's two-week periods, we found no pattern in how long transaction batches took, or in their written times, big enough to show miners slowing down together.",
+ "short_answer": "Every two weeks, Bitcoin resets how hard adding a batch of payments is. Across 235 periods, batches ran only slightly slower on the last day, and their recorded times were not late enough to matter.",
+ "finding_sentence": "We looked in 235 of Bitcoin's two-week periods for a pattern in how long payment batches took, or in their written times, and found none big enough to matter.",
  "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
  "why_it_matters": "Miners could all gain by slowing down together, yet in the periods we tested we found no meaningful sign, on average, that they did.",
  "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. We found no sign, on average, that miners together bent it, though one group acting alone would not show. Nor does this say an attack on the rule is impossible. A proposed rule change would close one, where miners with most of the computing power misdate blocks. This study does not test that. The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. Do people hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners did. This is one case, not evidence about other markets.",
@@ -205,26 +205,26 @@
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
    "caption": "Each result reached only part of the smallest effect we said in advance would count: the slowdown 32% of it, the late clock times 12%.",
-   "alt": "Each result as a share of the smallest effect we said would count, dashed line at 100%. Tested half: the last day before Bitcoin adjusts how hard mining is ran 1.6% slower (−0.7% to +3.9%), 32% of that size; the last block ran 74 seconds late (+18 to +132), 12%. Other half: −0.8%, −48 seconds.",
+   "alt": "Bars show each result against the size that would matter, the dashed line at 100%: in the half of periods tested, the slowdown reached 32% of it and the late recorded time 12%.",
    "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Across 235 two-week periods, transaction batches (blocks) came 1.4% slower than usual on the last day before Bitcoin adjusted how hard mining is.",
+   "caption": "Averaged over 235 two-week periods, Bitcoin's payment batches (blocks) came 1.4% slower than usual on each period's last day, far below the slowdown that would matter.",
    "alt": "Bitcoin blocks by day of a two-week period: line chart of how much slower or faster than usual blocks came on each of 14 days, averaged over 235 periods. Every day stayed within 1.4% of usual. A dashed line marks 5% slower, the size we set as meaningful."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "In every era, the last block (a batch of transactions) before Bitcoin adjusts how hard mining is was dated only 32 to 131 seconds later than expected, on average.",
+   "caption": "A block is a batch of payments Bitcoin records about every ten minutes. In every era, the last block of each two weeks was stamped only 32 to 131 seconds later than expected, on average.",
    "alt": "Bitcoin last-block times by era, tested half: columns show seconds later than expected for the last block of a two-week period. To 2012: 35 seconds (48 periods). 2013–17: 73 (69). 2018–21: 32 (49). 2022–26: 131 (69). A dashed line marks 600 seconds, the size that would matter."
   }
  ],
  "key_chart": {
   "file": "phase.svg",
   "figure": "chart-phase",
-  "caption": "Across 235 two-week periods, transaction batches (blocks) came 1.4% slower than usual on the last day before Bitcoin adjusted how hard mining is.",
+  "caption": "Averaged over 235 two-week periods, Bitcoin's payment batches (blocks) came 1.4% slower than usual on each period's last day, far below the slowdown that would matter.",
   "alt": "Bitcoin blocks by day of a two-week period: line chart of how much slower or faster than usual blocks came on each of 14 days, averaged over 235 periods. Every day stayed within 1.4% of usual. A dashed line marks 5% slower, the size we set as meaningful."
  },
  "themes": {
@@ -507,7 +507,7 @@
    "affects": "Wording and chart titles only; no number, finding or conclusion changed."
   }
  ],
- "search_title": "Do miners slow Bitcoin before mining gets easier or harder?",
+ "search_title": "Does Bitcoin slow down at the end of each two weeks?",
  "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
  "supersedes": [
   {
@@ -530,7 +530,7 @@
   "main_threat": "An average over all miners and 17 years: offsetting behaviour by single pools or in single eras can hide inside it. One era (2018–2021) averaged 5.1% on the H1 measure, above the bar, with no interval and no test"
  },
  "quote_line": {
-  "finding": "In 235 of Bitcoin's two-week periods, we found no pattern in how long transaction batches took, or in their written times, big enough to show miners slowing down together.",
+  "finding": "We looked in 235 of Bitcoin's two-week periods for a pattern in how long payment batches took, or in their written times, and found none big enough to matter.",
   "limit": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering."
  },
  "doi": "10.5281/zenodo.25475286"
