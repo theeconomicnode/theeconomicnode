@@ -2,7 +2,7 @@
 
 - `protocol.md`: protocol P006, frozen on December 10, 2026 (file name in the manifest: P006-protocol.md).
 - `MANIFEST-2026-12-10d.txt`: the manifest that lists the SHA-256 of P006, the collector (p006_scan.py, which reads our node and is not published because it holds details of our machine) and the analysis script (code/study006.py).
-- `MANIFEST-2026-12-10d.txt.ots`: the OpenTimestamps proof of that manifest, submitted on December 10, 2026 (about 20:27 New York time) before the confirmation data were read.
+- `MANIFEST-2026-12-10d.txt.ots`: the OpenTimestamps proof of that manifest, submitted on December 11, 2026 at 01:27 UTC and attested in Bitcoin block 979,624 (01:44 UTC), before the confirmation data were read.
 - `protocol.md.ots`: a copy of the manifest proof. P006 was not stamped on its own: it is timestamped through the manifest, which records its hash. To verify, check that `sha256sum protocol.md` matches the P006 line of the manifest, then run `ots verify MANIFEST-2026-12-10d.txt.ots` on the manifest.
 
 These files are never edited. Any change would be a new, dated amendment.
