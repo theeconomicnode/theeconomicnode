@@ -1,47 +1,47 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "8a9a2ba87cb715d73919401aa9b224911c40a63c42b7fe1fbd0941e5f9ed29be",
+ "post_sha256": "b656db45875e0faca83b3d456eacf3dcd12c53c5752c16f6777cc80c529781d7",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0263,
+ "reviewed_with": 1,
+ "cost_usd": 0.0244,
  "usage": {
-  "prompt_tokens": 25850,
-  "completion_tokens": 5342,
-  "total_tokens": 31192,
+  "prompt_tokens": 25115,
+  "completion_tokens": 4739,
+  "total_tokens": 29854,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4705,
+   "reasoning_tokens": 4295,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication to identify the rule of thumb and the earlier period behind the comparison.",
+ "verdict": "Hold for revision. The opening implies the rule produced the observed pattern and does not tell newcomers what the rule was.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“an old rule of thumb” never says what the rule is, leaving the opening’s connection to the finding unclear.",
-   "fix": "Replace the first two sentences with: “An old rule of thumb says to wait an hour on Bitcoin. In 2015–18, more coins were spent at about an hour old than just before or after.”"
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“You'd expect an old rule of thumb to leave a mark. Bitcoin's record had one” presents the bump as a mark left by the rule. The study cannot establish that anyone waited; the bump could have had other causes.",
+   "fix": "Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“for years” and “about a seventh” do not identify the earlier period against which the bump is compared.",
-   "fix": "Replace “for years” with “in 2015–18”."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“An old rule of thumb” is never identified, so a newcomer cannot see what the rule has to do with the finding.",
+   "fix": "Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited."
   }
  ],
  "could_not_verify": [],

@@ -1,12 +1,12 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.03 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02.
 
-Revise before publication to identify the rule of thumb and the earlier period behind the comparison.
+Hold for revision. The opening implies the rule produced the observed pattern and does not tell newcomers what the rule was.
 
 ## Findings
 
-- **F1** (major, rule 8, bluesky, nostr and x part 1): “an old rule of thumb” never says what the rule is, leaving the opening’s connection to the finding unclear.  
-  Fix: Replace the first two sentences with: “An old rule of thumb says to wait an hour on Bitcoin. In 2015–18, more coins were spent at about an hour old than just before or after.”
-- **F2** (major, rule 8, bluesky, nostr and x part 1): “for years” and “about a seventh” do not identify the earlier period against which the bump is compared.  
-  Fix: Replace “for years” with “in 2015–18”.
+- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “You'd expect an old rule of thumb to leave a mark. Bitcoin's record had one” presents the bump as a mark left by the rule. The study cannot establish that anyone waited; the bump could have had other causes.  
+  Fix: Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited.
+- **F2** (major, rule 8, Bluesky, Nostr and X, part 1): “An old rule of thumb” is never identified, so a newcomer cannot see what the rule has to do with the finding.  
+  Fix: Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited.
