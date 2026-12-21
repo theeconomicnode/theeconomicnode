@@ -179,7 +179,7 @@ FORBIDDEN = [
     (r'\bpeer[- ]review', 'AI or internal review is never called peer review'),
     (r'\bfirst[- ]ever\b|\bthe first (?:to|organi[sz]ation|study|institution)\b', 'never claim to be first'),
     (r'\bonly (?:organi[sz]ation|institution|research)', 'never claim to be the only one'),
-    (r'\bprice (?:target|prediction|forecast)', 'no price predictions'),
+    (r'(?<!\bno )\bprice (?:target|prediction|forecast)', 'no price predictions'),
     (r'\bwill (?:hit|reach|go to) \$', 'no price predictions'),
     (r'\b(?:buy|sell|accumulate|dump) (?:bitcoin|btc|now)\b', 'no trading advice'),
     (r'\bto the moon\b|\bnot a drill\b|\bhuge if true\b', 'not our voice'),
@@ -355,7 +355,7 @@ def check_post(post, published=None):
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels', 'article', 'video'}
+                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
