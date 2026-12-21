@@ -12,9 +12,9 @@ Where change could be told apart, Bitcoin's old-style (original) addresses sent 
 
 The change stayed old-style: old-style addresses are Bitcoin's original kind and start with a 1. Of 20 whose change we could tell apart, about 19 sent it back to old-style addresses.
 
-There were far fewer of them: each week in 2023–25 saw about an eighth as many as in 2019–20.
+There were far fewer of them: they fell from about 69,400 a week to about 8,800.
 
-No jump when popular software switched: when Bitcoin Core, a well-known program, began sending change to the newer kind in June 2020, we detected no jump.
+No jump when a wallet switched: in June 2020, a popular wallet program began sending its own leftovers to newer addresses. Leftovers from old-style addresses did not jump.
 
 What it doesn't show: who made these transactions, or why. Fewer transactions does not mean fewer users. We could tell the change apart in at most one in ten.
 
@@ -22,27 +22,27 @@ Below: both halves as charts, the software switch, and why a few machines could 
 
 ## What this means for you
 
-If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So it costs more to move. Had transactions like these spent from the newer kind instead, their fees would have been about two fifths lower in total, under one assumed comparison. That is a comparison, not money anyone lost.
+If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So, at the same price for room, it costs more to move. Suppose every coin spent by old-style transactions creating two amounts in the study years had sat at a newer address starting with bc1q, taking 79 fewer units of room, with the same amounts and price per unit. Their fees in total would have been about two fifths lower each year. That is a comparison, not money anyone lost, and it leaves out the cost of moving coins.
 
-The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash payments every year. Yet almost every one that remains still gets its change in coins and notes. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.
+The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash purchases every year. Yet almost every one that remains still gets its change in coins and notes. Unlike cash, though, Bitcoin software can give change a new format within the same transaction. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.
 
-The other half of the finding is how many of these transactions there were. In 2019 to 2020 we identified about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 it was about 8,800, about an eighth as many.
+The other half of the finding is how many of these transactions there were. In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 the average was about 8,800, about an eighth as many. This count compares 2019–20 with 2023–25; the share above combines 2019–20 with 2023–26.
 
-## The surprising part: popular software switched, and no jump followed
+## The surprising part: a well-known program changed its default, and no jump showed
 
-A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in popular software looked like the thing most likely to move the numbers. In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, transactions from old-style addresses (the original kind) showed no jump away from the old style. The share going there even slipped a little.
+A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in well-known software looked like one way the numbers could move. In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, compared with the eight before, transactions from old-style addresses (the original kind), taken together, showed no detectable jump away from the old style. The share of their change going to newer kinds even slipped a little.
 
-That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift would not show in four weeks.
+That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift could be missed by this four-week comparison.
 
 ## The strongest counterargument: a few machines, not many people
 
-The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change would stay old-style for years. The fall in numbers would then be those systems being retired. Nothing here counts who runs what, so we cannot rule this out.
+The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years. The fall in numbers could then be those systems doing less or being retired. Nothing here counts who runs what, so we cannot rule this out.
 
 Telling these apart would take a way to sort old-style transactions by kind of activity, which we did not attempt. So the open question is who still sends from old-style addresses, and why.
 
 ## How we measured, in short
 
-Take a transaction that spends only from old-style addresses and creates two amounts, say 0.05 bitcoin and 0.01347 bitcoin. Bitcoin's public record does not say which one is the change. We take the round amount as the payment and the ragged one as the change. That is an informed guess, not a certainty. Then we note which kind of address the change went to.
+Take a transaction that spends only from old-style addresses and creates two amounts, say 0.05 bitcoin and 0.01347 bitcoin. Bitcoin's public record does not say which one is the change. We guess that the round amount went to someone else and that the ragged one is the change. That is an informed guess, not a certainty. Then we note which kind of address the change went to.
 
 We did this for 2019–20 and 2023–26, which gave 8.7 million transactions. Most transactions have no round amount, or two, so they are left out of the share. The full method is in Methods and full results.
 
@@ -54,7 +54,7 @@ People and reasons. The record shows addresses, not people, so it cannot say who
 
 Fewer transactions, not fewer users. The same users could simply have made fewer such transactions. The record shows the fall, not its cause.
 
-A slice, and a guess. The 19 in 20 rests on the transactions where a round amount gave the change away, at most one in ten. Which amount is the change is our guess, and which way a wrong guess would tilt the result is unknown.
+A slice, and a guess. The 19 in 20 rests on the transactions where a round amount pointed to the change: roughly 6 to 10% of old-style transactions with two amounts in the tested years, not of all Bitcoin transactions. Which amount is the change is our guess, and which way a wrong guess would tilt the result is unknown.
 
 The full list of limits is in Methods and full results.
 
@@ -78,10 +78,10 @@ This study does not assess security, and nothing in it is a verdict on old-style
 
 ## Why only transactions with one round amount?
 
-Bitcoin's public record does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty. In other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much.
+Bitcoin's public record does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty. In other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much. The 19 in 20 itself covers only transactions with spotted change.
 
 ## Will these numbers change?
 
-The results through November 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+The results, through November 29, 2026, are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
 
 That was "Bitcoin's old format held on as its transactions grew rarer", a study published by The Economic Node on December 22, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
