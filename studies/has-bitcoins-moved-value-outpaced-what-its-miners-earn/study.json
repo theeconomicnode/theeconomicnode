@@ -26,7 +26,7 @@
   "sample": "Every UTC day in four eras between halvings: 1,285, 1,402, 1,440 and 607 days",
   "measure": "R(d) = moved value ÷ miner reward, by UTC day; moved value per transaction = outputs with a positive value that are not data outputs, minus the largest when two or more remain; each era's figure is the median of R(d)",
   "result": "Median R in 2024–25 ÷ median R in 2013–16 = 5.31 (95% moving-block bootstrap interval 4.27 to 6.77); era medians 38, 73, 363 and 200",
-  "set_in_advance": "The tests, the eras and a doubling as the smallest meaningful change were frozen and timestamped on December 18, 2026, before the single run on December 19, 2026; every era had been seen in a 1-in-100 sample during exploration, so the run is sampling validation (evidence class C)",
+  "set_in_advance": "The tests, the eras and a doubling as the smallest meaningful change were frozen on December 18, 2026 (23:04 UTC) and timestamped on Bitcoin on December 19, 2026 (00:01 UTC), before the single run on December 19, 2026; every era had been seen in a 1-in-100 sample during exploration, so the run is sampling validation (evidence class C)",
   "verdicts": [
    "Size, 2024–25 at least twice 2013–16: pass (5.31)",
    "Uncertainty, interval above 1: pass",
@@ -77,7 +77,7 @@
   "The 2020–24 peak rests on transactions of 10,000 bitcoin or more; without them the order across periods changes.",
   "Evidence class C: exploration saw a 1-in-100 sample of every year, so the held-out run is sampling validation, not an unseen test.",
   "H2 identifies an unusual change around 2020, not a cause.",
-  "Zero-value outputs are left out (the protocol wording would keep them); measured afterwards, no result changes.",
+  "Zero-value outputs are left out (the protocol wording would keep them); measured afterwards on the 1-in-100 sample, the difference is negligible; the full run was not repeated.",
   "H3 yearly shares were not produced (era shares only)."
  ],
  "references": [
@@ -352,7 +352,7 @@
    "id": "F4",
    "kind": "observation",
    "status": "supported",
-   "text": "Transactions above six blocks' average reward, under 2 in 1,000 transactions, carried 92% of moved value in 2020–24 and 80% in 2024–25, against 44% in 2013–16.",
+   "text": "Transactions whose moved value exceeded six blocks' average reward, under 2 in 1,000 transactions with a counted output, carried 92% of moved value in 2020–24 and 80% in 2024–25, against 44% in 2013–16.",
    "basis": {
     "evidence": "confirmatory",
     "test": "PF12 H3 (descriptive)"
