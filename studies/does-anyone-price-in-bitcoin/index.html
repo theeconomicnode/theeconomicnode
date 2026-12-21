@@ -173,16 +173,16 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.</b></p>
+<p><b>In 2025 and 2026, amounts under $100 recorded on Bitcoin's network were more often round in dollars than in bitcoin's larger round units, mainly because round-bitcoin amounts became much rarer.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Round bitcoin amounts faded:</b> among small amounts recorded on Bitcoin's network, the share that were round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. In 2022–26 the share round in dollars moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. Small here means under $100, in simple transactions (those that pay out one or two amounts).</li>
-<li><b>Where small amounts stand, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin, more than the 3.9% round in dollars. So the answer depends on how round a bitcoin amount has to be.</li>
-<li><b>Large amounts recorded (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.</li>
-<li><b>What it doesn't show:</b> No result here shows that goods or services are priced in dollars, or in bitcoin. Rounding shows how amounts were written, not what people intended.</li>
+<li><b>Round bitcoin amounts faded.</b> Among amounts under $100 in simple transactions, the share round at the fine bitcoin level (0.00001 bitcoin) fell from 21.5% in 2015–19 to 6.7% in 2022–26.</li>
+<li><b>It depends how round "round" is.</b> In 2025, 3.9% of small amounts were round in dollars. Only 2.0% were round at the coarse bitcoin level (0.0001), but 5.6% at the fine level. So the answer depends on the test.</li>
+<li><b>Large amounts differ.</b> Over $10,000, in 2025, 10.9% were round in bitcoin and 0.4% in dollars. The data can't say why.</li>
+<li><b>What it doesn't show:</b> that anything is priced in dollars or in bitcoin. Rounding shows how amounts were written, not what people intended.</li>
 </ul>
 <p>Below: why the answer depends on how round a bitcoin amount must be, and what a round $50 can't tell us.</p>
 </section>
@@ -191,43 +191,43 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 
 <h2>What this means for you</h2>
 <p>Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's public record, called the chain.</p>
-<p>If you hear that prices are now set in bitcoin, this rounding measure gives that little support. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges.</p>
+<p>If you hear that prices are now set in bitcoin, this rounding measure gives that little support. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer bitcoin test (multiples of 0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges.</p>
 
 <figure class="fig" id="chart-time">
-<p class="ctitle">Round bitcoin amounts became much rarer among small amounts</p>
-<p class="csub">Share of small outputs (under $100) in simple transactions that are a round amount, by year, 2014–2026 (2026 to December 9)</p>
-<div class="plot"><svg id="lineSvg" role="img" aria-label="Line chart, log scale. Round to 1,000 sats falls from 37% in 2014 to 2.5% in 2026. Round to 10,000 sats falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 10,000-sat line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026."></svg></div>
-<p class="read"><b>How to read this:</b> the solid orange line is the share of small amounts that are an exact multiple of 10,000 sats. The dashed orange line also counts multiples of 1,000 sats. The blue line is the share round in dollars. Both orange lines end far below where they began. In 2025 blue (3.9%) is above solid orange (2.0%) and below dashed (5.6%).</p>
+<p class="ctitle">Round bitcoin amounts fell from 21.5% to 6.7% of small amounts</p>
+<p class="csub">Share of small outputs (under $100) in simple transactions that are round, by year, 2014–2026 (2026 to December 9). 21.5% and 6.7% are 2015–19 and 2022–26 averages at the finer test (0.00001).</p>
+<div class="plot"><svg id="lineSvg" role="img" aria-label="Line chart, log scale. Round to 0.00001 bitcoin falls from 37% in 2014 to 2.5% in 2026. Round to 0.0001 bitcoin falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 0.0001 line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026."></svg></div>
+<p class="read"><b>How to read this:</b> the solid orange line is the share of small amounts that are an exact multiple of 0.0001 bitcoin. The dashed orange line also counts multiples of 0.00001 bitcoin. The blue line is the share round in dollars. Both orange lines end far below where they began. In 2025 blue (3.9%) is above solid orange (2.0%) and below dashed (5.6%).</p>
 <div class="acts"><button class="cbtn" data-t="t1">Show the numbers</button><button class="cbtn" data-copy="csv1">Copy data (CSV)</button></div>
 <div class="tbl" id="t1"></div>
 <p class="src">Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).</p>
 </figure>
 
 <h2>The surprising part</h2>
-<p>Whether dollars or bitcoin "win" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. At multiples of 10,000 sats (0.0001 BTC), dollars lead among small <dfn>outputs</dfn> (an output is a coin that a transaction creates). At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both.</p>
-<p>A second surprise: over the long run, dollars took the lead mostly because round-bitcoin amounts faded. Between 2015–19 and 2022–26, the 10,000-sat share fell by about 13 points while the dollar share rose by less than 1. The last step, from 2024 to 2025, came from both sides: dollars up 2.3 points, bitcoin down 0.7.</p>
+<p>Whether dollars or bitcoin "win" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. On the coarser test, multiples of 0.0001 bitcoin, dollars lead among small <dfn>outputs</dfn> (an output is a coin that a transaction creates). On the finer test, multiples of 0.00001 bitcoin, bitcoin does. We fixed both levels before running the test, and we report both.</p>
+<p>A second surprise: over the long run, dollars took the lead mostly because round-bitcoin amounts faded. Between 2015–19 and 2022–26, the coarser-test share fell by about 13 points while the dollar share rose by less than 1. The last step, from 2024 to 2025, came from both sides: dollars up 2.3 points, bitcoin down 0.7.</p>
 
 <figure class="fig" id="chart-size">
-<p class="ctitle">Large bitcoin amounts are more often round in bitcoin than in dollars</p>
+<p class="ctitle">Over $10,000, 10.9% of amounts were round in bitcoin and 0.4% in dollars</p>
 <p class="csub">Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close</p>
 <div class="bars" id="bars"></div>
-<p class="read"><b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 10,000 sats, and the lighter bar also counts 1,000-sat multiples. Only under $100 do dollars beat the 10,000-sat measure. Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.</p>
+<p class="read"><b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 0.0001 bitcoin, and the lighter bar also counts multiples of 0.00001. Only under $100 do dollars beat the 0.0001 measure. Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.</p>
 <div class="acts"><button class="cbtn" data-copy="csv2">Copy data (CSV)</button></div>
 <p class="src">Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.</p>
 </figure>
 
 <h2>The strongest counterargument</h2>
-<p>The two measures could be drifting for mechanical reasons, not behavioral ones. The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.</p>
+<p>The two measures could be drifting for mechanical reasons, not behavioral ones. The bitcoin test is a fixed step of 0.0001 bitcoin. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.</p>
 <p>When bitcoin swings within a day, a payment typed as exactly $50 can go uncounted. We repeated the comparison on calm days, when the price moves less. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested. What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.</p>
 
 <h2>How we measured, in short</h2>
-<p>Amounts set in a currency tend to be round in that currency, which is the trace this study follows. Take $50. An amount within 1% of $50 at that day's closing price counts as round in dollars. From that count we subtract the number expected there by chance. Other round dollar figures are treated the same way. An exact multiple of 10,000 sats counts as round in bitcoin. We also report the 1,000-sat level.</p>
+<p>Amounts set in a currency tend to be round in that currency, which is the trace this study follows. Take $50. An amount within 1% of $50 at that day's closing price counts as round in dollars. From that count we subtract the number expected there by chance. Other round dollar figures are treated the same way. An exact multiple of 0.0001 bitcoin counts as round in bitcoin. We also report a finer level, ten times smaller. Simple transactions are those that pay out one or two amounts.</p>
 <p>The full method, including which amounts are counted, is in <a href="#how-we-measured">Methods and full results</a>.</p>
 
 <h2>What we can't tell</h2>
 <ul>
 <li><b>Outputs, not payments.</b> We count coins created by transactions, and change returned to the sender is included. This data can't separate it.</li>
-<li><b>Lightning and exchanges are invisible.</b> Payments over Lightning, a payment network built on Bitcoin, or inside an exchange account aren't visible one by one on the chain. People who count in sats may have moved their small payments there as fees rose, which would lower on-chain bitcoin rounding.</li>
+<li><b>Lightning and exchanges are invisible.</b> Payments over Lightning, a payment network built on Bitcoin, or inside an exchange account aren't visible one by one on the chain. People who count in small bitcoin units may have moved their small payments there as fees rose, which would lower on-chain bitcoin rounding.</li>
 <li><b>Buying bitcoin or paying a price?</b> A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price.</li>
 </ul>
 <p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
@@ -235,15 +235,15 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <h2>What comes next</h2>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
-<ul><li>Does a bitcoin rounding test that scales with the amount tell the same story?</li><li>Do recurring payments stay fixed in dollars or in sats?</li></ul>
+<ul><li>Does a bitcoin rounding test that scales with the amount tell the same story?</li><li>Do recurring payments stay fixed in dollars or in bitcoin?</li></ul>
 <!-- /next-questions --></div>
 
 <h2>Questions</h2>
-<div class="qa"><h3>Is bitcoin used as a unit of account?</h3><p>On this one measure, the ledger shows little sign of it among small on-chain outputs. In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%, down from about 21% in 2015–19. Rounding shows how amounts were written, not what people intended.</p></div>
-<div class="qa"><h3>How do you know which currency an amount is round in?</h3><p>An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. An exact multiple of 10,000 sats counts as round in bitcoin. We also report the 1,000-sat level.</p></div>
-<div class="qa"><h3>Why report two bitcoin levels?</h3><p>We fixed in advance that the headline uses 10,000 sats and that the 1,000-sat result is shown beside it. At 1,000 sats bitcoin rounding still leads. We say so rather than pick the level that flatters one answer.</p></div>
+<div class="qa"><h3>Is bitcoin used as a unit of account?</h3><p>On this one measure, the ledger shows little sign of it among small on-chain outputs. In 2025, 2.0% of small simple outputs were round to 0.0001 bitcoin, against 3.9% round in dollars. Counting multiples of 0.00001 too, bitcoin rounding reaches 5.6%, down from about 21% in 2015–19. Rounding shows how amounts were written, not what people intended.</p></div>
+<div class="qa"><h3>How do you know which currency an amount is round in?</h3><p>An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. An exact multiple of 0.0001 bitcoin counts as round in bitcoin. We also report the finer level, multiples of 0.00001.</p></div>
+<div class="qa"><h3>Why report two bitcoin levels?</h3><p>We fixed in advance that the headline uses multiples of 0.0001 bitcoin and that the finer 0.00001 result is shown beside it. At the finer level bitcoin rounding still leads. We say so rather than pick the level that flatters one answer.</p></div>
 <div class="qa"><h3>Do you identify who sends the money?</h3><p>No. We count amounts and dates across eligible outputs and publish totals only. No addresses, people or companies are identified.</p></div>
-<div class="qa"><h3>Why do large outputs look different?</h3><p>About 11% of large simple outputs are exact multiples of 10,000 sats, such as 0.25 or 1.5 BTC, against 0.4% round in dollars. Small outputs can fall below the 10,000-sat grid, large ones never do, and the chain can't tell savings from payments or moves between accounts. So we don't read this as evidence of pricing either way.</p></div>
+<div class="qa"><h3>Why do large outputs look different?</h3><p>About 11% of large simple outputs are exact multiples of 0.0001 bitcoin, such as 0.25 or 1.5 BTC, against 0.4% round in dollars. Most are round in neither. Small outputs can fall below the 0.0001 grid, large ones never do, and the chain can't tell savings from payments or moves between accounts. So we don't read this as evidence of pricing either way.</p></div>
 <div class="qa"><h3>Will these numbers change?</h3><p>No. The published numbers come from one run of code fixed in advance, with data through December 9, 2026. A weekly check compares them with newer blocks and flags the study for reassessment. Any change would be published as a new, dated version, with the original kept.</p></div>
 </div>
 
@@ -353,21 +353,21 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>Two checks would tell these apart. For detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.</p>
 <p>The calm-day check found that the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.</p>
 <figure class="fig" id="chart-calm">
-<p class="ctitle">Round-dollar bitcoin amounts show up most on calm price days</p>
+<p class="ctitle">On the calmest price days, 5.5% of small amounts were round in dollars</p>
 <p class="csub">Share of small outputs (under $100) in simple transactions that are round in each currency, 2025, by how far the price moved between the day's high and low</p>
 <div class="bars">
 <div class="brow"><b>Price moved under 2% (calmest days)</b>
 <div class="bline"><i style="width:56.5%;background:var(--usd)"></i><span>Dollars 5.5%</span></div>
-<div class="bline"><i style="width:19.2%;background:var(--btc)"></i><span>10,000 sats 1.9%</span></div></div>
+<div class="bline"><i style="width:19.2%;background:var(--btc)"></i><span>To 0.0001 bitcoin 1.9%</span></div></div>
 <div class="brow"><b>Price moved 2% to 4%</b>
 <div class="bline"><i style="width:42.2%;background:var(--usd)"></i><span>Dollars 4.1%</span></div>
-<div class="bline"><i style="width:21.5%;background:var(--btc)"></i><span>10,000 sats 2.1%</span></div></div>
+<div class="bline"><i style="width:21.5%;background:var(--btc)"></i><span>To 0.0001 bitcoin 2.1%</span></div></div>
 <div class="brow"><b>Price moved 4% to 8%</b>
 <div class="bline"><i style="width:20.9%;background:var(--usd)"></i><span>Dollars 2.0%</span></div>
-<div class="bline"><i style="width:21.8%;background:var(--btc)"></i><span>10,000 sats 2.1%</span></div></div>
+<div class="bline"><i style="width:21.8%;background:var(--btc)"></i><span>To 0.0001 bitcoin 2.1%</span></div></div>
 <div class="brow"><b>Price moved over 8% (most volatile days)</b>
 <div class="bline"><i style="width:12.3%;background:var(--usd)"></i><span>Dollars 1.2%</span></div>
-<div class="bline"><i style="width:28.6%;background:var(--btc)"></i><span>10,000 sats 2.8%</span></div></div>
+<div class="bline"><i style="width:28.6%;background:var(--btc)"></i><span>To 0.0001 bitcoin 2.8%</span></div></div>
 </div>
 <p class="read"><b>How to read this:</b> each group is a set of days in 2025, from the calmest to the most volatile. Blue is round in dollars (net of chance); orange is an exact multiple of 10,000 sats. The blue bars shrink as the price moves more, partly because a payment typed in dollars is easier to miss when the price swings within the day. The orange bars grow a little, so calm and volatile days also carry different activity, not only different detection.</p>
 <div class="acts"><button class="cbtn" data-copy="csv3">Copy data (CSV)</button></div>
@@ -377,8 +377,8 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.</p>
 <h3 id="lead-by-year">The dollar lead, year by year</h3>
 <figure class="fig" id="chart-gap">
-<p class="ctitle">Since 2025, round dollars lead round bitcoin among small amounts</p>
-<p class="csub">Share of small outputs (under $100) in simple transactions that are round in dollars (net of chance), minus the share that are exact multiples of 10,000 sats, in percentage points, 2018–2026</p>
+<p class="ctitle">In 2025, dollars led coarse bitcoin by 1.9 percentage points</p>
+<p class="csub">Share of small outputs (under $100) in simple transactions that are round in dollars (net of chance), minus the share that are exact multiples of 0.0001 bitcoin, in percentage points, 2018–2026</p>
 <p class="gkey"><span><i style="background:var(--gall)"></i>All days</span><span><i style="background:var(--gcalm)"></i>Calm days</span></p>
 <div class="gap"><p class="gax"><span>← bitcoin ahead</span><span>dollars ahead →</span></p>
 <div class="grow"><b>2018</b><div class="gbars">
@@ -498,12 +498,12 @@ const Y=[2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
 const csv1='year,partial_year_end,pct_round_dollars_net,pct_round_10000_sats,pct_round_1000_sats\n'+Y.map((y,i)=>`${y},${y===2026?'2026-12-09':''},${USD[i]},${B10[i]},${B1[i]}`).join('\n');
 const csv2='size,pct_round_dollars,pct_round_10000_sats,pct_round_1000_sats\n'+SIZE.map(s=>s.join(',')).join('\n');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-document.getElementById('t1').innerHTML='<table><thead><tr><th>Year</th><th>Round in dollars</th><th>Round to 10,000 sats</th><th>Round to 1,000 sats</th></tr></thead><tbody>'+Y.map((y,i)=>`<tr><td>${y}${y===2026?' (to Dec 9)':''}</td><td>${USD[i].toFixed(2)}%</td><td>${B10[i].toFixed(2)}%</td><td>${B1[i].toFixed(2)}%</td></tr>`).join('')+'</tbody></table>';
+document.getElementById('t1').innerHTML='<table><thead><tr><th>Year</th><th>Round in dollars</th><th>Round to 0.0001 bitcoin</th><th>Round to 0.00001 bitcoin</th></tr></thead><tbody>'+Y.map((y,i)=>`<tr><td>${y}${y===2026?' (to Dec 9)':''}</td><td>${USD[i].toFixed(2)}%</td><td>${B10[i].toFixed(2)}%</td><td>${B1[i].toFixed(2)}%</td></tr>`).join('')+'</tbody></table>';
 const mx=13;
 document.getElementById('bars').innerHTML=SIZE.map(s=>`<div class="brow"><b>${s[0]}</b>
 <div class="bline"><i style="width:${s[1]/mx*62}%;background:var(--usd)"></i><span>Dollars ${s[1].toFixed(1)}%</span></div>
-<div class="bline"><i style="width:${s[2]/mx*62}%;background:var(--btc)"></i><span>10,000 sats ${s[2].toFixed(1)}%</span></div>
-<div class="bline"><i style="width:${s[3]/mx*62}%;background:var(--btc);opacity:.45"></i><span>1,000 sats ${s[3].toFixed(1)}%</span></div></div>`).join('');
+<div class="bline"><i style="width:${s[2]/mx*62}%;background:var(--btc)"></i><span>To 0.0001 bitcoin ${s[2].toFixed(1)}%</span></div>
+<div class="bline"><i style="width:${s[3]/mx*62}%;background:var(--btc);opacity:.45"></i><span>To 0.00001 bitcoin ${s[3].toFixed(1)}%</span></div></div>`).join('');
 const s=document.getElementById('lineSvg');
 const draw=()=>{
   // Phones (under 520px wide): legend with end values above the plot, full-width plot, band label in the margin.
@@ -512,7 +512,7 @@ const draw=()=>{
   const X=i=>m.l+i*(W-m.l-m.r)/(Y.length-1),V=v=>m.t+(1-(L(v)-L(lo))/(L(hi)-L(lo)))*(H-m.t-m.b);
   const ink3=css('--ink3'),line=css('--line'),ink=css('--ink'),soft=css('--soft'),btc=css('--btc'),usd=css('--usd'),F='font-family="Inter,system-ui,sans-serif"';
   const fs=narrow?11:12,n=Y.length-1;
-  const series=[[B1,`1,000 sats ${B1[n].toFixed(1)}%`,btc,'5 4'],[USD,`Dollars ${USD[n].toFixed(1)}%`,usd,''],[B10,`10,000 sats ${B10[n].toFixed(1)}%`,btc,'']];
+  const series=[[B1,`To 0.00001 bitcoin ${B1[n].toFixed(1)}%`,btc,'5 4'],[USD,`Dollars ${USD[n].toFixed(1)}%`,usd,''],[B10,`To 0.0001 bitcoin ${B10[n].toFixed(1)}%`,btc,'']];
   let g='';
   const a=Y.indexOf(2023),hw=(X(1)-X(0))/2;
   g+=`<rect x="${X(a)-hw}" y="${m.t}" width="${2*hw}" height="${H-m.t-m.b}" fill="${soft}"/>`;

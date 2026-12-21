@@ -116,7 +116,7 @@ def trend_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts among small bitcoin outputs, 2014 to 2026</title>'
          f'<desc id="d">Share of outputs under $100 in simple transactions that are round in dollars (net of chance), '
-         f'multiples of 10,000 sats, and multiples of 1,000 sats, by year. 2026 runs to December 9.</desc>',
+         f'multiples of 0.0001 bitcoin, and multiples of 0.00001 bitcoin, by year. 2026 runs to December 9.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts among small outputs</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs under $100 in simple transactions, by year</text>']
@@ -151,7 +151,7 @@ def size_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts by output size, 2025</title>'
          f'<desc id="d">Share of outputs in simple transactions in 2025 that are round in dollars (net of chance), '
-         f'multiples of 10,000 sats, and multiples of 1,000 sats, for outputs under $100, $100 to $10,000, and over $10,000.</desc>',
+         f'multiples of 0.0001 bitcoin, and multiples of 0.00001 bitcoin, for outputs under $100, $100 to $10,000, and over $10,000.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts by output size, 2025</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs in simple transactions, by value at the daily close</text>']
@@ -184,7 +184,7 @@ def calm_svg():
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts by the day\'s price range, 2025</title>'
          f'<desc id="d">Share of outputs under $100 in simple transactions in 2025 that are round in dollars (net of chance) '
-         f'and multiples of 10,000 sats, on days grouped by how far the price moved between the day\'s high and low.</desc>',
+         f'and multiples of 0.0001 bitcoin, on days grouped by how far the price moved between the day\'s high and low.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Dollar rounding shows most on calm days</text>',
          f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Small outputs (under &#36;100) in simple transactions, 2025,</text>',
@@ -220,7 +220,7 @@ def gap_svg():
     C_ALL, C_CALM = '#9aa3ad', '#59636e'
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Dollars minus 10,000 sats, small outputs, 2018 to 2026</title>'
-         f'<desc id="d">Net round-dollar share minus the share that are multiples of 10,000 sats, in percentage points, for '
+         f'<desc id="d">Net round-dollar share minus the share that are multiples of 0.0001 bitcoin, in percentage points, for '
          f'outputs under $100 in simple transactions, by year, on all days and on calm days. 2026 runs to December 9.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Since 2025, dollars lead on all days and calm days</text>'.replace('font-size="22"', 'font-size="20"'),
