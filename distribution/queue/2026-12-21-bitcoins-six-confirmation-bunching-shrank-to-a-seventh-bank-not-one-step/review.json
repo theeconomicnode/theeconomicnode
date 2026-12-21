@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-not-one-step",
+ "post_sha256": "15f9456663b67aad37d2397cd6183164177f911ace016c916bb11686fd9c929c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e170f1161cbcbfe5cc9aa26c636407b942696c238cd74f407b2cbabb126cbd9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0202,
+ "usage": {
+  "prompt_tokens": 21887,
+  "completion_tokens": 3701,
+  "total_tokens": 25588,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2697,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication. The post misstates the measured ages and claims the decline was not a single step, which the study did not establish.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Extra spending at six blocks old” presents the figures as measuring age six alone. They combine coins spent at ages six and seven, and the post does not identify what is being aged.",
+   "fix": "Say “coins (separately spendable pieces of bitcoin) spent at ages six and seven blocks.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1; claim table",
+   "problem": "“Did not fade in one step” asserts a timing conclusion the study does not establish. The page says the monthly split does not show whether the change was abrupt or gradual. The claim table also attributes that assertion to “The surprising part,” but the quoted wording is not there.",
+   "fix": "Replace the assertion with “The monthly measure fell over several years” and correct the claim-table quotation."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The extra” presents the figures without identifying the method used to predict the expected level. The study says the amount remaining depends on that choice: on its second method, the 2023–2025 figures were at or below zero.",
+   "fix": "Identify the figures as using the first way of predicting the neighbors and add: “The decline shows on both baselines. How much remains does not.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The extra, in percentage points” uses unexplained statistical jargon and leaves the numbers’ comparison unclear.",
+   "fix": "Explain that percentage points are differences between percentages, and say the figures compare spending at ages six and seven with what nearby ages predict, after allowing for the general habit of spending young coins."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Six blocks old” does not tell a cold reader why six matters.",
+   "fix": "Add that six confirmations, roughly an hour, is a convention for treating a payment as settled, not a rule required by Bitcoin."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post gives no limit on interpreting the decline. The study observes when coins were spent, not why the pattern shrank or whether anyone stopped waiting.",
+   "fix": "Add: “It sees when coins were spent, not why.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Line chart of the monthly measure” does not explain the measure, gives “points” rather than full units, and does not give the complete date range or source.",
+   "fix": "Describe the chart as extra spending of coins six to seven blocks old, month by month from January 2015 to November 2026, in percentage points; retain the descriptive-split qualification and name The Economic Node as the source."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image alt",
+   "problem": "The supplied X version includes image alt text, although X posts are text only under the house rule.",
+   "fix": "Remove the image from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its visible title, labels, units, complete date range and source line cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
