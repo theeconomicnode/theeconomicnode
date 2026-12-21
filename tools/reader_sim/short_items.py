@@ -61,6 +61,12 @@ def clean(t):
 def sha(t): return hashlib.sha256(t.encode('utf-8')).hexdigest()
 
 
+def post_text(t):
+    """A post part as the gate reads it: links removed; '' for a link-only part ("The study, with its data and limits: <url>"), which carries no claim to read."""
+    c = clean(re.sub(r'https?://\S+', '', t or ''))
+    return '' if len(c.split()) <= 10 and (c.endswith(':') or not c) else c
+
+
 def _item(items, id_, kind, text, meaning):
     text, meaning = clean(text), clean(meaning)
     if len(text) < 3: return
