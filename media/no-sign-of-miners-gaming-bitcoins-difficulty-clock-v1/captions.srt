@@ -16,7 +16,7 @@ Bitcoin's miners could slow it down together. Did they?
 
 5
 00:00:18,400 --> 00:00:21,760
-Bitcoin's miners live with a standing temptation.
+Bitcoin's rules give its miners a shared incentive.
 
 6
 00:00:22,080 --> 00:00:25,387
@@ -27,494 +27,578 @@ If they all slowed down just before the two-weekly adjustment,
 mining would get easier for every one of them.
 
 8
-00:00:28,160 --> 00:00:29,600
-We checked.
+00:00:28,160 --> 00:00:30,560
+We checked the network-wide timing.
 
 9
-00:00:29,920 --> 00:00:35,040
-We found no slowdown, and no push on recorded times, big enough to matter.
+00:00:30,880 --> 00:00:33,845
+On average, we found no slowdown, and no push
 
 10
-00:00:35,690 --> 00:00:40,650
-Bitcoin adds a new block, a batch of transactions, about every ten minutes.
+00:00:33,845 --> 00:00:36,480
+on recorded times, big enough to matter.
 
 11
-00:00:40,970 --> 00:00:44,399
-About every two weeks, it makes mining easier or harder,
+00:00:37,130 --> 00:00:42,090
+Bitcoin adds a new block, a batch of transactions, about every ten minutes.
 
 12
-00:00:44,399 --> 00:00:46,970
-based on how long the last two weeks took.
+00:00:42,410 --> 00:00:46,871
+About every two weeks, it adjusts how hard mining (the competition to add
 
 13
-00:00:47,620 --> 00:00:50,952
-Miners could stretch that time by switching machines off,
+00:00:46,871 --> 00:00:51,210
+blocks and earn rewards) is, based on how long the last two weeks took.
 
 14
-00:00:50,952 --> 00:00:53,700
-or by writing a later time into the last block.
+00:00:51,530 --> 00:00:53,610
+We call this the reset.
 
 15
-00:00:54,350 --> 00:00:58,031
-The catch: a miner that switches off gives up its own chances
+00:00:54,260 --> 00:00:57,592
+Miners could stretch that time by switching machines off,
 
 16
-00:00:58,031 --> 00:01:01,230
-at a reward, while every other miner shares the gain.
+00:00:57,592 --> 00:01:00,340
+or by writing a later time into the last block.
 
 17
-00:01:01,880 --> 00:01:04,600
-Bitcoin's public record lets us check.
+00:01:00,990 --> 00:01:04,671
+The catch: a miner that switches off gives up its own chances
 
 18
-00:01:04,920 --> 00:01:09,448
-We tested 235 two-week periods, half of all there have been, for
+00:01:04,671 --> 00:01:07,870
+at a reward, while every other miner shares the gain.
 
 19
-00:01:09,448 --> 00:01:13,480
-any sign that miners, taken together, slowed down anyway.
+00:01:08,520 --> 00:01:11,240
+Bitcoin's public record lets us check.
 
 20
-00:01:14,630 --> 00:01:16,710
-The finding in one sentence
+00:01:11,560 --> 00:01:15,747
+We tested 235 two-week periods, every other one from December
 
 21
-00:01:17,510 --> 00:01:22,361
-We looked in 235 of Bitcoin's two-week periods for a pattern in how long payment
+00:01:15,747 --> 00:01:19,865
+2009 to late November 2026, for any sign in the network-wide
 
 22
-00:01:22,361 --> 00:01:27,030
-batches took, or in their written times, and found none big enough to matter.
+00:01:19,865 --> 00:01:23,640
+timing that miners, taken together, slowed down anyway.
 
 23
-00:01:28,180 --> 00:01:30,020
-In 30 seconds
+00:01:24,790 --> 00:01:26,870
+The finding in one sentence
 
 24
-00:01:30,820 --> 00:01:33,620
-Miners did not slow down enough to matter.
+00:01:27,670 --> 00:01:32,554
+In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern
 
 25
-00:01:33,940 --> 00:01:38,820
-The last day before each adjustment ran 1.6% slower than usual.
+00:01:32,554 --> 00:01:36,950
+in block times, or in the times written on blocks, big enough to matter.
 
 26
-00:01:39,140 --> 00:01:41,940
-We had set 5% as meaningful.
+00:01:38,100 --> 00:01:39,940
+In 30 seconds
 
 27
-00:01:42,590 --> 00:01:45,870
-Clock stamps on batches were not late enough to matter.
+00:01:40,740 --> 00:01:43,967
+Only 1.6% slower, on average, on the last day of
 
 28
-00:01:46,190 --> 00:01:51,070
-Each two weeks, the last batch was stamped 74 seconds late on average.
+00:01:43,967 --> 00:01:47,060
+each two weeks, compared with the middle days.
 
 29
-00:01:51,390 --> 00:01:53,790
-600 seconds would matter.
+00:01:47,380 --> 00:01:51,140
+That is not enough to matter; we had set 5%.
 
 30
-00:01:54,440 --> 00:01:59,960
-In one era the last day of each two weeks ran 5.1% slower, past our bar.
+00:01:51,790 --> 00:01:54,510
+How late were the times written on blocks?
 
 31
-00:02:00,280 --> 00:02:05,080
-We did not test it alone, and the other half gave 0.8%.
+00:01:54,830 --> 00:01:58,720
+On average, each two weeks' last block was dated 74 seconds
 
 32
-00:02:05,730 --> 00:02:09,490
-What it doesn't show: what any one miner or group did.
+00:01:58,720 --> 00:02:01,950
+late, while we had said 600 seconds would matter.
 
 33
-00:02:10,140 --> 00:02:15,020
-Below: why so small a trace is a surprise, and what an average can hide.
+00:02:02,600 --> 00:02:06,877
+One group of years looked slower on the last day: 5.1%
 
 34
-00:02:16,170 --> 00:02:18,010
-What this means for you
+00:02:06,877 --> 00:02:10,520
+in the half we tested, 0.8% in the other half.
 
 35
-00:02:18,810 --> 00:02:22,066
-If you hold or use bitcoin, the two-week reset is one of the
+00:02:10,840 --> 00:02:13,320
+We did not test that group alone.
 
 36
-00:02:22,066 --> 00:02:25,050
-rules that keeps blocks coming about every ten minutes.
+00:02:13,970 --> 00:02:17,730
+What it doesn't show: what any one miner or group did.
 
 37
-00:02:25,370 --> 00:02:29,008
-We found no sign, on average, that miners together bent
+00:02:18,380 --> 00:02:23,260
+Below: why so small a trace is a surprise, and what an average can hide.
 
 38
-00:02:29,008 --> 00:02:32,250
-it, though one group acting alone would not show.
+00:02:24,410 --> 00:02:26,250
+What this means for you
 
 39
-00:02:32,570 --> 00:02:36,010
-Nor does this say an attack on the rule is impossible.
+00:02:27,050 --> 00:02:30,306
+If you hold or use bitcoin, the two-week reset is one of the
 
 40
-00:02:36,330 --> 00:02:39,284
-A proposed rule change would close one, where miners
+00:02:30,306 --> 00:02:33,290
+rules that keeps blocks coming about every ten minutes.
 
 41
-00:02:39,284 --> 00:02:42,010
-with most of the computing power misdate blocks.
+00:02:33,610 --> 00:02:37,130
+Across the network, on average, we found no slowdown
 
 42
-00:02:42,330 --> 00:02:44,650
-This study does not test that.
+00:02:37,130 --> 00:02:39,770
+or timestamp push big enough to matter.
 
 43
-00:02:45,300 --> 00:02:47,780
-The question is older than Bitcoin.
+00:02:40,090 --> 00:02:43,162
+A group of miners could still have moved the average,
 
 44
-00:02:48,100 --> 00:02:51,668
-In a shared flat, everyone's bill falls if all turn the heating
+00:02:43,162 --> 00:02:45,770
+but these data cannot say what any group did.
 
 45
-00:02:51,668 --> 00:02:54,500
-down, but each person is warmer leaving theirs on.
+00:02:46,090 --> 00:02:49,530
+Nor does this say an attack on the rule is impossible.
 
 46
-00:02:54,820 --> 00:02:57,940
-Economists call it a collective-action problem.
+00:02:49,850 --> 00:02:53,805
+A proposed rule change, BIP 54, aims to close one, where
 
 47
-00:02:58,260 --> 00:03:00,420
-Do people hold back anyway?
+00:02:53,805 --> 00:02:57,690
+miners with most of the computing power misdate blocks.
 
 48
-00:03:00,740 --> 00:03:04,052
-Across seventeen years, we found no meaningful
+00:02:58,010 --> 00:03:02,250
+This study does not test that attack, or whether the change would work.
 
 49
-00:03:04,052 --> 00:03:07,220
-sign, on average, that Bitcoin's miners did.
+00:03:02,900 --> 00:03:05,380
+The question is older than Bitcoin.
 
 50
-00:03:07,540 --> 00:03:11,060
-This is one case, not evidence about other markets.
+00:03:05,700 --> 00:03:09,268
+In a shared flat, everyone's bill falls if all turn the heating
 
 51
-00:03:12,210 --> 00:03:14,050
-The surprising part
+00:03:09,268 --> 00:03:12,100
+down, but each person is warmer leaving theirs on.
 
 52
-00:03:14,850 --> 00:03:18,370
-The temptation is shared and comes back every two weeks.
+00:03:12,420 --> 00:03:15,540
+Economists call it a collective-action problem.
 
 53
-00:03:18,690 --> 00:03:23,369
-Yet across 470 periods since December 2009, the last day before the
+00:03:15,860 --> 00:03:19,170
+The comparison is loose: a miner who holds back gives up
 
 54
-00:03:23,369 --> 00:03:27,490
-reset stayed close to its trend in both halves of the data.
+00:03:19,170 --> 00:03:22,420
+a reward now for a gain that comes later and is shared.
 
 55
-00:03:27,810 --> 00:03:35,010
-It was −0.8% in one half and +1.6% in the other, both within 2%.
+00:03:22,740 --> 00:03:25,763
+In the periods we tested, the network-wide average
 
 56
-00:03:35,660 --> 00:03:39,681
-Seen day by day, the two-week profile is nearly flat: every
+00:03:25,763 --> 00:03:27,940
+showed no sign big enough to matter.
 
 57
-00:03:39,681 --> 00:03:43,020
-day sits within about 1.5% of the period's trend.
+00:03:28,260 --> 00:03:31,780
+This is one case, not evidence about other markets.
 
 58
-00:03:43,340 --> 00:03:47,420
-If miners were easing off together, the last day would stand out.
+00:03:32,930 --> 00:03:36,450
+The surprising part: the last day was not unusual
 
 59
-00:03:47,740 --> 00:03:49,340
-It does not.
+00:03:37,250 --> 00:03:40,610
+The incentive is shared and comes back every two weeks.
 
 60
-00:03:49,990 --> 00:03:52,710
-The clock test found one small thing.
+00:03:40,930 --> 00:03:46,004
+Yet across the 470 eligible periods since December 2009, the last day before
 
 61
-00:03:53,030 --> 00:03:57,052
-On average, a period's last block was dated 74 seconds later than
+00:03:46,004 --> 00:03:50,210
+the reset stayed close to its trend in both halves of the data.
 
 62
-00:03:57,052 --> 00:04:00,950
-expected, about an eighth of the 600 seconds that would matter.
+00:03:50,530 --> 00:03:55,575
+After subtracting the same comparison from mid-period, it was
 
 63
-00:04:01,270 --> 00:04:06,470
-We read it as a small side observation, not as evidence of coordinated manipulation.
+00:03:55,575 --> 00:04:00,290
+−0.8% in one half and +1.6% in the other, both within 2%.
 
 64
-00:04:07,620 --> 00:04:09,860
-The strongest counterargument
+00:04:00,940 --> 00:04:04,961
+Seen day by day, the two-week profile is nearly flat: every
 
 65
-00:04:10,660 --> 00:04:12,660
-An average can hide a lot.
+00:04:04,961 --> 00:04:08,300
+day sits within about 1.5% of the period's trend.
 
 66
-00:04:12,980 --> 00:04:18,340
-Suppose some miners slowed down while others, seeing easier mining ahead, sped up.
+00:04:08,620 --> 00:04:12,043
+A slowdown before the reset would tend to lift the last day,
 
 67
-00:04:18,660 --> 00:04:23,060
-Or suppose a few groups of miners pushed recorded times while most did not.
+00:04:12,043 --> 00:04:15,180
+though the straight line absorbs part of any such rise.
 
 68
-00:04:23,380 --> 00:04:26,980
-Either way, the network-wide figures would stay small.
+00:04:15,500 --> 00:04:17,980
+The last day does not stand out.
 
 69
-00:04:27,300 --> 00:04:30,820
-So "no sign on average" is not the same as "nobody did it".
+00:04:18,630 --> 00:04:21,350
+The clock test found one small thing.
 
 70
-00:04:31,470 --> 00:04:35,950
-The small timestamp shift need not be anyone changing a clock, either.
+00:04:21,670 --> 00:04:25,692
+On average, a period's last block was dated 74 seconds later than
 
 71
-00:04:36,270 --> 00:04:40,750
-Mining software or pool conventions at the end of a period could produce it.
+00:04:25,692 --> 00:04:29,590
+expected, about an eighth of the 600 seconds that would matter.
 
 72
-00:04:41,070 --> 00:04:45,230
-That leaves the open question: who might act when the average hides it?
+00:04:29,910 --> 00:04:35,110
+We read it as a small side observation, not as evidence of coordinated manipulation.
 
 73
-00:04:46,380 --> 00:04:48,700
-How we measured, in short
+00:04:36,260 --> 00:04:38,500
+The strongest counterargument
 
 74
-00:04:49,500 --> 00:04:55,100
-Take one two-week period of 2,016 blocks, about 144 a day.
+00:04:39,300 --> 00:04:41,300
+An average can hide a lot.
 
 75
-00:04:55,420 --> 00:04:59,206
-For the slowdown test, we timed the last day's 144 blocks and
+00:04:41,620 --> 00:04:46,980
+Suppose some miners slowed down while others, seeing easier mining ahead, sped up.
 
 76
-00:04:59,206 --> 00:05:02,620
-compared that with the pace of the five days before it.
+00:04:47,300 --> 00:04:51,700
+Or suppose a few groups of miners pushed recorded times while most did not.
 
 77
-00:05:02,940 --> 00:05:06,149
-Then we subtracted the same comparison from the middle
+00:04:52,020 --> 00:04:55,620
+Either way, the network-wide figures would stay small.
 
 78
-00:05:06,149 --> 00:05:09,180
-of the period, where no reset is near (definition).
+00:04:55,940 --> 00:04:59,530
+So "no sign on average" is not the same as "nobody did it", and a
 
 79
-00:05:09,830 --> 00:05:14,470
-For the clock test, we compared the gap into the last block with the gap out of it.
+00:04:59,530 --> 00:05:02,900
+group could move the average in ways these data cannot trace.
 
 80
-00:05:14,790 --> 00:05:17,813
-A time written too late makes the first gap longer
+00:05:03,550 --> 00:05:08,030
+The small timestamp shift need not be anyone changing a clock, either.
 
 81
-00:05:17,813 --> 00:05:19,990
-and the second shorter (definition).
+00:05:08,350 --> 00:05:12,830
+Mining software or pool conventions at the end of a period could produce it.
 
 82
-00:05:20,310 --> 00:05:24,230
-We explored half of all 470 periods first.
+00:05:13,150 --> 00:05:17,310
+That leaves the open question: who might act when the average hides it?
 
 83
-00:05:24,550 --> 00:05:28,123
-Then we fixed the rules and the smallest effects that would
+00:05:18,460 --> 00:05:20,780
+How we measured, in short
 
 84
-00:05:28,123 --> 00:05:31,030
-matter, and ran each test once on the other 235.
+00:05:21,580 --> 00:05:25,180
+Take one two-week period of 2,016 blocks.
 
 85
-00:05:31,680 --> 00:05:35,210
-The full method, and a chart that sets both results against
+00:05:25,500 --> 00:05:29,297
+A "day" here is 144 blocks, about a day, measured by the
 
 86
-00:05:35,210 --> 00:05:38,560
-those smallest effects, are in Methods and full results.
+00:05:29,297 --> 00:05:32,620
+times written in the blocks, not by the calendar.
 
 87
-00:05:39,710 --> 00:05:41,550
-What we can't tell
+00:05:32,940 --> 00:05:36,726
+For the slowdown test, we timed the last day's 144 blocks and
 
 88
-00:05:42,350 --> 00:05:44,510
-Three limits matter most:
+00:05:36,726 --> 00:05:40,140
+compared that with the pace of the five days before it.
 
 89
-00:05:45,160 --> 00:05:47,480
-What one miner or group did.
+00:05:40,460 --> 00:05:43,669
+Then we subtracted the same comparison from the middle
 
 90
-00:05:47,800 --> 00:05:50,040
-We see the network as a whole.
+00:05:43,669 --> 00:05:46,700
+of the period, where no reset is near (definition).
 
 91
-00:05:50,360 --> 00:05:55,160
-One group acting alone, or several canceling each other out, would not show.
+00:05:47,350 --> 00:05:51,990
+For the clock test, we compared the gap into the last block with the gap out of it.
 
 92
-00:05:55,810 --> 00:05:58,290
-Small or isolated effects.
+00:05:52,310 --> 00:05:55,333
+A time written too late makes the first gap longer
 
 93
-00:05:58,610 --> 00:06:03,329
-The test cannot rule out isolated manipulation by one miner or group,
+00:05:55,333 --> 00:05:57,510
+and the second shorter (definition).
 
 94
-00:06:03,329 --> 00:06:07,570
-or effects below the 5% and the 600 seconds we set in advance.
+00:05:57,830 --> 00:06:01,548
+This compares gaps in recorded times; it does not read when
 
 95
-00:06:08,220 --> 00:06:10,060
-Exact times.
+00:06:01,548 --> 00:06:04,950
+a block actually arrived or how far a clock was moved.
 
 96
-00:06:10,380 --> 00:06:13,553
-Timestamps can be off by up to about two hours, and
+00:06:05,270 --> 00:06:10,390
+We explored 235 of the 470 eligible periods first.
 
 97
-00:06:13,553 --> 00:06:16,540
-errors at the two ends of a day need not cancel.
+00:06:10,710 --> 00:06:14,283
+Then we fixed the rules and the smallest effects that would
 
 98
-00:06:17,190 --> 00:06:20,710
-The full list of limits is in Methods and full results.
+00:06:14,283 --> 00:06:17,190
+matter, and ran each test once on the other 235.
 
 99
-00:06:21,860 --> 00:06:23,700
-What comes next
+00:06:17,840 --> 00:06:21,370
+The full method, and a chart that sets both results against
 
 100
-00:06:24,500 --> 00:06:28,100
-Next questions (these feed our list of future studies):
+00:06:21,370 --> 00:06:24,720
+those smallest effects, are in Methods and full results.
 
 101
-00:06:28,750 --> 00:06:32,849
-Do individual mining pools time their blocks or timestamps differently
+00:06:25,870 --> 00:06:27,710
+What we can't tell
 
 102
-00:06:32,849 --> 00:06:36,830
-around the two-weekly reset, in ways the network-wide average hides?
+00:06:28,510 --> 00:06:30,670
+Three limits matter most:
 
 103
-00:06:37,480 --> 00:06:41,241
-What produces the small forward shift in the last timestamp of
+00:06:31,320 --> 00:06:33,640
+What one miner or group did.
 
 104
-00:06:41,241 --> 00:06:44,760
-a period: mining software, pool clocks, or something else?
+00:06:33,960 --> 00:06:36,200
+We see the network as a whole.
 
 105
-00:06:45,910 --> 00:06:47,350
-Questions
+00:06:36,520 --> 00:06:41,640
+A group can affect the average, but these data cannot identify what it contributed.
 
 106
-00:06:48,650 --> 00:06:51,050
-Would slowing down actually pay?
+00:06:42,290 --> 00:06:44,770
+Small or isolated effects.
 
 107
-00:06:51,850 --> 00:06:53,530
-Not obviously.
+00:06:45,090 --> 00:06:49,809
+The test cannot rule out isolated manipulation by one miner or group,
 
 108
-00:06:53,850 --> 00:06:59,411
-A 5% slower last day would, all else equal, lower the next difficulty by about
+00:06:49,809 --> 00:06:54,050
+or effects below the 5% and the 600 seconds we set in advance.
 
 109
-00:06:59,411 --> 00:07:04,330
-0.36%, so each unit of work finds slightly more blocks for two weeks.
+00:06:54,700 --> 00:06:56,540
+Exact times.
 
 110
-00:07:04,650 --> 00:07:07,620
-Miners who switch off give up their own blocks while they
+00:06:56,860 --> 00:07:00,040
+A block's time may be set up to about two hours ahead
 
 111
-00:07:07,620 --> 00:07:10,330
-are off, and most of the gain goes to everyone else.
+00:07:00,040 --> 00:07:02,620
+of the network's clock, and may run behind.
 
 112
-00:07:10,650 --> 00:07:14,890
-In one model a large enough miner can still come out ahead acting alone.
+00:07:02,940 --> 00:07:05,973
+That allowance is not a measured error, and errors
 
 113
-00:07:15,210 --> 00:07:19,210
-This study measured what happened on average, not whether it would pay.
+00:07:05,973 --> 00:07:08,460
+at the two ends of a day need not cancel.
 
 114
-00:07:20,360 --> 00:07:23,320
-Does this mean the time-warp fix isn't needed?
+00:07:09,110 --> 00:07:12,630
+The full list of limits is in Methods and full results.
 
 115
-00:07:24,120 --> 00:07:27,535
-No. The fix is aimed at the time-warp attack by miners with
+00:07:13,780 --> 00:07:15,620
+What comes next
 
 116
-00:07:27,535 --> 00:07:31,124
-most of the computing power, which could drive difficulty down
+00:07:16,420 --> 00:07:20,020
+Next questions (these feed our list of future studies):
 
 117
-00:07:31,124 --> 00:07:33,960
-over many periods; this study does not test that.
+00:07:20,670 --> 00:07:24,769
+Do individual mining pools time their blocks or timestamps differently
 
 118
-00:07:34,280 --> 00:07:37,170
-We looked at ordinary behaviour across Bitcoin's
+00:07:24,769 --> 00:07:28,750
+around the two-weekly reset, in ways the network-wide average hides?
 
 119
-00:07:37,170 --> 00:07:39,880
-history and found no meaningful average push.
+00:07:29,400 --> 00:07:33,161
+What produces the small forward shift in the last timestamp of
 
 120
-00:07:41,030 --> 00:07:43,190
-Will these numbers change?
+00:07:33,161 --> 00:07:36,680
+a period: mining software, pool clocks, or something else?
 
 121
-00:07:43,990 --> 00:07:47,750
-The results through December 12, 2026 are fixed.
+00:07:37,830 --> 00:07:39,270
+Questions
 
 122
-00:07:48,070 --> 00:07:52,622
-A later rerun with newer blocks would be reported separately as a dated update,
+00:07:40,570 --> 00:07:42,970
+Would slowing down actually pay?
 
 123
-00:07:52,622 --> 00:07:56,310
-and a changed result would be a new version, with this one kept.
+00:07:43,770 --> 00:07:45,450
+Not obviously.
 
 124
-00:07:56,960 --> 00:08:00,320
-That was "Bitcoin's miners could slow it down together.
+00:07:45,770 --> 00:07:51,634
+As an illustration, a last day 5% slower would, all else equal, lower the next
 
 125
-00:08:00,640 --> 00:08:06,320
-Did they?", a study published by The Economic Node on December 17, 2026.
+00:07:51,634 --> 00:07:57,799
+difficulty by about 0.36%, so each unit of work finds slightly more blocks for two
 
 126
-00:08:06,640 --> 00:08:09,784
-You heard an AI-generated voice reading the published
+00:07:57,799 --> 00:07:58,250
+weeks.
 
 127
-00:08:09,784 --> 00:08:11,920
-text, which a human editor approved.
+00:07:58,570 --> 00:08:01,370
+That is not the size of the measured effect.
 
 128
-00:08:12,240 --> 00:08:16,083
-The full study, with its frozen protocol, data,
+00:08:01,690 --> 00:08:04,660
+Miners who switch off give up their own blocks while they
 
 129
-00:08:16,083 --> 00:08:19,680
-code and reviews, is at theeconomicnode.com.
+00:08:04,660 --> 00:08:07,370
+are off, and most of the gain goes to everyone else.
 
 130
-00:08:20,000 --> 00:08:22,960
+00:08:07,690 --> 00:08:10,389
+In Goren and Spiegelman's model a large enough
+
+131
+00:08:10,389 --> 00:08:12,970
+miner can still come out ahead acting alone.
+
+132
+00:08:13,290 --> 00:08:17,290
+This study measured what happened on average, not whether it would pay.
+
+133
+00:08:18,440 --> 00:08:21,400
+Does this mean the time-warp fix isn't needed?
+
+134
+00:08:22,200 --> 00:08:24,360
+This study cannot say.
+
+135
+00:08:24,680 --> 00:08:28,902
+BIP 54 is proposed to close the time-warp attack by miners with most of the
+
+136
+00:08:28,902 --> 00:08:33,068
+computing power, which could drive difficulty down over many periods; this
+
+137
+00:08:33,068 --> 00:08:36,840
+study does not test that attack or whether the proposal would work.
+
+138
+00:08:37,160 --> 00:08:40,380
+We measured the network-wide average timing across the
+
+139
+00:08:40,380 --> 00:08:43,480
+tested periods and found no meaningful average push.
+
+140
+00:08:44,630 --> 00:08:46,790
+Will these numbers change?
+
+141
+00:08:47,590 --> 00:08:52,342
+The block data run through December 12, 2026, the tested half
+
+142
+00:08:52,342 --> 00:08:56,470
+ends on November 27, 2026, and the results are fixed.
+
+143
+00:08:56,790 --> 00:09:01,342
+A later rerun with newer blocks would be reported separately as a dated update,
+
+144
+00:09:01,342 --> 00:09:05,030
+and a changed result would be a new version, with this one kept.
+
+145
+00:09:05,680 --> 00:09:09,040
+That was "Bitcoin's miners could slow it down together.
+
+146
+00:09:09,360 --> 00:09:15,040
+Did they?", a study published by The Economic Node on December 17, 2026.
+
+147
+00:09:15,360 --> 00:09:18,504
+You heard an AI-generated voice reading the published
+
+148
+00:09:18,504 --> 00:09:20,640
+text, which a human editor approved.
+
+149
+00:09:20,960 --> 00:09:24,803
+The full study, with its frozen protocol, data,
+
+150
+00:09:24,803 --> 00:09:28,400
+code and reviews, is at theeconomicnode.com.
+
+151
+00:09:28,720 --> 00:09:31,680
 Research, not financial advice.
 

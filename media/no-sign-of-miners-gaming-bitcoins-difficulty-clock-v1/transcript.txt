@@ -2,27 +2,27 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # Bitcoin's miners could slow it down together. Did they?
 
-Bitcoin's miners live with a standing temptation. If they all slowed down just before the two-weekly adjustment, mining would get easier for every one of them. We checked. We found no slowdown, and no push on recorded times, big enough to matter.
+Bitcoin's rules give its miners a shared incentive. If they all slowed down just before the two-weekly adjustment, mining would get easier for every one of them. We checked the network-wide timing. On average, we found no slowdown, and no push on recorded times, big enough to matter.
 
-Bitcoin adds a new block, a batch of transactions, about every ten minutes. About every two weeks, it makes mining easier or harder, based on how long the last two weeks took.
+Bitcoin adds a new block, a batch of transactions, about every ten minutes. About every two weeks, it adjusts how hard mining (the competition to add blocks and earn rewards) is, based on how long the last two weeks took. We call this the reset.
 
 Miners could stretch that time by switching machines off, or by writing a later time into the last block.
 
 The catch: a miner that switches off gives up its own chances at a reward, while every other miner shares the gain.
 
-Bitcoin's public record lets us check. We tested 235 two-week periods, half of all there have been, for any sign that miners, taken together, slowed down anyway.
+Bitcoin's public record lets us check. We tested 235 two-week periods, every other one from December 2009 to late November 2026, for any sign in the network-wide timing that miners, taken together, slowed down anyway.
 
 ## The finding in one sentence
 
-We looked in 235 of Bitcoin's two-week periods for a pattern in how long payment batches took, or in their written times, and found none big enough to matter.
+In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.
 
 ## In 30 seconds
 
-Miners did not slow down enough to matter. The last day before each adjustment ran 1.6% slower than usual. We had set 5% as meaningful.
+Only 1.6% slower, on average, on the last day of each two weeks, compared with the middle days. That is not enough to matter; we had set 5%.
 
-Clock stamps on batches were not late enough to matter. Each two weeks, the last batch was stamped 74 seconds late on average. 600 seconds would matter.
+How late were the times written on blocks? On average, each two weeks' last block was dated 74 seconds late, while we had said 600 seconds would matter.
 
-In one era the last day of each two weeks ran 5.1% slower, past our bar. We did not test it alone, and the other half gave 0.8%.
+One group of years looked slower on the last day: 5.1% in the half we tested, 0.8% in the other half. We did not test that group alone.
 
 What it doesn't show: what any one miner or group did.
 
@@ -30,29 +30,29 @@ Below: why so small a trace is a surprise, and what an average can hide.
 
 ## What this means for you
 
-If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. We found no sign, on average, that miners together bent it, though one group acting alone would not show. Nor does this say an attack on the rule is impossible. A proposed rule change would close one, where miners with most of the computing power misdate blocks. This study does not test that.
+If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. Across the network, on average, we found no slowdown or timestamp push big enough to matter. A group of miners could still have moved the average, but these data cannot say what any group did. Nor does this say an attack on the rule is impossible. A proposed rule change, BIP 54, aims to close one, where miners with most of the computing power misdate blocks. This study does not test that attack, or whether the change would work.
 
-The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. Do people hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners did. This is one case, not evidence about other markets.
+The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. The comparison is loose: a miner who holds back gives up a reward now for a gain that comes later and is shared. In the periods we tested, the network-wide average showed no sign big enough to matter. This is one case, not evidence about other markets.
 
-## The surprising part
+## The surprising part: the last day was not unusual
 
-The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset stayed close to its trend in both halves of the data. It was −0.8% in one half and +1.6% in the other, both within 2%.
+The incentive is shared and comes back every two weeks. Yet across the 470 eligible periods since December 2009, the last day before the reset stayed close to its trend in both halves of the data. After subtracting the same comparison from mid-period, it was −0.8% in one half and +1.6% in the other, both within 2%.
 
-Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It does not.
+Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. A slowdown before the reset would tend to lift the last day, though the straight line absorbs part of any such rise. The last day does not stand out.
 
 The clock test found one small thing. On average, a period's last block was dated 74 seconds later than expected, about an eighth of the 600 seconds that would matter. We read it as a small side observation, not as evidence of coordinated manipulation.
 
 ## The strongest counterargument
 
-An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few groups of miners pushed recorded times while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it".
+An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few groups of miners pushed recorded times while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it", and a group could move the average in ways these data cannot trace.
 
 The small timestamp shift need not be anyone changing a clock, either. Mining software or pool conventions at the end of a period could produce it. That leaves the open question: who might act when the average hides it?
 
 ## How we measured, in short
 
-Take one two-week period of 2,016 blocks, about 144 a day. For the slowdown test, we timed the last day's 144 blocks and compared that with the pace of the five days before it. Then we subtracted the same comparison from the middle of the period, where no reset is near (definition).
+Take one two-week period of 2,016 blocks. A "day" here is 144 blocks, about a day, measured by the times written in the blocks, not by the calendar. For the slowdown test, we timed the last day's 144 blocks and compared that with the pace of the five days before it. Then we subtracted the same comparison from the middle of the period, where no reset is near (definition).
 
-For the clock test, we compared the gap into the last block with the gap out of it. A time written too late makes the first gap longer and the second shorter (definition). We explored half of all 470 periods first. Then we fixed the rules and the smallest effects that would matter, and ran each test once on the other 235.
+For the clock test, we compared the gap into the last block with the gap out of it. A time written too late makes the first gap longer and the second shorter (definition). This compares gaps in recorded times; it does not read when a block actually arrived or how far a clock was moved. We explored 235 of the 470 eligible periods first. Then we fixed the rules and the smallest effects that would matter, and ran each test once on the other 235.
 
 The full method, and a chart that sets both results against those smallest effects, are in Methods and full results.
 
@@ -60,11 +60,11 @@ The full method, and a chart that sets both results against those smallest effec
 
 Three limits matter most:
 
-What one miner or group did. We see the network as a whole. One group acting alone, or several canceling each other out, would not show.
+What one miner or group did. We see the network as a whole. A group can affect the average, but these data cannot identify what it contributed.
 
 Small or isolated effects. The test cannot rule out isolated manipulation by one miner or group, or effects below the 5% and the 600 seconds we set in advance.
 
-Exact times. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.
+Exact times. A block's time may be set up to about two hours ahead of the network's clock, and may run behind. That allowance is not a measured error, and errors at the two ends of a day need not cancel.
 
 The full list of limits is in Methods and full results.
 
@@ -80,14 +80,14 @@ What produces the small forward shift in the last timestamp of a period: mining 
 
 ## Would slowing down actually pay?
 
-Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.
+Not obviously. As an illustration, a last day 5% slower would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. That is not the size of the measured effect. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In Goren and Spiegelman's model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.
 
 ## Does this mean the time-warp fix isn't needed?
 
-No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.
+This study cannot say. BIP 54 is proposed to close the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that attack or whether the proposal would work. We measured the network-wide average timing across the tested periods and found no meaningful average push.
 
 ## Will these numbers change?
 
-The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+The block data run through December 12, 2026, the tested half ends on November 27, 2026, and the results are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
 
 That was "Bitcoin's miners could slow it down together. Did they?", a study published by The Economic Node on December 17, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
