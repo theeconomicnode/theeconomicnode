@@ -226,7 +226,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-cost">
 <p class="ctitle">Bitcoin fees paid above the typical rate on quiet days</p>
-<p class="csub">Dollars paid above the day's typical fee rate by unusually high fees on quiet days, by year, and that as a share of all Bitcoin fees</p>
+<p class="csub">Dollars paid on quiet days beyond the day's typical fee by unusually high fees, each year, with their share of all fees</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
 <line x1="20" x2="580" y1="226" y2="226" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <rect x="44.6" y="138.7" width="62.7" height="87.3" rx="3" fill="var(--c0, #c2571a)"/>
@@ -340,8 +340,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3>By transaction shape</h3>
 <p>Reported, not decided (the protocol's secondary for H2): calm-day outlier rates by first-input address type (P2PKH older, P2WPKH newer) and construction class, all eligible transactions. Batch payouts (ten or more outputs, paying many recipients at once) show the largest gap; consolidations (three or more inputs, one output) reverse it.</p>
 <figure class="fig" id="chart-construction">
-<p class="ctitle">Older Bitcoin addresses pay unusually high fees more in most transaction shapes</p>
-<p class="csub">Share of transactions with a far-above-typical fee on quiet days, older (P2PKH) and newer (P2WPKH) first input, by transaction shape, 2022 to December 6, 2026</p>
+<p class="ctitle">Older addresses paid unusually high fees more often for all but one size</p>
+<p class="csub">Unusually high fees on quiet days, oldest against newer kind of address, for six transaction sizes sorted by coins spent</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 376" width="600" height="376" role="img">
 <circle cx="22" cy="11" r="6" fill="var(--c0, #c2571a)"/><text x="34" y="16" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Older type (P2PKH)</text>
 <circle cx="206" cy="11" r="6" fill="var(--c1, #2f6fb3)"/><text x="218" y="16" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Newer type (P2WPKH)</text>
@@ -536,8 +536,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="what-sets">What sets these fees?</h3>
 <p>If a fee setting ignores the market, it may leave a mark. We looked for two. One is a fee that is a round number of sats (a multiple of 1,000). The other is a fee that works out at a whole number of sats per unit of space (40, say, within a couple of sats), which is what a fixed rate setting produces. About 32.5% of the quiet-day money paid above the typical rate came from fees with one of those marks. That is the share carrying a mark, not the share caused by fixed settings. Ordinary fee estimates are often rounded and can leave the same marks. Fees without a mark can still come from fixed settings.</p>
 <figure class="fig" id="chart-patterns">
-<p class="ctitle">A third of quiet-day extra fee money carries a fixed-looking mark</p>
-<p class="csub">Quiet-day money paid above the typical rate, 2022 to December 6, 2026: share in fees with a fixed-looking mark, and share in the 20 most repeated fees</p>
+<p class="ctitle">A third of extra Bitcoin fee money on quiet days came from round-number fees</p>
+<p class="csub">Share of the extra paid above typical fees on quiet days from round-number fees and from the 20 most repeated fees</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 198" width="600" height="198" role="img">
 <text x="16" y="18" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">Round sat amounts or whole sat-per-byte rates</text>
 <rect x="16" y="30" width="184.9" height="30" rx="3" fill="var(--c0, #c2571a)"/>
@@ -571,8 +571,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="older-addresses">Older kinds of address</h3>
 <p>Bitcoin is held as separate amounts, called coins (a coin can be any amount, not one whole bitcoin). Each sits at an address of a particular type. Types were introduced over the years. The oldest common one dates from Bitcoin's start. A newer one, introduced in 2017, makes transactions smaller and cheaper. Take only transactions that spend one coin and create one or two outputs (a payment, change or a transfer to oneself). On a quiet day, a far-above-typical fee came about 1.99 times as often from the older type as from the newer one (range 1.55 to 2.59). The older type was ahead in each of the five years.</p>
 <figure class="fig" id="chart-address">
-<p class="ctitle">Older Bitcoin address types paid unusually high fees more often every year</p>
-<p class="csub">How many times as often transactions spending one coin and creating one or two from the older address type paid a far-above-typical fee as those from the newer type, quiet days only</p>
+<p class="ctitle">Every year, older address types paid unusually high Bitcoin fees more often</p>
+<p class="csub">How often simple transactions from Bitcoin's oldest kind of address paid unusually high fees, compared with a newer kind, on quiet days</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" role="img">
 <line x1="40" x2="570" y1="230.0" y2="230.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="32" y="235.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0×</text>
