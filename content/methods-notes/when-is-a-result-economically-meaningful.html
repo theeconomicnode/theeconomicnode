@@ -2,14 +2,14 @@
 <h1>When is a finding big enough to matter?</h1>
 <p class="lede">A result can be real and still too small to matter. With millions of transactions, tiny differences pass the test. So we set, before testing, how big a difference must be to count.</p>
 <p class="eg"><b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.</p>
-<p>With hundreds of millions of transactions, almost any difference between two groups is "statistically significant". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.</p>
+<p>With hundreds of millions of transactions, almost any difference between two groups passes the usual test for a real difference. That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our written test plans now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.</p>
 
 <h2>Real is not the same as important</h2>
 <p>A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.</p>
 <p>That shifts the real question from "is it there?" to "is it big enough to matter?" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href="/methods/">how our methods work</a>).</p>
 
 <h2>Two numbers fixed in advance</h2>
-<p>Since December 11, 2026, every frozen protocol states, before the confirming data is examined:</p>
+<p>Since December 11, 2026, every written test plan (our "frozen protocol") states, before the confirming data is examined:</p>
 <ul>
 <li><b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.</li>
 <li><b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.</li>
