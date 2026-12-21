@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-eras",
- "post_sha256": "cc996e7ac9e39be07da89cfd5b71a7abf13782822153707c863d18f9def1ff9e",
+ "post_sha256": "a792abc26ab041cc4735407a3b4672f375cd63688f15f54c494252c704c001c1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,40 +8,32 @@
  "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0204,
+ "cost_usd": 0.0196,
  "usage": {
-  "prompt_tokens": 27151,
-  "completion_tokens": 6826,
-  "total_tokens": 33977,
+  "prompt_tokens": 27250,
+  "completion_tokens": 6322,
+  "total_tokens": 33572,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5633,
+   "reasoning_tokens": 5855,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The figure’s scope and the mining terminology need clarification.",
+ "verdict": "The figures are supported, but the comparison with the earlier exploration needs clearer context.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2022–2026 the last block before each Bitcoin mining reset was dated about 131 seconds later” presents a tested-half figure as applying to all periods. “The first half of our data” can also suggest earlier years rather than alternating periods. “Block” and “mining reset” are unexplained for a newcomer.",
-   "fix": "Replace the post with: “A late clock isn't proof someone moved it. In tested periods in 2022–2026, the last batch of Bitcoin transactions before mining got easier or harder was dated 131 seconds later than expected, on average. The delay was not there in periods explored first. We don't know why.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“The last block before each Bitcoin mining reset was dated a little late” omits both the average and the tested-half scope. It reads as a claim about every reset, including periods where the measure was negative.",
-   "fix": "Revise the card and alt to say: “In 2022–2026, the last block before a Bitcoin mining reset was dated a little late on average in the periods tested. We did not test why.”"
+   "problem": "“In the periods we explored first it was not” does not make clear that the comparison also concerns 2022–2026.",
+   "fix": "Replace it with: “The other periods from those years averaged early.”"
   }
  ],
  "could_not_verify": [],

@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "8c813bf4b761bfce38d3ea4f8b9dbdddff422b3c5d353aa13d157f90f754b4f4",
+ "post_sha256": "6739dbb726bfd3a6be641a9a6452001b234680df80faa94175330feb8f0d7e92",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,40 +8,32 @@
  "source_sha256": "3ed819be7c48b951dd73a912a03ce1ee9e859bdd5176cce814fedadcf0cba724",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0313,
+ "cost_usd": 0.0277,
  "usage": {
-  "prompt_tokens": 26985,
-  "completion_tokens": 7111,
-  "total_tokens": 34096,
+  "prompt_tokens": 27151,
+  "completion_tokens": 5635,
+  "total_tokens": 32786,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6215,
+   "reasoning_tokens": 5121,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication because the post uses unexplained Bitcoin terminology. It also describes the comparison without giving its finding.",
+ "verdict": "The comparison is supported, but the post stops short of saying what the study found.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
-   "where": "bluesky, nostr and x, part 1",
-   "problem": "“Block of transactions” and “fee rates” are not explained in words a newcomer is expected to know.",
-   "fix": "Use: “A bus timetable says every ten minutes, but buses run early and late. Bitcoin aims for a batch of transactions every ten minutes too. From 2016 to 2024, the price of space for transactions was higher when batches came slower. This does not show why.”"
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "bluesky, nostr and x, part 1",
-   "problem": "“That lets us compare fee rates in slow times and fast times” describes the comparison but never gives its finding.",
-   "fix": "Use the rewrite above, which gives the finding and a limit."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We can compare the price of room in slow and fast times” describes what can be compared rather than giving the study’s finding.",
+   "fix": "Replace that sentence with: “From 2016 to 2024, room for transactions cost more when Bitcoin ran slow.”"
   }
  ],
  "could_not_verify": [],

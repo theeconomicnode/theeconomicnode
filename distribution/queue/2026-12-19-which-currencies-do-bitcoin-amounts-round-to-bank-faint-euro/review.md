@@ -2,11 +2,9 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.03 (one call shared by 2 posts on the same source).
 
-Hold for correction: the comparison is broader than the measured group, and the post treats a clue as proof.
+The post’s finding is supported. The shared card’s alt text omits the period, although the accompanying post supplies it.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “About a thirteenth of the dollar’s” presents the ratio as a finding for Bitcoin amounts generally. The figure comes from amounts under $10,000; the larger-amount result differs.  
-  Fix: Replace the numerical comparison with: “The euro left a faint mark in Bitcoin amounts in 2023 to 2026. The dollar’s mark was clear.”
-- **F2** (critical, rule 3, Bluesky, Nostr and X part 1): “It shows the unit an amount was set in” treats the pattern as proof. The source calls it a clue and says no single amount can be traced to a currency.  
-  Fix: “It is a clue to the unit an amount was set in, not where anyone lives.”
+- **F1** (major, rule 8, Bluesky and Nostr, part 1 image alt): The card says the euro’s pattern was “about a thirteenth of the dollar’s pattern” without saying the comparison covers 2023 to 2026.  
+  Fix: Add “2023 to 2026” to the card and reflect it in the alt text.

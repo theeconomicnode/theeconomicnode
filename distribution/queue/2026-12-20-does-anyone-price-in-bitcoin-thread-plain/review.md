@@ -1,14 +1,14 @@
 # Outside review of 2026-12-20-does-anyone-price-in-bitcoin-thread-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-19, about $0.04.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.05.
 
-Publication is blocked because the first part uses a study-specific term without explaining it where it appears. Two qualifications would also help readers interpret the findings.
+Hold for revision. The post implies a deliberate habit and describes approximate dollar amounts as exact.
 
 ## Findings
 
-- **F1** (critical, rule 0, Bluesky, Nostr and X, part 1): “Simple 2025 transactions” uses the study’s special classification without explaining it until part 2.  
-  Fix: Explain it at first use: transactions that created one or two amounts of bitcoin, excluding those combining three or more pieces into one.
-- **F2** (major, rule 2, Bluesky, Nostr and X, parts 1–2): The post counts “amounts out” without saying that these include change and can be moves between someone’s own wallets, rather than payments.  
-  Fix: Add: “The amounts include change and moves between someone’s own wallets; they are not necessarily payments.”
-- **F3** (major, rule 10, Bluesky, Nostr and X, part 3): The decline is reported without noting that the fixed sat step may explain part of it.  
-  Fix: Add: “The study checks for multiples of a fixed number of sats; how much that explains the decline is unknown.”
+- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “A shop bill of exactly $50 is no accident” followed by “show the same habit” implies deliberate pricing or behavior. The study cannot establish intent.  
+  Fix: Replace “show the same habit” with “also show a pattern”.
+- **F2** (critical, rule 4, Bluesky, Nostr and X, part 1): “sat on a round dollar figure,” following “exactly $50,” implies exact amounts. The 3.9 figure estimates amounts near round dollar figures, not exact matches.  
+  Fix: Replace “sat on a round dollar figure” with “were near a round dollar figure”.
+- **F3** (major, rule 8, Bluesky and Nostr, part 1 image alt): “Small Bitcoin amounts land on round dollar figures” reads as an undated general rule and suggests exact figures. The study measures amounts near round figures over a defined period.  
+  Fix: Update the card and alt to say: “In 2025, small Bitcoin amounts were more often near round dollar figures than accident would put them there.”
