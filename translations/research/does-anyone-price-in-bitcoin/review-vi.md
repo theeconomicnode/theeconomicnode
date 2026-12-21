@@ -1,52 +1,113 @@
 # Translation review: /vi/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `619806b0187a237ceb6193d92253ec5f4a618b803f933393f840937c15564b81`; 40705 tokens in, 10053 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `942a522932f7291e07c349b58f83842fe009720d142d8010ca36b24adbedc31f`; 48768 tokens in, 13303 out; about $0.12.
 
 ## Verdict
 
-Only after the fixes below. The translation needs corrections to the standalone summary and chart text, the description of the pre-run code record, and several passages where the Vietnamese obscures what was measured or reviewed.
+Only after the fixes below. Several passages can be read as describing a rounding operation rather than measuring which recorded amounts were already round. The translation also needs to preserve the scope of the dollar lead, the meaning of the calm-day result, and the distinction between evidence about recorded amounts and evidence about prices.
 
 ## Findings
 
-- **F1** (major, segment 2): “Dữ liệu từ mọi khối kể từ 2010 kiểm định” makes the data the agent of the test. The standalone description should say that the predictions were tested using data from every block.  
-  Proposed fix: Các số tiền bitcoin nhỏ hiện tròn khi tính bằng đô la hay khi tính bằng bitcoin? Các dự đoán được đóng băng trước khi mở dữ liệu và được kiểm định bằng dữ liệu từ mọi khối kể từ năm 2010.
-- **F2** (major, segment 8): “thường xuyên hơn so với khi xét theo các đơn vị chính dùng để nhận diện” obscures the comparison in the standalone finding: it is between two rates of round amounts, not between two ways of examining the data.  
-  Proposed fix: <b>Trong các số tiền nhỏ được ghi trên mạng Bitcoin, tỷ lệ tròn theo đô la hiện cao hơn tỷ lệ tròn theo các đơn vị tròn chính của bitcoin, chủ yếu vì số tiền tròn theo bitcoin đã trở nên hiếm hơn nhiều.</b>
-- **F3** (major, segment 11): “Số tiền bitcoin tròn đã mờ dần” can suggest that the amounts became less distinctly round. The result is that round amounts occurred less often.  
-  Proposed fix: <b>Số tiền tròn theo bitcoin đã trở nên ít gặp hơn:</b>
-- **F4** (major, segment 13): “sự khác biệt về mức độ tròn của số tiền” describes a difference in how round individual amounts are. The percentages compare how often amounts qualify as round.  
-  Proposed fix: Dữ liệu cho thấy sự khác biệt về tần suất xuất hiện của số tiền tròn, chứ không cho biết nguyên nhân: dữ liệu không phân biệt được các khoản tiết kiệm, thanh toán hay chuyển giữa các tài khoản.
-- **F5** (major, segment 31): “các số tiền bitcoin tròn mờ dần” obscures the explanation for the crossover: the share of round-bitcoin amounts declined.  
-  Proposed fix: Điều bất ngờ thứ hai: về dài hạn, đô la vươn lên dẫn đầu chủ yếu vì số tiền tròn theo bitcoin trở nên ít gặp hơn.
-- **F6** (major, segment 39): “Tỷ lệ tròn theo đô la cao nhất” drops the distinction in “shows most”: the chart compares the rate at which dollar rounding was detected, not the underlying rate independently of detection.  
-  Proposed fix: Tỷ lệ ghi nhận số tiền tròn theo đô la cao nhất vào những ngày ít biến động
-- **F7** (major, segment 56): “kiểu hình theo quy mô số tiền” uses a term normally meaning “phenotype” and obscures the observed differences by amount size.  
-  Proposed fix: Điều còn bỏ ngỏ là bước cố định giải thích được bao nhiêu trong mức giảm và trong sự khác biệt theo nhóm giá trị đầu ra, và liệu số tiền tròn 50 đô la là một mức giá hay là khoản tiền dùng để mua lượng bitcoin trị giá 50 đô la.
-- **F8** (major, segment 67): “trừ đi tỷ lệ là bội số chính xác” can be read as saying the percentage itself is a multiple of 10,000 sats. It is the output amount that must be a multiple.  
-  Proposed fix: Tỷ lệ đầu ra nhỏ (dưới 100 đô la) trong các giao dịch đơn giản có số tiền tròn theo đô la (đã trừ phần ngẫu nhiên), trừ đi tỷ lệ đầu ra trong cùng nhóm có số tiền là bội số chính xác của 10.000 sats; chênh lệch tính bằng điểm phần trăm, 2018–2026.
-- **F9** (major, segment 93): “đếm số tiền và ngày tháng trên các đầu ra” reads as counting money and dates themselves. The disclosure is about tallying eligible outputs by amount and date and publishing only aggregates.  
-  Proposed fix: Không. Chúng tôi thống kê các đầu ra đủ điều kiện theo số tiền và ngày, và chỉ công bố số liệu tổng hợp. Chúng tôi không xác định địa chỉ, cá nhân hay công ty nào.
-- **F10** (major, segment 95): “định giá theo bên nào” can refer to the parties to a transaction. “Either way” refers to pricing in dollars or in bitcoin.  
-  Proposed fix: Vì vậy, chúng tôi không xem đây là bằng chứng cho việc định giá bằng đô la hay bằng bitcoin.
-- **F11** (major, segment 124): “lặp lại một phát hiện” can mean restating the finding. The condition for changing its status is that later evidence reproduces it, qualifies it, or contradicts it.  
-  Proposed fix: Trạng thái chỉ thay đổi khi bằng chứng sau này tái lập được phát hiện, làm rõ điều kiện hoặc phạm vi áp dụng của phát hiện, hoặc mâu thuẫn với phát hiện đó; báo cáo này không bao giờ bị viết lại.
-- **F12** (major, segment 153): “các lần rút ‘mua X đô la’” reads as buying US dollars. The example is a withdrawal associated with buying a specified dollar value of bitcoin.  
-  Proposed fix: Các ví cho phép nhập số tiền bằng tiền pháp định và các lần rút theo lệnh “mua lượng bitcoin trị giá X đô la” tạo ra các đầu ra tròn theo đô la mà không phản ánh mức giá nào của hàng hóa hay dịch vụ.
-- **F13** (major, segment 157): “các dải ngẫu nhiên” suggests the bands themselves are random. They are bands used to estimate the share expected by chance, as the translation correctly says in segment 162.  
-  Proposed fix: theo thang logarit, các dải dùng để ước tính phần ngẫu nhiên rộng gấp 1,933 lần dải gần, không phải đúng 2 lần.
-- **F14** (major, segment 159): “các dải ngẫu nhiên 3–5%” suggests randomly selected bands and does not say what the 3–5% distance is measured from.  
-  Proposed fix: tỷ lệ ở các dải cách mốc đô la tròn 3–5%, dùng để ước tính phần ngẫu nhiên
-- **F15** (critical, segment 245): “đã được chốt trong mã” says the choice was finalized in the code, but drops that it was committed before the run. The commit and log are the pre-run record for a choice not stated in the frozen text.  
-  Proposed fix: Lựa chọn đó đã được ghi vào lịch sử phiên bản của mã và vào nhật ký trước lượt chạy, nhưng không có trong văn bản đã đóng băng.
-- **F16** (major, segment 266): “Nghiên cứu trước gần nhất” can mean the most recent prior study. “Closest” here means most closely related.  
-  Proposed fix: <b>Nghiên cứu trước đây có nội dung tương đồng nhất.</b>
-- **F17** (major, segment 269): “kiểm tra ngày ít biến động đối với các dao động giá” can read as a check of price swings on calm days. The study repeats the comparison on calm days to check whether price swings account for the finding.  
-  Proposed fix: và lặp lại phép so sánh vào những ngày ít biến động để kiểm tra ảnh hưởng của dao động giá.
-- **F18** (major, segment 286): “Rà soát kỹ thuật các kết quả phân tích” narrows the audit label from a review of technical artefacts to a review of analysis results only.  
-  Proposed fix: Rà soát các sản phẩm kỹ thuật
-- **F19** (major, segment 302): “đợt rà soát kỹ thuật các kết quả phân tích” repeats the narrower label for the artefact review in the materials link.  
-  Proposed fix: <b>Các đợt rà soát:</b> <a href="/research/does-anyone-price-in-bitcoin/materials/#reviews">đợt rà soát các sản phẩm kỹ thuật, đội đỏ AI (25 phát hiện) và cả hai đợt rà soát AI bên ngoài</a>, không chỉnh sửa, kèm phản hồi của chúng tôi cho mọi phát hiện.
+- **F1** (major, segment 2): “Dữ liệu từ mọi khối ... kiểm định các dự đoán” makes the data the actor and obscures what the study did with the predictions fixed before the data was opened.  
+  Proposed fix: Các khoản bitcoin nhỏ hiện có giá trị tròn khi tính bằng đô la hay bằng bitcoin? Nghiên cứu dùng dữ liệu từ mọi khối kể từ năm 2010 để kiểm định các dự đoán đã được đóng băng trước khi mở dữ liệu.
+- **F2** (major, segment 5): “Đơn vị mà người ta dùng để đếm” reads as a unit for counting individual objects, not a monetary unit in which people express amounts.  
+  Proposed fix: Số tiền tròn là một manh mối, không phải bằng chứng, để tìm hiểu một câu hỏi lâu đời trong kinh tế học: làm thế nào một loại tiền mới trở thành đơn vị mà người ta dùng để biểu thị giá trị?
+- **F3** (major, segment 8): “Các đơn vị chính dùng để nhận diện số tiền tròn theo bitcoin” reads like an internal classification label. In a standalone finding, it obscures that the comparison is between the shares of recorded amounts that are round under the dollar and bitcoin criteria.  
+  Proposed fix: <b>Trong các khoản tiền nhỏ ghi trên mạng Bitcoin, tỷ lệ có giá trị tròn theo đô la hiện cao hơn tỷ lệ có giá trị tròn theo các mốc tròn chính của bitcoin, chủ yếu vì các khoản tròn theo bitcoin đã hiếm hơn nhiều.</b>
+- **F4** (critical, segment 11): “Tỷ lệ tròn đến 1.000 sats” can mean amounts rounded to the nearest 1,000 sats rather than amounts that were already exact multiples. “Số tiền bitcoin tròn đã mờ dần” also obscures that it was their frequency that fell.  
+  Proposed fix: <b>Các khoản tròn theo bitcoin đã ít gặp hơn:</b> trong số các khoản tiền nhỏ ghi trên mạng Bitcoin, tỷ lệ có giá trị là bội số chính xác của 1.000 sats (một sat là một phần trăm triệu của một bitcoin) trung bình là 21,5% trong giai đoạn 2015–19 và 6,7% trong giai đoạn 2022–26.
+- **F5** (critical, segment 12): “Tròn đến 10.000 sats” can imply rounding to a grid, and “tính xuống đến 1.000 sats” can imply lowering a minimum amount. Both figures refer to exact multiples.  
+  Proposed fix: <b>Các khoản tiền nhỏ trong năm 2025:</b> 3,9% tròn theo đô la và 2,0% có giá trị là bội số chính xác của 10.000 sats. Nếu tính cả các bội số của 1.000 sats, 5,6% tròn theo bitcoin, cao hơn tỷ lệ 3,9% tròn theo đô la. Vì vậy, câu trả lời phụ thuộc vào tiêu chí dùng để xác định một khoản tiền có tròn theo bitcoin hay không.
+- **F6** (critical, segment 14): “Việc làm tròn” implies an act of rounding. The English refers to the roundness observed in recorded amounts and explicitly does not infer an action or intention.  
+  Proposed fix: Việc các số tiền có giá trị tròn hay không cho thấy chúng được ghi như thế nào, chứ không cho thấy người ta có ý định gì.
+- **F7** (major, segment 19): “Đơn vị mà người ta dùng để đếm” obscures the economic question: how a new money becomes the unit in which people express amounts.  
+  Proposed fix: Nhìn từ bên ngoài Bitcoin, câu hỏi là làm thế nào một loại tiền mới trở thành đơn vị mà người ta dùng để biểu thị giá trị.
+- **F8** (major, segment 20): “Thước đo làm tròn” sounds like a procedure for altering amounts, while “không ai đếm bằng bitcoin” sounds like counting objects. The passage distinguishes measured roundness from the monetary unit people use.  
+  Proposed fix: Nếu bạn nghe nói giá cả hiện được định bằng bitcoin, tỷ lệ số tiền có giá trị tròn mà nghiên cứu đo được không ủng hộ nhiều cho nhận định đó. Nhưng nói rằng không ai dùng bitcoin làm đơn vị tính các khoản tiền cũng là đi quá xa: khi tính cả các bội số của 1.000 sats, số khoản tròn theo bitcoin vẫn nhiều hơn số khoản tròn theo đô la.
+- **F9** (major, segment 22): The standalone caption uses “đầu ra” without making clear that it is a recorded amount created by a transaction. Outside the article, a general reader may not know what is being counted.  
+  Proposed fix: Tỷ lệ có giá trị tròn trong số các đầu ra (các khoản do giao dịch Bitcoin tạo ra) dưới 100 đô la của các giao dịch đơn giản, theo từng năm từ 2014–2026 (năm 2026 tính đến ngày 9 tháng 12).
+- **F10** (major, segment 23): The standalone alt text opens with “Biểu đồ đường, thang logarit” and then refers to “đầu ra” without identifying these as small amounts recorded in Bitcoin transactions. A reader encountering the alt text alone may not know what the percentages describe.  
+  Proposed fix: Biểu đồ đường theo thang logarit về các khoản nhỏ ghi trong các giao dịch Bitcoin đơn giản. Tỷ lệ có giá trị là bội số chính xác của 1.000 sats giảm từ 37% năm 2014 xuống 2,5% năm 2026. Tỷ lệ có giá trị là bội số chính xác của 10.000 sats giảm từ 31% xuống 0,9%. Tỷ lệ tròn theo đô la dao động từ 1,7% đến 5,1%, không có xu hướng rõ rệt. Tỷ lệ này vượt tỷ lệ ở mức 10.000 sats trong 2021–22, thấp hơn trong 2023–24 và lại cao hơn trong 2025 và 2026.
+- **F11** (critical, segment 29): “Đô la tăng 2,3 điểm phần trăm, bitcoin giảm 0,7” can read as movements in the currencies themselves. Both changes are in shares of amounts that meet the respective roundness criteria, and 0.7 and the earlier 1 are also in percentage points.  
+  Proposed fix: Từ giai đoạn 2015–19 đến giai đoạn 2022–26, tỷ lệ có giá trị là bội số của 10.000 sats giảm khoảng 13 điểm phần trăm, còn tỷ lệ tròn theo đô la tăng chưa đến 1 điểm phần trăm. Bước chuyển cuối cùng, từ 2024 sang 2025, đến từ cả hai phía: tỷ lệ tròn theo đô la tăng 2,3 điểm phần trăm, còn tỷ lệ tròn theo bitcoin ở mức 10.000 sats giảm 0,7 điểm phần trăm.
+- **F12** (major, segment 31): “Tỷ lệ các đầu ra trong giao dịch đơn giản” leaves the thing being measured and the network unnamed for a Vietnamese reader encountering the caption alone.  
+  Proposed fix: Tỷ lệ có giá trị tròn theo từng loại tiền trong số các đầu ra (các khoản do giao dịch Bitcoin tạo ra) của các giao dịch đơn giản năm 2025, phân nhóm theo giá trị quy đổi ở giá đóng cửa từng ngày.
+- **F13** (critical, segment 32): “Cột cam đặc là tròn đến 10.000 sats” can be read as rounding the values rather than selecting existing exact multiples. “Mô hình này” then makes an observed pattern sound like a model.  
+  Proposed fix: <b>Cách đọc biểu đồ:</b> mỗi nhóm gồm các đầu ra trong một khoảng giá trị. Cột xanh dương biểu thị tỷ lệ tròn theo đô la. Cột cam đậm biểu thị tỷ lệ có giá trị là bội số chính xác của 10.000 sats; cột cam nhạt tính cả các bội số của 1.000 sats. Chỉ trong nhóm dưới 100 đô la thì tỷ lệ tròn theo đô la mới cao hơn tỷ lệ ở mức 10.000 sats. Sự khác biệt này có thể một phần do cách thiết kế phép thử đối với bitcoin: các khoản lớn dễ đạt tiêu chí hơn.
+- **F14** (major, segment 36): “Hai thước đo có thể đang trôi lệch vì những lý do cơ học” is a literal rendering that does not make the alternative explanation clear: the measures may change because of how they are constructed, not because behavior changed.  
+  Proposed fix: Hai thước đo có thể đang thay đổi do cách đo, chứ không phải do thay đổi trong hành vi.
+- **F15** (critical, segment 37): “Từ 2025 trở đi” reads as an unbounded continuation rather than a result for the observed calm days. “Mua 50 đô la bitcoin” also fails to say clearly that 50 dollars is the value of the bitcoin purchased.  
+  Proposed fix: Theo quy tắc đã đặt trước, khi chỉ xét những ngày ít biến động, tỷ lệ tròn theo đô la vẫn dẫn trước từ năm 2025 đến hết giai đoạn quan sát. Tác động của bước cố định vẫn chưa được kiểm định. Vẫn chưa rõ bước cố định giải thích được bao nhiêu phần của mức giảm và của sự khác biệt theo quy mô số tiền, cũng như liệu một khoản tròn 50 đô la là một mức giá hay là giao dịch mua bitcoin trị giá 50 đô la.
+- **F16** (critical, segment 43): “Và điều đó sẽ làm giảm mức làm tròn bitcoin trên chuỗi” reads as a future consequence of a move that may already have happened. It also suggests an act of rounding rather than a lower measured share.  
+  Proposed fix: Những người dùng sats làm đơn vị tính có thể đã chuyển các khoản thanh toán nhỏ sang các kênh đó khi phí tăng. Nếu vậy, tỷ lệ các khoản có giá trị tròn theo bitcoin trên chuỗi sẽ thấp hơn.
+- **F17** (critical, segment 44): “Mua 50 đô la bitcoin” does not clearly identify the dollar value of the bitcoin bought, and “chứ không phải một mức giá” can read as ruling out a price. The English offers alternative explanations, not a determination.  
+  Proposed fix: Một khoản tròn 50 đô la có thể xuất phát từ việc ai đó mua một lượng bitcoin trị giá 50 đô la hoặc nhập số tiền bằng đô la vào ví, chứ không nhất thiết là một mức giá 50 đô la.
+- **F18** (major, segment 51): “Đơn vị tính toán” can read as a unit for doing calculations. The question is whether bitcoin serves as a unit in which values are expressed.  
+  Proposed fix: Bitcoin có được dùng làm đơn vị đo giá trị không?
+- **F19** (critical, segment 62): “Mọi thay đổi sẽ được công bố” uses a bare future where the English gives a conditional policy. It should not suggest that a revision is expected.  
+  Proposed fix: Nếu có thay đổi, chúng tôi sẽ công bố thay đổi đó trong một phiên bản mới có ghi ngày và giữ lại bản gốc.
+- **F20** (major, segment 74): “Bài viết ở trên tự nó đã đầy đủ” says the article is complete. The English says it can be understood without reading the specialist section, not that it contains all the detail.  
+  Proposed fix: Dành cho chuyên gia; có thể đọc và hiểu bài viết ở trên mà không cần đọc phần này.
+- **F21** (major, segment 78): At its first occurrence, “coinbase” is unexplained. A reader can mistake it for the exchange name and misunderstand which outputs are excluded.  
+  Proposed fix: Dùng mọi khối từ 0 đến 979.414, chúng tôi phân loại các đầu ra từ 1.000 sats trở lên vào những ngày có giá (loại trừ các đầu ra OP_RETURN và các đầu ra của giao dịch coinbase, tức giao dịch nhận phần thưởng khối) là tròn theo đô la hoặc tròn theo bitcoin.
+- **F22** (critical, segment 81): “Các đầu ra gần một con số đô la tròn trừ đi tỷ lệ...” subtracts a share from outputs. The English subtracts one share from another.  
+  Proposed fix: “Tròn theo đô la” luôn là tỷ lệ ròng: tỷ lệ đầu ra có số tiền gần một mốc tròn theo đô la trừ đi tỷ lệ dự kiến rơi vào vùng đó do ngẫu nhiên.
+- **F23** (major, segment 82): “Hai kiểm tra sửa đổi” can mean two checks that were themselves revised, rather than two checks specified by the amendment. “Chỉ phép so sánh ngày ít biến động có khoảng” leaves the kind of interval unstated in Vietnamese.  
+  Proposed fix: Dùng “hai phép kiểm tra theo bản sửa đổi (A1, A2)”. Đổi câu cuối thành: “Các tỷ lệ hằng năm được tính từ số đếm trên toàn bộ đầu ra đủ điều kiện, nên không có khoảng bất định do lấy mẫu; chỉ phép so sánh trên những ngày ít biến động có khoảng ước lượng.”
+- **F24** (critical, segment 97): “Cả trên mọi ngày” can mean that dollars led on each individual day, rather than in the comparison pooling all days. “2023–24 ngang nhau” suggests equal shares; the study defines “tied” as no statistically clear leader, not equality.  
+  Proposed fix: Giai đoạn đô la liên tục dẫn trước bắt đầu vào năm 2025, cả khi tính gộp mọi ngày lẫn khi chỉ tính những ngày ít biến động. Khi chỉ tính những ngày ít biến động, đô la cũng dẫn trước trong 2020–22, còn trong 2023–24 thì không xác định được bên nào dẫn trước.
+- **F25** (major, segment 100): The status “Chưa giải quyết” can suggest that the authors have not dealt with the question. The unresolved result is that the data do not establish which explanation applies; the glossary label is “chưa xác định”.  
+  Proposed fix: <b>Chưa xác định</b>
+- **F26** (major, segment 120): “Đầu ra tạo ra phần thưởng khối” says that the outputs create the block reward. Coinbase outputs are outputs of the transaction that receives the block reward.  
+  Proposed fix: các đầu ra của giao dịch coinbase (giao dịch nhận phần thưởng khối)
+- **F27** (major, segment 127): “Các lần rút ‘mua X đô la’” sounds like withdrawals that buy dollars. The point is that buying an entered dollar amount of bitcoin can create a round-dollar output without that amount being a price.  
+  Proposed fix: Ví cho phép nhập số tiền bằng tiền pháp định và các khoản rút từ lệnh “mua lượng bitcoin trị giá X đô la” có thể tạo ra đầu ra tròn theo đô la mà số tiền đó không phải là một mức giá.
+- **F28** (major, segment 129): “Một mô hình đã đo được” sounds like a statistical model. The English contrasts a pattern observed in the measurements with a conclusion about what unit people actually use.  
+  Proposed fix: Vì vậy, chúng tôi đặt kết quả ở mức 1.000 sats bên cạnh con số chính và mô tả việc đô la dẫn trước là một kết quả quan sát được qua phép đo, chứ không phải một kết luận đã được xác lập về đơn vị tiền tệ mà người ta dùng để tính các khoản tiền.
+- **F29** (critical, segment 171): “Các ngày trong khoảng 3%” can mean days with a range near 3%. The 4.965% figure is for days whose price range is no more than about 3%, the amendment's cutoff.  
+  Proposed fix: 5,5% là tỷ lệ cho những ngày có biên độ giá dưới 2% (5,470%), còn 4,965% là tỷ lệ cho những ngày có biên độ giá không quá khoảng 3%, theo ngưỡng mà bản sửa đổi đã ấn định.
+- **F30** (major, segment 222): “Năm trong những ngày ít biến động dùng trạng thái bootstrap” does not say what the bootstrap determines. It is the classification of which side leads that is used to date the crossover, not a status of the bootstrap procedure itself.  
+  Proposed fix: Khi tính gộp mọi ngày, năm đô la vượt lên được xác định bằng các ước lượng điểm; khi chỉ tính những ngày ít biến động, năm đó được xác định theo kết quả phân loại bên dẫn trước dựa trên khoảng ước lượng bootstrap.
+- **F31** (critical, segment 245): “Tỷ lệ tròn đến 1.000 sats” can mean a share of amounts rounded to the nearest 1,000 sats. The reported shares count amounts that were already exact multiples. “Đã mờ dần” obscures that those amounts became less frequent.  
+  Proposed fix: <b>Các khoản tròn theo bitcoin đã ít gặp hơn:</b> trong số các khoản tiền nhỏ ghi trên mạng Bitcoin, tỷ lệ có giá trị là bội số chính xác của 1.000 sats (một sat là một phần trăm triệu của một bitcoin) trung bình là 21,5% trong giai đoạn 2015–19 và 6,7% trong giai đoạn 2022–26.
+- **F32** (major, segment 254): “Đầu ra nhỏ ... tròn theo từng loại tiền” leaves the measured object unclear in a standalone caption. In Vietnamese, the bare term “đầu ra” does not tell a newcomer that these are recorded Bitcoin amounts.  
+  Proposed fix: Tỷ lệ có giá trị tròn theo từng loại tiền trong số các đầu ra (các khoản do giao dịch Bitcoin tạo ra) dưới 100 đô la của các giao dịch đơn giản năm 2025, phân theo mức chênh lệch giữa giá cao nhất và thấp nhất trong ngày.
+- **F33** (major, segment 270): “Kiểu hình theo quy mô số tiền” introduces a term normally associated with biology. The open question concerns the observed differences between groups of amounts of different sizes.  
+  Proposed fix: Vẫn chưa rõ bước cố định giải thích được bao nhiêu phần của mức giảm và của sự khác biệt theo quy mô số tiền, cũng như liệu một khoản tròn 50 đô la là một mức giá hay là giao dịch mua bitcoin trị giá 50 đô la.
+- **F34** (major, segment 272): “Số tiền ... dẫn trước số tiền ... trong các số tiền nhỏ” does not make clear whether the standalone chart title compares the value of the amounts or how often they occur.  
+  Proposed fix: Từ năm 2025, trong các khoản bitcoin nhỏ, số khoản tròn theo đô la nhiều hơn số khoản tròn theo bitcoin
+- **F35** (major, segment 273): The standalone caption uses “đầu ra nhỏ” without identifying the recorded Bitcoin amounts that form the denominator.  
+  Proposed fix: Trong số các đầu ra (các khoản do giao dịch Bitcoin tạo ra) dưới 100 đô la của các giao dịch đơn giản, tỷ lệ có giá trị tròn theo đô la sau khi trừ phần dự kiến do ngẫu nhiên, trừ đi tỷ lệ có giá trị là bội số chính xác của 10.000 sats; chênh lệch tính bằng điểm phần trăm, 2018–2026.
+- **F36** (critical, segment 276): “Nhiều đầu ra nhỏ hơn” can mean outputs that are smaller, rather than a larger number of small outputs. The chart reference also leaves the title in English instead of giving the Vietnamese reader the displayed title in the article.  
+  Proposed fix: Cột về bên phải cho biết số đầu ra nhỏ tròn theo đô la nhiều hơn; cột về bên trái cho biết số đầu ra nhỏ có giá trị là bội số chính xác của 10.000 sats nhiều hơn. Trong câu cuối, dùng tên biểu đồ ở phần bài viết: “Trong các số tiền nhỏ, số tiền bitcoin tròn đã trở nên hiếm hơn nhiều”.
+- **F37** (major, segment 280): “Các số tiền bitcoin tròn đã mờ dần trong các đầu ra nhỏ” reads as amounts fading rather than becoming less frequent. The standalone title also uses unexplained “đầu ra nhỏ”.  
+  Proposed fix: <b>Trong các khoản bitcoin nhỏ ghi trên mạng, các khoản tròn theo bitcoin đã ít gặp hơn</b>
+- **F38** (major, segment 281): “Những đồng coin nhỏ” can suggest small units of a currency rather than separate pieces of bitcoin. “Các đầu ra là bội số” also assigns the numerical property to the outputs rather than to their amounts.  
+  Proposed fix: Dùng “đường cam liền nét đếm các đầu ra có số tiền là bội số chính xác của 10.000 sats (0,0001 BTC)” và “các đầu ra <dfn>inscription</dfn> (các coin có giá trị nhỏ mang dữ liệu, chẳng hạn hình ảnh, được ghi vào Bitcoin)”.
+- **F39** (major, segment 283): “Một phần của mô hình này” suggests a model rather than the observed difference between amount groups. The qualification concerns how the test itself may contribute to that difference.  
+  Proposed fix: Sự khác biệt giữa các nhóm có thể một phần do cách thiết kế phép thử đối với bitcoin: các khoản lớn dễ đạt tiêu chí hơn (xem “Có thể so sánh hai thước đo này không?”).
+- **F40** (critical, segment 286): “Để chứng minh điều đó” raises “showing that” to proving it. The English uses “prove” in the preceding limitation, but not in the statement of what outside evidence would be needed.  
+  Proposed fix: Muốn cho thấy điều đó, cần bằng chứng từ ngoài chuỗi, chẳng hạn bảng giá của người bán và cài đặt mặc định của ví.
+- **F41** (major, segment 288): “Thước đo làm tròn”, “không ai đếm bằng bitcoin” and “thước đo ... mịn hơn” obscure the distinction between observing recorded round amounts and claiming that people use bitcoin as their unit of account.  
+  Proposed fix: Nếu bạn nghe nói giá cả hiện được định bằng bitcoin, tỷ lệ số tiền có giá trị tròn mà nghiên cứu đo được không ủng hộ nhiều cho nhận định đó. Các khoản nhỏ trên chuỗi hiếm khi tròn theo bitcoin và còn ít gặp hơn so với mười năm trước. Nhưng nói rằng không ai dùng bitcoin làm đơn vị tính các khoản tiền cũng là đi quá xa: khi tính cả các bội số của 1.000 sats, số khoản tròn theo bitcoin vẫn nhiều hơn số khoản tròn theo đô la.
+- **F42** (major, segment 289): “Đơn vị mà người ta dùng để đếm” can read as a unit for counting objects. “Sổ cái riêng của Bitcoin” can imply a private ledger, whereas “Bitcoin's own ledger” identifies which ledger the study used.  
+  Proposed fix: Dùng “làm thế nào một loại tiền mới trở thành đơn vị mà người ta dùng để biểu thị giá trị” và “Nghiên cứu này theo dõi một dấu vết của quá trình đó trên sổ cái của chính mạng Bitcoin.”
+- **F43** (major, segment 42): “Các đồng coin” can be read as currency units. The limitation is about counting separate pieces of bitcoin created as transaction outputs, not coins as denominations and not payments.  
+  Proposed fix: <b>Đếm đầu ra, không đếm khoản thanh toán.</b> Chúng tôi đếm các coin do giao dịch tạo ra, kể cả đầu ra tiền thừa trả lại cho người gửi. Dữ liệu này không cho phép nhận diện riêng các đầu ra tiền thừa.
+- **F44** (major, segment 291): “Các đồng coin” can be read as currency units, and “rơi vào số đếm bitcoin” obscures the point that change outputs can meet either criterion or fall in the chance bands.  
+  Proposed fix: <b>Đếm đầu ra, không đếm khoản thanh toán.</b> Chúng tôi đếm các coin do giao dịch tạo ra, kể cả các đầu ra tiền thừa. Tiền thừa có thể đạt tiêu chí tròn theo bitcoin, có giá trị gần một mốc tròn theo đô la hoặc nằm trong dải dùng để ước tính phần ngẫu nhiên. Vì vậy, nó có thể làm thay đổi một trong hai tỷ lệ. Dữ liệu này không cho phép nhận diện riêng các đầu ra tiền thừa.
+- **F45** (major, segment 292): “Tất toán cho chúng” can mean closing out the accounts. The visibility exception is for transactions that fund or settle the payments, not specifically transactions that close an account.  
+  Proposed fix: Các khoản thanh toán qua Lightning hoặc trong các tài khoản lưu ký không hiện ra từng khoản trên chuỗi; chỉ những giao dịch cấp tiền hoặc quyết toán các khoản thanh toán đó mới hiện ra.
+- **F46** (critical, segment 293): “Chứ không phải một mức giá 50 đô la” can rule a price out rather than present two alternatives to that interpretation. “Chọn đồng coin” can also suggest choosing a currency rather than selecting individual pieces of bitcoin.  
+  Proposed fix: Dùng “Một khoản tròn 50 đô la có thể xuất phát từ việc ai đó mua một lượng bitcoin trị giá 50 đô la hoặc nhập số tiền bằng đô la vào ví, chứ không nhất thiết là một mức giá 50 đô la.” Đổi “chọn đồng coin” thành “lựa chọn coin”.
+- **F47** (critical, segment 299): “Không ủng hộ nhận định” says the prior result supplied no support, whereas “pointed against” says it counted against the interpretation. “Đơn vị tính toán” also obscures the economic meaning of “unit of account”.  
+  Proposed fix: một xu hướng là dấu hiệu bất lợi cho nhận định rằng bitcoin đang trở thành đơn vị đo giá trị
+- **F48** (major, segment 304): “Vị thế đơn vị tính toán” obscures that the cited conclusion concerns bitcoin's status as a unit for expressing value, not numerical calculation.  
+  Proposed fix: và kết luận rằng việc bitcoin trở thành đơn vị đo giá trị “vẫn phần nào là chuyện viển vông”
+- **F49** (major, segment 306): “Không đạt tiêu chuẩn của một đơn vị tính toán” suggests a formal calculation standard. Yermack argued from price observations that bitcoin fails in the economic role of a unit of account.  
+  Proposed fix: lập luận dựa trên dữ liệu giá rằng bitcoin không làm được vai trò của một đơn vị đo giá trị
 
 ## Could not verify
 
-- The supplied segments do not identify which charts are page-only and which are reused independently.
+- The official Vietnamese title of the linked study in segment 65 was not supplied, so its bracketed translation could not be checked against the title on that page.
+- The chart images and rendered standalone cards were not supplied. The review checks the provided chart text, captions and alt text, but not text embedded in images or how the fields are displayed when reused.
