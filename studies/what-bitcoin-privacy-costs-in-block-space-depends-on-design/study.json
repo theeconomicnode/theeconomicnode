@@ -2,25 +2,25 @@
  "id": "48",
  "slug": "what-bitcoin-privacy-costs-in-block-space-depends-on-design",
  "kind": "study",
- "title": "What bitcoin privacy costs in block space depends on design",
+ "title": "How much room do Bitcoin's privacy-style transactions take?",
  "version": "1.0",
  "date": "2027-01-07",
- "reader_question": "How much block space do bitcoin privacy transactions use, and does it depend on how they are built?",
+ "reader_question": "How much room do Bitcoin's privacy-style transactions take, and does it depend on the design?",
  "question": "Do three privacy-associated equal-output transaction designs (Whirlpool-like, JoinMarket-like, Wasabi-2-like) differ in block space per most-common-value output relative to a same-year ordinary-payment benchmark, and did the JoinMarket-like share of transactions double from 2022 to 2024?",
- "short_answer": "Pooled over each design's tested years, block space per payout at the most common amount was 0.55, 1.34 and 7.07 ordinary payments, fully separated (H1 supported); the JoinMarket-like 2024 share was 1.68 times its 2022 share (1.29 to 2.33), inconclusive against a preset doubling; Taproot-dominant share 47%, inconclusive.",
- "finding_sentence": "Bitcoin transactions with privacy-associated equal-payout designs used different amounts of block space per payout at their most common amount: 0.55, 1.34 or 7.07 times an ordinary payment, depending on design.",
- "does_not_show": "It measures shapes on the chain, not people, wallets or services, and it cannot see why anyone built these transactions.",
- "why_it_matters": "Block space is a shared, scarce resource. Privacy-associated transactions use it in very different amounts depending on how they are built. The least compact design uses more than ten times as much per mixed coin as the most compact one. At a common fee rate, that difference in room becomes a proportional difference in network fees for the same number of equal payouts. It also matters for reading the chain. A jump in privacy-like transactions, as in 2024, can be inscriptions or other look-alikes. It does not by itself show more privacy use.",
- "for_you": "If you follow privacy tools, this shows that their transaction shapes differ several-fold in the block space they use per equal payout. It does not rank tools, measure privacy, or tell you what you would pay.",
+ "short_answer": "From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room. For each coin created at a transaction's most common amount, they took 0.55, 1.34 and 7.07 times the room of a simple transaction (one or two coins in, one or two out). The designs were sorted by shape, not by who built them or why, and a 2024 rise in one design's share of transactions, to 1.68 times its 2022 share, neither showed nor ruled out a doubling.",
+ "finding_sentence": "From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room for each equal coin created: from about half a simple transaction to about seven.",
+ "does_not_show": "We sorted transactions by their shape, not by who built them or why, so some may be look-alikes that were never built for privacy.",
+ "why_it_matters": "Room in Bitcoin's record is limited and shared, and at the same price for room, a design that takes more room costs more in fees.",
+ "for_you": "If you have heard that privacy on Bitcoin costs extra, here is the part we could check: room. We did not measure what anyone paid, or how much privacy anyone got.",
  "discovery": {
-  "number": "13x",
-  "sentence": "The least compact design used about 13 times as much block space per payout at the most common amount as the most compact one."
+  "number": "about 7 times",
+  "sentence": "From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half."
  },
  "surprise": {
-  "text": "The most compact design was not the newest. The five-in, five-out Whirlpool-like rounds used about half the room of an ordinary payment for each mixed coin, while the large Wasabi-2-like rounds, built later, used about seven. Large rounds can do other useful work too, such as combining many small coins, and that work also takes room.",
-  "chart": "cost.svg"
+  "text": "The leanest design was not the newest. The five-in, five-out Whirlpool-like design took about half the room of a simple transaction for each equal coin. The very large Wasabi-2-like design, built later, took about seven.",
+  "chart": "room.svg"
  },
- "counterargument": "Some of these transactions may not be privacy rounds at all. Exchanges and services sometimes pay out batches of equal amounts. Inscription data and small token payouts can make look-alike transactions. If many such transactions sit in a group, its figure describes them, not privacy rounds. Our rules leave out round amounts from the JoinMarket-like group and inscription-like transactions from the benchmark. When we changed the sorting rules, the cost order stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the order could not be tested under them. Labelled rounds from each program would settle it, and this study does not use them.",
+ "counterargument": "Some of these transactions may not be privacy transactions at all. Exchanges and services sometimes pay out batches of equal amounts. Transactions that store data, such as images, can take the same shapes. If many look-alikes sit in a group, its figure describes them, not privacy software. Our rules leave round amounts out of the JoinMarket-like group, and data-storing transactions out of the simple ones. When we changed the sorting rules, the order of the three designs stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the order could not be tested under them. Transactions labelled by the software that built them would settle it, and we did not use any. So the open question is how many of these transactions are what they look like.",
  "finding_type": "confirmed",
  "outcome": "H1 supported; H3 inconclusive; H4 inconclusive",
  "unit": "transaction shapes classified by frozen rules; block space per output at the transaction's most common value, relative to the same-year mean of 1-2 input, 1-2 output non-inscription transactions",
@@ -253,22 +253,37 @@
  ],
  "charts": [
   {
+   "file": "room.svg",
+   "figure": "chart-room",
+   "caption": "From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half.",
+   "alt": "Bitcoin privacy-style transaction designs: three bars of room for each equal coin, in simple transactions, 2019 to 2026: Whirlpool-like 0.55 times; JoinMarket-like 1.34 times; Wasabi-2-like 7.07 times."
+  },
+  {
+   "file": "room_by_year.svg",
+   "figure": "chart-room-year",
+   "caption": "From 2019 to 2026, three privacy-style Bitcoin transaction designs kept the same order of room for each equal coin in every year tested.",
+   "alt": "Bitcoin privacy-style transaction designs: line chart of room for each equal coin, in simple transactions, by design and year in the tested years; the Whirlpool-like line stays lowest (0.43 to 0.71), the JoinMarket-like line in the middle, the Wasabi-2-like line highest, and they never cross."
+  },
+  {
    "file": "cost.svg",
    "figure": "chart-cost",
    "caption": "Per payout at their most common amount, the three privacy-associated designs used about 0.55, 1.34 and 7.07 times the block space of an ordinary payment.",
-   "alt": "Bitcoin privacy designs: dot chart, log scale, block space per mixed coin in ordinary payments: Whirlpool-like 0.55 (0.54 to 0.56); JoinMarket-like 1.34 (1.29 to 1.38); Wasabi-2-like 7.07 (6.86 to 7.28); line at 1."
+   "alt": "Bitcoin privacy designs: dot chart, log scale, block space per mixed coin in ordinary payments: Whirlpool-like 0.55 (0.54 to 0.56); JoinMarket-like 1.34 (1.29 to 1.38); Wasabi-2-like 7.07 (6.86 to 7.28); line at 1.",
+   "page_only": true
   },
   {
    "file": "by_year.svg",
    "figure": "chart-year",
    "caption": "The three designs kept the same order in every year they were tested.",
-   "alt": "Bitcoin privacy designs: line chart, log scale, block space per mixed coin by design and year in the tested years; the Whirlpool-like line stays lowest, the Wasabi-2-like line highest, and they never cross."
+   "alt": "Bitcoin privacy designs: line chart, log scale, block space per mixed coin by design and year in the tested years; the Whirlpool-like line stays lowest, the Wasabi-2-like line highest, and they never cross.",
+   "page_only": true
   },
   {
    "file": "t1j_counts.svg",
    "figure": "chart-counts",
    "caption": "JoinMarket-like transactions jumped in 2024 and fell back in 2025; the raw counts include inscription-like transactions that the test excludes.",
-   "alt": "Bitcoin privacy designs: columns of yearly JoinMarket-like transactions with equal payouts above 10,000 sats, 2015 to 2026, in thousands: 2015 51k; 2016 58k; 2017 16k; 2018 10k; 2019 17k; 2020 15k; 2021 13k; 2022 16k; 2023 21k; 2024 116k; 2025 35k; 2026 17k."
+   "alt": "Bitcoin privacy designs: columns of yearly JoinMarket-like transactions with equal payouts above 10,000 sats, 2015 to 2026, in thousands: 2015 51k; 2016 58k; 2017 16k; 2018 10k; 2019 17k; 2020 15k; 2021 13k; 2022 16k; 2023 21k; 2024 116k; 2025 35k; 2026 17k.",
+   "page_only": true
   },
   {
    "file": "share_2024.svg",
@@ -279,10 +294,10 @@
   }
  ],
  "key_chart": {
-  "file": "cost.svg",
-  "figure": "chart-cost",
-  "caption": "Per payout at their most common amount, the three privacy-associated designs used about 0.55, 1.34 and 7.07 times the block space of an ordinary payment.",
-  "alt": "Bitcoin privacy designs: dot chart, log scale, block space per mixed coin in ordinary payments: Whirlpool-like 0.55 (0.54 to 0.56); JoinMarket-like 1.34 (1.29 to 1.38); Wasabi-2-like 7.07 (6.86 to 7.28); line at 1."
+  "file": "room.svg",
+  "figure": "chart-room",
+  "caption": "From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half.",
+  "alt": "Bitcoin privacy-style transaction designs: three bars of room for each equal coin, in simple transactions, 2019 to 2026: Whirlpool-like 0.55 times; JoinMarket-like 1.34 times; Wasabi-2-like 7.07 times."
  },
  "measures": [
   "privacy-design-block-space"
@@ -317,8 +332,8 @@
    "affects": "Nothing earlier: first version."
   }
  ],
- "search_title": "How much block space do bitcoin privacy transactions use?",
- "search_description": "Per coin mixed, bitcoin transactions with privacy-associated designs used 0.55, 1.34 or 7.07 ordinary payments of block space, depending on design.",
+ "search_title": "Bitcoin privacy-style transactions: how much block space?",
+ "search_description": "In 2019–2026, three privacy-style Bitcoin transaction designs took from about half to about 7 simple transactions of room per equal coin: shapes, not tools.",
  "themes": {
   "question": "The economics of Bitcoin transactions",
   "mechanism": [
@@ -363,5 +378,9 @@
    ],
    "url": "https://arxiv.org/abs/2607.00772"
   }
- ]
+ ],
+ "quote_line": {
+  "finding": "From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room for each equal coin created: from about half a simple transaction to about seven.",
+  "limit": "We sorted transactions by their shape, not by who built them or why, so some may be look-alikes that were never built for privacy."
+ }
 }

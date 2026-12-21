@@ -8,7 +8,8 @@
 2. Writes cost.csv (allocation A by design, pooled, with 95% intervals), by_year.csv (allocations A, B, C, fees and fee-rate
    premium by design and year), t1j_counts.csv (the three JoinMarket-like series by year), tests.csv (H1, H3, H4 and the
    classification-sensitivity classes).
-3. Draws cost.svg (key chart: block space per mixed output, pooled, by design), by_year.svg (the same by year),
+3. Draws room.svg (key chart: three bars, block space per mixed output, pooled, by design), room_by_year.svg (the same
+   by year, three lines on a plain scale), cost.svg (the pooled values with their 95% intervals on a log scale), by_year.svg (the same by year, log scale),
    t1j_counts.svg (JoinMarket-like transactions above 10,000 sats per year) and share_2024.svg (the H3 ratio with its
    interval against the pre-set lines, and the labelled sensitivities). The page versions are drawn by the page
    generator from the same functions.
@@ -19,8 +20,8 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
 
-THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', c2='#5b8c3a', grid='#d0d7de'),
-          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', c2='var(--c2, #5b8c3a)', grid='currentColor')}
+THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', c2='#2a9d6f', grid='#d0d7de'),
+          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', c2='var(--c2, #2a9d6f)', grid='currentColor')}
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 SRC = 'Source: The Economic Node.'
 m = lambda s: s.replace('-', '−')
@@ -31,6 +32,11 @@ ACTIVE = {'T1w': range(2019, 2025), 'T1j:floor10k': range(2019, 2027), 'T1b': ra
 COST_T = ('Three designs, very different costs', 'Block space per mixed coin, in ordinary payments, all active years from 2019 to 2026 combined (log scale)')
 YEAR_T = ('The gaps held year after year', 'Block space per mixed coin, in ordinary payments, by design and year (log scale)')
 COUNT_T = ('A one-year bulge in 2024', 'JoinMarket-like transactions with equal payouts above 10,000 sats each, per year (thousands; inscription-like included)')
+ROOM_T = ('Room per equal coin, by design', 'Room for each equal coin, in simple transactions, 2019 to 2026')
+ROOM_YEAR_T = ('Room per equal coin, by design and year', 'Room for each equal coin, in simple transactions, by year')
+# Plain descriptions drawn beside each design's name in the two article charts (text only).
+PLAIN = {'Whirlpool-like': 'five coins in, five equal coins out', 'JoinMarket-like': 'a few equal coins, plus leftovers',
+         'Wasabi-2-like': 'very large, many coins in and out'}
 SHARE_T = ('The 2024 rise: above no change, not shown to double', 'Share of JoinMarket-like transactions in 2024 as a multiple of 2022, with 95% interval')
 
 
@@ -114,6 +120,43 @@ def cost_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy:.1f}" r="{z(7)}" fill="{c}"/>')
         s.append(f'<text x="{x(p):.1f}" y="{cy - z(13):.1f}" text-anchor="middle" {FONT} font-size="{z(13)}" font-weight="600" fill="{th["ink"]}">{p:.2f}</text>')
     return foot(s, H, note or '95% intervals are narrower than the dots. ' + SRC, th, z, bare)
+
+
+def room_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
+    """Three horizontal bars from zero on a plain scale, each with its value at its end: pooled allocation A (H1)."""
+    th = THEMES[theme]; z = lambda v: int(v * scale)
+    T = (0 if bare else z(84)) + z(16); RH = z(70); H = T + len(rows) * RH + z(4) + (0 if bare else z(26))
+    L, R = 16, z(96); bh = z(28); vmax = max(p for _, _, p, _, _ in rows)
+    s = []; head(s, W, H, title, desc, th, bare, ('tr', 'dr')); titles(s, title, sub, th, z, bare)
+    for i, (lab, col, p, lo, hi) in enumerate(rows):
+        ty = T + i * RH + z(6); by = ty + z(11); bw = (W - L - R) * p / vmax
+        s.append(f'<text x="{L}" y="{ty}" {FONT} font-size="{z(15)}" fill="{th["ink"]}"><tspan font-weight="650">{lab}:</tspan> {PLAIN[lab]}</text>')
+        s.append(f'<rect x="{L}" y="{by}" width="{bw:.1f}" height="{bh}" rx="3" fill="{th[col]}"/>')
+        s.append(f'<text x="{L + bw + z(8):.1f}" y="{by + z(20)}" {FONT} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{p:.2f} times</text>')
+    return foot(s, H, note or 'Shapes of transactions, not people or tools. ' + SRC, th, z, bare)
+
+
+def room_year_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
+    """Lines by year (2019 to 2026) on a plain scale from zero, one per design, each named at its end."""
+    th = THEMES[theme]; z = lambda v: int(v * scale)
+    T = (0 if bare else z(84)) + z(16); PH = z(220); H = T + PH + z(34) + (0 if bare else z(26))
+    L, R = z(30), z(118); y0, y1 = 2019, 2026; hi = 8
+    x = lambda yr: L + (W - L - R) * (yr - y0) / (y1 - y0)
+    y = lambda v: T + PH * (hi - v) / hi
+    s = []; head(s, W, H, title, desc, th, bare, ('tm', 'dm')); titles(s, title, sub, th, z, bare)
+    for gv in (0, 2, 4, 6, 8):
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.6 if gv == 0 else 0.22}" stroke-width="1"/>')
+        s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv}</text>')
+    for yr in range(y0, y1 + 1):
+        s.append(f'<text x="{x(yr):.1f}" y="{T + PH + z(18)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{yr if scale == 1.0 else "’" + str(yr)[2:]}{"*" if yr == 2026 else ""}</text>')
+    for lab, (col, pts) in series.items():
+        c = th[col]
+        s.append('<polyline points="' + ' '.join(f'{x(a):.1f},{y(v):.1f}' for a, v in pts) + f'" fill="none" stroke="{c}" stroke-width="{max(2, z(2.4))}"/>')
+        for a, v in pts:
+            s.append(f'<circle cx="{x(a):.1f}" cy="{y(v):.1f}" r="{z(4)}" fill="{c}"/>')
+        a, v = pts[-1]
+        s.append(f'<text x="{x(a) + z(9):.1f}" y="{y(v) + z(4):.1f}" {FONT} font-size="{z(12)}" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+    return foot(s, H, note or 'Shapes of transactions, not people or tools. * To mid-December. ' + SRC, th, z, bare)
 
 
 def year_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -215,6 +258,8 @@ def main(out):
     for row in r['descriptive']['t1j_series_counts_by_year']: c.writerow([row['year'], row['floor10k'], row['token'], row['original']])
     c = w('tests.csv'); c.writerow(['test', 'outcome', 'detail'])
     for row in tests_rows(r): c.writerow(row)
+    open(os.path.join(out, 'room.svg'), 'w', encoding='utf-8').write(room_svg(*ROOM_T, cost_rows(r), desc='Room per equal coin by design, all tested years combined.'))
+    open(os.path.join(out, 'room_by_year.svg'), 'w', encoding='utf-8').write(room_year_svg(*ROOM_YEAR_T, year_rows(r), desc='Room per equal coin by design and year.'))
     open(os.path.join(out, 'cost.svg'), 'w', encoding='utf-8').write(cost_svg(*COST_T, cost_rows(r), desc='Pooled block space per mixed coin by design with 95% intervals.'))
     open(os.path.join(out, 'by_year.svg'), 'w', encoding='utf-8').write(year_svg(*YEAR_T, year_rows(r), desc='Block space per mixed coin by design and year.'))
     open(os.path.join(out, 't1j_counts.svg'), 'w', encoding='utf-8').write(count_svg(*COUNT_T, count_rows(r), desc='JoinMarket-like transactions above 10,000 sats per year.'))
