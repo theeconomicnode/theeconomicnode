@@ -9,20 +9,20 @@ standard = "8a90ac264501"   # writing rules this bank was last read against (ban
 [announcement]
 [[announcement.part]]
 chart = "share.svg"
-text = """With cash, change comes back as cash. Bitcoin transactions hand back change too. Since 2019, change from Bitcoin's old-style addresses (the original kind) went back to that same kind 19 times in 20, even after a cheaper kind arrived. This shows addresses, not who is behind them."""
-x_text = """With cash, change comes back as cash. Bitcoin transactions hand back change too. Since 2019, change from Bitcoin's old-style addresses (the original kind) went back to that same kind 19 times in 20, even after a cheaper kind arrived. This shows addresses, not who is behind them."""
+text = """With cash, change comes back as cash. Bitcoin transactions hand back change too. In 2019–20 and 2023–26, inferred change from Bitcoin's original kind of address went back to that kind 19 times in 20, even after a cheaper kind arrived. This shows addresses, not who is behind them."""
+x_text = """With cash, change comes back as cash. Bitcoin transactions hand back change too. In 2019–20 and 2023–26, inferred change from Bitcoin's original kind of address went back to that kind 19 times in 20, even after a cheaper kind arrived. This shows addresses, not who is behind them."""
 [[announcement.part]]
 chart = "count.svg"
-text = """Bitcoin transactions from old-style addresses (the original kind) became eight times rarer between 2019–20 and 2023–25. Fewer transactions does not mean fewer users.
+text = """Bitcoin transactions from old-style addresses (the original kind) averaged about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.
 
 https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
-x_text = """Bitcoin transactions from old-style addresses (the original kind) became eight times rarer between 2019–20 and 2023–25. Fewer transactions does not mean fewer users."""
+x_text = """Bitcoin transactions from old-style addresses (the original kind) averaged about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users."""
 [[announcement.claims]]
-claim = "Since 2019 change from old-style addresses went back to the same kind 19 times in 20; a cheaper kind had arrived"
+claim = "In 2019-20 and 2023-26 inferred change from old-style addresses went back to the same kind 19 times in 20; a cheaper kind had arrived"
 support = "The finding in one sentence: 'Where change could be told apart, Bitcoin's old-style (original) addresses sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.' Lede: 'In 2017 Bitcoin gained a newer kind of address (where bitcoin is received) that is cheaper to spend from.'"
 [[announcement.claims]]
-claim = "Eight times rarer between 2019-20 and 2023-25; fewer transactions not fewer users"
-support = "In 30 seconds: 'each week in 2023–25 saw about an eighth as many as in 2019–20.' and 'Fewer transactions does not mean fewer users.'"
+claim = "Average weekly count in 2023-25 about an eighth of 2019-20; fewer transactions not fewer users"
+support = "Discovery: 'In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week ... In 2023 to 2025 the average was about 8,800, about an eighth as many.' and 'Fewer transactions does not mean fewer users.'"
 [[announcement.claims]]
 claim = "Shows addresses, not who is behind them"
 support = "What we can't tell: 'The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style.'"
@@ -33,13 +33,13 @@ type = "unexpected"
 priority = "essential"
 status = "initial"
 chart = "weekly.svg"
-text = """In June 2020 a popular Bitcoin program began sending its change to a newer, cheaper kind of address. In transactions from the original kind, we saw no jump. One program is not all software.
+text = """In June 2020 a well-known Bitcoin program began sending its change to a newer, cheaper address kind. From the original kind, we saw no jump in four weeks. One program is not all software.
 
 https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
-x_text = """In June 2020 a popular Bitcoin program began sending its change to a newer, cheaper kind of address. In transactions from the original kind, we saw no jump. One program is not all software."""
+x_text = """In June 2020 a well-known Bitcoin program began sending its change to a newer, cheaper address kind. From the original kind, we saw no jump in four weeks. One program is not all software."""
 [[post.claims]]
 claim = "June 2020 Bitcoin Core began sending its own change to the newer kind; no jump in transactions from old-style addresses; one program among many"
-support = "The surprising part: 'In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, transactions from old-style addresses (the original kind) showed no jump away from the old style.' and 'Bitcoin Core is one program among many, and a slow shift would not show in four weeks.'"
+support = "The surprising part: 'In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, transactions from old-style addresses (the original kind) taken together, showed no detectable jump away from the old style.' and 'Bitcoin Core is one program among many, and a slow shift could be missed by this four-week comparison.'"
 
 [[post]]
 id = "two-trends"
@@ -53,20 +53,20 @@ https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transact
 x_text = """Each week, Bitcoin transactions from the original kind of address fell to an eighth of their 2019–20 number by 2023–25. Those from a newer kind rose fourfold. That does not show any moved over."""
 [[post.claims]]
 claim = "Old-format two-output per week 2023-25 about an eighth of 2019-20; native SegWit two-output about four times; a backdrop, not proof of moving"
-support = "Methods and full results, Far fewer such transactions: 'They fell to about the same fraction (0.13 of their earlier weekly number).' and 'comparable transactions paying from native SegWit addresses (starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.'"
+support = "Methods and full results, Far fewer such transactions: 'They fell to about the same fraction (0.13 of their earlier weekly number).' and 'two-output transactions spending only from native SegWit single-key addresses (P2WPKH, one kind starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.'"
 
 [[post]]
 id = "fee-comparison"
 type = "implication"
 priority = "high"
 status = "initial"
-text = """Bitcoin's original kind of address costs more in fees to spend from. Had transactions from it spent from a newer kind, their fees would have been about two fifths lower. A comparison, not money lost.
+text = """Bitcoin's original kind of address costs more to spend from. At equal fee rates, its transactions' total fees would have been about two fifths lower from a newer kind. A comparison, not money lost.
 
 https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
-x_text = """Bitcoin's original kind of address costs more in fees to spend from. Had transactions from it spent from a newer kind, their fees would have been about two fifths lower. A comparison, not money lost."""
+x_text = """Bitcoin's original kind of address costs more to spend from. At equal fee rates, its transactions' total fees would have been about two fifths lower from a newer kind. A comparison, not money lost."""
 [[post.claims]]
 claim = "Total fees about two fifths lower (40.4 to 43.1 percent each year) under assumed newer-kind inputs at the same fee rate; comparison not money lost"
-support = "What this means for you: 'Had transactions like these spent from the newer kind instead, their fees would have been about two fifths lower in total, under one assumed comparison. That is a comparison, not money anyone lost.' Methods and full results: 'Their fees in total would have been 40.4 to 43.1 percent lower in every year we looked at.'"
+support = "What this means for you: 'Suppose every coin spent by old-style transactions creating two amounts in the study years had sat at a newer address starting with bc1q, taking 79 fewer units of room, with the same amounts and price per unit. Their fees in total would have been about two fifths lower each year. That is a comparison, not money anyone lost.' Methods and full results: 'Each year's total fees would then have been 40.4 to 43.1 percent lower, depending on the year.'"
 
 [[post]]
 id = "back-office"
@@ -79,7 +79,7 @@ https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transact
 x_text = """Who still sends Bitcoin transactions from the original kind of address? It may be a few automated systems, such as exchanges, never updated. Our study counts no operators, so it can't say."""
 [[post.claims]]
 claim = "Remaining transactions may be a few automated systems never updated; no operator count, can't rule out"
-support = "The strongest counterargument: 'A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change would stay old-style for years.' and 'Nothing here counts who runs what, so we cannot rule this out.'"
+support = "The strongest counterargument: 'A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years.' and 'Nothing here counts who runs what, so we cannot rule this out.'"
 
 [[post]]
 id = "share-held"
@@ -87,12 +87,12 @@ type = "secondary-finding"
 priority = "high"
 status = "reserve"
 chart = "share.svg"
-text = """With cash, change comes back as cash. Since 2019, change from Bitcoin's old-style addresses (the original kind) went back to that same kind 19 times in 20. This shows addresses, not who is behind them.
+text = """With cash, change comes back as cash. In 2019–20 and 2023–26, inferred change from Bitcoin's original kind of address went back to that kind 19 times in 20. This shows addresses, not who is behind them.
 
 https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
-x_text = """With cash, change comes back as cash. Since 2019, change from Bitcoin's old-style addresses (the original kind) went back to that same kind 19 times in 20. This shows addresses, not who is behind them."""
+x_text = """With cash, change comes back as cash. In 2019–20 and 2023–26, inferred change from Bitcoin's original kind of address went back to that kind 19 times in 20. This shows addresses, not who is behind them."""
 [[post.claims]]
-claim = "Change from old-style addresses went back to the same kind 19 times in 20 since 2019; addresses not people"
+claim = "Inferred change from old-style addresses went back to the same kind 19 times in 20 in 2019-20 and 2023-26; addresses not people"
 support = "The finding in one sentence: 'sent it back to that kind 19 times in 20'. What we can't tell: 'The record shows addresses, not people'."
 
 [[post]]

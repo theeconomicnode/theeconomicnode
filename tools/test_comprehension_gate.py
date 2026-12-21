@@ -1,0 +1,136 @@
+"""Tests of the newcomer-comprehension gate (tools/comprehension_gate.py, tools/reader_sim/short_items.py, short_tabulate.py). No network."""
+import contextlib, io, json, os, sys, tempfile, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'reader_sim'))
+import comprehension_gate as cg, short_items as si, short_tabulate as st
+
+SVG = ('<svg xmlns="http://www.w3.org/2000/svg"><text x="10" y="30" font-size="22">Extra spending of old coins was seven times smaller</text>'
+       '<text x="10" y="55" font-size="14">Times a year coins of each age were spent, 2014 to 2025</text><text x="10" y="300" font-size="11">Source: The Economic Node</text></svg>')
+
+
+def make_study(root, finding='Old coins moved less often than before.', title='Do old coins still move?'):
+    d = os.path.join(root, 'studies', 'demo'); os.makedirs(os.path.join(d, 'outputs'))
+    json.dump({'slug': 'demo', 'title': title, 'finding_sentence': finding, 'short_answer': 'Less often, since 2022.',
+               'reader_question': 'Do old coins still move?', 'search_title': 'Do old coins still move on Bitcoin?',
+               'charts': [{'file': 'a.svg', 'caption': 'Old coins moved less often.', 'alt': 'Line chart of old coins spent per year, falling.'}]},
+              open(os.path.join(d, 'study.json'), 'w'))
+    open(os.path.join(d, 'outputs', 'a.svg'), 'w').write(SVG)
+    open(os.path.join(d, 'index.html'), 'w').write('<h2>In 30 seconds</h2>\n<ul>\n<li><b>Slower:</b> old coins moved less.</li>\n<li>Second bullet.</li>\n</ul>')
+    return d
+
+
+def passing(items): return {i['sha256']: {'id': i['id'], 'passed': True, 'readers_ok': 6, 'n': 6, 'date': '2026-12-21', 'stop_phrases': []} for i in items}
+
+
+class Items(unittest.TestCase):
+    def test_collects_every_kind_with_hash_and_meaning(self):
+        with tempfile.TemporaryDirectory() as t:
+            items = si.study_items(make_study(t), t)
+        kinds = {i['kind'] for i in items}
+        self.assertTrue({'chart_title', 'chart_subtitle', 'chart_caption', 'chart_alt', 'study_title', 'study_finding', 'study_short_answer',
+                         'study_reader_question', 'study_search_title', 'study_30s'} <= kinds)
+        self.assertEqual(sum(i['kind'] == 'study_30s' for i in items), 2)
+        for i in items:
+            self.assertEqual(i['sha256'], si.sha(i['text'])); self.assertTrue(i['intended_meaning'])
+        title = next(i for i in items if i['kind'] == 'chart_title')
+        self.assertEqual(title['intended_meaning'], 'Old coins moved less often.')
+
+    def test_briefs_pack_20_charts_first_with_six_readers(self):
+        items = [{'id': f'x{i}', 'kind': 'glossary' if i % 2 else 'chart_title', 'text': f'text {i}', 'intended_meaning': 'm', 'sha256': si.sha(f'text {i}')} for i in range(45)]
+        with tempfile.TemporaryDirectory() as t:
+            ps = si.briefs(items, t)
+            self.assertEqual(len(ps), 3)
+            first = json.load(open(os.path.join(t, 'batch_001_items.json')))
+            self.assertEqual(len(first), 20); self.assertTrue(all(i['kind'] == 'chart_title' for i in first))
+            txt = open(ps[0]).read()
+            self.assertEqual(txt.count('\nR'), 6); self.assertIn('Q20', txt); self.assertNotIn('intended', txt.split('ITEMS')[-1])
+            self.assertNotIn('{', txt.replace('{"reader"', '').replace('true|false}', ''))
+
+
+class Gate(unittest.TestCase):
+    def test_missing_failed_and_ok(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = make_study(t); items = si.study_items(d, t)
+            p, n, ok = cg.check_study(d, {}, items); self.assertTrue(p and ok == 0)
+            recs = passing(items); p, n, ok = cg.check_study(d, recs, items); self.assertEqual((p, ok), ([], n))
+            recs[items[0]['sha256']].update(passed=False, readers_ok=3, stop_phrases=['hour-old coins'])
+            p, _, _ = cg.check_study(d, recs, items); self.assertIn('hour-old coins', p[0])
+
+    def test_edited_text_loses_its_record(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = make_study(t); recs = passing(si.study_items(d, t))
+            self.assertFalse(cg.check_study(d, recs)[0])
+            d2 = make_study(tempfile.mkdtemp(), title='Do coins from long ago still move?')
+            p, _, _ = cg.check_study(d2, recs); self.assertTrue(p and 'study_title' not in p[0] and 'demo:title' in p[0])
+
+    def test_exit_codes_and_warn_mode(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = make_study(t); rp = os.path.join(t, 'rec.json'); json.dump({}, open(rp, 'w'))
+            with contextlib.redirect_stdout(io.StringIO()) as o:
+                self.assertEqual(cg.main([d, '--records', rp]), 1)
+                self.assertEqual(cg.main([d, '--records', rp, '--warn']), 0)
+            json.dump(passing(si.study_items(d, t)), open(rp, 'w'))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(cg.main([d, '--records', rp]), 0)
+
+
+class Tabulate(unittest.TestCase):
+    def run_batch(self, ok_readers, stop=None, graded='correct'):
+        t = tempfile.mkdtemp()
+        item = {'id': 'demo:title', 'kind': 'study_title', 'text': 'Do old coins still move?', 'intended_meaning': 'm', 'sha256': si.sha('Do old coins still move?'), 'q': 'Q1'}
+        json.dump([item], open(os.path.join(t, 'batch_001_items.json'), 'w'))
+        json.dump([{'reader': f'R{i}', 'item': 'Q1', 'say_back': 's', 'stop_phrase': (stop if stop and i == 1 else ''), 'would_misread': False} for i in range(1, 7)], open(os.path.join(t, 'out_batch_001.json'), 'w'))
+        json.dump([{'item': 'Q1', 'reader': f'R{i}', 'grade': 'correct' if i <= ok_readers else 'partly'} for i in range(1, 7)], open(os.path.join(t, 'grade_out_batch_001.json'), 'w'))
+        return st.tabulate(t, '2026-12-21')
+
+    def test_pass_needs_five_of_six(self):
+        r, pr = self.run_batch(6); self.assertTrue(next(iter(r.values()))['passed'] and not pr)
+        r, _ = self.run_batch(5); self.assertTrue(next(iter(r.values()))['passed'])
+        r, _ = self.run_batch(4); self.assertFalse(next(iter(r.values()))['passed'])
+
+    def test_a_stop_phrase_is_a_flag_not_a_fail(self):
+        r, _ = self.run_batch(6, stop='hour-old coins'); v = next(iter(r.values()))
+        self.assertEqual((v['readers_ok'], v['n'], v['passed'], v['stop_phrases']), (6, 6, True, ['hour-old coins']))
+        r, _ = self.run_batch(4, stop='hour-old coins'); self.assertFalse(next(iter(r.values()))['passed'])
+
+    def test_grader_brief_holds_meaning_and_say_backs(self):
+        t = tempfile.mkdtemp(); self.run_batch(6)
+        item = {'id': 'a', 'kind': 'glossary', 'text': 'T', 'intended_meaning': 'MEANING', 'sha256': 'x', 'q': 'Q1'}
+        json.dump([item], open(os.path.join(t, 'batch_001_items.json'), 'w'))
+        json.dump([{'reader': 'R1', 'item': 'Q1', 'say_back': 'SAYBACK'}], open(os.path.join(t, 'out_batch_001.json'), 'w'))
+        self.assertEqual(st.write_graders(t), ['batch_001'])
+        g = open(os.path.join(t, 'grade_batch_001.txt')).read(); self.assertIn('MEANING', g); self.assertIn('SAYBACK', g)
+
+
+class ShortTitleRule(unittest.TestCase):
+    def test_titles_allow_one_misread_posts_none(self):
+        self.assertTrue(st.passes('chart_title', 6, 5, 1)); self.assertFalse(st.passes('chart_title', 6, 5, 2))
+        self.assertFalse(st.passes('post', 6, 6, 1)); self.assertTrue(st.passes('post', 6, 5, 0))
+
+
+class Writer(unittest.TestCase):
+    def test_link_only_part_is_not_read(self):
+        self.assertEqual(si.post_text('The study, with its data and limits: https://x.org/a/'), '')
+        self.assertTrue(si.post_text('Round dollar amounts turn up more than luck would give. See https://x.org/a/'))
+
+
+    def test_precheck_flags_jargon_and_passes_plain(self):
+        import newcomer_precheck as n
+        self.assertTrue(n.problems('Extra spending of hour-old coins fell', 'chart_title'))
+        self.assertTrue(n.problems('Share of coins; by age (in sats)', 'chart_subtitle'))
+        self.assertEqual(n.problems('Round dollar amounts, like $50, turn up more than luck would give', 'chart_title'), [])
+
+    def test_every_public_text_source_is_claimed(self):
+        import comprehension_coverage as cc
+        self.assertEqual(cc.uncovered(cc.ROOT), [])
+
+    def test_retabulate_never_overwrites_a_pass(self):
+        with tempfile.TemporaryDirectory() as t:
+            json.dump([{'q': 'Q1', 'id': 'x', 'sha256': 'h', 'kind': 'post', 'text': 'a', 'intended_meaning': 'a'}], open(os.path.join(t, 'batch_001_items.json'), 'w'))
+            json.dump([], open(os.path.join(t, 'out_batch_001.json'), 'w')); json.dump([], open(os.path.join(t, 'grade_out_batch_001.json'), 'w'))
+            rec, problems = st.tabulate(t)
+        self.assertEqual(rec, {}); self.assertTrue(problems)
+
+
+if __name__ == '__main__':
+    unittest.main()

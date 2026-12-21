@@ -1,12 +1,10 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.03 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
 
-Revise before publication to identify the rule of thumb and the earlier period behind the comparison.
+The finding and its qualification match the study. The opening needs the everyday comparison or expectation-and-turn required by the social voice rules.
 
 ## Findings
 
-- **F1** (major, rule 8, bluesky, nostr and x part 1): “an old rule of thumb” never says what the rule is, leaving the opening’s connection to the finding unclear.  
-  Fix: Replace the first two sentences with: “An old rule of thumb says to wait an hour on Bitcoin. In 2015–18, more coins were spent at about an hour old than just before or after.”
-- **F2** (major, rule 8, bluesky, nostr and x part 1): “for years” and “about a seventh” do not identify the earlier period against which the bump is compared.  
-  Fix: Replace “for years” with “in 2015–18”.
+- **F1** (minor, rule 0, Bluesky, Nostr and X, part 1): “In 2015–18, bitcoin that had just arrived was moved again about an hour later unusually often” opens directly with the finding, without an everyday comparison or an expectation and its turn.  
+  Fix: Picture parcels leaving a warehouse. More leave three days after arriving than on nearby days. Then the bump fades. On Bitcoin, coins about an hour old were spent unusually often in 2015–18. By 2022–25 that pattern had mostly faded. The record can't show who spent them or why.
