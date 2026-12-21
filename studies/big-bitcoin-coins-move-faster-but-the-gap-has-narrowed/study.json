@@ -2,23 +2,23 @@
  "id": "9",
  "slug": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
  "kind": "study",
- "title": "On Bitcoin, big coins move faster, but the gap has narrowed",
- "version": "1.2",
+ "title": "Large bitcoin coins were spent more often, until lately",
+ "version": "1.3",
  "date": "2026-12-14",
- "reader_question": "On Bitcoin, does a coin's size predict how often it moves, and has that changed?",
+ "reader_question": "Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
  "question": "Does turnover (bitcoin spent per year relative to average stock) rise with output size on Bitcoin, and did the size-turnover relationship change across 2014–19, 2020–22 and 2023–25?",
- "short_answer": "Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins (incl. own-wallet transfers). Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.",
- "finding_sentence": "From 2014 to 2025, bitcoin in the biggest coins was moved far more often than bitcoin in the smallest, but in 2023–25 the difference was much smaller than in 2014–19.",
+ "short_answer": "Over twelve years, coins of 100 or more bitcoin were spent about 39 times as often as the smallest, bitcoin for bitcoin. The gap was much smaller lately. Moves between your own wallets count.",
+ "finding_sentence": "Lately the difference has shrunk, but over twelve years Bitcoin's big coins were spent more often than its small coins, for equal amounts of bitcoin.",
  "does_not_show": "This is about coins, not people, and coin movement includes transfers between one owner's own wallets.",
  "why_it_matters": "Economists split money into what is kept for paying and what is kept for saving; the record does not show which a coin is.",
- "for_you": "When you see Bitcoin activity described by coin size, remember two things. Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does. A banknote's size is fixed when it is printed. A coin's size is whatever amount a transaction creates: a payment, or the change coming back. So the comparison with cash only goes so far. On Bitcoin, from 2014 to 2025, a coin's size was linked to how often it was spent. But the link changed over time, and the record cannot say whether anyone was saving.",
+ "for_you": "When you see Bitcoin activity described by coin size, remember two things. Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does. A banknote's size is fixed when it is printed. A coin's size is whatever amount a transaction creates: including change sent back to the sender's own wallet. So the comparison with cash only goes so far. On Bitcoin, from 2014 to 2025, a coin's size was linked to how often it was spent. But the link changed over time, and the record cannot say whether anyone was saving.",
  "discovery": {
   "number": "54× → 6.5×",
   "sentence": "drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25."
  },
  "surprise": {
   "text": "After 2022 the coin sizes moved toward each other, and not only at the top.",
-  "chart": "eras.svg"
+  "chart": "gap.svg"
  },
  "counterargument": "The narrowing need not mean that holders changed their habits. It could come from a few large operators changing how they manage wallets. Fees could have made small coins costlier or cheaper to move in different years. Or more bitcoin could have settled into middle-sized coins that are held, without any change in how often anyone spends.",
  "finding_type": "supported (gradient and era dependence); extreme-coin sensitivity not supported",
@@ -117,12 +117,13 @@
  ],
  "limitations": [
   "This is about coins, not people: turnover counts coin movement, including transfers between one owner's own wallets and change, and the chain doesn't show who holds what.",
+  "Holdings are end-of-day totals: coins created and spent in one day raise turnover, and long-unmoved or lost coins lower it, so the net effect on the gap is not established.",
   "Turnover is bitcoin spent per year relative to average stock, not how often any coin moves.",
   "Bootstrap intervals describe sensitivity to particular months, not population sampling uncertainty; the periods are historical stretches, not independent samples.",
   "Stock of coins created at 10,000 BTC or more is known only within bounds, so H3 is decided by the most favorable bound.",
   "2026 runs to December 8 and is a descriptive check, not proof of a permanent change.",
   "Bands are in sats; their dollar value rose about 200-fold between 2014 and 2025.",
-  "Outputs under 1,000 sats are excluded by a rule set in advance; second-layer payments don't appear."
+  "Outputs under 1,000 sats are excluded by a rule set in advance; payments made off Bitcoin's main record, such as on Lightning, don't appear one by one."
  ],
  "related": [
   {
@@ -284,41 +285,47 @@
  ],
  "charts": [
   {
+   "file": "gap.svg",
+   "figure": "chart-gap",
+   "caption": "At first Bitcoin's biggest coins were spent 54 times as often as the smallest, for equal amounts of bitcoin; lately 6.5 times. This uses every size group, not just the two ends.",
+   "alt": "Bars for two periods show how much more often the biggest Bitcoin coins were spent than the smallest, comparing equal amounts of bitcoin: about 54 times in 2014–19, 6.5 times in 2023–25. We used all eight sizes of coin for this. We skipped 2020–22 because two ways of counting disagree there."
+  },
+  {
    "file": "heatmap.svg",
    "figure": "chart-heatmap",
-   "caption": "Year by year, the largest coins on Bitcoin were the busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.",
-   "alt": "Spending of coins on Bitcoin, by coin size: heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023."
+   "caption": "On Bitcoin, coins of 100 or more bitcoin were spent most often in most years. After 2022, mid-sized coins were spent less often and the smallest coins more often.",
+   "alt": "Heatmap, one row per year from 2014 to 2025 plus 2026 so far, one column per coin size. Darker means spent more often per bitcoin held. The biggest coins (100 or more bitcoin) were darkest in most years, peaking at 106.8 times in 2022."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "Measured across all eight coin sizes, the turnover gap between the largest and smallest coins on Bitcoin was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.",
-   "alt": "Spending of coins on Bitcoin, by coin size: dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale. The smallest coins turned over 0.66, 0.65 and 1.95 times a year; coins of 100 BTC or more 43.7, 74.4 and 16.8 times. In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together."
+   "caption": "A coin is bitcoin not yet spent. Across eight coin sizes, big and small coins were spent at much closer rates by 2023–25. This counts coins, not people.",
+   "alt": "Dot chart of times a year each of eight coin sizes was spent in three periods; big and small coins sit much closer in 2023–25."
   },
   {
    "file": "slope.svg",
    "figure": "chart-slope",
-   "caption": "From 2014–19 to 2023–25, big and small coins on Bitcoin came to move at closer speeds: coins of 100 BTC or more went from 43.7 to 16.8 turns a year, coins of 1,000–10,000 sats from 0.66 to 1.95.",
-   "alt": "Spending of coins on Bitcoin, by coin size: slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times."
+   "caption": "On Bitcoin, the biggest coins were spent less often over twelve years, from 44 times a year to 17, bitcoin for bitcoin, while the smallest coins were spent more often.",
+   "alt": "Slope chart of times a year each coin size was spent, per bitcoin held, in three periods. Coins of 100 or more bitcoin: 43.7, 74.4, 16.8. The smallest coins: 0.66, 0.65, 1.95. The lines converge in 2023–25."
   },
   {
    "file": "largest.svg",
    "figure": "chart-largest",
-   "caption": "On Bitcoin, coins of 10,000 BTC or more made up 54% of spending from coins of 100 BTC or more in 2020–22, re-spent after about 0.7 days, against 5% in 2014–19.",
-   "alt": "Spending of coins on Bitcoin, by coin size: columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25. Their mean age when spent: 31 days, 0.7 days, 19 days."
+   "caption": "A coin is bitcoin not yet spent. In 2020–22, the very biggest coins were over half of spending by big coins, and were spent under a day after creation. Counts coins, not people.",
+   "alt": "Three columns compare periods. The very biggest coins gave over half of all spending by big coins in 2020–22, and much less in the other two periods. These are coins, not people."
   },
   {
    "file": "heldout.svg",
    "figure": "chart-heldout",
-   "caption": "In 2026 to December 8, coins of 100 BTC or more on Bitcoin turned over 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).",
-   "alt": "Spending of coins on Bitcoin, by coin size: lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test."
+   "caption": "Looking at 2026 last, up to early December: the very largest coins were spent about 18 times a year, close to the last three years.",
+   "alt": "Chart of how often Bitcoin's biggest coins (100 or more bitcoin) were spent each year, comparing equal amounts of bitcoin. 2026 up to December 8 is 18.0, close to 16.8 for 2023–25. We held 2026 back until the end of our work."
   }
  ],
  "key_chart": {
-  "file": "eras.svg",
-  "figure": "chart-eras",
-  "caption": "Measured across all eight coin sizes, the turnover gap between the largest and smallest coins on Bitcoin was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.",
-  "alt": "Spending of coins on Bitcoin, by coin size: dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25."
+  "file": "gap.svg",
+  "figure": "chart-gap",
+  "caption": "Across all eight coin sizes on Bitcoin, the fitted gap in how often the biggest and smallest coins were spent fell from about 54 times in 2014–19 to 6.5 in 2023–25.",
+  "alt": "Spending of coins on Bitcoin, by coin size: two bars showing the fitted gap in how often the biggest and smallest coins were spent, across eight coin sizes: about 54 times in 2014–19 and 6.5 times in 2023–25. The years 2020–22 depend on how the gap is counted."
  },
  "themes": {
   "question": "How Bitcoin functions as money",
@@ -419,10 +426,10 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "qualified",
-   "text": "Service transfers, change, coin selection and fees are possible mechanisms. Transaction construction was tested (P009b): it explains part but not most of the age gap; holders cannot be identified.",
+   "text": "Service transfers, change, coin selection and fees are possible mechanisms, none tested for turnover. Standardizing for transaction kinds (P009b) shrinks the age-at-spending gap from 13.9 to 4.78 times but does not identify a cause; holders cannot be identified.",
    "basis": {
     "evidence": "interpretive",
-    "test": "P009b informs it; holders not identifiable"
+    "test": "P009b informs it; no cause identified; holders not identifiable"
    }
   },
   {
@@ -449,7 +456,7 @@
    "id": "F8",
    "kind": "observation",
    "status": "supported",
-   "text": "Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts 2020–22 100+ BTC turnover by at most 47% (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
+   "text": "Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts the 2020–22 level of 100+ BTC turnover by at most 47% (a limit on that level, not on how much of the rise over 2014–19 they caused) (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
    "basis": {
     "evidence": "confirmatory",
     "test": "P009c H3 (frozen Dec 12, 2026); the observation is established, the hypothesis H3 was NOT supported under the written decision rule; the frozen output's wrong \"supported\" label is corrected in a separate file, not a rerun"
@@ -459,14 +466,14 @@
    "id": "F9",
    "kind": "observation",
    "status": "supported",
-   "text": "100+ BTC turnover in 2026 to December 8 was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
+   "text": "100+ BTC turnover in 2026 to December 8, at a yearly rate, was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
    "basis": {
     "evidence": "confirmatory",
     "test": "P009c H4 (descriptive check on held-out 2026)"
    }
   }
  ],
- "what_it_adds": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock across Bitcoin's history. This study adds one for 2014–2025. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
+ "what_it_adds": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock from 2014 to 2025. This study adds one for those years. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
  "changelog": [
   {
    "date": "2026-12-14",
@@ -594,6 +601,26 @@
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; 2020–22 now shown both ways of counting. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.3",
+   "type": "revision",
+   "text": "\"In 30 seconds\" shortened to about 140 words and four points, ending on what the study does not show. The main chart is now two bars of the gap between the biggest and smallest coins (54 times in 2014–19, 6.5 in 2023–25); the dot plot of all eight sizes moved to \"Methods and full results\". Chart titles are plain sentences with a number, captions are shorter, and the summary no longer uses \"sat\".",
+   "why": "Editorial clarity and charts that read on their own.",
+   "affects_conclusion": false,
+   "affects": "Wording and chart presentation. No number, finding, test or conclusion changed.",
+   "updated": "Page top shortened; main chart redrawn as two bars. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.3",
+   "type": "correction",
+   "text": "Outside reviews applied. Rounding: the 2020–22 turnover of the smallest coins in the table by period now reads 0.6 (from 0.6499906), and the 2023–25 mean age of coins of 1–10 BTC at spending 27 days (from 27.4996); both had been rounded twice. The main chart now says its two bars are estimates drawn from all eight sizes, and the note says why 2020–22 is left out; the 2026 chart and the third summary point name the December 8 cutoff and a yearly rate; the 2026 verdict states its test (at most half the 2020–22 level); the claim that how transactions are built explains part of the gap was cut back to the age-at-spending result; the Bitcoin timestamp of the period test is stated to have followed its run against the protocol; the grid check of the H3 bound is described as outside the frozen run.",
+   "why": "Wording and rounding brought in line with the evidence.",
+   "affects_conclusion": false,
+   "affects": "Wording and two rounded table cells. No test, finding, chart value or conclusion changed.",
+   "updated": "Wording tightened and two rounded cells corrected; no finding changed."
   }
  ],
  "connections": [
@@ -607,7 +634,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "On Bitcoin, does a coin's size predict how often it moves? Large coins were spent far more often, 2014–2025, but the gap fell from 54× to 6.5× in 2023–25.",
+ "search_description": "On Bitcoin, are big coins spent more often than small coins? Yes over twelve years, but the gap fell from 54 times to 6.5 times by 2023–25.",
  "robustness": [
   {
    "finding": "F1",
@@ -641,9 +668,9 @@
   },
   {
    "finding": "N1",
-   "alternative": "measurement: value turnover by year instead of the pooled test",
+   "alternative": "measurement: value turnover by year instead of the pooled test (turnover prediction only)",
    "result": "holds",
-   "note": "Both frozen predictions fail in every year as well (F3)."
+   "note": "Turnover does not fall with size in any year (F3). Age at spending was not checked year by year."
   },
   {
    "finding": "I1",
@@ -713,21 +740,21 @@
   }
  ],
  "concept_doi": "10.5281/zenodo.25199824",
- "search_title": "Bitcoin: do bigger coins move faster? Spending by size",
+ "search_title": "On Bitcoin, are big coins spent more often than small coins?",
  "at_a_glance": {
   "question": "Is bitcoin held in large coins spent more often, for the amount held, than bitcoin in small coins, and did that gap change between 2014–19, 2020–22 and 2023–25?",
   "data": "Every transaction output created and spent in blocks 0 to 979,414 (December 9, 2026), read from a full node and tabulated by UTC day and eight size bands; tests on 2014–2025, with 2026 to December 8 held out",
   "sample": "All coins of 1,000 sats or more in 8 size bands, not a sample; 144 months, 2014–2025, in three periods of 72, 36 and 36 months; the construction check covers 1,251,096,310 transactions",
-  "measure": "Value turnover = 365.25 × sats spent in a period ÷ the sum of end-of-day stock, per size band; the fitted top-to-bottom ratio is exp(7 × the slope of ln turnover across the eight bands)",
+  "measure": "Value turnover = 365.25 × sats spent in a period ÷ the sum of end-of-day stock, per size band; the fitted top-to-bottom ratio is exp(7 × the slope of ln turnover across the eight bands); holdings are end-of-day totals, so same-day churn raises it and long-unmoved coins lower it",
   "result": "Largest ÷ smallest band, 2014–2025: 39.1 (95% month-bootstrap interval 27.0 to 56.5). Fitted ratio 53.9, 38.5 and 6.5 in the three periods; largest ÷ smallest of those, 8.3 (95% interval 5.9 to 11.3)",
-  "set_in_advance": "Three protocols, each run once. The original test was timestamped on Bitcoin before its data were opened. The period test was frozen by an internal commit before its run but after exploration had shown the 2020–22 peak, and timestamped after the run; only the 2026 check used data held back",
+  "set_in_advance": "Three protocols, each run once. The original test was timestamped on Bitcoin before its data were opened. The period test was frozen by an internal commit before its run but after exploration had shown the 2020–22 peak, and timestamped after the run although its protocol said to run after the stamp; within that test only the 2026 check used data held back (the construction check had its own confirmation data)",
   "verdicts": [
    "Original test, turnover falls with size: not supported (it rises)",
    "Construction check, the age gap survives a fixed mix of transaction kinds: supported",
    "Period test H1, size gradient: supported",
    "Period test H2, the gap differs between periods: supported",
    "Period test H3, the largest coins explain half the 2020–22 peak: not supported",
-   "Period test H4, 2026 stays near 2023–25: supported (descriptive)"
+   "Period test H4, 2026 yearly rate to December 8 at most half the 2020–22 level (0.24): supported (descriptive; it did not test closeness to 2023–25)"
   ],
   "main_threat": "Coins, not people: turnover counts every movement of a coin, including transfers between one owner's wallets, change and consolidation, so a change in how a few large operators manage wallets could produce the narrowing"
  },
@@ -742,7 +769,7 @@
   "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
  },
  "quote_line": {
-  "finding": "From 2014 to 2025, bitcoin in the biggest coins was moved far more often than bitcoin in the smallest, but in 2023–25 the difference was much smaller than in 2014–19.",
+  "finding": "Lately the difference has shrunk, but over twelve years Bitcoin's big coins were spent more often than its small coins, for equal amounts of bitcoin.",
   "limit": "This is about coins, not people, and coin movement includes transfers between one owner's own wallets."
  },
  "doi": "10.5281/zenodo.25474402"
