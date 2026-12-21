@@ -13,10 +13,15 @@ top (title, "The finding in one sentence", "In 30 seconds", "What it means"; abo
   ... pending|make --missing --changed-since origin/main      only pages this branch changed (pull requests)
         --no-upload   keep the audio and video local (media/<id>/), skip the draft release
         --no-video    audio, transcript and subtitles only
+  python3 tools/media/make_media.py ready <slug> [...]         release gate: narration current and in a release (needs GITHUB_TOKEN)
   python3 tools/media/make_media.py publish                    on main: publish the draft releases that merged episodes
                                                           point to, verify every asset, write media/live.json
   python3 tools/media/make_media.py check                      offline checks of every media/<id>/ folder
   python3 tools/media/make_media.py cover static/podcast/cover.jpg    the podcast cover (3000x3000)
+
+Release timing (founder, Dec 21, 2026): a release pull request narrates its new page once the study is signed (the text is
+final), so the audio and video are checked and waiting in a draft release before release day; the merge publishes them
+in the same deploy as the page, with its Listen line. distribution/media-hold.json pauses a page's narration.
 
 What it writes, per source, in media/<id>/ (committed with the publication's pull request; small text files only):
   episode.json   what was made, from which text (script sha256), with which model and voice; sizes, durations and
@@ -517,11 +522,26 @@ Research on Bitcoin as an economic system, read aloud</div>
     print(f'wrote {out} ({os.path.getsize(out) / 1e3:.0f} KB)')
 
 
+HOLD = os.path.join(ROOT, 'distribution', 'media-hold.json')
+
+
+def held():
+    """Slugs whose narration is paused, with the reason: {"slug": "why"} in distribution/media-hold.json. A held page is
+    never narrated (no compute spent on text that is about to change); remove the entry to release it."""
+    try:
+        return json.load(open(HOLD, encoding='utf-8')).get('slugs', {})
+    except FileNotFoundError:
+        return {}
+
+
 def pending():
     """Sources whose media are missing or stale, or whose committed episode.json names a release that doesn't exist
-    (checked only when a GitHub token is available)."""
+    (checked only when a GitHub token is available). Held pages (distribution/media-hold.json) are left out."""
     out, online = [], bool(os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN'))
+    hold = held()
     for s in N.sources():
+        if s['slug'] in hold:
+            continue
         st = N.state(s)
         if st == 'current' and online and not find_release(N.episode(s)['release']):
             st = 'unreleased'
@@ -538,17 +558,41 @@ def changed_only(items, ref):
     def touched(s):
         dirs = [s.get('study_dir')] if s.get('study_dir') else []
         return any(f == s['file'] or any(f.startswith(x.rstrip('/') + '/') for x in dirs) for f in files)
-    def published(s):
-        # Founder, Dec 16, 2026: no narration (audio, video) before a page is published, so nothing is paid for or
-        # made twice. A page that is not yet on the base branch is a new release: it is narrated by the main-branch
-        # catch-up after it merges. Edits to pages already published are narrated in the pull request as before.
+    def on_base(s):
         return subprocess.run(['git', 'cat-file', '-e', f'{ref}:{s["file"]}'], cwd=ROOT, capture_output=True).returncode == 0
-    return [(st, s) for st, s in items if touched(s) and published(s)]
+    def frozen_release(s):
+        # Founder, Dec 21, 2026: a study's podcast and narrated video are ready when its page goes live. A release pull
+        # request therefore narrates its new page once the study package is SIGNED, because signing is the last step
+        # and fixes the text (Dec 16 rule: nothing is narrated before the text is final, so nothing is paid for twice).
+        # The audio and video wait in a draft release; the merge publishes them in the same deploy as the page.
+        return os.path.isfile(os.path.join(ROOT, s.get('study_dir') or '.', 'SHA256SUMS.sig'))
+    return [(st, s) for st, s in items if touched(s) and (on_base(s) or frozen_release(s))]
+
+
+def ready(slugs):
+    """Release gate: True when every named study has current narration whose draft (or public) release holds the files.
+    Needs GITHUB_TOKEN for the release lookup. Used by the release-day run before it merges a release pull request."""
+    ok, hold = True, held()
+    by = {s['slug']: s for s in N.sources()}
+    for slug in slugs:
+        s = by.get(slug)
+        if not s: print(f'{slug}: not a published page on this branch'); ok = False; continue
+        if slug in hold: print(f'{slug}: narration is on hold ({hold[slug]})'); ok = False; continue
+        st = N.state(s)
+        if st != 'current': print(f'{slug}: narration {st}'); ok = False; continue
+        ep = N.episode(s)
+        r = find_release(ep['release'])
+        if not r: print(f'{slug}: release {ep["release"]} not found'); ok = False; continue
+        got = {a['name']: a['size'] for a in r.get('assets', [])}
+        bad = [n for n, m in ep['assets'].items() if got.get(n) != m['bytes']]
+        if bad: print(f'{slug}: release assets {bad} missing or not matching episode.json'); ok = False; continue
+        print(f'{slug}: narration current, release {ep["release"]} ({"draft" if r["draft"] else "public"})')
+    return ok
 
 
 def main(argv):
     ap = argparse.ArgumentParser(description='One narration, every audio and video asset.')
-    ap.add_argument('cmd', choices=['list', 'make', 'pending', 'publish', 'check', 'cover'])
+    ap.add_argument('cmd', choices=['list', 'make', 'pending', 'ready', 'publish', 'check', 'cover'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--missing', action='store_true')
     ap.add_argument('--no-upload', action='store_true')
@@ -567,6 +611,8 @@ def main(argv):
     elif a.cmd == 'pending':
         for st, s in todo():
             print(f'{st:10} {s["id"]}')
+    elif a.cmd == 'ready':
+        return 0 if ready(a.args) else 1
     elif a.cmd == 'publish':
         publish()
     elif a.cmd == 'check':
