@@ -1,185 +1,620 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "ja",
- "translation_sha256": "33710d0bc43cc2ab1ac0b8b6249a8f2e8e0728d345558e2d952b60cf3a9391b4",
- "source_sha256": "bbf05eb211b959824c42709c82ea0d1b3a5b5a5bf26579415ebae31e39cdf4f1",
- "round": 2,
+ "translation_sha256": "caf09d3d3a67158562eb59ef2c5cbfa9d72a73b34bd82b08657761f9814abd32",
+ "source_sha256": "70aac49335bd9247d5fceccbaf8bfefada9393faad701e8ddd9d50b8131e117b",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 149405,
- "tokens_in": 42259,
- "tokens_out": 10464,
- "cost_usd": 0.0946,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 190884,
+ "tokens_in": 53748,
+ "tokens_out": 17051,
+ "cost_usd": 0.139,
  "usage": {
-  "prompt_tokens": 42259,
-  "completion_tokens": 10464,
-  "total_tokens": 52723,
+  "prompt_tokens": 53748,
+  "completion_tokens": 17051,
+  "total_tokens": 70799,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7009,
+   "reasoning_tokens": 5681,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The titles overstate the size relationship, several standalone chart descriptions obscure what is being compared, and some wording risks confusing on-chain coin movement with economic spending. The authors should also clarify what “outside review” means in segment 241 before publication.",
+ "verdict": "Only after the fixes below. The translation sometimes describes how fast individual coins travel, how many times they are used, or how much people spend, where the English describes the amount of bitcoin moved relative to the amount present. Several chart texts carry those ambiguities when read on their own. The translation also needs to restore the hypothetical status of some explanations and correct the file reference in the correction disclosure.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 1,
-   "problem": "「金額の大きいコインほどよく動く」 implies that movement increases with each step up in coin size. The English title says that large coins move more often than small coins; it does not claim a size-by-size ordering.",
-   "fix": "ビットコインでは、金額の大きいコインは小さいコインより頻繁に動きますが、その差は縮まりました"
+   "problem": "「大きなコインのほうが速く動く」can mean that physically larger coins travel faster. The headline is about higher movement frequency for coins containing more bitcoin.",
+   "fix": "ビットコインでは、金額の大きいコインほど頻繁に動きますが、その差は縮まりました"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "「ビットコインのコインは、金額の大きさで動く頻度を予測できるか」 leaves it unclear what is being predicted about the coin. In the standalone description, 「差は約 54 倍から」 also leaves the reader to infer that the figures are ratios of movement frequency.",
-   "fix": "ビットコインのコインが動く頻度は、そのコインの金額から予測できるのでしょうか。2014–2025 年には、金額の大きいコインのほうが小さいコインよりはるかに頻繁に動きましたが、その頻度の比は約 54 倍から 2023–25 年には 6.5 倍に縮まりました。"
+   "problem": "「はるかに速く回転した」suggests physical rotation or speed and does not tell a search reader what the 54 and 6.5 multiples compare.",
+   "fix": "ビットコインでは、コインの金額から動く頻度を予測できるのでしょうか。2014–2025 年には、金額の大きいコインほどはるかに頻繁に動きましたが、最も大きいコインと最も小さいコインの頻度の比は、約 54 倍から 2023–25 年の 6.5 倍に縮まりました。"
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 4,
-   "problem": "「金額の大きいコインほど頻繁に動く」 turns a comparison of large and small coins into a claim that frequency increases at each successive size.",
-   "fix": "ビットコインでは、金額の大きいコインは小さいコインより頻繁に動きますが、その差は縮まりました"
+   "problem": "「速く動く」repeats the headline's change from frequency to speed; 「大きな」does not make clear that size means bitcoin amount.",
+   "fix": "ビットコインでは、金額の大きいコインほど頻繁に動きますが、その差は縮まりました"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 15,
-   "problem": "「この研究の層」 is a literal accessibility label that can be read as layers of the research data or method rather than navigation among the three parts of the publication.",
-   "fix": "この研究の構成"
+   "segment": 7,
+   "problem": "「大きな紙幣」sounds like physically large banknotes, breaking the comparison with high-denomination notes in segment 5.",
+   "fix": "そこで、ビットコインの公開記録を調べ、高額紙幣が貯蓄として保管されることが多いように、金額の大きいコインも動かずにいるのかを調べました。"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 25,
-   "problem": "The standalone alt text switches from 「区分」 to the unexplained label 「帯」, uses 「12 の通年」 for the years with full coverage, and ends with 「100+ BTC は…106.8」 without identifying 106.8 as annual turnover relative to holdings.",
-   "fix": "ビットコインのコインを金額で八つに分け、年間に使われた量が各区分の保有量の何倍だったかを色の濃淡で示した図です。2014 年から 2025 年までと、2026 年の12月8日まで（2026 年は年率換算）を示します。色が濃いほど倍率が高くなります。100 BTC 以上の区分は、通年のデータがある 12 年のうち 8 年で倍率が最も高く、どの年も三位以内でした。2020 年以降、中間の区分（0.01 から 1 BTC）は色が薄くなり、最も金額の小さい側の区分はわずかに濃くなりました。100 BTC 以上の区分の倍率は 2022 年に 106.8 倍で最も高く、2023 年以降は 12.7～19.1 倍でした。"
+   "severity": "critical",
+   "segment": 14,
+   "problem": "「0.0001 ビットコイン未満。それより小さいものは除外」makes 「それ」point to the stated upper cutoff, so it can read as excluding the very coins being compared. The exclusion is below the smallest band counted.",
+   "fix": "その値は、集計対象のうち最も金額の小さい区分（一つあたり 0.0001 ビットコイン未満）の約 39 倍でした。この区分よりも金額の小さいコインは集計から除外しました。"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 37,
-   "problem": "The duplicate alt text switches from 「区分」 to 「帯」 without explanation. 「12 の通年」 obscures the coverage, and 「100+ BTC は…106.8」 does not state that the final numbers are annual turnover multiples.",
-   "fix": "ビットコインのコインを金額で八つに分け、年間に使われた量が各区分の保有量の何倍だったかを色の濃淡で示した図です。2014 年から 2025 年までと、2026 年の12月8日まで（2026 年は年率換算）を示します。色が濃いほど倍率が高くなります。100 BTC 以上の区分は、通年のデータがある 12 年のうち 8 年で倍率が最も高く、どの年も三位以内でした。2020 年以降、中間の区分（0.01 から 1 BTC）は色が薄くなり、最も金額の小さい側の区分はわずかに濃くなりました。100 BTC 以上の区分の倍率は 2022 年に 106.8 倍で最も高く、2023 年以降は 12.7～19.1 倍でした。"
+   "segment": 22,
+   "problem": "「大口の保有者が使う」leaves the object unstated and can mean that large holders use those particular large coins. The point is that the observed movement is distinct from spending by large holders.",
+   "fix": "金額の大きいコインが動いたからといって、大口保有者自身がビットコインを使ったことにはなりません。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 56,
-   "problem": "「すべての大きさの点」 can refer to dots of different physical sizes. The English compares the positions of dots representing different coin amounts.",
-   "fix": "ビットコインのコインを金額別に分け、年間に使われた量が各区分の保有量の何倍だったかを、三つの期間について点で示した図です。2023–25 年は、各金額区分を示す点どうしが、ほかの期間よりずっと近くに集まっています。"
+   "segment": 24,
+   "problem": "「大きなコインのほうが」leaves the comparison group implicit in a standalone chart title, whereas the English explicitly compares big and small coins.",
+   "fix": "ビットコインでは高額のコインが少額のコインよりはるかに頻繁に動きましたが、2022 年以降はその差が縮まりました"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 65,
-   "problem": "「すべての大きさの点」 can be read as dots of different physical sizes, not as the dots for all coin-amount groups.",
-   "fix": "ビットコインのコインを金額別に分け、年間に使われた量が各区分の保有量の何倍だったかを、三つの期間について点で示した図です。2023–25 年は、各金額区分を示す点どうしが、ほかの期間よりずっと近くに集まっています。"
+   "segment": 25,
+   "problem": "「コインに保有されていた」makes the coins sound like holders, and 「年に何回」can be read as a count of uses rather than an annual rate relative to the bitcoin in that size group.",
+   "fix": "2014–2025 年を三つの期間に分け、コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 98,
-   "problem": "「当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比」 introduces 「サイズ帯」 and 「回転」 after defining the measure in plain language. In standalone alt text, it is hard to tell that these are fitted ratios of the same annual measure, not ratios calculated directly from the listed endpoint values.",
-   "fix": "金額別のデータに線を当てはめて推定すると、最も金額の大きい区分の年間の倍率は、最も小さい区分の順に 54 倍、38 倍、6.5 倍でした。"
+   "segment": 26,
+   "problem": "「年間回転のドットプロット」does not tell a standalone reader what is plotted, and 「ドットがはるかに近くに並ぶ」does not say that the rates, rather than the coin sizes, converged.",
+   "fix": "ビットコインのコインを金額別に分け、年間使用量が平均保有量の何倍だったかを三つの期間について点で示した図です。2023–25 年には、各区分の値が以前よりずっと近くなりました。"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 107,
-   "problem": "「最大サイズ帯と最小サイズ帯の回転の比」 relies on the article's defined term 「回転」 in a chart annotation. It should identify the plotted measure and retain the distinction between a fitted and a directly observed ratio.",
-   "fix": "金額別のデータに線を当てはめて推定した、最大と最小の金額区分の年間使用量（保有量に対する倍率）の比：2014–19 年 54×、2020–22 年 38×、2023–25 年 6.5×。"
+   "segment": 36,
+   "problem": "「年間回転のドットプロット」leaves the measured rate unexplained in standalone alt text, and 「大きさのドット」does not make clear which values converged.",
+   "fix": "ビットコインのコインを金額別に分け、年間使用量が平均保有量の何倍だったかを三つの期間について点で示した図です。2023–25 年には、各区分の値が以前よりずっと近くなりました。"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 108,
-   "problem": "「当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比」 uses unexplained terms in standalone alt text. It does not clearly connect the fitted ratios to the annual measure described at the start.",
-   "fix": "金額別のデータに線を当てはめて推定すると、最も金額の大きい区分の年間の倍率は、最も小さい区分の順に 54 倍、38 倍、6.5 倍でした。"
+   "segment": 46,
+   "problem": "「八つの大きさが以前よりはるかに近く」can mean that the size bands themselves moved closer together. It was their measured rates that converged.",
+   "fix": "2023–25 年（最も濃い点）では、八つの金額区分の回転率が以前よりはるかに近い値になりました。"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 117,
-   "problem": "「最大サイズ帯と最小サイズ帯の回転の比」 leaves the chart reader to look up 「回転」 in the article rather than identifying what the fitted ratios compare.",
-   "fix": "金額別のデータに線を当てはめて推定した、最大と最小の金額区分の年間使用量（保有量に対する倍率）の比：54×、38×、6.5×。"
+   "segment": 49,
+   "problem": "The first use of 「sats」is an unexplained unit in a chart table. The required first-use gloss is missing.",
+   "fix": "1k–10k sats（sat はビットコインの一億分の一です）"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 120,
-   "problem": "「単純な会計」 suggests bookkeeping rather than an arithmetic breakdown between two selected years. In the same paragraph, 「支出」 can be read as economic expenditure, although the quantity is the bitcoin in coins used up on-chain.",
-   "fix": "「これは選んだ二つの年の数値を使った単純な内訳計算であり、私たちの検定の一つでも、変化の理由を説明するものでもありません。」この段落の「支出」は「使われたビットコインの量」としてください。"
+   "segment": 57,
+   "problem": "「コインに保有されていた価値が、年に何回使われたか」suggests that the same value was used a countable number of times and leaves the underlying amount unclear when reused on its own.",
+   "fix": "コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。"
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 125,
-   "problem": "「ロリポップチャート」 is unexplained jargon in standalone alt text. 「検定まで取っておいた 2026 年」 also makes the year, rather than its data, the thing held out.",
-   "fix": "100 BTC 以上のビットコインのコインについて、年間に使われた量が保有量の何倍だったかを、先端に点の付いた線で示した図です。2014-19 年は 43.7 倍、2020-22 年は 74.4 倍、2023-25 年は 16.8 倍でした。検定まで取っておいた 2026 年のデータ（12月8日まで）では 18.0 倍でした。"
+   "severity": "critical",
+   "segment": 60,
+   "problem": "「コインの大きさ同士は近づきました」states that coin sizes converged. It was their turnover rates that converged; the size bands did not change.",
+   "fix": "2022 年の後には、コインの金額区分ごとの回転率が互いに近づきました。変化は、金額の最も大きい区分だけで起きたわけではありません。三つのことが同時に起きました。"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 128,
-   "problem": "「ロリポップチャート」 is unexplained jargon in standalone alt text, and 「検定まで取っておいた 2026 年」 does not clearly say that the 2026 data were held out.",
-   "fix": "100 BTC 以上のビットコインのコインについて、年間に使われた量が保有量の何倍だったかを、先端に点の付いた線で示した図です。2014-19 年は 43.7 倍、2020-22 年は 74.4 倍、2023-25 年は 16.8 倍でした。検定まで取っておいた 2026 年のデータ（12月8日まで）では 18.0 倍でした。"
+   "segment": 61,
+   "problem": "「コインは遅くなりました」suggests slower transfers rather than a lower rate of use relative to the amount present.",
+   "fix": "0.01 から 1 ビットコインのコインでは、回転率が下がりました。2023–25 年の回転率は、2014–19 年の五分の一から三分の一でした。"
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 141,
-   "problem": "「ウォレットのコイン選択とお釣りの既定設定」 can mean coin selection in general and defaults only for change. The English identifies the wallet defaults for both as possible mechanisms.",
-   "fix": "ウォレットの既定設定（コインの選び方やお釣りの扱い）"
+   "severity": "critical",
+   "segment": 62,
+   "problem": "「最も小さなコインは速くなり、年に一回に満たなかったものが約二回」can read as individual coins moving faster or being used twice. The figures are group-level annual rates.",
+   "fix": "最も少額のコインの区分では、年間使用量が平均保有量の一倍未満から約二倍に増えました。"
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 142,
-   "problem": "「上位の大きさは主に支出が減ったため」 can be read as a finding that economic expenditure fell. The breakdown shows that less bitcoin was used from coins in the largest size groups; it does not show whether holders spent less money.",
-   "fix": "中間の金額区分で回転が鈍ったのは主に保有量が増えたためで、金額の大きい区分では主に使われたビットコインの量が減ったためです。"
+   "severity": "critical",
+   "segment": 63,
+   "problem": "「コインは……年 44 回……74 回から、17 回」attaches the figures directly to coins, suggesting repeated moves by individual coins rather than annual turnover for the band.",
+   "fix": "最も金額の大きい区分でも、回転率は下がりました。100 ビットコイン以上のコインでは、年間使用量は平均保有量の 2014–19 年の 44 倍、2020–22 年の 74 倍から、17 倍に下がりました。"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 153,
-   "problem": "「お金の一片の大きさ」 suggests physical dimensions rather than monetary amount, and 「貯めこまれている」 suggests hoarding rather than ordinary saving. Both alter the economic question for general readers.",
-   "fix": "ビットコインを使っていない方にとっての、より広い問いは、紙幣一枚やコイン一つの金額から、それが貯蓄として保有されているのか、使われているのかがわかるのか、ということです。"
+   "segment": 66,
+   "problem": "「コインに保有されていたビットコインが年に何回使われたか」makes coins sound like holders and can be read as a count of repeat uses.",
+   "fix": "100 BTC 以上のコインから使われたビットコインの年間量は、平均保有量の何倍だったか（人の行動ではなく、コインの移動を測っています）"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 169,
-   "problem": "「より多く動き」「より動きが少ない」 can refer to the amount of bitcoin moved rather than how often it moves. That distinction matters in the translated title of the related study.",
-   "fix": "<b>この研究が背景を補う関連研究：</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins move more; bitcoin overall moves less [少額のビットコインのコインはより頻繁に動く一方、ビットコイン全体では動く頻度が低い]</a>。"
+   "segment": 67,
+   "problem": "「年間回転を示すロリポップチャート」leaves the unit of 43.7, 74.4, 16.8 and 18.0 opaque in standalone alt text.",
+   "fix": "ビットコインのうち、100 BTC 以上のコインから使われた年間量を平均保有量の倍数で示した図です。各線の先端の点が、2014–19 年は 43.7 倍、2020–22 年は 74.4 倍、2023–25 年は 16.8 倍、2026 年は 12月8日までのデータを年率換算して 18.0 倍を示します。2026 年のデータは検定まで別に取っておきました。"
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 241,
-   "problem": "「外部レビュー」 commits to the reading that this check was an external review. The English “outside review” could instead mean that the check was done separately from the review. Those readings give the check different provenance.",
-   "fix": "別途行ったチェックなら「<b>実行後の上下限のチェック（レビューとは別に実施）：</b>」、外部のレビュアーが行ったチェックなら「<b>実行後の上下限のチェック（外部レビュアーが実施）：</b>」としてください。"
+   "segment": 70,
+   "problem": "「年間回転を示すロリポップチャート」again gives the standalone reader no clear unit for the figures.",
+   "fix": "ビットコインのうち、100 BTC 以上のコインから使われた年間量を平均保有量の倍数で示した図です。各線の先端の点が、2014–19 年は 43.7 倍、2020–22 年は 74.4 倍、2023–25 年は 16.8 倍、2026 年は 12月8日までのデータを年率換算して 18.0 倍を示します。2026 年のデータは検定まで別に取っておきました。"
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 295,
-   "problem": "「これは支出側だけ」 can suggest that the check covers economic expenditures. The stated limitation is that it examines only coins that were used up, without recomputing turnover relative to holdings.",
-   "fix": "ここで分析したのは使われたコインだけです。この研究の主要な尺度である回転（フロー ÷ ストック）は、ここでは再計算していません。"
+   "segment": 73,
+   "problem": "「各線は……年間の率で終わっています」does not clearly tell the reader what the endpoint encodes or what the rate measures.",
+   "fix": "各線の先端は、それぞれの期間に 100 BTC 以上のコインから使われたビットコインの年間量が、平均保有量の何倍だったかを示します。"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "「コインが……年に何回使われたか」can make the table values counts of how many times coins were used. The numerator and denominator are amounts of bitcoin, not coin counts.",
+   "fix": "100 BTC 以上のコインから使われたビットコインの年間量（平均保有量の何倍か）"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "「各サイズの変化を……使われたビットコインと保有されたビットコインに分けました」does not specify that it is the change in turnover that is decomposed into changes in two quantities. 「2016 年から 2025 年の間」can also read as a result estimated across the intervening years, not a comparison of two single years.",
+   "fix": "2016 年と 2025 年の二つの年だけを比べ、金額区分ごとの回転率の変化を、使われたビットコインの量の変化と、保有量の変化に分けました。この比較では、中間の区分の回転率低下の約半分かそれ以上が保有量の増加に当たり、1 BTC 以上の区分では、低下の大半が使われたビットコインの量の減少に当たります。"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 84,
+   "problem": "「平均的な一日で保有されていた」obscures that the denominator is average daily stock, and 「ほぼ 45」can suggest nearly 45 rather than an approximation on either side.",
+   "fix": "その区分のコインから一年間に使われたビットコインの量を合計し、その区分の一日あたりの平均保有量で割りました。2014 年から 2025 年の平均では、年間使用量は平均保有量の約 45 倍でした。"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 85,
+   "problem": "「取引がコインを使い切れば」uses an economic-trade word for a protocol transaction just where the text explains why no trade is required.",
+   "fix": "トランザクションがコインを使い切れば、そのビットコインが送り手自身のウォレットに移る場合でも、そのコインは使われたと数えます。"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 86,
+   "problem": "「サイズと年ごとの完全な方法」can imply that there are different methods for each size and year. The English points to the full method and coverage of every size and year.",
+   "fix": "詳しい方法と、すべての金額区分・年の結果は、<a href=\"#how-we-measured\">方法と全結果</a>にあります。"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "「あるサイズ帯を誰が保有しているのか、なぜ動くのか」makes the size band itself the thing owned and moved, obscuring the limitation about the coins within it.",
+   "fix": "各金額区分のコインを誰が保有しているのか、なぜそのコインが動くのかは言えませんし、誰かを特定しようともしていません。"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 91,
+   "problem": "At first use, 「Lightning Network のようなセカンドレイヤー」leaves both the loanword and the relevant distinction from the public blockchain unexplained.",
+   "fix": "ビットコインのブロックチェーンの外で支払いを処理する Lightning Network などの仕組みを使った支払いは、この記録には一切現れません。"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 95,
+   "problem": "「コインとして保有される」frames the question as one about holding behavior. The English asks why more bitcoin ended up in that size range, without classifying what holders did.",
+   "fix": "なぜ 2020 年より後に、0.001 から 1 BTC のコインに含まれるビットコインの量が、それ以前よりもこれほど増えたのでしょうか？"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 112,
+   "problem": "「文脈を与える研究」can label the linked research as providing context for this page. The English says that this page provides context for the linked study.",
+   "fix": "<b>この研究は、次の研究を読む手がかりになります：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか。]。"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "「2020–22 年の b8 の支出の 54%」can be read as a share of economic expenditure or of spending events. It is a share of the amount of bitcoin used from b8 coins.",
+   "fix": "（2020–22 年に b8 のコインから使われたビットコインの総量の 54%、使われた時点での平均経過日数は 0.7 日）"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 128,
+   "problem": "「効果が数えられるため」makes the threshold sound like a rule for counting events. 「八つのコインの大きさの一つ」can also describe one exact amount rather than one of eight ranges.",
+   "fix": "「基準」は、効果を判定する際に、その効果が達している必要のある大きさです。「帯」は、コインを金額で分けた八つの区分の一つです（b1 が最小、b8 が最大）。"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 129,
+   "problem": "「三つのプロトコル（二、三、四）」can be read as protocol numbers. These are the numbers of hypotheses in the three protocols. 「ほかと同時のものではありません」also obscures the limitation that the intervals do not provide joint 95% coverage.",
+   "fix": "多重検定：三つのプロトコルにそれぞれ二つ、三つ、四つ、計九つの仮説があり、これに副次的チェックが一つ加わります。それぞれを、事前に定めた個別の基準で判定しました。多重検定の補正は行っていません。95% は各区間に個別に当てはまる水準であり、すべての区間を合わせた水準ではありません。"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 135,
+   "problem": "「チェーン」first appears without the required gloss. In this definition of observation, a reader needs to know what record it refers to.",
+   "fix": "観察は、チェーン（ビットコインの公開ブロックチェーン）に記録されているものを数え、"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 150,
+   "problem": "「各セルは、そのサイズのすべてのコインの合計」can mean that each cell is a coin count. The cells contain statistics calculated over all coins in scope, including rates and means, rather than a sample.",
+   "fix": "各セルの値は、その金額区分のすべてのコインを対象に集計したもので、標本から求めたものではありません。"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 171,
+   "problem": "「当てはめた比」「八つの帯の ln 回転……を通る直線」can suggest that the ratio itself was fitted or that the line passes through all eight observed values. The line is fitted to those values, and the ratio is derived from its endpoints.",
+   "fix": "検定に用いた統計量は、八つの帯（帯番号 1 から 8）の回転率の自然対数に直線を当てはめ、その直線の両端から求めた最大帯と最小帯の回転率の比です。"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 178,
+   "problem": "「八つすべてを通る直線」again suggests a line through all eight observations, blurring the distinction between the fitted statistic and the observed ratio of the two end bands.",
+   "fix": "八つの帯すべての値に当てはめた直線は、上端が高くなっても、傾きが緩やかになります。"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 196,
+   "problem": "「コインの支出額」「b8 の支出価値」describe economic expenditure by coins rather than the amount of bitcoin used from those coins. The percentages refer to shares of that amount, not payments or counts.",
+   "fix": "作成時の金額が 10,000 BTC 以上だったコインから使われたビットコインの量は、月ごとに正確にわかりますが、ストックは上限と下限の間でしか特定できません。 […] b8 のコインから使われたビットコインの総量に占める、これらのコインから使われた量の割合：5%（2014–19）、54%（2020–22）、14%（2023–25）。"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 202,
+   "problem": "「支出」makes the decomposition and its percentages sound like a breakdown of economic expenditure. The measured flow is bitcoin used, whether or not there was a payment.",
+   "fix": "<b>2016 年から 2025 年への変化の分解（記述的、検定ではない）：</b>回転率の自然対数の変化を、使われたビットコインの量の変化とストックの変化に分けました。0.001–0.01 BTC：ストック +357%。0.01–0.1 BTC：使用量 −50%、ストック +223%。0.1–1 BTC：−68%、+173%。1–10 BTC：−71%、+60%（低下の 72% が使用量の減少による）。10–100 BTC：−66%、+5%（95%）。100+ BTC：−81%、+23%（89%）。"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 204,
+   "problem": "「コインベーストランザクション」is left unexplained at first use and can be mistaken for a transaction involving the exchange Coinbase.",
+   "fix": "<b>コイン：</b>コインベーストランザクション（ブロックの作成者が報酬を受け取るための特別なトランザクション）を含む、あらゆるトランザクションから作られた、1,000 sats 以上の使用可能なトランザクション出力。"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 207,
+   "problem": "「作られたコインと sats、使われたコインと sats」does not clearly distinguish the counts of coins from the bitcoin amounts recorded in sats. The row does not contain the coins themselves.",
+   "fix": "結果は、UTC の日と帯ごとに一行です（作られたコインの個数と sats 単位の量、使われたコインの個数と sats 単位の量、使われたコインの経過ブロック数の合計）。"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 217,
+   "problem": "「ブロック 979,414 で再構成したストックが発行量の」attaches the block reference to the reconstruction rather than clearly identifying cumulative issuance through that block as the denominator.",
+   "fix": "T0：再構成したストックが、ブロック 979,414 までに発行されたビットコイン総量の 99.9% から 100% の間にあり、どの日のどの帯にも負のストックがないこと。満たさなければ中止：通過（99.9996%）。"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 251,
+   "problem": "「社内の記録」adds that the record was internal to a company. The disclosure says only that it was the project's own internal record.",
+   "fix": "コミット（プロジェクトの内部記録）により、確認データを集める前に凍結。"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 264,
+   "problem": "「勾配は構成後も残る」turns adjustment for transaction construction into a temporal claim. 「使われる側だけ」also obscures the limitation that this check covers only coins when used, not stock or turnover.",
+   "fix": "事前に固定した結果区分：<b>トランザクションの組み立て方の違いを調整しても勾配は残る</b>。 […] この確認は、使われたコインだけを対象としています。この研究の主な指標である回転率（フロー ÷ ストック）は、ここでは再計算していません。"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 265,
+   "problem": "「それぞれがどれだけ使われるか」can mean how much of each individual coin is used, rather than how often coins are used at each size.",
+   "fix": "測り方：コインの金額と、金額区分ごとの使用頻度"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "「その帯は……平均保有量の十倍を使った」turns a size band into a spender. The definition concerns two measured amounts, not an action by the band.",
+   "fix": "回転率が 10 なら、その帯のコインから一年間に使われたビットコインの量が、平均保有量の十倍だったという意味です。"
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 268,
+   "problem": "「平均約一週間しか存在しておらず」adds an 'only' judgment to the reported duration. The English gives an approximate average without that emphasis.",
+   "fix": "10 BTC 以上のコインでは、作られてから使われるまでの期間は平均約一週間で、最も少額のコインでは約三か月でした。"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 272,
+   "problem": "「コインに保有されていたビットコインが年に何回」assigns holding to coins and can make the shading look like a repeat-use count.",
+   "fix": "コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。色が濃いほど、その倍率が高くなります。"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 273,
+   "problem": "「年間回転」「濃いセルほど速い」leave the unit opaque and describe speed rather than the rate represented by the shading.",
+   "fix": "ビットコインのコインを八つの金額区分に分け、年間使用量が平均保有量の何倍だったかを色で示した図です。対象は 2014 年から 2025 年と、2026 年の 12月8日まで（年率換算）です。色が濃いほど倍率が高くなります。100 BTC 以上の区分は、通年データのある 12 年のうち 8 年で最も倍率が高く、三位を下回った年はありません。2020 年以降、中間の区分（0.01 から 1 BTC）は色が薄くなり、最も少額の区分はわずかに濃くなりました。100 BTC 以上の区分は 2022 年に 106.8 倍でピークに達し、2023 年以降は 12.7 倍から 19.1 倍でした。"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 283,
+   "problem": "The duplicate alt text again uses 「年間回転」「濃いセルほど速い」, which do not tell a standalone reader what the shading or figures measure.",
+   "fix": "ビットコインのコインを八つの金額区分に分け、年間使用量が平均保有量の何倍だったかを色で示した図です。対象は 2014 年から 2025 年と、2026 年の 12月8日まで（年率換算）です。色が濃いほど倍率が高くなります。100 BTC 以上の区分は、通年データのある 12 年のうち 8 年で最も倍率が高く、三位を下回った年はありません。2020 年以降、中間の区分（0.01 から 1 BTC）は色が薄くなり、最も少額の区分はわずかに濃くなりました。100 BTC 以上の区分は 2022 年に 106.8 倍でピークに達し、2023 年以降は 12.7 倍から 19.1 倍でした。"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 293,
+   "problem": "「同じ倍率で速くなります」can mean that the coins move faster in transit. What increases by approximately the same factor per shade is the plotted turnover rate.",
+   "fix": "色が一段濃くなるごとに、回転率はおおむね同じ倍率で高くなります。"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 305,
+   "problem": "「各サイズのコインに保有されていた価値が、年に何回使われたか」makes coins sound like holders and suggests a repeat-use count rather than a ratio of bitcoin amounts.",
+   "fix": "コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 310,
+   "problem": "「最も小さいコイン……年約二回に速まり」「100 BTC 以上のコインは……17 回」can make the figures read as times individual coins moved. These are annual rates for size groups.",
+   "fix": "最も少額の区分（1,000 から 10,000 sats）では、年間使用量が平均保有量の一倍未満から約二倍になりました。最も金額の大きい区分（100 BTC 以上）では、2014–19 年の 44 倍、2020–22 年の 74 倍から、17 倍に下がりました。"
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 312,
+   "problem": "「5% を大きく上回りました」adds an intensifier to the numerical comparison, and 「平均 0.7 日しか」adds 'only' to the mean. Neither emphasis is in the English.",
+   "fix": "この三年間、100 BTC 以上のコインから使われたビットコイン全体のうち、10,000 BTC 以上のコインが占めた割合は 54% で、2014–19 年は 5% でした。使われたコインは、作られてから平均 0.7 日が経過していました。"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 313,
+   "problem": "「コインによる使用の半分超」can be read as more than half the uses or events. The share is of the amount of bitcoin used, and the standalone title should name Bitcoin rather than relying on the ticker alone.",
+   "fix": "2020–22 年に 100+ BTC のコインから使われたビットコインの半分超は、10,000+ BTC のコインからでした"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 314,
+   "problem": "「コインによる使用のうち」does not identify whether the chart shows a share of uses, coins or bitcoin amounts. The denominator is the amount of bitcoin used from 100+ BTC coins.",
+   "fix": "コインはビットコインのひとまとまりであり、人ではありません。100+ BTC のコインから使われたビットコインの総量のうち、10,000+ BTC のコインから使われた分の割合"
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "「使用全体」leaves the denominator of 5%, 54% and 14% open to a count-of-uses reading. The percentages are shares of the total bitcoin amount used.",
+   "fix": "100+ BTC のコインから使われたビットコインの総量に占める、10,000 BTC 以上のコインから使われた分の割合を示す棒グラフです。2014-19 年は 5%、2020-22 年は 54%、2023-25 年は 14% でした。これらの大きなコインが作られてから使われるまでの平均は、それぞれ 31 日、0.7 日、19 日でした。"
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 320,
+   "problem": "The duplicate alt text also says 「使用全体」without making clear that the percentages are shares of the amount of bitcoin, not counts of events.",
+   "fix": "100+ BTC のコインから使われたビットコインの総量に占める、10,000 BTC 以上のコインから使われた分の割合を示す棒グラフです。2014-19 年は 5%、2020-22 年は 54%、2023-25 年は 14% でした。これらの大きなコインが作られてから使われるまでの平均は、それぞれ 31 日、0.7 日、19 日でした。"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 328,
+   "problem": "「使われた分」「コインから出た割合」leave the table's percentage denominator implicit. It is a share of bitcoin amounts, not a share of coins.",
+   "fix": "100+ BTC のコインから使われたビットコインの総量に占める、10,000+ BTC のコインから使われた分の割合"
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 334,
+   "problem": "「その保有量を正確に把握しにくい」can sound as if the amount contained in each coin is unknown. The limitation is how much these short-lived coins contributed to the measured stock.",
+   "fix": "作成から数時間以内に使われるコインが保有量にどれだけ含まれていたかは、作成時点が週単位、使用時点が月単位の記録からは正確に把握しにくいからです。"
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 337,
+   "problem": "「動く速さが近づいた」makes the standalone title sound like a finding about transfer speed. The chart compares how often value moved relative to the amount present.",
+   "fix": "ビットコインでは、2023–25 年に高額のコインと少額のコインが動く頻度の差が縮まりました"
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 338,
+   "problem": "「コインに保有されていたビットコインが年に何回」makes coins sound like holders and suggests a count rather than normalized turnover.",
+   "fix": "三つの期間について、コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。"
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 339,
+   "problem": "「三つの時代」「回転を示す傾斜グラフ」「当てはめた最大と最小の差」leave a standalone reader without a clear measure, unit, or explanation of what the multiples compare.",
+   "fix": "ビットコインのコインを金額別に分け、年間使用量が平均保有量の何倍だったかを三つの期間にわたって線で示した図です（対数目盛）。100 BTC 以上の区分は順に 43.7 倍、74.4 倍、16.8 倍、最も少額の区分は 0.66 倍、0.65 倍、1.95 倍でした。2023-25 年には線が近づきました。全区分の傾向から推定した最大区分と最小区分の回転率の比は、順に 54 倍、38 倍、6.5 倍でした。"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 349,
+   "problem": "The duplicate alt text also uses 「回転を示す傾斜グラフ」and 「当てはめた最大と最小の差」without clearly identifying the plotted rates or the ratio.",
+   "fix": "ビットコインのコインを金額別に分け、年間使用量が平均保有量の何倍だったかを三つの期間にわたって線で示した図です（対数目盛）。100 BTC 以上の区分は順に 43.7 倍、74.4 倍、16.8 倍、最も少額の区分は 0.66 倍、0.65 倍、1.95 倍でした。2023-25 年には線が近づきました。全区分の傾向から推定した最大区分と最小区分の回転率の比は、順に 54 倍、38 倍、6.5 倍でした。"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 359,
+   "problem": "「サイズ同士の振る舞いが似てきている」「一段ごとに倍率がかかります」obscure that the rates are converging and that equal steps on the scale represent multiplicative changes.",
+   "fix": "線が近づくほど、金額区分ごとの回転率の差が小さくなっています。目盛りを一段進むごとに、値は一定の倍率で変わります。"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 370,
+   "problem": "「コインに保有されていた価値が、年に何回使われたか」again suggests coins holding value and a count of repeated uses.",
+   "fix": "コインの金額別に、ビットコインの年間使用量が平均保有量の何倍だったかを示します。"
+  },
+  {
+   "id": "F67",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "「コインからの支出」「主に支出の減少」turn the measured movement of bitcoin into economic expenditure. That changes what the 72%–95% breakdown describes.",
+   "fix": "0.01 から 1 BTC のコインから使われたビットコインの量も減りました。1 BTC 以上のコインでは、回転率低下の 72% から 95% が使用量の減少に当たります。最も少額の区分では、保有量よりも使用量のほうが大きく増えたため、回転率が上がりました。"
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 376,
+   "problem": "「2022 年以降」includes 2022, whereas this note says after 2022. 「そのサイズが大きく変化」says size changed instead of its rate, and 「倍々」implies doubling, which the stated scale does not do.",
+   "fix": "<b>2022 年の後、コインの金額による回転率の差は縮まりました。</b>各行は一つの金額区分を表し、各点はその区分の一つの期間における回転率を示します。同じ行で点が離れているほど、その区分の回転率が大きく変化したことを示します。目盛りは、1、3、10、30、100 と、値を足すのではなく倍率で進みます。2023–25 年（濃い点）には、区分ごとの回転率が以前よりずっと近くなりました。"
+  },
+  {
+   "id": "F69",
+   "severity": "critical",
+   "segment": 377,
+   "problem": "「年間使用回数」presents the endpoint as an event count. The figure shows annual turnover, including the annualized rate for the partial 2026 data.",
+   "fix": "各線の先端は、それぞれの期間に 100 BTC 以上のコインから使われたビットコインの年間量が、平均保有量の何倍だったかを示します。白抜きの点は、検定を固定した時点では見ていなかった 2026 年のデータを、12月8日までで年率換算した値です。事前に定めた確認は、その値が 2020–22 年の水準の半分以下だったかどうかです。"
+  },
+  {
+   "id": "F70",
+   "severity": "critical",
+   "segment": 380,
+   "problem": "「支出を変えるもの」suggests that the untested mechanisms would affect economic expenditure. The English distinguishes the measured flow of bitcoin from the measured stock.",
+   "fix": "これらのうち、使われるビットコインの量に影響するもの、保有量に影響するもの、両方に影響するものがありますが、ここではどれも検証していません。"
+  },
+  {
+   "id": "F71",
+   "severity": "critical",
+   "segment": 381,
+   "problem": "「上位の大きさは主に支出が減ったため」turns a change in measured bitcoin movement into a claim about economic expenditure.",
+   "fix": "中間の金額区分では保有量の増加が、金額の大きい区分では使われたビットコインの量の減少が、それぞれ回転率低下の主な要因でした。"
+  },
+  {
+   "id": "F72",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "「変わるもの」drops 'would' in a table of possible, mostly untested explanations. It presents the effects as actual rather than conditional.",
+   "fix": "この説明が当てはまる場合に変わる指標"
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 388,
+   "problem": "「事業者がウォレットの管理方法を変えた」states as a fact what the English lists as an untested explanation.",
+   "fix": "少数の大規模な事業者がウォレットの管理方法を変えた可能性"
+  },
+  {
+   "id": "F74",
+   "severity": "critical",
+   "segment": 391,
+   "problem": "「コストを上げたり下げたりした」states that fees did have this effect. The row lists a possible explanation that was not tested.",
+   "fix": "手数料の違いにより、少額のコインを動かすコストが年によって高くなったり低くなったりした可能性"
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 397,
+   "problem": "「帯の間で金額が移る」can imply that existing coins switch fixed bitcoin bands. The row concerns price changes shifting the band into which a given dollar amount falls, as segment 399 specifies.",
+   "fix": "価格が変動し、同じドル額でも、ビットコイン建ての固定された金額区分のうち該当する区分が変わること"
+  },
+  {
+   "id": "F76",
+   "severity": "critical",
+   "segment": 404,
+   "problem": "「高額紙幣は貯蓄として広く保有されていました」is a separate factual statement. The English presents it as part of the European Central Bank's estimate.",
+   "fix": "<a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">欧州中央銀行</a>は、2019 年にはユーロ紙幣の総額の約 80% がユーロ圏内の支払いに使われず、高額紙幣が広く貯蓄として保有されていたと推計しました。"
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 416,
+   "problem": "「生のオンチェーン支出」「出力の大きさ別に分けた支出」suggest actual expenditure, even though the passage explicitly includes internal moves and change outputs.",
+   "fix": "補正前のオンチェーンの使用量には、事業者内部でのコインの移動も含まれます。 […] 商用のダッシュボードも、使われたビットコインの量を出力の金額別に示しています。"
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 421,
+   "problem": "「作られたコインと sats、使われたコインと sats」does not distinguish aggregate coin counts from bitcoin amounts and can suggest that the published table lists the coins themselves.",
+   "fix": "（作られたコインの個数と sats 単位の量、使われたコインの個数と sats 単位の量、使われたコインの経過ブロック数の合計、2009-01-03 から 2026-12-09）"
+  },
+  {
+   "id": "F79",
+   "severity": "major",
+   "segment": 426,
+   "problem": "「社内のコミット」adds a company setting to the provenance disclosure. The distinction is between the project's own internal record and the public Bitcoin timestamp.",
+   "fix": "二か所の「社内のコミット」を「プロジェクト内のコミット」に置き換えます。"
+  },
+  {
+   "id": "F80",
+   "severity": "major",
+   "segment": 432,
+   "problem": "「社内の記録」again adds company provenance that the English does not state.",
+   "fix": "コミット（プロジェクトの内部記録）"
+  },
+  {
+   "id": "F81",
+   "severity": "critical",
+   "segment": 433,
+   "problem": "「勾配は構成後も残る」sounds like a statement about what happened after construction. The result is that the gradient persists after adjusting for differences in how transactions are constructed.",
+   "fix": "完了（2026年12月12日）：トランザクションの組み立て方の違いを調整しても勾配は残ります"
+  },
+  {
+   "id": "F82",
+   "severity": "critical",
+   "segment": 440,
+   "problem": "「実行の後に作成した、期間の検定のマニフェストのビットコインのタイムスタンプ」can attach 'made after the run' to the manifest. The chronology disclosure is specifically that the timestamp was applied after the run.",
+   "fix": "期間の検定を実行した後、そのマニフェストにビットコインでタイムスタンプを付けた"
+  },
+  {
+   "id": "F83",
+   "severity": "critical",
+   "segment": 442,
+   "problem": "「機械可読な出力（data/p009c_correction.json）の訂正記録」labels the correction filename as the test output. It names the separate correction record; data/p009c_results.json is the untouched output.",
+   "fix": "期間の検定の機械可読な出力に対する訂正記録（data/p009c_correction.json）：別ファイルであり、再実行の結果でも、確認結果の差し替えでもありません。凍結した出力（data/p009c_results.json）は変更せずに公開し、訂正記録はその隣に置いています。H3 の判定は、文書に記載した判定ルールに従います。"
   }
  ],
  "could_not_verify": [
-  "Segment 241: whether “outside review” means the check was performed outside the review process or by an external reviewer."
+  "Whether the Japanese title in segment 112 exactly matches the linked study's published Japanese title, or whether labels pointing to sections on other pages match those pages' headings.",
+  "Whether the rendered chart labels, captions, and alt text match the supplied segments; the chart images and rendered page were not provided."
  ],
  "responses": {}
 }
