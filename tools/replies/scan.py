@@ -299,27 +299,31 @@ def load_state(store):
 
 
 def run(store, dry_run=False, now=None, sources=None):
+    """Each channel keeps its own clock: it moves only when that channel was actually read, so a channel that is off
+    (X, YouTube without a key) or a partial run (--only-manual) never makes another channel skip a day."""
     now = now or now_utc()
     state = load_state(store)
-    since = (parse_time(state['last_run']) - dt.timedelta(days=OVERLAP_DAYS)) if state.get('last_run') \
-        else now - dt.timedelta(days=FIRST_RUN_DAYS)
+    clock = state.setdefault('clock', {})
     sources = sources or {'bluesky': src_bluesky, 'nostr': src_nostr, 'youtube': src_youtube, 'x': src_x,
                           'manual': lambda since: src_manual(store)}
     items, skipped, counts = [], {}, {}
     for name, fn in sources.items():
+        since = (parse_time(clock[name]) - dt.timedelta(days=OVERLAP_DAYS)) if clock.get(name) \
+            else now - dt.timedelta(days=FIRST_RUN_DAYS)
         try:
             got = fn(since)
         except SkipSource as e:
             skipped[name] = str(e)
             continue
         except Exception as e:                       # a failing channel never hides the others; say which and why
-            skipped[name] = f'{type(e).__name__}'
+            skipped[name] = f'failed: {type(e).__name__}'
             continue
         new = [i for i in got if i['id'] not in state['seen']]
         counts[name] = {'found': len(got), 'new': len(new)}
         items += new
+        clock[name] = iso(now)
     items.sort(key=lambda i: i['date'])
-    print(f'Reply scan {iso(now)}: since {iso(since)}; ' + '; '.join(f'{k} {v["new"]} new of {v["found"]}' for k, v in counts.items())
+    print(f'Reply scan {iso(now)}: ' + '; '.join(f'{k} {v["new"]} new of {v["found"]}' for k, v in counts.items())
           + ('; not scanned: ' + ', '.join(f'{k} ({v})' for k, v in skipped.items()) if skipped else ''))
     if not dry_run:
         os.makedirs(os.path.join(store, 'inbox'), exist_ok=True)
@@ -329,9 +333,9 @@ def run(store, dry_run=False, now=None, sources=None):
                     f.write(json.dumps(i, ensure_ascii=False) + '\n')
         for i in items:
             state['seen'][i['id']] = i['date']
-        if not skipped or counts:                    # only move the clock when at least one channel was read
-            state['last_run'] = iso(now) if not skipped else state['last_run'] or iso(since)
-        state['skipped'] = skipped
+        state.setdefault('skipped', {}).update({k: v for k, v in skipped.items()})
+        for k in counts:
+            state['skipped'].pop(k, None)
         with open(os.path.join(store, 'state.json'), 'w') as f:
             json.dump(state, f, indent=1, sort_keys=True)
     return items, counts, skipped

@@ -48,15 +48,20 @@ class T(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertEqual((out[0]['kind'], out[0]['our_note'], out[0]['display']), ('reply', 'our note', 'Bee'))
 
-    def test_run_dedupes_and_keeps_clock_when_channel_skipped(self):
+    def test_run_dedupes_and_per_channel_clock(self):
         item = {'id': 'bluesky:1', 'date': '2026-12-21T10:00:00Z'}
-        def bad(since): raise S.SkipSource('no login')
+        def off(since): raise S.SkipSource('off')
         with tempfile.TemporaryDirectory() as d:
-            S.run(d, now=NOW, sources={'bluesky': lambda s: [item], 'nostr': bad})
-            self.assertEqual(S.load_state(d)['last_run'], '2026-12-07T12:00:00Z')   # clock not advanced: a channel was missed
-            items, _, _ = S.run(d, now=NOW, sources={'bluesky': lambda s: [item], 'nostr': lambda s: []})
+            S.run(d, now=NOW, sources={'bluesky': lambda s: [item], 'x': off})
+            st = S.load_state(d)
+            self.assertEqual(st['clock'], {'bluesky': '2026-12-21T12:00:00Z'})        # off channel has no clock
+            self.assertIn('x', st['skipped'])
+            later = NOW + dt.timedelta(days=1)
+            seen_since = []
+            def bs(since): seen_since.append(since); return [item]
+            items, _, _ = S.run(d, now=later, sources={'bluesky': bs, 'x': off})
             self.assertEqual(items, [])
-            self.assertEqual(S.load_state(d)['last_run'], '2026-12-21T12:00:00Z')
+            self.assertEqual(seen_since[0], NOW - dt.timedelta(days=S.OVERLAP_DAYS))   # clock advanced, window does not grow
             self.assertEqual(len(open(os.path.join(d, 'inbox', '2026-12-21.jsonl')).readlines()), 1)
 
     def test_youtube(self):
