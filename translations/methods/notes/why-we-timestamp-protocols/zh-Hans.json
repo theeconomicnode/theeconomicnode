@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "我们为什么在查看结果之前为所用的检验加盖时间戳"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "为什么我们要在看到结果之前确定检验？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "我们为什么在查看结果之前为所用的检验加盖时间戳"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "为什么我们要在看到结果之前确定检验？"
   },
   {
    "kind": "text",
-   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "在数据中发现的模式，几乎总能在事后找到解释。因此，在运行用于确认或否定某个结果的检验之前，我们会写明判定该结果的确切方式，并把该文件的数字指纹记录在比特币区块链上。"
+   "en": "Before we run a test, we write down how we will judge the result. Then we record a proof of that written plan in Bitcoin's public record, which nobody, including us, can change afterwards. Anyone can check that the plan existed by a certain date. If that date is before the results existed, we cannot have rewritten the rules after seeing the answer.",
+   "tr": "在运行检验之前，我们先写下将如何判定结果。然后，我们把这份书面方案的证明记录在比特币的公开记录中，此后无人能够更改，包括我们自己。任何人都可以核实该方案在某个日期已经存在。如果这个日期早于结果出现之前，我们就不可能在看到答案之后改写规则。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> think of sealing your prediction in an envelope, with the date stamped by someone neither side controls, before the match is played. The plans for our first studies were recorded this way in December 2026, before their final tests were run.",
+   "tr": "<b>例如：</b>想象在比赛开始之前，把你的预测封进信封，并由双方都不控制的第三方在上面盖上日期。我们首批研究的方案于2026年12月以这种方式记录，当时它们的最终检验尚未运行。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明我们如何工作。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "在数据中发现的模式，几乎总能在事后找到解释。因此，在运行用于确认或否定某个结果的检验之前，我们会写明判定该结果的确切方式，并把该文件的数字指纹记录在比特币区块链上。"
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
-   "tr": "<b>证明。</b>一个体积较小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明就完整了。"
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof file is updated with the path to that block, and the proof is complete.",
+   "tr": "<b>证明。</b>一个体积较小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明文件就会更新为通往该区块的路径，证明也就完整了。"
   },
   {
    "kind": "text",
@@ -179,23 +189,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
-   "tr": "<b>尚未在已发表的研究中得到展示：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与该结果原定要通过的检验进行比较。第一项研究发表后，项目外的人就可以进行这些核查。每项研究都将附上其方案、证明文件和一份声明。声明将说明是否完全遵循了方案，并逐一列出任何偏离。"
+   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "<b>现已可供核查：</b>每项已发表的研究都附有其方案、证明文件，以及一份关于方案是否被严格遵循、列出任何偏差的说明，任何人都可以对照比特币进行核查。第一项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]于2026年12月10日发表，附有确认方案、修订及两份证明文件。每项研究的完整流程见<a href=\"/methods/\">我们的方法如何运作</a>。"
   },
   {
    "kind": "text",
-   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
-   "tr": "在此之前，本说明描述的是我们遵循的程序，而不是经他人验证过的程序。每项研究经历的完整流程，请参见<a href=\"/methods/\">我们的方法如何运作</a>。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
-   "tr": "<b>2026年12月10日更新：</b>我们的第一项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]现已发布，并附有确认方案、该方案的修订以及这两份证明文件，因此任何人都可以对照比特币核验这些文件。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>2026年12月13日更新：</b>我们的第二项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [金额较小的比特币单元更常被花费]没有达到这一标准。在该轮检验开始前十秒，我们通过内部记录中一次注明日期的提交冻结了该方案。但当时无法加盖时间戳，因此该方案是在该轮检验结束后才在比特币上加盖时间戳的。这份证明只能说明，该方案最迟在那个较晚的日期就已存在。自12月10日以来冻结的其他几份方案，同样是在执行检验之后才加盖时间戳。12月13日，我们把冻结过的每一份方案都列入了公开的方案账本，写明其真实日期，以及时间戳是在执行检验之前还是之后加盖的；没有更改任何日期。从那天起，新方案会自动加盖时间戳，而且在方案的时间戳于比特币区块中得到确认之前，不能开始执行检验。每项研究都会说明自己具有哪种证据。"
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>2026年12月13日更新：</b>我们的第二项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费比以前更多还是更少？]没有达到这一标准。在该轮检验开始前十秒，我们通过内部记录中一次注明日期的提交冻结了该方案。但当时无法加盖时间戳，因此该方案是在该轮检验结束后才在比特币上加盖时间戳的。这份证明只能说明，该方案最迟在那个较晚的日期就已存在。自12月10日以来冻结的其他几份方案，同样是在执行检验之后才加盖时间戳。12月13日，我们把冻结过的每一份方案都列入了公开的方案账本，写明其真实日期，以及时间戳是在执行检验之前还是之后加盖的；没有更改任何日期。从那天起，新方案会自动加盖时间戳，而且在方案的时间戳于比特币区块中得到确认之前，不能开始执行检验。每项研究都会说明自己具有哪种证据。"
   },
   {
    "kind": "text",
@@ -224,6 +224,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> It was the first study published together with its plan and the proof of when that plan existed.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]它是首项与其方案、以及该方案何时存在的证明一同发表的研究。"
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "关于本说明"
   },
@@ -246,6 +251,16 @@
    "kind": "text",
    "en": "December 9, 2026",
    "tr": "2026年12月9日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -284,8 +299,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
-   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [我们为什么在查看结果之前为所用的检验加盖时间戳]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+   "en": "The Economic Node (2026). Why do we fix our tests before we see the results?. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). 为什么我们要在看到结果之前确定检验？. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ]
 }

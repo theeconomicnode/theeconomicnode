@@ -100,9 +100,15 @@ def context(site, facts, sj, doc, files):
          'written, not about where the price goes.',
          '7. Outputs, payments, transactions and entities are different things; use the study\'s terms.', '',
          '## The study', '',
-         f'- Title: {facts["title"]}' + (f' (study #{facts["studyNumber"]})' if facts.get('studyNumber') else ''),
+         f'- Title: {facts["title"]}',
          f'- Publisher: {site["name"]}, an independent research project. Version {facts.get("version")}, published {facts.get("published")}'
          + (f', updated {facts["updated"]}' if facts.get('updated') and facts['updated'] != facts.get('published') else '') + '.']
+    ql = sj.get('quote_line') if isinstance(sj.get('quote_line'), dict) else {}
+    if ql.get('finding') and ql.get('limit') and '## Rules for the assistant' in L:
+        # One quotable pair, written with the study (study.json quote_line; discovery audit, Dec 20, 2026): the finding and
+        # the limit that must travel with it, near the top so an assistant that quotes one line still keeps the limit.
+        at = L.index('## Rules for the assistant')
+        L[at:at] = ['## Say it like this', '', f'- Finding: {ql["finding"]}', f'- Keep with it: {ql["limit"]}', '']
     for k, lab in (('question', 'Research question'), ('finding', 'Finding in one sentence'), ('shortAnswer', 'Short answer'),
                    ('outcome', 'Research outcome'), ('claimType', 'Claim type'), ('population', 'Population'),
                    ('period', 'Period'), ('measurement', 'Measurement'), ('doesNotShow', 'What it does not show'),

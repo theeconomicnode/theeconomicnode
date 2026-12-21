@@ -1,6 +1,8 @@
-<!--{"title":"When a transaction is not a payment","description":"Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.","path":"/methods/notes/when-a-transaction-is-not-a-payment/","nav":"methods","kind":"methods-note","date":"2026-12-12","seo_title":"When a transaction is not a payment | The Economic Node"}-->
-<h1>When a transaction is not a payment</h1>
-<p class="lede">The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say "outputs" and "transactions" where others might say "payments" or "people". This note explains why, using the published data of our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>.</p>
+<!--{"title":"Why isn't every Bitcoin transaction a payment?","description":"Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.","path":"/methods/notes/when-a-transaction-is-not-a-payment/","nav":"methods","kind":"methods-note","date":"2026-12-12","seo_title":"When a transaction is not a payment | The Economic Node","updated":"2026-12-20"}-->
+<h1>Why isn't every Bitcoin transaction a payment?</h1>
+<p class="lede">Bitcoin's public record shows bitcoin moving, but not why. Paying someone often leaves two amounts on the record: the payment and the change coming back, like change from a banknote. One transaction can pay a hundred people at once, and moving bitcoin between your own wallets pays nobody. So counting transactions is not counting payments, and our studies never treat it that way.</p>
+<p class="eg"><b>For example:</b> you hold bitcoin worth $100 in one piece and pay a shop $30. The record shows two new amounts: $30 to the shop and about $70 back to you. Nothing on the record says which of the two was the payment.</p>
+<p>The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say "outputs" and "transactions" where others might say "payments" or "people". This note explains why, using the published data of our study <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>.</p>
 
 <h2>What the chain actually records</h2>
 <p>A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.</p>
@@ -14,8 +16,8 @@
 <p>And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.</p>
 
 <h2>Why it matters: composition moves the averages</h2>
-<p>The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:</p>
-<div class="tblwrap"><table>
+<p>The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:</p>
+<div class="tblwrap" tabindex="0"><table>
 <thead><tr><th>Year</th><th>Outputs (millions)</th><th>Simple</th><th>Batch</th><th>Consolidation</th><th>Other</th></tr></thead>
 <tbody>
 <tr><td>2013</td><td>46.5</td><td>74.1%</td><td>16.0%</td><td>0.6%</td><td>9.3%</td></tr>
@@ -59,3 +61,5 @@ for year in ["2013", "2017", "2021", "2025"]:
 
 <h2>What this note does not cover</h2>
 <p>The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.</p>
+
+<p class="next"><b>Read this next:</b> <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.</p>

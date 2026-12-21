@@ -1,0 +1,20 @@
+# Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-narrated
+
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.07.
+
+Hold publication. The description makes an estimated shift in the last block’s recorded time sound like a measured change by miners, and the title and caveat need plain wording; have a human editor check the same distinction in the narration.
+
+## Findings
+
+- **F1** (critical, rule 2, YouTube part 1, finding; claim table, first claim): “Their recorded times were barely pushed” sounds as though miners moved the recorded times of multiple blocks. The study estimated a shift for the last block before each reset only, and its measure can move without anyone changing a clock. The cause is unknown.  
+  Fix: Say: “The time written into the last block before a reset was estimated to be 74 seconds later than expected on average, below the 600 seconds we had set as the smallest shift that would matter. The shift has no known cause.” Use the same wording in the claim table.
+- **F2** (critical, rule 0, Video title): “Bitcoin’s difficulty clock” is a study term left unexplained in the title. “No sign of miners gaming” also leaves out that the study looked for a meaningful effect across the network as a whole, not what individual miners did.  
+  Fix: Use a plain question: “Do Bitcoin miners work together to make mining easier at the reset of how hard it is to mine?”
+- **F3** (critical, rule 0, YouTube part 1, caveat; claim table, second claim): “Effects smaller than the bars we set in advance” does not explain that the bars are the smallest changes the study decided would matter. “Offsetting behaviour” leaves the reader to work out what could cancel out. The final “because” also makes the network-wide view sound like the reason for both limitations, when it specifically explains why the study can miss what individual miners or pools do.  
+  Fix: Say: “We can’t rule out effects smaller than the amounts we decided in advance would matter. The study sees only the network as a whole, so it can miss what one miner or pool does, or what happens if some miners slow down while others speed up.”
+- **F4** (major, rule 2, YouTube part 1, slowdown finding): “Blocks did not meaningfully slow before resets” does not say that the test measured the last day. The description gives the reset frequency, but not the tested sample, date range or result that lets a reader understand “meaningfully”.  
+  Fix: Say: “Across 235 two-week periods, every other period from December 2009 to late November 2026, blocks on the last day came about 1.6% slower than the pace set by the preceding days, after allowing for the same comparison in the middle of the period. We had set 5% in advance as the smallest slowdown that would matter.” Put the measured results before the interpretation about coordination.
+- **F5** (major, rule 5, Video chart and alt text): “The study’s key chart” and “its caption” do not tell the reader what the chart plots. The supplied text also does not establish whether the on-screen chart retains its source, units, date range and meaningful caption.  
+  Fix: Describe the chart as showing each estimate as a percentage of the smallest effect set in advance, with 100% marking that amount. On screen, retain the published caption and credit The Economic Node. Identify the 235 tested periods from December 2009 to late November 2026 and distinguish them from the other half, which was explored first and runs through December 12, 2026.
+- **F6** (minor, rule 0, YouTube part 1, study link and sign-off): The paragraph beginning “The study’s summary, read by an AI-generated voice” separates the caveat from the study link. The sign-off also folds the fixed promise line into “The Economic Node: understanding Bitcoin’s economy, one finding at a time.”  
+  Fix: Move the study link directly after the caveat and put the narration disclosure below it. Use the promise line as written: “Understanding Bitcoin's economy, one finding at a time.”

@@ -1,0 +1,69 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "zh-Hans",
+ "translation_sha256": "21203b57ddb94a1a649a68c575fcd556382b7f170a8196934557c26849ccb51c",
+ "source_sha256": "3330ea72268a2802458556e5febb90474189bcab3d2cfeb35e7ad849eca0a8ec",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31027,
+ "tokens_in": 7827,
+ "tokens_out": 2545,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 7827,
+  "completion_tokens": 2545,
+  "total_tokens": 10372,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2359,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Yes. The supplied segments are faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
+ "findings": [],
+ "could_not_verify": [
+  "The chart and its axis labels were not supplied, so I could not verify whether “bitcoin-round amounts falling” in segment 32 refers to a falling count or a falling share.",
+  "The live interface was not supplied, so I could not verify that the labels in segments 9–13 match the controls readers will see.",
+  "The credit-band text and the HTML, Python, Markdown, and command-line examples introduced in segments 16 and 19–25 were not included in the review material."
+ ],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "aff93e185c05de28259ef84710f4b19d4f1aae043557a9138b07b8e3ed115475",
+   "date": "2026-12-21",
+   "segments": 11,
+   "delta": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    29,
+    38,
+    44,
+    45,
+    53
+   ],
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+  },
+  {
+   "from_translation_sha256": "c320194056f1a28f063fc8086cf1b3f16b69bfa60a9afac3911d78f2163e5dbd",
+   "date": "2026-12-21",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Cloudflare Worker for The Economic Node research MCP server (tools/mcp/worker.js; free plan, no state, no secrets).
+# Deployed by .github/workflows/mcp-server.yml with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (environment
+# "distribution", the same account as the Bluesky feed Worker). It reads only the public website.
+name = "ten-research-mcp"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SITE = "https://theeconomicnode.com"

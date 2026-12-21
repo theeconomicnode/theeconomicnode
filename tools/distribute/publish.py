@@ -33,7 +33,7 @@ MAX_ATTEMPTS = 3
 # posted there too). They don't expire: an older post that was never mirrored is sent later, oldest first. To keep a
 # new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
 # between sends.
-MIRROR_GAP_HOURS = 3   # founder, Dec 16, 2026 (22:10Z): mirrored copies 3 hours apart
+MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three staggered posts a day (9:45, 12:30, 16:00 NY) all mirror on time
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -161,6 +161,19 @@ def publish_profile(state, dry, enabled):
     return ok
 
 
+def overdue_alert(post, now, why):
+    """Dec 19, 2026 (founder: "important we learn the cause"): a post whose slot passed over an hour ago and has not been
+    sent on any platform is a missed post. The #6 launch thread sat "held: not yet re-voiced" for 9 hours with only a log
+    line. Print a GitHub error annotation (shows on the run and in the workflow summary) so a due post that is blocked is
+    never silent; the daily audit also lists these."""
+    try:
+        late = (now - post.scheduled).total_seconds() / 3600
+    except Exception:
+        return
+    if late > 1:
+        print(f'::error title=Missed post::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--state', required=True, help='folder holding the sent records (the distribution-log branch)')
@@ -185,10 +198,25 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
+    # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
+    # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
+    import retract
+    retracted = {e['id'] for e in retract.entries() if e.get('id')}
+    released = voice_released()
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
+        if post.id in retracted:
+            continue
+        if (released is not None and post.kind in ('study', 'video') and post.id not in released
+                and not any(state.get(post.id, p) for p in post.platforms)):
+            # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
+            # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
+            log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
+            overdue_alert(post, now, 'held: not in voice-released.txt')
+            continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
+            overdue_alert(post, now, f'fails check.py ({E[0]})')
             ok = False
             continue
         if post.data.get('video') and os.environ.get('VIDEO_ENABLED', '').strip().lower() != 'true':
@@ -198,6 +226,16 @@ def main(argv):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
         targets = post.platforms + q.mirror_platforms(post)
+        if post.data.get('pin') and not dry:
+            for p in post.platforms:       # a pin that failed or was added later is retried until it holds
+                rec = state.get(post.id, p) or {}
+                if p in P.PINNERS and rec.get('status') == 'posted' and not rec.get('pinned') and rec.get('ids'):
+                    try:
+                        P.PINNERS[p]({'id': rec['ids'][0]})
+                        state.put(post.id, p, {**rec, 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
         pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
@@ -210,6 +248,24 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        # founder, Dec 21, 2026: nothing goes public in the old voice, in any format, and no video unless it matches the
+        # live page. Applied to whatever is still unsent, whenever it was slotted and wherever else it already went.
+        import check as _check
+        hold = _check.media_mismatch(post)
+        hold = (f'its video no longer matches the live page ({hold[:120]})' if hold else
+                'old voice in its first part (' + ', '.join(_check.voice_trips(post, always=True)) + ')'
+                if _check.voice_trips(post, always=True) else '')
+        if hold:
+            log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
+            if not post.expired(now):
+                overdue_alert(post, now, 'held: ' + hold[:60])
+            continue
+        if q.needs_review(post) and q.current_review(post)[1] is None:
+            # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
+            log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
+                '(or dispatch distribution-review.yml)')
+            ok = False
+            continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
@@ -245,6 +301,13 @@ def main(argv):
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
+                if post.data.get('pin') and p in P.PINNERS:
+                    try:
+                        P.PINNERS[p](sent[0])
+                        state.put(post.id, p, {**state.get(post.id, p), 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:      # the post stands; a pin that failed is retried by hand
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,
@@ -257,6 +320,13 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+def voice_released():
+    path = os.path.join(os.path.dirname(q.QUEUE), 'voice-released.txt')
+    if not os.path.exists(path):
+        return None  # no list: the hold is off (publisher tests, other repositories)
+    return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
 
 
 def needs_send(rec, platform):

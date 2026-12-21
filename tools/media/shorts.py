@@ -6,12 +6,13 @@ shorts.py: two narrated vertical YouTube Shorts per published study, each one co
   python3 tools/media/shorts.py make studies/<slug> OUT_DIR     render OUT_DIR/short-<angle>.mp4 (+ .json) for both
 
 The two angles (founder decision, December 10, 2026):
-  finding   the research question, the short answer and the result type, over the study's key chart
+  finding   the study's plain line (studies.json `plain`) in large words, the finding sentence and what it doesn't show,
+            over the study's key chart (Dec 20, 2026; before a study has a plain line: question, short answer, result type)
   limits    "What this study does not establish": the study's own limitations, in its own words, and its strongest
             alternative explanation (study.json counterargument) when it fits
 
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
-short_answer, finding_type, limitations), or, for a study that sets "shorts" in study.json, sentences that appear word for
+short_answer, finding_type, limitations, does_not_show), the study's plain line as shown on the Research page, or, for a study that sets [[shorts]] in distribution/media/<slug>.toml (study.json "shorts" in older packages), sentences that appear word for
 word in the published page (narration.py's extract). Nothing is summarised or reworded, so a Short can't claim more than
 the study. The voice is the podcast's (Phonon, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
 in the spoken closing line, in the description, and to YouTube (containsSyntheticMedia).
@@ -32,23 +33,32 @@ import narration as N  # noqa: E402
 ROOT, S = N.ROOT, N.S
 W, H, FPS = 1080, 1920, 30
 TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
+TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026
 HARD_MAX_S = 90        # measured after synthesis
 WPS = 2.6              # about 155 words a minute, the narration's pace
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
 ANGLES = {'finding': 'The finding', 'limits': 'What this study does not establish'}
 OUTRO = 'Read by an AI-generated voice from the published study. The full study, its data and its limitations are at theeconomicnode.com.'
+OUTRO_HOOK = 'Read by an AI-generated voice from the published study. The full study is at theeconomicnode.com.'
+BUT_WHAT = "But what don't we know?"   # fixed connector of the limits Short for a study with a hook; the disclosure is the label and the end line, never the opening
 
 
 def load(study_dir):
-    sj = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'distribute'))
+    import postqueue as Q   # the shorts block lives in distribution/media/<slug>.toml since Dec 19, 2026
+    with open(os.path.join(study_dir, 'study.json'), encoding='utf-8') as fh:
+        sj = Q.with_media(json.load(fh))
     page = os.path.join(study_dir, 'index.html')
     text = ' '.join(t for _, t in N.extract(open(page, encoding='utf-8').read())) if os.path.isfile(page) else ''
     return sj, text
 
 
-def seconds(lines):
-    return sum(len(l.split()) for l in lines + [OUTRO]) / WPS + 1.5 + 0.6 * len(lines)
+plain_line = N.plain_line   # kept as a module name: tests patch it
+
+
+def seconds(lines, outro=OUTRO):
+    return sum(len(l.split()) for l in lines + [outro]) / WPS + 1.5 + 0.6 * len(lines)
 
 
 def scripts(sj, page_text):
@@ -58,8 +68,11 @@ def scripts(sj, page_text):
     custom = {c.get('angle'): c for c in sj.get('shorts') or []}
     unknown = set(custom) - set(ANGLES)
     if unknown:
-        sys.exit(f'study.json shorts: unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
+        sys.exit(f'shorts (distribution/media/<slug>.toml): unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
     chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
+    hook = (sj.get('hook') or '').strip()
+    v2 = bool(hook and page_text and hook in page_text)   # video/audio audit Dec 20, 2026 (rules 1 to 4); other studies keep the older Shorts
+    outro, target = (OUTRO_HOOK, TARGET_S_HOOK) if v2 else (OUTRO, TARGET_S)
     for angle in ANGLES:
         if angle in custom:
             lines = []
@@ -73,9 +86,37 @@ def scripts(sj, page_text):
             ans = sj.get('finding_sentence') or sj['short_answer']
             if sj.get('finding_sentence') and page_text and ans not in page_text:
                 sys.exit(f'study.json finding_sentence is not word for word on the published page: "{ans[:70]}..."')
-            lines = [(sj['question'], f'study.json question: \'{sj["question"]}\''),
-                     (f'Short answer: {ans}', f'study.json {"finding_sentence" if sj.get("finding_sentence") else "short_answer"}: \'{ans}\''),
-                     (f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\'')]
+            # Founder, Dec 20, 2026 (social voice audit, PLAYBOOK 12b "Shorts"): the first three seconds decide. Simulated
+            # viewers left a Short that opened on the formal research question (4 of 36 still watching after second 3) and
+            # stayed when it opened on a plain sentence in large words (32 of 36). So: the study's plain line first (studies.json
+            # `plain`, shown on the Research page), then the finding sentence, then what it doesn't show.
+            fs = f'study.json {"finding_sentence" if sj.get("finding_sentence") else "short_answer"}: \'{ans}\''
+            plain, dns = plain_line(sj.get('slug')), (sj.get('does_not_show') or '').strip()
+            if v2:   # comparison first (3 s: 43 of 48 newcomers still watching, against 18 for the plain line), then the finding and the limit
+                lines = [(hook, f'study.json hook (on the page): \'{hook}\''), (ans, fs)]
+                if dns and dns in page_text:
+                    lines.append((f"What it doesn't show: {dns}", f'study.json does_not_show (on the page): \'{dns}\''))
+                else:   # one limit always rides along: the study's first limitation, when it fits the length
+                    l0 = next(iter(sj.get('limitations') or []), '')
+                    if l0 and l0 in page_text and seconds([x for x, _ in lines] + [l0], outro) <= target:
+                        lines.append((f"What it doesn't show: {l0}", f'study.json limitations[0]: \'{l0}\''))
+            elif plain:
+                lines = [(plain, f'studies.json plain: \'{plain}\''), (ans, fs)]
+            else:   # no plain line yet: the older opening
+                lines = [(sj['question'], f'study.json question: \'{sj["question"]}\''), (f'Short answer: {ans}', fs)]
+            if v2:
+                pass   # the limit is already in (never a "Result:" line: named as fine print or a trip by 15 readers)
+            elif dns and (not page_text or dns in page_text):
+                lines.append((f"What it doesn't show: {dns}", f'study.json does_not_show (on the page): \'{dns}\''))
+            else:
+                lines.append((f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\''))
+        elif v2:   # comparison, "But what don't we know?", ONE limit (21 of 24 stayed, against 3 for the verbatim list)
+            dns = (sj.get('does_not_show') or '').strip()
+            one = dns if dns and dns in page_text else next((l for l in sj.get('limitations') or [] if l in page_text), '')
+            if not one:
+                sys.exit('study.json has no does_not_show or published limitation: the "limits" Short needs one')
+            lines = [(hook, f'study.json hook (on the page): \'{hook}\''), (BUT_WHAT, 'fixed connector'),
+                     (one, "study.json does_not_show (on the page)" if one == dns else 'study.json limitations[0]')]
         else:
             lims = sj.get('limitations') or []
             if not lims:
@@ -88,14 +129,15 @@ def scripts(sj, page_text):
             ca = sj.get('counterargument')
             if ca and (not page_text or ca in page_text) and seconds([x for x, _ in lines] + [ca]) <= TARGET_S:
                 lines.append((f'The strongest alternative explanation: {ca}', f'study.json counterargument (on the page): \'{ca}\''))
-        est = seconds([x for x, _ in lines])
-        if est > TARGET_S:
-            sys.exit(f'{angle} Short: about {est:.0f} s, over {TARGET_S} s. Choose shorter published sentences in study.json "shorts".')
+        est = seconds([x for x, _ in lines], outro)
+        if est > target:
+            sys.exit(f'{angle} Short: about {est:.0f} s, over {target} s. Choose shorter published sentences in distribution/media/<slug>.toml [[shorts]].')
         bad = N.forbidden(' '.join(x for x, _ in lines))
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
         out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
-                      'estimate_s': round(est, 1)}
+                      'estimate_s': round(est, 1), 'outro': outro,
+                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)}
     return out
 
 
@@ -118,10 +160,16 @@ def frame(sj, study_dir, sc, end=False):
         if os.path.isfile(img):
             chart = (f'<img src="file://{os.path.abspath(img)}" style="position:absolute;left:40px;top:640px;width:1000px;'
                      f'border:1px solid {LINE};border-radius:12px">')
+    # The big words are the first spoken line when the Short opens on the plain line (Dec 20, 2026), else the title.
+    first = sc['lines'][0][0] if sc.get('opens_plain') else ''
+    big = first or sj['title']
+    size = 58 if len(big) <= 90 else 50 if len(big) <= 140 else 44
+    head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
+                             f'{html.escape(sc["heading"])}</div>')
     return shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
-<div style="position:absolute;left:72px;right:72px;top:260px">
- <div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">{html.escape(sc["heading"])}</div>
- <div style="margin-top:22px;font:600 58px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(sj["title"])}</div>
+<div style="position:absolute;left:72px;right:72px;top:{240 if first else 260}px">
+ {head}
+ <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div>
 </div>{chart}''')
 
 
@@ -142,7 +190,7 @@ def render_short(sj, study_dir, angle, sc, out):
     from card import render
     import make_media
     make_media.CAPTION_CHARS = 56   # two short lines on a vertical screen
-    blocks = ([{'kind': 'para', 'text': x} for x, _ in sc['lines']] + [{'kind': 'outro', 'text': OUTRO}])
+    blocks = ([{'kind': 'para', 'text': x} for x, _ in sc['lines']] + [{'kind': 'outro', 'text': sc.get('outro', OUTRO)}])
     samples, cues, marks = tts.synthesize(blocks)
     total = len(samples) / tts.RATE
     if total > HARD_MAX_S:
@@ -194,7 +242,7 @@ def main(argv):
             print(f'## {sc["heading"]} (about {sc["estimate_s"]:.0f} s)')
             for x, s in sc['lines']:
                 print(f'- {x}\n    support: {s}')
-            print(f'- {OUTRO}\n')
+            print(f'- {sc.get("outro", OUTRO)}\n')
         return 0
     make(argv[1], argv[2])
     return 0
