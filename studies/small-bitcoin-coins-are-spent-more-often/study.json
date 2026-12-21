@@ -5,10 +5,10 @@
  "title": "Is bitcoin spent more or less than it used to be?",
  "version": "2.4",
  "date": "2026-12-13",
- "reader_question": "Is less bitcoin spent each year because its coins are older, or for other reasons?",
+ "reader_question": "Why is less bitcoin spent each year, when small coins are spent more often?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
- "short_answer": "Lately, for every five or six small coins, about one extra spend a year happened compared with equally old coins in 2013–16. Overall less bitcoin was spent; how much age explains is open.",
- "finding_sentence": "Small coins were spent more lately than equally old coins were in 2013–16, though less bitcoin was spent overall; the reason is unsettled.",
+ "short_answer": "Small coins that waited unspent are spent more often now than in 2013–16. But all together, less bitcoin is spent today, and nobody has settled why.",
+ "finding_sentence": "Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.",
  "does_not_show": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it.",
  "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to allow for older coins, which explain part of the slowdown.",
  "for_you": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does. A coin being spent is not always money changing hands. Think of the money in your own life. The cash in your wallet moves all the time. Savings you have not touched in years do not. If more of your money became old savings, your money as a whole would slow down, even if you spent your wallet cash exactly as before. (This is about coins, not people: a coin moved between your own wallets starts again at age zero.) Bitcoin's public record shows when every coin was created, so this can be checked. Ordinary money keeps no such record.",
@@ -295,26 +295,26 @@
   {
    "file": "count.svg",
    "figure": "chart-count",
-   "caption": "Coins under a hundredth of a bitcoin have lately been spent more than equally old coins were in 2013–16.",
+   "caption": "Look at coins of one age, say four years old. Those under a hundredth of a bitcoin are spent more now than four-year-old ones in 2013–16.",
    "alt": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero."
   },
   {
    "file": "mix.svg",
    "figure": "chart-mix",
    "caption": "In 2016, about a fifth of all bitcoin was in coins not spent for four years or more; in 2025, just under two fifths.",
-   "alt": "Stacked area chart, 2012 to 2026: coins unspent for four years or more held 21% of all bitcoin in 2016 and 39% in 2025. This counts coins, not people."
+   "alt": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people."
   },
   {
    "file": "lines.svg",
    "figure": "chart-lines",
-   "caption": "Each year lately, a smaller share of the bitcoin that already existed was spent than in 2016–17, partly because its coins were older. This measures coins only.",
-   "alt": "Line chart, 2012 to 2026: bitcoin spent in a year for each bitcoin that already existed fell from about 0.99 in 2016–17 to 0.63 in 2023–25, partly as coins aged."
+   "caption": "Each year, bitcoin spent as a share of all existing bitcoin is lower lately than in 2016–17; coins sitting longer unspent is part of the reason. Coins are what is counted.",
+   "alt": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only."
   },
   {
    "file": "spec.svg",
    "figure": "chart-spec",
-   "caption": "Counting young coins in three-month age groups, not one first-year group, raises the share that coin ageing could explain.",
-   "alt": "Dot chart of 27 ways of grouping coins by age: in each, coin ageing could explain 37% to 60% of the fall in bitcoin spent, around half.",
+   "caption": "More of the fall in bitcoin spent is explained by coins sitting unspent longer if young coins are split into three-month groups instead of lumped into their first year.",
+   "alt": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
    "page_only": true
   },
   {
@@ -327,7 +327,7 @@
  "key_chart": {
   "file": "count.svg",
   "figure": "chart-count",
-  "caption": "Coins under a hundredth of a bitcoin have lately been spent more than equally old coins were in 2013–16.",
+  "caption": "Look at coins of one age, say four years old. Those under a hundredth of a bitcoin are spent more now than four-year-old ones in 2013–16.",
   "alt": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero."
  },
  "themes": {
@@ -732,7 +732,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "Is less bitcoin spent each year because its coins are older? Lately small coins were spent more than equally old coins did in 2013–16; age's share is unsettled.",
+ "search_description": "Do older coins explain why less bitcoin is spent each year? Only in part: small coins were spent more than similar coins did in 2013–16.",
  "literature_search": {
   "date": "2026-12-13",
   "where": [
@@ -764,7 +764,7 @@
   ]
  },
  "concept_doi": "10.5281/zenodo.25199810",
- "search_title": "Is less bitcoin spent each year because its coins are older?",
+ "search_title": "Are older coins why less bitcoin is spent each year?",
  "supersedes": [
   {
    "version": "2.3",
@@ -790,7 +790,7 @@
   "main_threat": "The extraction is not fully reconciled: quarter boundaries, missing previous outputs and the full snapshot were not checked at node level, and an earlier dating choice moved H1 from 0.74 to 0.54. Outputs, not people: spending includes transfers between one owner's wallets"
  },
  "quote_line": {
-  "finding": "Small coins were spent more lately than equally old coins were in 2013–16, though less bitcoin was spent overall; the reason is unsettled.",
+  "finding": "Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.",
   "limit": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it."
  },
  "doi": "10.5281/zenodo.25475824"
