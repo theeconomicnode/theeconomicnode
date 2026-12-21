@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-short-finding",
+ "post_sha256": "a0d8ff56a4f1d6c000d9b48143f3d5d7674b620975e4b0035055d7a98121ee94",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0049,
+ "usage": {
+  "prompt_tokens": 26168,
+  "completion_tokens": 8419,
+  "total_tokens": 34587,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6336,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a title correction. The description's figures and limit are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Video title",
+   "problem": "“Small coins carry far more fees than value” can read as a comparison of the amounts of fees and value, rather than their shares. It also presents the dated finding in the present tense.",
+   "fix": "Use: “On Bitcoin, small coins carried a far bigger share of fees than of value, 2018–25.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube description",
+   "problem": "“Carried about 60 to 140 times their share of value in fees, split by value” is difficult to understand without the study's method: “split by value” does not say what was split.",
+   "fix": "Use: “In 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin, yet carried about 57 of every 100 paid in fees. This does not show who paid.”"
+  }
+ ],
+ "could_not_verify": [
+  "The Short itself was not supplied, so its narration, subtitles, timing and chart source, labels and caption cannot be checked."
+ ],
+ "responses": {}
+}

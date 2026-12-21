@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-thread",
+ "post_sha256": "e381f336d35bf4149829b82a85ad23428cd451ff1e4dfdd72e96f2b4f317fceb",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0049,
+ "usage": {
+  "prompt_tokens": 26168,
+  "completion_tokens": 8419,
+  "total_tokens": 34587,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6336,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The reported findings are supported. Parts 2 and 3 need standalone context or should be removed.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, parts 2–3",
+   "problem": "“Same result” in part 2 points to the preceding part, and neither part 2 nor “Who paid the fees?” in part 3 names Bitcoin. Neither is merely a link pointer.",
+   "fix": "Cut parts 2 and 3. On Bluesky and Nostr, put the study link in a pointer after part 1."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The first part opens directly with the figures rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A charge does not have to fall in proportion to value.” Then retain the 2025 figures and the limit."
+  }
+ ],
+ "could_not_verify": [
+  "The Bluesky and Nostr chart images were not supplied, so their visible source line, labels and units cannot be checked."
+ ],
+ "responses": {}
+}
