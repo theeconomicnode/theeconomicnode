@@ -212,7 +212,7 @@ def _wrap(text, n):
     return lines + ([cur] if cur else [])
 
 
-def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note='', vmax=100.0, ticks=((0, '0%'), (50, '50%'), (100, '100%')), ids=('tb', 'db'), left=48):
+def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note='', vmax=100.0, ticks=((0, '0%'), (50, '50%'), (100, '100%')), ids=('tb', 'db'), left=48, gaps=None):
     """Plain columns from zero: rows [(label, value, text, kind)] or None for a gap; kind 'main' (orange) or 'all' (grey).
     Title, subtitle and note wrap inside the image; bare=True (the page version) leaves them to the page."""
     th = THEMES[theme]; z = lambda v: int(v * scale)
@@ -230,7 +230,12 @@ def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
         s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.6 if gv == 0 else 0.22}" stroke-width="1"/>')
         s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{lab}</text>')
     for i, row in enumerate(rows):
-        if row is None: continue
+        if row is None:
+            if gaps and i in gaps:
+                gx = L + slot * (i + 0.5)
+                for k, part in enumerate(gaps[i].split('|')):
+                    s.append(f'<text x="{gx:.1f}" y="{T + PH / 2 + z(15) * k:.1f}" text-anchor="middle" {FONT} font-size="{z(11)}" font-style="italic" fill="{th["muted"]}">{part}</text>')
+            continue
         lab, v, txt, kind = row
         cx = L + slot * (i + 0.5); bw = min(slot * 0.66, z(120))
         col = th['c0'] if kind == 'main' else th['muted']
@@ -305,7 +310,7 @@ def main(out):
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(ratio_svg(*RATIO_T, rr, desc='; '.join(f'{lab} x{v:.3f}' for lab, v, _ in rr) + '.'))
     sr = share_rows(r)
-    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'),
+    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'), gaps={2: '2021–22|not tested'},
         desc='Share of identified change sent back to an old-style address: ' + '; '.join(f'{x[0]} {x[1]:.1f}%' for x in sr if x) + '.'))
     cr = count_rows(r)
     open(os.path.join(out, 'count.svg'), 'w', encoding='utf-8').write(bars_svg(*COUNT_T, cr, note=COUNT_NOTE, ids=('tn', 'dn'), vmax=80.0,
