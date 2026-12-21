@@ -1,6 +1,6 @@
 # Translation review: /id/research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `31cbaa96aa7337bb6c2c6a6f3ae66abadb207c52683f85f4ff573c84a569aaa1`; 9666 tokens in, 1263 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `8a0ee53fe47c4dd56c867f18da1ad168fd83072f37932f473da78031ea44ff33`; 12052 tokens in, 1392 out; about $0.02.
 
 ## Verdict
 

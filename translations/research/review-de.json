@@ -1,55 +1,55 @@
 {
  "page": "/research/",
  "lang": "de",
- "translation_sha256": "96f4bf309617ebc0a76d8a7e9e7b5fa0caf65177b8bd6cc2e82cbb3e654c5386",
- "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "translation_sha256": "bc1d64fbfed467e49dbe08fee7c7e71d94215c218f044b0ededa840cf13104fc",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51930,
- "tokens_in": 12067,
- "tokens_out": 2291,
- "cost_usd": 0.0235,
+ "bytes_sent": 51805,
+ "tokens_in": 12048,
+ "tokens_out": 2344,
+ "cost_usd": 0.0238,
  "usage": {
-  "prompt_tokens": 12067,
-  "completion_tokens": 2291,
-  "total_tokens": 14358,
+  "prompt_tokens": 12048,
+  "completion_tokens": 2344,
+  "total_tokens": 14392,
   "prompt_tokens_details": {
    "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1776,
+   "reasoning_tokens": 1976,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The search description needs a plain, standalone description of the subject, and the page needs clearer wording for Bitcoin’s public record, results that found nothing, and the distinction between previously explored and held-out data.",
+ "verdict": "Only after the fixes below. The translation changes which results the register says it lists, adds an unsupported detail about when data were held out, and overstates what the documentation establishes about protocol timing.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "In a standalone search description, „Bitcoins Geldstruktur“ is an opaque calque that can be read as referring to currency denominations rather than the structure of Bitcoin as a monetary system. „Entdecken Sie“ also gives the neutral invitation to browse a promotional tone.",
-   "fix": "Hier finden Sie empirische Studien zu Bitcoin: zum Aufbau seines Geldsystems, zu seinem wirtschaftlichen Verhalten, zu seinen Transaktionskosten und dazu, wie sich seine Nutzung verändert. Dazu gibt es Befunde, Daten und Code."
+   "segment": 4,
+   "problem": "“Studien, die nichts oder weniger als erwartet gefunden haben” applies the qualification to whole studies. The English says that individual results that found nothing or less than expected are listed too, regardless of what else their studies found.",
+   "fix": "Die neuesten Studien stehen zuerst, und wir führen auch Ergebnisse auf, bei denen wir nichts oder weniger als erwartet festgestellt haben."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 4,
-   "problem": "„Die öffentliche Aufzeichnung von Bitcoin“ can sound like a single recording about Bitcoin rather than the Bitcoin network’s public record. „Ergebnisse, die nichts oder weniger als erwartet gefunden haben“ makes the results themselves do the finding and obscures the point that the register also lists results when a study found nothing or less than expected.",
-   "fix": "Jede Studie stellt eine einfache Frage zum Geld und beantwortet sie anhand der öffentlich einsehbaren Aufzeichnungen des Bitcoin-Netzwerks. Wählen Sie die Studie, die Sie interessiert; keine setzt die Lektüre der anderen voraus. Die neuesten Studien stehen zuerst. Auch wenn wir nichts oder weniger als erwartet gefunden haben, führen wir die Ergebnisse auf."
+   "segment": 19,
+   "problem": "“bei der früheren Untersuchung zurückgehalten” says the data were held back during a particular earlier investigation. The English says only that the data were held out.",
+   "fix": "<b>Die Frage und eine kurze Antwort,</b> mit dem Ergebnistyp, der angibt, ob der Test bereits untersuchte oder zurückgehaltene Daten verwendete."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 19,
-   "problem": "„Daten, die für den Test beiseitegelegt worden waren“ says the data were set aside for the test but does not make clear that they were kept out of the earlier exploration. That is the distinction the result type is meant to convey.",
-   "fix": "<b>Die Frage und eine kurze Antwort,</b> mit dem Ergebnistyp, der angibt, ob der Test bereits untersuchte Daten oder Daten verwendete, die bei der vorherigen Untersuchung zurückgehalten worden waren."
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“mit dem Nachweis, wann sie festgelegt wurden” presents the timing as established. The English says the study provides evidence of when the rules and tests were fixed, which may be only an internal record.",
+   "fix": "mit Belegen dafür, wann sie festgelegt wurden"
   }
  ],
  "could_not_verify": [],

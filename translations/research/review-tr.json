@@ -1,41 +1,48 @@
 {
  "page": "/research/",
  "lang": "tr",
- "translation_sha256": "2370e07f963173c34d4e1e373812fd4a5fe799d03527c61ff8ca0d4e4c3e0430",
- "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "translation_sha256": "1c37480335249218a0499be6dc2951b5de8855bfd928bd9131897a9a3b030d12",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51857,
- "tokens_in": 12182,
- "tokens_out": 1850,
- "cost_usd": 0.0214,
+ "bytes_sent": 51673,
+ "tokens_in": 12145,
+ "tokens_out": 3227,
+ "cost_usd": 0.0283,
  "usage": {
-  "prompt_tokens": 12182,
-  "completion_tokens": 1850,
-  "total_tokens": 14032,
+  "prompt_tokens": 12145,
+  "completion_tokens": 3227,
+  "total_tokens": 15372,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 10370,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1701,
+   "reasoning_tokens": 2952,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation is otherwise faithful enough to publish as a labelled translation.",
+ "verdict": "Only after the fixes below. The wording about protocol timing and the limits of the evidence should distinguish supporting evidence from proof.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Ne zaman belirlendiklerinin kanıtıyla” presents the timestamp or internal record as proof of when the tests and rules were fixed. The English describes either record as evidence, not conclusive proof.",
+   "fix": "Replace “ne zaman belirlendiklerinin kanıtıyla birlikte” with “ne zaman belirlendiklerine ilişkin kayıtla birlikte”."
+  },
+  {
+   "id": "F2",
    "severity": "major",
-   "segment": 6,
-   "problem": "“Yetkili dizin” suggests that the index has been granted authority, rather than that it is the definitive reference for everything the project publishes.",
-   "fix": "Bu araştırma kaydı, yayımladığımız her şey için esas alınacak dizindir."
+   "segment": 22,
+   "problem": "“Kanıtın bize söyleyemedikleri” uses the glossary’s proof word where the heading is about the limits of the available evidence.",
+   "fix": "<b>Eldeki dayanaklardan çıkaramayacaklarımız:</b> tanımlar, sınırlılıklar ve bir sonucun neyi göstermediği."
   }
  ],
  "could_not_verify": [],

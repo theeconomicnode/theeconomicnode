@@ -1,62 +1,48 @@
 {
  "page": "/research/",
  "lang": "vi",
- "translation_sha256": "5202900cd75d1e5d09a281a6d78504c489d51986f1321c84f2f121f8707e3f58",
- "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "translation_sha256": "49f8c42ba650f319f0cd2d9f359dc47310a4d305fbd76f5c3488e0cd4977d075",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 52915,
- "tokens_in": 12232,
- "tokens_out": 2414,
- "cost_usd": 0.0243,
+ "bytes_sent": 52801,
+ "tokens_in": 12209,
+ "tokens_out": 1947,
+ "cost_usd": 0.0219,
  "usage": {
-  "prompt_tokens": 12232,
-  "completion_tokens": 2414,
-  "total_tokens": 14646,
+  "prompt_tokens": 12209,
+  "completion_tokens": 1947,
+  "total_tokens": 14156,
   "prompt_tokens_details": {
    "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1847,
+   "reasoning_tokens": 1667,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify what the studies cover, that each study can be read independently, which results the register includes, and how study versions are published and preserved.",
+ "verdict": "Only after the fixes below. The standalone description should clearly say that the studies examine changes in how Bitcoin is used, and the introduction should distinguish the results listed from the studies listed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "In the standalone description, “thay đổi cách dùng” can read as an instruction to change how one uses Bitcoin, rather than a research topic about how Bitcoin’s use has changed.",
-   "fix": "Xem các nghiên cứu thực nghiệm về Bitcoin: cấu trúc tiền tệ, hành vi kinh tế, chi phí giao dịch và những thay đổi trong cách Bitcoin được sử dụng. Các nghiên cứu có kèm phát hiện, dữ liệu và mã."
+   "problem": "In the standalone description, “việc dùng Bitcoin thay đổi” reads like a separate statement rather than the fourth research topic: changes in how Bitcoin is used.",
+   "fix": "Replace “và việc dùng Bitcoin thay đổi” with “và những thay đổi trong cách sử dụng Bitcoin”."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“Nghiên cứu này không cần đến nghiên cứu khác” sounds like a statement about one particular study, not a promise that readers can read any study on its own. In “các kết quả không tìm thấy gì, hoặc ít hơn chúng tôi dự kiến,” the results themselves do the finding, and “ít hơn” can be read as referring to the number of results listed.",
-   "fix": "Hãy chọn nghiên cứu bạn quan tâm; bạn có thể đọc bất kỳ nghiên cứu nào mà không cần đọc các nghiên cứu khác. Các nghiên cứu được xếp từ mới nhất đến cũ nhất; chúng tôi cũng liệt kê kết quả của những nghiên cứu mà chúng tôi không tìm thấy gì hoặc tìm thấy ít hơn dự kiến."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Nêu phiên bản hiện hành” says that the study page identifies the current version. The English says that the current version itself is available on that page.",
-   "fix": "Phiên bản hiện hành của mỗi nghiên cứu được đăng trên trang riêng của nghiên cứu đó, còn các đính chính được liệt kê bên dưới."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 20,
-   "problem": "In “tại địa chỉ riêng, không thay đổi,” readers can take “không thay đổi” to describe the address rather than the earlier version. The English explicitly promises to preserve the earlier versions unchanged.",
-   "fix": "Các phiên bản trước được giữ nguyên và vẫn có thể truy cập trực tuyến tại địa chỉ riêng của từng phiên bản."
+   "problem": "“Những nghiên cứu không tìm thấy gì” says that studies with no or weaker-than-expected findings are listed. The English says that those results themselves are listed; it does not restrict the statement to studies that found nothing overall.",
+   "fix": "Các nghiên cứu mới nhất được xếp trước; những kết quả không cho thấy gì hoặc cho thấy ít hơn chúng tôi dự kiến cũng được liệt kê."
   }
  ],
  "could_not_verify": [],
