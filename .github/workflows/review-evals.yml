@@ -10,10 +10,10 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: 'posts, translations or both'
+        description: 'auto = only the jobs whose prompts or routing the branch changes (default); or posts, translations, both'
         type: choice
-        options: [posts, translations, both]
-        default: both
+        options: [auto, posts, translations, both]
+        default: auto
       ref:
         description: 'branch whose prompts and routing are tested (main = a reference run)'
         type: string

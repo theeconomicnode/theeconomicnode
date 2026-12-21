@@ -101,3 +101,75 @@ class CandidatePrompt(unittest.TestCase):
                 open(f, 'w').write(src)
                 self.assertEqual('HOUSE WRITING STANDARD' in E.system_prompt('posts', d), want)
                 self.assertEqual(E.prompt_sha('posts', d) == RM.prompt_sha('posts', root), want == ('distribution/WRITING-STANDARD.md' in RM.PROMPTS['posts']))
+
+
+class BaselineReuse(unittest.TestCase):
+    """Dec 20, 2026: a baseline that earlier runs already scored is not sent again; --job auto skips unchanged jobs."""
+    def arm(self):
+        return {'job': 'posts', 'arm': 'baseline', 'model': 'gpt-6.2-sol', 'effort': 'high', 'prompt_sha256': 'abc'}
+
+    def write(self, d, name, recall, sha='abc', set_name='v1', cached=False):
+        r = {'job': 'posts', 'arm': 'baseline', 'model': 'gpt-6.2-sol', 'effort': 'high', 'prompt_sha256': sha,
+             'recall': recall, 'false_rate': 0.5, 'unusable': 0}
+        if cached:
+            r['cached_baseline'] = 2
+        json.dump({'meta': {'set': set_name}, 'arms': [r]}, open(os.path.join(d, name), 'w'))
+
+    def test_mean_of_matching_runs_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(E.cached_baseline(d, 'posts', self.arm(), 'v1'))
+            self.write(d, '2026-12-17-a.json', 0.70)
+            self.write(d, '2026-12-18-b.json', 0.80)
+            self.write(d, '2026-12-18-c.json', 0.10, sha='other')          # another prompt: ignored
+            self.write(d, '2026-12-18-d.json', 0.10, set_name='v2')        # another eval set: ignored
+            self.write(d, '2026-12-19-e.json', 0.10, cached=True)          # itself a reuse: ignored
+            c = E.cached_baseline(d, 'posts', self.arm(), 'v1')
+            self.assertEqual(c['runs'], 2)
+            self.assertAlmostEqual(c['recall'], 0.75)
+
+    def test_cached_baseline_scores_without_requests(self):
+        arms = [dict(self.arm(), cached={'recall': 0.75, 'false_rate': 0.5, 'unusable': 0, 'runs': 2}),
+                {'job': 'posts', 'arm': 'candidate:x', 'model': 'gpt-6.1-terra', 'effort': 'high', 'prompt_sha256': 'abc'}]
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'posts', 'sources'))
+            open(os.path.join(d, 'posts', 'sources', 's.txt'), 'w').write('page')
+            with open(os.path.join(d, 'posts', 'cases.jsonl'), 'w') as f:
+                f.write(json.dumps({'id': 'post-1', 'post': 'p1', 'label': 'block', 'post_text': 'x', 'source': 's'}) + '\n')
+            crit = {'severity': 'critical', 'problem': 'p'}
+            items = [{'id': 'c|0', 'job': 'posts', 'arm': 'candidate:x', 'cases': ['post-1']}]
+            per = E.score(arms, items, {'c|0': res({'posts': [{'post': 'p1', 'findings': [crit]}]})}, d)
+            self.assertEqual(per['baseline|posts']['recall'], 0.75)
+            self.assertEqual(per['candidate:x|posts']['recall'], 1.0)
+            self.assertEqual(per['candidate:x|posts']['verdict'], 'PASS')
+            self.assertIn('earlier run', E.report(per, {'date': 'd', 'job': 'posts', 'set': 'v1', 'batch': 'b', 'ref': 'r'}))
+
+    def test_auto_picks_only_changed_jobs(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copytree(os.path.join(root, 'tools'), os.path.join(d, 'tools'))
+            for rel in ['distribution/VOICE.md', 'distribution/WRITING-STANDARD.md']:
+                os.makedirs(os.path.join(d, os.path.dirname(rel)), exist_ok=True)
+                shutil.copy(os.path.join(root, rel), os.path.join(d, rel))
+            os.makedirs(os.path.join(d, 'translations'), exist_ok=True)
+            shutil.copy(os.path.join(root, 'translations/GLOSSARY.md'), os.path.join(d, 'translations/GLOSSARY.md'))
+            self.assertEqual(E.changed_jobs(d), [])
+            with open(os.path.join(d, 'tools/distribute/brief-posts.md'), 'a') as f:
+                f.write('\nx\n')
+            self.assertEqual(E.changed_jobs(d), ['posts'])
+
+
+class BaselineReuseGuards(BaselineReuse):
+    def test_unusable_runs_and_edited_sets_do_not_stand_in(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.write(d, '2026-12-17-a.json', 0.70)
+            f = os.path.join(d, '2026-12-17-a.json'); x = json.load(open(f)); x['arms'][0]['unusable'] = 2; json.dump(x, open(f, 'w'))
+            self.assertIsNone(E.cached_baseline(d, 'posts', self.arm(), 'v1'))          # a run with unusable answers never stands in
+            self.write(d, '2026-12-18-b.json', 0.80)
+            g = os.path.join(d, '2026-12-18-b.json'); y = json.load(open(g)); y['meta']['set_sha256'] = 'old'; json.dump(y, open(g, 'w'))
+            self.assertIsNone(E.cached_baseline(d, 'posts', self.arm(), 'v1', 'new'))   # the set changed under the same name
+            self.assertEqual(E.cached_baseline(d, 'posts', self.arm(), 'v1', 'old')['runs'], 1)
+
+    def test_reference_or_model_runs_test_both_jobs(self):
+        import argparse
+        a = argparse.Namespace(job='auto', candidate_root=None, models='', effort='', set='x/v1', out=None, fresh_baseline=False)
+        self.assertEqual([x['job'] for x in E.plan(a) if x['arm'] == 'baseline'], ['posts', 'translations'])   # candidate = main itself
