@@ -32,9 +32,9 @@ PLAB = {'2011-15': '2011–15', '2016-20': '2016–20', '2021-23': '2021–23', 
 VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address'), ('month', 'Matched by month'),
             ('finemove', 'Matched by move size and direction'), ('base20', 'Fewer shuffles, earlier seed')]
 
-DOLLAR_T = ('About 6 in 100 pairs of bitcoin amounts keep their dollar value beyond luck',
+DOLLAR_T = ('About 6 in 100 pairs of bitcoin amounts kept their dollar value beyond luck',
          'Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give')
-BTC_T = ('Repeated bitcoin amounts stay fixed in bitcoin less often than before',
+BTC_T = ('Repeated bitcoin amounts stayed fixed in bitcoin less often than before',
          'Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give')
 VAR_T = ('All five pre-set checks show the same rise in dollar-keeping bitcoin amounts',
          'Amounts that kept their dollar value, more than luck, per 100 pairs with a big price swing, five comparisons')
