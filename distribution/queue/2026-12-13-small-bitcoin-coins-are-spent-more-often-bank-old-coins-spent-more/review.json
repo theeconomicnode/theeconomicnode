@@ -1,49 +1,43 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more",
- "post_sha256": "37358d0b477aebd3796bbfc21b86ed46dbc2dc300b74453aba2b4685e14a9087",
+ "post_sha256": "e858391b28e790e618df023f0ed1f7c83f2ca057a02947473e9addd115399b46",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0148,
+ "reviewed_with": 1,
+ "cost_usd": 0.0514,
  "usage": {
-  "prompt_tokens": 35427,
-  "completion_tokens": 4734,
-  "total_tokens": 40161,
+  "prompt_tokens": 33240,
+  "completion_tokens": 3639,
+  "total_tokens": 36879,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3758,
+   "reasoning_tokens": 3364,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figure is supported, but the comparison needs an earlier period and a past-tense framing.",
+ "verdict": "The post’s figures and main qualification match the study. The card’s comparison should name the periods it covers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Are spent far more now” does not say when the coins were spent less and uses present tense for the 2022–25 result.",
-   "fix": "Replace the finding sentence with: “Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky and Nostr part 1 image alt",
-   "problem": "“Are being spent far more than they were a decade ago” presents the historical comparison as a current finding.",
-   "fix": "Revise the card and alt to say: “Bitcoin coins four to eight years old were spent far more in 2022–25 than in 2013–16.”"
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Are being spent far more than they were a decade ago” suggests a current comparison without naming the studied periods: 2022–25 and 2013–16.",
+   "fix": "Use: “Bitcoin coins four to eight years old were spent far more in 2022–25 than in 2013–16.” Ensure the card matches."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether bitcoin coins four to eight years old were spent far more in 2026 than in 2016."
+ ],
  "responses": {}
 }
