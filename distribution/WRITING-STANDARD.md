@@ -89,6 +89,8 @@ Keep text minimal. Avoid repeating the article's explanation, methodology or lim
 
 **Shared or page-only (founder, December 19, 2026).** A chart that shows a finding is shared: it can be embedded and appears on chart pages, cards, posts and videos. A chart that shows how a finding was checked (other ways of counting, other samples, an estimate split into parts, a result measured against a threshold set before the analysis) is page-only (study.json chart `"page_only": true`): it stays on the study page beside the paragraph that explains it and needs no standalone text. The key chart is the clearest shared chart.
 
+**Plain-reader test for the title and subtitle (founder, December 21, 2026).** Read only the title and subtitle to someone who has never seen the study: they must be able to say what is counted, what it is compared with, and in which period, using everyday words. Never write "nearby ages predict", "hour-old coins", "extra spending", "bunching", "baseline", "placebo" or similar: say what was counted ("coins spent at about one hour old") and what it is compared with ("the number expected from neighbouring ages"), and give one worked reading of the unit when it is not obvious ("+25 = a quarter more"). `tools/standalone_check.py` fails these words in a chart title or subtitle; the list is a floor, not a definition, so the editorial review reads every chart title and subtitle cold as well.
+
 **Test:** can someone understand what the chart displays without reading the article?
 
 The chart's job is to make the evidence visible, not to reproduce the article.
