@@ -1,75 +1,51 @@
 {
  "post": "2026-12-26-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "41fd201cb329bfcc46e3e470c86aeab7528452a3db527d9680c840ec33a9642a",
+ "post_sha256": "36074e20023230c64c2b7c5f1055c69dd705f306532bd241eea04614cc2caa19",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "47e68093c9bcfa21f0519bc758da66a7f16ef0187af5ef3c8c6219fd0a8cbe2f",
+ "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0086,
+ "reviewed_with": 3,
+ "cost_usd": 0.0098,
  "usage": {
-  "prompt_tokens": 25738,
-  "completion_tokens": 8605,
-  "total_tokens": 34343,
+  "prompt_tokens": 25693,
+  "completion_tokens": 6660,
+  "total_tokens": 32353,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7083,
+   "reasoning_tokens": 5723,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the second part presents the peak without its comparison period, and the third uses unexplained research shorthand.",
+ "verdict": "Hold publication. The second part presents the highest period without identifying the comparison it belongs to.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first part opens with a question rather than an everyday comparison or an expectation and turn, and it has no limit sentence.",
-   "fix": "Open with: “You could compare a delivery company's wage bill with the value of the parcels it carries.” Add: “This is not a measure of economic activity.”"
-  },
-  {
-   "id": "F2",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“It was highest in 2020–24” does not say what periods are being compared, making the peak sound wider than the four periods studied.",
-   "fix": "Use: “Bitcoin's moved value per bitcoin of miner pay was high in 2020–24. That depended on very large transactions.”"
+   "problem": "Read alone, “It was highest in 2020–24” does not limit the claim to the periods studied and can be read as an all-time high.",
+   "fix": "Replace the second sentence with: “The 2020–24 period was above 2024–25, and that depends on very large transactions.”"
   },
   {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“10,000 bitcoin or more” gives a range in bitcoin that assumes a newcomer understands the unit.",
-   "fix": "Replace “transactions of 10,000 bitcoin or more” with “very large transactions.”"
-  },
-  {
-   "id": "F4",
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The part gives a finding about large transactions without a sentence on what it does not show.",
-   "fix": "Add: “This does not show that these were large payments.”"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Bitcoin's ratio of moved value to miner pay” leaves the research shorthand “ratio” and “moved value” without plain words explaining the comparison.",
-   "fix": "Use: “Comparing the bitcoin recorded as moving with what Bitcoin's miners are paid does not measure economic activity or safety. The figure rises if more bitcoin moves or if miners are paid less.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "Part 1 gives the finding without a sentence on what it does not show.",
+   "fix": "Add: “Bitcoin can move without changing owners.”"
   }
  ],
  "could_not_verify": [
-  "The supplied alt text describes the chart, but the chart image itself is not supplied to check its source line and visual labels."
+  "Whether the attached Bluesky and Nostr chart itself retains its source line, units, date range and caption; only its alt text is supplied."
  ],
  "responses": {}
 }
