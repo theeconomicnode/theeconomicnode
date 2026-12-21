@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
+ "post_sha256": "bba9f5e34c427800c8707d913f82fde2a26db655a20d49cf0dc97fd33c0c4e28",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0068,
+ "usage": {
+  "prompt_tokens": 27427,
+  "completion_tokens": 5453,
+  "total_tokens": 32880,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3158,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication. The comparison is supported, but its central terms are unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“coins” has a special meaning in the study that the post does not explain.",
+   "fix": "At first use, explain that coins are separate pieces of bitcoin."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“the biggest one-hour bump” does not explain what the bump measures.",
+   "fix": "Explain that more coins were spent at about an hour old than just before or after."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“showed a smaller one-hour bump” omits the distinction that the smaller direction was observed, not itself tested.",
+   "fix": "Add: “That they showed less is something we saw, not something we tested.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“mid-size coins” does not identify the comparison band.",
+   "fix": "Add: “Mid-size here means 0.001 to 0.1 bitcoin.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "The comparison omits the study’s qualification that it says nothing about longer waits.",
+   "fix": "Add: “This comparison is only about the one-hour bump: it says nothing about longer waits.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

@@ -1,0 +1,77 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
+ "post_sha256": "cdbbc6510cf06d990b8e52d1d3041fd1dcd8d55f0e5d351b692bc6338f4e394a",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0068,
+ "usage": {
+  "prompt_tokens": 27427,
+  "completion_tokens": 5453,
+  "total_tokens": 32880,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3158,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication. The title and description use unexplained study terms, and the description leaves an important safety boundary implicit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“6 confirmations” is unexplained in the standalone title.",
+   "fix": "Use: “Must a Bitcoin transaction wait for six blocks before it is treated as final?”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“6 confirmations to finalize” does not explain what a confirmation is or what the wait means.",
+   "fix": "Explain that a confirmation is the block that records a transaction, then each new block after it; six blocks take about an hour on average."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“hour-old coins” uses the study’s special meaning of “coin” without explaining it.",
+   "fix": "Explain that coins are separate pieces of bitcoin."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“26 more hour-old coins were spent per 100 expected” does not say what the expected number is based on.",
+   "fix": "Explain that “expected” is what the ages just before and after would suggest, adjusted by how other nearby ages turned out."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube, part 1",
+   "problem": "The description asks whether transactions “need 6 confirmations to finalize” but does not say that the study cannot establish what wait is safe.",
+   "fix": "Add: “Nor does it say what wait is safe.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the narration matches the published text, uses the stated voice, has the stated duration and chapter timings, or includes the chart and subtitles described; no video or transcript is supplied.",
+  "Whether every narrated word was approved by a human editor.",
+  "Whether CC BY 4.0 applies to the video; the source specifies licenses for the data and code but not the video."
+ ],
+ "responses": {}
+}
