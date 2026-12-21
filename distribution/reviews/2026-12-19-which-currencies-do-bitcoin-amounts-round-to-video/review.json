@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
+ "post_sha256": "e47226e90db425177fcab9637bb4733563552f71b1a4ca4f68d1f3434b47f20d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-20",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0532,
+ "usage": {
+  "prompt_tokens": 26181,
+  "completion_tokens": 5400,
+  "total_tokens": 31581,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8301,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4754,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures match the study, but the short posts need clearer context about what was counted. The Bluesky thread’s second part and the video’s chart text also need standalone context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky part 1",
+   "problem": "“Bitcoin amounts we counted” does not explain that a transaction can create several amounts, including change. A reader cannot tell precisely what the figure counts.",
+   "fix": "Add: “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "x part 1",
+   "problem": "“Bitcoin amounts we counted” does not explain that a transaction can create several amounts, including change. A reader cannot tell precisely what the figure counts.",
+   "fix": "Add: “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 8,
+   "where": "bluesky part 2",
+   "problem": "“Which currencies do Bitcoin amounts round to? The full study” links to the research but gives no finding when the thread part appears on its own.",
+   "fix": "Add the finding before the link: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures beyond what chance would give.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt and chart captions",
+   "problem": "The alt text for “Extra share on round dollar amounts by size” and “Four currencies against 16 made-up-rate placebos” does not name Bitcoin as the subject. The published size-chart caption also lacks the period, and the published captions for charts 2 and 3 do not name Bitcoin.",
+   "fix": "Name Bitcoin in each chart’s caption and alt text. For chart 2, include “2020 to November 2026”; for chart 3, say “each currency against its 16 made-up exchange rates” and retain “2023 to November 2026.”"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not show the video frames or complete on-screen wording, so the visibility of chart sources, axis labels and captions cannot be checked."
+ ],
+ "responses": {}
+}
