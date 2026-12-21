@@ -1,115 +1,192 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "3314af7b91dfbe703e3a1151e04e0970e19ee85704450c969a27df9f196bdf14",
- "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
- "round": 2,
+ "translation_sha256": "c1d768014589bba00a50fd8f2af0b728c8e24e9e7329e09d283372f423889f10",
+ "source_sha256": "7e8ac8568b0176e7984678ceffd44d82dd3c05ebac168573cbe10d9200fec5ec",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 60076,
- "tokens_in": 14345,
- "tokens_out": 6419,
- "cost_usd": 0.0464,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68930,
+ "tokens_in": 16560,
+ "tokens_out": 7243,
+ "cost_usd": 0.0528,
  "usage": {
-  "prompt_tokens": 14345,
-  "completion_tokens": 6419,
-  "total_tokens": 20764,
+  "prompt_tokens": 16560,
+  "completion_tokens": 7243,
+  "total_tokens": 23803,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5019,
+   "reasoning_tokens": 4915,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should restore the distinction between what the studies found and what they cannot establish, make clear that the spending studies track individual amounts recorded on Bitcoin’s network, and clarify the historical comparison between amounts of the same age.",
+ "verdict": "Only after the fixes below. The translation blurs the distinction between individual bitcoin coins and bitcoin as a whole, leaves the technical sense of spending unexplained, and changes the scope or framing of several questions and limitations.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“Chúng tôi phát hiện gì và không thể cho thấy gì” drops “our studies” and makes the standalone description sound as though the limits belong to the authors rather than to the studies.",
-   "fix": "Lần đầu đến đây? Hãy bắt đầu với một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu hay để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và có những điều gì mà các nghiên cứu đó không thể cho thấy."
+   "problem": "“Chúng tôi phát hiện gì và không thể cho thấy gì” drops “our studies” and makes the limitation about what the authors can show rather than what the studies can show. In this standalone description, “chi tiêu” also reads as making purchases rather than moving bitcoin.",
+   "fix": "Bạn mới ghé trang? Hãy bắt đầu bằng một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán) hay được để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 21,
-   "problem": "In the translated title, “các coin chứa nhiều bitcoin” can sound like other cryptoassets that contain or represent bitcoin. The study is about large individual amounts recorded on Bitcoin’s network.",
-   "fix": "[Các khoản bitcoin lớn được ghi riêng trên mạng di chuyển nhanh hơn, nhưng mức chênh lệch đã thu hẹp]"
+   "segment": 7,
+   "problem": "“Người dùng quy mô nhỏ” sounds like small-scale businesses or operators. The English asks about small users without specifying an organizational scale.",
+   "fix": "<a href=\"#fees\">Phí có công bằng với người dùng nhỏ lẻ không?</a>"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Bitcoin nằm trong các coin chứa nhiều bitcoin” and its counterpart for small coins can make the standalone finding sound like a comparison of other cryptoassets rather than of recorded bitcoin amounts grouped by size.",
-   "fix": "Trong các khoản bitcoin được ghi riêng trên mạng, bitcoin ở nhóm khoản lớn được chi tiêu thường xuyên hơn nhiều so với ở nhóm khoản nhỏ, nếu tính theo lượng bitcoin nắm giữ trong từng nhóm. Tuy nhiên, mức chênh lệch đã thu hẹp mạnh kể từ giai đoạn 2014–19."
+   "segment": 8,
+   "problem": "At the first visible use, “chi tiêu” has no gloss and can mean paying for something. “Cất giữ” suggests storage or custody rather than putting bitcoin aside as savings.",
+   "fix": "<a href=\"#spent\">Bitcoin được chi tiêu hay được để dành?</a> (Ở đây, “chi tiêu” nghĩa là chuyển bitcoin đi, không nhất thiết để thanh toán.)"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Các nhóm coin chứa lượng bitcoin khác nhau” obscures what is grouped by size: individual recorded bitcoin amounts, not cryptoassets containing bitcoin.",
-   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu so sánh tần suất chi tiêu giữa các nhóm khoản bitcoin được ghi riêng trên mạng, phân theo số tiền của từng khoản."
+   "segment": 10,
+   "problem": "“Số tiền bitcoin” can imply amounts already denominated in bitcoin, which is precisely what the question leaves open.",
+   "fix": "<a href=\"#dollars\">Các số tiền ghi trên mạng Bitcoin được ấn định theo đồng tiền nào?</a>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Các đồng coin” can mean different cryptocurrencies. That makes the limitation unclear: the study observes individual recorded bitcoin amounts, not people.",
-   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu theo dõi các khoản bitcoin được ghi riêng trên mạng, không theo dõi con người. Sự di chuyển của các khoản này bao gồm cả những lần chuyển giữa các ví của cùng một chủ sở hữu."
+   "segment": 14,
+   "problem": "“Dùng nó” introduces an object pronoun with no antecedent in the tooltip. The “it” in “What does it cost” is not an object pronoun referring to Bitcoin.",
+   "fix": "Dùng Bitcoin tốn bao nhiêu và ai trả?"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 25,
-   "problem": "In the translated title, “các coin chứa ít bitcoin” can suggest other cryptoassets holding bitcoin rather than small individual amounts recorded on the network.",
-   "fix": "[Các khoản bitcoin nhỏ được ghi riêng trên mạng di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]"
+   "segment": 18,
+   "problem": "“Được cất giữ” frames the question as one of storage or custody, not whether bitcoin was put aside as savings.",
+   "fix": "Bitcoin được chi tiêu hay được để dành?"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Các coin chứa ít bitcoin” obscures the unit being tracked, and “các đồng cùng tuổi trước đây” can be read as coins that used to be the same age. The comparison is with how often bitcoin amounts of the same age were spent in earlier periods.",
-   "fix": "Các khoản bitcoin nhỏ được ghi riêng trên mạng được chi tiêu thường xuyên hơn so với các khoản cùng tuổi trong các giai đoạn trước. Xét chung, bitcoin lại được chi tiêu ít thường xuyên hơn. Vẫn chưa rõ bao nhiêu phần trong mức giảm chung này chỉ là do các khoản bitcoin đã tồn tại lâu hơn."
+   "segment": 19,
+   "problem": "“Các khoản bitcoin được ghi nhận riêng trên mạng” substitutes recorded amounts for the individual coins whose movements and sizes are observed. This is the first use of “coin” and needs both the glossary term and its gloss.",
+   "fix": "Bitcoin chủ yếu là phương tiện thanh toán hay là phương tiện lưu giữ giá trị? Chúng tôi không quan sát được con người mà chỉ quan sát được các coin, tức từng phần bitcoin riêng biệt: chúng được chuyển đi thường xuyên đến đâu và mỗi coin chứa bao nhiêu bitcoin. Điều đó cho manh mối, chứ không phải câu trả lời đầy đủ."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Các đồng coin ... đã già đi” can suggest that the study asks whether cryptocurrencies themselves have aged. The question is whether the recorded bitcoin amounts being tracked had simply existed longer.",
-   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu bitcoin hiện có xét trên tổng thể và đặt câu hỏi liệu các khoản bitcoin được ghi riêng trên mạng có đơn giản là đã tồn tại lâu hơn hay không."
+   "segment": 24,
+   "problem": "In the standalone title, “các coin lớn” can mean major cryptocurrencies, and “di chuyển nhanh hơn” can suggest faster transfers. The comparison is about how quickly pieces containing more bitcoin circulate.",
+   "fix": "[Trên mạng Bitcoin, các coin chứa nhiều bitcoin luân chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp]"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 28,
-   "problem": "“Các đồng coin được tạo ra” can be read as new cryptocurrencies or newly issued bitcoin. The exclusion applies to individual recorded amounts created during the period, not just to newly issued bitcoin.",
-   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu của chúng tôi chỉ theo dõi các khoản bitcoin được ghi riêng trên mạng đã có vào đầu mỗi giai đoạn ba tháng và không tính các khoản được tạo ra trong giai đoạn đó."
+   "segment": 27,
+   "problem": "“Các đồng coin” can denote different cryptocurrencies. The limitation distinguishes individual pieces of bitcoin from people, not currencies from people.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu nói về các coin, không phải con người, và việc coin di chuyển bao gồm cả việc chuyển giữa các ví của cùng một chủ sở hữu."
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 41,
-   "problem": "“Họ nhẩm tính bằng đồng tiền nào” narrows the limitation to mental arithmetic. The English says the data do not show which currency the sender thinks in, whether or not the sender did any calculation.",
-   "fix": "Chúng không cho thấy người gửi sống ở đâu, họ nghĩ về số tiền theo đồng tiền nào, hay việc chọn đô la là do con người hay phần mềm."
+   "segment": 28,
+   "problem": "“Toàn bộ lượng coin” can refer to the total number of coins rather than bitcoin as a whole. “Các coin nhỏ” can also mean minor cryptocurrencies when the title is read on its own.",
+   "fix": "[Bitcoin: các coin chứa ít bitcoin luân chuyển thường xuyên hơn, còn bitcoin nói chung luân chuyển ít hơn]"
   },
   {
    "id": "F11",
    "severity": "major",
+   "segment": 30,
+   "problem": "“Các đồng coin … đã già đi” makes the question sound like whether the same coins aged over time. The question concerns whether the coins being observed were simply older.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu của lượng bitcoin hiện có nói chung và đặt câu hỏi liệu các coin đơn giản là có tuổi cao hơn hay không."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Các đồng coin được tạo ra” can be read as newly launched cryptocurrencies. The exclusion applies to individual pieces of bitcoin created during each three-month period.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu của chúng tôi chỉ theo dõi các coin đã tồn tại vào đầu mỗi giai đoạn ba tháng và không tính các coin được tạo ra trong giai đoạn đó."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Số tiền bitcoin” can imply that the amounts are already denominated in bitcoin, prejudging the question.",
+   "fix": "Các số tiền ghi trên mạng Bitcoin được ấn định theo đồng tiền nào?"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Được cất giữ” in the cross-reference suggests custody rather than saving. The link text must also match the corrected section heading.",
+   "fix": "Phát hiện và các hạn chế của nghiên cứu được tóm tắt tại <a href=\"#spent\">Bitcoin được chi tiêu hay được để dành?</a>."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Họ nhẩm tính bằng đồng tiền nào” narrows the limitation to mental arithmetic. The study cannot show which currency the sender thinks in, whether or not the sender does any arithmetic.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Số tiền tròn theo đô la là manh mối về đơn vị tiền tệ dùng để ấn định số tiền, chứ không phải bằng chứng. Những số tiền tròn này không cho thấy người gửi sống ở đâu, họ hình dung giá trị theo đồng tiền nào, hay người hay phần mềm đã chọn đô la."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Dùng nó” leaves the heading dependent on an antecedent that is not in the question.",
+   "fix": "Dùng Bitcoin tốn bao nhiêu và ai trả?"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Người dùng quy mô nhỏ” suggests small-scale businesses or operators rather than small users generally, and differs from “người dùng nhỏ lẻ” in the explanation below.",
+   "fix": "Phí có công bằng với người dùng nhỏ lẻ không?"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“Toàn bộ lượng coin” can be read as a count of coins rather than bitcoin as a whole, and “các coin nhỏ” can mean minor cryptocurrencies in the standalone title.",
+   "fix": "[Bitcoin: các coin chứa ít bitcoin luân chuyển thường xuyên hơn, còn bitcoin nói chung luân chuyển ít hơn]"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
    "segment": 49,
-   "problem": "The repeated standalone title again uses “các coin chứa ít bitcoin,” which can suggest other cryptoassets holding bitcoin rather than small individual amounts recorded on the network.",
-   "fix": "[Các khoản bitcoin nhỏ được ghi riêng trên mạng di chuyển nhiều hơn; xét chung, bitcoin di chuyển ít hơn]"
+   "problem": "“Các khoản chứa ít bitcoin” replaces individual coins with amounts. “Mỗi lần chi tiêu trả một khoản phí” can then read as a claim about purchases rather than coin movements.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu cho thấy các coin chứa ít bitcoin được chi tiêu thường xuyên đến đâu. Mỗi lần chi tiêu coin đều phát sinh phí, nhưng nghiên cứu này không đo phí."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Được cất giữ” in the cross-reference suggests custody rather than saving. The link text must also match the corrected section heading.",
+   "fix": "Phát hiện và các hạn chế của nghiên cứu được tóm tắt tại <a href=\"#spent\">Bitcoin được chi tiêu hay được để dành?</a>."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Người dùng quy mô nhỏ” suggests businesses or operators. The cross-reference should use the same wording as the corrected section heading.",
+   "fix": "Phát hiện và các hạn chế của nghiên cứu được tóm tắt tại <a href=\"#fees\">Phí có công bằng với người dùng nhỏ lẻ không?</a>."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Nghiên cứu mới gửi qua email” can mean studies that were just sent by email. The translation also drops “or,” which presents email and the other channels as alternatives.",
+   "fix": "Hiểu về tiền qua Bitcoin, từng phát hiện một. Nhận các nghiên cứu mới qua email hoặc theo dõi qua <a href=\"/feed.xml\">RSS</a> và <a href=\"/subscribe/\">các kênh khác của chúng tôi</a>."
   }
  ],
  "could_not_verify": [
-  "Whether the translated tooltip strings in segments 9–11 replace the English title attribute values shown in segment 8 on the rendered page."
+  "The Vietnamese titles on the linked study pages were not supplied, so I could not check whether the bracketed translations match the titles used on those pages."
  ],
  "responses": {}
 }

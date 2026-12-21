@@ -1,20 +1,35 @@
 # Translation review: /id/reading-paths/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `f14f647323762205f6dcca57426285d008963a3bea412bf4ba685dc7f26ffd17`; 13895 tokens in, 6208 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `064c4b0bcae276f61b4e69ae79cd53dc4129eda8b7cc4225ca23e96daddb928d`; 16133 tokens in, 6419 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The description weakens a limitation, one finding blurs a comparison with the past, and another makes it hard to tell what is being counted.
+Only after the fixes below. The translation weakens a limitation in the page description and obscures the distinction between on-chain movement and purchases. Two study links also misstate the finding about bitcoin as a whole.
 
 ## Findings
 
-- **F1** (critical, segment 2): “yang tak ditunjukkan studi” means what the studies do not show, rather than what they cannot show. This weakens the stated limitation.  
-  Proposed fix: Baru di sini? Mulai dengan pertanyaan sederhana tentang uang, misalnya apakah bitcoin dibelanjakan atau disimpan, lalu lihat apa yang ditemukan studi kami dan apa yang tidak dapat ditunjukkan oleh studi tersebut.
-- **F2** (critical, segment 30): “kini jauh lebih jarang” can be read as another comparison with round dollar amounts. “Have become much rarer” explicitly compares round bitcoin amounts with their own past frequency.  
-  Proposed fix: Replace “terutama karena jumlah yang bulat dalam bitcoin kini jauh lebih jarang” with “terutama karena jumlah yang berupa angka bulat dalam bitcoin kini jauh lebih jarang daripada sebelumnya”.
-- **F3** (major, segment 39): “Untuk setiap 100 jumlah Bitcoin” is an unnatural counting phrase that obscures the denominator: 100 recorded amounts, each worth less than $10,000.  
-  Proposed fix: Untuk jumlah yang tercatat di jaringan Bitcoin dan bernilai di bawah $10.000, angka bulat dalam dolar AS lebih sering ditemukan daripada yang diperkirakan jika pola itu terjadi semata-mata karena kebetulan. Selisihnya sekitar 2,7 per 100 jumlah yang tercatat, dan kelebihan ini terutama ditemukan pada jumlah di bawah $3.000. Euro, yuan, yen, dan pound meninggalkan sedikit jejak atau tidak sama sekali.
+- **F1** (critical, segment 2): “yang tak ditunjukkan studi” means what the studies do not show, not what they cannot show. It drops the limit on what the evidence can establish.  
+  Proposed fix: lalu lihat temuan studi kami dan apa yang tidak dapat ditunjukkan oleh studi tersebut.
+- **F2** (major, segment 2): “dibelanjakan” is unglossed in the standalone description. An Indonesian reader can take it to mean used for purchases rather than moved.  
+  Proposed fix: misalnya apakah bitcoin dibelanjakan (dipindahkan, tidak selalu sebagai pembayaran) atau disimpan
+- **F3** (major, segment 8): At the first visible use in the page body, “dibelanjakan” still reads as spending on purchases unless the reader has seen the separate page description.  
+  Proposed fix: <a href="#spent">Apakah bitcoin dibelanjakan atau disimpan?</a> (Di sini, dibelanjakan berarti dipindahkan, tidak selalu sebagai pembayaran.)
+- **F4** (major, segment 12): “Biaya dan tarif” says costs and rates, not costs and fees. The topic covers what users are charged, not just the rates at which charges are calculated.  
+  Proposed fix: Ongkos penggunaan dan biaya transaksi
+- **F5** (major, segment 19): At first use, “koin” is not defined. With “berapa ukurannya,” a newcomer can read it as a whole bitcoin or take size to mean physical size rather than the amount in each separate piece.  
+  Proposed fix: Kami tidak dapat melihat orang, hanya koin, yaitu bagian bitcoin yang tercatat secara terpisah: seberapa sering koin itu berpindah dan berapa banyak bitcoin yang termuat di tiap koin.
+- **F6** (critical, segment 28): “seluruh stok berpindah lebih jarang” can read as saying that the entire stock moves as a unit. The title describes movement across bitcoin as a whole, not a movement of all bitcoin.  
+  Proposed fix: [Bitcoin: koin kecil lebih sering berpindah, bitcoin secara keseluruhan lebih jarang berpindah]
+- **F7** (major, segment 30): “mencerminkan usia koin yang lebih tua” describes the age of an already older group. The question in English is whether the coins as a group simply got older.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini melihat seberapa sering bitcoin yang sudah ada dibelanjakan secara keseluruhan dan menanyakan apakah yang terjadi hanyalah kenaikan usia koin secara keseluruhan.
+- **F8** (major, segment 38): “Untuk setiap 100 jumlah Bitcoin” and “banyaknya jumlah” obscure what is being counted in this standalone finding. The denominator is 100 recorded amounts, not 100 BTC, and about 2,7 is the excess count above chance.  
+  Proposed fix: Untuk setiap 100 catatan jumlah bitcoin yang masing-masing bernilai di bawah $10.000, ada sekitar 2,7 catatan berangka bulat dalam dolar AS lebih banyak daripada yang diperkirakan muncul secara kebetulan. Kelebihan ini terutama ditemukan pada nilai di bawah $3.000; euro, yuan, yen, dan pound meninggalkan sedikit jejak atau tidak sama sekali.
+- **F9** (critical, segment 48): “seluruh stok berpindah lebih jarang” again suggests movement of the entire stock rather than less movement across bitcoin as a whole.  
+  Proposed fix: [Bitcoin: koin kecil lebih sering berpindah, bitcoin secara keseluruhan lebih jarang berpindah]
+- **F10** (major, segment 49): “Setiap pembelanjaan membayar biaya” reads as a claim about purchases. “Each spend” refers to a movement of a coin on the network, whether or not it is a payment.  
+  Proposed fix: Setiap pemindahan koin di jaringan Bitcoin dikenai biaya, tetapi studi ini tidak mengukur biaya.
 
 ## Could not verify
 
-- Whether the translated title attributes in segments 9–11 are applied to the rendered buttons; the HTML excerpt in segment 8 retains the English attribute values.
+- Whether the Indonesian attribute strings in segments 13–15 replace the English title attributes in segment 12 on the rendered page.
+- Whether recurring headings such as “Yang tidak ditunjukkannya” match the exact Indonesian wording on the linked study pages, which were not supplied.

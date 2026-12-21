@@ -1,108 +1,144 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "2fe55e21dae305cb5159792d12f51871c0aa4f0d2b6318dde22a607d7c04a0ca",
- "source_sha256": "726d7529cd4c7b76fee829b4b48d6fe5883e8f010d2fde635e0e4da4e5f068f8",
- "round": 2,
+ "translation_sha256": "fc04c0772bbb42da902473fcf7704179ad49a38d6c2f8dc46685ce89f52b92e4",
+ "source_sha256": "7e8ac8568b0176e7984678ceffd44d82dd3c05ebac168573cbe10d9200fec5ec",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 57646,
- "tokens_in": 14180,
- "tokens_out": 5843,
- "cost_usd": 0.0434,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66587,
+ "tokens_in": 16402,
+ "tokens_out": 7577,
+ "cost_usd": 0.0543,
  "usage": {
-  "prompt_tokens": 14180,
-  "completion_tokens": 5843,
-  "total_tokens": 20023,
+  "prompt_tokens": 16402,
+  "completion_tokens": 7577,
+  "total_tokens": 23979,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4513,
+   "reasoning_tokens": 5553,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation drops part of the search description, changes how two research questions are framed, and obscures a comparison and its explanation in the summary of round amounts. Some labels also make it harder to tell what the page is referring to.",
+ "verdict": "Only after the fixes below. The translation loses a time trend in one finding, blurs the distinction between on-chain movement and purchases, and makes some standalone titles harder to interpret than the English.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Bitcoin harcanıyor mu, biriktiriliyor mu gibi basit bir soruyla” keeps the example but drops “about money,” which tells a reader seeing the description on its own what kinds of questions the page covers.",
-   "fix": "Bu sitede yeni misiniz? Parayla ilgili sade bir soruyla başlayın: Örneğin, “Bitcoin harcanıyor mu, yoksa biriktiriliyor mu?” Ardından çalışmalarımızın neler bulduğunu ve bu çalışmalardan hangi sonuçların çıkarılamayacağını görün."
+   "problem": "“Basit bir soruyla” omits “about money,” losing the economic framing of the standalone description.",
+   "fix": "Bu sitede yeni misiniz? Parayla ilgili basit bir soruyla başlayın: Örneğin, bitcoin harcanıyor mu, yoksa biriktiriliyor mu? Çalışmalarımızın ne bulduğunu ve neyi gösteremediğini görün."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Kuralları esnetmek kazandırdığında” can read as asking about occasions when bending the rules actually paid off. The English asks whether miners follow the rules when they stand to gain by bending them, whether or not they do so.",
-   "fix": "Kuralları esnetmek kazanç sağlayacaksa madenciler yine de kurallara uyar mı?"
+   "segment": 15,
+   "problem": "“Kurallara uyuluyor mu?” asks whether people obey the rules. “Do the rules hold?” asks more broadly whether the rules still work when breaking them is profitable.",
+   "fix": "Kuralları çiğnemek kazanç sağladığında da kurallar işliyor mu?"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“kayıtta ayrı ayrı izlenebilen” adds a claim about individual traceability. The English says the record shows coins rather than people and specifies what can be observed about the coins.",
-   "fix": "İnsanları değil, yalnızca bitcoin parçalarını görebiliyoruz: ne sıklıkla hareket ettiklerini ve her birinin tutarını."
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Çok daha seyrek görülmesi” says round bitcoin amounts are much rarer but drops the finding that they have become much rarer. The preceding wording also obscures the comparison between roundness in dollars and roundness in Bitcoin’s main round units.",
+   "fix": "Bitcoin ağında kaydedilen küçük tutarlar artık bitcoinin başlıca yuvarlak birimlerinde olduğundan daha sık dolar cinsinden yuvarlak çıkıyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmiş olması."
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 24,
-   "problem": "“Coin'lerle” and “coin hareketi” can refer to distinct cryptocurrencies in Turkish. The limitation concerns pieces of bitcoin and makes sense on its own only if that distinction is clear.",
-   "fix": "<b>Neyi göstermediği:</b> Çalışma insanları değil, bitcoin parçalarını inceler. Bu parçaların hareketi, aynı sahibin kendi cüzdanları arasındaki aktarımları da kapsar."
+   "problem": "In the standalone title, “büyük coinler” can read as large cryptocurrencies rather than separate pieces of bitcoin containing larger amounts. “Hareket eder” also makes the finding sound like a standing rule.",
+   "fix": "[Bitcoin'de yüksek tutarlı coin'ler (ayrı bitcoin parçaları) daha hızlı hareket ediyor, ancak aradaki fark daraldı]"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Bu sıklıktaki değişimin yalnızca … kaynaklanıp kaynaklanmadığını” recasts the question as whether coin age was the sole cause of a change in spending frequency. This line in English asks whether the coins simply got older.",
-   "fix": "<b>Bu okuma rotasında yer almasının nedeni:</b> Mevcut bitcoinin genel olarak ne sıklıkla harcandığını inceler ve eldeki bitcoin parçalarının zamanla sadece daha yaşlı hâle gelip gelmediğini sorar."
+   "segment": 25,
+   "problem": "At the first use of “harcanıyor” to report a measured result, the translation does not explain that the measurement counts movement, not necessarily payment. The sentence also switches from the glossary term “coin” to the bare “parçalar.”",
+   "fix": "Elde tutulan bitcoin miktarına oranla, yüksek tutarlı coin'lerdeki bitcoin düşük tutarlı coin'lerdekinden çok daha sık harcanıyor. Burada harcanma, Bitcoin ağında aktarılma anlamına gelir; aktarımın bir ödeme olması gerekmez. Ancak aradaki fark 2014–19 döneminden bu yana keskin biçimde daraldı."
   },
   {
    "id": "F6",
    "severity": "major",
    "segment": 28,
-   "problem": "“Var olan coin'leri” can be read as referring to cryptocurrencies in existence at the start of each period. The sample is made up of pieces of bitcoin that already existed at the start of each period.",
-   "fix": "<b>Neyi göstermediği:</b> Çalışmamız yalnızca her üç aylık dönemin başında var olan bitcoin parçalarını izler; o dönem içinde oluşanları dışarıda bırakır."
+   "problem": "“Küçük coinler” does not identify the pieces being compared for a standalone reader, and “toplam stok” introduces a stock or supply label where the English says “bitcoin overall.”",
+   "fix": "[Bitcoin: Düşük tutarlı coin'ler (ayrı bitcoin parçaları) daha sık hareket ediyor, bitcoin'in tamamı ise daha az hareket ediyor]"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“Dolar cinsinden, bitcoin tutarlarının yuvarlak olup olmadığını değerlendirmede kullanılan başlıca birimlere göre olduğundan” buries the comparison in the standalone summary. The two frequencies being compared are how often the same small amounts are round in dollars and how often they are round by the main bitcoin units used to assess roundness.",
-   "fix": "Bitcoin ağında kaydedilen küçük tutarların dolar cinsinden yuvarlak çıkması, artık bitcoin cinsinden yuvarlaklığı ölçmekte kullanılan başlıca birimlere göre yuvarlak çıkmasından daha sık görülüyor."
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Toplamda ise bitcoin daha az harcanıyor” can be read as a smaller total quantity spent rather than a lower spending frequency across bitcoin overall. “Coinlerin daha yaşlı olması” also describes the pieces as if they aged like people, rather than referring to time since creation.",
+   "fix": "Bitcoin'de küçük coin'ler artık, geçmişte oluşturulmalarının üzerinden aynı süre geçmiş coin'lere göre daha sık harcanıyor. Bitcoin'in tamamına bakıldığında ise harcanma sıklığı daha düşük. Bu azalmanın ne kadarının yalnızca coin'lerin daha eski olmasından kaynaklandığı netleşmedi."
   },
   {
    "id": "F8",
-   "severity": "critical",
+   "severity": "major",
    "segment": 30,
-   "problem": "“Çok daha seyrek görülmesi” gives the current rarity as the explanation but drops the finding that round bitcoin amounts have become much rarer over time.",
-   "fix": "Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmiş olması."
+   "problem": "“Bu sıklıktaki değişimin yalnızca ... kaynaklanıp kaynaklanmadığını” makes the study’s question explicitly whether older coins caused the entire change. The English asks whether the coins simply got older, without stating that stronger explanation here.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in tamamına bakarak ne sıklıkla harcandığını inceler ve coin'lerin oluşturulmasından bu yana geçen sürenin genel olarak uzayıp uzamadığını sorar."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 62,
-   "problem": "“Eşleşen yol yok” can read as a navigation error rather than as a message that no suggested reading path matches the search. It drops the established label “okuma rotası” at the point where the reader needs it.",
-   "fix": "Aramanıza uyan okuma rotası yok. Daha kısa bir sözcük deneyin ya da <a href=\"/contact/\">sormak istediğinizi bize iletin</a>."
+   "segment": 38,
+   "problem": "“Tesadüfen beklenenden” does not clearly identify the baseline as the number expected from chance alone. A reader could take coincidence to describe the excess rather than the baseline it is measured against.",
+   "fix": "$10.000'ın altındaki her 100 Bitcoin tutarında, ABD doları cinsinden yuvarlak çıkan tutarların sayısı, yalnızca rastlantı varsayıldığında beklenen sayıdan yaklaşık 2,7 daha fazladır. Bu fark çoğunlukla $3.000'ın altındaki tutarlarda görülür. Euro, yuan, yen ve sterlin ya çok az iz bırakıyor ya da hiç bırakmıyor."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 68,
-   "problem": "“E-postayla, RSS ile ve diğer kanallarımızla” lists the delivery channels cumulatively. The English explicitly offers RSS and the other channels as alternatives to email.",
-   "fix": "Yeni çalışmaları e-postayla ya da <a href=\"/feed.xml\">RSS</a> ve <a href=\"/subscribe/\">diğer kanallarımız</a> üzerinden takip edebilirsiniz."
+   "segment": 48,
+   "problem": "As in segment 28, “küçük coinler” is not explained in the standalone title, and “toplam stok” substitutes a stock or supply label for “bitcoin overall.”",
+   "fix": "[Bitcoin: Düşük tutarlı coin'ler (ayrı bitcoin parçaları) daha sık hareket ediyor, bitcoin'in tamamı ise daha az hareket ediyor]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Her harcama ücret öder” makes an expenditure the payer and suggests that the measured spends are purchases. The English attaches a fee to each movement, whether or not it is a payment.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Küçük coin'lerin ne sıklıkla harcandığını gösterir. Coin'lerin bu şekilde her aktarımı için ücret ödenir, ancak bu çalışma ücretleri ölçmez."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 51,
+   "problem": "As in segment 15, “kurallara uyuluyor mu?” narrows the question from whether the rules still work to whether people comply with them.",
+   "fix": "Kuralları çiğnemek kazanç sağladığında da kurallar işliyor mu?"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 55,
+   "problem": "“235 iki haftalık dönem boyunca” reads as a continuous span of 235 periods. The English gives the number of two-week periods examined since 2009, not the length of a continuous observation window.",
+   "fix": "2009'dan bu yana incelediğimiz, her biri iki hafta süren 235 dönemde, madencilerin birlikte bir sonraki dönemde madenciliği kolaylaştırdığına dair bir işaret bulmadık: bloklar kayda değer ölçüde yavaşlamadı ve kaydedilen zamanlarda çok az kayma görüldü."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Bir çalışmayı soruya uydurmaya çalışmak” can suggest altering a study to fit the question. Here, “stretching a study to fit” means making a published study answer more than its evidence supports.",
+   "fix": "Bir okuma rotası yalnızca yayımladıklarımızı listeler. Bir soruyu yanıtlamak için daha fazla kanıt gerekiyorsa, bir çalışmanın desteklediğinden daha ileri bir sonuç çıkarmak yerine bunu açıkça söyleriz. Yeni bir çalışma yayımlandığında okuma rotası genişler."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“E-postayla, RSS ile ve diğer kanallarımızla” flattens the English choice between email and the other ways to follow new studies into a single list joined by “and.”",
+   "fix": "Yeni çalışmalarımızı e-postayla ya da <a href=\"/feed.xml\">RSS</a> ve <a href=\"/subscribe/\">diğer kanallarımız</a> üzerinden takip edebilirsiniz."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered page uses the Turkish strings from segments 9–11 for the button tooltips; the title attributes embedded in segment 8 remain in English."
+  "Whether the rendered page substitutes the separate Turkish attribute translations in segments 13–15 for the English tooltip values shown in segment 12.",
+  "Whether the bracketed Turkish study titles match the titles used on the linked Turkish study pages."
  ],
  "responses": {}
 }
