@@ -184,6 +184,9 @@ class ChartAuditRules(unittest.TestCase):
         self.assertEqual(sc.key_chart_form(self.svg(''.join(col(i) for i in range(4)))), [])
         area = '<path d="M0,300 L100,200 L200,220 L300,300 Z" fill="#c2571a"/>'
         self.assertTrue(any('no bars or line' in w for w in sc.picture_form(self.svg(area))))
+        # not bars: a legend swatch, a full-width panel, a marker drawn with arcs
+        for d in ('M10,10 V22 Q10,24 12,24 H22 V10 Z', 'M0,0 V400 H600 V0 Z', 'M50,50 A5,5 0 1,0 60,50 A5,5 0 1,0 50,50 Z'):
+            self.assertTrue(any('no bars or line' in w for w in sc.picture_form(self.svg(f'<path d="{d}" fill="#c2571a"/>'))), d)
 
     def test_picture_form_for_every_shared_chart(self):
         # picture_form is key_chart_form without the number-in-the-title rule; other shared charts may carry three lines
