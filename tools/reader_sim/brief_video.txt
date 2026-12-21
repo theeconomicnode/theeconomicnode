@@ -1,0 +1,15 @@
+Role-play test of short vertical videos. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools.
+
+The file holds several unrelated videos, labelled VIDEO A, VIDEO B and so on, written out as storyboards: what is on the screen and what the voice says, second by second. They would appear at different times in a feed of short videos (TikTok, Instagram Reels or YouTube Shorts) between dance clips, recipes and news.
+Simulate these viewers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They are on a phone, sound on. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. On these feeds most viewers swipe away within three seconds, and they decide on the first words and the first picture alone. They follow no bitcoin accounts; the feed served them the video. Judge each video separately, as if the others did not exist.
+
+Write a JSON array, one object per viewer AND video, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "post":"A", "stopped": true|false (still watching after second 3), "watched_seconds": <number 0-40, when they swiped away>, "read_all": true|false (watched to the end card), "reason":"<why they stayed or swiped, 12 words max>", "sayback":"<what they think it said, one sentence, or empty if they swiped within 3 seconds>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure" (would they now believe something the video did not say: who did it, why, intent, or people when it is about coins or amounts), "would_share": true|false, "trip":"<the one exact phrase or picture that cost them most, or empty>", "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site"|"an advert"|"" (only if they stopped: who the account sounds like), "writer_3_words":"<three adjectives for whoever wrote it, or empty if they scrolled past>", "would_follow": true|false (would they follow this account after this one post), "fine_print":"<verbatim words that felt like a disclaimer or the writer covering themselves, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

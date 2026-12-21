@@ -240,6 +240,39 @@ def email_rates(mails):
             'open_rate': round(o / d, 4) if d else None, 'click_rate': round(c / d, 4) if d else None}
 
 
+def signup_places(new_pages):
+    """New subscribers by where on a study page they signed up: the box inside the article (the form's utm_campaign
+    ends in #mid), the box at the end of the article, or any other page. Counts only."""
+    out = {'mid': 0, 'end': 0, 'other': 0}
+    for pg, n in (new_pages or {}).items():
+        pg = str(pg)
+        out['mid' if pg.startswith('/research/') and pg.endswith('#mid') else 'end' if pg.startswith('/research/') else 'other'] += n
+    return out
+
+
+def return_and_signup(gc, bd, mails):
+    """The "Return and sign-up" lines (return, sign-up and trust audit, founder approval December 20, 2026): simulated
+    readers cannot judge how many people sign up or come back, so these real counts do. Each line says "not connected"
+    where its source is missing; nothing is estimated."""
+    L = ['#### Return and sign-up', '',
+         'Measured, never simulated: a simulation cannot tell how many readers sign up or come back.', '']
+    if bd:
+        sp = signup_places(bd.get('new_pages'))
+        L += [f'- New subscribers by place: box inside a study article {sp["mid"]}, box at the end of a study article {sp["end"]}, '
+              f'other pages {sp["other"]}',
+              f'- Came back by email: {bd["returning"]} of {bd["active"]} subscribers opened or clicked this month ({pct(bd["returning"], bd["active"])})']
+    else:
+        L += ['- New subscribers by place and readers who came back by email: not connected (Buttondown)']
+    for m in mails or []:
+        L.append(f'- Email of {m["date"]}: delivered {m["deliveries"]}, opened {m["opens"]} ({pct(m["opens"], m["deliveries"])}), '
+                 f'clicked {m["clicks"]} ({pct(m["clicks"], m["deliveries"])})')
+    guesses = sorted((str(p), n) for p, n in ((gc or {}).get('pages') or []) if str(p or '').lstrip('/').startswith('guess-'))
+    if guesses:
+        L.append('- Guess taps (a count per question and answer, nothing about the reader): '
+                 + '; '.join(f'{p.lstrip("/")} {n}' for p, n in guesses))
+    return L + ['']
+
+
 # ---- The report -----------------------------------------------------------------------------------------------------
 
 def pct(a, b):
@@ -344,6 +377,7 @@ def report(gc, bd, impact, repo, month, errors=(), mails=None):
         if n:
             L.append(f'- {n}')
     L.append('')
+    L += return_and_signup(gc if gch else None, bd, mails)
 
     # 4. Citation and reuse
     dl = sum(int(r[2] or 0) for r in impact.get('stats', []))

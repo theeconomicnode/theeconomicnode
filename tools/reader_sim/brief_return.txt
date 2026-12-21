@@ -1,0 +1,15 @@
+Role-play reading test of ONE web article. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+The file is the article as a phone shows it, top to bottom. Text in [square brackets] is a link or button. A part that starts with "▣" is a box on the page.
+Simulate these readers one after another, each independently. {WHO} A friend sent the link and said "read only as far as you feel like"; they read on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. "Patience" is the starting budget: it shrinks when a passage is hard, dense with figures, or gives them nothing they care about, and it stretches when the text keeps rewarding them. Real phone readers mostly do not finish pages. A reader stops at the first point where continuing costs more than it promises; anything after that point is unread, including any box. Most people who read a free article never give an email address to anyone, and most never come back to a site. Do not reward a page for being careful or well meant; count only what this person would actually do.
+
+Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "last_read":"<verbatim copy of the last sentence or heading this reader read, max 120 characters>", "saw_box": true|false (did their reading reach the ▣ box), "box_action":"gave_email"|"tapped_other"|"read_and_ignored"|"not_seen", "would_subscribe": true|false (true only if they would really type their email address here, today), "why_or_why_not":"<12 words max>", "box_says":"<in their words: what would they get and how often; empty if not seen>", "pull_phrase":"<the exact phrase on the page that most made them want more, or empty>", "push_phrase":"<the exact phrase that most put them off, or empty>", "warmth":1-5, "would_read_another": true|false (would they read another article by this publication if it appeared in front of them), "would_come_back_alone": true|false (within a month, with no email, no reminder and no friend's link, would they come back to this site by themselves), "remember_in_a_week":"<what they would still remember a week later, 12 words max, or 'nothing'>", "next_link_tap": true|false (a week later the same friend shares another link from this site, with only this title: "{NEXT}". Do they tap it?), "next_link_reason":"<10 words max>", "sayback":"<their one-sentence memory of what the article found>", "sayback_correct": true|false}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

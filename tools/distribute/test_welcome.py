@@ -78,5 +78,22 @@ class WelcomeTest(unittest.TestCase):
                 w.ensure_email(d, lambda s, b: {'id': 'E', 'status': 'about_to_send'})
 
 
+class SampleWelcomeTest(unittest.TestCase):
+    """The welcome email quotes a real published study and says a person reads every reply (founder, Dec 20, 2026)."""
+
+    def test_quotes_a_real_study(self):
+        s, b = w.load()
+        self.assertEqual(w.check(s, b), [])
+        self.assertNotIn('{{SAMPLE}}', b)
+        sj = json.load(open(os.path.join(w.q.ROOT, 'studies', w.SAMPLE_SLUG, 'study.json'), encoding='utf-8'))
+        self.assertIn(sj['finding_sentence'], b)
+        self.assertIn(sj['does_not_show'], b)
+
+    def test_reply_path_and_unnamed_editor(self):
+        b = w.load()[1]
+        self.assertIn('A person reads every reply', b)
+        self.assertIn('The editor, The Economic Node', b)
+
+
 if __name__ == '__main__':
     unittest.main()
