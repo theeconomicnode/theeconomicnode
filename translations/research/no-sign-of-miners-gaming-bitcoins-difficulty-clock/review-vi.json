@@ -1,199 +1,438 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "ccd71e1ec720d7ab6c5d5a8782e418f7e952ff30817b77c7bde25b2448226ee3",
- "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
- "round": 2,
+ "translation_sha256": "0c06f58e457d90c2b2bb71329bfa65e0da7ed0985a898290b4b95c609916918a",
+ "source_sha256": "081c52f9e48b7bd85e934d378c0a1ecd718814b4a888c330d662bf49bbcf2d9c",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 128696,
- "tokens_in": 32442,
- "tokens_out": 10911,
- "cost_usd": 0.087,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 156930,
+ "tokens_in": 39258,
+ "tokens_out": 14548,
+ "cost_usd": 0.112,
  "usage": {
-  "prompt_tokens": 32442,
-  "completion_tokens": 10911,
-  "total_tokens": 43353,
+  "prompt_tokens": 39258,
+  "completion_tokens": 14548,
+  "total_tokens": 53806,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8228,
+   "reasoning_tokens": 7405,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits Bitcoin from the standalone title and description, and several passages obscure what the study measured, what its thresholds mean, or how the confirmation was conducted.",
+ "verdict": "Only after the fixes below. Several passages obscure what was measured or which half of the data a result refers to. The timestamp chart title also turns a finding about the small size of a shift into a claim about how rarely it occurred. The Vietnamese should preserve the distinction between an observed shift, a result below a preset threshold, and evidence of deliberate manipulation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Điều chỉnh độ khó” omits Bitcoin, and “họ làm vậy” does not tell a reader seeing the title alone what miners might do.",
-   "fix": "Cơ chế điều chỉnh độ khó của Bitcoin tạo động cơ để thợ đào can thiệp. Không thấy dấu hiệu họ làm vậy"
+   "problem": "“Gian lận quy tắc Bitcoin” is not idiomatic, and “Đã kiểm tra” reads like a status label rather than saying that the authors checked. This weakens the standalone title.",
+   "fix": "Có ai lợi dụng quy tắc của Bitcoin để gian lận và kiếm thêm tiền không? Chúng tôi đã kiểm tra"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "“Thợ đào” omits Bitcoin from the standalone description, and “dịch dấu thời gian” leaves the clock mechanism unexplained.",
-   "fix": "Trong giai đoạn 2009–2026, không có bằng chứng cho thấy thợ đào Bitcoin giảm tốc độ khai thác hoặc ghi thời gian muộn hơn vào khối để việc khai thác dễ hơn sau lần điều chỉnh độ khó kế tiếp. Không thể loại trừ các tác động nhỏ hoặc đơn lẻ."
+   "problem": "The standalone description drops “Bitcoin,” and “dịch dấu thời gian” does not tell a general reader which recorded times are meant. “Tác động nhỏ/đơn lẻ” also leaves the explicit “or” to a slash.",
+   "fix": "Từ năm 2009 đến năm 2026, không có bằng chứng cho thấy thợ đào Bitcoin giảm nhịp tạo khối hoặc chỉnh giờ ghi trong khối để việc khai thác dễ hơn sau lần điều chỉnh độ khó kế tiếp. Không thể loại trừ các tác động nhỏ hoặc đơn lẻ."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Dựa trên việc hai tuần vừa qua kéo dài bao lâu” sounds as though a fixed calendar fortnight can vary in length. The rule uses how long the preceding mining period actually took.",
-   "fix": "Khoảng hai tuần một lần, Bitcoin điều chỉnh độ khó khai thác lên hoặc xuống dựa trên thời gian thực tế cần để khai thác các khối của chu kỳ vừa qua."
+   "segment": 4,
+   "problem": "“Gian lận quy tắc Bitcoin” obscures what the cheating consists in, and “Đã kiểm tra” drops the authors as the people who checked.",
+   "fix": "Có ai lợi dụng quy tắc của Bitcoin để gian lận và kiếm thêm tiền không? Chúng tôi đã kiểm tra"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 14,
-   "problem": "The standalone limitation bullet uses the unexplained loanword “pool,” so a general reader may miss that the study cannot see what individual mining groups did either.",
-   "fix": "<b>Những gì nghiên cứu không thấy được:</b> việc từng thợ đào hay từng nhóm khai thác đã làm gì, các trường hợp thao túng đơn lẻ, hoặc các tác động nhỏ hơn các ngưỡng chúng tôi đã đặt."
+   "segment": 5,
+   "problem": "“Lần đặt lại hai tuần một lần” does not name what resets, and “sự đẩy các thời gian ghi nhận” obscures the second quantity the study checked.",
+   "fix": "Nếu tất cả cùng giảm nhịp khai thác ngay trước lần điều chỉnh độ khó định kỳ hai tuần một lần, việc khai thác sẽ dễ hơn cho tất cả họ. Chúng tôi đã kiểm tra xem họ có làm vậy không. Chúng tôi không thấy nhịp tạo khối chậm lại đến mức đáng kể, cũng không thấy các mốc thời gian ghi trong khối dịch đi đến mức đó."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Thêm đúng hai giờ, như thông thường” adds exactness and makes a two-hour shift sound like routine behavior. The English says that an ordinary single-block shift of that size would remain permitted.",
-   "fix": "Theo quy tắc thông thường, việc dịch dấu thời gian của một khối đơn lẻ về sau hai giờ vẫn được phép."
+   "segment": 6,
+   "problem": "“Dựa trên việc hai tuần vừa qua mất bao lâu” sounds as though Bitcoin measures how long two fixed calendar weeks lasted. “Các khối trông chậm hơn” also obscures the rate at which blocks appear.",
+   "fix": "Khoảng hai tuần một lần, Bitcoin điều chỉnh độ khó khai thác dựa trên thời gian tạo các khối trong chu kỳ vừa qua."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 30,
-   "problem": "In the standalone alt text, “tác động có ý nghĩa nhỏ nhất” can be read as the effect with the least significance, rather than the smallest effect large enough to matter. “Nửa xác nhận” and “Nửa khám phá” do not clearly name the data subsets.",
-   "fix": "Đối với các lần điều chỉnh độ khó của Bitcoin, biểu đồ dùng chấm và đoạn thẳng để biểu thị từng ước tính và khoảng tương ứng theo tỷ lệ so với mức tác động nhỏ nhất có ý nghĩa thực tiễn. Nửa dữ liệu dùng để xác nhận: các khối ngày cuối đến chậm hơn +1,6% (−0,7% đến +3,9%); dấu thời gian cuối dịch muộn hơn +74 giây (+18 đến +132 giây). Nửa dữ liệu dùng để khám phá: các mức tương ứng là −0,8% và −48 giây. Đường đứt nét đánh dấu 100%."
+   "segment": 11,
+   "problem": "In the standalone finding sentence, “làm chậm các khối hoặc đẩy các thời gian ghi nhận” does not clearly distinguish slower block production from a change to the times written in the blocks.",
+   "fix": "<b>Trong một nửa số chu kỳ hai tuần của Bitcoin từ năm 2009 đến năm 2026, chúng tôi không thấy dấu hiệu đáng kể nào cho thấy các thợ đào đã cùng giảm nhịp tạo khối hoặc dịch các mốc thời gian ghi trong khối để việc khai thác dễ hơn.</b>"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Tác động có ý nghĩa nhỏ nhất” can make “nhỏ nhất” describe significance rather than effect size, obscuring what 100% represents.",
-   "fix": "100% = mức tác động nhỏ nhất có ý nghĩa thực tiễn"
+   "segment": 14,
+   "problem": "“Nhịp của các ngày trước” leaves the baseline implicit, and “mức lâu hơn 5% là mức chậm lại nhỏ nhất sẽ có ý nghĩa” makes the preset criterion sound like a forecast.",
+   "fix": "<b>Chúng tôi không thấy nhịp tạo khối Bitcoin chậm lại đến mức đáng kể trước khi điều chỉnh độ khó.</b> Chúng tôi đã kiểm tra 235 chu kỳ hai tuần, từ tháng 12 năm 2009 đến cuối tháng 11 năm 2026. Hãy hình dung một loạt khối (các lô giao dịch) mà theo nhịp tạo khối của những ngày trước đó, lẽ ra mất 100 phút để tạo. Vào ngày cuối trước lần điều chỉnh độ khó, các khối đó mất trung bình khoảng 101,6 phút. Chúng tôi đã định trước rằng thời gian tăng 5% là mức chậm lại nhỏ nhất được coi là đáng kể."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Bị đẩy muộn hơn” asserts a later timestamp even though the exploration estimate is negative. The label needs to identify a signed shift, not assert its direction.",
-   "fix": "<tspan font-weight=\"650\">Mức dịch dấu thời gian cuối, nửa dữ liệu khám phá:</tspan> −48 giây (−103 đến +5 giây)"
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2018 đến 2021 chậm hơn 5,1%” leaves the quantity that slowed unnamed. “Ở nửa chu kỳ còn lại” can mean within the remaining half of one cycle, not in the other half of the sampled cycles.",
+   "fix": "<b>Có một giai đoạn vượt ngưỡng đó một chút.</b> Xét riêng giai đoạn 2018 đến 2021, nhịp tạo khối ngày cuối chậm hơn 5,1% theo thước đo của nghiên cứu trong các chu kỳ được kiểm tra. Chúng tôi không kiểm định riêng từng giai đoạn; trong nửa số chu kỳ còn lại, mức chậm lại của cùng giai đoạn là 0,8%."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 36,
-   "problem": "The repeated alt text uses “tác động có ý nghĩa nhỏ nhất,” which obscures the effect-size threshold, and “Nửa xác nhận” and “Nửa khám phá,” which do not clearly name the data subsets.",
-   "fix": "Đối với các lần điều chỉnh độ khó của Bitcoin, biểu đồ dùng chấm và đoạn thẳng để biểu thị từng ước tính và khoảng tương ứng theo tỷ lệ so với mức tác động nhỏ nhất có ý nghĩa thực tiễn. Nửa dữ liệu dùng để xác nhận: các khối ngày cuối đến chậm hơn +1,6% (−0,7% đến +3,9%); dấu thời gian cuối dịch muộn hơn +74 giây (+18 đến +132 giây). Nửa dữ liệu dùng để khám phá: các mức tương ứng là −0,8% và −48 giây. Đường đứt nét đánh dấu 100%."
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Vị trí lẽ ra của nó” loses the counterfactual time against which the 74 seconds are measured. “Sự đẩy đồng hồ” can also be read as a literal adjustment of a clock, which the study did not measure.",
+   "fix": "<b>Chúng tôi không thấy dấu thời gian dịch về phía muộn hơn đến mức đáng kể.</b> Thời điểm ghi trong khối cuối mỗi chu kỳ muộn hơn trung bình 74 giây so với thời điểm mà chúng tôi ước tính lẽ ra được ghi nếu không có sự dịch chuyển. Con số đó bằng khoảng một phần tám ngưỡng 600 giây để mức dịch được coi là đáng kể."
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Tác động có ý nghĩa nhỏ nhất” can make “nhỏ nhất” describe significance rather than effect size, obscuring what 100% represents.",
-   "fix": "100% = mức tác động nhỏ nhất có ý nghĩa thực tiễn"
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Chúng tôi khám phá cứ cách một chu kỳ trước” does not clearly say that the authors first explored alternating periods, then fixed the test rules before running the test on the other half.",
+   "fix": "<b>Các quy tắc được ấn định trước khi chạy phép kiểm tra.</b> Trong tổng số 470 chu kỳ, trước hết chúng tôi chọn cách một chu kỳ lấy một để phân tích thăm dò. Sau đó, chúng tôi ấn định các quy tắc và chạy phép kiểm tra một lần trên 235 chu kỳ còn lại."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“Bị đẩy muộn hơn” asserts a later timestamp even though the exploration estimate is negative.",
-   "fix": "<tspan font-weight=\"650\">Mức dịch dấu thời gian cuối, nửa dữ liệu khám phá:</tspan> −48 giây (−103 đến +5 giây)"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Nhiều nhóm triệt tiêu lẫn nhau, sẽ không hiện ra” says the groups cancel out or fail to appear. The limitation is that their actions may be invisible in the aggregate because their effects cancel.",
+   "fix": "<b>Điều nghiên cứu này không cho thấy:</b> một thợ đào hay một nhóm thợ đào cụ thể đã làm gì. Nếu một nhóm hành động riêng lẻ, hoặc nếu tác động của nhiều nhóm triệt tiêu lẫn nhau, phép đo sẽ không cho thấy những hành động đó."
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“Tác động có ý nghĩa nhỏ nhất” leaves it unclear that the denominator is the minimum effect size deemed practically meaningful, not a measure of significance.",
-   "fix": "Tỷ lệ so với mức tác động nhỏ nhất có ý nghĩa thực tiễn"
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“Một thay đổi quy tắc được đề xuất sẽ chặn” reads as a future assertion. The English says what the proposal would do if adopted. Earlier in the same segment, “đẩy các thời gian ghi nhận” obscures the distinction between block production and recorded times.",
+   "fix": "Use “chúng tôi không thấy dấu hiệu nào, xét trung bình, cho thấy các thợ đào đã cùng giảm nhịp tạo khối hoặc dịch các mốc thời gian ghi trong khối đến mức đáng kể” for the finding. Use “Nếu được thông qua, đề xuất thay đổi quy tắc này sẽ chặn một kiểu tấn công như vậy” for the start of the proposal sentence."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 90,
-   "problem": "“Mức đẩy có ý nghĩa nhỏ nhất” does not clearly say that 600 seconds is the smallest timestamp shift that would matter in practice.",
-   "fix": "600 giây = mức dịch dấu thời gian nhỏ nhất có ý nghĩa thực tiễn"
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Sẽ có ý nghĩa” frames the 5% benchmark as a future effect rather than a criterion for judging a slowdown.",
+   "fix": "5% = mức chậm lại được coi là đáng kể"
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 101,
-   "problem": "“Mức đẩy có ý nghĩa nhỏ nhất” does not clearly say that 600 seconds is the smallest timestamp shift that would matter in practice.",
-   "fix": "600 giây = mức dịch dấu thời gian nhỏ nhất có ý nghĩa thực tiễn"
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Sẽ có ý nghĩa” frames the 5% benchmark as a future effect rather than a criterion for judging a slowdown.",
+   "fix": "5% = mức chậm lại được coi là đáng kể"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 136,
-   "problem": "“Nhịp xuất hiện của các khối hoặc dấu thời gian ghi trong khối” replaces the English's single, broader reference to “the timing” with an explicit either-or formulation.",
-   "fix": "Ở đây, câu hỏi là liệu chính thợ đào có tác động đến thời gian của các khối hay không."
+   "segment": 39,
+   "problem": "“Được vẽ để làm thước đo” can make the dashed line sound like part of the measurement. It is shown for visual reference; the test uses a different measurement.",
+   "fix": "Nếu các thợ đào cùng giảm nhịp tạo khối, chấm đó sẽ dịch lên về phía đường đứt nét ở mức 5%, được vẽ để người đọc dễ so sánh độ lớn. Mỗi chấm biểu thị một ngày, lấy trung bình trên 235 chu kỳ được kiểm tra. Phép kiểm tra dùng cách đo khác và cho kết quả 1,6%."
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 167,
-   "problem": "“Các khối đến 977.759, 27 tháng 11 năm 2026, được đóng bởi khối 977.760” grammatically makes block 977,760 close the blocks collectively. It closes the last even period.",
-   "fix": "các chu kỳ chẵn 16 đến 484 để xác nhận (235; đến khối 977.759, ngày 27 tháng 11 năm 2026; khối 977.760 khép lại chu kỳ chẵn cuối cùng)"
+   "segment": 47,
+   "problem": "“Hầu như không bị ghi ngày muộn ở thời kỳ nào” says late dating almost never happened. The chart title is about how small the shift was in each period, not how often a block was dated late. “Ghi ngày” also suggests calendar dates rather than times recorded to the second.",
+   "fix": "Dấu thời gian của khối Bitcoin cuối cùng trước khi điều chỉnh độ khó chỉ lệch nhẹ về phía muộn hơn ở mọi giai đoạn"
   },
   {
    "id": "F17",
    "severity": "critical",
-   "segment": 167,
-   "problem": "“Để ngăn truy cập” adds an access-control purpose to a methodological disclosure. The English says only that the even-period data were not physically withheld.",
-   "fix": "không có kết quả nào của chu kỳ chẵn được tính trước khi giao thức được đóng băng, nhưng dữ liệu của các chu kỳ chẵn không được giữ riêng về mặt vật lý."
+   "segment": 48,
+   "problem": "“Mức đẩy nhỏ nhất mà chúng tôi đã đặt trước là sẽ có ý nghĩa” turns the preset 600-second criterion into a future claim.",
+   "fix": "Đường đứt nét đánh dấu 600 giây, mức dịch nhỏ nhất mà chúng tôi đã định trước là đáng kể."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 181,
-   "problem": "“Hành vi bù trừ của từng pool riêng lẻ” can mean that each pool compensates for its own behavior. The unresolved question is whether the behavior of different pools cancels out in the aggregate.",
-   "fix": "vẫn chưa xác định được liệu hành vi của các nhóm khai thác riêng lẻ có triệt tiêu lẫn nhau và che khuất các tác động nhỏ hơn hoặc đơn lẻ hay không."
+   "segment": 49,
+   "problem": "In the standalone alt text, “dấu thời gian cuối theo thời kỳ” can be read as the last timestamp of each multiyear group. The chart averages the shifts for the last block of each difficulty period within a group.",
+   "fix": "Điều chỉnh độ khó của Bitcoin: biểu đồ cột cho thấy dấu thời gian của khối cuối mỗi chu kỳ lệch về phía muộn hơn trung bình bao nhiêu giây ở từng giai đoạn: đến năm 2012 là 35 giây (48 chu kỳ); 2013–17 là 73 giây (69 chu kỳ); 2018–21 là 32 giây (49 chu kỳ); 2022–26 là 131 giây (69 chu kỳ). Đường đứt nét đánh dấu 600 giây."
   },
   {
    "id": "F19",
    "severity": "critical",
-   "segment": 183,
-   "problem": "In “144 khoảng giữa các khối liên tiếp,” “liên tiếp” modifies the blocks, not the intervals. The definition requires 144 consecutive intervals, not just 144 intervals whose endpoints are adjacent blocks.",
-   "fix": "<b>Cửa sổ:</b> 144 khoảng thời gian liên tiếp giữa các khối, tính theo dấu thời gian trong phần đầu khối (không theo thời điểm quan sát thấy khối đến), khoảng một ngày;"
+   "segment": 50,
+   "problem": "“Mức dịch sẽ có ý nghĩa” presents a future claim instead of identifying the comparison criterion.",
+   "fix": "600 giây = mức dịch được coi là đáng kể"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 183,
-   "problem": "“Một dấu thời gian được ghi muộn hơn thời điểm thực” can describe the act of recording happening late. The measure increases when the timestamp value itself is later than the actual time.",
-   "fix": "sao cho nếu giá trị dấu thời gian ghi trong khối muộn hơn thời điểm thực thì thước đo này tăng."
+   "severity": "major",
+   "segment": 60,
+   "problem": "In the standalone alt text, “dấu thời gian cuối theo thời kỳ” can be read as the last timestamp of each multiyear group. The chart averages the shifts for the last block of each difficulty period within a group.",
+   "fix": "Điều chỉnh độ khó của Bitcoin: biểu đồ cột cho thấy dấu thời gian của khối cuối mỗi chu kỳ lệch về phía muộn hơn trung bình bao nhiêu giây ở từng giai đoạn: đến năm 2012 là 35 giây (48 chu kỳ); 2013–17 là 73 giây (69 chu kỳ); 2018–21 là 32 giây (49 chu kỳ); 2022–26 là 131 giây (69 chu kỳ). Đường đứt nét đánh dấu 600 giây."
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 241,
-   "problem": "“Lệnh đã được đóng băng” explicitly says the command itself was frozen. The English's modifier placement is less explicit; the audit account establishes that the command was unchanged and that the code was frozen.",
-   "fix": "Lần thử thứ hai giống hệt, dùng lại cùng mã đã được đóng băng, cùng dữ liệu và cùng lệnh, bắt đầu mười giây sau và ghi kết quả."
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Mức dịch sẽ có ý nghĩa” presents a future claim instead of identifying the comparison criterion.",
+   "fix": "600 giây = mức dịch được coi là đáng kể"
   },
   {
    "id": "F22",
-   "severity": "major",
-   "segment": 245,
-   "problem": "“Các tác động có ý nghĩa nhỏ nhất” obscures that what was fixed in advance was the minimum size of a practically meaningful effect, not the effects themselves.",
-   "fix": "với mức tác động nhỏ nhất có ý nghĩa thực tiễn được ấn định trước cho từng phép kiểm tra."
+   "severity": "critical",
+   "segment": 71,
+   "problem": "“Nửa chu kỳ được kiểm tra” and “nửa chu kỳ còn lại” can mean halves of one cycle, not two halves of the sample. “Mức đẩy … sẽ có ý nghĩa” also reads as a future claim rather than a preset criterion.",
+   "fix": "<b>Cách đọc:</b> mỗi cột là mức dịch trung bình của một giai đoạn nhiều năm, tính trên các chu kỳ thuộc nửa dữ liệu dùng để kiểm tra. Đường đứt nét đánh dấu 600 giây, mức dịch nhỏ nhất mà chúng tôi đã định trước là đáng kể. Mọi cột đều thấp hơn ngưỡng này rất nhiều. Không có phép kiểm tra riêng cho từng giai đoạn, và nửa số chu kỳ còn lại cho các con số khác (−12 giây cho 2022–26)."
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 275,
-   "problem": "“Mức chậm của ngày cuối” makes the day itself sound slow. The named measure concerns how much more slowly blocks came on that day.",
-   "fix": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Mức chậm lại của các khối trong ngày cuối trước khi điều chỉnh độ khó</a> <span class=\"muted\">(phiên bản 1)</span>"
+   "segment": 76,
+   "problem": "“Nửa khám phá” does not clearly identify a half of the sample used for exploratory analysis; it can read as ‘half discovered.’",
+   "fix": "Nửa số chu kỳ dùng để phân tích thăm dò (giây; 48, 68, 50 và 69 chu kỳ)"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 80,
+   "problem": "“Pool” is unexplained here, before the article defines mining pools. “Dù thế nào, các con số trên toàn mạng vẫn nhỏ” can also read as an unconditional claim rather than the consequence of either hypothetical example.",
+   "fix": "Hoặc giả sử một vài nhóm khai thác chung (pool) ghi dấu thời gian muộn hơn trong khi đa số không làm vậy. Trong cả hai giả định đó, các số liệu của toàn mạng sẽ vẫn nhỏ."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 83,
+   "problem": "“Đo thời gian của 144 khối” is unclear about measuring elapsed time, and “trừ đi phép so sánh” leaves unclear what quantity is subtracted.",
+   "fix": "Để kiểm tra mức chậm lại, chúng tôi đo thời gian cần để tạo 144 khối của ngày cuối rồi so với nhịp tạo khối của năm ngày trước đó. Sau đó, chúng tôi trừ đi mức chênh lệch tính theo cùng cách ở giữa chu kỳ, khi chưa gần lần điều chỉnh độ khó."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 84,
+   "problem": "“Khoảng cách đi vào khối cuối … khoảng cách đi ra khỏi nó” sounds spatial and does not identify the two elapsed-time intervals.",
+   "fix": "Để kiểm tra mức dịch dấu thời gian, chúng tôi so sánh khoảng thời gian từ khối liền trước đến khối cuối của chu kỳ với khoảng thời gian từ khối cuối đến khối kế tiếp. Nếu thời điểm ghi trong khối cuối muộn hơn thời điểm thực, khoảng thứ nhất dài ra còn khoảng thứ hai ngắn lại. Chúng tôi tính như vậy cho từng chu kỳ trong 235 chu kỳ được kiểm tra rồi lấy trung bình."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“Các tác động nhỏ nhất sẽ có ý nghĩa” makes the two reference thresholds sound like predictions rather than criteria for comparing the results.",
+   "fix": "Phương pháp đầy đủ và biểu đồ đối chiếu cả hai kết quả với mức tác động nhỏ nhất được coi là đáng kể cho mỗi phép kiểm tra nằm trong <a href=\"#how-we-measured\">Phương pháp và kết quả đầy đủ</a>."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Nhiều pool triệt tiêu lẫn nhau, sẽ không hiện ra” obscures the limitation: it is the effects of the pools’ actions that can cancel, leaving no trace in the aggregate.",
+   "fix": "<b>Một thợ đào hay nhóm khai thác cụ thể đã làm gì.</b> Chúng tôi chỉ quan sát toàn mạng. Nếu một nhóm hành động riêng lẻ, hoặc nếu tác động của nhiều nhóm triệt tiêu lẫn nhau, số liệu toàn mạng sẽ không cho thấy những hành động đó."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 119,
+   "problem": "“Ln của thời lượng cửa sổ cuối trừ đi một đường thẳng” leaves it unclear whether the subtraction occurs inside the logarithm. It also says to subtract a line, not the fitted value evaluated at window 14.",
+   "fix": "mức vượt cuối = ln(thời lượng cửa sổ cuối) trừ đi giá trị tại cửa sổ 14 của đường thẳng khớp với các cửa sổ 9 đến 13"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 119,
+   "problem": "“Không được tách riêng về mặt vật lý để ngăn truy cập” adds an access-prevention purpose to a disclosure that says only that the even-period data were not physically withheld.",
+   "fix": "không có kết quả nào của các chu kỳ chẵn được tính trước khi giao thức được đóng băng, nhưng dữ liệu của các chu kỳ chẵn không được giữ tách riêng về mặt vật lý"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 134,
+   "problem": "“Chưa giải quyết” departs from the fixed Vietnamese result wording and can suggest a problem awaiting action rather than an unresolved interpretation. “Hành vi bù trừ của từng pool” can suggest that each pool offsets its own actions.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I1\">Phát hiện 4</a> · Diễn giải · <b>Chưa xác định</b></span><br>Không có sự phối hợp có hệ thống nào có ý nghĩa kinh tế liên quan đến cơ chế điều chỉnh độ khó; vẫn chưa xác định liệu tác động từ hành vi của các nhóm khai thác có bù trừ lẫn nhau và che khuất các tác động nhỏ hơn hoặc đơn lẻ hay không."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 139,
+   "problem": "“Trước khi câu hỏi này được lập” can mean before the question was formulated. The chronology in the English is relative to when it was filed.",
+   "fix": "trước khi câu hỏi này được ghi vào hồ sơ"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 145,
+   "problem": "“Câu hỏi được lập” does not distinguish formulating the question from filing it, the event dated in the English.",
+   "fix": "Câu hỏi được ghi vào hồ sơ ngày 14 tháng 12 năm 2026. Trình tự như sau:"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 150,
+   "problem": "“Lần chạy thử đầu tiên” implies a trial run. The disclosure describes the first attempt to run the confirmation analysis, which stopped before producing output.",
+   "fix": "<b>Ngày 15 tháng 12 năm 2026, hơn hai giờ một chút sau khi chứng thực:</b> lần thử chạy đầu tiên trên nửa dữ liệu gồm các chu kỳ chẵn, qua một cơ chế kiểm tra chứng thực trước khi chạy; lần thử dừng trước khi ghi kết quả vì thiếu thư mục đầu ra."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 199,
+   "problem": "“Cả hai nửa đều đọc là … ở cả hai phép kiểm tra” can imply that both halves underwent formal tests. The English distinguishes applying the outcome labels to the exploratory figures from running a second test.",
+   "fix": "<b>So sánh phân tích thăm dò với phân tích xác nhận:</b> theo cùng quy tắc phân loại, cả hai nửa dữ liệu đều cho kết quả “bị loại trừ” đối với cả H1 lẫn H2; phân tích trên nửa dữ liệu thăm dò không phải là một phép kiểm tra thứ hai."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 200,
+   "problem": "“Không có khoảng” leaves the reader guessing what is missing from the subgroup result. The limitation is that no uncertainty interval or separate test is reported for that descriptive average.",
+   "fix": "Đây là mức trung bình mô tả của một nhóm con, không có khoảng tin cậy và không được kiểm định riêng, nên không phải là kết quả xác nhận."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 202,
+   "problem": "In “làm thước đo tăng mà không có thay đổi đồng hồ nào, cũng như do…,” the final causes have no clear verb. The English says each listed factor could raise the measure without an actual clock change.",
+   "fix": "<b>Điều gì khác làm thay đổi H2:</b> khoảng thời gian dài hơn từ khối liền trước đến khối cuối, hoặc ngắn hơn từ khối cuối đến khối kế tiếp, có thể làm thước đo tăng dù đồng hồ không thay đổi. Thay đổi về sức mạnh tính toán ở ranh giới chu kỳ, quy ước về thời điểm của nhóm khai thác hoặc mẫu khối, hay sai số ở một trong hai dấu thời gian lân cận cũng có thể làm thước đo tăng như vậy."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 204,
+   "problem": "“Lần chạy thử đầu tiên” introduces the idea of a trial run into the account of the failed first attempt at the confirmation run.",
+   "fix": "lần thử chạy đầu tiên"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 215,
+   "problem": "“Một đề xuất … sẽ chặn” presents the effect of the proposed rule change as a future fact. The English “would” makes it conditional on adoption.",
+   "fix": "Nếu được thông qua, đề xuất thay đổi quy tắc <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a> sẽ chặn cuộc tấn công đó"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 217,
+   "problem": "“Cả hai phép kiểm tra … còn xa mức sẽ có ý nghĩa” makes the tests themselves sound inadequate or insignificant. It is the two estimated effects that fall well short of their preset benchmarks.",
+   "fix": "Cả hai kết quả kiểm tra cơ chế điều chỉnh độ khó của Bitcoin đều thấp hơn nhiều so với ngưỡng tác động được coi là đáng kể"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 218,
+   "problem": "“Đã đặt trước là sẽ có ý nghĩa” makes the denominator sound like a forecast rather than a preset criterion.",
+   "fix": "Mỗi kết quả được biểu thị theo tỷ lệ so với mức tác động nhỏ nhất mà chúng tôi đã định trước là đáng kể (100%)"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 220,
+   "problem": "“Tác động sẽ có ý nghĩa” reads as a future claim instead of defining what the 100% reference line represents.",
+   "fix": "100% = ngưỡng tác động được coi là đáng kể"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 222,
+   "problem": "“Khối cuối bị ghi muộn hơn” can mean the block was written or recorded later. The quantity is the time written in the block.",
+   "fix": "<tspan font-weight=\"650\">Độ dịch về phía muộn hơn của dấu thời gian trong khối cuối (phép kiểm tra chính):</tspan> +74 giây (+18 đến +132 giây)"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 224,
+   "problem": "“Khối cuối bị ghi muộn hơn” can mean the block was recorded later and reads as a categorical direction even though the estimate is negative. The label names a signed timestamp measure.",
+   "fix": "<tspan font-weight=\"650\">Độ dịch về phía muộn hơn của dấu thời gian trong khối cuối (nửa dữ liệu còn lại):</tspan> −48 giây (−103 đến +5 giây)"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 226,
+   "problem": "“Tác động sẽ có ý nghĩa” reads as a future claim instead of defining what the 100% reference line represents.",
+   "fix": "100% = ngưỡng tác động được coi là đáng kể"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 229,
+   "problem": "“Khối cuối bị ghi muộn hơn” does not distinguish the time written in the block from when the block itself was recorded.",
+   "fix": "Độ dịch về phía muộn hơn của dấu thời gian trong khối cuối"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 233,
+   "problem": "“Khối cuối bị ghi muộn hơn” does not distinguish the signed timestamp measure from an assertion that the block itself was recorded later.",
+   "fix": "Độ dịch về phía muộn hơn của dấu thời gian trong khối cuối"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "“Nửa chu kỳ còn lại” can refer to half of a single period. “Một phép kiểm tra là ‘bị loại trừ’” sounds as though the test itself was discarded, rather than its result being assigned an outcome label. The 100% line is also a preset criterion, not a future claim.",
+   "fix": "Đường đứt nét ở 100% biểu thị mức tác động nhỏ nhất mà chúng tôi đã định trước là đáng kể. Kết quả được xếp loại “bị loại trừ” khi toàn bộ khoảng nằm bên trái đường đó. Các hàng màu cam là kết quả kiểm tra; các hàng màu xám là kết quả từ nửa số chu kỳ còn lại, được dùng để phân tích thăm dò trước."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“Dấu thời gian cuối bị đẩy” does not say in which direction the shift is measured or make clear that the row reports the size of a shift, not a timestamp.",
+   "fix": "Độ dịch về phía muộn hơn của dấu thời gian cuối (giây)"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 251,
+   "problem": "“Dấu thời gian cuối bị đẩy” does not identify the signed shift being measured and can suggest an observed act of manipulation in this row.",
+   "fix": "Độ dịch về phía muộn hơn của dấu thời gian cuối (giây)"
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 256,
+   "problem": "The repeated “so với … so với” makes 1.6% sound like the unadjusted difference from the previous days’ trend. It is the last-day difference after subtracting the same measure from the middle of the period. The 5% figure is the comparison threshold.",
+   "fix": "Sau khi lấy mức chậm lại của ngày cuối so với xu hướng của những ngày trước đó rồi trừ đi mức chênh lệch tính theo cùng cách ở giữa chu kỳ, kết quả trung bình là 1,6% (khoảng −0,7% đến +3,9%). Toàn bộ khoảng này nằm dưới ngưỡng 5% được coi là đáng kể."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 262,
+   "problem": "“Tính đến việc sức mạnh tính toán tăng” treats growth as a fact rather than something the fitted line allows for. “Ngày cuối chạy vào khối đầu tiên” obscures that the plotted last day includes the interval ending at the next period’s first block.",
+   "fix": "Replace “(đường này tính đến việc sức mạnh tính toán tăng trong chu kỳ)” with “(cách này cho phép tính đến khả năng sức mạnh tính toán tăng trong chu kỳ)”. Replace “Ngày cuối chạy vào khối đầu tiên của chu kỳ kế tiếp” with “Phép đo ngày cuối bao gồm cả khoảng thời gian từ khối cuối của chu kỳ đến khối đầu tiên của chu kỳ kế tiếp.”"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "“Dù thế nào, các con số trên toàn mạng vẫn nhỏ” can be read as an unconditional finding. The English says the figures would stay small in either of the two hypothetical scenarios.",
+   "fix": "Trong cả hai giả định đó, các số liệu của toàn mạng sẽ vẫn nhỏ."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 268,
+   "problem": "“Điều có thể phân biệt” weakens “what would tell these apart” to a possibility, erasing the distinction between the comparison that would distinguish the explanations and the behavior it could uncover.",
+   "fix": "Để phân biệt các khả năng này: đối chiếu số khối và dấu thời gian của từng nhóm khai thác quanh mỗi lần điều chỉnh độ khó với thời điểm các khối đến do các nút khác ghi lại độc lập. Cách đó có thể phát hiện hành vi mà số liệu trung bình che khuất, nhưng không chứng minh được ý định."
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 276,
+   "problem": "“Nhiều pool triệt tiêu lẫn nhau, sẽ không hiện ra” obscures that the groups’ effects can cancel and their actions then be invisible to a network-wide measure.",
+   "fix": "<b>Một thợ đào hay nhóm khai thác cụ thể đã làm gì.</b> Chúng tôi chỉ quan sát toàn mạng. Nếu một nhóm hành động riêng lẻ, hoặc nếu tác động của nhiều nhóm triệt tiêu lẫn nhau, số liệu toàn mạng sẽ không cho thấy những hành động đó."
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“Các coin bị phơi ra trước các cuộc tấn công” is a literal calque and leaves “coin” unglossed at first use. The English says the strategy puts separate pieces of bitcoin at risk of attack.",
+   "fix": "và lập luận rằng chiến lược này khiến các coin có nguy cơ bị tấn công (mỗi coin là một phần bitcoin tách riêng)"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Mức chậm của ngày cuối” reads as though the day itself slows. The measure is the slowdown in block production on that day.",
+   "fix": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Mức chậm lại của nhịp tạo khối vào ngày cuối trước khi điều chỉnh độ khó</a> <span class=\"muted\">(phiên bản 1)</span>"
   }
  ],
  "could_not_verify": [
-  "Which charts are designated page-only and how their labels, captions, and alt text appear in the rendered page or in standalone reuse."
+  "Which charts are marked page-only, and how the supplied labels and captions appear in the rendered charts or embeds.",
+  "Whether the Vietnamese title cited in segment 106 and the measure names in segments 317–318 match the wording on their linked pages; those pages were not supplied."
  ],
  "responses": {}
 }
