@@ -103,6 +103,11 @@ class Tabulate(unittest.TestCase):
 
 
 class Writer(unittest.TestCase):
+    def test_link_only_part_is_not_read(self):
+        self.assertEqual(si.post_text('The study, with its data and limits: https://x.org/a/'), '')
+        self.assertTrue(si.post_text('Round dollar amounts turn up more than luck would give. See https://x.org/a/'))
+
+
     def test_precheck_flags_jargon_and_passes_plain(self):
         import newcomer_precheck as n
         self.assertTrue(n.problems('Extra spending of hour-old coins fell', 'chart_title'))
