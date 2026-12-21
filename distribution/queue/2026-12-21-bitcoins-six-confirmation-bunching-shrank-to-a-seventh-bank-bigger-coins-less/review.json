@@ -1,39 +1,47 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
- "post_sha256": "d6f563497a2437cd70f3a84f5f57193b85f803d57f6e1efb7e8ef9d534b52f02",
+ "post_sha256": "4985bfcd6294e0514681865e3adecd7a3d042f905355abdf9bb9b159a9c7d0f2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0084,
+ "reviewed_with": 2,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 26492,
-  "completion_tokens": 4794,
-  "total_tokens": 31286,
+  "prompt_tokens": 25850,
+  "completion_tokens": 5342,
+  "total_tokens": 31192,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4146,
+   "reasoning_tokens": 4705,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The comparison is supported, but the post has no sentence stating what the finding does not show.",
+ "verdict": "Revise before publication: the finding uses a study-specific label without saying what was measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The comparison of coin sizes has no limit sentence.",
-   "fix": "Add: “A coin's size is not the size of a payment.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“a smaller one-hour bump” does not tell a newcomer that the comparison concerns spending at about an hour old versus nearby ages.",
+   "fix": "Replace the finding sentence with: “On Bitcoin in 2015–18, coins of 1 bitcoin or more had less extra spending at about an hour old than mid-size coins, compared with nearby ages.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and nostr part 1 image alt",
+   "problem": "The card’s “smaller one-hour bump” does not say what was measured.",
+   "fix": "On the card and in its alt text, say: “On Bitcoin in 2015–18, the biggest coins showed less extra spending at about an hour old than mid-size coins, compared with nearby ages.”"
   }
  ],
  "could_not_verify": [],

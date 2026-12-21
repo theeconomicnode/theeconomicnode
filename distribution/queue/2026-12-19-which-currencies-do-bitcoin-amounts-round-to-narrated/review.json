@@ -1,70 +1,52 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "f4cce40b6ec429809d855ec5cd0fce141cd6c6a88fd29c50f6c8ad840f63f83b",
+ "post_sha256": "d709ff21e9253e716ce337422675fd1c485699faa6cb7083dbf3dd8857b21de6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "a1b40a6ed1e9d1918bc1c1f238f91a530e22958d55876ce5b47ed4c29cf9c34a",
+ "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0248,
+ "reviewed_with": 2,
+ "cost_usd": 0.0292,
  "usage": {
-  "prompt_tokens": 28815,
-  "completion_tokens": 4138,
-  "total_tokens": 32953,
+  "prompt_tokens": 29930,
+  "completion_tokens": 5678,
+  "total_tokens": 35608,
   "prompt_tokens_details": {
-   "cached_tokens": 8285,
+   "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3466,
+   "reasoning_tokens": 5078,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description largely reflects the study, but the title and parts of the explanation need clarification. The supplied material does not include the video itself.",
+ "verdict": "The numerical claims are supported, but the title is vague for a cold reader and the description does not use the prescribed opening.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "video title",
-   "problem": "“Dollars, euros or yen: which shows up most in Bitcoin?” does not say that the question is about amounts rounding to currency figures. A cold reader could take it as a question about currency use more broadly.",
-   "fix": "Use: “Which currency do Bitcoin amounts round to most?”"
+   "where": "Video title",
+   "problem": "“Which shows up most in Bitcoin?” does not tell a cold reader that the question concerns the currencies in which Bitcoin amounts are round.",
+   "fix": "Use: “Which currency are Bitcoin amounts round in?”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "youtube part 1",
-   "problem": "In “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there,” “there” could mean either the 3%–5% bands or the amounts near the round number.",
-   "fix": "Say that amounts 3% to 5% from a round number show how many chance alone would put within 1% of it."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1",
-   "problem": "The post says amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that doing so can move their estimates up or down. That is useful context for “about 13 times the euro’s.”",
-   "fix": "Add: “Setting aside dollar-round amounts can move the other currencies’ estimates either way.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "youtube part 1, chart description",
-   "problem": "The chart lists the yuan at 0.15% and the euro at 0.19%, but the description does not explain why the euro is read as a faint pattern and the yuan is not.",
-   "fix": "Add that the yuan’s 0.15% was not a pattern the study could pick out: 3 of its 16 made-up exchange rates gave as much."
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "“Dollars, euros or yen: which shows up most in Bitcoin? The dollar, by far” opens with a question and answer rather than an everyday comparison or an expectation and turn.",
+   "fix": "Open with the page’s example: “A friend sends you ‘$100 of bitcoin’. What landed on Bitcoin’s public record was an awkward-looking number of bitcoin.” Then give the finding."
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses the named AI voice, reproduces the published text word for word apart from the opening and closing, and has the stated chapters, duration and subtitles.",
-  "Whether a human editor approved the narration; the source records approval of the study, not the video.",
-  "Whether the chart as displayed retains its source line, labels, units, date range and caption; the chart image was not supplied.",
-  "Whether Phonon is an open-source text-to-speech model."
+  "The video and audio were not supplied, so the runtime, chapter timing, visuals, subtitles, voice attribution and word-for-word narration cannot be checked.",
+  "The supplied source does not establish the podcast’s availability or the video’s CC BY 4.0 license."
  ],
  "responses": {}
 }

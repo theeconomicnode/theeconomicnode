@@ -1,47 +1,47 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "0aa78cf34a08a389225077ef9c9a2522eedaaec1cceab332b745d3d3b1904d0d",
+ "post_sha256": "8a9a2ba87cb715d73919401aa9b224911c40a63c42b7fe1fbd0941e5f9ed29be",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0084,
+ "reviewed_with": 2,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 26492,
-  "completion_tokens": 4794,
-  "total_tokens": 31286,
+  "prompt_tokens": 25850,
+  "completion_tokens": 5342,
+  "total_tokens": 31192,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4146,
+   "reasoning_tokens": 4705,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The Bluesky and Nostr versions are supported. The X thread needs revision: its first part connects the pattern to waiting without a limit, and its second part lacks the finding on its own.",
+ "verdict": "Revise before publication to identify the rule of thumb and the earlier period behind the comparison.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "X, part 1",
-   "problem": "“Wait an hour” followed by the spending pattern can suggest that people waited, but the first part has no sentence saying the record cannot show that.",
-   "fix": "Replace part 1 with: “An old rule of thumb: wait an hour before trusting a Bitcoin transaction. In 2015–18, coins about an hour old were spent unusually often. By 2022–25 the bump was about a seventh, or close to nothing another way. Bitcoin's record cannot show that anyone waited an hour.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“an old rule of thumb” never says what the rule is, leaving the opening’s connection to the finding unclear.",
+   "fix": "Replace the first two sentences with: “An old rule of thumb says to wait an hour on Bitcoin. In 2015–18, more coins were spent at about an hour old than just before or after.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "X, part 2",
-   "problem": "“It cannot show that anyone ever waited an hour, or waits less now” gives a limit without the finding it qualifies. This is not a pointer-only part.",
-   "fix": "Cut part 2 after adding the limit to part 1."
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“for years” and “about a seventh” do not identify the earlier period against which the bump is compared.",
+   "fix": "Replace “for years” with “in 2015–18”."
   }
  ],
  "could_not_verify": [],
