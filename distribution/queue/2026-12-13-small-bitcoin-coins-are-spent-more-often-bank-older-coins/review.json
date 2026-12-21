@@ -1,39 +1,47 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "9630b3bdc160ea21ba62e46867975330ff8b362ce20f9d2b23679699e6ee2443",
+ "post_sha256": "d27d5261538dad997d09ae27de4c11a329a30a47d7f5177a27bb471d8550e882",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0148,
+ "reviewed_with": 1,
+ "cost_usd": 0.0559,
  "usage": {
-  "prompt_tokens": 35427,
-  "completion_tokens": 4734,
-  "total_tokens": 40161,
+  "prompt_tokens": 33282,
+  "completion_tokens": 4515,
+  "total_tokens": 37797,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3758,
+   "reasoning_tokens": 4167,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post’s figures and age qualification are supported. The card needs the comparison period.",
+ "verdict": "The figures and stated limit are supported. The opening should not imply that the share is still growing.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky and Nostr part 1 image alt",
-   "problem": "“More of Bitcoin now sits in old coins” leaves the comparison period unstated and presents the finding as current.",
-   "fix": "Revise the card and alt to say: “On Bitcoin, coins four or more years old held about 21% of bitcoin in 2016 and 39% in 2025.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A growing share of bitcoin just stays where it is” suggests an ongoing trend. The figures that follow compare 2016 with 2025 and do not establish continued growth now.",
+   "fix": "Replace the opening with: “The cash in your wallet moves. Savings you have not touched in years do not.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A growing share of bitcoin just stays where it is” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening with: “The cash in your wallet moves. Savings you have not touched in years do not.”"
   }
  ],
  "could_not_verify": [],
