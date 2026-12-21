@@ -1,8 +1,8 @@
 {
  "id": "1",
  "slug": "does-anyone-price-in-bitcoin",
- "title": "Does anyone price in bitcoin?",
- "version": "1.2",
+ "title": "Is anything priced in bitcoin, or is it all dollars?",
+ "version": "1.3",
  "date": "2026-12-10",
  "reader_question": "Are small amounts on Bitcoin's network round in dollars or in bitcoin?",
  "question": "Among small on-chain outputs, are amounts now more often round in dollars than round in bitcoin, and has bitcoin rounding declined?",
@@ -10,7 +10,7 @@
  "search_description": "In 2025–26, small bitcoin amounts were round in dollars more often than in 10,000-sat units, but not 1,000-sat units. Rounding isn't proof of pricing.",
  "finding_sentence": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.",
  "does_not_show": "No result here shows that goods or services are priced in dollars, or in bitcoin.",
- "for_you": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
+ "for_you": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
  "discovery": {
   "number": "21.5% → 6.7%",
   "sentence": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
@@ -383,7 +383,7 @@
    "id": "I4",
    "kind": "inference",
    "status": "supported",
-   "text": "Dollars first lead in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
+   "text": "The lasting dollar lead starts in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
    "basis": {
     "evidence": "confirmatory",
     "test": "A2"
@@ -705,6 +705,25 @@
    "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.2",
+   "type": "revision",
+   "text": "Headline changed from \"Does anyone price in bitcoin?\" to \"Is anything priced in bitcoin, or is it all dollars?\". The page address, finding, numbers and charts are unchanged.",
+   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "affects_conclusion": false,
+   "affects": "Headline only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.3",
+   "type": "revision",
+   "text": "The article text is unchanged except for one sentence: the general remark that the study \"says nothing about bitcoin as an investment\" was removed. The four chart titles now match the titles on the chart images. The methods and materials layers gained a study card, both measures written out as formulas, a paragraph reconciling two pairs of figures that round alike, a data-source section and a build-made citation (the hand-written one gave December 10 as the date of version 1.2, which dates from December 16). Finding 6 now says \"the lasting dollar lead starts in 2025\" in place of \"dollars first lead in 2025\": on all days dollars were also narrowly ahead in 2021–22.",
+   "why": "An audit with simulated expert and newcomer readers (December 20, 2026).",
+   "affects_conclusion": false,
+   "affects": "Chart titles and added method detail. No number, finding or conclusion changed.",
+   "updated": "Chart titles reworded and method detail added. No number or finding changed."
   }
  ],
  "connections": [],
@@ -753,9 +772,42 @@
  "search_title": "Does anyone price in bitcoin? What round amounts show",
  "supersedes": [
   {
+   "version": "1.2",
+   "doi": "10.5281/zenodo.25299986"
+  },
+  {
    "version": "1.1",
    "doi": "10.5281/zenodo.25199789"
   }
  ],
- "doi": "10.5281/zenodo.25299986"
+ "at_a_glance": {
+  "question": "Are small amounts recorded on Bitcoin's blockchain round in dollars more often than they are round in bitcoin, and has rounding in bitcoin declined?",
+  "data": "Every block from 0 to 979,414 (December 9, 2026), read from a full node; outputs of 1,000 sats or more valued at the daily US dollar close (Bitview), August 16, 2010 to December 9, 2026; calm days from Kraken's daily price range",
+  "sample": "All eligible outputs, not a sample, by year, transaction shape and size. Headline group, small outputs (under $100) in simple transactions: 70,736,591 in 2025",
+  "measure": "Net round-dollar share = (outputs within 1% of a round dollar figure − half the outputs in the bands 3–5% away) ÷ all outputs; round-bitcoin share = exact multiples of 10,000 sats (or 1,000 sats) ÷ all outputs",
+  "result": "2025, small simple outputs: 3.94% round in dollars against 2.04% round to 10,000 sats, but 5.61% round to 1,000 sats. On calm days the dollar lead over 10,000 sats is 3.0 points (95% day-bootstrap interval +2.70 to +3.30)",
+  "set_in_advance": "Six tests and two amendment checks, timestamped on Bitcoin the day before the single run. An earlier scan had explored the same blockchain, so this is a pre-specified check, not a held-out confirmation. No smallest meaningful effect was stated",
+  "verdicts": [
+   "T2, dollars ahead of 10,000-sat rounding in 2025 and 2026: pass",
+   "T3, dollars ahead of 1,000-sat rounding: fail",
+   "T5 and A1, 1,000-sat rounding lower in 2022–26 than 2015–19: pass",
+   "T6, large outputs round in bitcoin more than in dollars: pass",
+   "A2, same crossover year on calm days: 2025 (class C1)",
+   "Outcome: confirmed, narrower"
+  ],
+  "main_threat": "The two measures are built differently: the dollar test is relative (within 1%) and the bitcoin test is a fixed step (10,000 sats), which fewer small outputs can meet as the price rises. Outputs are not payments: change, purchases and service defaults all count"
+ },
+ "search_card": {
+  "queries": [
+   "are bitcoin transaction amounts round in dollars or in bitcoin",
+   "do people price in bitcoin or dollars on-chain data",
+   "open data on round dollar amounts in bitcoin outputs"
+  ],
+  "nearest_answers": [],
+  "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
+ },
+ "quote_line": {
+  "finding": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.",
+  "limit": "No result here shows that goods or services are priced in dollars, or in bitcoin."
+ }
 }
