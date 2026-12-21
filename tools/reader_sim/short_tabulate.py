@@ -17,6 +17,14 @@ import argparse, collections, datetime as dt, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PASS_MIN, N_MIN = 5, 6
+# Founder, Dec 21 18:36Z: chart titles and other short titles pass with 5 of 6 correct and at most 1 of 6 misreading ("that's ok
+# because the study clarifies"); everything else (posts, findings, bullets, captions, alts...) stays strict: none misreads.
+SHORT_TITLE_KINDS = {'chart_title', 'chart_subtitle', 'chart_search_title', 'study_title', 'study_search_title', 'study_reader_question'}
+MAX_MISREAD_SHORT = 1
+
+
+def passes(kind, n, ok, mis):
+    return bool(n >= N_MIN and ok >= PASS_MIN and mis <= (MAX_MISREAD_SHORT if kind in SHORT_TITLE_KINDS else 0))
 EMPTY = {'', 'none', 'n/a', 'na', 'no', 'nothing', '-', '—', 'null', 'false'}
 
 
@@ -74,7 +82,7 @@ def tabulate(folder, date=None):
             if n == 0: problems.append(f'{it["id"]}: no reader output for {it["q"]}; not recorded'); continue
             ungraded = [rid for rid in rs if rid not in grades[it['q']]]
             if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
-            rec[it['sha256']] = {'id': it['id'], 'passed': bool(n >= N_MIN and ok >= PASS_MIN and not mis and not ungraded), 'readers_ok': ok, 'n': n,
+            rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
     return rec, problems
 
@@ -107,12 +115,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     g = sub.add_parser('grader'); g.add_argument('folder')
+    r = sub.add_parser('retabulate'); r.add_argument('folders', nargs='+'); r.add_argument('--records', default=os.path.join(ROOT, 'content', 'comprehension.json'))
     t = sub.add_parser('tabulate'); t.add_argument('folder'); t.add_argument('--records', default=os.path.join(ROOT, 'content', 'comprehension.json'))
     t.add_argument('--date'); t.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'grader':
         d = write_graders(a.folder)
         print(f'{len(d)} grader briefs in {a.folder}' + ('' if d else ' (no out_batch_*.json yet)'))
+        return 0
+    if a.cmd == 'retabulate':   # re-apply the current pass rule to reads already made (no new reading)
+        allr, n = json.load(open(a.records, encoding='utf-8')), 0
+        for fo in a.folders:
+            rec, _ = tabulate(fo)
+            for h, r in rec.items():
+                if h in allr and allr[h]['passed'] != r['passed'] and not (allr[h]['passed'] and not r['passed']): allr[h] = r; n += 1
+                elif h not in allr: allr[h] = r; n += 1
+        _dump(dict(sorted(allr.items())), a.records); print(f'{n} record(s) changed under the current rule')
         return 0
     rec, problems = tabulate(a.folder, a.date)
     for p in problems: print('PROBLEM ' + p)
