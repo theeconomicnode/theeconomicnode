@@ -960,6 +960,9 @@ def expert_layer_warnings(meta, page):
         w.append('no line on multiple tests in "Methods and full results" (say what was corrected for, or that nothing was)')
     return w
 
+COMPREHENSION_FROM = '2026-12-22'   # studies dated from here fail without comprehension records; older ones warn
+
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -1060,6 +1063,14 @@ def main(d):
     sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
+    # 37. Newcomer comprehension (founder, Dec 21, 2026; tools/comprehension_gate.py): every short public text of the study
+    # (chart titles, subtitles, captions, alt texts, search titles, title, finding, short answer, reader question, "In 30 seconds"
+    # bullets) needs a passing six-reader record for its current wording in content/comprehension.json. Studies dated before
+    # COMPREHENSION_FROM warn until their next version; TEN_COMPREHENSION=warn downgrades while records are being written.
+    import comprehension_gate
+    cg, cg_n, cg_ok = comprehension_gate.check_study(d)
+    cg_old = str(meta.get('date') or '') < COMPREHENSION_FROM or os.environ.get('TEN_COMPREHENSION') == 'warn'
+    out(('WARN' if cg_old else 'FAIL') if cg else 'PASS', 'newcomer comprehension' + (': ' + '; '.join(cg) + (' (published before the check: required at the next version)' if str(meta.get('date') or '') < COMPREHENSION_FROM else '') if cg else f': {cg_ok} short texts each read by six simulated newcomers and understood'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
     # 31. Release preflight (founder, Dec 19, 2026, release-process audit item 3): until the study's launch is packaged,
     # everything package.py would refuse on release morning that needs no new compute (editorial fields word for word,

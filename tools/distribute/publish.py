@@ -248,6 +248,18 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        # founder, Dec 21, 2026: nothing goes public in the old voice, in any format, and no video unless it matches the
+        # live page. Applied to whatever is still unsent, whenever it was slotted and wherever else it already went.
+        import check as _check
+        hold = _check.media_mismatch(post)
+        hold = (f'its video no longer matches the live page ({hold[:120]})' if hold else
+                'old voice in its first part (' + ', '.join(_check.voice_trips(post, always=True)) + ')'
+                if _check.voice_trips(post, always=True) else '')
+        if hold:
+            log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
+            if not post.expired(now):
+                overdue_alert(post, now, 'held: ' + hold[:60])
+            continue
         if q.needs_review(post) and q.current_review(post)[1] is None:
             # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
