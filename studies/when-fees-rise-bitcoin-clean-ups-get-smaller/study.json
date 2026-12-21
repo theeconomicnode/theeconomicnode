@@ -5,22 +5,22 @@
  "title": "When fees rose, Bitcoin clean-ups got smaller",
  "version": "1.0",
  "date": "2026-12-28",
- "reader_question": "On days when Bitcoin fees were high, were coins merged less often, or fewer at a time?",
+ "reader_question": "When Bitcoin fees were higher, did transactions that merge several coins into one get rarer, or smaller?",
  "question": "From January 2015 to December 13, 2026, how do the daily number of coin merges on Bitcoin (three or more inputs, one output) and the number of coins per merge respond to the day's fee rate, and does the share of small coins in merges fall on dear days?",
- "short_answer": "Since 2020, on days when Bitcoin's fee rate was twice as high, transactions that merged many coins (three or more) into one gathered about 10% fewer coins each (10% fewer in 2020–22, 9% fewer from 2023 to December 2026). Their number changed little, but the estimate for 2015–19 was too uncertain, so whether merges were also rarer is unsettled. The study compares days, so it shows what went with higher fee rates, not who merged or why.",
- "finding_sentence": "Since 2020, on days when Bitcoin's fee rate was higher, transactions that merged many coins into one gathered fewer coins each; whether they were also rarer is unsettled.",
- "does_not_show": "The study compares days, so it cannot show who merged, why, or that anyone changed what they did when the fee rate rose.",
+ "short_answer": "Since 2020, on days with twice Bitcoin's usual fee, transactions merging several coins (pieces of bitcoin) into one gathered about a tenth fewer on average. Whether such merges were also rarer is unsettled.",
+ "finding_sentence": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer on average; whether they were rarer is unsettled.",
+ "does_not_show": "The study compares days and counts coins, not value, so it cannot show who merged, why, or whether higher fees caused the smaller merges.",
  "why_it_matters": "Counting merges alone would miss part of the change: a count can stay flat while the number of coins merged falls.",
- "for_you": "If you hold bitcoin, your wallet may hold many small coins, and each one adds to the fee when you spend it. This study cannot tell you when to merge them, and it does not show that anyone held back: it compares days, not people. Merging when the fee rate is low is common advice. Picture a coin-counting machine that charges for every coin you tip in, and charges more on some days. On such a day you could stay home. Or you could go anyway and tip in fewer coins. Since 2020, on Bitcoin, the loads were smaller on expensive days. Whether the trips were also fewer is not settled. And the record cannot say whether the same senders brought less, or different senders came.",
+ "for_you": "If you hold bitcoin, your wallet may hold many small coins, and each one adds to the fee when you spend it. This study cannot tell you when to merge them: it compares days, not people. If you hold none, it is still a lesson in counting. Count the trucks at a toll booth, and you can miss that each one carries less. Picture a machine that charges for every loose coin you tip in, and charges more on some days. You could stay home, or go and tip in fewer coins. On Bitcoin since 2020, the loads were smaller on expensive days. Whether the trips were also fewer is not settled. And the record cannot say whether the same senders brought less, or different senders came.",
  "discovery": {
   "number": "10%",
-  "sentence": "Since 2020, on days with twice the fee rate, the estimated number of merges on Bitcoin was close to unchanged. Yet each merge gathered about a tenth fewer coins."
+  "sentence": "Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average."
  },
  "surprise": {
-  "text": "Since 2020, on days with twice the fee rate, the estimated number of merges on Bitcoin was close to unchanged. Yet each merge gathered about a tenth fewer coins.",
+  "text": "Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average.",
   "chart": "bars.svg"
  },
- "counterargument": "On Bitcoin, the merges seen on days with a high fee rate may come from different senders than those on cheap days. Large, regular mergers such as payout services may keep a fixed schedule, while occasional, bigger clean-ups wait for cheap days. Then the average merge on a high-fee day is smaller without any one sender changing what it does.",
+ "counterargument": "On Bitcoin, the merges recorded on high-fee days may come from different senders than those on cheap days. Large services may merge on a fixed schedule, while occasional, bigger clean-ups wait for cheap days. Then the average merge on a high-fee day is smaller, even if no sender makes its own merges smaller.",
  "finding_type": "confirmed",
  "outcome": "H1 inconclusive; H2 supported; H3 not supported",
  "unit": "UTC days; strict merges (3+ inputs, 1 non-OP_RETURN output)",
@@ -70,12 +70,12 @@
   }
  ],
  "limitations": [
-  "Merges are recognised by shape only; who merged and why are unknown, and change-shape rules misclassify some payments (three bounds reported).",
+  "Merges are recognized by shape only; who merged and why are unknown, and change-shape rules misclassify some payments (three counting rules reported; they are not bounds on genuine consolidation).",
   "Fee coefficients are associations conditional on the controls, not causal price effects; the population of senders can differ between cheap and dear days.",
   "H1 is inconclusive because 2015–19 is undetermined; it is never read as evidence that the number of merges ignores fees.",
   "H3 had about 14% power at its line; NOT SUPPORTED does not rule out a smaller composition response, and several fixed checks point to one.",
   "Whether coins left out are merged later or stranded needs coin-level linkage and was not part of this run.",
-  "Intervals resample calendar quarters (12 in 2020–22, 16 from 2023, the last partial); dependence across quarters and classifier uncertainty are not modelled; intervals are per estimate, with no joint coverage.",
+  "Intervals resample calendar quarters (12 in 2020–22, 16 from 2023, the last partial); dependence across quarters and classifier uncertainty are not modeled; intervals are per estimate, with no joint coverage.",
   "The fee measure is the median rate of confirmed non-inscription transactions (merges included), a stand-in for the rate a wallet faced when building a transaction.",
   "The frozen code did not run two robustness variants the protocol lists (probable class for H2; the 500+ exclusion beyond H2).",
   "The run output records transactions read over all scanned heights (1,426,761,959), not the in-window count (about 1.43 billion, estimated from block counts)."
@@ -105,35 +105,35 @@
   {
    "file": "bars.svg",
    "figure": "chart-bars",
-   "caption": "On Bitcoin since 2020, merges gathered about 10% fewer coins on days with twice the fee rate, while the estimated number of merges changed little.",
-   "alt": "Merges of many coins on Bitcoin and the fee rate: bar chart of the change that went with twice the day's fee rate. Coins gathered per merge: 2020–22 −10.2%, 2023–26 −9.3%; Number of merges: 2020–22 −0.4%, 2023–26 −1.3%."
+   "caption": "Since 2020, Bitcoin transactions that merged several coins into one gathered about 10% fewer coins on days with twice the usual fee. Their number changed little.",
+   "alt": "Bar chart of Bitcoin merges, transactions that turn several coins into one, on days with twice the usual fee, compared with similar days. Coins per merge: down 10.2% in 2020–22 and 9.3% in 2023–26. Number of merges: down 0.4% and 1.3%."
   },
   {
    "file": "shares.svg",
    "figure": "chart-shares",
-   "caption": "On Bitcoin, merge-shaped transactions used a fifth to half of the space transactions took: about a fifth on the strictest count, up to half on the broadest, which also takes in other transactions with many coins in.",
-   "alt": "Bitcoin clean-ups and fees: range bars by era: Block space 2015–19 17% to 50%, central 27%; Block space 2020–22 23% to 54%, central 31%; Block space 2023–26 20% to 37%, central 25%; Fees paid 2015–19 10% to 43%, central 20%; Fees paid 2020–22 14% to 46%, central 20%; Fees paid 2023–26 14% to 31%, central 17%."
+   "caption": "Bitcoin transactions shaped like merges, several coins in and one out, filled about a fifth of the room used since 2015. A wider count finds over a third to over a half.",
+   "alt": "Range bars for Bitcoin transactions shaped like merges, from a narrow count to a wide one. Room used: 17% to 50% in 2015–19, 23% to 54% in 2020–22, 20% to 37% in 2023–26. Fees paid: 10% to 43%, 14% to 46% and 14% to 31%."
   },
   {
    "file": "margins.svg",
    "figure": "chart-margins",
-   "caption": "When fees doubled, merges since 2020 gathered about a tenth fewer coins; their estimated number changed little, but 2015 to 2019 was too uncertain, so the frequency test was inconclusive.",
-   "alt": "Bitcoin clean-ups and fees: dot-and-interval chart by era. Number of merges per doubling of fees: 2015–19 −2.8% (−6.3% to +1.6%); 2020–22 −0.4% (−2.5% to +1.7%); 2023–26 −1.3% (−4.6% to +2.2%). Coins per merge: 2015–19 −0.7% (−5.4% to +4.3%); 2020–22 −10.2% (−14.7% to −4.5%); 2023–26 −9.3% (−11.9% to −6.6%).",
+   "caption": "Bitcoin merges since 2020 gathered about a tenth fewer coins on days with twice the usual fee. Whether merges were also fewer was too uncertain to call for earlier years.",
+   "alt": "Dot chart of Bitcoin merges on days with twice the usual fee. Number of merges: down 2.8% in 2015–19, 0.4% in 2020–22 and 1.3% in 2023–26. Coins per merge: down 0.7%, 10.2% and 9.3%. Lines show the range around each estimate.",
    "page_only": true
   },
   {
    "file": "smallcoins.svg",
    "figure": "chart-small",
-   "caption": "The small-coin test passed its bar at the point estimate, but its range includes zero.",
-   "alt": "Bitcoin clean-ups and fees: dot-and-interval chart of the change in the under-10,000-sat share per doubling of fees: 2015–19 −2.12 pts (−3.90 to −0.37); 2020–22 −1.04 pts (−1.82 to −0.44); 2023–26 −0.28 pts (−2.10 to +0.88); 2020–26 pooled (the test) −0.55 pts (−1.68 to +0.24).",
+   "caption": "The estimate points to a smaller share of tiny coins in Bitcoin merges on high-fee days since 2020, but the range around it includes no change at all.",
+   "alt": "Dot chart of tiny coins (under 0.0001 bitcoin) in Bitcoin merges on days with twice the usual fee. Fewer tiny coins in every 100 merged: 2.12 in 2015–19, 1.04 in 2020–22, 0.28 in 2023–26. From 2020 to 2026 together: 0.55, with a range that includes no change.",
    "page_only": true
   }
  ],
  "key_chart": {
   "file": "bars.svg",
   "figure": "chart-bars",
-  "caption": "On Bitcoin since 2020, merges gathered about 10% fewer coins on days with twice the fee rate, while the estimated number of merges changed little.",
-  "alt": "Merges of many coins on Bitcoin and the fee rate: bar chart of the change that went with twice the day's fee rate. Coins gathered per merge: 2020–22 −10.2%, 2023–26 −9.3%; Number of merges: 2020–22 −0.4%, 2023–26 −1.3%."
+  "caption": "Since 2020, Bitcoin transactions that merged several coins into one gathered about 10% fewer coins on days with twice the usual fee. Their number changed little.",
+  "alt": "Bar chart of Bitcoin merges, transactions that turn several coins into one, on days with twice the usual fee, compared with similar days. Coins per merge: down 10.2% in 2020–22 and 9.3% in 2023–26. Number of merges: down 0.4% and 1.3%."
  },
  "measures": [
   "merge-count-fee-elasticity",
@@ -143,7 +143,7 @@
  "open_questions": [
   {
    "id": "merge-left-out-coins",
-   "text": "Are the small coins a merge leaves out on a high-fee day merged later when fees fall, or stranded for good?",
+   "text": "Of the small coins that existed on a high-fee day, how many were spent within a set time after fees fell?",
    "origin": {
     "type": "measurement_limit",
     "note": "P154 caveat: temporary vs persistent exclusion needs UTXO linkage; not in this run."
@@ -151,7 +151,7 @@
   },
   {
    "id": "merge-size-since-2020",
-   "text": "Did merges shrink on high-fee days before 2020 too? A test of the 2015 to 2019 era, which this study only reported, would tell.",
+   "text": "Were Bitcoin merges also smaller on high-fee days from 2015 to 2019? A test of that period, which this study only reported, could help answer.",
    "origin": {
     "type": "unexpected_finding",
     "note": "H2 2015-19 elasticity -0.010 (reported) vs -0.15 and -0.14 after 2020."
@@ -247,7 +247,7 @@
    "note": "Defines dust (Bitcoin Core rule) and unprofitable outputs (value below the fee to spend them) and measures them in UTXO sets.",
    "data": "Bitcoin UTXO set at block 507,964 (February 6, 2018), plus snapshots every 50,000 blocks from 100,000; Litecoin, Bitcoin Cash and others",
    "period": "to February 2018",
-   "finding": "At about 100 sat/byte, 35 to 45% of Bitcoin UTXOs are dust or unprofitable, holding about 0.01% of the supply; consolidation is named as future work and not analysed.",
+   "finding": "At about 100 sat/byte, 35 to 45% of Bitcoin UTXOs are dust or unprofitable, holding about 0.01% of the supply; consolidation is named as future work and not analyzed.",
    "comparison": "Describes small coins in snapshots; we test how merging responds to daily fees, split into how often and how much, 2015 to 2026.",
    "url": "https://doi.org/10.1098/rsos.180817",
    "relation": "extends"
@@ -283,7 +283,7 @@
    },
    {
     "citation": "A Survey on Coin Selection Algorithms in UTXO-based Blockchains (2023), arXiv 2311.01113",
-    "why": "abstract only; wallet algorithms, not chain-wide behaviour"
+    "why": "abstract only; wallet algorithms, not chain-wide behavior"
    },
    {
     "citation": "Industry guidance on consolidating when fees are low",
@@ -353,7 +353,7 @@
    "note": "Inconclusive."
   }
  ],
- "what_it_adds": "Among the work we reviewed, we found no test of how coin merging on Bitcoin responds to fees, split into how often and how much. This study adds one over every eligible transaction from 2015 to December 2026, with the smallest meaningful effects fixed in advance and three ways of counting merges.",
+ "what_it_adds": "Among the work we reviewed, we found no test of how coin merging on Bitcoin varies with fees, split into how often and how much. This study adds one over every eligible transaction from 2015 to December 2026, with the smallest meaningful effects fixed in advance and three ways of counting merges.",
  "changelog": [
   {
    "date": "2026-12-28",
@@ -366,10 +366,10 @@
   }
  ],
  "search_title": "Bitcoin: were coins consolidated less when fees were high?",
- "search_description": "Since 2020, on days with twice the fee rate, Bitcoin transactions merging many coins into one gathered about 10% fewer coins; whether they were rarer is open.",
+ "search_description": "Since 2020, on days with twice the usual fee, Bitcoin transactions merging several coins into one gathered about 10% fewer. Whether they were rarer is open.",
  "quote_line": {
-  "finding": "Since 2020, on days when Bitcoin's fee rate was higher, transactions that merged many coins into one gathered fewer coins each; whether they were also rarer is unsettled.",
-  "limit": "The study compares days, so it cannot show who merged, why, or that anyone changed what they did when the fee rate rose."
+  "finding": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer on average; whether they were rarer is unsettled.",
+  "limit": "The study compares days and counts coins, not value, so it cannot show who merged, why, or whether higher fees caused the smaller merges."
  },
  "at_a_glance": {
   "question": "From January 2015 to December 13, 2026, how do the daily number of coin merges on Bitcoin and the number of coins per merge respond to the day's fee rate, and does the share of small coins in merges fall when the fee rate is higher?",
@@ -377,12 +377,12 @@
   "sample": "4,365 days and about 1.43 billion transactions, not a sample of days; one unit is a UTC day; a strict merge is a transaction with three or more inputs and one output, not counting data-only outputs; inscriptions excluded from merges",
   "measure": "Per era, the slope of log(inputs per strict merge), and of log(strict-merge count), on log(the day's median fee rate), with controls for transaction count, inscription share, block fullness, day of week and calendar month; shown as percent per doubling, 2^e − 1",
   "result": "Coins per merge, per doubling of the fee rate: −10.2% in 2020–22 (95% calendar-quarter block bootstrap interval −14.7% to −4.5%) and −9.3% in 2023–26 (−11.9% to −6.6%). Number of merges: −0.4% (−2.5% to +1.7%) and −1.3% (−4.6% to +2.2%); in 2015–19, −2.8% (−6.3% to +1.6%)",
-  "set_in_advance": "Three tests and their lines, frozen with the code in a manifest timestamped on Bitcoin (block 980,169) after exploration on the 1-in-100 sample only. One amendment, a validator label, was frozen (block 980,264) before the analysis ran once. That the confirmation data stayed unopened until then rests on the published run record",
+  "set_in_advance": "Three tests and their lines, frozen with the code in a manifest timestamped on Bitcoin (block 980,169) after exploration on the 1-in-100 sample only. One amendment, a validator label, was frozen (block 980,264) before the analysis ran once. That the confirmation data stayed unopened until then, and that the run was the only one, rests on the published run record",
   "verdicts": [
    "H1, the number of merges changes little with the fee rate (inside ±0.08 in all three eras): inconclusive, because 2015–19 was undetermined",
    "H2, coins per merge fall as the fee rate rises, in both eras from 2020: supported",
    "H3, a smaller share of merged coins is under 10,000 sats when the fee rate is higher (2020–26 pooled): not supported; the test had about 14% power at its line"
   ],
-  "main_threat": "The senders on days with high fee rates can differ from those on cheap days: the fee coefficients are associations conditional on the controls, not causal price effects. Merges are recognised by shape only"
+  "main_threat": "The senders on days with high fee rates can differ from those on cheap days: the fee coefficients are associations conditional on the controls, not causal price effects. Merges are recognized by shape only"
  }
 }

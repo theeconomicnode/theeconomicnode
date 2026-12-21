@@ -9,8 +9,8 @@
    shares.csv (housekeeping shares of block space and fees by era) and breakeven.csv (descriptive break-even bands: input counts and shares within year x fee tercile x input type, with denominators).
 3. Draws bars.svg (key chart: the change in coins gathered per merge and in the number of merges that went with twice
    the fee rate, 2020-22 and 2023-26, as plain bars), margins.svg (page-only: the same estimates for all three eras
-   with their 95% intervals and the lines set in advance), shares.svg (housekeeping's share of block space and fees,
-   lower to upper bound) and smallcoins.svg (page-only: the share of small coins in merges, per era and pooled).
+   with their 95% intervals and the lines set in advance), shares.svg (merge-shaped transactions' share of room used and fees,
+   narrow to wide count) and smallcoins.svg (page-only: the share of small coins in merges, per era and pooled).
    page_svg() draws the versions the article shows, from the same functions.
 Standard library only; no network, no randomness, fixed number formatting.
 """
@@ -117,7 +117,7 @@ def range_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         for i, (_, lab, lo, mid, hi) in enumerate(sub_rows):
             cy = top + i * RH + RH / 2
             s.append(f'<text x="16" y="{cy + z(5):.1f}" {FONT} font-size="{z(14)}" fill="{th["ink"]}">{lab}</text>')
-            s.append(f'<rect x="{x(lo):.1f}" y="{cy - z(9):.1f}" width="{x(hi) - x(lo):.1f}" height="{z(18)}" rx="3" fill="{th["c0" if g.startswith("Block") else "c1"]}" fill-opacity="0.55"/>')
+            s.append(f'<rect x="{x(lo):.1f}" y="{cy - z(9):.1f}" width="{x(hi) - x(lo):.1f}" height="{z(18)}" rx="3" fill="{th["c0" if g.startswith("Room") else "c1"]}" fill-opacity="0.55"/>')
             s.append(f'<line x1="{x(mid):.1f}" x2="{x(mid):.1f}" y1="{cy - z(12):.1f}" y2="{cy + z(12):.1f}" stroke="{th["ink"]}" stroke-width="2"/>')
             s.append(f'<text x="{x(hi) + 6:.1f}" y="{cy + z(5):.1f}" {FONT} font-size="{z(13)}" fill="{th["muted"]}">{lo:.0f}–{hi:.0f}%</text>')
         y = top + len(sub_rows) * RH
@@ -127,10 +127,10 @@ def range_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
 
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: shown for comparison, not the point of the chart
-BARS_T = ('Since 2020, on days with twice the fee rate, a Bitcoin merge gathered about 10% fewer coins',
-          'Change that went with twice the day\'s fee rate, comparing similar days, 2020 to 2026')
+BARS_T = ('Bitcoin merges gathered about 10% fewer coins on days when fees were double',
+          'Change on days with twice the usual fee, compared with similar days, 2020 to 2026')
 BARS_READ = ('How to read: a merge is a transaction with three or more coins in and one coin out. '
-             'Orange: coins gathered per merge. Grey: number of merges, which changed little.')
+             'Orange: coins gathered per merge. Gray: number of merges, which changed little.')
 BARS_NOTE = 'Bitcoin, 2020 to December 13, 2026. This counts transactions, not people. Source: theeconomicnode.com'
 BAR_ERAS = (('2020_22', '2020–22'), ('2023_end', '2023–26'))
 
@@ -194,7 +194,7 @@ def bars_svg(title, sub, groups, W=600, desc='', theme='file', scale=1.0, bare=F
 
 
 def bars_desc(groups):
-    return ('Change that went with twice the day\'s fee rate. '
+    return ('Change on days with twice the usual fee. '
             + '; '.join(f'{g}: ' + ', '.join(m(f'{lab} {v:+.1f}%') for lab, v in bars) for g, bars in groups) + '.')
 
 
@@ -208,7 +208,7 @@ def page_svg(name, W, cls):
 
 
 MARGINS_T = ('Clean-ups got smaller, not clearly fewer', 'Change when fees double, other things held fixed, by era')
-SHARES_T = ('Merge-shaped transactions took a fifth to half of the room transactions used', 'Share of block space and fees used by merge-shaped transactions, by era')
+SHARES_T = ('About a fifth of the room used on Bitcoin went to merge-shaped transactions', 'Share of room used and fees paid, from a narrow count to a wide one, 2015 to 2026')
 SMALL_T = ('Small coins: the test fell short', 'Change in the share of merged coins under 10,000 sats when fees double')
 
 
@@ -240,7 +240,7 @@ def small_panels(r):
 
 def share_rows(r):
     D = r['descriptive']; out = []
-    for g, key in (('Block space', 'space_share_lower_central_upper'), ('Fees paid', 'fee_share_lower_central_upper')):
+    for g, key in (('Room used', 'space_share_lower_central_upper'), ('Fees paid', 'fee_share_lower_central_upper')):
         for k, lab in ERAS:
             lo, mid, hi = (100 * v for v in D[k][key])
             out.append((g, lab, lo, mid, hi))
@@ -295,7 +295,7 @@ def main(out):
     open(os.path.join(out, 'bars.svg'), 'w', encoding='utf-8').write(bars_svg(*BARS_T, br, desc=bars_desc(br)))
     sr = share_rows(r)
     open(os.path.join(out, 'shares.svg'), 'w', encoding='utf-8').write(range_svg(*SHARES_T, sr,
-        desc='; '.join(f'{g} {lab}: {lo:.0f}% (strict merges) to {hi:.0f}% (all merge shapes), central {mid:.0f}%' for g, lab, lo, mid, hi in sr) + '.'))
+        desc='; '.join(f'{g} {lab}: {lo:.0f}% (narrow count) to {hi:.0f}% (wide count), middle count {mid:.0f}%' for g, lab, lo, mid, hi in sr) + '.'))
     sp = small_panels(r)
     open(os.path.join(out, 'smallcoins.svg'), 'w', encoding='utf-8').write(interval_svg(*SMALL_T, sp, vmin=-5, vmax=2, unit=' pts',
         desc='; '.join(f'{lab} {txt}' for lab, _, _, _, txt, _ in sp[0][3]) + '.'))
