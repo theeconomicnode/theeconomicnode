@@ -27,8 +27,8 @@ SHARE_READ = 'How to read: each bar is one size of transaction. A longer bar mea
 SHARE_NOTE = 'Bitcoin, 2021. Transactions by recorded value, not people or payments. Source: theeconomicnode.com'
 SIZES = (('small', 'Under $100'), ('mid', '$100 to under $10,000'), ('large', '$10,000 or more'))
 
-YARD_T = ('Two ways of counting small Bitcoin transactions gave opposite answers',
-          'Change in small transactions compared with large ones, a year after two fee surges')
+YARD_T = ('Did small Bitcoin transactions fade after fee surges? Two counts disagree',
+          'Small transactions compared with large ones a year after Bitcoin fees jumped, measured in dollars and in bitcoin')
 YARD_READ = 'How to read: left of the line, small transactions lost ground to large ones. Right of it, they gained.'
 YARD_NOTE = 'Bitcoin. Small against large transactions, not people or payments. Source: theeconomicnode.com'
 SURGES = (('2020-07', 'After the 2020–21 fee surge'), ('2023-24', 'After the 2023–24 fee surge'))
