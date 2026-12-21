@@ -1,35 +1,50 @@
 {
  "page": "/research/",
  "lang": "es",
- "translation_sha256": "80e0c3924b13c78e6c0e753782bcbf8ba16c2f24a9695cf49e5794ff4d18d2db",
- "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "translation_sha256": "afe8bd090926ceb1ba6bd7a4ce6190dea0bb67ff52c9cf40036407610d79b76c",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51708,
- "tokens_in": 12013,
- "tokens_out": 845,
- "cost_usd": 0.0162,
+ "bytes_sent": 51495,
+ "tokens_in": 11973,
+ "tokens_out": 1081,
+ "cost_usd": 0.0174,
  "usage": {
-  "prompt_tokens": 12013,
-  "completion_tokens": 845,
-  "total_tokens": 12858,
+  "prompt_tokens": 11973,
+  "completion_tokens": 1081,
+  "total_tokens": 13054,
   "prompt_tokens_details": {
    "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 780,
+   "reasoning_tokens": 788,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Spanish is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
- "findings": [],
+ "verdict": "Only after the fixes below. The search description should tell readers that they can browse the studies, and the corrections entry should distinguish changes to publications from reviews of them.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Estudios empíricos sobre…” omits “Browse.” Read on its own, the description names the research topics but does not tell readers that this page lets them browse the studies.",
+   "fix": "Explore los estudios empíricos sobre la estructura monetaria de Bitcoin, su comportamiento económico, los costos de transacción y la evolución de su uso, con hallazgos, datos y código."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Cada corrección y revisión” can be read as saying the corrections page lists every review mentioned in segment 24. Here “revision” means a change to a publication, as reflected in the heading “Correcciones y modificaciones.”",
+   "fix": "Cada corrección y modificación, con su motivo, está en la <a href=\"/corrections/\">página de correcciones</a>."
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

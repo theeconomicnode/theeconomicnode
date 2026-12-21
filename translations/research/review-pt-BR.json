@@ -1,40 +1,47 @@
 {
  "page": "/research/",
  "lang": "pt-BR",
- "translation_sha256": "eff690f34808ab1b356184a9de04c8d1f952545d791cc791f207a581a70c9454",
- "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 2,
+ "translation_sha256": "a4d84f8a72408b318263422ecefa59d737d5f0ae2d66da28091100b0a57594fb",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 41726,
- "tokens_in": 9577,
- "tokens_out": 932,
- "cost_usd": 0.0142,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51422,
+ "tokens_in": 11967,
+ "tokens_out": 2134,
+ "cost_usd": 0.0226,
  "usage": {
-  "prompt_tokens": 9577,
-  "completion_tokens": 932,
-  "total_tokens": 10509,
+  "prompt_tokens": 11967,
+  "completion_tokens": 2134,
+  "total_tokens": 14101,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 776,
+   "reasoning_tokens": 1825,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should distinguish the evaluations published with each study from revisions to the study itself.",
+ "verdict": "Only after the fixes below. The Portuguese needs to distinguish test outcomes from publication approval and review reports from changes to a study.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 21,
+   "problem": "“Regras de aprovação ou reprovação” can be read as rules for approving or rejecting the study for publication. The English refers to the criteria for determining whether the tests passed or failed.",
+   "fix": "<b>O método e seu protocolo congelado.</b> Os testes e os critérios para determinar se cada teste passou ou não, com a evidência de quando foram fixados: um carimbo de tempo no Bitcoin feito antes da execução, quando disponível; caso contrário, nosso registro interno. O estudo informa qual dessas duas fontes foi usada."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
    "segment": 24,
-   "problem": "“Revisões” and “cada revisão” can be read as revisions to the study rather than evaluations of it. The English says that every evaluation is published unedited, with a response to each point.",
+   "problem": "“Revisões” and “Cada revisão” can be read as changes to the study, particularly in a list that also discusses versions and corrections. The English promises to publish each review as received and respond to every point it raises.",
    "fix": "<b>Avaliações e respostas.</b> Cada avaliação, sem edição, e nossa resposta a cada ponto."
   }
  ],
