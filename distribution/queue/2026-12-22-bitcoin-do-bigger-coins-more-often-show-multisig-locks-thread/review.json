@@ -1,6 +1,6 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-thread",
- "post_sha256": "d6d331b0cad725f8fb651470d2640f5dff99d087beb9488789325f4d17c0f5bd",
+ "post_sha256": "b3be60d9a21e5ee0ad7fbc4acb2a2afcba5dc2be3530e06c5ef990138057fed2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,76 +8,44 @@
  "source_sha256": "9573f5fe1a1c5285297b57b9a8ec740059e8013426046b3ce6ce45d5cd7847cb",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0109,
+ "cost_usd": 0.0176,
  "usage": {
-  "prompt_tokens": 27698,
-  "completion_tokens": 7551,
-  "total_tokens": 35249,
+  "prompt_tokens": 28465,
+  "completion_tokens": 4841,
+  "total_tokens": 33306,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6144,
+   "reasoning_tokens": 3999,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold. The thread overstates the key requirements and the bitcoin-versus-dollar comparison.",
+ "verdict": "Hold the thread: its second finding omits the population observed. The substantive second part also conflicts with the current social format.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Needed several keys to spend” presents a verified requirement. The study counted visible lock patterns, including some where one key could be enough, and did not verify the spending requirement.",
-   "fix": "Few tiny Bitcoin coins showed locks naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Bitcoin amounts ... showed a lock” and “29 of every 100” read as shares of amounts generally. The figures concern locks shown when coins were spent, not all bitcoin held.",
+   "fix": "Cut part 2. If published separately, add “when spent” after “showed a lock naming several keys.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first part has neither an everyday opening nor a sentence on what the finding does not show.",
-   "fix": "Open with “A bigger check may need more signatures” and add “This counts coins, not people.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Three periods” and “the last period” do not identify the dates, and the alt text does not name Bitcoin.",
-   "fix": "Name Bitcoin and identify each period shown in the alt text."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 1,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Coins above mid size did not more often need several keys” rules out a small rise. “Measured in dollars, they did” implies the rise continued for larger coins generally. The dollar share rose only up to a point, and the count identified lock patterns rather than verified requirements.",
-   "fix": "From 2020 to 2025, Bitcoin coins showed no big further rise in several-key locks above mid size. Grouped by dollar value, the share kept rising, up to a point. This counts coins, not people."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“The record counts coins” does not identify Bitcoin when this part is read alone.",
-   "fix": "Change “The record” to “Bitcoin’s record.”"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“A newer coin type hides its keys” states the hiding as a general fact. The study says the newer format can hide some several-key locks, not that every such lock is hidden.",
-   "fix": "From 2023 to 2025, a newer format could hide some several-key locks."
+   "problem": "The second part gives another finding rather than only a pointer and link.",
+   "fix": "Cut part 2, leaving the study pointer as the second part."
   }
  ],
  "could_not_verify": [
-  "The chart images themselves were not supplied, so their source lines, labels, dates and captions cannot be checked."
+  "The Bluesky and Nostr chart artwork is not provided, so its source line, labels and caption cannot be checked."
  ],
  "responses": {}
 }

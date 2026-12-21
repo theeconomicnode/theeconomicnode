@@ -1,6 +1,6 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-dollar-groups-keep-climbing",
- "post_sha256": "938bbdbfd92b147525615c21340a838600d3eef3c47f7c65bf1ad731fe894f36",
+ "post_sha256": "3ea1b78e50eb69b592432c8bfd210ff4b060585d537678f75d7b6fbba25af012",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,40 +8,40 @@
  "source_sha256": "9573f5fe1a1c5285297b57b9a8ec740059e8013426046b3ce6ce45d5cd7847cb",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0109,
+ "cost_usd": 0.0176,
  "usage": {
-  "prompt_tokens": 27698,
-  "completion_tokens": 7551,
-  "total_tokens": 35249,
+  "prompt_tokens": 28465,
+  "completion_tokens": 4841,
+  "total_tokens": 33306,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6144,
+   "reasoning_tokens": 3999,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold. The comparison overstates both the bitcoin and dollar results.",
+ "verdict": "Hold for a population clarification. The opening also needs a simpler comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins above mid size did not more often need several keys” rules out even a small rise. “Measured in dollars, they did” implies the rise continued for larger coins generally. The study found no big further rise in bitcoin groups; in dollar groups, the share rose only up to a point. The count also identified lock patterns, not verified key requirements.",
-   "fix": "From 2020 to 2025, Bitcoin coins showed no big further rise in several-key locks above mid size. Grouped by dollar value, the share kept rising, up to a point. This counts coins, not people."
+   "problem": "“Bitcoin amounts ... showed a lock” and “29 of every 100” read as shares of amounts generally. The study counted locks shown when coins were spent, not all bitcoin held.",
+   "fix": "Add “when spent” after “showed a lock naming several keys.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Measured in bitcoin” opens with the study comparison rather than an everyday picture or an expectation and its turn.",
-   "fix": "Open with: “A bigger check may need more signatures.”"
+   "problem": "“From 2020 to 2022” opens without the required everyday comparison or expectation and turn. The finding also combines two dollar ranges with two counts.",
+   "fix": "Use: “Banks sometimes ask for a second approval on a large sum. From 2020 to 2022, some larger bitcoin amounts showed several-key locks more often when spent: about 29 in 100 against about 17 for smaller amounts. The record shows amounts, not people.”"
   }
  ],
  "could_not_verify": [],
