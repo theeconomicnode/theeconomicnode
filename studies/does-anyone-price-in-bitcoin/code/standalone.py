@@ -82,11 +82,7 @@ def restate(svg, title, subtitle, note):
 # What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
-SPEC = {'trend.svg': ('Round bitcoin amounts became much rarer among small amounts', "Share of amounts under $100 on Bitcoin's network that are round, by year", '*2026 to December 9. Source: theeconomicnode.com', []),
- 'size.svg': ('Large bitcoin amounts are more often round in bitcoin than in dollars', "Share of amounts on Bitcoin's network that are round, by size, 2025", 'Source: theeconomicnode.com', []),
- 'calm.svg': ('Round-dollar bitcoin amounts show up most on calm price days', "Share of amounts under $100 that are round, by the day's price move, 2025", 'Source: theeconomicnode.com; prices from Kraken', []),
- 'gap.svg': ('Since 2025, round dollars lead round bitcoin among small amounts', 'Round in dollars minus multiples of 10,000 sats, amounts under $100, percentage points', '*2026 to December 9. Source: theeconomicnode.com; prices from Kraken', [])}
-
+SPEC = {'trend.svg': ('Round bitcoin amounts became much rarer among small amounts', "Share of amounts under $100 on Bitcoin's network that are round, by year", '*2026 to December 9. A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node.', []), 'size.svg': ('Large bitcoin amounts are more often round in bitcoin than in dollars', "Share of amounts on Bitcoin's network that are round, by size, 2025", 'A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node.', []), 'calm.svg': ('Round-dollar bitcoin amounts show up most on calm price days', "Share of amounts under $100 that are round, by the day's price move, 2025", 'A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node; prices from Kraken.', []), 'gap.svg': ('Since 2025, round dollars lead round bitcoin among small amounts', 'Round in dollars minus multiples of 10,000 sats, amounts under $100, percentage points', '*2026 to December 9. A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node; prices from Kraken.', [])}
 
 def apply(out):
     import os
