@@ -179,10 +179,10 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Round bitcoin amounts faded.</b> Among amounts under a hundred dollars, the share round in one-dollar bitcoin steps fell from 21.5% before the pandemic to 6.7% in recent years.</li>
-<li><b>It depends on the test.</b> In the last full year, 3.9% of small amounts were round in dollars (after allowing for luck), but 2.0% in ten-dollar bitcoin steps.</li>
-<li><b>Count one-dollar steps and bitcoin leads.</b> In the same year, 5.6% of small amounts were round in one-dollar bitcoin steps, more than the share round in dollars.</li>
-<li><b>Large amounts differ.</b> Among amounts over ten thousand dollars that year, 10.9% were round in ten-dollar bitcoin steps and 0.4% in dollars. The data can't say why.</li>
+<li><b>Round bitcoin amounts faded.</b> Among small amounts, the share round in bitcoin fell from 21.5% before the pandemic to 6.7% recently. The chain shows amounts, not why.</li>
+<li><b>It depends on the test.</b> In the last full year, 3.9% of small amounts were round dollars, once chance matches are removed, but just 2.0% round bitcoin amounts.</li>
+<li><b>Use a finer bitcoin test and it flips.</b> That year, 5.6% of small amounts were round bitcoin amounts by that test, beating dollars. Amounts, not preferences.</li>
+<li><b>Large amounts differ.</b> Among amounts over ten thousand dollars that year, 10.9% were round bitcoin amounts and 0.4% round dollar amounts. The data can't say why.</li>
 <li><b>What it doesn't show:</b> that anything is priced in either unit. It shows how amounts were written, not what anyone meant, in transactions with one or two amounts.</li>
 </ul>
 <p>Below: why the answer depends on how round a bitcoin amount must be, and what a round $50 can't tell us.</p>
@@ -195,8 +195,8 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <p>If you hear that prices are now set in bitcoin, this rounding measure gives that little support. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer bitcoin test (multiples of 0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges.</p>
 
 <figure class="fig" id="chart-time">
-<p class="ctitle">Small amounts round in one-dollar bitcoin steps fell from 21.5% to 6.7%</p>
-<p class="csub">Share of amounts under $100 that are round, by year, for dollars and for two sizes of bitcoin step</p>
+<p class="ctitle">Small amounts that were round in bitcoin fell from 21.5% to 6.7%</p>
+<p class="csub">Share of amounts under $100 that are round in dollars or in bitcoin, by year</p>
 <div class="plot"><svg id="lineSvg" role="img" aria-label="Line chart, log scale. Round to 0.00001 bitcoin falls from 37% in 2014 to 2.5% in 2026. Round to 0.0001 bitcoin falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 0.0001 line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026."></svg></div>
 <p class="read"><b>How to read this:</b> the solid orange line is the share of small amounts that are an exact multiple of 0.0001 bitcoin. The dashed orange line also counts multiples of 0.00001 bitcoin. The blue line is the share round in dollars. Both orange lines end far below where they began. In 2025 blue (3.9%) is above solid orange (2.0%) and below dashed (5.6%).</p>
 <div class="acts"><button class="cbtn" data-t="t1">Show the numbers</button><button class="cbtn" data-copy="csv1">Copy data (CSV)</button></div>
@@ -209,7 +209,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <p>A second surprise: over the long run, dollars took the lead mostly because round-bitcoin amounts faded. Between 2015–19 and 2022–26, the coarser-test share fell by about 13 points while the dollar share rose by less than 1. The last step, from 2024 to 2025, came from both sides: dollars up 2.3 points, bitcoin down 0.7.</p>
 
 <figure class="fig" id="chart-size">
-<p class="ctitle">10.9% of large amounts were round in ten-dollar bitcoin steps, 0.4% in dollars</p>
+<p class="ctitle">Large amounts were round bitcoin amounts 10.9% of the time, round dollars 0.4%</p>
 <p class="csub">Share of amounts round in dollars or in bitcoin, in 2025, by size of amount</p>
 <div class="bars" id="bars"></div>
 <p class="read"><b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 0.0001 bitcoin, and the lighter bar also counts multiples of 0.00001. Only under $100 do dollars beat the 0.0001 measure. Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.</p>
@@ -354,7 +354,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>Two checks would tell these apart. For detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.</p>
 <p>The calm-day check found that the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.</p>
 <figure class="fig" id="chart-calm">
-<p class="ctitle">On the calmest price days, 5.5% of small amounts were round in dollars</p>
+<p class="ctitle">Small amounts on quiet days were round dollars, like $50, 5.5% of the time</p>
 <p class="csub">Share of amounts under $100 in 2025 that are round, by how far the price moved that day</p>
 <div class="bars">
 <div class="brow"><b>Price moved under 2% (calmest days)</b>
@@ -378,7 +378,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.</p>
 <h3 id="lead-by-year">The dollar lead, year by year</h3>
 <figure class="fig" id="chart-gap">
-<p class="ctitle">In 2025, more small amounts were round in dollars than ten-dollar bitcoin steps</p>
+<p class="ctitle">In 2025, small amounts were round dollars more than amounts like 0.0001 bitcoin</p>
 <p class="csub">How many more of every 100 small amounts were round in dollars, like $20, than in ten-dollar bitcoin steps, by year</p>
 <p class="gkey"><span><i style="background:var(--gall)"></i>All days</span><span><i style="background:var(--gcalm)"></i>Calm days</span></p>
 <div class="gap"><p class="gax"><span>← bitcoin ahead</span><span>dollars ahead →</span></p>
