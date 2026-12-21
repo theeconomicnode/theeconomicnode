@@ -11,16 +11,16 @@
  "finding_sentence": "Where change could be told apart, Bitcoin's old-style (original) addresses sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.",
  "does_not_show": "The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style.",
  "why_it_matters": "An old standard can show up far less often even while it remains the norm in the transactions that still use it.",
- "for_you": "If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So it costs more to move. Had transactions like these spent from the newer kind instead, their fees would have been about two fifths lower in total, under one assumed comparison. That is a comparison, not money anyone lost. The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash payments every year. Yet almost every one that remains still gets its change in coins and notes. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.",
+ "for_you": "If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So, at the same price for room, it costs more to move. Suppose every coin spent by old-style transactions creating two amounts in the study years had sat at a newer address starting with bc1q, taking 79 fewer units of room, with the same amounts and price per unit. Their fees in total would have been about two fifths lower each year. That is a comparison, not money anyone lost, and it leaves out the cost of moving coins. The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash purchases every year. Yet almost every one that remains still gets its change in coins and notes. Unlike cash, though, Bitcoin software can give change a new format within the same transaction. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.",
  "discovery": {
   "number": "69,400 → 8,800",
-  "sentence": "In 2019 to 2020 we identified about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 it was about 8,800, about an eighth as many."
+  "sentence": "In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 the average was about 8,800, about an eighth as many."
  },
  "surprise": {
-  "text": "In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, transactions from old-style addresses (the original kind) showed no jump away from the old style.",
+  "text": "In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, compared with the eight before, transactions from old-style addresses (the original kind), taken together, showed no detectable jump away from the old style.",
   "chart": "weekly.svg"
  },
- "counterargument": "The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change would stay old-style for years. The fall in numbers would then be those systems being retired. Nothing here counts who runs what, so we cannot rule this out.",
+ "counterargument": "The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years. The fall in numbers could then be those systems doing less or being retired. Nothing here counts who runs what, so we cannot rule this out.",
  "finding_type": "confirmed",
  "outcome": "H1 supported; H2 contradicted; H3 supported; H4 not episodic (reported)",
  "unit": "two-output transactions spending only legacy single-key inputs, with change identified by a round-amount rule",
@@ -66,7 +66,7 @@
  "limitations": [
   "Formats, not people: no claim about habit, inertia, custody or inattention.",
   "Entity-blind: cannot say whether the shrinking population switched wallets, left the chain or moved to custodians.",
-  "Change identified only when exactly one output is a round amount (about a quarter of such transactions in 2016-17, a tenth to a twentieth from 2019).",
+  "Change identified only when exactly one output is a round amount (about a quarter of such transactions in 2016-17, roughly a tenth to an eighteenth from 2019).",
   "H2 tests one release week; a release is not adoption, and a gradual uptake would not show as a step.",
   "Repeated cross-sections: no wallet is followed, so the study cannot split the decline between switching and fewer transactions.",
   "The 0.19.0 secondary comparison and its placebo exclusion use 2019-W48; the release fell in 2019-W47 (disclosed, not rerun).",
@@ -196,7 +196,7 @@
    "id": "F2",
    "kind": "observation",
    "status": "contradicted",
-   "text": "No distinct short-run step at the Bitcoin Core 0.20.0 default change: the non-legacy share changed -0.15 points; 34 of 46 overlapping placebo windows were at or above it.",
+   "text": "No detectable upward step in the aggregate release-week comparison at the Bitcoin Core 0.20.0 default change: the non-legacy share changed -0.15 points; 34 of 46 overlapping placebo windows were at or above it.",
    "basis": {
     "evidence": "confirmatory",
     "test": "PF23 H2",
@@ -207,7 +207,7 @@
    "id": "F3",
    "kind": "observation",
    "status": "supported",
-   "text": "Identifiable old-format transactions per week in 2023-25 were 0.126 of their 2019-20 weekly rate.",
+   "text": "The mean weekly count of identifiable old-format two-output transactions in 2023-25 was 0.126 of its 2019-20 level.",
    "basis": {
     "evidence": "confirmatory",
     "test": "PF23 H3",
@@ -292,7 +292,7 @@
    }
   }
  ],
- "what_it_adds": "Earlier work measured how fast the SegWit formats spread across all transactions and among exchanges. Among the work we read, we found none that sets side by side the two things an old format's fading can involve: how often the transactions that still use it keep it, and how many such transactions there are. This study measures both over ten years, with its tests fixed in advance and checked on 99 in 100 transactions not used to design them; it does not split the decline between them.",
+ "what_it_adds": "Earlier work measured how fast the SegWit formats spread across all transactions and among exchanges. Among the work we read, we found none that sets side by side the two things an old format's fading can involve: how often the transactions that still use it keep it, and how many such transactions there are. This study measures both in three windows between 2016 and 2026, with its tests fixed in advance and checked on 99 in 100 transactions not used to design them (a held-out subset of the same chain and periods, not an independent replication); it does not split the decline between them.",
  "changelog": [
   {
    "date": "2026-12-22",
@@ -305,7 +305,7 @@
   }
  ],
  "search_title": "Did old Bitcoin addresses switch format, or just grow rarer?",
- "search_description": "Since 2019, Bitcoin transactions from old-style addresses (the original kind) kept sending change to that kind, 19 times in 20, yet became eight times rarer.",
+ "search_description": "In 2019–20 and 2023–26, Bitcoin transactions from old-style addresses sent inferred change to that kind 19 times in 20; weekly counts fell 8-fold by 2023–25.",
  "quote_line": {
   "finding": "Where change could be told apart, Bitcoin's old-style (original) addresses sent it back to that kind 19 times in 20 since 2019, and 9 in 10 as they grew rarer.",
   "limit": "The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style."

@@ -252,7 +252,7 @@ def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
 # final here, so standalone.py does not restate them.
 SHARE_T = ('Old-style Bitcoin addresses sent 94.7% of leftover change back to that style',
            'Share of leftover money sent back to an old-style address, 2019–20 and 2023–26, by year')
-SHARE_NOTE = 'Only transactions where a round payment showed which part was change. 2021–22 not tested. *January to November. Transactions, not people. Source: theeconomicnode.com'
+SHARE_NOTE = 'Only transactions where a round amount pointed to the change. 2021–22 not tested. *January to November. Transactions, not people. Source: theeconomicnode.com'
 COUNT_T = ("Bitcoin's original address style fell from 69,400 to 8,800 transactions a week",
            'Average transactions a week, in each of the two periods we studied')
 COUNT_NOTE = "Old-style: Bitcoin's original kind of address, starting with 1. This counts transactions, not people. Source: theeconomicnode.com"
@@ -308,7 +308,7 @@ def main(out):
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(ratio_svg(*RATIO_T, rr, desc='; '.join(f'{lab} x{v:.3f}' for lab, v, _ in rr) + '.'))
     sr = share_rows(r)
-    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'), gaps={2: '2021–22|held out of|testing'},
+    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'), gaps={2: '2021–22|not|tested'},
         desc='Share of identified change sent back to an old-style address: ' + '; '.join(f'{x[0]} {x[1]:.1f}%' for x in sr if x) + '.'))
     cr = count_rows(r)
     open(os.path.join(out, 'count.svg'), 'w', encoding='utf-8').write(bars_svg(*COUNT_T, cr, note=COUNT_NOTE, ids=('tn', 'dn'), vmax=80.0,
