@@ -1,55 +1,39 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "24b643e3d9499ddc4a75e1178711959ba314fbc1441e2d55a908d131f73c4abf",
+ "post_sha256": "db61ce5181b3be5d921ff292fd5862f959b950ce6e44be6efb3339237a812f17",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0259,
+ "reviewed_with": 4,
+ "cost_usd": 0.0148,
  "usage": {
-  "prompt_tokens": 34110,
-  "completion_tokens": 3553,
-  "total_tokens": 37663,
+  "prompt_tokens": 35427,
+  "completion_tokens": 4734,
+  "total_tokens": 40161,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2976,
+   "reasoning_tokens": 3758,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the post: the comparison leaves out a distinction that changes what was measured, and the purchase caveat is categorical.",
+ "verdict": "The post’s figure and qualifications are supported. The card needs the comparison periods.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
-   "problem": "“Similar small amounts” reads as a comparison of small amounts generally. The study’s finding compares small coins that had been unspent for similar lengths of time; it does not establish the unadjusted comparison.",
-   "fix": "Say: “Small coins were moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
-   "problem": "“A move is not a purchase” categorically rules out purchases. The study says a move is not necessarily a purchase.",
-   "fix": "Change it to “A move is not necessarily a purchase.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Like cash, bitcoin can move.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "“Small coins on Bitcoin are spent more often than they used to be” gives no comparison periods and presents the historical finding in the present tense.",
+   "fix": "Revise the card and alt to say: “Small coins on Bitcoin were spent more often in 2023–25 than similar coins in 2013–16. The result only just holds up.”"
   }
  ],
  "could_not_verify": [],
