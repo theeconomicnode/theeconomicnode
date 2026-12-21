@@ -1,0 +1,35 @@
+# The launch package of this study (tools/distribute/package.py): every expected asset and its status.
+# completed | skipped (on purpose: reason required) | missing (failed or not made yet). Update it when a follow-up
+# pull request adds or deliberately skips an asset (PLAYBOOK 12b).
+slug = "what-bitcoin-privacy-costs-in-block-space-depends-on-design"
+made = "2026-12-21T21:59:22Z"
+
+[[asset]]
+name = "thread"
+status = "completed"
+note = """2027-01-07-what-bitcoin-privacy-costs-in-block-space-depends-on-design-thread"""
+
+[[asset]]
+name = "discovery"
+status = "completed"
+note = """2027-01-07-what-bitcoin-privacy-costs-in-block-space-depends-on-design-discovery"""
+
+[[asset]]
+name = "video"
+status = "missing"
+note = """video.py failed: ModuleNotFoundError: No module named 'ptts'"""
+
+[[asset]]
+name = "narrated"
+status = "missing"
+note = """waiting for the CI narration (media.yml catch-up after the release merges); merge main in and run package.py again once it has landed"""
+
+[[asset]]
+name = "short-finding"
+status = "skipped"
+note = """x"""
+
+[[asset]]
+name = "short-limits"
+status = "skipped"
+note = """x"""

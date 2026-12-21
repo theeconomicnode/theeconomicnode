@@ -42,8 +42,30 @@ def mirror_slug(slug):
     return s[:50].rstrip('-')
 
 
+def csv_lines(root, slug):
+    """One plain line per mirrored CSV: its name, size and column names (read from the file itself)."""
+    out = []
+    for f in study_files(root, slug):
+        path = os.path.join(root, 'studies', slug, 'data', f)
+        with open(path, encoding='utf-8', errors='replace', newline='') as fh:
+            head = fh.readline().strip()
+            rows = sum(1 for _ in fh)
+        out.append(f'- `{f}`: {rows:,} rows. Columns: {head.replace(",", ", ")}.')
+    return out
+
+
+def subtitle(entry):
+    """Kaggle subtitle (80 characters at most) that stands alone."""
+    for pre in ('Free data (CC0) behind the study: ', 'Free data behind: '):
+        t = pre + entry['title']
+        if len(t) <= 80:
+            return t
+    return 'Free data (CC0) from a Bitcoin economics study by The Economic Node'
+
+
 def card(root, entry):
-    """The dataset card (Markdown), the same text on both platforms."""
+    """The dataset card (Markdown), the same text on both platforms. Reads cold: what the data is and shows, what it
+    does not show, what the files and columns mean, license and credit; the study's own technical notes come last."""
     slug = entry['slug']
     p = os.path.join(root, 'studies', slug, 'study.json')
     sj = json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
@@ -53,29 +75,38 @@ def card(root, entry):
     caveat = sj.get('does_not_show') or (sj.get('limitations') or [None])[0]
     version = sj.get('version') or entry.get('version') or ''
     doi = sj.get('doi') or entry.get('doi')
-    L = [f'# {entry["title"]}: data', '',
-         f'Aggregate data from the study "{entry["title"]}" (version {version}) by {NAME}, an independent research project '
-         f'on Bitcoin as an economic system. **The canonical version, with methods, limitations, code and reviews, is the '
-         f'study page: {url}**', '']
-    if sj.get('question'):
-        L += ['## The question', '', sj['question'], '']
-    if sj.get('short_answer'):
-        L += ['## What the study found', '', sj.get('finding_sentence') or sj['short_answer'], '']
+    finding = sj.get('finding_sentence') or sj.get('short_answer')
+    L = [f'# {entry["title"]}', '',
+         f'Free data behind one study by {NAME}, an independent research project on Bitcoin as an economic system. '
+         f'The tables hold totals, such as counts or averages per day or period, not records of single transactions. '
+         f'**The study page is the full, authoritative version: {url}**', '']
+    if finding:
+        L += ['## What the data can show', '', finding, '']
+    L += ["## What it doesn't show", '']
     if caveat:
-        L += ['## What this does not show', '', caveat, '']
-    m = [f'{k}: {sj[k]}' for k in ('unit', 'population', 'period') if sj.get(k)]
-    if m:
-        L += ['## What was measured', '', '; '.join(m) + '.', '']
-    L += ['## Files', '']
+        L += [caveat, '']
+    L += ["The data counts coins and amounts recorded on Bitcoin's network. It does not identify people, companies or "
+          "addresses, and it does not show payments or why anyone did anything.", '']
+    L += ['## What each file and column means', '']
+    lines = csv_lines(root, slug)
+    if lines:
+        L += ['Each file is one table. Its columns, in order:', ''] + lines + ['']
     if cols:
-        L += [re.sub(r'(?m)^#', '###', cols), '']
-    else:
-        L += [f'- {f}' for f in study_files(root, slug)] + ['']
-    L += ['## Licence and credit', '', 'Data: CC0 1.0 (public domain dedication). Credit is appreciated, not required:', '',
+        L += ['The study\'s own column definitions follow. They were written for people who want to rerun the work, so '
+              'they use the study\'s technical terms; the study page explains them in plain words.', '',
+              '### Column definitions', '', re.sub(r'(?m)^#', '####', cols), '']
+    m = [f'{k}: {sj[k]}' for k in ('unit', 'population', 'period') if sj.get(k)]
+    if m or sj.get('question'):
+        L += ["### Scope in the study's own technical terms", '']
+        if sj.get('question'):
+            L += [f'Question: {sj["question"]}', '']
+        if m:
+            L += ['; '.join(m) + '.', '']
+    L += ['## License and credit', '', 'Data: CC0 1.0 (public domain dedication). Credit is appreciated, not required:', '',
           f'{NAME} ({str(entry.get("date", ""))[:4]}). {entry["title"]} (version {version}). {url}'
           + (f' https://doi.org/{doi}' if doi else ''), '',
-          'Aggregates only: the data identifies no person, company or address. This copy is mirrored automatically when '
-          'the study is published or revised; if it differs from the study page, the study page is right.', '']
+          'This copy is updated automatically when the study is published or revised; if it differs from the study page, '
+          'the study page is right.', '']
     # Conversion path (founder decision, December 10, 2026): a dataset visitor can always reach the study, the research
     # around it and the way to hear about the next finding.
     L += [f'## More from {NAME}', '', f'{PROMISE}', '',
@@ -95,16 +126,15 @@ def folder(root, entry, out):
     text = card(root, entry)
     title = entry['title'] if len(entry['title']) <= 50 else entry['title'][:49].rstrip() + '…'
     configs = ''.join(f'- config_name: {json.dumps(os.path.splitext(f)[0])}\n  data_files: {json.dumps(f)}\n' for f in files)
-    hf_front = ('---\nlicense: cc0-1.0\npretty_name: ' + json.dumps(entry['title']) + '\ntags:\n- bitcoin\n- economics\n'
+    hf_front = ('---\nlicense: cc0-1.0\npretty_name: ' + json.dumps(entry['title'] + ' (study data)') + '\ntags:\n- bitcoin\n- economics\n'
                 '- blockchain\n- open-data\n' + (f'configs:\n{configs}' if files else '') + '---\n\n')
     open(os.path.join(out, 'README.md'), 'w', encoding='utf-8').write(hf_front + text)
-    sub = f'Aggregate Bitcoin data from {NAME} study, CC0'
-    meta = {'title': title if len(title) >= 6 else f'{title} data', 'subtitle': sub[:80],
+    meta = {'title': title if len(title) >= 6 else f'{title} data', 'subtitle': subtitle(entry),
             'id': f'{os.environ.get("KAGGLE_USERNAME", "<kaggle-user>")}/{mirror_slug(slug)}',
             'licenses': [{'name': 'CC0-1.0'}], 'description': text,
             'keywords': ['economics', 'finance', 'cryptocurrency'],
             'userSpecifiedSources': f'{NAME}, [{entry["title"]}]({SITE}/research/{slug}/)',
-            'resources': [{'path': f, 'description': f'Aggregate data from {SITE}/research/{slug}/'} for f in files]}
+            'resources': [{'path': f, 'description': f'Data table from the study "{entry["title"]}": {SITE}/research/{slug}/'} for f in files]}
     json.dump(meta, open(os.path.join(out, 'dataset-metadata.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     return files
 

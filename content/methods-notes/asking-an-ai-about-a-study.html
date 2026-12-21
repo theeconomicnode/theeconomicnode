@@ -1,13 +1,22 @@
-<!--{"title":"Chat with an AI about any of our studies","description":"Have a Bitcoin study explained your way, ask questions, explore its data and look for your own discoveries with an AI, keeping answers true to the study.","path":"/methods/notes/asking-an-ai-about-a-study/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Chat with an AI about our studies | The Economic Node"}-->
-<h1>Chat with an AI about any of our studies</h1>
-<p class="lede">You can talk any of our studies through with an AI assistant, such as ChatGPT, Claude or one on your own computer. Have it explained in your own terms, ask the questions the page didn't answer for you, dig into the data, and look for patterns of your own. Each study comes with a short briefing for your assistant, so the conversation stays true to what we actually found.</p>
+<!--{"title":"Can you ask an AI to explain one of our studies?","description":"Have a Bitcoin study explained your way, ask questions, explore its data and look for your own discoveries with an AI, keeping answers true to the study.","path":"/methods/notes/asking-an-ai-about-a-study/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Chat with an AI about our studies | The Economic Node","updated":"2026-12-20"}-->
+<h1>Can you ask an AI to explain one of our studies?</h1>
+<p class="lede">Yes. You can ask an AI assistant, such as ChatGPT or Claude, to explain any of our studies in plain words. Open a study, for example <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, tap <b>Ask your AI</b> near the top, and send the message that appears. Then ask it anything you like. You don't need to be an expert, and nothing you type is sent to us.</p>
+<p class="eg"><b>For example:</b> once the conversation is open, type "Explain this like I'm new to Bitcoin", or "What does this study not show?". The assistant answers from a short briefing that we publish with each study, so it stays close to what the study found.</p>
+<p>You can talk any of our studies through with an AI assistant, such as ChatGPT, Claude or one on your own computer. Have it explained in your own terms, ask the questions the page didn't answer for you, dig into the data, and look for patterns of your own. Each study comes with a short briefing for your assistant, so the conversation stays true to what we actually found.</p>
+<div class="note"><b>You don't need to be an expert, and you don't need to code.</b> Start by asking what a study means, why its finding matters or what it can't tell us, and go further whenever you like. Try it in under a minute: Open any study. In the <b>Use this study</b> bar, tap <b>Ask your AI</b> and choose ChatGPT or Claude. Send the message that appears, then try one of these:
+<ul>
+<li>"Explain this like I'm new to Bitcoin."</li>
+<li>"What does this study not show?"</li>
+<li>"Give me an everyday example of the finding."</li>
+</ul>
+Nothing is sent to us. The conversation happens in your assistant.</div>
 
 <h2>What you can do</h2>
 <ul>
 <li><b>Have it explained your way.</b> "Explain this like I'm new to Bitcoin." "Give me the version for an economist." "Use an everyday example."</li>
 <li><b>Ask your own questions.</b> "Why does it matter whether amounts are round in dollars?" "What would change the conclusion?"</li>
 <li><b>Probe the data.</b> Every study publishes its data free to use. An assistant that can run code can load it, redraw a chart for a different period, or check a number for you.</li>
-<li><b>Look for your own discoveries.</b> Ask it to look for something the study didn't test, such as another year, another size of payment, or another way of counting. What you find is your own exploration, not a finding of ours. If it looks important, <a href="/challenge/">tell us</a>.</li>
+<li><b>Look for your own discoveries.</b> Ask it to look for something the study didn't test, such as another year, another output size, or another way of counting. What you find is your own exploration, not a finding of ours. If it looks important, <a href="/challenge/">tell us</a>.</li>
 </ul>
 
 <h2>Start in one click</h2>
@@ -15,27 +24,27 @@
 <p>The rest of this note explains what the briefing contains, how to use it with assistants that can't open web links, and how to check an answer.</p>
 
 <h2>The AI context file</h2>
-<p>Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> it is <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:</p>
+<p>Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> it is <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:</p>
 <ul>
 <li><b>Rules for the assistant:</b> use only published numbers; give the finding's id when stating it; keep the evidence labels apart; mark its own reasoning as its own; say so if it cannot open the file; no financial advice.</li>
 <li><b>The study in brief:</b> the question, the one-sentence finding, the research outcome, the population, period and measure, and what it does not show.</li>
-<li><b>Every finding with its label,</b> for example "F1 [confirmatory; observation; supported; test T2]", and a link to it on the page.</li>
+<li><b>Every finding with its label,</b> for example "Finding 1 [confirmatory; observation; supported; with its test]", and a link to it on the page.</li>
 <li><b>The limitations,</b> the questions the study leaves open, and a map of where each chart and table sits on the page.</li>
 </ul>
 <p>The labels are the most useful part. <b>Confirmatory</b> means tested against a prediction and decision rules specified before the confirming test was run. Whether the test was designed before the relevant data was examined is stated separately. <b>Exploratory</b> means noticed or investigated without that prior confirmation design. <b>Interpretive</b> means our reading of what the results mean. An assistant that keeps these apart gives you a far more accurate picture than one that treats every sentence as equally established.</p>
 
 <h2>Option 1: any assistant, including one on your own computer</h2>
-<p>The most portable way works with every assistant, including open-weight models run locally with free tools, which cannot browse the web:</p>
+<p>The most portable way works with every assistant, including open-weight models run locally with free tools, many of which cannot browse the web:</p>
 <ol class="steps">
 <li>Download the study's <code>ai-context.md</code>.</li>
 <li>Attach it to the conversation, or paste its contents in.</li>
 <li>Ask your question, and add one line: "Answer only from this file; quote finding ids; tell me when the study doesn't say."</li>
 </ol>
-<p>Because the file travels with your question, the answer does not depend on what the model remembers, on whether it can browse, or on any service staying online. The file is about 1,800 words for that study, small enough for any current model.</p>
+<p>Because the file travels with your question, the answer rests on the file, not on what the model remembers, and it does not depend on whether the model can browse or on any service staying online. An assistant can still misread the file, so check the answer as described below. The file is about 1,800 words for that study, small enough for any current model.</p>
 
 <h2>Option 2: the buttons on the study page</h2>
 <p><b>Ask your AI</b> in the study's <b>Use this study</b> bar has three buttons: <b>Copy prompt</b>, <b>ChatGPT</b> and <b>Claude</b>. All three use the same prompt, which points the assistant to the study page and its context file and sets out the ground rules:</p>
-<pre><code>I'm reading the study "Does anyone price in bitcoin?" by The Economic Node: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+<pre><code>I'm reading the study "Is anything priced in bitcoin, or is it all dollars?" by The Economic Node: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
 
 Before answering, please read its AI context file: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md
 It lists the published findings with their evidence labels, the limitations and where each number appears on the page.
@@ -51,7 +60,7 @@ Start with a short plain-language summary of what the study found and what it do
 <li>"Load the yearly data and show me how the 2017 numbers compare with 2025."</li>
 <li>"Which findings are confirmatory and which are interpretive?"</li>
 <li>"Why doesn't the dollar-rounding result show that prices are set in dollars?"</li>
-<li>"Explain finding F4 and the limitation that matters most for it."</li>
+<li>"Explain the finding about large outputs and the limitation that matters most for it."</li>
 <li>"What does the study leave open, and what data would answer it?"</li>
 </ul>
 <p>Questions that ask the assistant to go beyond the study, such as forecasts, advice or what people "really" intend, are where it is most likely to fill the gap with its own guesses. The file tells it to mark those as its own; check that it does.</p>
@@ -59,7 +68,7 @@ Start with a short plain-language summary of what the study found and what it do
 <h2>Check the answer</h2>
 <p>Two quick checks catch most problems:</p>
 <ul>
-<li><b>Every finding cited by id.</b> Follow the id to the page (for example <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">#finding-F1</a>) and compare the wording.</li>
+<li><b>Every finding cited by its number.</b> Follow the number to the page (for example <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">Finding 1 of the bitcoin rounding study</a>) and compare the wording.</li>
 <li><b>Every number published.</b> This short Python script, using the standard library only, lists any number in an answer that does not appear anywhere in the study's context file:</li>
 </ul>
 <pre><code>import re, sys, urllib.request
@@ -70,7 +79,7 @@ for num in sorted(set(re.findall(r"\d[\d,]*\.?\d*", answer))):
     if num.rstrip(".") not in published:
         print("not in the study's file:", num.rstrip("."))</code></pre>
 <p>Save an answer as <code>answer.txt</code> and run <code>python3 check.py https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md answer.txt</code>. Given this example answer:</p>
-<pre><code>In 2025, 3.9% of small simple outputs were round in dollars against 2.0% at 10,000 sats (F1). Roughly 4.5% of all outputs were dollar-round.</code></pre>
+<pre><code>In 2025, 3.9% of small simple outputs were round in dollars against 2.0% at 10,000 sats (finding 1). Roughly 4.5% of all outputs were dollar-round.</code></pre>
 <p>it prints <code>not in the study's file: 4.5</code>. The first sentence is the study's; the second is not.</p>
 <p>This is a deliberately crude check. It catches some numbers that do not appear in the study file, but it cannot verify that a number is attached to the correct finding, population, period or measure. It may also flag legitimate numbers written in a different format. Treat it as a warning system, not a verification tool. Always check the finding itself.</p>
 
@@ -79,3 +88,5 @@ for num in sorted(set(re.findall(r"\d[\d,]*\.?\d*", answer))):
 
 <h2>What this note does not cover</h2>
 <p>An assistant's answer is the assistant's, not ours: we have not reviewed it, and the study page is always the authority. If an assistant attributes something to us that the study does not say, the study is right. If you think the study itself is wrong, <a href="/challenge/">challenge it</a>.</p>
+
+<p class="next"><b>Read this next:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Dollars, euros or yen: which shows up most in Bitcoin?</a> It is the study we suggest reading first, and a good one to try this on.</p>

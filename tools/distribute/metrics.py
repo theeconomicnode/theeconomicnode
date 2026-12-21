@@ -14,6 +14,12 @@ Sources (all public counts; no personal data is stored, only totals):
   X         /2/tweets public_metrics (needs the X secrets and X_ENABLED; X charges about $0.005 per post read)
 Visits to the site from each post are on the public GoatCounter dashboard (campaign = post id), not here.
 
+Reach scorecard (founder "All three", Dec 18, 2026): the founder adopted a new posting standard on Dec 18 with
+1 post a day PROVISIONAL, "review against reach", judged by impressions, engagement rate, profile visits, link clicks
+and readers reaching the research, not likes. scorecard() compares posts sent before and after the standard
+(STANDARD_FROM), and, with GOATCOUNTER_API_TOKEN, site visitors arriving from each social platform in the last 7 days
+and the 7 before. Profile visits are not in any free public API, so the report says so instead of guessing.
+
 What the numbers may be used for is in PLAYBOOK.md section 13: presentation and timing, never topics or findings.
 """
 import argparse, asyncio, datetime as dt, json, os, statistics, sys, time
@@ -23,6 +29,8 @@ import platforms as P
 
 WINDOW_DAYS = 90
 FIELDS = ('likes', 'reposts', 'replies', 'quotes', 'impressions')
+STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)   # first slot under the Dec 18 posting standard
+SOCIAL = ('Bluesky', 'X', 'Nostr', 'YouTube', 'Mastodon and the fediverse')
 
 
 def log(msg):
@@ -140,7 +148,70 @@ def interactions(c):
     return sum(c.get(k, 0) for k in ('likes', 'reposts', 'replies', 'quotes'))
 
 
-def report(recs, today):
+def _med(vals):
+    return f'{statistics.median(vals):g}' if vals else ''
+
+
+def scorecard(recs, visits=None):
+    """Markdown lines: before vs after the Dec 18 posting standard, per platform, plus posting cadence and site visits
+    from social platforms. visits = {'this': {channel: n}, 'prev': {channel: n}} or None (token not set)."""
+    got = [r for r in recs if 'counts' in r]
+    L = ['## Reach scorecard: posts before and after the Dec 18 posting standard', '',
+         'Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impressions, engagement rate, '
+         'profile visits, link clicks, readers reaching the research), not likes. Medians per post. Engagement rate = '
+         'interactions / impressions (X only: the other platforms publish no impressions).', '',
+         '| Platform | Period | Posts | Median interactions | Median impressions (X) | Engagement rate (X) |',
+         '|---|---|---|---|---|---|']
+    for pl in sorted({r['platform'] for r in got}):
+        for name, rows in (('before', [r for r in got if r['platform'] == pl and r['scheduled'] < STANDARD_FROM]),
+                           ('after', [r for r in got if r['platform'] == pl and r['scheduled'] >= STANDARD_FROM])):
+            if not rows:
+                continue
+            imp = [r['counts'].get('impressions') for r in rows if r['counts'].get('impressions') is not None]
+            inter = [interactions(r['counts']) for r in rows]
+            rate = (f'{100 * sum(interactions(r["counts"]) for r in rows if r["counts"].get("impressions")) / sum(imp):.1f}%'
+                    if imp and sum(imp) else '')
+            flag = '' if len(rows) >= 8 else ' (too few)'
+            L.append(f'| {pl} | {name} | {len(rows)}{flag} | {_med(inter)} | {_med(imp)} | {rate} |')
+    days = {}
+    for r in recs:
+        if r['scheduled'] >= STANDARD_FROM:
+            days.setdefault(r['scheduled'].date(), set()).add(r['post'])
+    if days:
+        L += ['', f'Cadence since the standard: {sum(map(len, days.values()))} post(s) over {len(days)} day(s) with a post.']
+    L += ['', '### Visitors to the site from social platforms (GoatCounter)', '']
+    if visits is None:
+        L.append('Not connected: GOATCOUNTER_API_TOKEN is not set for this workflow. Link clicks per post are on the '
+                 'public GoatCounter dashboard (Campaigns).')
+    else:
+        L += ['| Platform | Last 7 days | 7 days before |', '|---|---|---|']
+        for ch in SOCIAL:
+            L.append(f'| {ch} | {visits["this"].get(ch, 0)} | {visits["prev"].get(ch, 0)} |')
+    L += ['', 'Profile visits: no free public API reports them, so they are not here.', '']
+    return L
+
+
+def social_visits(env=os.environ, today=None):
+    """Visitors by social channel for the last 7 days and the 7 before, or None without a token."""
+    token = env.get('GOATCOUNTER_API_TOKEN', '').strip()
+    if not token:
+        return None
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'monitor'))
+    import readers
+    code = json.load(open(os.path.join(readers.ROOT, 'site.json'))).get('goatcounter') or 'theeconomicnode'
+    today = today or dt.date.today()
+    out = {}
+    for key, start, end in (('this', today - dt.timedelta(days=7), today), ('prev', today - dt.timedelta(days=14), today - dt.timedelta(days=7))):
+        gc = readers.goatcounter(code, token, start.isoformat(), end.isoformat())
+        tally = {}
+        for name, scheme, n in gc['refs']:
+            ch = readers.channel(name, scheme)[0]
+            tally[ch] = tally.get(ch, 0) + n
+        out[key] = tally
+    return out
+
+
+def report(recs, today, visits=None):
     got = [r for r in recs if 'counts' in r]
     L = [f'# Distribution metrics, {today}', '',
          f'Public counts for posts sent in the last {WINDOW_DAYS} days, summed over each thread\'s parts. '
@@ -150,6 +221,7 @@ def report(recs, today):
          'are noise.', '']
     if not got:
         return '\n'.join(L + ['No sent posts with counts yet.']) + '\n'
+    L += scorecard(recs, visits)
     L += ['## By post', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions (X) | Labels |',
           '|---|---|---|---|---|---|---|---|---|']
     for r in sorted(got, key=lambda r: (r['scheduled'], r['platform'])):
@@ -197,7 +269,12 @@ def main(argv):
     with open(os.path.join(out, f'{today}.json'), 'w') as f:
         json.dump(snap, f, indent=2)
         f.write('\n')
-    text = report(recs, today)
+    try:
+        visits = social_visits()
+    except Exception as e:
+        log(f'goatcounter: FAILED {type(e).__name__}: {e}')
+        visits = None
+    text = report(recs, today, visits)
     with open(os.path.join(out, 'REPORT.md'), 'w') as f:
         f.write(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):

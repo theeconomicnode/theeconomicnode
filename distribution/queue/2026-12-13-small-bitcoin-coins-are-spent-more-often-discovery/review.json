@@ -1,67 +1,49 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "445485e6206415771078252ae295993b9a2cb6f725ff42c19a467a198f9c092d",
+ "post_sha256": "d7cbba94f1faa1463e9aac74f7e3a8e147b5c8a4829b6f07be233a7a10cf9d46",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0307,
+ "reviewed_with": 1,
+ "cost_usd": 0.0456,
  "usage": {
-  "prompt_tokens": 24424,
-  "completion_tokens": 7391,
-  "total_tokens": 31815,
+  "prompt_tokens": 33401,
+  "completion_tokens": 2437,
+  "total_tokens": 35838,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4069,
+   "reasoning_tokens": 2102,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker: the text gives the measured population, periods and approved estimate. The second part could usefully explain what counts as a spend and how narrowly the result passed, rather than repeating the starting-population caveat.",
+ "verdict": "The finding and its caveat reflect the source. The opening does not use the required everyday comparison or expectation and turn.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“Were spent more often” accurately describes the measured contrast, but the only caveat repeats which coins were counted. The study says the small-coin result passed its test narrowly and was not firmly established.",
-   "fix": "Keep the population in part 1 and use part 2 to say, “The small-coin result passed the test we set, but narrowly.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post opens directly with “Small amounts of bitcoin were moved” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "You may have read that bitcoin is moving less. But small coins moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16. We cannot see why: a move is not always a purchase, and sending it to yourself counts."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“One extra spend” counts coin movement, not necessarily an extra payment. The current caveat does not make that distinction.",
-   "fix": "Add “Moves between one owner's own wallets count as spending.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” uses the former headline and an imprecise version label. The supplied study citation and study.json identify the current version as 2.3.",
-   "fix": "Use “Small coins move more, while bitcoin as a whole moves less, version 2.3” in the card's source line and alt text."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 discovery card as described in the alt text",
-   "problem": "The large-type “1 in 5 or 6” can look like the share of coins spent, rather than a comparison with the earlier spending rate. The smaller text explains it correctly.",
-   "fix": "Label the large figure “About one extra spend a year for every five or six coins”."
+   "severity": "note",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The statement “were moved a little more often” does not mention that the study calls the result narrowly supported and not firmly established.",
+   "fix": "No change needed: the post already gives a limit."
   }
  ],
- "could_not_verify": [
-  "Whether the discovery card itself displays all the qualifications and source details described in its alt text."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

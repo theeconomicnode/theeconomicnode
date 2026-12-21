@@ -46,16 +46,20 @@ def avatar():
 
 
 def banner(w, h):
+    """X/Nostr 1500x500 and Bluesky 3000x1000. Everything sits centred in the middle 800x340 of the 1500x500 design:
+    X desktop crops about 125px off each side, and the profile photo covers the bottom-left corner, so nothing
+    sits near the left or right edge or in the bottom-left."""
     k = h / 500                                   # scale from the 1500x500 design
     body = f'''
 <div style="position:absolute;inset:0;background:{SOFT}"></div>
 <div style="position:absolute;left:0;top:0;bottom:0;width:{10 * k:.0f}px;background:{BTC_BRAND}"></div>
-<div style="position:absolute;right:{90 * k:.0f}px;top:{110 * k:.0f}px;width:{820 * k:.0f}px;text-align:right">
+<div style="position:absolute;left:{350 * k:.0f}px;width:{800 * k:.0f}px;top:0;bottom:{10 * k:.0f}px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;gap:{20 * k:.0f}px">
+  {blocks(3, round(30 * k), round(14 * k))}
   <div>{wordmark(round(34 * k))}</div>
-  <div style="margin-top:{26 * k:.0f}px;font:400 {50 * k:.0f}px/1.15 {SERIF};color:{INK};letter-spacing:-0.01em">{TAGLINE}</div>
-  <div style="margin-top:{26 * k:.0f}px;font:500 {22 * k:.0f}px/1 {SANS};color:{INK2}">{html.escape(SITE['domain'])}</div>
-</div>
-<div style="position:absolute;left:{90 * k:.0f}px;top:{90 * k:.0f}px">{blocks(3, round(40 * k), round(16 * k))}</div>'''
+  <div style="font:400 {52 * k:.0f}px/1.15 {SERIF};color:{INK};letter-spacing:-0.01em;text-wrap:balance">{TAGLINE}</div>
+  <div style="font:500 {22 * k:.0f}px/1 {SANS};color:{INK2}">{html.escape(SITE['domain'])}</div>
+</div>'''
     return shell(w, h, body), (w, h), f'The Economic Node banner: "{TAGLINE}", theeconomicnode.com.'
 
 

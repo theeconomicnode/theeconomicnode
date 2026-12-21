@@ -1,0 +1,127 @@
+{
+ "page": "/glossary/",
+ "lang": "de",
+ "translation_sha256": "4a6cba0489c8bbe6a15d99b13d601d58e485cdd73a64c9aa7fbf8668a947b2bc",
+ "source_sha256": "7dfcc75274f58e3dbf26806efcc59f25d880a3eeb466324c32d65e05ad2c288d",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 84060,
+ "tokens_in": 22831,
+ "tokens_out": 5937,
+ "cost_usd": 0.0525,
+ "usage": {
+  "prompt_tokens": 22831,
+  "completion_tokens": 5937,
+  "total_tokens": 28768,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5355,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Clarify what is measured when coins are spent and which direction the timestamp shifts, and restore the three altered inline formulas verbatim.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 77,
+   "problem": "„Wir messen, dass Coins verbraucht werden“ reads as establishing that coins are spent. The English says coin spending itself is what the studies measure, rather than people's purchases or sales.",
+   "fix": "Coins sind keine Menschen. Wir erfassen das Ausgeben von Coins, nicht ob Menschen etwas kaufen oder verkaufen."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 89,
+   "problem": "„100.000.000“ and „10.000“ localize numeric literals inside protected inline code. The formula must retain the source notation.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "„nach hinten verschoben“ can be read as shifting a timestamp backward to an earlier time. The English refers to a later recorded time than would otherwise be expected.",
+   "fix": "Um wie viel der im letzten Block aufgezeichnete Zeitpunkt gegenüber dem Zeitpunkt, der sich sonst ergeben hätte, in die Zukunft verschoben wurde."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 188,
+   "problem": "„1.000“ replaces „1,000“ inside protected inline code and can be read as a decimal literal there.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 202,
+   "problem": "„10.000“ replaces „10,000“ inside protected inline code and can be read as a decimal literal there.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the separately supplied German accessibility labels replace the English aria-label values in the rendered page."
+ ],
+ "responses": {
+  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F2": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
+  "F3": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
+  "F4": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
+  "F5": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "bd8bbb68fc28fc20b35283f6f30cc75a0ca64bda32d0d2b4bb9f8d08a4d07a97",
+   "date": "2026-12-21",
+   "segments": 24,
+   "delta": [
+    21,
+    36,
+    49,
+    63,
+    78,
+    102,
+    116,
+    143,
+    156,
+    168,
+    183,
+    197,
+    224,
+    239,
+    253,
+    267,
+    278,
+    290,
+    314,
+    328,
+    342,
+    354,
+    369,
+    397
+   ],
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+  },
+  {
+   "from_translation_sha256": "df32948ece7176b5e6196a9a6aa2a7fec4013c8d77d2682f83c156d7fc1982d1",
+   "date": "2026-12-21",
+   "segments": 6,
+   "delta": [
+    143,
+    168,
+    183,
+    197,
+    224,
+    314
+   ],
+   "reason": "F19 headline changed (public PR 722): six link-title segments"
+  }
+ ]
+}

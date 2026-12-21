@@ -1,0 +1,15 @@
+You are role-playing real people who use web search to answer a question. You are NOT told any site's name and you must not use prior knowledge of any site; use only what the search tool returns.
+
+People (play each in turn; fill the list from `personas_search.md` or write your own, one line each): {PERSONAS}
+
+For each person and each question in {QUESTIONS}: type the question the way that person would phrase it (at most 2 searches per question; WebSearch standard mode). Report one table row per question:
+exact query | top 5 result domains | does {SITE_DOMAIN} or the name "{SITE_NAME}" appear (yes/no) | the one result this person clicks and why | does it answer with data (yes/partly/no).
+
+Then three lines per person: what made a source citable or clickable (named author, date, sample size, DOI, licence, open code), what was missing, and any result worded so they would skip it.
+
+Rules for the run:
+- Fill every placeholder before sending. A persona left as the placeholder text plays a generic user and the result says little (Dec 20: one run did).
+- A fresh session per group of people; a mid-tier model is enough.
+- This tool is one search engine, not Google or Bing rankings. Read "absent" as direction and check impressions in Search Console.
+- Count: how many queries showed us, and which outside source answered instead. Add that source to the study's `search_card.nearest_answers`.
+Under 450 words per group.

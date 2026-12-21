@@ -1,0 +1,111 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# How much space do privacy-style Bitcoin transactions fill?
+
+Bitcoin's record of transactions is public. Anyone can follow coins (separate pieces of bitcoin) from one transaction to the next. Some software makes that harder. It builds one shared transaction that hands back coins of exactly equal amounts, so the amounts alone no longer tell which is which. But a transaction like that takes room, and room on Bitcoin is limited. We measured how much.
+
+## The finding in one sentence
+
+From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room for each equal coin created: from about half a simple transaction to about seven.
+
+## In 30 seconds
+
+Very different amounts of room. Take a simple Bitcoin transaction: one or two coins in, one or two out. Call the room it takes 1. For each equal coin, the leanest design took about half of that. The middle one took about a third more. The bulkiest took about 7.
+
+The same order every year. The three designs never swapped places in any year we tested.
+
+A jump in 2024 is not settled. One design became more common that year. We could not show that its share doubled, or rule that out.
+
+What it doesn't show: how much privacy any design gives. We sorted transactions by their shape, not by who built them or why, so some may be look-alikes that were never built for privacy.
+
+Below: why the bulkiest design looks lean by another count, how look-alikes could change the picture, and how we measured.
+
+## What this means for you
+
+If you have heard that privacy on Bitcoin costs extra, here is the part we could check: room. We did not measure what anyone paid, or how much privacy anyone got.
+
+Think of posting a parcel. The price depends on how big it is, not on what is inside. Bitcoin's fees work in a similar way. A fee pays for the room a transaction takes in Bitcoin's record, not for the amount of bitcoin it moves.
+
+Room in Bitcoin's record is limited and shared, and at the same price for room, a design that takes more room costs more in fees. Transactions join the record in blocks (batches added about every ten minutes), and each block has limited room. The usual name for that room is block space.
+
+One caution for the next headline you read. A jump in privacy-style transactions is not, by itself, a jump in privacy use. Other activity can take the same shapes.
+
+Here is what we found. From 2019 to 2026, the bulkiest privacy-style Bitcoin design took the room of about 7 simple transactions per equal coin, and the leanest about half.
+
+## The surprising part: the bulkiest design looks lean by another count
+
+The leanest design was not the newest. The five-in, five-out Whirlpool-like design took about half the room of a simple transaction for each equal coin. The very large Wasabi-2-like design, built later, took about seven.
+
+But a large transaction can do more than hand back equal coins. The Wasabi-2-like ones have many more coins going in and out than equal coins created. That fits many small coins being combined inside them, though the record alone cannot show it. That work takes room too, and our count charges all of it to the equal coins.
+
+Count per coin going in or out instead, and the same transactions look compact. Each coin took about 0.84 times the room it takes in a simple transaction. Which number counts as "the cost" depends on the question.
+
+The gaps were not a one-year accident either. The order of the three designs never changed in any year we tested.
+
+## The strongest counterargument: some may be look-alikes
+
+Some of these transactions may not be privacy transactions at all. Exchanges and services sometimes pay out batches of equal amounts. Transactions that store data, such as images, can take the same shapes. If many look-alikes sit in a group, its figure describes them, not privacy software.
+
+Our rules leave round amounts out of the JoinMarket-like group, and data-storing transactions out of the simple ones. When we changed the sorting rules, the order of the three designs stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the order could not be tested under them.
+
+Transactions labelled by the software that built them would settle it, and we did not use any. So the open question is how many of these transactions are what they look like.
+
+## How we measured, in short
+
+We sorted transactions by shape. Take the Whirlpool-like design: five coins in, five equal coins out. For each year, we added up the room its transactions took and divided by the equal coins they created. Equal coins are the ones at a transaction's most common amount.
+
+Then we divided by the room an average simple transaction took that year. A result of 1 means one equal coin took as much room as one simple transaction. Last, we averaged the years, and years with more transactions counted for more.
+
+We fixed how to sort and test them before looking at the data the test was run on.
+
+The full method is in Methods and full results.
+
+## What we can't tell
+
+Three limits matter most:
+
+Shapes, not people or tools. We picked transactions out by how they look. The record does not show who built them, which software they used, or why.
+
+Not privacy, and not anyone's bill. We measured the room each design took, not the privacy it gave. Fees paid to a coordinating service or to other participants are not in the record, so we did not count them.
+
+What happened in 2024. Leaving out transactions that store data, one design's share of transactions was about 1.68 times its 2022 share. Our test needed a clear doubling, and the result neither shows one nor rules one out. We cannot tell whether the change came from people moving between tools, new users, or other activity with the same shape.
+
+The 2024 test and the full list of limits are in Methods and full results.
+
+## What comes next
+
+The large design leaves the first question. Its transactions seem to do two jobs at once: hand back equal coins, and combine small ones. Each such shared transaction is called a round. Our count charges a round's whole room to its equal coins.
+
+Next questions (these feed our list of future studies):
+
+Who pays the room cost of a large privacy round: the people mixing, or the people combining small coins inside it?
+
+Do privacy rounds slow down or change shape when fees rise, and does that differ by design?
+
+## Questions
+
+## What is a coin here?
+
+A separate piece of bitcoin, of any size, not one whole bitcoin. A transaction uses up some coins and creates new ones. An equal coin is one of the coins a transaction creates at its most common amount.
+
+## What is a simple transaction?
+
+Our yardstick: a transaction with one or two coins in and one or two out, leaving out ones that store data such as images. We used the average room such transactions took in the same year. It is a group picked by shape, not a verified payment.
+
+## What do the three names mean?
+
+Each design is named after the software known for that shape: Whirlpool, JoinMarket and Wasabi 2. "Like" matters. Other software can make the same shapes, so a name is not proof of which program anyone used.
+
+## Does this say which privacy tool is best?
+
+No. It measures how much block space each shape uses, not how much privacy it gives.
+
+## Does this say who used these tools, or why?
+
+No. We count shapes on the chain, never people, wallets or services.
+
+## Will these numbers change?
+
+The results through mid-December 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+
+That was "How much space do privacy-style Bitcoin transactions fill?", a study published by The Economic Node on January 7, 2027. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
