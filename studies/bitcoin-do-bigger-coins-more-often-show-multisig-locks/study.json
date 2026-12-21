@@ -60,9 +60,9 @@
   "needs": "A forward test on later years, published as a separate update."
  },
  "limitations": [
-  "We cannot see the keys of a newer coin type, so some several-key locks are missed and the true share may be higher.",
+  "A newer coin type can hide a several-key lock, so the true share may be higher.",
   "We read the lock's setup, not the keys that signed, and we may miss one kind of lock.",
-  "Measured in bitcoin, coins above 0.1 to 1 bitcoin showed no big further rise. Measured in dollars, they kept rising.",
+  "Grouped by size in bitcoin, bigger coins showed no big further rise. Grouped by dollar value, the picture differs, so we report both.",
   "Coins are not people. A coin is not someone's savings, and a spend is not a purchase, so services and wallets could explain the pattern.",
   "Taproot can make a multisig spend look like a one-key spend. In a what-if where every one-key Taproot spend hid a lock, the 2023–25 climb from tiny coins reverses as a point estimate (not a statistical reversal); for 2017–22 the what-if leaves it in place.",
   "The classifier reads each lock's written pattern, not how many keys actually signed; it also counts 1-of-n patterns and misses one Taproot script form.",
