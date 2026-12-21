@@ -341,8 +341,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
     ap.add_argument('--store', required=True)
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--only-manual', action='store_true', help='read only the pasted items in <store>/manual (no network, no logins)')
     a = ap.parse_args(argv)
-    items, counts, skipped = run(a.store, a.dry_run)
+    items, counts, skipped = run(a.store, a.dry_run, sources={'manual': lambda since: src_manual(a.store)} if a.only_manual else None)
     return 0
 
 
