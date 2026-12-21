@@ -11,7 +11,7 @@
  "finding_sentence": "From 2016 to 2024, when Bitcoin added fewer batches of transactions (blocks) a day, the fee per unit of space was higher, most for the cheapest space.",
  "does_not_show": "It cannot show that groups of miners never hold space back; one group doing so might not show up in these totals.",
  "why_it_matters": "From 2016 to 2024, space in Bitcoin's blocks behaved like a scarce good: in periods when less of it arrived, fee rates were clearly higher.",
- "for_you": "In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.",
+ "for_you": "In the years we studied, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern from 2016 to 2024, not a full answer to why a fee moves. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. The size of each block is capped by rule, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
  "discovery": {
   "number": "+36%",
   "sentence": "From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
@@ -73,12 +73,12 @@
  "limitations": [
   "Fee rates, not people: block percentile fee rates over all transactions, not what any user paid or why.",
   "Associational: block supply is set by mining, which also responds to the bitcoin price; the price return is controlled, other common influences are not ruled out.",
-  "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a 2027 test is out of sample.",
+  "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a planned 2027 check would be out of sample; it has not been run.",
   "No multiplicity adjustment: each hypothesis is judged on its own 95% interval.",
   "Fullness also tracks demand, and the fullness result reverses sign under a 3,990,000-WU definition; the fullness direction is not a finding.",
-  "Pool concentration comes from self-written coinbase tags, bounded for untagged blocks, and rises over time, so it is confounded with era and the 2023–24 fee floor.",
+  "Pool concentration comes from self-written coinbase tags, counted two ways for untagged blocks (assignment scenarios, not true bounds), and rises over time, so it is confounded with era and the 2023–24 fee floor.",
   "Nothing here measures intentions; it does not rule out capacity restriction by any individual pool.",
-  "2025–26: fees at the floor, no median response; reported separately."
+  "2025–26: fees near the floor, a near-zero and uncertain median response; reported separately, outside the primary test."
  ],
  "related": [],
  "references": [
@@ -174,7 +174,7 @@
    "file": "scatter.svg",
    "figure": "chart-scatter",
    "caption": "When Bitcoin made fewer transaction batches (blocks) a day, the typical fee per unit of space rose in 78 of 124 two-week periods.",
-   "alt": "Scatter of 241 two-week periods, 2016–2024: in 78 of the 124 periods with fewer blocks (batches of transactions) a day than before, the typical fee rose."
+   "alt": "Scatter of 241 two-week periods, 2016–2024: farther right, fewer blocks (batches of transactions) a day than before. Before allowing for price moves, the typical fee rose in 78 of the 124 slower periods."
   },
   {
    "file": "supply.svg",
@@ -223,7 +223,7 @@
   },
   {
    "id": "fee-floor-unused-space",
-   "text": "When the fee floor binds, how much block space goes unused, and who pays above the floor?",
+   "text": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
    "origin": {
     "type": "unexpected_finding",
     "note": "In 2025–26 the median fee no longer responded to supply."
@@ -370,7 +370,7 @@
    "note": "Not tested. Concentration comes from self-written labels under two assignment scenarios; neither handles mislabelled blocks or common control, so true concentration could be higher."
   }
  ],
- "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+ "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
  "changelog": [
   {
    "date": "2026-12-15",
@@ -480,6 +480,15 @@
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; it now says the figures are for 10% fewer blocks a day. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "editorial",
+   "text": "Wording after outside review (methods r1, editorial e1): the scatter counts are labeled as raw counts added after the frozen test, with ties shown; claims of stability, strong response, bidding and the demand-elasticity equivalence are narrowed; the 2027 check and the 2025–26 fee floor are described as planned or near-zero and uncertain; extraction and rebuild steps are described separately.",
+   "why": "Accuracy and editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording only. No number, finding, chart value or protocol changed."
   }
  ],
  "connections": [],
