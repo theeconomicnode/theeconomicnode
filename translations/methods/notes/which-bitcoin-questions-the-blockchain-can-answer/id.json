@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Periksa apakah pertanyaan Bitcoin bisa dijawab dari blockchain"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Pertanyaan Bitcoin mana yang dapat dijawab catatan publik?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Periksa apakah pertanyaan Bitcoin bisa dijawab dari blockchain"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Pertanyaan Bitcoin mana yang dapat dijawab catatan publik?"
   },
   {
    "kind": "text",
-   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "\"Data on-chain menunjukkan\" adalah salah satu frasa paling umum dalam tulisan tentang Bitcoin, dan salah satu yang paling jarang diperiksa. Sebagian pertanyaan memang bisa dijawab dari catatan publik Bitcoin. Sebagian lain hanya tampak bisa. Sebelum merancang sebuah studi, kami menggolongkan pertanyaannya ke dalam salah satu dari empat jenis batasan, yang kami sebut batas keteramatan. Catatan ini memaparkan keempatnya, dengan contoh dari studi kami yang telah terbit, sehingga Anda dapat menggolongkan klaim apa pun dengan cara yang sama."
+   "en": "Bitcoin's public record shows how much bitcoin moved and what fee was paid. It does not show who moved it, why, or from which country, because that was never written down. So when you read \"the data shows\", ask one thing first: is the claim about coins and transactions, or about people? This note gives four checks, with examples.",
+   "tr": "Catatan publik Bitcoin menunjukkan berapa banyak bitcoin yang berpindah dan berapa biaya yang dibayar. Catatan itu tidak menunjukkan siapa yang memindahkannya, mengapa, atau dari negara mana, karena hal itu tidak pernah dituliskan. Jadi ketika Anda membaca \"data menunjukkan\", tanyakan satu hal lebih dulu: apakah klaim itu tentang koin (potongan bitcoin yang terpisah) dan transaksi, atau tentang orang? Catatan ini memberikan empat pemeriksaan, beserta contoh."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> \"How often is bitcoin spent?\" can be answered from the record. \"How many people use Bitcoin?\" cannot, because the record lists transactions and amounts, not people.",
+   "tr": "<b>Contoh:</b> \"Seberapa sering bitcoin dibelanjakan (dipindahkan)?\" dapat dijawab dari catatan. \"Berapa banyak orang memakai Bitcoin?\" tidak dapat, karena catatan mencantumkan transaksi dan jumlah, bukan orang."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Catatan metode: penjelasan metodologis, bukan temuan empiris.</b> Catatan ini menjelaskan cara kami bekerja. Catatan ini tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Tentang halaman ini:</b> halaman ini menjelaskan cara kerja kami. Halaman ini bukan salah satu studi kami dan tidak melaporkan temuan baru."
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"Data on-chain menunjukkan\" adalah salah satu frasa paling umum dalam tulisan tentang Bitcoin, dan salah satu yang paling jarang diperiksa. Sebagian pertanyaan memang bisa dijawab dari catatan publik Bitcoin. Sebagian lain hanya tampak bisa. Sebelum merancang sebuah studi, kami menggolongkan pertanyaannya ke dalam salah satu dari empat jenis batasan, yang kami sebut batas keteramatan. Catatan ini memaparkan keempatnya, dengan contoh dari studi kami yang telah terbit, sehingga Anda dapat menggolongkan klaim apa pun dengan cara yang sama."
   },
   {
    "kind": "text",
@@ -139,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "Sebagian batasan ini mudah terlewat karena suatu ukuran chain tampak menjawabnya. Usia sebuah koin saat dibelanjakan itu tepat, tetapi itu bukan berapa lama seseorang menyimpan bitcoin: memindahkan koin antar dompet milik sendiri membuat usianya mulai lagi dari nol. Studi kami <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [Di Bitcoin, koin kecil lebih sering dibelanjakan] mengukur seberapa sering koin yang ada dibelanjakan, dan menyatakan dengan jelas bahwa studi itu tidak mengatakan apa pun tentang orang. Studi itu menambahkan batasan kedua dari jenis yang sama: koin yang hilang tetap ada dalam hitungan dan tampak persis seperti koin yang sangat tua yang tidak pernah dibelanjakan, dan chain tidak menyediakan cara untuk memilahnya."
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is known exactly in blocks, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "Sebagian batasan ini mudah terlewat karena sebuah ukuran di chain tampak seolah menjawabnya. Usia sebuah koin saat dibelanjakan diketahui secara persis dalam satuan blok, tetapi itu bukan lama seseorang memegang bitcoin: memindahkan koin antardompet milik sendiri membuat usianya mulai lagi dari nol. Studi kami <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Apakah bitcoin dibelanjakan lebih sering atau lebih jarang daripada dulu?], mengukur seberapa sering koin yang ada dibelanjakan, dan menyatakan dengan jelas bahwa studi itu tidak mengatakan apa pun tentang orang. Studi itu menambahkan batasan kedua yang sejenis: koin yang hilang tetap masuk dalam hitungan dan tampak persis seperti koin yang sangat tua yang tidak pernah dibelanjakan, dan chain tidak menyediakan cara untuk memilahnya."
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "Studi itu menjelajah dengan sampel 1%, lalu menyusun ulang seluruh chain untuk mengukur setiap koin yang ada sebesar 1.000 sats atau lebih pada awal setiap kuartal. Studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencatat satu celah yang tidak dapat ditutupnya: pengujian apakah jumlah bitcoin tergolong bulat, dengan skala pengujian yang mengikuti besarnya jumlah tersebut memerlukan data yang tidak ada dalam ekstrak studi itu, sehingga bagian pertanyaan tersebut tetap belum diuji sampai dilakukan pemindaian di kemudian hari."
+   "en": "The small-coins study above explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "Studi koin kecil di atas menjajaki dengan sampel 1%, lalu membangun ulang seluruh chain untuk mengukur setiap koin yang ada sebesar 1.000 sats (satu sat adalah seperseratus juta bitcoin) atau lebih pada awal setiap kuartal. Studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar AS?], mencatat satu celah yang tidak bisa ditutupnya: pengujian jumlah bitcoin yang bulat, yang skalanya mengikuti besar jumlah, memerlukan data yang tidak dimuat ekstrak studi itu, sehingga bagian pertanyaan tersebut tetap belum diuji sampai ada pemindaian berikutnya."
   },
   {
    "kind": "text",
@@ -179,8 +189,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "Chain tidak memiliki harga. Setiap pertanyaan tentang dolar memerlukan seri harga dari luar. Studi itu menanyakan apakah jumlahnya bulat jika dinyatakan dalam dolar, sehingga setiap output dinilai dengan harga penutupan harian dari sumber luar, dan pemeriksaan untuk hari-hari dengan pergerakan harga kecil memakai harga tertinggi dan terendah setiap hari dari sebuah bursa. Keduanya diberi label sebagai data luar pada halaman, beserta batasannya."
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. The round-amounts study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "Chain tidak memuat harga. Setiap pertanyaan tentang dolar AS memerlukan deret harga dari luar. Studi jumlah bulat menanyakan apakah jumlah bulat dalam dolar AS, sehingga menilai setiap output pada harga penutupan harian dari sumber luar, dan pemeriksaan hari tenangnya memakai harga tertinggi dan terendah tiap hari dari sebuah bursa. Keduanya dilabeli sebagai data luar pada halaman, beserta batasannya."
   },
   {
    "kind": "text",
@@ -199,8 +209,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "Kadang jawabannya ada di data, tetapi alat ukurnya terlalu kasar. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang memberi harga dalam bitcoin?] mencocokkan setiap output dengan harga penutupan hari itu, sehingga pembayaran yang diketik sebagai jumlah dolar bulat dapat terlewat ketika harga bergerak banyak dalam sehari. Pada hari-hari paling tenang di 2025, 5,5% output kecil bulat dalam dolar (setelah dikurangi proporsi yang diperkirakan bulat secara kebetulan); pada hari-hari paling bergejolak, 1,2%. Sebagian selisih itu adalah deteksi yang terlewat dan sebagian adalah aktivitas yang berbeda, karena porsi output dengan jumlah bulat dalam bitcoin juga naik pada hari bergejolak. Dengan harga harian, keduanya tidak dapat dipisahkan sepenuhnya; harga per jam, atau per blok, mungkin dapat."
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar AS?] memasangkan setiap output dengan harga penutupan hari itu, sehingga pembayaran yang diketik sebagai jumlah dolar AS yang bulat dapat terlewat ketika harga banyak bergerak dalam sehari. Pada hari-hari paling tenang di 2025, 5,5% output kecil bulat dalam dolar (setelah dikurangi kebetulan); pada hari paling bergejolak, 1,2%. Sebagian selisih itu adalah deteksi yang terlewat dan sebagian adalah aktivitas yang berbeda, karena porsi yang bulat dalam bitcoin juga naik pada hari bergejolak. Dengan harga harian, keduanya tidak dapat dipisahkan sepenuhnya; harga per jam, atau per blok, bisa saja."
   },
   {
    "kind": "text",
@@ -264,6 +274,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> It measures how often bitcoin is spent, and says plainly that it cannot speak about people.",
+   "tr": "<b>Baca berikutnya:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Apakah bitcoin dibelanjakan lebih sering atau lebih jarang daripada dulu?] Studi itu mengukur seberapa sering bitcoin dibelanjakan, dan menyatakan dengan jelas bahwa studi itu tidak dapat berbicara tentang orang."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "Tentang catatan ini"
   },
@@ -286,6 +301,16 @@
    "kind": "text",
    "en": "December 13, 2026",
    "tr": "13 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Diperbarui"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 Desember 2026"
   },
   {
    "kind": "text",
@@ -324,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Periksa apakah pertanyaan Bitcoin bisa dijawab dari blockchain]. Catatan metode. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+   "en": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. [Pertanyaan Bitcoin mana yang dapat dijawab catatan publik?]. Catatan metode. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ]
 }

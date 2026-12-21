@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "결과를 보기 전에 검정에 타임스탬프를 찍는 이유"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "결과를 보기 전에 검정을 미리 고정하는 이유는 무엇일까요?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "결과를 보기 전에 검정에 타임스탬프를 찍는 이유"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "결과를 보기 전에 검정을 미리 고정하는 이유는 무엇일까요?"
   },
   {
    "kind": "text",
-   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "데이터에서 찾은 패턴은 거의 언제나 사후에 설명할 수 있습니다. 그래서 우리는 결과를 확인하거나 기각할 검정을 실행하기 전에 그 결과를 어떻게 판정할지 정확히 기록하고, 그 문서의 지문을 비트코인 블록체인에 올립니다."
+   "en": "Before we run a test, we write down how we will judge the result. Then we record a proof of that written plan in Bitcoin's public record, which nobody, including us, can change afterwards. Anyone can check that the plan existed by a certain date. If that date is before the results existed, we cannot have rewritten the rules after seeing the answer.",
+   "tr": "검정을 실행하기 전에, 결과를 어떻게 판정할지 적어 둡니다. 그런 다음 그 계획의 증명을 비트코인의 공개 기록에 남기며, 이후에는 우리를 포함해 누구도 이를 바꿀 수 없습니다. 누구든 그 계획이 특정 날짜까지는 존재했음을 확인할 수 있습니다. 그 날짜가 결과가 존재하기 전이라면, 우리는 답을 본 뒤에 규칙을 다시 쓸 수 없었을 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> think of sealing your prediction in an envelope, with the date stamped by someone neither side controls, before the match is played. The plans for our first studies were recorded this way in December 2026, before their final tests were run.",
+   "tr": "<b>예시:</b> 경기가 열리기 전에 예측을 봉투에 넣어 봉하고, 어느 쪽도 통제하지 않는 사람이 날짜 도장을 찍어 주는 것을 떠올려 보십시오. 우리 첫 연구들의 계획은 2026년 12월에, 최종 검정을 실행하기 전에 이런 방식으로 기록되었습니다."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>방법론 노트: 방법론에 대한 설명이며 실증적 발견이 아닙니다.</b> 우리가 일하는 방식을 설명합니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>이 페이지에 대해:</b> 우리가 일하는 방식을 설명합니다. 우리의 연구가 아니며, 새로운 발견을 보고하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "데이터에서 찾은 패턴은 거의 언제나 사후에 설명할 수 있습니다. 그래서 우리는 결과를 확인하거나 기각할 검정을 실행하기 전에 그 결과를 어떻게 판정할지 정확히 기록하고, 그 문서의 지문을 비트코인 블록체인에 올립니다."
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
-   "tr": "<b>증명.</b> 작은 증명 파일(<code>.ots</code>)이 우리 해시에서 그 트랜잭션까지의 경로를 기록합니다. 트랜잭션이 블록에 포함되면 증명이 완성됩니다."
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof file is updated with the path to that block, and the proof is complete.",
+   "tr": "<b>증명.</b> 작은 증명 파일(<code>.ots</code>)이 우리 해시에서 그 트랜잭션까지의 경로를 기록합니다. 트랜잭션이 블록에 포함되면 증명 파일에 그 블록까지의 경로가 더해지고, 증명이 완성됩니다."
   },
   {
    "kind": "text",
@@ -179,13 +189,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
-   "tr": "<b>이제 확인 가능:</b> 발표된 모든 연구에는 프로토콜, 증명 파일, 그리고 프로토콜을 정확히 따랐는지와 모든 이탈 사항을 적은 설명이 포함되어 있어 누구나 비트코인으로 확인할 수 있습니다. 첫 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>는 2026년 12월 10일에 확인 프로토콜, 수정안, 두 증명 파일과 함께 발표되었습니다. 모든 연구가 거치는 전체 과정은 <a href=\"/methods/\">우리의 방법론</a>을 참고하세요."
+   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "<b>이제 확인 가능:</b> 발표된 모든 연구에는 프로토콜, 증명 파일, 그리고 프로토콜을 정확히 따랐는지와 모든 이탈 사항을 적은 설명이 포함되어 있어 누구나 비트코인으로 확인할 수 있습니다. 첫 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?]는 2026년 12월 10일에 확인 프로토콜, 수정안, 두 증명 파일과 함께 발표되었습니다. 모든 연구가 거치는 전체 과정은 <a href=\"/methods/\">우리의 방법론</a>을 참고하세요."
   },
   {
    "kind": "text",
-   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>2026년 12월 13일 업데이트:</b> 우리의 두 번째 연구 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [비트코인에서 작은 코인은 더 자주 쓰인다]는 이 기준을 충족하지 못했습니다. 그 프로토콜은 실행 십 초 전에 내부 기록에 남긴, 날짜가 명시된 커밋으로 동결되었지만, 그때는 타임스탬프를 찍을 수 없어서 비트코인 타임스탬프는 실행 후에 찍혔습니다. 그 증명은 프로토콜이 늦어도 실행 후 비트코인 타임스탬프를 찍은 날짜에는 이미 존재했다는 것만 보여 줍니다. 12월 10일 이후 동결된 다른 몇몇 프로토콜도 실행 후에야 타임스탬프가 찍혔습니다. 12월 13일에 우리는 지금까지 동결한 모든 프로토콜을 실제 날짜, 그리고 타임스탬프가 실행 전에 찍혔는지 후에 찍혔는지와 함께 공개 프로토콜 원장에 추가했습니다. 어떤 날짜도 바꾸지 않았습니다. 그날부터 새 프로토콜에는 자동으로 타임스탬프가 찍히며, 프로토콜의 타임스탬프가 비트코인 블록에서 확인되기 전에는 실행을 시작할 수 없습니다. 각 연구는 어떤 종류의 증거를 가지고 있는지 밝힙니다."
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>2026년 12월 13일 업데이트:</b> 우리의 두 번째 연구 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 많이 지출될까, 더 적게 지출될까?]는 이 기준을 충족하지 못했습니다. 그 프로토콜은 실행 십 초 전에 내부 기록에 남긴, 날짜가 명시된 커밋으로 동결되었지만, 그때는 타임스탬프를 찍을 수 없어서 비트코인 타임스탬프는 실행 후에 찍혔습니다. 그 증명은 프로토콜이 늦어도 실행 후 비트코인 타임스탬프를 찍은 날짜에는 이미 존재했다는 것만 보여 줍니다. 12월 10일 이후 동결된 다른 몇몇 프로토콜도 실행 후에야 타임스탬프가 찍혔습니다. 12월 13일에 우리는 지금까지 동결한 모든 프로토콜을 실제 날짜, 그리고 타임스탬프가 실행 전에 찍혔는지 후에 찍혔는지와 함께 공개 프로토콜 원장에 추가했습니다. 어떤 날짜도 바꾸지 않았습니다. 그날부터 새 프로토콜에는 자동으로 타임스탬프가 찍히며, 프로토콜의 타임스탬프가 비트코인 블록에서 확인되기 전에는 실행을 시작할 수 없습니다. 각 연구는 어떤 종류의 증거를 가지고 있는지 밝힙니다."
   },
   {
    "kind": "text",
@@ -214,6 +224,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> It was the first study published together with its plan and the proof of when that plan existed.",
+   "tr": "<b>다음에 읽을 글:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?] 계획과 그 계획이 언제 존재했는지에 대한 증명을 함께 발표한 첫 번째 연구입니다."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "이 노트에 대하여"
   },
@@ -236,6 +251,16 @@
    "kind": "text",
    "en": "December 9, 2026",
    "tr": "2026년 12월 9일"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "갱신"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026년 12월 20일"
   },
   {
    "kind": "text",
@@ -274,8 +299,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
-   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [결과를 보기 전에 검정에 타임스탬프를 찍는 이유]. 방법론 노트. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+   "en": "The Economic Node (2026). Why do we fix our tests before we see the results?. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why do we fix our tests before we see the results? [결과를 보기 전에 검정을 미리 고정하는 이유는 무엇일까요?]. 방법론 노트. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ]
 }
