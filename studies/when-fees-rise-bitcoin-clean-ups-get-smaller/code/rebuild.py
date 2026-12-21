@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study "When fees rose, Bitcoin clean-ups got smaller".
+"""Rebuild every published table and chart of the study "When Bitcoin fees rose, fewer coins were combined at a time".
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
@@ -127,8 +127,8 @@ def range_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
 
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: shown for comparison, not the point of the chart
-BARS_T = ('Bitcoin merges gathered about 10% fewer coins on days when fees were double',
-          'Change on days with twice the usual fee, compared with similar days, 2020 to 2026')
+BARS_T = ('Groups of coins combined into one were smaller on days with high Bitcoin fees',
+          'Size and number of tidy-up transactions on days with twice the usual fee, since 2020')
 BARS_READ = ('How to read: a merge is a transaction with three or more coins in and one coin out. '
              'Orange: coins gathered per merge. Gray: number of merges, which changed little.')
 BARS_NOTE = 'Bitcoin, 2020 to December 13, 2026. This counts transactions, not people. Source: theeconomicnode.com'
@@ -208,7 +208,7 @@ def page_svg(name, W, cls):
 
 
 MARGINS_T = ('Clean-ups got smaller, not clearly fewer', 'Change when fees double, other things held fixed, by era')
-SHARES_T = ('About a fifth of the room used on Bitcoin went to merge-shaped transactions', 'Share of room used and fees paid, from a narrow count to a wide one, 2015 to 2026')
+SHARES_T = ('Combining pieces of bitcoin took about a fifth of the space used on Bitcoin', 'How much space tidy-up transactions took, on a strict count to a loose one, by period')
 SMALL_T = ('Small coins: the test fell short', 'Change in the share of merged coins under 10,000 sats when fees double')
 
 
