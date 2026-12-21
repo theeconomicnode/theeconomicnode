@@ -285,7 +285,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <li><b>Prices:</b> the daily US dollar close from <a href="https://bitview.space">Bitview</a>, one per UTC day from August 16, 2010. Calm days are classified from <a href="https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-">Kraken</a>'s public XBT/USD trade history. The SHA-256 of both files as used is in study.json.</li>
 <li><b>What is left out:</b> outputs under 1,000 sats, data (OP_RETURN) outputs, coinbase outputs, and days before the first closing price.</li>
 <li><b>What is published:</b> <a href="/research/does-anyone-price-in-bitcoin/materials/#data">the daily table</a> every frozen test reads, and the calm-day check's frozen output. The published script reruns the frozen tests on the daily table.</li>
-<li><b>What is not published:</b> the scan script (its SHA-256 is in study.json) and the two price files, which are not ours to relicense; the data notes say how to rebuild them. So the tests can be rebuilt from the package; the extraction from the blockchain and the calm-day check need the price files.</li>
+<li><b>What is not published:</b> the two price files, which are not ours to relicense; the data notes say how to rebuild them. The scan script is published unchanged (<a href="/research/does-anyone-price-in-bitcoin/materials/#extraction">econ_scan.py</a>; its SHA-256 is in study.json). So the tests can be rebuilt from the package; the extraction from the blockchain and the calm-day check need the price files.</li>
 </ul>
 <h3>Can the two measures be compared?</h3>
 <p>Only with care. The two tests are built differently, and the biases run in both directions.</p>
