@@ -1,67 +1,67 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-limits",
- "post_sha256": "afbc0ec8e6166b50aa530ebf2a8bd01b4ae54cd0eb2632f10538e60f06fd3a8a",
+ "post_sha256": "167bdeae16f9f8a2b719a916c97e44c7df912ec0f86737ce98ebe63f02bfce35",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "51b874f15897e47f70d7c23520e7c6d6f4e7fd4092dcca1a3e458727efa7b6e3",
+ "source_sha256": "36b758372ecb8fe28d808cf1533fa5712aeaaa25606556ef598cb26b57e1cdc0",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0132,
+ "reviewed_with": 3,
+ "cost_usd": 0.01,
  "usage": {
-  "prompt_tokens": 27287,
-  "completion_tokens": 5083,
-  "total_tokens": 32370,
+  "prompt_tokens": 30244,
+  "completion_tokens": 5978,
+  "total_tokens": 36222,
   "prompt_tokens_details": {
    "cached_tokens": 8285,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4238,
+   "reasoning_tokens": 4758,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The opening lacks the finding and misdescribes transaction outputs; later wording also needs a plain explanation.",
+ "verdict": "The opening misdefines the measured amounts, and the post does not identify the finding its limits qualify. Revise before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
+   "rule": 1,
    "where": "YouTube part 1, opening",
-   "problem": "“These are outputs” points to an unseen subject. The post never states the Bitcoin rounding finding that its limitations qualify.",
-   "fix": "Open with: “From 2020 to November 2026, about 2.7 in every 100 Bitcoin amounts under $10,000 were round in dollars beyond chance.” Then introduce the limits."
+   "problem": "“Outputs (individual payment amounts on the chain)” calls the amounts payments, although the study includes change and transfers between a person’s own wallets.",
+   "fix": "Use “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 8,
    "where": "YouTube part 1, opening",
-   "problem": "“Outputs (individual payment amounts on the chain)” calls the amounts payment amounts, although they include change and transfers between one owner’s wallets and are not necessarily payments.",
-   "fix": "Say: “Bitcoin transactions create amounts, including change back to the sender. These amounts are not necessarily payments.”"
+   "problem": "“These are outputs” has no antecedent, and the post never states the finding to which its limitations apply.",
+   "fix": "Open with: “From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.”"
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 8,
-   "where": "YouTube part 1, fourth paragraph",
-   "problem": "“Daily close,” “stale rates” and “the bands” are unexplained technical terms; the ranges to which “the bands” refers have not been fully introduced.",
-   "fix": "Say: “Converting at the day’s closing price misses round amounts set at other times of day. Exchange rates carried over weekends and holidays can move amounts into or out of the ranges around round numbers, so the error need not be equal across currencies.”"
+   "where": "YouTube part 1",
+   "problem": "“Daily close” and “the bands” are used without a plain explanation of the price or the ranges being counted.",
+   "fix": "Use “Converting at the day’s closing price misses round amounts set at other times of day. The error need not be equal across currencies.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 8,
-   "where": "Video title",
-   "problem": "“What this study does not establish” points to a study outside the title rather than naming what the limitations concern.",
-   "fix": "Use: “What round Bitcoin amounts don’t show.”"
+   "where": "YouTube video title",
+   "problem": "“What this study does not establish” points outside the title, while “which shows up most in Bitcoin?” does not identify the round-amount comparison.",
+   "fix": "Use “What Bitcoin’s round amounts don’t show”."
   }
  ],
  "could_not_verify": [
-  "The actual narration, its claimed use of published sentences and AI voice, the subtitles, duration, or end card."
+  "The spoken text, voice model, video duration and subtitles were not provided."
  ],
  "responses": {}
 }
