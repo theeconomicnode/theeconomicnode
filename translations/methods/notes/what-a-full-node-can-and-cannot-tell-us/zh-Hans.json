@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
-   "tr": "比特币自身的记录能告诉我们什么、不能告诉我们什么"
+   "en": "Where does our data come from, and what can&#x27;t it show?",
+   "tr": "我们的数据来自哪里，又有哪些是它无法显示的？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "What Bitcoin's own records can and can't tell us",
-   "tr": "比特币自身的记录能告诉我们什么、不能告诉我们什么"
+   "en": "Where does our data come from, and what can't it show?",
+   "tr": "我们的数据来自哪里，又有哪些是它无法显示的？"
   },
   {
    "kind": "text",
-   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
-   "tr": "我们的每一项研究都从我们自己的比特币全节点读取的数据出发：一份完整的区块链副本，并按照比特币的规则校验过。由此得到的是一份关于一个经济体的异常完整的记录。它同时也是一份异常狭窄的记录。本说明列出节点精确记录了什么、哪些只能从中推断，以及哪些它永远看不到。"
+   "en": "All our studies start from one source: Bitcoin's public record of every confirmed transaction, read from our own complete copy of it. That record shows exactly how much bitcoin moved and what fee was paid, and roughly when. It does not show who moved it or why. So our studies describe coins and transactions, never people.",
+   "tr": "我们所有的研究都从同一个来源出发：比特币对每一笔已确认交易的公开记录，由我们自己持有的完整副本读取。这份记录准确显示了转移了多少比特币、支付了多少手续费，以及大致的时间。它不显示是谁转移的，也不显示为什么。因此，我们的研究描述的是币（一枚单独的比特币）和交易，从不描述人。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.",
+   "tr": "<b>例如：</b>这份记录显示，某一天有一定数额的比特币发生了转移，并显示为此支付了多少手续费。它不显示那是一次购买、一份赠与，还是某人把自己的比特币从一个钱包转到另一个钱包。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明我们如何工作。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "我们的每一项研究都从我们自己的比特币全节点读取的数据出发：一份完整的区块链副本，并按照比特币的规则校验过。由此得到的是一份关于一个经济体的异常完整的记录。它同时也是一份异常狭窄的记录。本说明列出节点精确记录了什么、哪些只能从中推断，以及哪些它永远看不到。"
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>持有。</b>一枚币被花费时的币龄是精确的。某人持有比特币多长时间则是另一回事：持有者可以在自己的钱包之间转移一枚币，即使没有任何人卖出，这枚币的币龄也会归零。"
+   "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>持有。</b>一枚币被花费时的币龄，按区块计是精确已知的。某人持有比特币多长时间则是另一回事：一枚币可以在自己的钱包之间转移，币龄随之归零，而没有任何人卖出。"
   },
   {
    "kind": "text",
@@ -124,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "有些问题完全无法从节点得到回答。链上没有价格：为了判断一个金额按美元计是否为整额，我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 用外部来源的每日收盘价为每个输出估值。这个价格是一个<b>外部数据集</b>，研究对此作了说明，包括它带来的局限：在价格波动很大的日子里，每日收盘价会漏掉一些以美元计的整额。"
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "有些问题完全无法从节点得到回答。链上没有价格：为了判断一个金额按美元计是否为整额，我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]用外部来源的每日收盘价为每个输出估值。这个价格是一个<b>外部数据集</b>，研究对此作了说明，包括它带来的局限：在价格波动很大的日子里，每日收盘价会漏掉一些按美元计的整额。"
   },
   {
    "kind": "text",
@@ -155,7 +165,7 @@
   {
    "kind": "text",
    "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
-   "tr": "这些是数据的局限，而不是努力不够，所以我们把它们说明出来，而不是绕过它们去估计。每项研究的“本研究未说明的内容”一节，都会列出与其结果相关的局限。"
+   "tr": "这些是数据的局限，而不是努力不够，所以我们把它们说明出来，而不是绕过它们去估计。每项研究的“本研究未显示的”一节，都会列出与其结果相关的局限。"
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含任何未经汇总的金额。例如，<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 的每日表格中，UTC 日期、交易形态和美元金额档的每一种组合各占一行，其 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含任何单笔金额。例如，<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]的每日表格中，每个 UTC 日期、交易形态和美元金额档各占一行，其 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
   },
   {
    "kind": "text",
@@ -176,6 +186,11 @@
    "kind": "text",
    "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
    "tr": "它描述的是全节点能提供的证据种类。本说明不详细介绍我们的数据提取过程，也完全不介绍相关软件运行所在的机器。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小]它根据这份记录重建了每一笔未花费的比特币金额，并说明这份记录没能告诉它什么。"
   },
   {
    "kind": "text",
@@ -201,6 +216,16 @@
    "kind": "text",
    "en": "December 14, 2026",
    "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -239,8 +264,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [比特币自身的记录能告诉我们什么、不能告诉我们什么]. 方法说明. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "en": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). 我们的数据来自哪里，又有哪些是它无法显示的？. 方法说明. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }
