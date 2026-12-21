@@ -1,59 +1,49 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
- "post_sha256": "2c630e36d1735baa5ec5031a7a59c45f0d9f672a74f3eba96b21cc7032a4bdff",
+ "post_sha256": "4985bfcd6294e0514681865e3adecd7a3d042f905355abdf9bb9b159a9c7d0f2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "b2ae9bd63b2df205cc4cef012072c87cc35aec58af2e6f4272d76069fc5c5698",
+ "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0421,
+ "reviewed_with": 2,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 25042,
-  "completion_tokens": 3410,
-  "total_tokens": 28452,
+  "prompt_tokens": 25850,
+  "completion_tokens": 5342,
+  "total_tokens": 31192,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2848,
+   "reasoning_tokens": 4705,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for correction. The post describes frequent movement after an hour, but the study measured an increase relative to nearby ages.",
+ "verdict": "Revise before publication: the finding uses a study-specific label without saying what was measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“bitcoin that had just arrived was often moved again about an hour later” implies an absolute frequency the study does not establish. It also makes “less of that pattern” read as less frequent movement, rather than a smaller increase relative to nearby ages.",
-   "fix": "Parcels can move again after arriving. So can bitcoin. In 2015–18, coins moved more often about an hour after arriving than just before or after. The biggest coins showed less of this pattern than mid-size coins. We saw this but did not test it. The record shows coins, not people."
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“a smaller one-hour bump” does not tell a newcomer that the comparison concerns spending at about an hour old versus nearby ages.",
+   "fix": "Replace the finding sentence with: “On Bitcoin in 2015–18, coins of 1 bitcoin or more had less extra spending at about an hour old than mid-size coins, compared with nearby ages.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“less of the moved-again-after-an-hour pattern” omits the comparison with nearby ages. It can be read as saying fewer large amounts moved after an hour, rather than that their increase relative to nearby ages was smaller.",
-   "fix": "Revise the card and its alt text to say: “In 2015–18, coins on Bitcoin moved more often about an hour after arriving than just before or after. That increase was smaller for coins of 1 bitcoin or more than for mid-size coins.” Retain the source."
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening, “In 2015–18, bitcoin that had just arrived…”, gives an observation without an everyday comparison or an expectation and its turn.",
-   "fix": "Use the corrected wording above, beginning “Parcels can move again after arriving. So can bitcoin.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and nostr part 1 image alt",
+   "problem": "The card’s “smaller one-hour bump” does not say what was measured.",
+   "fix": "On the card and in its alt text, say: “On Bitcoin in 2015–18, the biggest coins showed less extra spending at about an hour old than mid-size coins, compared with nearby ages.”"
   }
  ],
- "could_not_verify": [
-  "How often coins moved again about an hour after arriving in absolute terms."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
