@@ -2,25 +2,25 @@
  "id": "22",
  "slug": "bitcoin-fees-weigh-most-on-small-transactions",
  "kind": "study",
- "title": "Bitcoin fees weigh most on small transactions",
+ "title": "How big a bite do Bitcoin fees take from small amounts?",
  "version": "1.0",
  "date": "2027-01-04",
- "reader_question": "Do Bitcoin fees price out small transactions?",
- "question": "How far are Bitcoin fees from value-based pricing (2017 to December 6, 2026), and a year after the 2020-07 and 2023-24 fee episodes, were payment-shaped transactions under $20 (2024 dollars) below their pre-episode trend and behind $1,000+ transactions?",
- "short_answer": "Fees are far from value-based (elasticity 0.08 to 0.32 by year; small transactions bear more every year 2012-2025). After two surges: dollar shortfall (2020-07 -29% vs trend, 2023-24 -41%); fixed-sat bands: no shortfall.",
- "finding_sentence": "Bitcoin fees take a far larger share of small transactions, and a year after two fee surges, small-dollar activity was below trend in dollars, though not in fixed bitcoin amounts.",
- "does_not_show": "It measures transactions, not people or payments, so it cannot say whether anyone was priced out. It cannot separate fees from bitcoin's rising price, cannot see activity that moved off the main chain, and tested only two surges.",
- "why_it_matters": "Bitcoin prices block space by size, not value, so its fee weighs most on small transactions. Whether that pushes small activity away is the economic question. Counted in dollars, small activity lagged a year after two surges; counted in fixed bitcoin amounts, it did not.",
- "for_you": "If you move small amounts on the base chain, the fee is likely to be a larger share of what you send, especially when fees surge. This study does not say whether sending less often or using a payment layer works out cheaper for you.",
+ "reader_question": "How much of a small Bitcoin transaction goes to fees, compared with a large one?",
+ "question": "How far were Bitcoin fees from value-based pricing (2017 to December 6, 2026), and about a year after the 2020-07 and 2023-24 fee episodes, were payment-shaped transactions under $20 (2024 dollars) below their pre-episode trend and behind $1,000+ transactions?",
+ "short_answer": "From 2012 to 2025, Bitcoin fees took a far bigger bite out of small transactions than out of large ones. This counts transactions, so it cannot say whether fees drove anyone away.",
+ "finding_sentence": "From 2012 to 2025, small Bitcoin transactions gave up a far bigger share of their value to fees than large ones did.",
+ "does_not_show": "Bitcoin's record shows transactions, not people, so this study cannot say whether fees drove anyone away.",
+ "why_it_matters": "A price for room puts a bigger percentage cost on small amounts, even with no rule that says so.",
+ "for_you": "If you move bitcoin on its main network, two things set the fee. One is the room your transaction takes. The other is the price offered for that room. This study cannot tell you what you will pay. It describes past transactions, and it is not a forecast. Back to the stamp. Two letters of the same weight, sent at the same rate, cost the same to post. For the one holding $20, the stamp is a real part of the total. For the one holding $20,000, it hardly shows. Two Bitcoin transactions that take the same room, at the same price for it, work the same way. A price for room puts a bigger percentage cost on small amounts, even with no rule that says so. That is how a market for scarce room can work. It is not a judgment that the fee is unfair. The stamp only explains the rule. It is not evidence about other ways of paying.",
  "discovery": {
-  "number": "1.5–4.3×",
-  "sentence": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee."
+  "number": "Three in four",
+  "sentence": "In 2021, one percent or more went to fees in about three in four under $100."
  },
  "surprise": {
-  "text": "The two ways of counting point in opposite directions. In dollars, the count of small transactions relative to large ones fell 16% after the 2020–21 surge. In fixed bitcoin amounts, small transactions grew +144% relative to large ones over the same weeks. The two counts pick out different groups of transactions. Bitcoin's average price was about 2.7 times higher a year after the 2020–21 surge than before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370).",
-  "chart": "pricecheck.svg"
+  "text": "Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.",
+  "chart": "yardstick.svg"
  },
- "counterargument": "bitcoin's price rose sharply after both surges, moving unchanged transactions out of the under-$20 band. The dollar trend before each surge may also have been slowing anyway, and some small-value activity may have moved to Lightning or to transfers inside exchanges, which need not leave a record on the main chain. Changes in how wallets and exchanges build transactions can also move transactions into or out of the counted shapes; the full list is in Methods and full results. These are possible explanations, not observations.",
+ "counterargument": "The gap in the dollar count may have little to do with fees. Bitcoin's price rose sharply after both surges, which can move unchanged transactions out of the under-$20 group.",
  "finding_type": "confirmed",
  "outcome": "Part 1 (P008b): SUPPORTED, all four hypotheses. Part 2 (P022): 2020-07 SHORTFALL; 2023-24 MATERIAL SHORTFALL (fixed-sat control: no shortfall detected)",
  "unit": "Part 1: transactions (daily aggregates by value class); Part 2: weeks of payment-shaped transactions",
@@ -187,6 +187,22 @@
    "brief_sha256": null,
    "cost_usd": 0.2483,
    "file": "reviews/outside-methods-openai-2026-12-15-r3.md"
+  },
+  {
+   "reviewer": "Combined study: outside methods review of the shorter article (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/combined-methods-openai-2026-12-21.md"
+  },
+  {
+   "reviewer": "Combined study: outside editorial review of the shorter article (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/combined-editorial-openai-2026-12-21.md"
   }
  ],
  "limitations": [
@@ -199,10 +215,10 @@
   "The 2026 figures run to December 6; the fee floor and data-carrying traffic are context for 2026, not tested causes.",
   "Version 1: values truncated to whole dollars per transaction; inscriptions (2023–24) and dice gambling (2012–13) are in the small class in unmeasured proportion; the costliest-month comparisons are descriptive.",
   "Payment-shaped transactions are not payments; no claim about people or purchases.",
-  "Dollar valuation moves transactions between bands as the price moves; the fixed-sat control finds no shortfall for either tested surge.",
+  "Dollar valuation can move transactions between bands as the price moves; with sizes in fixed sats the small-to-large ratio rose after both tested surges. Those bands pick out different transactions, so that is neither a recovery nor proof that price explains the dollar gap.",
   "With a 78-week pre-trend the own-trend interval includes zero for both surges; for 2023-24 the log-price covariate also widens it to include zero.",
-  "Only two independent surges are tested; no claim about fee surges in general.",
-  "The design detects a 10% shortfall only 17-18% of the time; a 2023-24 shortfall reading carries about a 7% false-alarm rate.",
+  "Only two chosen surges are tested, the second as secondary evidence rather than an independent replication; no claim about fee surges in general.",
+  "In simulations the design detects a 10% shortfall only 17-18% of the time; about 7% of simulated 2023-24 histories with no gap still received a shortfall-or-stronger label. That is a property of the simulated design, not the chance that this result is a false alarm.",
   "Activity on Lightning, exchanges and other layers is not observed."
  ],
  "prior_work": [
@@ -215,7 +231,8 @@
    "period": "2011–2014",
    "finding": "Fees under 0.1% of transmitted value overall, averaged across transactions; fixed nominal fees irrespective of the amount; concern about micropayments.",
    "comparison": "Same direction; they average across all transactions and do not split by value. We measure the fee-to-value elasticity by year 2017–2026 and its size and rate parts, and (version 1) the burden by size class 2012–2025.",
-   "note": "Closest academic measurement of fees relative to value."
+   "note": "Closest academic measurement of fees relative to value.",
+   "relation": "extends"
   },
   {
    "citation": "Benedetti, Catapano, De Sclavis et al. (Banca d’Italia Applied Research Team, 2020), Fees, the Bitcoin way",
@@ -226,7 +243,8 @@
    "period": "January 2017 to October 2019",
    "finding": "Fees correlate with virtual size (ρ 0.64) and hardly with transferred value (ρ 0.07); over 90% of payments would have paid at most 2.4% of the amount.",
    "comparison": "Consistent: fees follow size more than value. They report correlations; we estimate the elasticity of the fee to value per year through 2026 with intervals, split it exactly into size and rate parts, and show the effect of counting data-carrying transactions. Their 2.4% card benchmark is not used here.",
-   "note": "Closest prior finding on fees versus size and value."
+   "note": "Closest prior finding on fees versus size and value.",
+   "relation": "extends"
   },
   {
    "citation": "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol",
@@ -237,7 +255,8 @@
    "period": "2017–2023 (working paper)",
    "finding": "Fee dispersion, unfilled blocks and priority violations; controls for transaction value but reports no fee share by value class.",
    "comparison": "Fee-market structure, not incidence; context for why fees are set per byte by a market. No figure of theirs is compared with ours.",
-   "note": "Context only; not cited on the page."
+   "note": "Context only; not cited on the page.",
+   "relation": "context"
   },
   {
    "citation": "Easley, O'Hara and Basu (2019), From mining to markets: the evolution of bitcoin transaction fees, Journal of Financial Economics 134(1), 91-109",
@@ -248,7 +267,8 @@
    "period": "December 2011 to April 2017 (regressions)",
    "finding": "Longer waiting times are associated with fewer zero-fee transactions and higher fees per byte; transaction size or value is not analysed and the period after fee spikes is not examined.",
    "comparison": "Short-run fee and waiting-time relationships before 2017; we measure small-dollar activity a year after each later fee surge, 2015 to 2026.",
-   "url": "https://www.hec.ca/finance/Fichier/Ohara2017.pdf"
+   "url": "https://www.hec.ca/finance/Fichier/Ohara2017.pdf",
+   "relation": "extends"
   },
   {
    "citation": "Divakaruni and Zimmerman (2022), The Lightning Network: turning bitcoin into money, Federal Reserve Bank of Cleveland Working Paper 22-19 (earlier circulated as \"Ride the Lightning\")",
@@ -259,7 +279,8 @@
    "period": "January 2017 to September 2019",
    "finding": "More Lightning channels are associated with fewer pending transactions, lower pending fees and a larger share of low-fee transactions; small transactions are not defined or counted.",
    "comparison": "Congestion and Lightning, not small-value counts or their path after surges; we count small-dollar transactions by the smallest output and compare two benchmarks after each surge.",
-   "url": "https://doi.org/10.26509/frbc-wp-202219"
+   "url": "https://doi.org/10.26509/frbc-wp-202219",
+   "relation": "context"
   },
   {
    "citation": "Benedetti, Catapano, De Sclavis, Favaroni, Galano, Gentili, Magnanimi and Mori (2020), Fees, the Bitcoin way, Banca d'Italia Applied Research Team report",
@@ -270,7 +291,8 @@
    "period": "2017 to October 2019",
    "finding": "Fees track transaction size, not value; over 90% of payments had fees of 2.4% of value or less, but congestion made fees too high for many retail uses; fees revert after congestion.",
    "comparison": "Fee burden by value during congestion; we ask whether small-dollar activity is back on its earlier path a year later.",
-   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/"
+   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/",
+   "relation": "context"
   },
   {
    "citation": "Wang and Chen (2025), How cryptocurrency prices affect transaction fees: Bitcoin as an example, ICIS 2025 Proceedings",
@@ -281,7 +303,8 @@
    "period": "October 2017 to March 2023",
    "finding": "Higher prices are associated with higher fee rates, partly through congestion; small transactions and episodes are not studied.",
    "comparison": "Relevant to our price confound only: price moves with fees; we separate dollar and fixed-amount yardsticks.",
-   "url": "https://aisel.aisnet.org/icis2025/"
+   "url": "https://aisel.aisnet.org/icis2025/",
+   "relation": "context"
   }
  ],
  "literature_search": {
@@ -343,57 +366,71 @@
  ],
  "charts": [
   {
+   "file": "share2021.svg",
+   "figure": "chart-share",
+   "caption": "In 2021, most Bitcoin transactions under $100 paid at least one cent of every dollar of their value in fees. Hardly any of the largest ones did.",
+   "alt": "Bar chart of Bitcoin transactions in 2021 that paid at least 1% of their value in fees. Under $100: 76 in 100. From $100 to under $10,000: 27 in 100. $10,000 or more: fewer than 1 in 100."
+  },
+  {
+   "file": "yardstick.svg",
+   "figure": "chart-yardstick",
+   "caption": "A year after two jumps in Bitcoin fees, were small transactions rarer next to large ones? Yes, if small means under a set dollar value. No, they were more common, if small means under a set amount of bitcoin.",
+   "alt": "Bar chart with two bars for each of two Bitcoin fee surges. The dollar bars point left: small transactions had become rarer next to large ones a year later. The bitcoin bars point right: small transactions had become more common next to large ones."
+  },
+  {
    "file": "burden.svg",
    "figure": "chart-burden",
-   "caption": "Every year from 2014 to 2025, a far larger share of small Bitcoin transactions (under $100) than of large ones ($10,000 or more) paid at least 1% of their value in fees.",
-   "alt": "Bitcoin fees and small transactions: line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees, by size: under $100 between 22% and 86%, $100 to under $10,000 under 28%, $10,000 or more under 0.6%."
+   "caption": "In every year from 2014 to 2025, small Bitcoin transactions paid at least a cent of every dollar of their value in fees far more often than large ones did.",
+   "alt": "Line chart for 2014 to 2025. Each year, far more small Bitcoin transactions than large ones paid 1% or more of their value in fees. In 2025 it was about 42 in 100 of those under $100, and almost none of those of $10,000 or more."
   },
   {
    "file": "elasticity.svg",
    "figure": "chart-elasticity",
-   "caption": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.",
-   "alt": "Bitcoin fees and small transactions: dot chart, 2017 to 2026, of how much the fee rises for 1% more value, all transactions and excluding data-carrying ones, with 95% intervals and a dashed bar at 0.5: all transactions between 0.08 and 0.32, every year below the bar.",
+   "caption": "In every year from 2017 to 2026, Bitcoin transactions with more value tended to pay higher fees, but the fee rose far less than the value did.",
+   "alt": "Dot chart, 2017 to 2026. If Bitcoin fees grew in step with the amount moved, the dots would sit at the top line. They all sit in the bottom third. Larger transactions tended to pay more, but far less than in proportion.",
    "page_only": true
   },
   {
    "file": "mechanism.svg",
    "figure": "chart-mechanism",
-   "caption": "Because a fee is exactly space times rate, the fitted slope splits exactly into a size part and a rate part.",
-   "alt": "Bitcoin fees and small transactions: stacked bar chart, 2017 to 2026, splitting each year's elasticity (all transactions) into a size part and a fee-rate part; the fee-rate part is larger in 8 of 10 years.",
+   "caption": "From 2017 to 2026, Bitcoin transactions with more value tended to pay higher fees. On average, most of that rise came from offering a higher price for space, not from taking more space.",
+   "alt": "Stacked bar chart by year, 2017 to 2026: how much of the rise in Bitcoin fees with value came from a higher price for space, and how much from taking more space. The price part was larger in 8 of 10 years.",
    "page_only": true
   },
   {
    "file": "composition.svg",
    "figure": "chart-composition",
-   "caption": "Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026.",
-   "alt": "Bitcoin fees and small transactions: line chart, 2017 to 2026, of transactions under $100 as a share of all transactions: counting everything, 29.8% in 2023 rising to 56.8% in 2026; excluding data-carrying transactions, between 23.5% and 26.7% from 2023 to 2026."
+   "caption": "Some Bitcoin transactions store pictures, text or other data. Leaving out those that match such patterns, transactions under $100 made up a smaller share of all in every year since 2017.",
+   "alt": "Line chart of how common small Bitcoin transactions, under $100, were from 2017 to 2026. They look more common when transactions that seem to carry pictures, text or other data are counted, and less common when those are left out.",
+   "page_only": true
   },
   {
    "file": "gaps.svg",
    "figure": "chart-gaps",
-   "caption": "A year after both tested surges, small-dollar transactions ran below their own trend and behind large transactions.",
-   "alt": "Bitcoin fees and small transactions: dot-and-interval chart: Mid-2020 surge (2020-07): shortfall: Own trend −28.7% (−43.9% to −9.6%), Vs $1,000+ −16.1% (−24.5% to −8.6%); Late-2023 surge (2023-24): material shortfall: Own trend −41.2% (−61.8% to −14.7%), Vs $1,000+ −15.8% (−20.6% to −10.6%).",
+   "caption": "A year after two Bitcoin fee surges, there were fewer transactions under $20 than their earlier trend pointed to, and they had lost ground to large transactions.",
+   "alt": "Dot chart. It compares the number of small Bitcoin transactions, under $20, with a guess based on the two years before fees jumped. A year after two jumps, the real number was lower, by 29% and 41%. Small ones were also rarer beside large ones.",
    "page_only": true
   },
   {
    "file": "annual.svg",
    "figure": "chart-annual",
-   "caption": "Yearly counts of small transactions peaked in 2016 to 2017.",
-   "alt": "Bitcoin fees and small transactions: column chart, millions per year January to November: 2015 18.2, 2016 33.5, 2017 30.7, 2018 18.7, 2019 23.8, 2020 22.4, 2021 12.6, 2022 18.1, 2023 23.0, 2024 16.7, 2025 18.6, 2026 19.1."
+   "caption": "Simple Bitcoin transactions whose smallest amount was under $20 were most numerous in 2016, and there have been fewer in every year since.",
+   "alt": "Column chart of simple Bitcoin transactions under $20, one column a year from 2015 to 2026. The tallest is 2016, at about 33 million. Every later column is shorter. The lowest is 2021, at about 13 million.",
+   "page_only": true
   },
   {
    "file": "pricecheck.svg",
    "figure": "chart-price",
-   "caption": "Counted in fixed bitcoin amounts, the shortfall disappears.",
-   "alt": "Bitcoin fees and small transactions: dot-and-interval chart: Mid-2020 surge (2020-07): Dollars, own trend −28.7% (−43.9% to −9.6%), Fixed sats, added trend −16.1% (−48.3% to +29.5%), Dollars, vs large −16.1% (−24.5% to −8.6%), Fixed sats, preset ratio +144.5% (+96.1% to +204.9%); Late-2023 surge (2023-24): Dollars, own trend −41.2% (−61.8% to −14.7%), Fixed sats, added trend +56.2% (+0.9% to +146.1%), Dollars, vs large −15.8% (−20.6% to −10.6%), Fixed sats, preset ratio +106.6% (+92.4% to +121.4%).",
+   "caption": "A year after two fee surges, small Bitcoin transactions had lost ground to large ones with size set in dollars, and gained ground with size set in fixed amounts of bitcoin.",
+   "alt": "Dot chart. The answer changes with the measure. A year after two fee surges, small Bitcoin transactions had become rarer next to large ones when measured in dollars. When measured in bitcoin, they had become more common next to large ones.",
    "page_only": true
   }
  ],
  "key_chart": {
-  "file": "burden.svg",
-  "figure": "chart-burden",
-  "caption": "Every year from 2014 to 2025, a far larger share of small Bitcoin transactions (under $100) than of large ones ($10,000 or more) paid at least 1% of their value in fees.",
-  "alt": "Bitcoin fees and small transactions: line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees, by size: under $100 between 22% and 86%, $100 to under $10,000 under 28%, $10,000 or more under 0.6%."
+  "file": "share2021.svg",
+  "figure": "chart-share",
+  "caption": "In 2021, most Bitcoin transactions under $100 paid at least one cent of every dollar of their value in fees. Hardly any of the largest ones did.",
+  "alt": "Bar chart of Bitcoin transactions in 2021 that paid at least 1% of their value in fees. Under $100: 76 in 100. From $100 to under $10,000: 27 in 100. $10,000 or more: fewer than 1 in 100."
  },
  "measures": [
   "size-class-transaction-usd",
@@ -527,7 +564,7 @@
    "id": "F13",
    "kind": "observation",
    "status": "supported",
-   "text": "Fixed-satoshi check (10,000 to under 100,000 sats against 10 million sats or more): count ratio +144% (+96.1% to +204.9%) after 2020–21 and +107% (+92.4% to +121.4%) after 2023–24; no shortfall detected.",
+   "text": "Fixed-satoshi check (10,000 to under 100,000 sats against 10 million sats or more): count ratio +144% (+96.1% to +204.9%) after 2020–21 and +107% (+92.4% to +121.4%) after 2023–24. The two bands sort different transactions, so this is a change in a ratio, not a recovery in absolute counts.",
    "basis": {
     "evidence": "confirmatory",
     "test": "P022 fixed-satoshi comparison"
@@ -569,7 +606,7 @@
    "finding": "F4",
    "alternative": "measurement: value as the largest output, or in dollars; sample: excluding data-carrying transactions",
    "result": "holds",
-   "note": "All six variants below 0.5 in every year; maximum upper bound 0.34."
+   "note": "All six variants below 0.5 in every year; maximum upper bound 0.33."
   },
   {
    "finding": "F5",
@@ -611,7 +648,7 @@
    "finding": "F11",
    "alternative": "26-week reference window",
    "result": "holds",
-   "note": "Material shortfall: ratio −27% (−35.4% to −17.2%); trend range upper end −10.3% from resampling alone."
+   "note": "Material shortfall: ratio −27% (−35.4% to −17.2%); trend interval upper end −10.3% from resampling alone."
   },
   {
    "finding": "F11",
@@ -660,6 +697,24 @@
    "alternative": "Fixed-amount count against its own trend (additional, not pre-set)",
    "result": "weakens",
    "note": "2023–24 +56% (+0.9% to +146.1%); 2020–21 −16% (−48.3% to +29.5%), too wide to tell."
+  },
+  {
+   "finding": "F1",
+   "alternative": "change outputs counted as part of the value",
+   "result": "not tested",
+   "note": "Counting change makes the recorded value larger than any amount paid, so it lowers the measured fee share; it can also lift a transaction into a larger group."
+  },
+  {
+   "finding": "F11",
+   "alternative": "composition of the sample: wallet, batching and script-type changes over time",
+   "result": "not tested",
+   "note": "Could move either way: more batching or a newer format takes transactions out of the counted shapes without any change in demand."
+  },
+  {
+   "finding": "F13",
+   "alternative": "fixed-amount bands matched to the dollar bands",
+   "result": "not tested",
+   "note": "Could move either way: the bands sort different transactions, so the opposite signs may partly reflect group membership."
   }
  ],
  "themes": {
@@ -807,20 +862,20 @@
    }
   }
  ],
- "what_it_adds": "Two tests fixed in advance, on nearly every eligible transaction: how far Bitcoin fees are from value-based pricing and why the fee rises with value, and whether small-value activity returned to its earlier path after two fee surges, beside a fixed-satoshi comparison.",
+ "what_it_adds": "Two tests fixed in advance, on nearly every eligible transaction: how far Bitcoin fees are from value-based pricing and why the fee rises with value, and whether small-value activity was below its earlier path about a year after two fee surges, beside a fixed-satoshi comparison.",
  "changelog": [
   {
    "date": "2027-01-04",
    "version": "1.0",
    "type": "revision",
    "text": "First published: two separately frozen and confirmed tests (P008b, P022) published together as one study.",
-   "why": "Founder decision (December 17, 2026): combine the two fee studies into one release.",
+   "why": "First publication.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
   }
  ],
- "search_title": "Do Bitcoin fees price out small payments?",
- "search_description": "Bitcoin fees are priced by space, not value, so they weigh most on small transactions. After two fee surges, small-dollar use stayed below trend.",
+ "search_title": "How much do Bitcoin fees take from a small transaction?",
+ "search_description": "In 2021, 76 of every 100 Bitcoin transactions under $100 paid at least 1% of their value in fees. After two fee surges, results depended on the count.",
  "protocols": [
   {
    "file": "protocol/protocol.md",
@@ -852,5 +907,34 @@
    "name": "Bitview daily bitcoin price in US dollars (close)",
    "url": "https://bitview.space"
   }
- ]
+ ],
+ "quote_line": {
+  "finding": "From 2012 to 2025, small Bitcoin transactions gave up a far bigger share of their value to fees than large ones did.",
+  "limit": "Bitcoin's record shows transactions, not people, so this study cannot say whether fees drove anyone away."
+ },
+ "at_a_glance": {
+  "question": "How far were Bitcoin fees from pricing by value, and about a year after two fee surges, was small-value activity below its earlier path?",
+  "data": "Bitcoin's blockchain read from a full node: yearly fee shares 2012–2025; fee-and-value test, January 1, 2017 to December 6, 2026 (blocks 445,500 to 980,015); surge test, January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170)",
+  "sample": "One unit is one non-coinbase transaction: 1,190,254,199 in the fee-and-value test, outside a 1-in-100 exploration sample. The surge test counts simple transactions by week: 104 trend weeks, 13 reference weeks and 8 outcome weeks for each surge",
+  "measure": "Fee and value: slope b in ln(fee) = a + b × ln(value), within each year. Surges: mean log gap of weekly counts under $20 (2024 dollars) from their 104-week trend, and the change in log(count under $20 ÷ count of $1,000 or more)",
+  "result": "Slope 0.08 to 0.32 by year; every 95% bootstrap interval ends below 0.5. After 2020–21: −28.7% against trend (−43.9% to −9.6%) and −16.1% against large (−24.5% to −8.6%). After 2023–24: −41.2% (−61.8% to −14.7%) and −15.8% (−20.6% to −10.6%). In fixed bitcoin amounts the ratio rose 144% (96.1% to 204.9%) and 107% (92.4% to 121.4%)",
+  "set_in_advance": "Both protocols were written after exploring a 1-in-100 sample of the same years, then frozen before their single confirmation runs. Not blind, and not a test on a new period",
+  "verdicts": [
+   "The fee rises less than half as fast as value, every year: supported",
+   "Most of that rise is the price offered per unit of space: supported (weaker without data-carrying transactions)",
+   "Most of the average fee gap between large and small is space taken: supported, as a comparison and not an exact split",
+   "Counting data-carrying transactions changes the small share by 10 points or more in 2024–2026: supported",
+   "Small-dollar count after the 2020–21 surge: shortfall, not shown to exceed 10%",
+   "Small-dollar count after the 2023–24 surge: shortfall beyond 10%"
+  ],
+  "main_threat": "Bitcoin's rising price can move unchanged transactions across the dollar lines, and with a 78-week trend both trend gaps include zero"
+ },
+ "search_card": {
+  "queries": [
+   "what percentage of a small bitcoin transaction is the fee",
+   "why are bitcoin fees so high for small amounts",
+   "does the bitcoin fee depend on the amount sent"
+  ],
+  "nearest_answers": []
+ }
 }

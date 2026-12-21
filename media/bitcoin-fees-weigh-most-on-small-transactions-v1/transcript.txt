@@ -1,114 +1,78 @@
 From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
 
-# Bitcoin fees weigh most on small transactions
+# How big a bite do Bitcoin fees take from small amounts?
 
-A Bitcoin fee is a price for room in a block, not a charge on the amount moved. A $20 transfer and a $20,000 transfer that take up the same amount of block space and bid the same price for it pay the same fee. That design has a plain consequence for small amounts. Two questions follow, each tested with rules fixed before the final run. How much more of their value do small transactions lose to fees? And when fees surge and then fall, does small-value activity on the chain come back?
+Think of a stamp. It costs the same whether the envelope holds a $20 note or a $20,000 check. A Bitcoin fee works much the same way. It pays for the room a transaction takes on Bitcoin's public record, not for the amount inside.
+
+So the same fee is a bigger share of a small amount than of a large one. How much bigger? We went to look. Then we asked a second question. A year after fees surged, were small transactions rarer?
+
+The first answer is clear. Fees took a far bigger share of small transactions than of large ones, in every year we measured. The second is not. Two ways of counting small transactions gave opposite answers.
 
 ## The finding in one sentence
 
-Bitcoin fees take a far larger share of small transactions, and a year after two fee surges, small-dollar activity was below trend in dollars, though not in fixed bitcoin amounts.
+From 2012 to 2025, small Bitcoin transactions gave up a far bigger share of their value to fees than large ones did.
 
 ## In 30 seconds
 
-Priced by space, not value: from 2017 to 2026, a transaction worth 100 times more paid only 1.5 to 4.3 times the fee, so small transactions gave up a far larger share of their value in every year measured.
+Small transactions gave up the most to fees. In 2021, about three in four Bitcoin transactions under $100 paid at least one cent for every dollar they moved.
 
-After two fee surges, small-dollar activity lagged: a year later, transactions under $20 (in 2024 dollars) ran 29% and 41% below where their earlier trend pointed. With a shorter trend window, both become inconclusive.
+The fee grew far less than the amount. Since 2017, a hundred times the value went with at most about four times the fee, by our yearly estimates.
 
-The yardstick matters: counted in fixed bitcoin amounts, no comparable shortfall was detected. Bitcoin's price had roughly tripled, which moves an unchanged transaction into a higher dollar band.
+After two fee surges, our two counts disagreed. A year on, small transactions had fallen against large ones when sized in dollars, but grown when sized in bitcoin.
 
-What is counted: transactions on the public ledger, not people or payments.
+What it doesn't show: Bitcoin's record shows transactions, not people, so this study cannot say whether fees drove anyone away.
 
-## Part 1 · How much more small transactions pay
+Below: how large the gap was, why the two counts disagreed, and what else could explain it.
 
-The first test measures how far fees are from value-based pricing. It covers nearly every eligible transaction from 2017 to December 6, 2026. It also asks why the fee rises with value at all, since in principle it need not.
+## What this means for you
 
-A simple benchmark for pricing a payment is a charge in proportion to value. Bitcoin does not work that way. To be included in a block, a transaction offers a fee rate. That is a price per unit of block space (measured in sats per virtual byte; a sat is a hundred-millionth of a bitcoin). The transaction pays that rate for the space it takes. Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000.
+If you move bitcoin on its main network, two things set the fee. One is the room your transaction takes. The other is the price offered for that room. This study cannot tell you what you will pay. It describes past transactions, and it is not a forecast.
 
-Throughout, a transaction’s value means the total of the amounts it sends (its outputs) of at least 1,000 sats (OP_RETURN outputs excluded), priced at that day’s bitcoin close. That total can include change returned to the sender, several payments, or none. It is what the blockchain records, not the amount one person paid another.
+Back to the stamp. Two letters of the same weight, sent at the same rate, cost the same to post. For the one holding $20, the stamp is a real part of the total. For the one holding $20,000, it hardly shows. Two Bitcoin transactions that take the same room, at the same price for it, work the same way.
 
-## Small transactions bore more in every year measured
+A price for room puts a bigger percentage cost on small amounts, even with no rule that says so. That is how a market for scarce room can work. It is not a judgment that the fee is unfair. The stamp only explains the rule. It is not evidence about other ways of paying.
 
-Our first measurement covered every eligible transaction from 2012 to 2025, grouped by its dollar value: under $100, $100 to under $10,000, and $10,000 or more. In each of the 14 years, transactions under $100 gave up the largest share of their value in fees and transactions of $10,000 or more the smallest. For each group we divided total fees by total value. The small group’s ratio was 454 to 8,259 times the large group’s, and more than 1,000 times in 11 of the 14 years. In 2021, three in four small transactions paid at least 1% of their value in fees. Fewer than one in a hundred large ones did. These are transactions, not payments or people. An exchange can pay one fee for a withdrawal that carries many customers’ payments. A small transaction may be part of a larger transfer.
+Of the transactions worth $10,000 or more, fewer than one in 100 paid that much of their value. "Value" here means the amounts recorded in the transaction, added up. That can include change, the part that returns to the sender, so it is not always what someone paid.
 
-That is the burden. Version 2 asks what drives it, on a far larger and stricter footing. The test was fixed before it was run. It covers nearly every eligible transaction from 2017 to December 6, 2026, 1.19 billion in all. It leaves out the 1-in-100 sample we used while exploring the question.
+Fees did rise a little with value. But it was nowhere near in step. That is a pattern across many transactions, not a rule for any single one.
 
-## How far from value-based pricing?
+## The surprising part: dollars and bitcoin gave opposite answers
 
-The question is a simple one to state. When one transaction moves twice the value of another, how much more fee does it pay? Economists measure this as an elasticity: the percentage rise in the fee for a 1% rise in value. If fees were a percentage of value, it would be 1. If every transaction paid the same flat fee, it would be 0.
+Room on Bitcoin's record is limited. When many transactions want it at once, its price jumps. That is a fee surge. We looked about a year after two of them, one in 2020–21 and one in 2023–24, and asked two questions.
 
-Before running the test we set a bar of 0.5, the halfway point. At 0.5, a transfer 100 times larger pays 10 times the fee rather than 100 times. Below it, “far weaker than value-based pricing” is a fair description. In every year from 2017 to 2026 the elasticity sat well below that bar. In the main series it ran between 0.08 (2017) and 0.32 (2026). All six ways we measured it were below the bar every year. On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee. That is what the trend line across all transactions implies, not a comparison of two particular transactions.
+First, were small transactions fewer than their earlier pattern pointed to? In dollars, yes. Those under $20 were about 29% below their earlier trend after the first surge, and about 41% below after the second.
 
-2026 covers transactions through December 6, not the full calendar year.
+Second, had they lost ground to large ones? In dollars, yes again: by 16% both times. Then we set the sizes in bitcoin instead of dollars, and the answer flipped. Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.
 
-## Why the fee rises at all: two different answers
+Why the split? A year after the first surge, bitcoin's average price was about 2.7 times as high as before it. A higher price can lift an unchanged transaction out of the small dollar group. It can lift another into the large one. Both push the dollar comparison down.
 
-A fee is space times rate. So a higher-value transaction can pay more for two reasons. It takes more space (more inputs and outputs), or it bids more per byte. Which one matters depends on the question, and the two answers are not in conflict.
-
-In the trend line across transactions, most of the small rise comes from the rate: higher-value transactions bid slightly more per virtual byte. This study does not test why. Averaged over the ten years, the fee rate accounts for about 72% of the elasticity (0.71 to 0.73 as a share). The rate part was the larger one in 8 of 10 years. A fee is exactly space times rate, so the slope of that trend line splits exactly into a size part and a rate part.
-
-Between large and small transactions on average, the answer flips. Leave out data-carrying transactions and average the ten years equally (on a logarithmic scale). The average transaction of $10,000 or more took about 4.0 times as much space and paid about 5.7 times the fee of the average transaction under $100. Counting all transactions, the figures are 3.8 and 6.7 times. The size difference was about 80% of the fee difference (0.79 to 0.82 as a share). This is a comparison, not an exact breakdown. Size and rate vary together inside each group, so the rest of the gap cannot be read as the fee rate’s share.
-
-The two results answer different questions, so they do not conflict. One describes how the fee moves with value across transactions; the other compares the average large transaction with the average small one. We have not tested what makes them differ.
-
-## Who is in the “small” group
-
-Since 2023, a large part of Bitcoin’s traffic has been transactions that match data-carrying patterns. One is an OP_RETURN output, used for tokens and other data. The other is an inscription pattern, a way of storing pictures or text. Most of them move tiny amounts, so they land in the under-$100 group. Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026. Leave data-carrying transactions out of both the small group and the total. Then the share from 2023 to 2026 stayed between 23.5% and 26.7%.
-
-We tested whether that choice changes the picture by at least 10 percentage points in each year from 2024. It did: by 22.1 points in 2024, 13.2 in 2025 and 30.9 in 2026. So for 2023 to 2026 we treat the series without data-carrying transactions as the main measure of small transactions. We show the full count beside it. Leaving them out is a classification, not proof that the rest are payments. Some transactions that look plain are part of the same data-writing activity.
-
-## 2026: the highest of the ten years, and why to read it carefully
-
-The 2026 elasticity, 0.32, is the highest of the ten years tested, though still well below the 0.5 bar. Two facts frame it. First, fees were near their floor. In 70% of 2026’s blocks the typical fee rate was 1 sat per virtual byte or less, against 3% in 2024. Second, the high figure belongs to the full count. Leave data-carrying transactions out and it is 0.09, close to 2017’s. Both are context, not a tested cause. Details are in the methods.
-
-## Part 2 · Does small-value activity come back after a fee surge?
-
-The second test follows small transactions through the two largest recent fee surges, on every transaction from January 2015 to December 13, 2026 outside a 1-in-100 sample kept for exploring.
-
-## What happens after a surge
-
-Part 1 explains why a jump in demand for block space weighs most on small amounts. That explains the cost pressure, not who stopped transacting or why. It is also well established that fees rise with congestion, and Easley, O'Hara and Basu modelled how users then choose between paying more, waiting and leaving. The open question is what happens afterwards. Economists call it hysteresis when a temporary shock leaves a lasting mark. This study asks a narrower question: was the activity it counts still below its earlier path in one window about a year later? That is consistent with hysteresis but cannot show it, because it measures one window, not an unbroken gap, and it cannot say which users stopped or why.
-
-Part 2 counts transactions shaped like simple payments and values each by its smallest output, converted to 2024 dollars (adjusted for US consumer prices). That output may be change rather than money paid to someone, so a large transfer with small change counts as small. This is a measure of activity, never proof that fewer people paid for things; the exact rules are in "Methods and full results".
-
-## Two ways of asking "did it come back?"
-
-Before computing any final result we fixed, from a 1-in-100 sample of transactions, the surges and two ways of measuring the gap in weeks 49 to 56 after each one ended. The first asks where small transactions would have been if their two-year trend before the surge had simply continued. That is their expected path. That trend may not have continued anyway, which is its weakness. The second compares the change in small transactions with the change in transactions of $1,000 or more over the same weeks. That allows for shifts that moved both. Large transactions are a moving reference, not a group the surge left untouched (they moved against their own trend too; see Methods and full results). So this comparison measures a change in the ratio, not in small counts alone. We set a 10% shortfall in advance as the smallest that matters economically. Two surges were tested: 2020–21, the main test, and 2023–24.
-
-## What the comparisons found
-
-After the 2020–21 surge, small transactions ran 29% below their expected path (range −43.9% to −9.6%) and the small-to-large ratio fell 16% (range −24.5% to −8.6%). Both ranges stay below zero, but neither lies wholly beyond the 10% line. So the evidence supports a shortfall, but not one we can call material under the rule set in advance. After the 2023–24 surge the gaps were 41% (range −61.8% to −14.7%) and 16% (range −20.6% to −10.6%), both wholly beyond it. The line between the two labels is fine in both cases. With a shorter trend window both trend comparisons become inconclusive. So the trend result leans on how far back the trend is drawn (details in Methods and full results). These are gaps in one window about a year later, not evidence of a permanent or continuous decline.
-
-Two other surges were reported but not tested; their estimates are in Methods and full results. After 2017–18 the dollar gaps were far larger. After the two-week spike of July 2022 the large-transaction count shows a possible break, so that episode says little either way.
-
-## The price check
-
-Valuing transactions in dollars has a side effect. When bitcoin's price rises, the same amount of bitcoin is worth more dollars. An unchanged transaction can then move out of the under-$20 group, and another into the $1,000-or-more group, without anything about either changing. That pushes the dollar ratio down even if nobody changed what they send. A dollar count can change for reasons other than a change in use. And the price did rise. Bitcoin's average was about 2.7 times higher a year after the 2020–21 surge than in the 13 weeks before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370). So we set a check in advance. It counts transactions in fixed bitcoin amounts, measured in sats (one sat is one hundred-millionth of a bitcoin), with a small and a large band that no price move can reshuffle. The bands and what $20 and $1,000 were worth in sats are in Methods and full results.
-
-The check we set in advance is the ratio of small to large fixed-amount counts. It moved the other way. Small fixed amounts grew +144% relative to large ones after 2020–21 and +107% after 2023–24, both ranges wholly above zero. Our analysis code also compared the small fixed-amount count with its own trend. Our written plan did not describe that, so we report it as an additional comparison. For 2023–24 it was +56%, wholly above zero. For 2020–21 its range (−16% (−48.3% to +29.5%)) is too wide to tell whether that count was above or below its trend.
-
-This does not mean small payments recovered. The dollar and fixed-amount bands pick out different groups of transactions. A gain relative to large transactions is not a recovery in absolute terms. A fixed bitcoin amount does not keep a fixed purchasing power. No shortfall detected is not the same as no shortfall.
-
-Neither measure is the "right" one, and the study cannot tell which yardstick senders use. Allowing for the price directly does not isolate the effect of fees either. With the price as a control, the 2020–21 trend comparison stays broadly similar, and the 2023–24 one becomes inconclusive. That does not say how much of either gap the price explains.
-
-## The surprising part
-
-The two ways of counting point in opposite directions. In dollars, the count of small transactions relative to large ones fell 16% after the 2020–21 surge. In fixed bitcoin amounts, small transactions grew +144% relative to large ones over the same weeks. The two counts pick out different groups of transactions. Bitcoin's average price was about 2.7 times higher a year after the 2020–21 surge than before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370).
+The two counts also draw their lines in different places, so they pick out different transactions. Neither is the "right" one. And we cannot tell which one the senders had in mind.
 
 ## The strongest counterargument
 
-What it suggests: that fees weigh most on small transactions, and that small-dollar activity on the chain was still behind its earlier path a year after both tested surges. What else could explain it: the heavier burden may matter less than it looks. People who send small amounts can batch, wait for cheap days or use other layers. Small transactions may also come from wallets with different fee settings. After the surges, bitcoin's price rose sharply, moving unchanged transactions out of the under-$20 band. The dollar trend may have been slowing anyway. Some small-value activity may have moved to Lightning or to transfers inside exchanges, which need not leave a record on the main chain. These are possible explanations, not observations. What would tell them apart: comparing small and large transactions in the same block, wallet type and script type, a measure of small-value activity that does not change its definition as the price moves, and evidence on activity beyond the main chain. Unresolved: how much of the gap is fees, how much price, and how much activity that never needed the main chain.
+The gap in the dollar count may have little to do with fees. Bitcoin's price rose sharply after both surges, which can move unchanged transactions out of the under-$20 group. The earlier trend may have been slowing anyway. Draw that trend from a shorter stretch of history, and the result becomes too uncertain to call for both surges. And some small activity may have moved where the main record does not show it, such as transfers inside exchanges.
 
-## What it means
+The heavier fee share may also matter less than it looks. Small amounts can be combined in one transaction, or can wait for a cheaper day. These are possible explanations, not things we observed. What we checked, and what we did not, is in the methods.
 
-Bitcoin prices its scarce resource, block space, by the space used rather than by the value carried. So its fee is far from proportional to value and weighs most on small transactions. That is a statement about how the market prices settlement, not a judgement that it is unfair. Whether that weight pushes small activity away is harder to show. Counted in dollars, small-value activity was behind its earlier path a year after both tested surges. Counted in fixed bitcoin amounts, the check set in advance detected no comparable shortfall. A dollar count also responds to what bitcoin is worth, so that split is part of the finding. Together the two tests show where the burden falls. They also show that whether it leaves a lasting mark depends on how small activity is measured. They do not show that fees caused the gap, or that anyone was priced out. They do not show that activity moved to Lightning or custodial platforms, which this study cannot see.
+A count of small transactions that does not shift with the price would help. So would evidence from beyond the main record. Until then the question stays open: what, if anything, did the surges change?
+
+## How we measured, in short
+
+Take a transaction worth $50 that pays a $1 fee (made-up numbers). It goes in the under-$100 group, and its fee is 2% of its value. We did this for every eligible transaction from 2012 to 2025.
+
+For the surges, we counted simple transactions by their smallest recorded amount, which can be change. Small meant under $20 and large meant $1,000 or more, in 2024 dollars (adjusted for inflation). We compared small ones with their own two-year trend, and with large ones. The rules were set before the final run. The full method is in Methods and full results.
 
 ## What we can't tell
 
-These are transactions, not people or purchases. One exchange withdrawal can carry dozens of customers' payments, and the chain does not show what the exchange charged them. Part 1 values a transaction by the total of its outputs, which can include change and several payments. Part 2 values it by its smallest output, which may be change. Neither is the amount of any one payment. Value classes are set at that day's bitcoin price, so a transaction near a boundary can fall on either side. Part 2 cannot separate fees from bitcoin's rising price. It cannot see activity that moved off the main chain. It tested only two surges, so it says nothing about fee surges in general. Neither part tells apart the possible reasons behind the patterns, such as wallet fee settings, batching, script types or relay policy.
+Transactions, not people or payments. One exchange withdrawal can carry many customers' payments. So nothing here shows what any person paid.
 
-## Where this came from, and what comes next
+Fees or price. The surge comparison cannot separate the effect of fees from bitcoin's rising price. It also cannot see activity off the main record.
 
-Both parts grew from our work on how fees ration block space by transaction size. They were tested separately, each with its own protocol fixed in advance, and are published together because they answer one reader question from two sides.
+Two surges, one moment each. We chose two surges and looked once, about a year later. That says nothing about fee surges in general, or about a lasting decline or a recovery.
+
+The full list of limits is in Methods and full results. So are three more results, starting with why the fee rose with the amount at all.
+
+## What comes next
 
 Next questions (these feed our list of future studies):
 
@@ -120,38 +84,30 @@ Did small-value use of Lightning or custodial platforms change after each surge,
 
 Do people sending small amounts of bitcoin choose them in dollars or in bitcoin, and did that change as the price rose?
 
-## What this means for you
-
-If you move small amounts on the base chain, the fee depends mostly on the space your transaction takes and the rate you bid, not on the amount. So it is likely to be a larger share of what you send, especially when fees surge. After the two tested surges, small-dollar transactions on the main chain were below their earlier path about a year later. This study does not say whether that was because of fees, the price, or other ways of paying. It does not say whether sending less often, or using a payment layer built on Bitcoin, works out cheaper for you.
-
 ## Questions
 
 ## Is this the same as saying fees ignore value?
 
-No. Fees do rise with value, just far less than in step with it: in the main series, roughly 0.1% to 0.3% more fee for 1% more value, depending on the year.
+Not quite. The amount is no part of how a fee is worked out. But across the transactions we studied, higher value went with slightly higher fees: roughly 0.1% to 0.3% more fee for 1% more value, depending on the year.
 
 ## Does this test say the pattern will continue?
 
-No. It removes the chance that our exploration sample was unusual, because it covers nearly every eligible transaction outside that sample over the same years. Whether the relationship holds in new data is a separate question: the same code will be run on 2027’s transactions, which nobody has seen yet.
+No. It covers nearly every eligible transaction outside our exploration sample, over the same years. So it rests less on that small sample, but it is not a test on a new period. The same code is due to be run on 2027’s transactions, which did not exist when the rules were fixed.
 
 ## Why count transactions that carry data?
 
-The test counts everything, because that is what the fee market prices. For the recent small-transaction picture we show both ways, because the choice changes it.
+Some transactions store pictures, text or other data. The fee test counts everything, because all of it competes for the same room. For the recent small-transaction picture we show both ways, because the choice changes it.
 
 ## Do you identify anyone?
 
-No. We publish yearly and daily totals only. No address, transaction or person is identified.
+No. We publish yearly, weekly and daily totals only. No address, transaction or person is identified.
 
 ## Is this about Lightning?
 
-It could be part of it, as described above: activity that moved to Lightning or to custodial platforms would look like a shortfall on the main chain. This study sees only the main chain, so it cannot say whether that happened.
-
-## Why is 2017 not a test?
-
-We assigned the roles before any final result was computed, from the 1-in-100 sample. The 2020–21 surge was the main test and 2023–24 a second. The 2017–18 surge and the two-week July 2022 spike were reported only. Its caveats, fixed at the same time, note that a trend comparison is fragile after booms such as 2017–18. In such cases the trend before the surge rises with the boom itself. Our written plan is in the research materials.
+It could be part of it. Lightning is a separate network for moving bitcoin without recording each transfer on the main one. Activity that moved there, or inside exchanges, would look like a shortfall here. This study sees only the main record, so it cannot say whether that happened.
 
 ## Will these numbers change?
 
-The results through December 13, 2026 are fixed. A later rerun that adds newer transactions would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+The published results are fixed. A later rerun that adds newer transactions would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
 
-That was "Bitcoin fees weigh most on small transactions", a study published by The Economic Node on January 4, 2027. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
+That was "How big a bite do Bitcoin fees take from small amounts?", a study published by The Economic Node on January 4, 2027. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.

@@ -112,3 +112,34 @@ The review read preview 7 with the founder's three focus questions. Verdict: sup
 - **14. Limits.** Accepted. The model-limits note now gives the actual extrapolation horizons: 96 to 103 weeks past the last trend week for 2020–21, and 65 to 72 for 2023–24. Model dependence of the materiality calls sits beside the main result. The same-history limitation and the scope of the simulated false-shortfall frequencies were already stated.
 
 Recorded for a later version, not folded into 1.0: price-source and bin-edge sensitivity, and symmetric-filter comparisons (in addition to the three items listed after the second review).
+
+# Responses to the reviews of the combined study's shorter article
+
+December 21, 2026. Two outside AI reviews (OpenAI) read an earlier draft of the shorter article: a [methods and fact review](combined-methods-openai-2026-12-21.md) and an [editorial review](combined-editorial-openai-2026-12-21.md), published unedited. AI review is not peer review. No test, estimate, interval or outcome changed: every change below narrows or reorders wording.
+
+## Methods and fact review, major findings
+
+1. **"Came back", "dropped off", "lasting mark".** Accepted. The page now says small transactions were below their earlier trend, or had lost ground to large ones, in one window about a year later. The limits say this shows neither a lasting decline nor a recovery.
+2. **The fixed-bitcoin check.** Accepted. The article reports only the ratio set in advance. The added trend fit, with its wide first interval, is in "Methods and full results", labeled as additional. "The shortfall disappears" is gone from the chart title.
+3. **The 100-times figure and the fee-share result.** Accepted. They are now separate sentences with separate periods, and the first is called an estimate.
+4. **"Independent" surges.** Accepted. The word is gone; the second episode is described as secondary evidence.
+5. **The 7% figure.** Accepted. It is now the share of simulated histories with no gap that still received a shortfall-or-stronger label.
+6. **"Removes sampling luck".** Accepted. The page says the run relies less on the exploration sample and does not undo choices informed by it.
+7. **Definitions of value.** Accepted. Each part has its own definition in the article, "2024 dollars" is stated, and the exact rules are in the new "Data source and extraction" section.
+8. **What was specified after the run.** Accepted. The list is split between checks made after the run and items that come from the exploration, the protocol or the run output.
+
+## Methods and fact review, minor findings
+
+Accepted: the surges are called chosen, not largest; transactions read are separated from transactions counted; "virtual byte" is used throughout; the 80% figure is described as a comparison of logarithmic gaps; the block shares for 2024 and 2026 carry their dates, eligibility and weighting; price ratios read "times as high" and are named as geometric means; a price rise "can" move a transaction across a line; the yearly chart says 2016, this count, and 47 or 48 weeks; the 10% line is called our own decision line, chosen after exploration; data patterns "match" rather than identify a purpose; weekly totals are listed among what we publish; the exceptions to the rebuild script are named where it is first mentioned; the territory label and the citation now follow study.json. The displayed +144% is the rounded run output (+144.48%), and the page now says so.
+
+Not changed: the review could not check the 454 to 8,259 range and the 11-of-14 count from the files it was sent. Both can be recomputed from the published yearly table (outputs/yearly.csv).
+
+## Editorial review
+
+1 to 3, 5, 7 and 8. **Size of the claim, two questions, two yardsticks, order, novelty, strength of checks.** Accepted: the headline asks how much *of* a transaction goes to fees; the stamp comparison comes first and is conditional on equal room and an equal price; the two surge questions are named before their numbers; both directions of reclassification and the unmatched bands are explained beside the result. The review focus it was given (individual inputs) belonged to another study, as the review itself noticed.
+
+4 and 6. **Terms and repeated caveats.** Mostly accepted: change, fee surge, Lightning and 2024 dollars are explained where they first appear, and test details, decision labels and the 2017 question moved to "Methods and full results". Declined: replacing the headings "The surprising part" and "The strongest counterargument", which every study here shares; each now carries its own point.
+
+9 and 10. **Labels and links.** Accepted: the materials section now runs data and code, citation, what was set in advance, how this was checked. Named sources are linked wherever they appear.
+
+11 and 12. **Text that travels alone.** Accepted: every chart title, subtitle, caption and description was rewritten to name Bitcoin, the comparison and the period in the past tense. Charts that show a check rather than a finding stay on the study page only. The search title, search description, short answer and reader question are in study.json.
