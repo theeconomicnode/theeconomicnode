@@ -231,7 +231,7 @@ def main():
         items = json.load(open(a.items, encoding='utf-8'))
         if a.only_missing:
             import comprehension_gate as cg
-            items = [i for i in items if not (cg.load_records().get(i['sha256']) or {}).get('passed')]
+            items = [i for i in items if not cg.record_ok(cg.load_records().get(i['sha256']) or {'passed': False})]
         ps = briefs(items, a.folder, a.size, a.n, a.seed, a.kinds.split(',') if a.kinds else None)
         print(f'{len(items)} items, {len(ps)} briefs in {a.folder}')
 
