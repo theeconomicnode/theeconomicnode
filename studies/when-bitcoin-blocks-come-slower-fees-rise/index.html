@@ -181,10 +181,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>In 2016–2024, a tenth fewer <a href="/glossary/#block">blocks</a> (batches of transactions Bitcoin adds every ten minutes) a day</b> went with a fee about a third higher.</li>
+<li><b>In 2016–2024, when <a href="/glossary/#block">blocks</a> (Bitcoin's batches of transactions) came a tenth less often,</b> the fee for getting included was about a third higher.</li>
 <li><b>Cheap fees rose most:</b> about 79% higher for a block's cheapest tenth of room, 16% for the dearest. Even each <a href="#evidence">range's</a> low end is above zero.</li>
-<li><b>Two things we could not settle:</b> whether the fee rise was bigger when blocks were full, and when a few big miners made most of them.</li>
-<li><b>What it doesn't show:</b> why. Miners, who add the blocks, might have kept space empty to push fees up, and this cannot rule that out.</li>
+<li><b>We could not tell</b> whether fees rose more when blocks (Bitcoin's batches of transactions) were fuller, or when a few big miners made most of them.</li>
+<li><b>What it doesn't show:</b> why. Miners, who add Bitcoin's blocks of transactions, might have held back space to push fees up. This study cannot tell if any did.</li>
 </ul>
 <p>Below: why the cheap end may have moved most, and what the data cannot tell.</p>
 </section>
@@ -197,7 +197,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-ends">
 <p class="ctitle">When Bitcoin ran 10% slower, its typical fee was about 36% higher</p>
-<p class="csub">Typical fee to get a payment into a block, in two-week periods slower than the period before, 2016–2024</p>
+<p class="csub">Typical fee people paid to be included, in two-week periods when blocks came less often than before, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
 <text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="365.6" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
@@ -897,7 +897,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.</p>
 <p>The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?</p>
 <figure class="fig" id="chart-supply">
-<p class="ctitle">Bitcoin's pace sped up and slowed down between two-week periods</p>
+<p class="ctitle">Bitcoin's blocks per day rose and fell between two-week periods</p>
 <p class="csub">Blocks, the batches of transactions Bitcoin adds about every ten minutes, per day in each two-week period, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <line x1="46" y1="240.0" x2="584" y2="240.0" stroke="var(--line)" stroke-width="1"/>
@@ -958,8 +958,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: <b>not established</b>.</p>
 <p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
-<p class="ctitle">Full blocks, or a few groups making most blocks, did not clearly change fees</p>
-<p class="csub">How much bigger or smaller the fee rise from slower blocks got in those cases, 2016–2024</p>
+<p class="ctitle">Fuller Bitcoin blocks did not clearly raise fees more</p>
+<p class="csub">How much more fees rose when blocks came less often, for fuller blocks and for big miners, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
 <text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
