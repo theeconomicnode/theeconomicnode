@@ -39,6 +39,8 @@ def delta(a):
     for lang in a.lang:
         f = T.tfile(path, lang)
         if not os.path.isfile(f): continue
+        if a.close_fixed and not (a.segments or a.since):
+            print(f'{lang}: marked fixed: {T.close_fixed(path, lang) or "nothing (no minimal-diff review is pending)"}'); continue
         if a.segments: segs = [int(x) for x in a.segments.split(',')]
         elif a.since:
             r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
@@ -49,7 +51,9 @@ def delta(a):
         else: sys.exit('give --segments or --since')
         n = len(T.load(f)['segments']); bad = [x for x in segs if not 0 < x <= n]
         if bad: print(f'{lang}: segment number(s) {bad} outside 1..{n}; nothing recorded'); continue
-        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if T.record_delta(path, lang, segs, a.reason) else 'nothing to record (no review or no change)'))
+        ok = T.record_delta(path, lang, segs, a.reason)
+        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if ok else 'nothing to record (no review or no change)'))
+        if ok and a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -64,6 +68,7 @@ def main():
     dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
     dl.add_argument('--segments', help='1-based segment numbers, e.g. 4,5 (default: those that differ from the translation at --since)')
+    dl.add_argument('--close-fixed', action='store_true', help='mark the open critical/major findings fixed (their segments were edited); with no --segments/--since, only that')
     dl.add_argument('--since', metavar='REF', help='git ref holding the earlier translation file; changed segments are found by comparing it')
     fz = sub.add_parser('freeze'); fz.add_argument('--base', required=True); fz.add_argument('--repo', required=True)
     fz.add_argument('--branch', default=''); fz.add_argument('--override', action='store_true')
@@ -133,6 +138,9 @@ def main():
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
+            lint = T.lint_pairs(*T.lint_inputs(doc, path, lang)) if st != 'incomplete' else []
+            for n, m in lint[:6]: print(f'     LINT [{n}] {m}')
+            if len(lint) > 6: print(f'     ... and {len(lint) - 6} more LINT warnings (not a failure)')
             if word == 'FAIL': fail = 1
             if word == 'WAIT': soft = 1
     if os.path.isfile(os.path.join(T.TDIR, '_batch.json')):
@@ -224,6 +232,16 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
+WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+
+def window_open(now=None):
+    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
+    New York time, so the edits ride in that night's batch. Returns (open, day name)."""
+    import datetime, zoneinfo
+    now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
+    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+
 def frozen_pages(lost, batches):
     """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;
     batches = {branch: [(page, lang)]} for every open pull request whose review batch is out and not yet collected.
@@ -261,7 +279,19 @@ def freeze(base, repo, branch, override):
     if res is None: return
     lost, _, _ = res
     hits = frozen_pages(lost, pending_batches(repo, exclude=branch)) if lost else []
-    lines = ['## English-freeze gate (translations)', '']
+    lines, extra = ['## English-freeze gate (translations)', ''], []
+    is_open, day = window_open()
+    off_window = bool(lost) and not is_open
+    if off_window:
+        n = sum(len(l) for _, l in lost)
+        lines += [f'This branch edits the English of {len(lost)} translated page(s) ({n} translations restart review) and today is {day}: '
+                  'English edits to translated pages merge on Mondays (New York time), so a week of edits shares one restart '
+                  '(founder, December 20, 2026). Run this check again on Monday, or for a correction that cannot wait add the pull '
+                  'request label `english-correction`.', '']
+        print('\n'.join(lines))
+        if override: print('::warning title=English weekly window::overridden by the english-correction label')
+        else: print(f'::error title=English weekly window::English edits to translated pages merge on Mondays (today is {day}); rerun on Monday')
+        extra, lines = lines[2:], ['## English-freeze gate (translations)', '']
     if not hits:
         lines.append('No translation review batch is waiting on a page this branch edits.')
         print('\n'.join(lines))
@@ -278,8 +308,8 @@ def freeze(base, repo, branch, override):
         else:
             print(f'::error title=English-freeze gate::{len(pages)} page(s) have a translation review batch in flight; merge after it is collected')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
-        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
-    if hits and not override: sys.exit(1)
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines[:2] + extra + lines[2:]) + '\n')
+    if (hits or off_window) and not override: sys.exit(1)
 
 if __name__ == '__main__':
     main()
