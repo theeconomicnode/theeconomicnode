@@ -304,8 +304,8 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
             f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
-            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
-            'email from us and click the link in it.</p><!--/en-only-->' +
+            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for an email '
+            'from us and click the link in it to finish signing up.</p><!--/en-only-->' +
             f'<p class="muted">{html.escape(email_promise())} Unsubscribe in one click. We never sell addresses.</p>')
 
 def follow_box(slug):
@@ -396,11 +396,11 @@ def not_yet_in_place():
     t = [study_trust(x) for x in published_studies()]; n = len(t); items = []
     k = sum(1 for r in t if r['stamp'] == 'before')
     if t and k < n:
-        items.append('a Bitcoin timestamp made before the run for every published study (' +
+        items.append('a dated proof on Bitcoin\'s public ledger (a timestamp) made before the run for every published study (' +
                      (f'only {_n(k)} of our {_n(n)} studies {"has" if k == 1 else "have"} one' if k else 'none has one yet') +
                      '; from December 13, 2026 a run cannot start without one)')
     if t and not any(r['held_out'] for r in t) and all(r['held_out'] is not None for r in t):
-        items.append('a test on held-out data')
+        items.append('a test on data kept back from the analysis')
     items += S.get('not_yet_in_place') or []
     if t and not any(r['human_reviews'] for r in t): items.append('review of any study by an outside human expert')
     if t and any(not r['doi'] for r in t): items.append('DOIs' if not any(r['doi'] for r in t) else 'DOIs for every study')
@@ -2426,10 +2426,12 @@ def chartbook_check():
 # Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
 PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
                    ('Protocol development', 'The test, its data and its decision rules are being written down.'),
-                   ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
+                   ('Frozen', 'The test and its decision rules are locked, with a dated proof on Bitcoin\'s public ledger, before it is run.'),
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Outside review and final checks before release.')]
+                   ('Final review', 'Independent reviewers and final checks before release.')]
+
+STAGE_SHOWN = {'Frozen': 'Test locked', 'Confirmation': 'Test running', 'Protocol development': 'Test plan being written'}   # plain stage names on the page (Dec 21, 2026)
 
 def pipeline_entries():
     f = os.path.join(ROOT, 'distribution', 'pipeline.json')
@@ -2443,7 +2445,7 @@ def releases_page():
     active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
-        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
+        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(STAGE_SHOWN.get(p["stage"], p["stage"]))}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
     body = ['<h1>Research program</h1>',
             '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
             '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
@@ -2466,7 +2468,7 @@ def releases_page():
                 '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
-                + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
+                + ''.join(f'<dt>{e(STAGE_SHOWN.get(n, n))}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
@@ -2686,8 +2688,8 @@ def media_kit_body():
             'about money, behavior and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
             'with what they can and cannot rule out, and every correction is listed.</p>',
             '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
-            'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
-            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
+            'that change its reading kept in view. A human editor chooses the research questions and approves every publication before release.</p>',
+            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">record of dated proofs</a> '
             'shows when), and the aggregate '
             'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
             'analytics and not investment advice.</p>',
