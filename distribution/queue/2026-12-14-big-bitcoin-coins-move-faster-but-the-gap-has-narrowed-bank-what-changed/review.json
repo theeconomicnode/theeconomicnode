@@ -1,67 +1,91 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
- "post_sha256": "d131f4f4902a41f5a044b962d149315250c1eea3490fa32720fc031822b79f83",
+ "post_sha256": "c3afb4205565b181f916bd2408e182ef2c5e6c5ae8fe6d2519a0b5baf5b056de",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5acd2ac049cecc94a87e6b7f114f47340dbb62fec0a29b66981ddfc81e1d9822",
+ "source_sha256": "0815520b931cb33a3b10321d45f1a0b50e6cc49a5d1eae0e807f227bcdd947a6",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0257,
+ "cost_usd": 0.0255,
  "usage": {
-  "prompt_tokens": 30112,
-  "completion_tokens": 4243,
-  "total_tokens": 34355,
+  "prompt_tokens": 33151,
+  "completion_tokens": 3573,
+  "total_tokens": 36724,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8301,
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3585,
+   "reasoning_tokens": 2636,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revision recommended. The rate and image description need clarification; the X version is also listed with an image despite the text-only rule.",
+ "verdict": "Block publication until the coin terminology and the spending-rate figures are made clear. The chart description and period-selection context also need attention.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
+   "severity": "critical",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the entire size group on an average day. It could also leave readers thinking the figures count repeated moves by individual coins.",
-   "fix": "Use: “We added up the bitcoin spent from coins of that size in a year. We divided it by the bitcoin held in coins of that size on an average day.” Add: “These are rates for each size as a whole, not counts of how often any one coin moved.”"
+   "problem": "“Big bitcoin coins” uses the study’s special meaning of “coin” without explaining it.",
+   "fix": "Add: “A coin is a separate piece of bitcoin, created by one transaction and used up whole by a later one.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt",
-   "problem": "“Slope chart of turnover by coin size across three eras” does not name Bitcoin, the first two periods, the smallest coin size or the yearly rate. “The fitted top-to-bottom gap” also does not explain that the figures use all eight sizes rather than just the two endpoints.",
-   "fix": "Name Bitcoin and the periods 2014–19, 2020–22 and 2023–25; identify the smallest coins as 1,000–10,000 sats and the rates as times a year. Explain that the gap is measured using all eight sizes together."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In a year they spent 44 times what they held” can suggest that individual coins moved repeatedly. The figures compare bitcoin spent from the whole size group with its average daily holdings; each coin is spent only once.",
+   "fix": "Say: “For coins of 100 BTC or more, the bitcoin spent in an average year was 44 times the bitcoin held on an average day in 2014–19, 74 times in 2020–22 and 17 times in 2023–25.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post moves from the figures straight to “Own-wallet moves count too” without explaining why the finding matters.",
-   "fix": "Add: “Big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Coins moving is not people spending” distinguishes coins from people but does not explain that movements include transfers between one owner’s wallets.",
+   "fix": "Add: “A coin also counts as moved when its owner shifts it between their own wallets.”"
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The comparison highlights “74 times in 2020–22” without noting that the periods were chosen after an initial look had shown the peak.",
+   "fix": "Add: “We chose the periods after a first look at yearly figures had shown the 2020–22 peak.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, image alt text",
+   "problem": "“The fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times” does not explain how the gap was measured. A direct comparison of the largest and smallest sizes gives a different ordering for 2020–22.",
+   "fix": "Say: “Drawing one line through all eight sizes, the gap was about 54, 38 and 6.5 times. Comparing only the largest and smallest gives about 66, 115 and 9 times.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, image alt text",
+   "problem": "“The smallest coins, 1,000–10,000 sats” does not say these were the smallest coins counted; smaller coins were excluded.",
+   "fix": "Change to “the smallest coins counted, 1,000–10,000 sats” and add “Coins under 1,000 sats were left out.”"
+  },
+  {
+   "id": "F7",
    "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image alt",
-   "problem": "An image and alt text are listed for X, but the house rule makes X posts text only.",
-   "fix": "Remove the image and its alt text from the X version."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post reports the figures but does not name the wider economic question the study addresses.",
+   "fix": "Add: “Does the size of a piece tell you whether it is being saved or spent? The record cannot say whether anyone was saving.”"
   }
  ],
  "could_not_verify": [
-  "The chart image itself was not supplied, so its source line, axis labels, units, date range and caption cannot be checked."
+  "The chart image itself was not supplied, so its visible title, source line, axis and series labels, and caption cannot be checked."
  ],
  "responses": {}
 }

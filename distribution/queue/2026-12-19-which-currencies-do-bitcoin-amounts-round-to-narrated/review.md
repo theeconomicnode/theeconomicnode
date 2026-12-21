@@ -1,14 +1,16 @@
 # Outside review of 2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-20, about $0.03 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02.
 
-No critical factual error was found in the supplied description. The chart accessibility text and the currency-comparison qualifications need attention.
+The description largely reflects the study, but the title and parts of the explanation need clarification. The supplied material does not include the video itself.
 
 ## Findings
 
-- **F1** (major, rule 8, youtube video alt): “The study's key chart” does not say what the chart shows or give its period.  
-  Fix: Add: “Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09%.”
-- **F2** (major, rule 2, youtube part 1): “We first set aside amounts that are round in dollars or in bitcoin” compresses the exclusion used for the other currencies. The study says the exclusions can move their estimates either way.  
-  Fix: Say: “For the other currencies, amounts within 5% of a round dollar amount and multiples of 0.001 BTC are set aside. This can move their estimates either way.”
-- **F3** (major, rule 10, youtube part 1): “The euro shows a faint pattern in 2023 to 2026” is supported, but a stricter measure put the recent euro within the made-up-rate range in the exploratory sample and was not rerun on the confirmation data. This merits human attention when presenting the euro result.  
-  Fix: Add: “A stricter version of the measure put the recent euro within what chance would produce while exploring the 1-in-100 sample; it was not rerun on the confirmation data.”
+- **F1** (major, rule 8, video title): “Dollars, euros or yen: which shows up most in Bitcoin?” does not say that the question is about amounts rounding to currency figures. A cold reader could take it as a question about currency use more broadly.  
+  Fix: Use: “Which currency do Bitcoin amounts round to most?”
+- **F2** (major, rule 8, youtube part 1): In “Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there,” “there” could mean either the 3%–5% bands or the amounts near the round number.  
+  Fix: Say that amounts 3% to 5% from a round number show how many chance alone would put within 1% of it.
+- **F3** (major, rule 10, youtube part 1): The post says amounts round in dollars or bitcoin were set aside for the other currencies, but does not say that doing so can move their estimates up or down. That is useful context for “about 13 times the euro’s.”  
+  Fix: Add: “Setting aside dollar-round amounts can move the other currencies’ estimates either way.”
+- **F4** (major, rule 10, youtube part 1, chart description): The chart lists the yuan at 0.15% and the euro at 0.19%, but the description does not explain why the euro is read as a faint pattern and the yuan is not.  
+  Fix: Add that the yuan’s 0.15% was not a pattern the study could pick out: 3 of its 16 made-up exchange rates gave as much.
