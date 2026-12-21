@@ -1,0 +1,50 @@
+# The launch package of this study (tools/distribute/package.py): every expected asset and its status.
+# completed | skipped (on purpose: reason required) | missing (failed or not made yet). Update it when a follow-up
+# pull request adds or deliberately skips an asset (PLAYBOOK 12b).
+slug = "when-fees-rise-bitcoin-clean-ups-get-smaller"
+made = "2026-12-21T21:59:59Z"
+
+[[asset]]
+name = "thread"
+status = "completed"
+note = """2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-thread"""
+
+[[asset]]
+name = "discovery"
+status = "completed"
+note = """2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-discovery"""
+
+[[asset]]
+name = "bank:count-misses"
+status = "completed"
+note = """2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-count-misses"""
+
+[[asset]]
+name = "bank:block-space"
+status = "completed"
+note = """2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-block-space"""
+
+[[asset]]
+name = "bank:inventory"
+status = "completed"
+note = """2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-inventory"""
+
+[[asset]]
+name = "video"
+status = "missing"
+note = """video.py failed: ModuleNotFoundError: No module named 'ptts'"""
+
+[[asset]]
+name = "narrated"
+status = "missing"
+note = """waiting for the CI narration (media.yml catch-up after the release merges); merge main in and run package.py again once it has landed"""
+
+[[asset]]
+name = "short-finding"
+status = "skipped"
+note = """Shorts are not built for this release; the bank posts and narrated video carry it"""
+
+[[asset]]
+name = "short-limits"
+status = "skipped"
+note = """Shorts are not built for this release; the bank posts and narrated video carry it"""
