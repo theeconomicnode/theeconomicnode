@@ -181,20 +181,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>From 2016 to 2024, Bitcoin's fee rates were higher when blocks came slower.</b> Picture two weeks in which Bitcoin produces 9 blocks for every 10 it produced in the two weeks before. That is what we mean by 10% slower. On average, a typical fee rate of 100 in the first two weeks went with about 136 in the second. A fee rate is the fee offered for each unit of room. It is not what anyone paid in total.</li>
-<li><b>The cheapest rates rose most.</b> From 2016 to 2024, when blocks came 10% slower, fee rates for the cheapest tenth of each block's room were about 79% higher. For the dearest tenth, about 16%.</li>
-<li><b>Two things we could not settle.</b> Is the effect stronger when blocks are already full? Is it stronger when a few large groups of miners produce most of the blocks? The data did not settle either.</li>
-<li><b>What it doesn't show:</b> why. This cannot say what any miner intended, and it does not rule out that some miners hold back room.</li>
+<li><b>From 2016 to 2024, fee rates were higher when blocks came slower.</b> In two weeks with 9 <a href="/glossary/#block">blocks</a> for every 10 in the two before, a typical fee rate of 100 went, on average, with about 136. A fee rate is the fee offered per unit of room, not what anyone paid in total.</li>
+<li><b>The cheapest rates rose most:</b> about 79% higher for the cheapest tenth of each block's room, 16% for the dearest. No <a href="#evidence">range</a> reaches zero.</li>
+<li><b>Two things we could not settle:</b> whether the effect is stronger when blocks are already full, and when a few large miner groups make most blocks.</li>
+<li><b>What it doesn't show:</b> why. It can't say what any miner intended, and does not rule out miners holding back room.</li>
 </ul>
-<p>These are estimates. Each has a range, which shows how far the figure shifts when we redo the sum on different stretches of those years. No range for these three figures reaches zero. The ranges are in the table under the first chart. <a href="#evidence">How these ranges were made</a>.</p>
-<p>Below: one possible reason the cheap end rose most, and why the data cannot yet tell ordinary competition from miners holding back room.</p>
+<p>Below: why the cheap end may have moved most, and what the data cannot tell.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
 <h2>What this means for you</h2>
-<p>In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.</p>
-<p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.</p>
+<p>If you have ever wondered why a Bitcoin fee moves, this is one piece of it. In the years we studied, 2016 to 2024, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.</p>
+<p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. Each <a href="/glossary/#block">block</a> is capped in size, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.</p>
 
 <figure class="fig" id="chart-ends">
 <p class="ctitle">With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher</p>
@@ -248,12 +247,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>The surprising part</h2>
-<p>The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. The cheap end is the fee rate at the cheapest-tenth point of each block.</p>
+<p>The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate for the cheapest tenth of each block's room.</p>
 <p>Why would that be? One possible reason: when room is short, the lowest bids may be the first left out, so those senders may bid up. Higher bidders may have got in anyway. We did not test that.</p>
 <p>Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.</p>
 
 <figure class="fig" id="chart-scatter">
-<p class="ctitle">When bitcoin blocks came slower, fees were higher</p>
+<p class="ctitle">When blocks slowed, the typical fee rate rose in 78 of 124 two-week pairs</p>
 <p class="csub">How blocks per day changed (across) and how the typical fee rate changed (up) between two-week periods, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" width="600" height="406" role="img">
 <line x1="487.7" y1="24" x2="487.7" y2="322" stroke="var(--line)" stroke-width="1"/>
@@ -790,7 +789,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the average pattern. 3 pairs drawn at the edge.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the dots lean up to the right: with fewer blocks a day, the typical fee rate was usually higher. Each dot compares one two-week period with the one before. The orange line is the average pattern, after allowing for price moves: about 36% higher with 10% fewer blocks a day.</p>
+<p class="read"><b>How to read this:</b> the dots lean up to the right: when blocks came slower, the typical fee rate rose in 78 of the 124 pairs where they did (and fell in 65 of the 117 where they came faster). Each dot compares one two-week period with the one before. The orange line is the average pattern, after allowing for price moves: about 36% higher with 10% fewer blocks a day.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
@@ -807,7 +806,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>What we can't tell</h2>
 <p>Three limits matter most:</p>
 <ul>
-<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">why a transaction is not a payment</a>).</li>
 <li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
 <li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
 </ul>
@@ -820,7 +819,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <!-- /next-questions --></div>
 
 <h2>Questions</h2>
-<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.</p></div>
+<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.</p></div>
 <div class="qa"><h3>Why does the pace of blocks change at all?</h3><p>Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.</p></div>
 <div class="qa"><h3>Does this show that miners hold back space?</h3><p>No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.</p></div>
 <div class="qa"><h3>Why leave out 2025 and 2026?</h3><p>Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.</p></div>
@@ -898,7 +897,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.</p>
 <p>The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?</p>
 <figure class="fig" id="chart-supply">
-<p class="ctitle">Bitcoin's pace of blocks drifted from one two-week period to the next</p>
+<p class="ctitle">Bitcoin made between about 104 and 175 blocks a day, not a steady 144</p>
 <p class="csub">Blocks per day in each two-week period, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <line x1="46" y1="240.0" x2="584" y2="240.0" stroke="var(--line)" stroke-width="1"/>
@@ -959,7 +958,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: <b>not established</b>.</p>
 <p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
-<p class="ctitle">Fuller blocks, mining concentration: effect on bitcoin fees not settled</p>
+<p class="ctitle">Two tests, no clear answer: fuller blocks and mining concentration</p>
 <p class="csub">Change in how strongly fees respond, as a share of the usual response, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
@@ -1034,7 +1033,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
 <h3 id="limits">All four limits</h3>
 <ul>
-<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">why a transaction is not a payment</a>).</li>
 <li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
 <li><b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We bound that uncertainty rather than guess.</li>
 <li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
