@@ -1,57 +1,51 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-discovery",
- "post_sha256": "f443aac264eaadf7da048f5c5ee737b0eeb6f0ceb54d246c1a47d47e69fc4dea",
+ "post_sha256": "14e1d7e81541dc9d185ee5c9284a366c752e21fafd7b0c9a3b9d3c26c22beacd",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "abb4302dc2ee1554e51c09c907e6c8c1ac90ba20851183f8cf4166342a947d2c",
+ "source_sha256": "0ab5a103e26188fa2e94e9a63a3d2b3569782f9cea391a0f54150e2a71a9c3c5",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0197,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 28390,
-  "completion_tokens": 6140,
-  "total_tokens": 34530,
+  "prompt_tokens": 28160,
+  "completion_tokens": 5084,
+  "total_tokens": 33244,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4957,
+   "reasoning_tokens": 4072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The opening is a bare answer, and the second parts do not stand alone.",
+ "verdict": "Hold for the opening and revise the second parts so they stand alone or become link pointers.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening, “four times as often,” gives a bare answer before saying what is being compared.",
-   "fix": "Replace it with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+   "problem": "“Four times: mid vs tiny” opens with a number but does not say what it counts.",
+   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.” Then give the finding and the hidden-lock limit."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“a lock naming several keys” does not explain to a newcomer how keys relate to Bitcoin coins.",
-   "fix": "Before the finding, add: “Bitcoin coins are opened with digital keys.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” points back to a finding that a reader of this part may not see. These parts are not solely link pointers.",
-   "fix": "On Bluesky and Nostr, replace the text with “The study, with its data and limits:” and retain the link. Cut the X part."
+   "problem": "“What it doesn't show” points to the first part. The caveat part does not identify the Bitcoin finding on its own.",
+   "fix": "Cut the second part on X. On Bluesky and Nostr, replace its caveat with “The study, with its data and limits:” and keep the link."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the discovery cards appear as described in the supplied alt text."
+ ],
  "responses": {}
 }

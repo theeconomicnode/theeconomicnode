@@ -1,67 +1,60 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-short-finding",
- "post_sha256": "cd68b50a662bba61b4b36945d81a3d089e5f6f34657f0219b238cbc3e7698ada",
+ "post_sha256": "2e9416fe886dde5a12182ca7968870420b803a8f506fcbf1ad90ed4cfd37a360",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "abb4302dc2ee1554e51c09c907e6c8c1ac90ba20851183f8cf4166342a947d2c",
+ "source_sha256": "0ab5a103e26188fa2e94e9a63a3d2b3569782f9cea391a0f54150e2a71a9c3c5",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0197,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 28390,
-  "completion_tokens": 6140,
-  "total_tokens": 34530,
+  "prompt_tokens": 28160,
+  "completion_tokens": 5084,
+  "total_tokens": 33244,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4957,
+   "reasoning_tokens": 4072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise for newcomer comprehension and a self-contained title. The finding itself matches the source.",
+ "verdict": "Revise the video title and description opening, and remove the repeated finding.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube, part 1",
-   "problem": "“several-key locks” and “a lock naming several keys” do not explain how keys relate to Bitcoin coins.",
-   "fix": "Before the finding, add: “Bitcoin coins are opened with digital keys.”"
+   "where": "YouTube video title",
+   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither the finding nor the question.",
+   "fix": "Use: “Do bigger Bitcoin coins more often have a lock that names several keys?”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither a finding nor a question.",
-   "fix": "Use: “Do bigger Bitcoin coins more often have a lock that names several keys?”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, opening",
+   "problem": "“On Bitcoin from 2017 to 2025” leads directly into the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "The post begins with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "The first two paragraphs repeat the same finding almost verbatim.",
-   "fix": "Cut the second finding paragraph."
+   "where": "YouTube description",
+   "problem": "The second paragraph repeats the first paragraph's finding and hidden-lock qualification almost verbatim.",
+   "fix": "Cut the second paragraph."
   }
  ],
  "could_not_verify": [
-  "Whether the chart as rendered in the video retains its source, labels, period and caption; only a description of the video is supplied."
+  "The voice model, narration length, subtitles, chart and end-card display, and whether the narration faithfully reads the published text.",
+  "Human approval of the narrated text and the CC BY 4.0 designation."
  ],
  "responses": {}
 }

@@ -1,0 +1,52 @@
+{
+ "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
+ "post_sha256": "ad50d8ff03d1d8e0b7ed417b7fff34e133e6cf241133c0324eebff62662572c9",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0ab5a103e26188fa2e94e9a63a3d2b3569782f9cea391a0f54150e2a71a9c3c5",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0179,
+ "usage": {
+  "prompt_tokens": 28160,
+  "completion_tokens": 5084,
+  "total_tokens": 33244,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4072,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise the video title to state the question or finding; the description also needs the house opening.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video title",
+   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither the finding nor the question.",
+   "fix": "Use: “Do bigger Bitcoin coins more often have a lock that names several keys?”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, opening",
+   "problem": "“Do bigger Bitcoin coins more often have a lock that names several keys?” opens with a research question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+  }
+ ],
+ "could_not_verify": [
+  "The voice model, narration length, chapter timings, subtitles, chart display, and whether the narration faithfully reads the published text.",
+  "Human approval of the narrated text, the podcast's contents, and the CC BY 4.0 designation."
+ ],
+ "responses": {}
+}
