@@ -1,6 +1,8 @@
-<!--{"title":"Explore our data yourself, with free tools","description":"Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.","path":"/methods/notes/how-to-use-our-data/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Explore our Bitcoin data yourself | The Economic Node"}-->
-<h1>Explore our data yourself, with free tools</h1>
-<p class="lede">Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.</p>
+<!--{"title":"Can you download the numbers behind a study?","description":"Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.","path":"/methods/notes/how-to-use-our-data/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Explore our Bitcoin data yourself | The Economic Node","updated":"2026-12-20"}-->
+<h1>Can you download the numbers behind a study?</h1>
+<p class="lede">Yes. The numbers behind every study are free to download and use for any purpose, with no sign-up. You can open them in an ordinary spreadsheet, such as Excel or Google Sheets. If you only want to know what a study found, read the study itself. This guide is for readers who want to work with the numbers.</p>
+<p class="eg"><b>For example:</b> the file behind <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.</p>
+<p>Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.</p>
 <div class="note"><b>You don't need to be a researcher.</b> The code sections further down are for people who want to work directly with the numbers. If you just want to know what a study found, read the study or <a href="/methods/notes/asking-an-ai-about-a-study/">ask an AI assistant to explain it</a>. To see what exploring the data looks like, try this with no code. Open <a href="/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv">econ_shape.csv</a> in any spreadsheet (Excel, Google Sheets or LibreOffice). Each row is one day.
 <ol>
 <li>Keep only rows where <code>shape</code> is <code>simple</code>, <code>size</code> is <code>small</code> and <code>day</code> starts with 2025.</li>
@@ -10,7 +12,7 @@
 Comfortable with a little code, or want to ask an AI to do it for you? The sections below cover Python, DuckDB and R, and the <a href="/methods/notes/asking-an-ai-about-a-study/">AI guide</a> shows how to have a study's data explained in conversation.</div>
 
 <h2>Where the data lives</h2>
-<p>Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> that folder holds:</p>
+<p>Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> that folder holds:</p>
 <ul>
 <li><a href="/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;</li>
 <li><a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README.md</a>, which explains every column in words;</li>
@@ -91,8 +93,10 @@ print(ten.cite("does-anyone-price-in-bitcoin"))</code></pre>
 <p>Two cautions when you do:</p>
 <ul>
 <li><b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.</li>
-<li><b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's "What it doesn't show" section applies to anything you build from it.</li>
+<li><b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's "What it doesn't show" section applies to anything you build from it.</li>
 </ul>
 
 <h2>Citing what you build</h2>
 <p>CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href="/challenge/">tell us</a>: a confirmed error is corrected in a new, dated version.</p>
+
+<p class="next"><b>Read this next:</b> <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> Its data file is the one used in every example on this page.</p>

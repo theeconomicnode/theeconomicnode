@@ -164,6 +164,16 @@ STUDY = {
 
 
 class Zenodo(unittest.TestCase):
+    def test_revised_study_is_cited_by_its_superseded_doi_until_the_new_one_exists(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'a-study'))
+            with open(os.path.join(d, 'a-study', 'study.json'), 'w', encoding='utf-8') as f:
+                json.dump({'supersedes': [{'version': '1.2', 'doi': '10.5281/zenodo.7'},
+                                          {'version': '1.1', 'doi': '10.5281/zenodo.3'}]}, f)
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'a-study', 'doi': ''}, d), '10.5281/zenodo.7')
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'a-study', 'doi': '10.5281/zenodo.9'}, d), '10.5281/zenodo.9')
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'no-such-study', 'doi': ''}, d), '')
+
     def test_standard_fields(self):
         m = json.loads(zenodo_meta.zenodo(STUDY))
         self.assertEqual(m['creators'], [{'name': 'The Economic Node'}])
