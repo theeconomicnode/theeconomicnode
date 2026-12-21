@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap.">
+<meta name="description" content="On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed multisig locks at least four times as often as tiny coins; hidden locks could erase the 2023–25 gap.">
 <title>Bitcoin: do bigger coins more often show multisig locks?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -170,139 +170,102 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="muted">On Bitcoin, how coins of different sizes were locked when they were spent, 2013 to 2025, read from the public record.</p>
 
 <div id="article">
-<p class="lede">Many businesses ask for two signatures on a large cheque but only one on a small cheque. Bitcoin has its own version of a two-signature rule. Its money is held as separate amounts, called <dfn>coins</dfn>, each opened with a digital key. Some coins have a lock that needs several keys, for example any 2 of 3: a <dfn>multisig lock</dfn>. A coin's lock shows when the coin is spent. So: were bigger coins more often under multisig locks?</p>
+<p class="lede">Many businesses ask for two signatures on a large cheque but only one on a small cheque. On Bitcoin, money is held as separate amounts, called <dfn>coins</dfn>, each opened with a digital key. Some coins have a lock that needs several keys, for example any 2 of 3: a <dfn>multisig lock</dfn>. A coin's lock shows when the coin is spent. So we checked whether bigger coins showed multisig locks more often. The record shows coins, not their owners.</p>
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap.</b></p>
+<p><b>On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed multisig locks at least four times as often as tiny coins; hidden locks could erase the 2023–25 gap.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Mid-sized coins, far more often:</b> picture 100 spends on Bitcoin of coins worth 0.1 to 1 bitcoin in 2020–22. About 24 showed a multisig lock. For coins under 0.01 bitcoin, about 4 did.</li>
+<li><b>Mid-sized coins, far more often:</b> picture 100 mid-sized coins (a tenth of a bitcoin up to one bitcoin) spent alone in 2020–22. About 24 showed a multisig lock. Of every 100 tiny coins (under a hundredth of a bitcoin), about 4 did.</li>
 <li><b>Bitcoin size or dollar value:</b> sorted by size in bitcoin, the share stopped climbing above mid-sized coins. Sorted by dollar value, it kept climbing in 2020–25.</li>
-<li><b>Checked on fresh data:</b> we explored 1 in 100 Bitcoin transactions, then checked the other 99 from the same years. Later years are not yet tested.</li>
+<li><b>Checked on fresh data:</b> we explored 1 in 100 transactions, then checked the other 99 from the same years. Later years are not yet tested.</li>
 <li><b>What it doesn't show:</b> that bigger coins were safer, or that people with more at stake protect it better. A coin is not anyone's holdings, and in 2023–25 a newer format can hide multisig locks, enough to erase the gap.</li>
 </ul>
-<p>Below: what this means for you, the surprise in dollar terms, the strongest counterargument, and what the record hides.</p>
+<p>Below: the surprise in dollar terms, the strongest counterargument, and what the record hides.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study of multisig locks revealed when bitcoin is spent has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
 
 <h2>What this means for you</h2>
-<p>Stricter sign-off for bigger sums is an old habit in money, from company cheques to bank transfers. On Bitcoin, the record of spending shows a pattern that looks like it. From 2017 to 2025, tiny coins rarely showed multisig locks, and coins from about a tenth of a bitcoin did several times as often.</p>
+<p>If your bank asks for a second approval before you move a large sum, you know the habit. Bitcoin's record shows coins, though, not people: it can't say who locked a coin, or why.</p>
+<p>Stricter sign-off for bigger sums is an old habit in money, from company cheques to bank transfers. On Bitcoin, the record of spending shows a pattern that looks like it. From 2017 to 2025, tiny coins rarely showed multisig locks. Mid-sized coins did several times as often.</p>
 <p>If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. Grouped by size in bitcoin, multisig locks showed up least for tiny coins and most for coins of about 0.1 to 10 bitcoin. That is what spending showed. It is not a finding about how holders choose to protect their coins or how anyone should lock theirs, and it says nothing about price.</p>
 
-<figure class="fig" id="chart-bands">
-<p class="ctitle">On Bitcoin, mid-sized coins revealed multisig locks most often</p>
-<p class="csub">Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
-<line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
-<text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
-<line x1="44" x2="522" y1="169.3" y2="169.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="38" y="173.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
-<line x1="44" x2="522" y1="92.7" y2="92.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="38" y="96.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
-<line x1="44" x2="522" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30%</text>
-<text x="44.0" y="264.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">Under 0.01</text>
-<text x="139.6" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">0.01–0.1</text>
-<text x="235.2" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">0.1–1</text>
-<text x="330.8" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">1–10</text>
-<text x="426.4" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">10–100</text>
-<text x="522.0" y="264.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">100+</text>
-<text x="283.0" y="282.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Coin size, bitcoin</text>
-<polyline points="44.0,185.3 139.6,192.1 235.2,149.5 330.8,89.7 426.4,114.3 522.0,186.5" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<circle cx="44.0" cy="185.3" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="139.6" cy="192.1" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="235.2" cy="149.5" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="330.8" cy="89.7" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="426.4" cy="114.3" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="522.0" cy="186.5" r="4" fill="currentColor" fill-opacity="0.7"/>
-<polyline points="44.0,207.9 139.6,171.8 235.2,85.1 330.8,75.2 426.4,143.9 522.0,83.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="44.0" cy="207.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="139.6" cy="171.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="235.2" cy="85.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="330.8" cy="75.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="426.4" cy="143.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="522.0" cy="83.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<polyline points="44.0,214.6 139.6,176.6 235.2,64.3 330.8,58.7 426.4,132.5 522.0,192.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.78" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="44.0" cy="214.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="139.6" cy="176.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="235.2" cy="64.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="330.8" cy="58.7" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="426.4" cy="132.5" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="522.0" cy="192.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<polyline points="44.0,242.4 139.6,211.2 235.2,160.8 330.8,164.3 426.4,175.4 522.0,179.0" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="44.0" cy="242.4" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="139.6" cy="211.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="235.2" cy="160.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="330.8" cy="164.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="426.4" cy="175.4" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="522.0" cy="179.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<text x="530" y="87.1" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2017–19</text>
-<text x="530" y="183.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2023–25</text>
-<text x="530" y="198.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2013–16</text>
-<text x="530" y="213.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2020–22</text>
+<figure class="fig" id="chart-gap">
+<p class="ctitle">Bitcoin: mid-sized coins showed multisig locks at least 4 times as often as tiny</p>
+<p class="csub">Share of coins spent alone that showed a lock for several keys, by coin size, 2017 to Dec 17, 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
+<rect x="44" y="17" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
+<text x="60" y="27" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Tiny coins (under 0.01 bitcoin)</text>
+<rect x="290" y="17" width="11" height="11" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="306" y="27" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Mid-sized coins (0.1 to 1 bitcoin)</text>
+<line x1="44" x2="584" y1="240.0" y2="240.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="244.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="584" y1="173.3" y2="173.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="177.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
+<line x1="44" x2="584" y1="106.7" y2="106.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="110.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="584" y1="40.0" y2="40.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="44.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30%</text>
+<rect x="74.0" y="206.9" width="58.0" height="33.1" fill="currentColor" fill-opacity="0.38"/>
+<text x="103.0" y="200.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">5.0%</text>
+<rect x="136.0" y="100.1" width="58.0" height="139.9" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="165.0" y="94.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">21.0%</text>
+<text x="134.0" y="258.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2017–19</text>
+<rect x="254.0" y="212.7" width="58.0" height="27.3" fill="currentColor" fill-opacity="0.38"/>
+<text x="283.0" y="206.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">4.1%</text>
+<rect x="316.0" y="82.0" width="58.0" height="158.0" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="345.0" y="76.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">23.7%</text>
+<text x="314.0" y="258.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2020–22</text>
+<rect x="434.0" y="236.9" width="58.0" height="3.1" fill="currentColor" fill-opacity="0.38"/>
+<text x="463.0" y="230.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">0.5%</text>
+<rect x="496.0" y="165.9" width="58.0" height="74.1" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="525.0" y="159.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">11.1%</text>
+<text x="494.0" y="258.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2023–25</text>
+<text x="494.0" y="274.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">locks can be hidden</text>
 </svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 354" width="420" height="354" role="img">
-<line x1="50" x2="331" y1="282.0" y2="282.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
-<text x="44" y="286.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
-<line x1="50" x2="331" y1="194.0" y2="194.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="44" y="198.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10%</text>
-<line x1="50" x2="331" y1="106.0" y2="106.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="44" y="110.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
-<line x1="50" x2="331" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30%</text>
-<text x="50.0" y="302.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Under 0.01</text>
-<text x="106.2" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.01–0.1</text>
-<text x="162.4" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.1–1</text>
-<text x="218.6" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1–10</text>
-<text x="274.8" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10–100</text>
-<text x="331.0" y="319.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100+</text>
-<text x="190.5" y="340.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Coin size, bitcoin</text>
-<polyline points="50.0,212.3 106.2,220.2 162.4,171.3 218.6,102.6 274.8,130.8 331.0,213.7" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<circle cx="50.0" cy="212.3" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="106.2" cy="220.2" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="162.4" cy="171.3" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="218.6" cy="102.6" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="274.8" cy="130.8" r="4" fill="currentColor" fill-opacity="0.7"/>
-<circle cx="331.0" cy="213.7" r="4" fill="currentColor" fill-opacity="0.7"/>
-<polyline points="50.0,238.3 106.2,196.8 162.4,97.3 218.6,86.0 274.8,164.8 331.0,95.0" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="50.0" cy="238.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="106.2" cy="196.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="162.4" cy="97.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="218.6" cy="86.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="274.8" cy="164.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<circle cx="331.0" cy="95.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
-<polyline points="50.0,245.9 106.2,202.3 162.4,73.5 218.6,67.0 274.8,151.8 331.0,220.2" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.78" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="50.0" cy="245.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="106.2" cy="202.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="162.4" cy="73.5" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="218.6" cy="67.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="274.8" cy="151.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<circle cx="331.0" cy="220.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
-<polyline points="50.0,277.9 106.2,242.1 162.4,184.2 218.6,188.2 274.8,201.0 331.0,205.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="50.0" cy="277.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="106.2" cy="242.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="162.4" cy="184.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="218.6" cy="188.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="274.8" cy="201.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<circle cx="331.0" cy="205.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
-<text x="340" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2017–19</text>
-<text x="340" y="209.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2023–25</text>
-<text x="340" y="226.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2013–16</text>
-<text x="340" y="243.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2020–22</text>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 345" width="420" height="345" role="img">
+<rect x="50" y="19" width="12" height="12" fill="currentColor" fill-opacity="0.38"/>
+<text x="68" y="30" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Tiny coins (under 0.01 bitcoin)</text>
+<rect x="50" y="38" width="12" height="12" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="68" y="49" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Mid-sized coins (0.1 to 1 bitcoin)</text>
+<line x1="50" x2="402" y1="293.0" y2="293.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="297.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="50" x2="402" y1="216.7" y2="216.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="220.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10%</text>
+<line x1="50" x2="402" y1="140.3" y2="140.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="144.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<line x1="50" x2="402" y1="64.0" y2="64.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="68.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30%</text>
+<rect x="66.8" y="255.1" width="39.9" height="37.9" fill="currentColor" fill-opacity="0.38"/>
+<text x="86.7" y="249.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">5.0%</text>
+<rect x="110.7" y="132.8" width="39.9" height="160.2" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="130.6" y="126.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">21.0%</text>
+<text x="108.7" y="313.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2017–19</text>
+<rect x="184.1" y="261.7" width="39.9" height="31.3" fill="currentColor" fill-opacity="0.38"/>
+<text x="204.1" y="255.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">4.1%</text>
+<rect x="228.0" y="112.1" width="39.9" height="180.9" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="247.9" y="106.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">23.7%</text>
+<text x="226.0" y="313.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2020–22</text>
+<rect x="301.4" y="289.4" width="39.9" height="3.6" fill="currentColor" fill-opacity="0.38"/>
+<text x="321.4" y="283.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">0.5%</text>
+<rect x="345.3" y="208.1" width="39.9" height="84.9" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="365.3" y="202.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">11.1%</text>
+<text x="343.3" y="313.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2023–25</text>
+<text x="343.3" y="332.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">locks can be hidden</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is a period. In 2017–19 and 2020–22 the share climbs from tiny coins to coins of 0.1 to 10 bitcoin, then levels off or dips. The 2023–25 line sits lower at every size; part of that may be locks the newer format hides.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size (bitcoin)</th><th>2013–16</th><th>2017–19</th><th>2020–22</th><th>2023–25</th></tr></thead><tbody><tr><td>Under 0.01</td><td>7.9%</td><td>5.0%</td><td>4.1%</td><td>0.5%</td></tr><tr><td>0.01–0.1</td><td>7.0%</td><td>9.7%</td><td>9.1%</td><td>4.5%</td></tr><tr><td>0.1–1</td><td>12.6%</td><td>21.0%</td><td>23.7%</td><td>11.1%</td></tr><tr><td>1–10</td><td>20.4%</td><td>22.3%</td><td>24.4%</td><td>10.7%</td></tr><tr><td>10–100</td><td>17.2%</td><td>13.3%</td><td>14.8%</td><td>9.2%</td></tr><tr><td>100+</td><td>7.8%</td><td>21.3%</td><td>7.0%</td><td>8.7%</td></tr></tbody></table></div></details>
-<p class="src">Source: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/outputs/bands.csv">The Economic Node, shares by coin size and period</a>.</p>
+<p class="read"><b>How to read this:</b> each pair of bars is one period. Grey is tiny coins, orange is mid-sized coins. In every period the orange bar is at least four times as tall. In 2023–25 a newer format can hide multisig locks, enough to erase that gap.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size</th><th>2017–19</th><th>2020–22</th><th>2023–25</th></tr></thead><tbody><tr><td>Tiny coins (under 0.01 bitcoin)</td><td>5.0%</td><td>4.1%</td><td>0.5%</td></tr><tr><td>Mid-sized coins (0.1 to 1 bitcoin)</td><td>21.0%</td><td>23.7%</td><td>11.1%</td></tr><tr><td>Times as often</td><td>4.23</td><td>5.78</td><td>23.66</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/outputs/bands.csv">The Economic Node, shares by coin size and period</a>. This counts coins, not people or wealth.</p>
 </figure>
 
 <h2>The surprising part</h2>
-<p>The lack of a further climb above 0.1–1 bitcoin holds only when coins are grouped by their size in bitcoin. Grouped by dollar value on the day, the climb carried on. In 2020–22, 16.7% of single-coin spends worth $1,000 to $10,000 revealed a multisig lock, against 28.9% of those worth $10,000 to $100,000.</p>
+<p>Above mid-sized coins, the lack of a further climb holds only when coins are grouped by their size in bitcoin. Grouped by dollar value on the day, the climb carried on. In 2020–22, about 17 of every 100 coins spent alone and worth $1,000 to $10,000 showed a multisig lock. Of every 100 coins worth ten times as much, about 29 did.</p>
 <p>The price moved so much that the same coin size in bitcoin lands in different dollar groups on different days. We report both readings rather than choose. The study shows a climb from tiny coins in both, and a leveling in the bitcoin reading only.</p>
 
 <figure class="fig" id="chart-dollars">
@@ -418,7 +381,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>How we measured, in short</h2>
 <p>Take one spend that moves a single coin of 0.5 bitcoin in 2021. Spending lays out the coin's lock. If the lock names several keys, such as any 2 of 3, we count a multisig lock; if it names one key, we don't.</p>
-<p>We sorted every such spend from January 1, 2013 to December 17, 2025 into six coin sizes and four periods. Then we worked out the share revealing a multisig lock in each. Our count reads the lock's written pattern; it does not check how many keys actually signed. The full method is in <a href="#how-we-measured">Methods and full results</a>.</p>
+<p>We sorted every such spend from 2013 to late 2025 into six coin sizes and four periods. Then we worked out the share revealing a multisig lock in each. Our count reads the lock's written pattern; it does not check how many keys actually signed. The full method is in <a href="#how-we-measured">Methods and full results</a>.</p>
 
 <h2>What we can't tell</h2>
 <p>Three limits matter most:</p>
@@ -503,6 +466,113 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <p>In 2023–25 the shares were 0.5% and 11.1%, so the visible ratio was larger still, about 24 times. That does not mean the gap between small and mid-sized coins widened. Both shares fell, and the small-coin share fell much faster, for reasons the next sections explain.</p>
 <h3>Bigger coins did not show a further climb</h3>
 <p>Spends of single coins of 1 to 10 bitcoin revealed multisig locks about as often as coins of 0.1 to 1 bitcoin (1.06, 1.03, 0.96 times as often in 2017–19, 2020–22 and 2023–25). Bigger coins mostly did so less often: in 2020–22, 14.8% of spends of 10 to 100 bitcoin did, against 24.4% at 1 to 10. In every tested period, our test ruled out a rise of 50% or more beyond the 0.1–1 group. That is not proof of a flat level: a fall also passes. The biggest group, 100 bitcoin or more, has far fewer spends than the others, so its share swings from period to period and we give its single figures little weight.</p>
+<p>The chart below shows every coin size in all four periods. The article's main chart draws two of its sizes in three of its periods.</p>
+<figure class="fig" id="chart-bands">
+<p class="ctitle">On Bitcoin, mid-sized coins revealed multisig locks most often</p>
+<p class="csub">Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
+<line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="522" y1="169.3" y2="169.3" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="173.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
+<line x1="44" x2="522" y1="92.7" y2="92.7" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="96.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="522" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30%</text>
+<text x="44.0" y="264.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">Under 0.01</text>
+<text x="139.6" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">0.01–0.1</text>
+<text x="235.2" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">0.1–1</text>
+<text x="330.8" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">1–10</text>
+<text x="426.4" y="264.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">10–100</text>
+<text x="522.0" y="264.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">100+</text>
+<text x="283.0" y="282.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Coin size, bitcoin</text>
+<polyline points="44.0,185.3 139.6,192.1 235.2,149.5 330.8,89.7 426.4,114.3 522.0,186.5" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="44.0" cy="185.3" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="139.6" cy="192.1" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="235.2" cy="149.5" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="330.8" cy="89.7" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="426.4" cy="114.3" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="522.0" cy="186.5" r="4" fill="currentColor" fill-opacity="0.7"/>
+<polyline points="44.0,207.9 139.6,171.8 235.2,85.1 330.8,75.2 426.4,143.9 522.0,83.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="207.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="139.6" cy="171.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="235.2" cy="85.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="330.8" cy="75.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="426.4" cy="143.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="522.0" cy="83.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<polyline points="44.0,214.6 139.6,176.6 235.2,64.3 330.8,58.7 426.4,132.5 522.0,192.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.78" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="214.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="139.6" cy="176.6" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="235.2" cy="64.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="330.8" cy="58.7" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="426.4" cy="132.5" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="522.0" cy="192.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<polyline points="44.0,242.4 139.6,211.2 235.2,160.8 330.8,164.3 426.4,175.4 522.0,179.0" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="44.0" cy="242.4" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="139.6" cy="211.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="235.2" cy="160.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="330.8" cy="164.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="426.4" cy="175.4" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="522.0" cy="179.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="530" y="87.1" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2017–19</text>
+<text x="530" y="183.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2023–25</text>
+<text x="530" y="198.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2013–16</text>
+<text x="530" y="213.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">2020–22</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 354" width="420" height="354" role="img">
+<line x1="50" x2="331" y1="282.0" y2="282.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="286.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0%</text>
+<line x1="50" x2="331" y1="194.0" y2="194.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="198.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10%</text>
+<line x1="50" x2="331" y1="106.0" y2="106.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="110.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">20%</text>
+<line x1="50" x2="331" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">30%</text>
+<text x="50.0" y="302.0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Under 0.01</text>
+<text x="106.2" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.01–0.1</text>
+<text x="162.4" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.1–1</text>
+<text x="218.6" y="319.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1–10</text>
+<text x="274.8" y="302.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10–100</text>
+<text x="331.0" y="319.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100+</text>
+<text x="190.5" y="340.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Coin size, bitcoin</text>
+<polyline points="50.0,212.3 106.2,220.2 162.4,171.3 218.6,102.6 274.8,130.8 331.0,213.7" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="50.0" cy="212.3" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="106.2" cy="220.2" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="162.4" cy="171.3" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="218.6" cy="102.6" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="274.8" cy="130.8" r="4" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="331.0" cy="213.7" r="4" fill="currentColor" fill-opacity="0.7"/>
+<polyline points="50.0,238.3 106.2,196.8 162.4,97.3 218.6,86.0 274.8,164.8 331.0,95.0" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="238.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="106.2" cy="196.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="162.4" cy="97.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="218.6" cy="86.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="274.8" cy="164.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<circle cx="331.0" cy="95.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.55"/>
+<polyline points="50.0,245.9 106.2,202.3 162.4,73.5 218.6,67.0 274.8,151.8 331.0,220.2" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="0.78" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="245.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="106.2" cy="202.3" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="162.4" cy="73.5" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="218.6" cy="67.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="274.8" cy="151.8" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<circle cx="331.0" cy="220.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="0.78"/>
+<polyline points="50.0,277.9 106.2,242.1 162.4,184.2 218.6,188.2 274.8,201.0 331.0,205.1" fill="none" stroke="var(--c0, #c2571a)" stroke-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="277.9" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="106.2" cy="242.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="162.4" cy="184.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="218.6" cy="188.2" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="274.8" cy="201.0" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<circle cx="331.0" cy="205.1" r="4" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="340" y="99.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2017–19</text>
+<text x="340" y="209.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2023–25</text>
+<text x="340" y="226.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2013–16</text>
+<text x="340" y="243.1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">2020–22</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line is a period. In 2017–19 and 2020–22 the share climbs from tiny coins to coins of 0.1 to 10 bitcoin, then levels off or dips. The 2023–25 line sits lower at every size; part of that may be locks the newer format hides.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size (bitcoin)</th><th>2013–16</th><th>2017–19</th><th>2020–22</th><th>2023–25</th></tr></thead><tbody><tr><td>Under 0.01</td><td>7.9%</td><td>5.0%</td><td>4.1%</td><td>0.5%</td></tr><tr><td>0.01–0.1</td><td>7.0%</td><td>9.7%</td><td>9.1%</td><td>4.5%</td></tr><tr><td>0.1–1</td><td>12.6%</td><td>21.0%</td><td>23.7%</td><td>11.1%</td></tr><tr><td>1–10</td><td>20.4%</td><td>22.3%</td><td>24.4%</td><td>10.7%</td></tr><tr><td>10–100</td><td>17.2%</td><td>13.3%</td><td>14.8%</td><td>9.2%</td></tr><tr><td>100+</td><td>7.8%</td><td>21.3%</td><td>7.0%</td><td>8.7%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/outputs/bands.csv">The Economic Node, shares by coin size and period</a>.</p>
+</figure>
 <h3>Grouped by dollar value, bigger coins kept climbing</h3>
 <p>The lack of a further climb above 0.1–1 bitcoin holds only when coins are grouped by their size in bitcoin. Grouped by dollar value on the day, the climb from small coins appeared in every period, including 2013–16, and in 2020–25 it carried on past the point where the bitcoin groups stopped climbing. In 2020–22, 16.7% of single-coin spends worth $1,000 to $10,000 revealed a multisig lock, against 28.9% of those worth $10,000 to $100,000; in 2023–25, 6.1% and 12.4%. The dollar groups have different edges from the bitcoin ones, and a coin's dollar value is only its value at that day's closing price, not what anyone paid or was paid. Because the price moved so much, the same coin size in bitcoin lands in different dollar groups on different days, which changes the mix of coins in each group without anyone doing anything differently. We set the dollar grouping up beforehand as a check that decides nothing on its own, and we report the difference rather than choose between them. So the study does not show that multisig locks level off as the value at stake grows; it shows a climb from tiny coins in both readings, and a leveling in the bitcoin reading only.</p>
 <h3>A newer format hides some locks, most of all in 2023–25</h3>
@@ -597,6 +667,17 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <h3 id="limits">What we can't tell</h3>
 <p>The biggest limit is what the record hides. Taproot can make a multisig spend look like a one-key spend, so in 2023–25 we can't tell whether locks on small coins really changed or were simply hidden; under the extreme ceiling above, the climb from tiny coins reverses as a point estimate in that period. For 2017–22 the ceiling leaves the climb in place.</p>
 <p>We also can't say who spent any coin, or why it was locked the way it was. We see coins only when they move, so coins that sit untouched for years are under-counted, and locks we can't see are never guessed at. And the share of spends revealing a multisig lock is not the share of all bitcoin held that way. Our count reads each lock's written pattern; it does not check how many keys actually signed.</p>
+<h3 id="article-in-full">The article's short wording, in full</h3>
+<p>The article calls coins of 0.1 to 1 bitcoin "mid-sized" and coins under 0.01 bitcoin "tiny", gives shares as counts in every 100, and gives dates by year. The same statements in full:</p>
+<ul>
+<li><b>The finding.</b> On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap.</li>
+<li><b>The worked example.</b> Picture 100 spends on Bitcoin of coins worth 0.1 to 1 bitcoin in 2020–22. About 24 showed a multisig lock. For coins under 0.01 bitcoin, about 4 did. The shares are 23.7% and 4.1%.</li>
+<li><b>The pattern over the whole period.</b> From 2017 to 2025, tiny coins rarely showed multisig locks, and coins from about a tenth of a bitcoin did several times as often.</li>
+<li><b>The dollar groups.</b> In 2020–22, 16.7% of single-coin spends worth $1,000 to $10,000 revealed a multisig lock, against 28.9% of those worth $10,000 to $100,000.</li>
+<li><b>The dates.</b> We sorted every such spend from January 1, 2013 to December 17, 2025 into six coin sizes and four periods.</li>
+<li><b>The opening.</b> Bitcoin has its own version of a two-signature rule. Its money is held as separate amounts, called coins, each opened with a digital key. So: were bigger coins more often under multisig locks? The study answers the narrower question of what spending revealed.</li>
+<li><b>The check.</b> We explored 1 in 100 Bitcoin transactions, then checked the other 99 from the same years. Later years are not yet tested.</li>
+</ul>
 <h3 id="what-this-adds">What this adds to earlier work</h3>
 <p>Earlier work has counted how common multisig setups are, not how their use varies with the amount at stake. <a href="https://studio.glassnode.com/charts/transactions.SpentOutputTypesShare">Glassnode's chart of spent output types</a> shows, over time, the share of spent coins in each script format, which mixes multisig setups with other uses of the same formats and does not split them by amount. <a href="https://arxiv.org/abs/2612.21075">Bitcoin Data Labs (2026, arXiv 2612.21075)</a> study when holders move coins after wallet flaws are disclosed, 2013 to 2026: multisig vaults moved later than single-key coins after a 2026 theft, larger vaults later still, and no multisig coin was drained; they do not measure how common such setups are by amount. In the work we read, we found no measure of multisig use across amount bands with the effect of the newer hidden format bounded. This study adds one, 2013 to 2025, from our own node, with a test fixed in advance and the amounts measured both in bitcoin and in dollars. Our search was not exhaustive, so we do not claim to be first.</p>
 </section>
