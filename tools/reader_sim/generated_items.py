@@ -89,6 +89,13 @@ def listings(root, add):
     return items
 
 
+def layer_leads(root, add):
+    items = []
+    for k, text in (json.load(open(os.path.join(root, 'site.json'), encoding='utf-8')).get('layer_leads') or {}).items():
+        if not k.startswith('_'): _add(items, add, f'site:layer-lead:{k}', 'page_lede', text)
+    return items
+
+
 def emails(root, add):
     items = []
     p = os.path.join(root, 'distribution', 'welcome-email.md')
@@ -113,6 +120,7 @@ COLLECTORS = {   # source id -> (collector, files it claims: globs from the repo
     'video and podcast text': (media, ['distribution/media/*.toml', 'distribution/queue/*/video.json']),
     'account bios': (bios, ['distribution/profile.toml']),
     'listings, llms.txt, feeds': (listings, ['distribution/submissions/*.toml', 'dist/llms*.txt', 'dist/feed.json', 'dist/feed.xml', 'dist/podcast/feed.xml']),
+    'study section leads': (layer_leads, ['site.json']),
     'welcome email and digest': (emails, ['distribution/welcome-email.md', 'tools/distribute/digest.py', 'tools/distribute/welcome.py']),
 }
 
