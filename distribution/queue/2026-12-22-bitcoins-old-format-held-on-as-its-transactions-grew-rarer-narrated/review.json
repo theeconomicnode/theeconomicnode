@@ -1,52 +1,67 @@
 {
  "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-narrated",
- "post_sha256": "23ec253c0697e2c5b171a06b4d3a1d0ee0243fbd2e86fc64bf799f950f5353dc",
+ "post_sha256": "53484cb5811cfbbfc7453de92324bf6220b404749da3295d1369e06a3fc4578b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f2ff84bc8d71ddcae8098dd2a383fa770b5b30689521a344aa922634b5af65f1",
+ "source_sha256": "aac5f59b09b70193b7ac2b83b9bfd50311a9ebf25ceb828edc0117202819c901",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0074,
+ "reviewed_with": 1,
+ "cost_usd": 0.0246,
  "usage": {
-  "prompt_tokens": 28830,
-  "completion_tokens": 9033,
-  "total_tokens": 37863,
+  "prompt_tokens": 26105,
+  "completion_tokens": 4637,
+  "total_tokens": 30742,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7449,
+   "reasoning_tokens": 4055,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The description and title use the study's format terminology without giving a newcomer its meaning.",
+ "verdict": "Hold for revision. The description leaves the study’s central distinction unclear and uses unexplained Bitcoin terms.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description, part 1",
-   "problem": "“A cheaper Bitcoin format,” “old-format transactions,” and “change” appear without explaining the address kinds or how Bitcoin returns change.",
-   "fix": "Open: “Pay with a banknote and you get change. Bitcoin transactions often return change too. When a cheaper kind of Bitcoin address arrived, did transactions from original addresses switch, or become fewer?”"
+   "rule": 2,
+   "where": "YouTube part 1, opening and finding",
+   "problem": "“Did old-format transactions switch, or just become fewer?” presents a choice that the following finding appears to answer. The study cannot split the decline between switching and fewer transactions.",
+   "fix": "Replace the question with: “Pay with a banknote and you get change. Bitcoin does the same: a transaction often hands part of the amount back to the sender, as change.”"
   },
   {
    "id": "F2",
    "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1, finding",
+   "problem": "In “addresses sent it back ... as they grew rarer,” “they” reads as the addresses. The study found fewer transactions, not necessarily fewer addresses.",
+   "fix": "Replace the finding with: “Where change could be told apart, transactions from Bitcoin’s original addresses sent it back to the same kind 19 times in 20 since 2019. There were far fewer of these transactions.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, opening and finding",
+   "problem": "“Change” and Bitcoin “addresses” are used without explaining what they mean. “Old-style (original)” does not explain what an address is.",
+   "fix": "Use the banknote comparison above, and add: “Bitcoin addresses are where bitcoin is received.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
    "rule": 8,
    "where": "Video title",
-   "problem": "“Bitcoin's old format” is an unexplained study label; the title does not tell a cold reader that it means the original kind of address.",
-   "fix": "Write: “Bitcoin transactions from the original kind of address grew rarer”"
+   "problem": "“Bitcoin’s old format” does not tell a cold reader what is in the old format.",
+   "fix": "Use: “Where did Bitcoin’s original addresses send leftover money?”"
   }
  ],
  "could_not_verify": [
-  "The voice model used, the actual narration and subtitles, the duration and chapter timings, and the claim that every narrated word was approved by a human editor.",
-  "Whether the full study is available in the podcast."
+  "The video’s narration, subtitles, chapters and displayed chart cannot be checked without the video or a transcript. The supplied source also does not verify the description of Phonon as an open-source text-to-speech model."
  ],
  "responses": {}
 }
