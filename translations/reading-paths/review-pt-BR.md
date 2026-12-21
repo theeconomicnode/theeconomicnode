@@ -1,47 +1,37 @@
 # Translation review: /pt/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `4852d303133b839bbbaa6619121d49b2bea9602f17793f8ddde8376249879411`; 15975 tokens in, 7042 out; about $0.05.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `679b243c49df169ec29c1f4b211b1d44e201137398928ba616dd8a25c8a3ed6a`; 16045 tokens in, 6014 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The description and the introduction to coin movement weaken two limits on what the studies can observe or show. Several titles and summaries also need to distinguish individual bitcoin amounts from the price of bitcoin, and movement on the network from payment.
+Only after the fixes below. The main publication blockers are wording that obscures what was measured, what the studies cannot show, and the distinction between moving bitcoin and paying someone.
 
 ## Findings
 
-- **F1** (critical, segment 2): «O que não mostram» says what the studies do not show, not what they cannot show. The standalone description also uses «gasto» without explaining that the studies count movement, not just payments.  
-  Proposed fix: Primeira vez? Comece por uma pergunta simples sobre dinheiro, como «O bitcoin é gasto ou guardado?», e veja o que nossos estudos encontraram e o que não podem mostrar. Nos estudos, «gasto» quer dizer movimentado na rede, não necessariamente em um pagamento.
-- **F2** (major, segment 8): At the first visible use of «gasto», there is no gloss to prevent readers from assuming the studies count only payments.  
-  Proposed fix: <a href="#spent">O bitcoin é gasto ou guardado?</a> (Nos estudos, «gasto» quer dizer movimentado na rede, não necessariamente em um pagamento.)
-- **F3** (major, segment 9): «Se aproveitar das regras» can mean simply benefiting from the rules. «Game» asks whether miners can manipulate how the rules work to their advantage.  
-  Proposed fix: <a href="#miners">Os mineradores conseguem explorar brechas nas regras do Bitcoin?</a>
-- **F4** (major, segment 10): «Valores registrados na rede do Bitcoin» drops the distinction between amounts expressed in bitcoin and the currency used to set them. «Divisa» can also suggest that only foreign currencies are in view.  
-  Proposed fix: <a href="#dollars">Em que moeda são definidos os valores em bitcoin?</a>
-- **F5** (critical, segment 19): «Não vemos pessoas» says that the researchers do not observe people, rather than that they cannot observe people in these data.  
-  Proposed fix: Replace «Não vemos pessoas» with «Não podemos observar pessoas».
-- **F6** (major, segment 19): «Só moedas» is the first visible use of «coin», but it does not explain that a coin is a separate piece of bitcoin of any size, not a whole bitcoin or a currency.  
-  Proposed fix: Replace «só moedas: com que frequência elas se movem e qual é o tamanho delas» with «apenas moedas de bitcoin (porções separadas de bitcoin, de qualquer tamanho): com que frequência se movem e quanto bitcoin cada uma contém».
-- **F7** (major, segment 24): In the standalone title, «No Bitcoin, as moedas grandes» names the network but does not clearly identify the coins themselves as individual pieces of bitcoin. The glossary requires «moedas de bitcoin» in titles.  
-  Proposed fix: [Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu]
-- **F8** (critical, segment 25): «Em relação ao valor mantido em cada grupo» can be read as normalizing by monetary value. The comparison is relative to the quantity of bitcoin in each group.  
-  Proposed fix: Em relação à quantidade de bitcoin em cada grupo, o bitcoin em moedas grandes é gasto com muito mais frequência do que o bitcoin em moedas pequenas, mas a diferença diminuiu acentuadamente desde 2014–19.
-- **F9** (major, segment 28): «O estoque total se move menos» introduces a supply-stock concept where the English describes movement of bitcoin in aggregate. The standalone title also needs «moedas de bitcoin», not bare «moedas pequenas».  
-  Proposed fix: [Moedas pequenas de bitcoin se movem mais, e o bitcoin no total se move menos]
-- **F10** (major, segment 30): «As moedas simplesmente envelheceram» presents ageing as something the coins do. The question is about a change in the measured age of the coins.  
-  Proposed fix: <b>Por que está neste roteiro:</b> Examina com que frequência o bitcoin existente é gasto no total e pergunta se a idade das moedas simplesmente aumentou.
-- **F11** (major, segment 32): «Em que divisa são definidos os valores registrados na rede do Bitcoin?» does not distinguish the unit used to set an amount from the bitcoin unit in which it is recorded.  
-  Proposed fix: Em que moeda são definidos os valores em bitcoin?
-- **F12** (major, segment 37): In the standalone title, «os valores do Bitcoin» can mean Bitcoin's market prices, rather than individual amounts recorded in bitcoin.  
-  Proposed fix: [Em que moedas os valores registrados em bitcoin dão números redondos?]
-- **F13** (critical, segment 38): «Os valores do Bitcoin abaixo de US$ 10.000» can make US$ 10,000 sound like a cutoff on the market price of bitcoin. Both dollar cutoffs and the count of 2.7 per 100 refer to individual recorded amounts.  
-  Proposed fix: Entre os valores registrados em bitcoin equivalentes a menos de US$ 10.000, há cerca de 2,7 valores redondos em dólares americanos a mais a cada 100 do que se esperaria ao acaso. Esse excesso se concentra principalmente abaixo de US$ 3.000; o euro, o yuan, o iene e a libra deixam pouco ou nenhum vestígio.
-- **F14** (major, segment 48): The repeated title again uses «estoque total» for aggregate bitcoin movement and bare «moedas pequenas» for individual bitcoin coins.  
-  Proposed fix: [Moedas pequenas de bitcoin se movem mais, e o bitcoin no total se move menos]
-- **F15** (major, segment 49): «Cada gasto paga uma taxa» reads as if each purchase incurs a fee. The English refers to an on-chain spend, whether or not it is a payment.  
-  Proposed fix: <b>Por que está neste roteiro:</b> Mostra com que frequência as moedas pequenas são gastas. Cada vez que uma moeda é gasta, há uma taxa, mas este estudo não mede taxas.
-- **F16** (major, segment 52): «Se aproveitar das regras» can mean simply benefiting from them, rather than gaming them.  
-  Proposed fix: Os mineradores conseguem explorar brechas nas regras do Bitcoin?
+- **F1** (major, segment 2): In the standalone description, «O bitcoin é gasto ou guardado?» leaves the first use of «gasto» unexplained, so readers can take it to mean purchases. The gloss later on the page will not travel with the description. «Os estudos» also drops «our».  
+  Proposed fix: É sua primeira vez aqui? Comece por uma pergunta simples sobre dinheiro, como «O bitcoin é gasto (isto é, movimentado na rede, não necessariamente usado para pagar alguém) ou guardado?», e veja o que nossos estudos encontraram e o que não podem mostrar.
+- **F2** (major, segment 9): «Manipular as regras» can mean changing the rules themselves. «Game Bitcoin’s rules» asks whether miners can take advantage of the rules as they exist.  
+  Proposed fix: <a href="#miners">Os mineradores podem se aproveitar das regras do Bitcoin?</a>
+- **F3** (major, segment 10): «Valores registrados na rede do Bitcoin» says where the values are recorded, but not that they are bitcoin amounts. «Divisa» can also suggest foreign currencies only, whereas the question includes bitcoin as a possible unit.  
+  Proposed fix: <a href="#dollars">Em que moeda são definidos os valores registrados em bitcoin?</a>
+- **F4** (major, segment 16): «Cada estudo se sustenta por si só» can read as an assurance that each study’s evidence is sufficient on its own. In this reading instruction, «stands on its own» means that the studies do not have to be read as a sequence.  
+  Proposed fix: <b>Como ler um roteiro.</b> Os números indicam uma ordem de leitura sugerida, não uma sequência de etapas comprovadas. Cada estudo pode ser lido de forma independente.
+- **F5** (major, segment 21): «Nas principais unidades redondas do bitcoin» sounds as if the units themselves are round. The comparison is between amounts that are round in dollars and amounts that are round on the main bitcoin scales.  
+  Proposed fix: Hoje, entre os valores pequenos registrados na rede do Bitcoin, é mais comum encontrar valores redondos em dólares do que valores redondos nas principais escalas em bitcoin, sobretudo porque os valores redondos em bitcoin se tornaram muito mais raros.
+- **F6** (major, segment 32): «Valores registrados na rede do Bitcoin» omits that the recorded amounts are in bitcoin, and «divisa» can make the question sound limited to foreign currencies.  
+  Proposed fix: Em que moeda são definidos os valores registrados em bitcoin?
+- **F7** (major, segment 40): «Em que divisa essa pessoa pensa» can be read as referring only to foreign currencies. The limitation applies to any currency the sender might think in, including bitcoin.  
+  Proposed fix: <b>O que não mostra:</b> Valores redondos em dólares são uma pista da unidade em que um valor foi definido, não uma prova. Eles não mostram onde mora quem enviou, em que moeda pensa, nem se foi uma pessoa ou um software que escolheu o dólar.
+- **F8** (major, segment 45): «A faixa barata do mercado de taxas foi a que mais subiu» makes the range itself sound like what rose. The finding is that fee rates rose most at the low end.  
+  Proposed fix: De 2016 a 2024, as taxas por unidade de tamanho da transação foram mais altas nos períodos em que o Bitcoin produziu menos blocos por dia, e as taxas mais baixas foram as que mais subiram.
+- **F9** (critical, segment 47): «Retêm espaço» does not clearly convey deliberately leaving block space unused, and «um grupo que o fizesse poderia não aparecer» makes the group sound like what might go undetected. The limitation is that the group’s behavior might not be visible in the totals.  
+  Proposed fix: <b>O que não mostra:</b> O estudo não permite concluir que grupos de mineradores nunca deixem de usar, de propósito, parte do espaço disponível nos blocos. Se um grupo fizer isso, essa prática pode não aparecer nesses totais.
+- **F10** (major, segment 52): «Manipular as regras» can mean altering the rules themselves, rather than taking advantage of how the existing rules work.  
+  Proposed fix: Os mineradores podem se aproveitar das regras do Bitcoin?
+- **F11** (major, segment 55): «Os blocos não ficaram sensivelmente mais lentos» can be read as a claim about the speed of processing individual blocks. The finding concerns whether the pace at which blocks were produced slowed meaningfully.  
+  Proposed fix: Em 235 períodos de duas semanas desde 2009, não encontramos sinal de que os mineradores, em conjunto, tenham facilitado a mineração do período seguinte: o ritmo de produção dos blocos não diminuiu de forma relevante, e os horários registrados foram deslocados muito pouco.
 
 ## Could not verify
 
-- Whether the Portuguese tooltips in segments 13–15 replace the English title attributes shown in segment 12 on the rendered page.
-- Whether the bracketed study titles and quoted section labels match the published Portuguese versions on the linked pages.
+- Whether the cited titles and repeated section labels match the exact titles and headings on the linked study pages; those pages were not supplied.
+- Whether the localized title attributes from segments 13–15 replace the English values shown in segment 12 when the HTML is assembled.

@@ -1,109 +1,66 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "064c4b0bcae276f61b4e69ae79cd53dc4129eda8b7cc4225ca23e96daddb928d",
- "source_sha256": "7e8ac8568b0176e7984678ceffd44d82dd3c05ebac168573cbe10d9200fec5ec",
+ "translation_sha256": "577dc8c655468811008833671f8174f5d039c27b7dda6e429f094531ee15907c",
+ "source_sha256": "ddd5209f61690e65a09882c832fc2c36b10db08bbb5fc1d10b13f342018276fc",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66185,
- "tokens_in": 16133,
- "tokens_out": 6419,
- "cost_usd": 0.0482,
+ "bytes_sent": 66310,
+ "tokens_in": 16196,
+ "tokens_out": 4784,
+ "cost_usd": 0.0401,
  "usage": {
-  "prompt_tokens": 16133,
-  "completion_tokens": 6419,
-  "total_tokens": 22552,
+  "prompt_tokens": 16196,
+  "completion_tokens": 4784,
+  "total_tokens": 20980,
   "prompt_tokens_details": {
    "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5244,
+   "reasoning_tokens": 4169,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation weakens a limitation in the page description and obscures the distinction between on-chain movement and purchases. Two study links also misstate the finding about bitcoin as a whole.",
+ "verdict": "Only after the fixes below. The description omits what readers can learn from the studies, and several passages misstate or obscure what was measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“yang tak ditunjukkan studi” means what the studies do not show, not what they cannot show. It drops the limit on what the evidence can establish.",
-   "fix": "lalu lihat temuan studi kami dan apa yang tidak dapat ditunjukkan oleh studi tersebut."
+   "problem": "The description omits “plain” and “see what our studies found.” The phrase “dan apa yang tidak dapat ditunjukkan studi” then reads as part of the example question rather than as something readers can learn.",
+   "fix": "Baru di sini? Mulailah dengan pertanyaan sederhana tentang uang, misalnya apakah bitcoin dibelanjakan (dipindahkan) atau disimpan. Lihat apa yang ditemukan studi kami dan apa yang tidak dapat ditunjukkannya."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“dibelanjakan” is unglossed in the standalone description. An Indonesian reader can take it to mean used for purchases rather than moved.",
-   "fix": "misalnya apakah bitcoin dibelanjakan (dipindahkan, tidak selalu sebagai pembayaran) atau disimpan"
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Sekitar 2,7 dari setiap 100 ... berupa angka bulat” reads as the total share of amounts that were round in US dollars. The English gives the excess above what would be expected by chance, not the total share.",
+   "fix": "Untuk setiap 100 catatan jumlah bitcoin bernilai di bawah $10.000, ada sekitar 2,7 catatan lebih banyak dengan jumlah bulat dalam dolar AS daripada yang diperkirakan muncul secara kebetulan. Selisih ini terutama berasal dari jumlah di bawah $3.000; euro, yuan, yen, dan pound meninggalkan sedikit jejak atau tidak sama sekali."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 8,
-   "problem": "At the first visible use in the page body, “dibelanjakan” still reads as spending on purchases unless the reader has seen the separate page description.",
-   "fix": "<a href=\"#spent\">Apakah bitcoin dibelanjakan atau disimpan?</a> (Di sini, dibelanjakan berarti dipindahkan, tidak selalu sebagai pembayaran.)"
+   "segment": 45,
+   "problem": "“Ujung pasar biaya yang murah naik paling besar” says that a part of the market rose, without making clear that the largest increase was in fee rates at the low end.",
+   "fix": "Dari 2016 hingga 2024, tarif biaya lebih tinggi pada periode ketika Bitcoin menghasilkan lebih sedikit blok per hari, dan kenaikan terbesar terjadi pada tarif biaya terendah."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Biaya dan tarif” says costs and rates, not costs and fees. The topic covers what users are charged, not just the rates at which charges are calculated.",
-   "fix": "Ongkos penggunaan dan biaya transaksi"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 19,
-   "problem": "At first use, “koin” is not defined. With “berapa ukurannya,” a newcomer can read it as a whole bitcoin or take size to mean physical size rather than the amount in each separate piece.",
-   "fix": "Kami tidak dapat melihat orang, hanya koin, yaitu bagian bitcoin yang tercatat secara terpisah: seberapa sering koin itu berpindah dan berapa banyak bitcoin yang termuat di tiap koin."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
-   "segment": 28,
-   "problem": "“seluruh stok berpindah lebih jarang” can read as saying that the entire stock moves as a unit. The title describes movement across bitcoin as a whole, not a movement of all bitcoin.",
-   "fix": "[Bitcoin: koin kecil lebih sering berpindah, bitcoin secara keseluruhan lebih jarang berpindah]"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“mencerminkan usia koin yang lebih tua” describes the age of an already older group. The question in English is whether the coins as a group simply got older.",
-   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini melihat seberapa sering bitcoin yang sudah ada dibelanjakan secara keseluruhan dan menanyakan apakah yang terjadi hanyalah kenaikan usia koin secara keseluruhan."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“Untuk setiap 100 jumlah Bitcoin” and “banyaknya jumlah” obscure what is being counted in this standalone finding. The denominator is 100 recorded amounts, not 100 BTC, and about 2,7 is the excess count above chance.",
-   "fix": "Untuk setiap 100 catatan jumlah bitcoin yang masing-masing bernilai di bawah $10.000, ada sekitar 2,7 catatan berangka bulat dalam dolar AS lebih banyak daripada yang diperkirakan muncul secara kebetulan. Kelebihan ini terutama ditemukan pada nilai di bawah $3.000; euro, yuan, yen, dan pound meninggalkan sedikit jejak atau tidak sama sekali."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 48,
-   "problem": "“seluruh stok berpindah lebih jarang” again suggests movement of the entire stock rather than less movement across bitcoin as a whole.",
-   "fix": "[Bitcoin: koin kecil lebih sering berpindah, bitcoin secara keseluruhan lebih jarang berpindah]"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
    "segment": 49,
-   "problem": "“Setiap pembelanjaan membayar biaya” reads as a claim about purchases. “Each spend” refers to a movement of a coin on the network, whether or not it is a payment.",
-   "fix": "Setiap pemindahan koin di jaringan Bitcoin dikenai biaya, tetapi studi ini tidak mengukur biaya."
+   "problem": "“Setiap koin yang dibelanjakan dikenai biaya” says that a fee is charged per coin. “Each spend pays a fee” refers to the act of spending, not to each coin moved.",
+   "fix": "Setiap kali bitcoin dibelanjakan (dipindahkan), ada biaya yang dibayarkan, tetapi studi ini tidak mengukur biaya."
   }
  ],
  "could_not_verify": [
-  "Whether the Indonesian attribute strings in segments 13–15 replace the English title attributes in segment 12 on the rendered page.",
-  "Whether recurring headings such as “Yang tidak ditunjukkannya” match the exact Indonesian wording on the linked study pages, which were not supplied."
+  "Whether the cited titles and any cross-page heading labels match the linked publications exactly; those pages were not supplied."
  ],
  "responses": {}
 }
