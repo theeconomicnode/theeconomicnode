@@ -3232,16 +3232,16 @@ def _ledger_row(sha):
     if not sha or not os.path.isfile(f): return None
     return next((r for r in csv.DictReader(open(f, encoding='utf-8')) if r.get('sha256') == sha), None)
 
-CHECK_CLAIM_PILOT = ('does-anyone-price-in-bitcoin', 'small-bitcoin-coins-are-spent-more-often', 'when-bitcoin-blocks-come-slower-fees-rise')  # founder Dec 21, 2026: three studies first, judged before it spreads to every study page
-
 def check_claim_block(entry, sj=None):
-    """"Check this claim", the first thing in "Research materials, code and data" (founder approval Dec 21, 2026): where to
-    check this study's numbers, from fields that already exist (study.json protocol, provenance and changelog, the
-    protocol ledger). It states no finding and rewords none. The timestamp line says "before" or "after" the first run only
-    where the ledger says so, and shows the study's own timestamp note where there is no Bitcoin timestamp.
-    English page only, so it adds no translation segment."""
+    """"Check this claim", the first thing in "Research materials, code and data" (founder approval Dec 21, 2026, for every
+    study and every language): where to check this study's numbers, from fields that already exist (study.json protocol,
+    provenance and changelog, the protocol ledger). It states no finding and rewords none. Fixed labels are translated
+    (about fifteen short segments, the same on every study); every value (dates, block numbers, fingerprints, version, a
+    study's own timestamp note) is kept as it is (<!--tr-keep:inline-->), so a new revision never takes a translation
+    offline. "Before" or "after" the first run is said only where the protocol ledger records it."""
     e = html.escape; sj = sj if sj is not None else study_json(entry['slug'])
     pr = sj.get('protocol') or {}; pv = sj.get('provenance') or {}; base = f'/research/{entry["slug"]}/materials/'
+    def kv(label, value): return f'<dt>{label}</dt><dd><!--tr-keep:inline-->{value}<!--/tr-keep--></dd>'
     def when(v):
         v = str(v).replace('Z', ''); d, _, t = v.partition('T')
         return e(long_date(d)) + (f', {e(t[:5])}' if t else '') + ' UTC'
@@ -3249,32 +3249,31 @@ def check_claim_block(entry, sj=None):
     if pr.get('file'):
         led = _ledger_row(pr.get('sha256')); stamp = pr.get('timestamped_utc') or (led or {}).get('block_time_utc')
         if stamp:
-            rel = {'before': ', before the first test run', 'after': ', after the first test run'}.get((led or {}).get('stamp_vs_run'), '')
-            t = f'Timestamped on Bitcoin on {when(stamp)}{rel}.'
+            rows.append(kv('Bitcoin timestamp of the plan', when(stamp)))
+            rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get((led or {}).get('stamp_vs_run'))
+            if rel: rows.append(f'<dt>Timestamp compared with the first test run</dt><dd>{rel}</dd>')
         else:
-            t = e((pr.get('timestamp_note') or 'No Bitcoin timestamp was made for this plan.').strip())
-        fz = pr.get('frozen_utc')
-        if fz: t += f' Frozen {when(fz)}.'
-        rows.append(('The plan, written first', f'{t} Fingerprint (SHA-256): <code>{e(pr["sha256"][:16])}…</code> <a href="{base}#protocol">Protocol and proofs</a> · '
-                                                '<a href="/methods/timestamps/">Timestamp record</a>'))
-    d = []
-    if pv.get('extraction_date'): d.append(f'Read from the blockchain on {e(long_date(pv["extraction_date"]))}')
+            rows.append(kv('Bitcoin timestamp of the plan', e((pr.get('timestamp_note') or 'No Bitcoin timestamp was made for this plan.').strip())))
+        if pr.get('frozen_utc'): rows.append(kv('Plan frozen (our own record)', when(pr['frozen_utc'])))
+        rows.append(kv('Plan fingerprint (SHA-256)', f'<code>{e(pr["sha256"][:16])}…</code>'))
+        rows.append(f'<dt>The plan, in full</dt><dd><a href="{base}#protocol">Protocol and proofs</a> · <a href="/methods/timestamps/">Timestamp record</a></dd>')
+    if pv.get('extraction_date'): rows.append(kv('Data read from the blockchain on', e(long_date(pv['extraction_date']))))
     br = pv.get('block_range')
-    if isinstance(br, list) and len(br) == 2: d.append(f'blocks {br[0]:,} to {br[1]:,}')
+    if isinstance(br, list) and len(br) == 2: rows.append(kv('Blocks read', f'{br[0]:,} to {br[1]:,}'))
     ds = pv.get('data_sha256')
-    fp = f' Data fingerprint (SHA-256): <code>{e(ds[:16])}…</code>.' if isinstance(ds, str) else ''
-    rows.append(('The data', (', '.join(d) + '.' if d else '') + fp + f' <a href="{base}#data">Data files</a> · <a href="{base}#code">Code</a>'))
-    v = f'Version {e(str(sj.get("version") or entry.get("version") or ""))}'
-    if entry.get('date'): v += f', published {e(long_date(entry["date"]))}'
+    if isinstance(ds, str): rows.append(kv('Data fingerprint (SHA-256)', f'<code>{e(ds[:16])}…</code>'))
+    rows.append(f'<dt>The data and code</dt><dd><a href="{base}#data">Data files</a> · <a href="{base}#code">Code</a></dd>')
+    rows.append(kv('Version', e(str(sj.get('version') or entry.get('version') or ''))))
+    if entry.get('date'): rows.append(kv('Published', e(long_date(entry['date']))))
     lr = last_revised(sj, entry.get('date'))
-    v += f'. Last revised {e(long_date(lr))}.' if lr else '. Not revised since.'
-    rows.append(('This version', v + ' <a href="#revisions">What changed</a>'))
-    return ('<!--en-only--><h3 id="check-claim">Check this claim</h3><div class="glance who-answers" data-audio="skip"><dl>'
-            + ''.join(f'<dt>{k}</dt><dd>{x}</dd>' for k, x in rows) + '</dl></div><!--/en-only-->')
+    if lr: rows.append(kv('Last revised', e(long_date(lr))))
+    rows.append('<dt>Changes since publication</dt><dd><a href="#revisions">What changed</a></dd>')
+    return ('<h3 id="check-claim">Check this claim</h3><div class="glance who-answers" data-audio="skip"><dl>'
+            + ''.join(rows) + '</dl></div>')
 
 def add_check_claim(doc, entry, sj=None):
     """Puts the box first in the materials layer, before "Who answers for this study". Once."""
-    if 'id="check-claim"' in doc or entry['slug'] not in CHECK_CLAIM_PILOT: return doc
+    if 'id="check-claim"' in doc: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
 
