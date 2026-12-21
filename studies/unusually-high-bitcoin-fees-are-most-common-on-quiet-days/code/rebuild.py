@@ -186,9 +186,9 @@ def dumbbell_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare
 QUIET_T = ('Unusually high fees: 2.32 times as common on quiet days as on fee-spike days', 'Share of transactions with a fee far above the typical rate')
 RATIO_T = ('Unusual fees: more on quiet days and older types', 'How many times as common a far-above-typical fee is, comparing two groups')
 COST_T = ('Paid above the typical rate on quiet days', 'Dollars above the day\'s typical fee rate, far-above-typical fees only')
-PATTERN_T = ('A third carries a fixed-looking mark', 'Where the quiet-day money paid above the typical rate went')
-ADDR_T = ('Older address types: more unusual fees every year', 'Older vs newer address type, quiet days, one-coin sends')
-CONS_T = ('The gap appears in most transaction shapes', 'Share with a far-above-typical fee, by first-input address type')
+PATTERN_T = ('A third of extra Bitcoin fee money on quiet days came from round-number fees', 'How much of the extra paid above the typical fee on quiet days came from round-number fees')
+ADDR_T = ('Every year, older address types paid unusually high Bitcoin fees more often', 'How many times as common an unusually high fee is for older vs newer address types')
+CONS_T = ('Older addresses paid unusually high fees more often for all but one size', "Share of transactions with a fee far above the day's typical rate, by address type")
 
 
 def quiet_rows(path=MONTHS):
