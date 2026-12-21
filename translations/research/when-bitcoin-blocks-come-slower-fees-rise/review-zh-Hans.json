@@ -1,201 +1,412 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "zh-Hans",
- "translation_sha256": "2c4473dd8240b9e99d728eeb31a1b5659005cf85d98297781e0f06f6303f5292",
- "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 2,
+ "translation_sha256": "99922d5d4572be4d4ca1dcd409d356427c738b6d886ac6097ba30492ddabd022",
+ "source_sha256": "91cfa637d25820456c4589a041a01dd2931fb8b91d3295c8187e9681f1d0d757",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 116280,
- "tokens_in": 30508,
- "tokens_out": 9624,
- "cost_usd": 0.0786,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 145661,
+ "tokens_in": 38455,
+ "tokens_out": 13295,
+ "cost_usd": 0.1049,
  "usage": {
-  "prompt_tokens": 30508,
-  "completion_tokens": 9624,
-  "total_tokens": 40132,
+  "prompt_tokens": 38455,
+  "completion_tokens": 13295,
+  "total_tokens": 51750,
   "prompt_tokens_details": {
-   "cached_tokens": 8121,
+   "cached_tokens": 10517,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6664,
+   "reasoning_tokens": 7772,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to keep the historical scope of the headline, distinguish changes in fee-rate percentiles from changes to individual transactions, and make several chart labels and statistical qualifications clearer.",
+ "verdict": "Only after the fixes below. The main estimates are carried over, but some standalone texts turn a comparison from 2016–2024 into a general rule, some wording obscures what was measured, and the formal outcome labels do not consistently follow the glossary.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "“出块较慢时，手续费更高” reads on its own as a general rule. The English title reports a past association.",
-   "fix": "2016–2024 年，比特币区块生成较慢时，手续费较高"
+   "problem": "“出块” introduces unexplained Bitcoin shorthand into a standalone title. The English asks about a slowdown without requiring the reader to know that shorthand.",
+   "fix": "比特币生成交易区块的速度有时会放慢。那时手续费上涨了吗？"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“费率最低的交易，费率变化最大” shifts the comparison from the low end of the fee market to individual transactions.",
-   "fix": "把“费率最低的交易，费率变化最大”改为“手续费市场的低费率端变化最大”。"
+   "problem": "“费率最低的交易，费率变化最大” makes individual transactions the unit of comparison. The finding is about changes at the low end of the fee-rate distribution. “仍未解决” also leaves it unclear what is unknown about fullness and concentration.",
+   "fix": "2016 年至 2024 年，比特币生成区块较慢时，手续费费率上升；生成区块较快时，费率下降。较低的费率变化最大。区块有多满、出块有多集中在少数矿池手中，是否会改变这一关系，尚未弄清。"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 4,
-   "problem": "“出块较慢时，手续费更高” does not preserve the past scope of the English headline and can be read as a standing rule.",
-   "fix": "2016–2024 年，比特币区块生成较慢时，手续费较高"
+   "problem": "“出块” introduces the same unexplained shorthand as the page title.",
+   "fix": "比特币生成交易区块的速度有时会放慢。那时手续费上涨了吗？"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 5,
-   "problem": "“比特币的市场” can lead a newcomer to think the article is about the market where bitcoin is bought and sold, rather than the market for space in blocks.",
-   "fix": "很少有市场能让我们观察到供给变化时会发生什么。比特币的区块空间市场就是一个例子。"
+   "problem": "“航班” normally means a flight, and “船上一个位置的通行价格” obscures the comparison with the going price of a place on the ferry.",
+   "fix": "设想有一艘渡轮，计划每天开行固定数量的班次，但并不总能做到。班次较少时，上船的票价会更高吗？比特币也有类似的机制。"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "“费率最低的一组交易” and “费率最高的一组” make the 79% and 16% estimates sound like changes measured for two groups of transactions. They refer to points at the low and high ends of the fee-rate distribution, defined by shares of block space.",
-   "fix": "<b>手续费市场的低费率端变化最大：</b>低费率端的手续费费率约高 79%（<dfn>95% 区间</dfn>：46% 至 104%），高费率端约高 16%（<dfn>95% 区间</dfn>：8% 至 24%）。"
+   "severity": "major",
+   "segment": 7,
+   "problem": "“进入区块的通行价格” sounds like a set access toll, rather than the going price for getting a transaction included.",
+   "fix": "所以我们提出了一个简单的问题：区块生成得较慢时，把一笔交易纳入区块的行情有什么变化？"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 32,
-   "problem": "In a standalone chart title, “区块更慢” does not clearly say that blocks were produced less frequently; it can suggest that individual blocks took longer to process.",
-   "fix": "比特币出块较慢时，手续费较高"
+   "segment": 10,
+   "problem": "“手续费市场的便宜一端上升最多” does not plainly say what rose. The reusable finding sentence should identify the lower fee rates themselves.",
+   "fix": "<b>2016 至 2024 年，比特币每天生成的区块较少时，手续费费率更高，原本较低的费率涨幅最大。</b>"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“点向右上方倾斜” describes individual points as tilting. The English describes the overall pattern of the scatterplot.",
-   "fix": "把“点向右上方倾斜：区块来得更慢时，手续费费率中位数上升”改为“散点整体呈从左下到右上的趋势：出块放缓时，手续费费率的中位数上升”。"
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“它没有表明什么：原因” can be read as saying the results did not show much at all. The English identifies a specific limit: the results do not explain why the pattern occurred.",
+   "fix": "<b>这些结果没有说明的是：</b>原因。我们无法据此判断任何矿工的意图，也不能排除有些矿工保留部分区块空间不供使用。"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“点向右上方倾斜” describes individual points as tilting rather than describing the overall trend of the scatterplot.",
-   "fix": "把“点向右上方倾斜：区块来得更慢时，手续费费率中位数上升”改为“散点整体呈从左下到右上的趋势：出块放缓时，手续费费率的中位数上升”。"
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“每天少出 10% 的区块时……约高 36%” reads on its own as a general rule. The English past tense scopes it to the comparison studied.",
+   "fix": "2016–2024 年，比特币每日区块数少 10% 时，典型手续费费率约高 36%"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 46,
-   "problem": "“从左到右，区块比前一周期来得更慢” can be read as saying that blocks slowed in every pair. The horizontal axis includes both speedups and slowdowns. “这些点……倾斜” also obscures that the association is a trend across the dots.",
-   "fix": "<b>阅读方法：</b>每个点代表一对相邻周期。点越靠右，表示日均区块数相对前一周期的变化越偏向减少；点越靠上，表示手续费费率中位数的变化越偏向上升。散点整体呈从左下到右上的趋势：出块放缓往往伴随手续费升高。图中的线表示控制比特币价格变动后拟合出的关系。"
+   "segment": 26,
+   "problem": "“便宜一端”和“昂贵一端” leave the two outer categories unclear in standalone alt text: they are the low and high ends of the fee-rate distribution.",
+   "fix": "低费率端 +79%（46% 至 104%），中间即典型手续费费率 +36%（21% 至 46%），高费率端 +16%（8% 至 24%）。"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 49,
-   "problem": "“低费率端的交易费率” introduces the specialist label “低费率端” and can make “交易费率” sound like a separate measure. The English heading refers plainly to the fees for the cheapest transactions.",
-   "fix": "费率较低的交易，手续费费率变化最大"
+   "segment": 27,
+   "problem": "“便宜一端” does not name what is low in this chart category.",
+   "fix": "低费率端"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 52,
-   "problem": "“费率最低的交易，费率涨得最多” makes the chart sound as if it tracks changes to individual transactions. The English title describes a rise at the low end of the fee market.",
-   "fix": "比特币手续费市场的低费率端涨幅最大"
+   "segment": 29,
+   "problem": "“昂贵一端” does not name what is high in this chart category.",
+   "fix": "高费率端"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 54,
-   "problem": "“最便宜的十分之一” and “最贵的十分之一” leave the standalone alt text unclear about what is divided into tenths. These are shares of block space ranked by fee rate, not shares of the transaction count or rankings by total fee.",
-   "fix": "比特币区块供给与手续费费率：点图及其 95% 区间显示，日均区块数少 10% 时，区块空间中费率最低的十分之一对应的费率高出 79%（46% 至 104%），中位费率高出 36%（21% 至 46%），费率最高的十分之一对应的费率高出 16%（8% 至 24%）。"
+   "segment": 30,
+   "problem": "“数据留有余地的范围” is an opaque literal rendering. The thin lines show the range of estimates the data leave open.",
+   "fix": "条形从零开始。细线表示数据仍容许的估计范围（95% 区间）。"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 55,
-   "problem": "“最便宜的十分之一” can be read as a tenth of transactions ranked by total fee rather than a tenth of block space ranked by fee rate.",
-   "fix": "区块空间中费率最低的十分之一"
+   "segment": 31,
+   "problem": "“便宜一端”和“昂贵一端” leave the two outer fee-rate categories unclear in this copy of the standalone alt text.",
+   "fix": "低费率端 +79%（46% 至 104%），中间即典型手续费费率 +36%（21% 至 46%），高费率端 +16%（8% 至 24%）。"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 57,
-   "problem": "“最贵的十分之一” can be read as a tenth of transactions ranked by total fee rather than a tenth of block space ranked by fee rate.",
-   "fix": "区块空间中费率最高的十分之一"
+   "segment": 32,
+   "problem": "“便宜一端” does not name what is low in this chart category.",
+   "fix": "低费率端"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 58,
-   "problem": "“最便宜的十分之一” and “最贵的十分之一” do not identify what is divided into tenths in the standalone alt text. The chart compares fee rates at percentiles defined by shares of block space.",
-   "fix": "比特币区块供给与手续费费率：点图及其 95% 区间显示，日均区块数少 10% 时，区块空间中费率最低的十分之一对应的费率高出 79%（46% 至 104%），中位费率高出 36%（21% 至 46%），费率最高的十分之一对应的费率高出 16%（8% 至 24%）。"
+   "segment": 34,
+   "problem": "“昂贵一端” does not name what is high in this chart category.",
+   "fix": "高费率端"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 59,
-   "problem": "“最便宜的十分之一” can be read as ranking transactions by total fee rather than ranking shares of block space by fee rate.",
-   "fix": "区块空间中费率最低的十分之一"
+   "segment": 35,
+   "problem": "“留有余地的范围” does not tell the reader that the thin lines show uncertainty around the estimates.",
+   "fix": "细线表示估计值的不确定范围（95% 区间）。"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 61,
-   "problem": "“最贵的十分之一” can be read as ranking transactions by total fee rather than ranking shares of block space by fee rate.",
-   "fix": "区块空间中费率最高的十分之一"
+   "segment": 36,
+   "problem": "“便宜一端”和“昂贵一端” do not identify the plotted fee-rate categories clearly when the chart explanation is reused.",
+   "fix": "低费率端的手续费费率约高 79%，高费率端约高 16%。"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 62,
-   "problem": "“费率最低的十分之一涨幅最大” and “费率最高的十分之一涨幅最小” do not identify what is divided into tenths and can be read as estimates for groups of transactions rather than for fee rates defined by shares of block space.",
-   "fix": "把最后一句改为“区块空间中费率最低的十分之一所对应的费率涨幅最大，约为 79%；费率最高的十分之一所对应的费率涨幅最小，约为 16%。”"
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“昂贵一端约为 16%” can make 16% the fee-rate level instead of how much higher the fee rate was. “最便宜的十分之一空间处” also obscures that the low-end measure is the fee rate at a cutoff, not a rate for the whole lowest tenth.",
+   "fix": "低费率端的变化大得多：出块慢 10% 时，低费率端的手续费费率约高 79%，高费率端则约高 16%。这里的低费率端指每个区块内按费率从低到高排列时，最低十分之一空间的分界点所对应的手续费费率。"
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 71,
-   "problem": "“以通常的手续费反应为基准的比例表示” can be read as applying only to the 95% intervals, not to the plotted estimates. “没有一个区间能解决其问题” also leaves the statistical conclusion unclear.",
-   "fix": "比特币区块供给与手续费费率：点图比较区块较满时、矿池集中度下界情景和上界情景下手续费反应的变化。各点及其 95% 区间均以通常的手续费反应为基准，按比例表示；阴影区为 -25% 至 +25%。这些区间均不足以对各自对应的问题作出判定。"
+   "severity": "critical",
+   "segment": 52,
+   "problem": "“比特币出块较慢时，手续费更高” reads as a standing rule when the chart title is reused. The English describes what happened in the study period.",
+   "fix": "2016–2024 年，比特币生成区块较慢时，手续费更高"
   },
   {
    "id": "F20",
-   "severity": "major",
-   "segment": 77,
-   "problem": "“以通常的手续费反应为基准的比例表示” can be read as applying only to the 95% intervals. The dots use the same comparison scale, and “没有一个区间能解决其问题” does not clearly convey that the questions remain unresolved.",
-   "fix": "比特币区块供给与手续费费率：点图比较区块较满时、矿池集中度下界情景和上界情景下手续费反应的变化。各点及其 95% 区间均以通常的手续费反应为基准，按比例表示；阴影区为 -25% 至 +25%。这些区间均不足以对各自对应的问题作出判定。"
+   "severity": "critical",
+   "segment": 54,
+   "problem": "“每日区块数越少，典型手续费费率越高” sounds like a general comparison of absolute levels. The scatterplot compares changes from one period to the next and shows their overall association.",
+   "fix": "散点整体呈右上方向的趋势：与前一个两周周期相比，每日区块数较少时，典型手续费费率较高。"
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 103,
-   "problem": "“区块变慢” can be read as a slowdown in processing or confirming a block. The proposed test concerns how often new blocks are produced.",
-   "fix": "用尚无人看过的 2027 年各周期的数据检验时，比特币区块生成较慢是否仍伴随手续费上涨？"
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“每日区块数越少，典型手续费费率越高” repeats the shift from a period-to-period association to a general comparison of absolute levels.",
+   "fix": "散点整体呈右上方向的趋势：与前一个两周周期相比，每日区块数较少时，典型手续费费率较高。"
   },
   {
    "id": "F22",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“混合” does not clearly state the mixed outcome, and “区块满载” can suggest a binary comparison of individual full and non-full blocks rather than the study's measure of fullness.",
-   "fix": "<b>部分结论得到支持，部分问题仍无定论：区块供给与手续费费率之间的关系得到支持，手续费市场低费率端反应更强这一发现也得到支持。区块满载程度或矿池集中度是否会改变这种反应，仍无定论。</b>"
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“变化，均以对数计” can be read as taking the logarithm of each change. The recorded changes are differences between the two periods’ log values.",
+   "fix": "文件 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a> 列出了每对周期的每日区块数，以及低端十分位点、中位数和高端十分位点的手续费费率的变化；各项变化均为两个周期相应数值的对数之差。"
   },
   {
    "id": "F23",
    "severity": "major",
+   "segment": 107,
+   "problem": "The first use of “sats” gives no gloss. A reader reaching the FAQ cannot identify the unit from this answer.",
+   "fix": "一笔交易为其使用的每单位区块空间所出的手续费，以每虚拟字节的 sats 计（一个 sat 是一个比特币的一亿分之一）。手续费费率相同时，占用区块空间较多的交易支付的总手续费更高。"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“把节奏拉回每天 144 个附近” says the adjustment brings the pace back near the target. “Towards” states the direction of adjustment, not that the pace reaches the target’s vicinity.",
+   "fix": "难度每 2,016 个区块调整一次，使出块速度向每天 144 个的目标回归"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“有意” makes intent an explicit part of the question. The English asks whether miners withhold space; the answer separately says the study does not measure intentions.",
+   "fix": "这是否表明矿工保留了部分区块空间不供使用？"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 117,
+   "problem": "In “我们已经探索过同样这些年份，并且不会再改动”, the no-change commitment is left attached to the exploration clause rather than explicitly to the test. The next sentence also substitutes “事先设定的检查” for the glossary term.",
+   "fix": "我们先探索了同一批年份的数据，随后在运行前不久确定了检验；这项检验不会再改动。因此，这是对已探索过的数据进行的预先设定检验，而不是盲测。"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 131,
+   "problem": "“截至高度” drops the fixed term “区块高度”. In “不含（coinbase，即……）” the exclusion is buried in a malformed parenthetical, making it harder to tell which transaction is excluded from the fee-rate percentiles.",
+   "fix": "基于截至区块高度 979,892 的每个区块的逐区块统计（getblockstats 手续费费率百分位数，由 Bitcoin Core 按区块内各笔交易的权重计算，不包括 coinbase 交易，即区块中用于领取区块奖励的第一笔交易；区块权重；coinbase 标签）"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 131,
+   "problem": "The H2 result and the two unresolved H3 classifications use “仍未解决” rather than the glossary’s formal outcome label.",
+   "fix": "将 H2 的 <b>仍未解决</b> 改为 <b>无定论</b>；将 H3 下界情景的“仍未解决”改为“无定论”，并将“总体<b>仍未解决</b>”改为“总体<b>无定论</b>”。"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 133,
+   "problem": "“区块满载” can be read as a binary state rather than how full the blocks are. The parenthetical “H3 未解决” also substitutes a different label for the formal classification used by the reading rule.",
+   "fix": "将“区块满载或矿池集中度是否改变这一反应，仍未解决”改为“区块的满载程度或矿池集中度是否改变这一反应，尚未弄清”；将“H3 未解决：收窄到关系和满载”改为“H3 为无定论：将结论范围缩小到这一关系和区块满载程度”。"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 134,
+   "problem": "The definition of the outcome classes says “仍未解决” rather than the fixed label “无定论”. “要被计入” also makes the effect-size threshold sound like a data-inclusion rule.",
+   "fix": "我们的用词：“得到支持”“无定论”和“未得到支持”是方案在运行前设定的结果类别。“门槛”是效应要被视为有实质意义所必须达到的幅度。"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“非盲测，也非留出数据” compares the test with a type of data rather than saying it was not a confirmation on held-out data. “探索会话” suggests a conversation or software session, not a round of exploratory analysis.",
+   "fix": "<b>并非盲测，也不是使用留出数据的确认：</b>H1、H1b、满载划分以及两种集中度交互项的点估计，都已在对同一批区块进行的第 3 轮探索中看到。"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 144,
+   "problem": "“H2 仍未解决” does not use the formal result label, which matters here because the paragraph distinguishes an exploratory direction from the test outcome.",
+   "fix": "但 H2 的判定为“无定论”"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 146,
+   "problem": "At the first use of “chain”, “链上” leaves the reader to infer which record is being counted and omits the required first-use gloss.",
+   "fix": "观察统计比特币区块链（简称“链”）上记录的内容"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 149,
+   "problem": "“尚未解决” replaces the formal classification label in the finding header.",
+   "fix": "<b>无定论</b>"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“尚未解决” replaces the formal classification label both in the finding header and in the overall decision.",
+   "fix": "将标题中的 <b>尚未解决</b> 改为 <b>无定论</b>；句末改为“按事先确定的规则，总体判定为无定论”。"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 152,
+   "problem": "“三次探索会话” suggests conversations rather than rounds of data exploration, and “事先设定的检查” does not identify the named test type in the glossary.",
+   "fix": "在研究文件中，这是方案 P020。该方案在对同一批区块进行了三轮探索之后、唯一一次运行之前不久确定，因此这是对已探索过的数据进行的预先设定检验，而不是盲测。"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
    "segment": 166,
-   "problem": "“负值 = 限制预测” can be read as saying that the restriction hypothesis predicts a particular negative value. The English identifies the predicted direction; the decision rule separately requires the effect in that direction to be material.",
-   "fix": "把“（负值 = 限制预测）”改为“（负值表示方向与限制供给的预测一致）”，把“只有两者都是实质性的限制方向时总体才为‘一致’”改为“只有两种情景的结果都与限制供给的预测方向一致且达到实质性门槛时，总体才判为‘一致’”。"
+   "problem": "“仍未解决” replaces the formal H2 decision label.",
+   "fix": "<b>无定论</b>"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "“两者都是实质性的限制方向” attaches materiality to the direction rather than the size of the estimated interaction. It obscures the decision rule. The fallback classification also needs the fixed label.",
+   "fix": "将“只有两者都是实质性的限制方向时总体才为‘一致’”改为“只有两个情景的交互效应均达到实质性门槛，且方向均与限制供给的预测相符时，总体才判为‘相符’”；将“否则仍未解决”改为“否则判为‘无定论’”。"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 168,
+   "problem": "“仍未解决” replaces the formal decision for the lower-bound scenario.",
+   "fix": "集中度下界情景：+44%（-13% 至 +148%），无定论。集中度上界情景：+28%（+12% 至 +199%），方向相反"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 169,
+   "problem": "“仍未解决” replaces the formal overall H3 decision label.",
+   "fix": "<b>无定论</b>"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 212,
+   "problem": "“区块节奏……发生漂移” sounds like an unexplained technical process in the standalone chart title. The English describes block production varying from one two-week period to the next.",
+   "fix": "比特币的出块速度在相邻的两周周期之间有所波动"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 226,
+   "problem": "“最便宜的十分之一所付的手续费费率” makes a portion of the block space the grammatical payer, rather than identifying the rate paid for using that space.",
+   "fix": "我们在三个点上测量反应：低费率端（使用每个区块中费率最低的十分之一空间时所支付的手续费费率）、中间，以及高费率端（使用费率最高的十分之一空间时所支付的费率）。"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 232,
+   "problem": "“反应即使有差别也是更弱” implies that any real difference must be a weaker response. The English only says the estimates lean weaker; the next sentence explicitly says a stronger response remains possible on one measure. The final bold text is also a formal outcome label.",
+   "fix": "将“挖矿越集中，反应即使有差别也是更弱”改为“从估计值看，挖矿更集中时，反应反而偏弱”；将 <b>仍未解决</b> 改为 <b>无定论</b>。"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 235,
+   "problem": "“集中度下界与上界” can be read as limits on true concentration rather than two assignment scenarios. “没有一个区间能解决其问题” does not clearly convey that none of the intervals settles the corresponding question.",
+   "fix": "三个点分别表示区块更满、集中度下界情景和集中度上界情景；各区间均不足以对相应问题给出定论。"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 241,
+   "problem": "This copy of the alt text repeats “集中度下界与上界” without identifying them as scenarios and the opaque “没有一个区间能解决其问题”.",
+   "fix": "三个点分别表示区块更满、集中度下界情景和集中度上界情景；各区间均不足以对相应问题给出定论。"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 254,
+   "problem": "“集中度（低）” can make the following interval look like a result for periods with low concentration. It belongs to the lower concentration assignment scenario.",
+   "fix": "集中度（下界情景）"
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 256,
+   "problem": "“集中度（高）” can make the following interval look like a result for periods with high concentration. It belongs to the upper concentration assignment scenario.",
+   "fix": "集中度（上界情景）"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 260,
+   "problem": "“从不有意扣留” narrows the limitation to deliberate withholding. The English first says the study cannot tell what anyone intended, then separately says it cannot show that pools never withhold space.",
+   "fix": "这些结果无法表明矿池从不保留区块空间而不供使用；即使有一家矿池这样做，也未必会在这些汇总数据中显现。"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 264,
+   "problem": "“区块越慢，手续费越高” presents a general rule and can suggest the blocks themselves move more slowly. The chart note summarizes an association between a slower pace of block production and higher fees in the observed comparisons.",
+   "fix": "<b>出块较慢的时期，手续费较高。</b>"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 290,
+   "problem": "“三次会话” suggests three conversations rather than three rounds of exploratory analysis.",
+   "fix": "三轮探索（供给冲击；控制变量和单位；区块满载程度和矿池集中度）"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 294,
+   "problem": "“每个区块至 979,892” does not clearly say that 979,892 is the inclusive block-height cutoff for collection.",
+   "fix": "使用冻结的采集代码收集逐区块统计（涵盖截至区块高度 979,892 的每个区块）"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 296,
+   "problem": "“经四次修订后设定” makes four a count of successive revision events and puts them before the protocol was set. The English counts four amendments included in the protocol as set.",
+   "fix": "设定方案 P020，纳入四项修订；通过内部提交冻结后，运行一次"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 297,
+   "problem": "“H2、H3 仍未解决” substitutes prose for the formal outcome labels in the record of the run.",
+   "fix": "已完成（2026年12月13日）：H1、H1b 得到支持；H2、H3 无定论"
   }
  ],
  "could_not_verify": [
-  "In segment 90, the English does not uniquely identify the two things meant by “both.” The Chinese retains that ambiguity with “两者.”",
-  "In segments 151 and 152, the English summaries omit the absolute-value notation shown in the corresponding formal rules in segments 163 and 166. The translation follows those formal rules; the material does not establish whether the omission in the summaries was intentional.",
-  "In segment 166, the English does not unambiguously specify whether one concentration scenario classified as opposite and the other as having no material interaction jointly qualify as “not supported.” The Chinese does not settle that case either."
+  "Segments 141, 149 and 150 refer to a share of the slope without explicitly saying whether the denominator is signed. The detailed definitions in 131, 164 and 167 use absolute values, so the explicit absolute values in 149 and 150 were not treated as translation errors.",
+  "In segment 167, the English does not unambiguously say whether one opposite-direction result and one no-material-interaction result together count as “not supported”. The supplied material does not include the full protocol rule, so the fix does not change that part of the decision rule.",
+  "Segment 278 gives 2.9 without a minus sign, whereas the regression result elsewhere is negative. The comparison appears to use the magnitude, but the translation follows the number as supplied.",
+  "The rendered charts, linked files and any headings outside the supplied segments were not available for comparison."
  ],
  "responses": {}
 }

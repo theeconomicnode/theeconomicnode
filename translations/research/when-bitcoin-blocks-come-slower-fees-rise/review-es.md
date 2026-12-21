@@ -1,40 +1,50 @@
 # Translation review: /es/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `16ae013165d6624f05832f59818f4e3396b44c81b0af556bf5aacda11b3d66fa`; 30517 tokens in, 6971 out; about $0.07.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `3fef80e4c354fa6871184aed8109d973a3701dd5e994ef6fbb3c296c84ad1aaa`; 38517 tokens in, 9397 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish how often blocks arrived from how fast individual blocks moved, preserve the past-tense finding in the headline, and clarify what was measured and what remained unresolved.
+Solo después de las correcciones indicadas. La descripción independiente no identifica bien qué quedó sin resolver, algunos textos de los gráficos se prestan a interpretar mal lo medido y dos pasajes confunden la falta del dato de rendimiento del precio con un rendimiento nulo.
 
 ## Findings
 
-- **F1** (critical, segment 1): “Con bloques de Bitcoin más lentos, comisiones más altas” drops the past tense and can read as a general rule. “Bloques más lentos” can also suggest that individual blocks were slower, rather than that blocks arrived less often.  
-  Proposed fix: Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas
-- **F2** (critical, segment 2): “Bajaron con más, sobre todo las baratas” leaves the comparison incomplete and does not clearly say what changed most. “Ocupación y pools” omits concentration and does not identify what remained unresolved about blocks and mining pools.  
-  Proposed fix: De 2016 a 2024, las tasas de comisión de Bitcoin subieron cuando llegaron menos bloques al día y bajaron cuando llegaron más. Las tasas más bajas fueron las que más cambiaron. No se resolvió si la ocupación de los bloques o la concentración de la minería en unos pocos pools de minería reforzaban ese efecto.
-- **F3** (critical, segment 4): “Con bloques de Bitcoin más lentos, comisiones más altas” drops the past tense and obscures that the comparison is about how often blocks arrived.  
-  Proposed fix: Cuando los bloques de Bitcoin llegaban con menor frecuencia, las comisiones eran más altas
-- **F4** (major, segment 5): “Los mineros se suman o se apagan” makes the miners themselves sound like the things being switched off, obscuring what changes the supply of block space.  
-  Proposed fix: cuando se incorporan mineros o estos apagan sus equipos
-- **F5** (major, segment 32): Read on its own, “Bloques más lentos” does not clearly identify the chart’s comparison: fewer Bitcoin blocks arriving per day, not slower individual blocks.  
-  Proposed fix: Menos bloques de Bitcoin al día, comisiones más altas
-- **F6** (major, segment 52): “Las comisiones más baratas subieron más” can be read as a finding about total fees on the cheapest transactions. The chart compares fee rates at different points of Bitcoin’s fee market.  
-  Proposed fix: Las tasas de comisión más bajas de Bitcoin fueron las que más subieron
-- **F7** (major, segment 53): In the chart subtitle, “llegaron un 10 % más lento” can be read as a change in the time between blocks rather than the study’s defined comparison of 10 % fewer blocks per day.  
-  Proposed fix: Cuánto más alta fue la tasa de comisión cuando llegaron un 10 % menos de bloques al día, en tres puntos del mercado de comisiones, 2016–2024
-- **F8** (major, segment 54): In standalone alt text, “llegaron un 10 % más lento” leaves it unclear whether the percentage describes elapsed time or the number of blocks per day.  
-  Proposed fix: cuando llegaron un 10 % menos de bloques al día
-- **F9** (major, segment 58): In standalone alt text, “llegaron un 10 % más lento” leaves it unclear whether the percentage describes elapsed time or the number of blocks per day.  
-  Proposed fix: cuando llegaron un 10 % menos de bloques al día
-- **F10** (critical, segment 104): “El piso de comisiones impide que bajen más” makes the floor sound like a hard lower limit. The study describes a level wallets commonly pay, not a rule that prevents lower fees.  
-  Proposed fix: Cuando las comisiones se mantienen en el piso, ¿cuánto espacio de bloque queda sin usar y quién paga por encima de ese piso?
-- **F11** (major, segment 107): “Cuando los bloques llegaban lentamente” loses the preceding pattern conveyed by “had been coming” and can suggest slow individual arrivals rather than lower arrival frequency.  
-  Proposed fix: En los años estudiados, las tasas de comisión fueron más altas cuando los bloques venían llegando con menor frecuencia, sobre todo en las transacciones más baratas.
-- **F12** (major, segment 139): “Intervalos […] de ocupación relativa” sounds like intervals for a measure of how full the blocks were. The interval is for the difference in slopes by fullness, scaled to the magnitude of the median fee-rate slope.  
-  Proposed fix: los intervalos para la diferencia entre los extremos barato y caro y para la diferencia de pendientes por ocupación, expresada como proporción del valor absoluto de la pendiente de la tasa de comisión mediana
-- **F13** (major, segment 171): “Diferencia por ocupación […] (absoluta)” can be read as an absolute-value difference, even though the interval is signed. Here “absolute” distinguishes the unscaled slope difference from the proportional estimate.  
-  Proposed fix: diferencia por ocupación de -2.82 a 0.01 (en unidades de la pendiente, sin expresar la diferencia como proporción)
+- **F1** (critical, segment 2): «Ocupación y pools: sin resolver» omite la concentración de la minería y no dice qué papel de la ocupación y la concentración quedó sin resolver. Además, «bajaron con más, sobre todo las baratas» no deja claro que los mayores cambios se observaron en las tasas más bajas.  
+  Proposed fix: Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Las tasas más bajas fueron las que más cambiaron. Quedó sin resolver si la ocupación de los bloques o la concentración de la minería en unos pocos grupos modificaban esa relación.
+- **F2** (major, segment 18): «Distinguir la competencia ordinaria de unos mineros que retienen espacio» contrapone un mecanismo a unas personas y da a entender que ya se observó a mineros reteniendo espacio. El original contrapone dos posibles explicaciones.  
+  Proposed fix: A continuación: una posible razón por la que más subieron las tasas más bajas y por qué los datos todavía no permiten distinguir la competencia ordinaria de una posible restricción de espacio por parte de los mineros.
+- **F3** (major, segment 26): «Cada una con su intervalo del 95 %» remite a la tasa de comisión, pero los intervalos corresponden a los aumentos estimados, no a los niveles de las tasas.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024, con un intervalo del 95 % para cada aumento estimado: tasas más bajas +79 % (46 % a 104 %), tasa típica +36 % (21 % a 46 %), tasas más altas +16 % (8 % a 24 %).
+- **F4** (major, segment 31): «Cada una con su intervalo del 95 %» remite a la tasa de comisión, pero los intervalos corresponden a los aumentos estimados, no a los niveles de las tasas.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024, con un intervalo del 95 % para cada aumento estimado: tasas más bajas +79 % (46 % a 104 %), tasa típica +36 % (21 % a 46 %), tasas más altas +16 % (8 % a 24 %).
+- **F5** (major, segment 52): Leído por sí solo, «Con bloques de Bitcoin más lentos» puede sugerir que cada bloque tardaba más en procesarse. El original se refiere a la frecuencia con que llegaban los bloques y presenta un hallazgo pasado, no una regla general.  
+  Proposed fix: Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas
+- **F6** (major, segment 107): «Sats por byte virtual» deja sin explicar la unidad monetaria en su primera aparición. La definición de sat que exige el glosario no aparece hasta el segmento 210.  
+  Proposed fix: La comisión que ofrece una transacción por cada unidad de espacio de bloque que usa, en sats por byte virtual (un sat es la cienmillonésima parte de un bitcoin). Una transacción más grande paga más en total con la misma tasa de comisión.
+- **F7** (major, segment 131): «Excluyendo la coinbase» usa el término por primera vez sin explicar que se excluye una transacción. La explicación no aparece hasta el segmento 203.  
+  Proposed fix: percentiles de la tasa de comisión de getblockstats, que Bitcoin Core calcula sobre el peso del bloque tras excluir la transacción coinbase (la primera transacción del bloque); peso del bloque; etiqueta de la coinbase
+- **F8** (major, segment 142): «La agrupación de varios pagos en una sola transacción» explica el mecanismo, pero sustituye «pagos por lotes», el término obligatorio del glosario para «batching».  
+  Proposed fix: los pagos por lotes de las plataformas de intercambio (varios pagos en una sola transacción) y la demanda de servicios
+- **F9** (major, segment 146): En «lo que muestra la cadena», la primera mención de «cadena» no identifica el registro del que salen las observaciones. El glosario exige explicarlo en la primera aparición.  
+  Proposed fix: una observación cuenta lo que muestra la cadena de bloques de Bitcoin
+- **F10** (critical, segment 197): «Pares sin rendimiento del precio» puede leerse como pares cuyo rendimiento fue cero. El criterio del original es que falte el dato, no que su valor sea cero.  
+  Proposed fix: Se descartan los pares para los que falta el dato del rendimiento del precio o cuyo percentil de la tasa de comisión es igual a cero.
+- **F11** (major, segment 203): «Que crea las monedas nuevas del bloque» añade una afirmación que no está en el original y emplea «monedas» como si lo que se emitiera fuera un conjunto de piezas separadas. Aquí el original solo identifica la transacción de la que procede la etiqueta.  
+  Proposed fix: La etiqueta del pool de minería sale del texto que un pool escribe en la primera transacción del bloque (la transacción coinbase).
+- **F12** (critical, segment 204): «Pares sin rendimiento del precio» vuelve a dejar abierta la lectura de que se excluyeron los rendimientos nulos. El original excluye los pares para los que falta ese dato.  
+  Proposed fix: pares para los que falta el dato del rendimiento del precio o cuyo percentil de la tasa de comisión es igual a cero.
+- **F13** (major, segment 212): «Se desvió de un periodo de dos semanas al siguiente» deja sin identificar de qué se desvió el ritmo. Como título independiente, no comunica con claridad que el ritmo varió entre periodos.  
+  Proposed fix: El ritmo de producción de bloques de Bitcoin varió de un periodo de dos semanas al siguiente
+- **F14** (major, segment 235): «Límite inferior y límite superior de concentración», junto a «intervalos del 95 %», puede hacer que se confundan los dos escenarios de asignación con los extremos de un intervalo. «Ningún intervalo resuelve su pregunta» tampoco identifica la pregunta en este texto alternativo.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de puntos con intervalos del 95 % y una zona sombreada de -25 % a +25 %. Muestra cuánto cambió la respuesta de las comisiones respecto a su respuesta habitual con bloques más llenos y bajo dos escenarios de concentración de la minería (inferior y superior). Los intervalos no permiten zanjar ninguna de las dos preguntas.
+- **F15** (major, segment 241): «Límite inferior y límite superior de concentración», junto a «intervalos del 95 %», puede hacer que se confundan los dos escenarios de asignación con los extremos de un intervalo. «Ningún intervalo resuelve su pregunta» tampoco identifica la pregunta en este texto alternativo.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de puntos con intervalos del 95 % y una zona sombreada de -25 % a +25 %. Muestra cuánto cambió la respuesta de las comisiones respecto a su respuesta habitual con bloques más llenos y bajo dos escenarios de concentración de la minería (inferior y superior). Los intervalos no permiten zanjar ninguna de las dos preguntas.
+- **F16** (critical, segment 254): «Concentración (baja)» presenta el intervalo de la fila como resultado de periodos con baja concentración observada. La fila corresponde al escenario de asignación del límite inferior.  
+  Proposed fix: Concentración (escenario del límite inferior)
+- **F17** (critical, segment 256): «Concentración (alta)» presenta el intervalo de la fila como resultado de periodos con alta concentración observada. La fila corresponde al escenario de asignación del límite superior.  
+  Proposed fix: Concentración (escenario del límite superior)
+- **F18** (major, segment 264): «Bloques más lentos» puede referirse al tiempo de procesamiento de cada bloque. La nota describe un ritmo de llegada menor, es decir, menos bloques al día.  
+  Proposed fix: Cambiar el encabezado a «<b>Menos bloques al día, comisiones más altas.</b>» y «los bloques más lentos fueron acompañados de comisiones más altas» a «cuando llegaron menos bloques al día, las comisiones fueron más altas».
 
 ## Could not verify
 
-- In segment 166, the English does not unambiguously say whether one concentration bound classified as “opposite” and the other as “no material interaction” can jointly yield “not supported.” The Spanish permits that combination; the full protocol would settle the reading.
+- En el segmento 167, el inglés «both are opposite or no material interaction» no aclara si los dos escenarios deben caer en la misma clase o si basta con que cada uno caiga en cualquiera de esas dos clases. La traducción adopta esta segunda lectura; habría que cotejarla con el protocolo P020.
