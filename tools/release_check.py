@@ -95,7 +95,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  27. Email digest wording (founder, Dec 14, 2026): the study.json fields the weekly email uses (reader_question,
      finding_sentence, why_it_matters, does_not_show) are plain: no technical term or process wording from the page-top
      list (tools/plain_words.py), no result label, no sentence over 35 words (tools/distribute/digest.py
-     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language.
+     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language. WARN (founder,
+     Dec 20, 2026, simulated email journey) when why_it_matters or does_not_show is more than one sentence or over 25
+     words, or an email field carries a phrase simulated subscribers tripped on (plain_words.EMAIL_TRIP_PHRASES).
  28. DOI (founder decision, Dec 15, 2026: "keep a DOI on every release"): a study that is live (published in
      studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
      distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
@@ -113,6 +115,32 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      (editorial fields on the page, content bank rules and standards stamp, estimated narrated-video length, Shorts).
  32. Media data (founder, Dec 19, 2026): an upcoming study keeps its video slides and Shorts scripts in
      distribution/media/<slug>.toml, outside the signed package (WARN while study.json still has them).
+ 33. Expert layers (founder, Dec 20, 2026, after the simulated expert-reader audit; tools/STUDY-PACKAGE.md "Reading
+     structure" and "Study at a glance"). One line, WARN only for now, listing what an expert reader would trip on:
+     the version in the page's top line, in study.json and in any citation disagree; a hand-written "How to cite"
+     instead of the <!-- how-to-cite --> marker build.py fills, or no citation at all; an audit-trail row that still says "Pending" or "to
+     follow"; no study.json at_a_glance, or one without its required fields (the result names its interval or says
+     there is none); "Research materials, code and data" not opening with "Data and code", or the approval row not
+     worded "Editor's approval to publish" and last; no "Data source and extraction" section in "Methods and full
+     results"; clock times to the second, "fast-tracked" or "95% range" in page text, a protocol code in a heading; no line
+     on multiple tests. It becomes FAIL for new studies by a separate founder decision.
+ 34. Article voice (founder, Dec 20, 2026, after the simulated voice read; distribution/READING-ORDER.md "Voice"): WARN
+     when the article carries a general disclaimer (any mention of "bitcoin as an investment", "financial advice" or
+     "investment advice").
+     The site footer carries it once; limits in the article are about this finding.
+     Also WARN (founder, Dec 20, 2026, after the writing audit; distribution/READING-ORDER.md "House voice"): a point of
+     "In 30 seconds" or an article paragraph before "Questions" with more than four figures (years and the base of a
+     worked example, "picture 100", "for every 10", not counted), a range in the article ("range 46% to 104%",
+     "95% interval", "21% to 46%"), or a finding sentence with a unit or method word ("beyond chance", "for the amount
+     held", "same-age", "sats", "BTC").
+ 35. Main chart note (founder approval, Dec 20, 2026, chart audit; distribution/READING-ORDER.md "Charts"): WARN when
+     the note under the article's first chart passes 60 words. Aim for about 40, starting with what to look at.
+ 36. Key chart form (same approval; tools/STUDY-PACKAGE.md "Chart rules from the reader tests"): WARN when the key
+     chart is not the simplest honest picture, a few bars or one line with the number in the title: more than 7 bars or
+     cells, more than two lines, a scatter or long dot plot, a multiplying scale, or no number in the title
+     (tools/standalone_check.py key_chart_form). The same standalone check now also warns, inside check "standalone
+     reused texts", on words in the plot that newcomers stopped at, a number axis that runs backwards, a colour outside
+     tools/chart_palette.py and a page chart title that differs from the title in the image.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -352,12 +380,118 @@ def rhythm_warnings(page):
     parts = re.split(r'(?is)<figure\b.*?</figure>', t)
     words = [len(re.sub(r'<[^>]+>', ' ', x).split()) for x in parts]
     charts, total = len(parts) - 1, sum(words)
-    want = 2 if total < 900 else 3 if total < 1400 else 4
+    want = 2 if total < 1400 else 3 if total < 2000 else 4   # articles are about 900 to 1,200 words since Dec 20, 2026
     w = []
     if charts < want: w.append(f'{charts} chart(s) for {total} words of layer 1: aim for {want}')
     long = [n for n in words if n > RHYTHM_GAP]
     if long: w.append(f'{len(long)} run(s) of text without a chart longer than {RHYTHM_GAP} words (longest {max(long)})')
     return w, charts, total
+
+NOTE_WORDS, NOTE_AIM = 60, 40
+
+def chart_note_warnings(page):
+    """Main chart note (founder approval, Dec 20, 2026, chart audit; distribution/READING-ORDER.md item 4 and "Charts"):
+    the note under the article's first chart is at most 60 words, and best about 40 that start with what to look at.
+    About half of simulated readers read only its first sentence. A warning only."""
+    m = re.search(r'(?is)<figure\b.*?</figure>', layer1_html(page))
+    note = re.search(r'(?is)<p class="read"[^>]*>(.*?)</p>', m.group(0)) if m else None
+    if not note:
+        return [], 0
+    n = len(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)^\s*<b>[^<]*:</b>', '', note.group(1))).split())
+    return ([f'the note under the main chart is {n} words: at most {NOTE_WORDS}, best about {NOTE_AIM}, starting with what to look at; '
+             'the rest belongs in "Methods and full results"'] if n > NOTE_WORDS else []), n
+
+def key_chart_form_warnings(d, meta):
+    """Key chart form (founder approval, Dec 20, 2026, chart audit; STUDY-PACKAGE "Chart rules from the reader tests"):
+    the chart that travels is the simplest honest picture, a few bars or one line with the number in the title. A warning
+    only: where the finding cannot be drawn that way, say why in the pull request and test the chart as a picture with no
+    article (tools/reader_sim/brief_chart.txt)."""
+    kf = str((meta.get('key_chart') or {}).get('file') or '')
+    p = os.path.join(d, 'outputs', kf)
+    if not kf.endswith('.svg') or not os.path.isfile(p):
+        return []
+    import standalone_check
+    return standalone_check.key_chart_form(open(p, encoding='utf-8').read())
+
+ORDER_SINCE = '2026-12-27'   # studies booked through Dec 26 were approved before the rule: WARN, rebuilt by their release owner
+ORDER_WORDS = 1300
+
+def reading_order_errors(page):
+    """Reading order of the article (founder, Dec 20, 2026, after the reader simulation; STUDY-PACKAGE "Article order",
+    distribution/READING-ORDER.md): "What this means for you" comes before the first chart, "In 30 seconds" ends on "What it
+    doesn't show" and a "Below:" line, the short method and the limits link into the methods layer, and the article
+    stays near 1,200 words before "Questions"."""
+    t = layer1_html(page)
+    errs = []
+    fy, fig = t.find('<h2>What this means for you</h2>'), t.find('<figure')
+    if fy < 0: errs.append('no <h2>What this means for you</h2> in the article')
+    elif 0 <= fig < fy: errs.append('"What this means for you" comes after the first chart: it goes right after "In 30 seconds"')
+    m = re.search(r'(?s)<h2>In 30 seconds</h2>(.*?)</section>', t)
+    if m:
+        items = re.findall(r'(?s)<li>(.*?)</li>', m.group(1))
+        if items and not re.match(r"\s*<b>What it doesn['’]t show", items[-1]):
+            errs.append('the last "In 30 seconds" point is not "What it doesn\'t show"')
+        if not re.search(r'<p>Below:', m.group(1)): errs.append('no "Below: …" line under the "In 30 seconds" points')
+    for h in ('The surprising part', 'The strongest counterargument', "What we can't tell"):
+        # the fixed label may carry its point after a colon: <h2>The surprising part: the yen is missing</h2>
+        if not re.search(r'<h2>' + re.escape(h) + r'(?:: (?:(?!</h2>).)+)?</h2>', t, re.S): errs.append(f'no <h2>{h}</h2>')
+    if not re.search(r'<h2>How we (measured|counted), in short</h2>', t): errs.append('no <h2>How we measured, in short</h2>')
+    for anchor in ('how-we-measured', 'limits'):
+        if f'id="{anchor}"' not in (page or '') and not (anchor == 'how-we-measured' and 'id="how-we-counted"' in (page or '')):
+            errs.append(f'"Methods and full results" has no section with id="{anchor}"')
+    body = re.sub(r'(?is)<figure\b.*?</figure>', ' ', t.split('<h2>Questions</h2>')[0])
+    n = len(re.sub(r'<[^>]+>', ' ', body).split())
+    if n > ORDER_WORDS: errs.append(f'{n} words of article text before "Questions": aim for 900 to 1,200 (at most {ORDER_WORDS})')
+    return errs
+
+STOCK_DISCLAIMER = re.compile(r'(?i)\b(?:bitcoin\s+as\s+an\s+investment|(?:financial|investment)\s+advice)\b')
+
+def stock_disclaimer_warnings(page):
+    """A general disclaimer inside the article (voice audit, founder approval Dec 20, 2026): "it isn't a view on bitcoin
+    as an investment" was the sentence simulated readers most often marked as fine print, on four of six studies. The
+    site footer carries it once; limits in the article are about this finding. WARN only."""
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', layer1_html(page)))
+    hits = sorted({' '.join(m.group(0).lower().split()) for m in STOCK_DISCLAIMER.finditer(text)})
+    return [f'general disclaimer in the article ("{h}"): the site footer carries it; keep only limits about this finding' for h in hits]
+
+# One number per point (writing audit, founder approval Dec 20, 2026; READING-ORDER.md "House voice"). The rule is one figure
+# a point; the check only warns from the fifth, because a worked example ("9 for every 10", "100 went with 136") needs a few.
+FIGURE = re.compile(r'(?<![\w.,])[$€£¥]?\d[\d,]*(?:\.\d+)?%?')
+# A year or a span of years ("2016", "2023–25", "2014-2019"), not a count that happens to look like one ("2016 blocks").
+YEARISH = re.compile(r'\b20(?:09|[1-3]\d)(?:[–-](?:\d{4}|\d{2}))?\b(?!\s*(?:blocks?|coins?|amounts?|payments?|transactions?|sats?|%))')
+# The base of a worked example ("picture 100 amounts", "9 for every 10", "of every 100") is not a figure to remember.
+EXAMPLE_BASE = re.compile(r'(?i)\b(?:picture|every|out of)\s+(?:10|100|1,?000)\b')
+ARTICLE_RANGE = re.compile(r'(?i)(?:\b95%\s+(?:(?:confidence|credible|bootstrap)\s+)?(?:range|interval|ci)\b'
+                           r'|\brange\s+(?:of\s+|from\s+)?[-+−$€£¥]?\d[\d.,]*%?\s+to\s+[-+−$€£¥]?\d'
+                           r'|\bbetween\s+[-+−]?\d[\d.,]*%\s+and\s+[-+−]?\d[\d.,]*%'
+                           r'|(?<![\w.])[-+−]?\d[\d.,]*%\s*(?:to|[–-])\s*[-+−]?\d[\d.,]*%)')
+FINDING_TRIPS = re.compile(r'(?i)\b(?:beyond chance|for the amount held|same[- ]age|sats\b|satoshis?|sat/vB|BTC|per bitcoin held)')
+MAX_FIGURES = 4
+
+def number_load_warnings(page, meta=None):
+    """Too many figures in one point of the article, a range in the article, or a unit or method word in the finding
+    sentence. In the simulated reads, newcomers stopped at these and said the finding back less often. Checks the
+    article as far as "Questions" (the answers there are definitions), without chart notes. WARN only."""
+    art = layer1_html(page)
+    q = re.search(r'(?is)<h2\b[^>]*>\s*Questions\s*</h2>', art)
+    if q: art = art[:q.start()]
+    art = re.sub(r'(?is)<figure\b.*?</figure>', ' ', art)            # chart notes have their own word limit
+    crowded = []
+    for block in re.findall(r'(?is)<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', art):
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', block)).split())
+        n = len(FIGURE.findall(EXAMPLE_BASE.sub(' ', YEARISH.sub(' ', text))))
+        if n > MAX_FIGURES:
+            crowded.append(f'{n} figures in one point ("{text[:50]}…"): keep the one that carries it, move the rest to "Methods and full results"')
+    warns = crowded[:3] + ([f'{len(crowded) - 3} more crowded point(s)'] if len(crowded) > 3 else [])
+    text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', art)).split())
+    rg = sorted({' '.join(m.group(0).lower().split()) for m in ARTICLE_RANGE.finditer(text)})
+    if rg:
+        warns.append(f'range in the article ("{rg[0]}"' + (f' and {len(rg) - 1} more' if len(rg) > 1 else '') + '): say "about", and give ranges in "Methods and full results"')
+    fs = (meta or {}).get('finding_sentence') or ''
+    ft = sorted({m.group(0).lower() for m in FINDING_TRIPS.finditer(fs)})
+    if ft:
+        warns.append('finding sentence carries a unit or method word (' + ', '.join(f'"{w}"' for w in ft) + '): say it as a plain claim or an everyday comparison')
+    return warns
 
 ADDS_H3 = 'What this adds to earlier work'
 ADDS_SINCE = '2026-12-12'
@@ -371,7 +505,9 @@ def adds_errors(meta, page):
         # published before the standard: the line moves with the page's next English edit, so its translations are
         # re-reviewed once (translations/README.md, "Finish the English before translating")
         return ['WARN published before Dec 12, 2026 with the line in layer 1: move it to layer 2 at the next English edit']
-    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)</details>', page or '')
+    # the layer runs to the next layer (or the end of the article), not to the first </details>: a "Show the numbers"
+    # table inside the methods layer is a <details> of its own
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)(?=<details class="layer"|</main>|$)', page or '')
     if not m: return ['no methods layer (layer 2) to hold it']
     h = re.search(rf'<h3[^>]*>\s*{re.escape(ADDS_H3)}\s*</h3>(.*?)(?=<h3\b|</section>|$)', m.group(1), re.S)
     if not h: return [f'layer 2 has no <h3>{ADDS_H3}</h3> section']
@@ -444,6 +580,33 @@ def search_description_errors(meta):
     if (m := SEARCH_HYPE.search(d)):
         bad.append(f'search_description uses promotional or overclaiming wording ("{m.group(0)}")')
     return bad
+
+def discovery_warnings(meta):
+    """Check 35 (discovery audit, Dec 20, 2026; WARN first): what a searcher, a search engine and an AI assistant need to
+    find the study and quote it with its limit. Returns a list of warnings."""
+    w = []
+    card = meta.get('search_card')
+    card = card if isinstance(card, dict) else None
+    qs = [q for q in (card or {}).get('queries') or [] if isinstance(q, str) and q.strip()] if isinstance((card or {}).get('queries'), list) else []
+    if card is None or len(qs) < 3:
+        w.append('no study.json search_card with three queries (how a searcher would phrase the question, not our title) '
+                 'and "nearest_answers" (who answers it in search today); record the top five results at release, +14 and +60 days')
+    elif not [x for x in card.get('nearest_answers') or [] if str(x).strip()]:
+        w.append('search_card has no "nearest_answers" (the outside sources a searcher finds for these queries)')
+    d = (meta.get('search_description') or '')
+    if d and not re.search(r'\b(?:19|20)\d\d\b(?!\s*(?:sats?|satoshis?|outputs?|blocks?|coins?|BTC|bitcoin|transactions?))', d):
+        w.append('search_description names no year or period (searchers and assistants skip a result that does not say when it covers); '
+                 'state only a period that is true for this study')
+    ql = meta.get('quote_line')
+    if not isinstance(ql, dict) or not (isinstance(ql.get('finding'), str) and isinstance(ql.get('limit'), str) and ql['finding'] and ql['limit']):
+        w.append('no study.json quote_line {finding, limit}: one sentence that can be quoted alone, and the one limit that must travel with it (written into ai-context.md)')
+    else:
+        for k in ('finding', 'limit'):
+            if len(ql[k]) > 220 or re.search(r'[.!?]\s+[A-Z]', re.sub(r'\b(?:U\.S|e\.g|i\.e|vs|approx)\.', '', ql[k])):
+                w.append(f'quote_line.{k} is more than one short sentence ({len(ql[k])} characters; keep it to one sentence under 220)')
+    if len([k for k in meta.get('keywords') or [] if str(k).strip()]) < 3:
+        w.append('fewer than three study.json keywords (they go to the Zenodo record that searchers and assistants find first; use the words searchers type)')
+    return w
 
 def context_link_warning(page):
     """SEO rule 6 (Dec 18, 2026): a study links to at least one glossary definition or methods note it relies on, so
@@ -718,6 +881,80 @@ def doi_status(meta, reg=None, today=None):
                     'merge its DOI pull request (RUNBOOK "Publish a study" step 8)')
 
 
+GLANCE_REQUIRED = ('question', 'data', 'sample', 'measure', 'result', 'set_in_advance', 'main_threat')
+
+def _layer(page, lid):
+    """The HTML of one closed layer (evidence or materials), or ''."""
+    m = re.search(r'<details class="layer" id="%s">' % lid, page)
+    if not m: return ''
+    depth = 0
+    for t in re.finditer(r'<details\b|</details>', page[m.start():]):
+        depth += 1 if t.group(0) != '</details>' else -1
+        if depth == 0: return page[m.start():m.start() + t.end()]
+    return page[m.start():]
+
+def _text(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', ' ', h, flags=re.S)))).strip()
+
+def _vnorm(v):
+    v = str(v).strip().rstrip('.')
+    return v if '.' in v else v + '.0'
+
+def expert_layer_warnings(meta, page):
+    """Check 33: what the simulated expert readers tripped on (audit of Dec 20, 2026). Returns a list of warnings."""
+    w = []
+    ev, ma = _layer(page, 'evidence'), _layer(page, 'materials')
+    # one version everywhere
+    want = _vnorm(meta.get('version', ''))
+    k = re.search(r'<p class="kicker">.*?Version (\d+(?:\.\d+)*)', page, re.S)
+    if k and meta.get('version') and _vnorm(k.group(1)) != want:
+        w.append(f'the top line says version {k.group(1)}, study.json says {meta["version"]}')
+    hand = re.search(r'<div class="cite note">.*?</div>', page, re.S)
+    if hand:
+        w.append('hand-written "How to cite" in the materials layer: replace the block with <!-- how-to-cite --> so build.py writes the one citation')
+        for v in re.findall(r'[Vv]ersion (\d+(?:\.\d+)*)', _text(hand.group(0))):
+            if meta.get('version') and _vnorm(v) != want: w.append(f'"How to cite" says version {v}, study.json says {meta["version"]}')
+    if ma and not hand and not re.search(r'<!--\s*how-to-cite\s*-->', ma):
+        w.append('no citation in the materials layer: put <!-- how-to-cite --> there so build.py writes it')
+    for v in re.findall(r'this page is version (\d+(?:\.\d+)*)', _text(page)):
+        if meta.get('version') and _vnorm(v) != want: w.append(f'the page text says "this page is version {v}", study.json says {meta["version"]}')
+    # no unfinished rows in the audit trail
+    for row in re.findall(r'<tr>.*?</tr>', ma, re.S):
+        t = _text(row)
+        if re.search(r'\bPending\b|\bto follow\b', t): w.append(f'audit-trail row not finished: "{t[:70]}"')
+    # the card
+    g = meta.get('at_a_glance')
+    if not isinstance(g, dict) or not g:
+        w.append('no study.json at_a_glance (the "Study at a glance" card that opens "Methods and full results")')
+    else:
+        miss = [f for f in GLANCE_REQUIRED if not g.get(f)]
+        if miss: w.append('at_a_glance without ' + ', '.join(miss))
+        if g.get('sample') and not re.search(r'\d', str(g['sample'])): w.append('at_a_glance sample gives no count')
+        if g.get('result') and not re.search(r'interval', str(g['result']), re.I): w.append('at_a_glance result names no interval (give the 95% interval and its kind, or say "no interval" and why)')
+    # order of the materials layer
+    h3 = [_text(h) for h in re.findall(r'<h3[^>]*>(.*?)</h3>', ma, re.S)]
+    if h3 and not h3[0].lower().startswith('data and code'):
+        w.append(f'"Research materials, code and data" opens with "{h3[0][:40]}", not "Data and code"')
+    rows = [_text(r) for r in re.findall(r'<tr>.*?</tr>', ma, re.S)]
+    appr = [i for i, r in enumerate(rows) if re.search(r'approval to publish', r, re.I)]
+    if any(re.search(r'founder approval', rows[i], re.I) for i in appr):
+        w.append('audit-trail row "Founder approval to publish": word it "Editor\'s approval to publish"')
+    if any(re.search(r'sessions? with the founder', r, re.I) for r in rows):
+        w.append('audit-trail row names "the founder": say what was done ("Exploration", "Protocol approved")')
+    # methods layer sections and wording
+    if ev and not re.search(r'<h3[^>]*>\s*Data source and extraction', ev):
+        w.append('no "Data source and extraction" section in "Methods and full results"')
+    body = _text(re.sub(r'<pre\b.*?</pre>|<code\b.*?</code>', ' ', page[page.find('<main'):] if '<main' in page else page, flags=re.S))
+    if re.search(r'fast-tracked', body, re.I): w.append('"fast-tracked" in page text (process detail stays in the materials)')
+    if (m := re.search(r'\b\d{1,2}:\d{2}:\d{2}(?: UTC)?', body)): w.append(f'clock time to the second in page text ("{m.group(0)}"): give the order of events and the dates')
+    if (m := re.search(r'\b95% range\b', body)): w.append('"95% range": say "95% interval" where an interval is meant')
+    heads = ' '.join(_text(h) for h in re.findall(r'<(h[2-5]|summary|th)\b[^>]*>(.*?)</\1>', ev, re.S) for h in [h[1]])
+    codes = sorted(set(re.findall(r'\bPF?\d{2,3}[a-z]?\b(?! percentile)', heads)) - {'P10', 'P25', 'P50', 'P75', 'P90', 'P95', 'P99'})
+    if codes: w.append('protocol code(s) in a heading of "Methods and full results": ' + ', '.join(codes[:5]) + ' (name the test in words; give the code in the sentence below)')
+    if ev and not re.search(r'multiple (?:tests|testing|comparisons)|multiplicity|no correction for|Holm|Bonferroni', _text(ev), re.I):
+        w.append('no line on multiple tests in "Methods and full results" (say what was corrected for, or that nothing was)')
+    return w
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -834,8 +1071,24 @@ def main(d):
     import digest
     de = digest.study_email_errors(meta)
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
+    dw = digest.study_email_warnings(meta)       # advisory (founder, Dec 20, 2026): one short sentence each, no trip phrases
+    if dw: out('WARN', 'email digest wording: ' + '; '.join(dw[:4]) + (f' (+{len(dw) - 4} more)' if len(dw) > 4 else ''))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
+    cn, cn_n = chart_note_warnings(page)
+    out('WARN' if cn else 'PASS', 'main chart note' + (': ' + '; '.join(cn) if cn else f': {cn_n} words'))
+    kw = key_chart_form_warnings(d, meta)
+    out('WARN' if kw else 'PASS', 'key chart form' + (f': outputs/{(meta.get("key_chart") or {}).get("file")} is not the simplest picture of the finding ('
+        + '; '.join(kw) + '): aim for a few bars or one line with the number in the title, and test it as a picture with no article' if kw
+        else ': a few bars or one line, with the number in the title'))
+    oe = reading_order_errors(page)
+    out(('FAIL' if not meta.get('date') or str(meta['date']) >= ORDER_SINCE else 'WARN') if oe else 'PASS',
+        'reading order' + (': ' + '; '.join(oe) if oe else ': article follows the tested order'))
+    sd = stock_disclaimer_warnings(page) + number_load_warnings(page, meta)
+    out('WARN' if sd else 'PASS', 'article voice' + (': ' + '; '.join(sd) if sd else ': no general disclaimer, no crowded point, plain finding sentence'))
+    xw = expert_layer_warnings(meta, page)
+    out('WARN' if xw else 'PASS', 'expert layers' + (': ' + '; '.join(xw[:12]) + (f' (+{len(xw) - 12} more)' if len(xw) > 12 else '') if xw else
+        ': one version and one citation, the card, data and code first, no unfinished audit rows'))
     ge = layer1_glossary_errors(page)
     ge_old = str(meta.get('date') or '') <= '2026-12-16' and not os.environ.get('TEN_STRICT_READING')   # published before the rule: WARN until their next version
     out(('WARN' if ge_old else 'FAIL') if ge else 'PASS', 'layer 1 reading level' + (': technical term(s) used before they are explained (mark the first use <dfn>term</dfn> with a plain gloss beside it, or say it plainly): ' + '; '.join(ge[:8]) + (f' (+{len(ge) - 8} more)' if len(ge) > 8 else '') if ge else ': every technical term in the article is explained where it first appears'))
@@ -868,6 +1121,8 @@ def main(d):
     out('FAIL' if st else 'PASS', 'search title and headline length' + (': ' + '; '.join(st) if st else f': {len(meta["search_title"].strip())} and {len(meta["title"].strip())} characters'))
     sd = search_description_errors(meta)
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
+    if (dw := discovery_warnings(meta)): out('WARN', 'discovery: ' + '; '.join(dw))
+    else: out('PASS', 'discovery: search card, year in the description, quote line and keywords present')
     if (cw := context_link_warning(page)): out('WARN', 'context links: ' + cw)
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))

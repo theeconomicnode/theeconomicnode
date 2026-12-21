@@ -77,7 +77,7 @@ The goal is that readers finish the study.
 - Say why the finding matters for how a reader understands Bitcoin as an economic system: one concrete step beyond what happened (what it changes about a common reading, a price, a habit or a claim), within the evidence.
 - Where the study has a wider question, say once what the finding shows about money, markets or incentives, at the rung its evidence supports (research process: an illustration is never evidence about other monetary systems), and name the main way Bitcoin differs from the system a reader might carry it over to. "What it means" or "What this means for you" is the place. A study with no wider question says nothing wider.
 - When a study turns on two different comparisons, name the two questions plainly early on (for example: "are coins of a given age spent less often?" and "has the stock of coins got older?") and tie each chart and comparison to its question.
-- Vary the structure. "The surprising part", "The strongest counterargument" and "What it means" are tools, not a required sequence. Use a section when it helps this study; name headings after what they say; don't give every article the same rhetorical run.
+- Study articles follow the order in `READING-ORDER.md`. Inside it, vary the writing: name each section's point in its heading, and let the study's own material decide what the surprise and the counterargument are.
 - Keep a technical word where it is the right one and explain it at first use, close to where a reader could misread it ("spent" counts moves between one owner's own wallets).
 - Sentences around 15 to 20 words on average. Grade 8 is a guide for pages, grade 6 for posts.
 - Don't shorten the research to make it easier to read. Make the reasoning easier to follow.
@@ -139,7 +139,7 @@ The goal is that readers finish the study.
 8. Is any word on the never list, or any number not in the study?
 9. Would a researcher still find the evidence and the full method?
 10. Does the page say why the finding changes how a reader should understand Bitcoin as an economic system and, where the study has a wider question, what it shows about money, markets or incentives, no further than the evidence goes?
-11. Does the structure fit this study, rather than repeating the same section run as every other article?
+11. Does each fixed section say something only this study could say?
 
 ## How it is checked
 
