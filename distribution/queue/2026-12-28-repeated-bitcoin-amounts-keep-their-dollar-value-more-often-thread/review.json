@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread",
+ "post_sha256": "4ec8edca653f4a7dec14d5fc0f5f0ea423ca255037f98de40273bdd644f5b13b",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a4b5e1b71cac5ff736af3eff62f3a2280bd77c85d835bb25fbdb942c28537c99",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0231,
+ "usage": {
+  "prompt_tokens": 27016,
+  "completion_tokens": 3817,
+  "total_tokens": 30833,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3456,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for the unexplained use of “address” in all three versions. The comparison itself is supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“An address is not a person” introduces a Bitcoin term without explaining what it means or how it relates to the amounts.",
+   "fix": "On Bluesky and Nostr, replace the sentence with “The record shows amounts, not who sent them or why.” On X, cut “An address is not a person, and” and begin the remaining sentence with “The record”."
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Repeated amounts” is a plain compression; the study followed amounts repeated to the same address.",
+   "fix": "If useful, say “repeated amounts to the same place”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Bluesky and Nostr chart images visibly retain their source, units, date range and caption; only alt text was supplied."
+ ],
+ "responses": {}
+}
