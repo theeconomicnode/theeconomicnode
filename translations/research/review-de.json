@@ -1,35 +1,57 @@
 {
  "page": "/research/",
  "lang": "de",
- "translation_sha256": "3440ac2306067ad99b429dc527efccb9dd5f754d70562186b23e80a468b691fb",
- "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 2,
+ "translation_sha256": "96f4bf309617ebc0a76d8a7e9e7b5fa0caf65177b8bd6cc2e82cbb3e654c5386",
+ "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 42024,
- "tokens_in": 9640,
- "tokens_out": 1220,
- "cost_usd": 0.0157,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51930,
+ "tokens_in": 12067,
+ "tokens_out": 2291,
+ "cost_usd": 0.0235,
  "usage": {
-  "prompt_tokens": 9640,
-  "completion_tokens": 1220,
-  "total_tokens": 10860,
+  "prompt_tokens": 12067,
+  "completion_tokens": 2291,
+  "total_tokens": 14358,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1152,
+   "reasoning_tokens": 1776,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The German translation is faithful enough to publish as a labelled translation; no critical or major fixes are needed.",
- "findings": [],
+ "verdict": "Only after the fixes below. The search description needs a plain, standalone description of the subject, and the page needs clearer wording for Bitcoin’s public record, results that found nothing, and the distinction between previously explored and held-out data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In a standalone search description, „Bitcoins Geldstruktur“ is an opaque calque that can be read as referring to currency denominations rather than the structure of Bitcoin as a monetary system. „Entdecken Sie“ also gives the neutral invitation to browse a promotional tone.",
+   "fix": "Hier finden Sie empirische Studien zu Bitcoin: zum Aufbau seines Geldsystems, zu seinem wirtschaftlichen Verhalten, zu seinen Transaktionskosten und dazu, wie sich seine Nutzung verändert. Dazu gibt es Befunde, Daten und Code."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "„Die öffentliche Aufzeichnung von Bitcoin“ can sound like a single recording about Bitcoin rather than the Bitcoin network’s public record. „Ergebnisse, die nichts oder weniger als erwartet gefunden haben“ makes the results themselves do the finding and obscures the point that the register also lists results when a study found nothing or less than expected.",
+   "fix": "Jede Studie stellt eine einfache Frage zum Geld und beantwortet sie anhand der öffentlich einsehbaren Aufzeichnungen des Bitcoin-Netzwerks. Wählen Sie die Studie, die Sie interessiert; keine setzt die Lektüre der anderen voraus. Die neuesten Studien stehen zuerst. Auch wenn wir nichts oder weniger als erwartet gefunden haben, führen wir die Ergebnisse auf."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 19,
+   "problem": "„Daten, die für den Test beiseitegelegt worden waren“ says the data were set aside for the test but does not make clear that they were kept out of the earlier exploration. That is the distinction the result type is meant to convey.",
+   "fix": "<b>Die Frage und eine kurze Antwort,</b> mit dem Ergebnistyp, der angibt, ob der Test bereits untersuchte Daten oder Daten verwendete, die bei der vorherigen Untersuchung zurückgehalten worden waren."
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

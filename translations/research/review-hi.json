@@ -1,35 +1,78 @@
 {
  "page": "/research/",
  "lang": "hi",
- "translation_sha256": "b6657022af78e8730d8b8076ea4d35bc185f35698a6f19390473458850ca1ea7",
- "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 2,
+ "translation_sha256": "5271047aeb5eb6d27c921c1a32ae8d815aefd141d42d0cc0d501e0adee95623b",
+ "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 45948,
- "tokens_in": 9779,
- "tokens_out": 518,
- "cost_usd": 0.0124,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 56030,
+ "tokens_in": 12219,
+ "tokens_out": 2592,
+ "cost_usd": 0.0252,
  "usage": {
-  "prompt_tokens": 9779,
-  "completion_tokens": 518,
-  "total_tokens": 10297,
+  "prompt_tokens": 12219,
+  "completion_tokens": 2592,
+  "total_tokens": 14811,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 462,
+   "reasoning_tokens": 1953,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Hindi translation is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "verdict": "Only after the fixes below. The translation changes the page label from research to research register, narrows the invitation to choose a study, and needs to distinguish evidence from proof and the creation of a Bitcoin timestamp from the logging of that timestamp.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title “शोध रजिस्टर” adds “register” and labels the page as an index. The English title is simply “Research.”",
+   "fix": "शोध"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 3,
+   "problem": "The heading “शोध रजिस्टर” substitutes the name of the register for the broader heading “Research.”",
+   "fix": "शोध"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“जो अध्ययन आपको सबसे रोचक लगे, वही चुनें” tells readers to choose only the study they find most interesting. The English lets them choose any study that interests them.",
+   "fix": "जिस अध्ययन में आपकी रुचि हो, उसे चुनें;"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“इस प्रमाण के साथ कि वे कब तय किए गए” can present the date as proven, whereas the English offers evidence, which may be only an internal record. “पहले दर्ज किया गया” can also refer to when the timestamp was logged rather than when it was made.",
+   "fix": "<b>पद्धति और उसका फ़्रीज़ किया गया प्रोटोकॉल।</b> परीक्षण और पास/फ़ेल के नियम, और उन्हें तय करने के समय का साक्ष्य: अगर हमारे पास विश्लेषण चलाने से पहले बनाया गया Bitcoin टाइमस्टैम्प है, तो वह; नहीं तो हमारा आंतरिक रिकॉर्ड। अध्ययन बताता है कि इनमें से किसका इस्तेमाल किया गया है।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“प्रमाण” can mean proof. This heading is about what the evidence cannot tell us, not about the limits of a proof.",
+   "fix": "<b>साक्ष्य हमें क्या नहीं बता सकते:</b> परिभाषाएँ, सीमाएँ और यह कि कोई परिणाम क्या नहीं दिखाता।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“टाइमस्टैम्प … दर्ज किया गया था” can refer to when the timestamp was entered in a record. The timing comparison in English is about when the Bitcoin timestamp itself was made.",
+   "fix": "कि उसका Bitcoin टाइमस्टैम्प विश्लेषण चलाने से पहले बनाया गया था या उसके बाद।"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

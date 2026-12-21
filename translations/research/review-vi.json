@@ -1,48 +1,62 @@
 {
  "page": "/research/",
  "lang": "vi",
- "translation_sha256": "fcabdf33b2610310b56c5ac414c20687f2e5323e0040ebfe7f4596b92f8b042d",
- "source_sha256": "527d53187dd7fb92e6ab9a555250f9993e4bd423bbf2e86db6a8aeff5f9e352c",
- "round": 2,
+ "translation_sha256": "5202900cd75d1e5d09a281a6d78504c489d51986f1321c84f2f121f8707e3f58",
+ "source_sha256": "f87f362d7c97507c454f72bd0ad77be3c6e11ee3dd82c688c195dd72141a1162",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 43008,
- "tokens_in": 9802,
- "tokens_out": 1974,
- "cost_usd": 0.0197,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52915,
+ "tokens_in": 12232,
+ "tokens_out": 2414,
+ "cost_usd": 0.0243,
  "usage": {
-  "prompt_tokens": 9802,
-  "completion_tokens": 1974,
-  "total_tokens": 11776,
+  "prompt_tokens": 12232,
+  "completion_tokens": 2414,
+  "total_tokens": 14646,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1640,
+   "reasoning_tokens": 1847,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The standalone description can be read as telling readers to change how they use Bitcoin, and the description of result types needs to distinguish previously explored data from data set aside for testing.",
+ "verdict": "Only after the fixes below. The translation needs to clarify what the studies cover, that each study can be read independently, which results the register includes, and how study versions are published and preserved.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "In the standalone description, “và thay đổi cách dùng” can read as a second instruction alongside “Xem.” The English names a research topic: changes in how Bitcoin is used.",
-   "fix": "Xem các nghiên cứu thực nghiệm về Bitcoin: cấu trúc tiền tệ, hành vi kinh tế, chi phí giao dịch và những thay đổi trong cách Bitcoin được sử dụng, kèm theo các phát hiện, dữ liệu và mã."
+   "problem": "In the standalone description, “thay đổi cách dùng” can read as an instruction to change how one uses Bitcoin, rather than a research topic about how Bitcoin’s use has changed.",
+   "fix": "Xem các nghiên cứu thực nghiệm về Bitcoin: cấu trúc tiền tệ, hành vi kinh tế, chi phí giao dịch và những thay đổi trong cách Bitcoin được sử dụng. Các nghiên cứu có kèm phát hiện, dữ liệu và mã."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 19,
-   "problem": "“Dữ liệu đã khám phá” can mean data that has already been discovered. The distinction is whether the data had already been examined during exploration, not whether it had already been found.",
-   "fix": "<b>Câu hỏi và một câu trả lời ngắn,</b> kèm loại kết quả cho biết kiểm định sử dụng dữ liệu đã được xem xét trong giai đoạn khám phá hay dữ liệu giữ lại (được để riêng, không dùng trong giai đoạn khám phá)."
+   "segment": 4,
+   "problem": "“Nghiên cứu này không cần đến nghiên cứu khác” sounds like a statement about one particular study, not a promise that readers can read any study on its own. In “các kết quả không tìm thấy gì, hoặc ít hơn chúng tôi dự kiến,” the results themselves do the finding, and “ít hơn” can be read as referring to the number of results listed.",
+   "fix": "Hãy chọn nghiên cứu bạn quan tâm; bạn có thể đọc bất kỳ nghiên cứu nào mà không cần đọc các nghiên cứu khác. Các nghiên cứu được xếp từ mới nhất đến cũ nhất; chúng tôi cũng liệt kê kết quả của những nghiên cứu mà chúng tôi không tìm thấy gì hoặc tìm thấy ít hơn dự kiến."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Nêu phiên bản hiện hành” says that the study page identifies the current version. The English says that the current version itself is available on that page.",
+   "fix": "Phiên bản hiện hành của mỗi nghiên cứu được đăng trên trang riêng của nghiên cứu đó, còn các đính chính được liệt kê bên dưới."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 20,
+   "problem": "In “tại địa chỉ riêng, không thay đổi,” readers can take “không thay đổi” to describe the address rather than the earlier version. The English explicitly promises to preserve the earlier versions unchanged.",
+   "fix": "Các phiên bản trước được giữ nguyên và vẫn có thể truy cập trực tuyến tại địa chỉ riêng của từng phiên bản."
   }
  ],
  "could_not_verify": [],
