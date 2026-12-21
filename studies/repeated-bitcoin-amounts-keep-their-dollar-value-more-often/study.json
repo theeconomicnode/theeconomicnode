@@ -435,5 +435,20 @@
    ],
    "url": "https://bfi.uchicago.edu/wp-content/uploads/2021/01/BFI_WP_2020188.pdf"
   }
- ]
+ ],
+ "at_a_glance": {
+  "question": "When the bitcoin price swings by 20% or more, do amounts that an address receives again and again keep their dollar value or their bitcoin amount, more often than chance?",
+  "data": "Bitcoin blocks 1 to 980,300 (to December 15, 2026), read from a full node; amounts received by reused addresses, valued at the Bitview daily BTC/USD close",
+  "sample": "Held-out half of addresses, never read before the test: 741,602 pairs of consecutive amounts with the price at least 20% apart, 2011–2026; 48,323 series and 104,648 pairs in 2024–26",
+  "measure": "Excess = share of those pairs whose dollar value stayed within 2% (or whose bitcoin amount stayed within 0.5%) minus the same share after shuffling price changes among like pairs, in percentage points",
+  "result": "Dollar-side excess 2024–26: 5.77 points (95% series-bootstrap interval 5.59 to 5.95), against a bar of 1.0. Up from 0.16 in 2011–15 (difference 5.60, 95% interval 5.42 to 5.79). Bitcoin-side excess fell from 42.75 to 18.39",
+  "set_in_advance": "Three hypotheses, their bars, the shuffle design and four sensitivities, frozen in a manifest attested on Bitcoin three days before the held-out half was collected and analysed once. Held-out on the same chain and years, not an independent replication",
+  "verdicts": [
+   "H1, dollar-side excess in 2024–26 of at least 1.0 point: supported",
+   "H2, higher in 2024–26 than in 2011–15: supported",
+   "H3, bitcoin-side excess lower in 2024–26 than in 2011–15: supported",
+   "Outcome: confirmed"
+  ],
+  "main_threat": "Series, not people: wallet defaults, exchange withdrawal rules and a changing mix of services can produce dollar-keeping amounts without anyone pricing in dollars. The analysis script is not published, so the result can be checked against the run output but not rerun"
+ }
 }
