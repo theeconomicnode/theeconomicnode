@@ -3248,7 +3248,7 @@ def _ledger_row(sha):
     import csv
     f = os.path.join(LEDGER, 'freezes.csv')
     if not sha or not os.path.isfile(f): return None
-    return next((r for r in csv.DictReader(open(f, encoding='utf-8')) if r.get('sha256') == sha), None)
+    with open(f, encoding='utf-8') as fh: return next((r for r in csv.DictReader(fh) if r.get('sha256') == sha), None)
 
 def check_claim_block(entry, sj=None):
     """"Check this claim", the first thing in "Research materials, code and data" (founder approval Dec 21, 2026, for every
@@ -3270,10 +3270,10 @@ def check_claim_block(entry, sj=None):
             rows.append(kv('Bitcoin timestamp of the plan', when(stamp)))
             rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get((led or {}).get('stamp_vs_run'))
             if rel: rows.append(f'<dt>Timestamp compared with the first test run</dt><dd>{rel}</dd>')
-        else:
-            rows.append(kv('Bitcoin timestamp of the plan', e((pr.get('timestamp_note') or 'No Bitcoin timestamp was made for this plan.').strip())))
+        elif pr.get('timestamp_note'):
+            rows.append(kv('Bitcoin timestamp of the plan', e(pr['timestamp_note'].strip())))
         if pr.get('frozen_utc'): rows.append(kv('Plan frozen (our own record)', when(pr['frozen_utc'])))
-        rows.append(kv('Plan fingerprint (SHA-256)', f'<code>{e(pr["sha256"][:16])}…</code>'))
+        if pr.get('sha256'): rows.append(kv('Plan fingerprint (SHA-256)', f'<code>{e(pr["sha256"][:16])}…</code>'))
         rows.append(f'<dt>The plan, in full</dt><dd><a href="{base}#protocol">Protocol and proofs</a> · <a href="/methods/timestamps/">Timestamp record</a></dd>')
     if pv.get('extraction_date'): rows.append(kv('Data read from the blockchain on', e(long_date(pv['extraction_date']))))
     br = pv.get('block_range')
