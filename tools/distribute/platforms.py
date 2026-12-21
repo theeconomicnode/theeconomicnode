@@ -811,5 +811,39 @@ def _mirror(platform):
 tiktok, instagram, threads, facebook = (_mirror(m) for m in q.MIRRORS)
 
 
+# ---- Pinning (post.toml `pin = true`; founder Dec 21, 2026) ------------------------------------------------------------
+# Bluesky: the profile record's pinnedPost. Nostr: the NIP-51 pin list (kind 10001, replaceable). X, TikTok, Instagram and
+# Threads offer no API to pin, so those pins are one tap in the app. A failed pin never undoes the post.
+
+def bluesky_pin(item):
+    """Pins the post (item['id'] is its {uri, cid}) on the Bluesky profile, keeping every other profile field and
+    swapping on the record's current version."""
+    import requests
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    s = requests.Session()
+    sess = _check(s.post(f'{service}/xrpc/com.atproto.server.createSession', timeout=TIMEOUT,
+                         json={'identifier': _env('BLUESKY_HANDLE'), 'password': _env('BLUESKY_APP_PASSWORD')})).json()
+    s.headers['Authorization'] = f'Bearer {sess["accessJwt"]}'
+    did = sess['did']
+    r = s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+              params={'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self'})
+    cur = _check(r).json() if r.status_code != 400 else {}
+    rec = dict(cur.get('value') or {'$type': 'app.bsky.actor.profile'})
+    rec['pinnedPost'] = {'uri': item['id']['uri'], 'cid': item['id']['cid']}
+    body = {'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self', 'record': rec}
+    if cur.get('cid'):
+        body['swapRecord'] = cur['cid']
+    _check(s.post(f'{service}/xrpc/com.atproto.repo.putRecord', timeout=TIMEOUT, json=body))
+
+
+def nostr_pin(item):
+    """Publishes the NIP-51 pin list (kind 10001) holding this note, replacing any earlier pin list."""
+    key, pubkey = nostr_keys()
+    nostr_send(nostr_event(key, pubkey, 10001, '', [['e', item['id']]]))
+
+
+PINNERS = {'bluesky': bluesky_pin, 'nostr': nostr_pin}
+
+
 PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email,
               'tiktok': tiktok, 'instagram': instagram, 'threads': threads, 'facebook': facebook}

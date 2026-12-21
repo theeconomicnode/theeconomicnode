@@ -279,6 +279,12 @@ def main(argv):
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
+                if post.data.get('pin') and p in P.PINNERS:
+                    try:
+                        P.PINNERS[p](sent[0])
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:      # the post stands; a pin that failed is retried by hand
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,
