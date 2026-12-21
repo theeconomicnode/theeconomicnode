@@ -1,6 +1,6 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "8b477bec4d98e113ad0ff1eb5372615cb2173d247f0220804c529d2e8314e346",
+ "post_sha256": "d27d5261538dad997d09ae27de4c11a329a30a47d7f5177a27bb471d8550e882",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,44 +8,42 @@
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0277,
+ "cost_usd": 0.0559,
  "usage": {
   "prompt_tokens": 33282,
-  "completion_tokens": 4421,
-  "total_tokens": 37703,
+  "completion_tokens": 4515,
+  "total_tokens": 37797,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4095,
+   "reasoning_tokens": 4167,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the opening presents the historical trend as ongoing. The same issues appear on all three platforms.",
+ "verdict": "The figures and stated limit are supported. The opening should not imply that the share is still growing.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A growing share of bitcoin just stays where it is” presents growth as current, while the figures that follow compare 2016 with 2025.",
-   "fix": "Replace the opening with: “Cash moves; savings can stay put.”"
+   "problem": "“A growing share of bitcoin just stays where it is” suggests an ongoing trend. The figures that follow compare 2016 with 2025 and do not establish continued growth now.",
+   "fix": "Replace the opening with: “The cash in your wallet moves. Savings you have not touched in years do not.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening does not give an everyday comparison or an expectation and its turn.",
-   "fix": "Replace the opening with: “Cash moves; savings can stay put.”"
+   "problem": "“A growing share of bitcoin just stays where it is” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening with: “The cash in your wallet moves. Savings you have not touched in years do not.”"
   }
  ],
- "could_not_verify": [
-  "Whether the share is still growing on the scheduled publication date."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
