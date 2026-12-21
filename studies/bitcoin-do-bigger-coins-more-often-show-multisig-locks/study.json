@@ -5,16 +5,16 @@
  "title": "Which Bitcoin coins need more than one key to spend?",
  "version": "1.0",
  "date": "2026-12-22",
- "reader_question": "Is a bigger Bitcoin coin more likely to need several keys to spend?",
+ "reader_question": "Do bigger Bitcoin coins more often have a lock that names several keys?",
  "question": "From 2013 to December 17, 2025, how did the share of single-coin spends on Bitcoin showing a multisig pattern differ by the coin's size in bitcoin, did it rise from the smallest size band to 0.1–1 bitcoin, did it rise further above that, and does the pattern hold when coins are grouped by dollar value?",
- "short_answer": "Mid-sized Bitcoin coins needed several keys to spend over four times as often as tiny ones from 2017 to 2025. A newer coin type hides its keys.",
- "finding_sentence": "On Bitcoin, coins of mid size needed several keys to spend 4 times as often as tiny ones; for a newer coin type the keys are not visible.",
+ "short_answer": "Mid-sized Bitcoin coins showed a lock naming several keys over four times as often as tiny ones from 2017 to 2025. A newer coin type hides its keys.",
+ "finding_sentence": "On Bitcoin, coins of mid size showed a lock naming several keys 4 times as often as tiny ones; for a newer coin type the keys are not visible.",
  "does_not_show": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.",
  "why_it_matters": "Stricter sign-off for bigger sums is an old habit in money, from company checks to bank transfers.",
  "for_you": "If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. From 2017 on, tiny coins least often showed a several-key lock, and coins of about 0.1 to 10 bitcoin most often. How often a lock shows depends on how coins are grouped, so this is not a finding about how holders protect their coins or how anyone should lock theirs. It does not explain or predict price.",
  "discovery": {
   "number": "four times",
-  "sentence": "On Bitcoin, coins of mid size needed several keys to spend 4 times as often as tiny ones; for a newer coin type the keys are not visible."
+  "sentence": "On Bitcoin, coins of mid size showed a lock naming several keys 4 times as often as tiny ones; for a newer coin type the keys are not visible."
  },
  "quote_line": {
   "finding": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed a several-key lock more than four times as often as tiny coins (under 0.01 bitcoin).",
@@ -60,10 +60,12 @@
   "needs": "A forward test on later years, published as a separate update."
  },
  "limitations": [
+  "We cannot see the keys of a newer coin type, so some several-key locks are missed and the true share may be higher.",
+  "We read the lock's setup, not the keys that signed, and we may miss one kind of lock.",
+  "Measured in bitcoin, coins above 0.1 to 1 bitcoin showed no big further rise. Measured in dollars, they kept rising.",
+  "Coins are not people. A coin is not someone's savings, and a spend is not a purchase, so services and wallets could explain the pattern.",
   "Taproot can make a multisig spend look like a one-key spend. In a what-if where every one-key Taproot spend hid a lock, the 2023–25 climb from tiny coins reverses as a point estimate (not a statistical reversal); for 2017–22 the what-if leaves it in place.",
   "The classifier reads each lock's written pattern, not how many keys actually signed; it also counts 1-of-n patterns and misses one Taproot script form.",
-  "The lack of a big further rise above 0.1–1 bitcoin holds only in bitcoin bands and in the three later periods; in dollar bands the share kept rising to $10,000–100,000 in 2020–25.",
-  "A coin is not a holding, and a spend is not a payment: services and wallet mechanics could produce the pattern.",
   "Only coins spent in the period are in the data; coins that never move are not counted.",
   "Evidence class C: exploration saw a 1-in-100 sample of every year, so the held-out run is sampling validation, not a test on later years.",
   "The 100 bitcoin or more band has few spends; its single figures carry little weight.",
@@ -90,36 +92,36 @@
   {
    "file": "gap.svg",
    "figure": "chart-gap",
-   "caption": "Tiny coins rarely needed several keys to spend on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
-   "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% needing several keys to spend. Some locks are hidden in the last period."
+   "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
+   "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
   },
   {
    "file": "bands.svg",
    "figure": "chart-bands",
-   "caption": "One line for each of four periods between 2013 and 2025: the share of Bitcoin coins needing several keys to spend, by coin size. Coins spent together with others are left out.",
-   "alt": "A chart with a line per period. Bitcoin coins needing several keys to spend are most common at 0.1 to 10 bitcoin, about 21% to 24% in 2017 to 2022 and 11% in 2023 to 2025.",
+   "caption": "One line for each of four periods between 2013 and 2025: the share of Bitcoin coins showing a lock naming several keys, by coin size. Coins spent together with others are left out.",
+   "alt": "A chart with a line per period. Bitcoin coins showing a lock naming several keys are most common at 0.1 to 10 bitcoin, about 21% to 24% in 2017 to 2022 and 11% in 2023 to 2025.",
    "page_only": true
   },
   {
    "file": "dollars.svg",
    "figure": "chart-dollars",
-   "caption": "In 2020 to 2025, Bitcoin coins worth more dollars more often needed several keys to spend, up to tens of thousands of dollars. Dollars use the day's closing price.",
+   "caption": "In 2020 to 2025, Bitcoin coins worth more dollars more often showed a lock naming several keys, up to tens of thousands of dollars. Dollars use the day's closing price.",
    "alt": "Line chart of Bitcoin coins spent alone that showed a several-key lock, by dollar value on the day (under $100 up to $1m+), in four periods. In 2020–22 the share rises from 3.8% to 28.9% at $10k–100k; in 2023–25, from 0.3% to 12.4%.",
    "page_only": true
   },
   {
    "file": "taproot.svg",
    "figure": "chart-taproot",
-   "caption": "A newer format can hide that a coin needed several keys to spend. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.",
-   "alt": "Two lines. For small coins the share seen needing several keys to spend is under 5%, but it could be near 19%. For mid-sized coins it is 11%, and could be 16%.",
+   "caption": "A newer format can hide that a coin showed a lock naming several keys. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.",
+   "alt": "Two lines. For small coins the share seen showing a lock naming several keys is under 5%, but it could be near 19%. For mid-sized coins it is 11%, and could be 16%.",
    "page_only": true
   }
  ],
  "key_chart": {
   "file": "gap.svg",
   "figure": "chart-gap",
-  "caption": "Tiny coins rarely needed several keys to spend on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
-  "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% needing several keys to spend. Some locks are hidden in the last period."
+  "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
+  "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
  },
  "measures": [
   "revealed-multisig-share-by-coin-size"

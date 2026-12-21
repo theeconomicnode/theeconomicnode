@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="On Bitcoin, coins of mid size needed several keys to spend 4 times as often as tiny ones; for a newer coin type the keys are not visible.">
+<meta name="description" content="On Bitcoin, coins of mid size showed a lock naming several keys 4 times as often as tiny ones; for a newer coin type the keys are not visible.">
 <title>Which Bitcoin coins need more than one key to spend?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -174,13 +174,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>On Bitcoin, coins of mid size needed several keys to spend 4 times as often as tiny ones; for a newer coin type the keys are not visible.</b></p>
+<p><b>On Bitcoin, coins of mid size showed a lock naming several keys 4 times as often as tiny ones; for a newer coin type the keys are not visible.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Nearly a quarter of mid-sized coins needed several keys to spend from 2020 to 2022.</b> Few tiny coins did.</li>
+<li><b>Nearly a quarter of mid-sized coins showed a lock naming several keys from 2020 to 2022.</b> Few tiny coins did.</li>
 <li><b>Sorting by dollar value changes the picture.</b> By bitcoin size the share stopped rising above mid-sized coins; by dollar value it kept rising from 2020 to 2025.</li>
 <li><b>Checked on the rest of the same years.</b> We explored a small sample first, then checked the other transactions from those years. Later years are untested.</li>
 <li><b>What it doesn't show:</b> who is behind a coin or how safe it is. Some several-key locks are hidden in 2023 to 2025.</li>
@@ -197,7 +197,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-gap">
 <p class="ctitle">Mid-sized coins showed several-key locks over 4 times as often as tiny coins</p>
-<p class="csub">Percent of tiny and mid-sized coins needing several keys to spend, three periods, 2017 to 2025</p>
+<p class="csub">Out of every 100 coins, how many had a lock naming several keys, tiny against mid-sized</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
 <rect x="44" y="17" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
 <text x="60" y="27" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Tiny coins (under 0.01 bitcoin)</text>
@@ -269,8 +269,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The price moved so much that the same coin size in bitcoin lands in different dollar groups on different days. We report both readings rather than choose. The study shows a climb from tiny coins in both, and no big further rise above mid-sized coins in the bitcoin reading only.</p>
 
 <figure class="fig" id="chart-dollars">
-<p class="ctitle">Worth more dollars, Bitcoin coins more often needed several keys</p>
-<p class="csub">Percent of Bitcoin coins needing several keys to spend, grouped by dollar value, 2013 to 2025</p>
+<p class="ctitle">Higher-dollar Bitcoin coins more often showed a lock naming several keys</p>
+<p class="csub">Percent of coins that had a lock naming several keys, by dollar value</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
 <line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
 <text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -469,7 +469,7 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <p>The chart below shows every coin size in all four periods. The article's main chart draws two of its sizes in three of its periods.</p>
 <figure class="fig" id="chart-bands">
 <p class="ctitle">Bitcoin coins worth 0.1 to 10 bitcoin most often showed several-key locks</p>
-<p class="csub">Percent of coins needing several keys to spend, by coin size, four periods, 2013 to 2025</p>
+<p class="csub">Percent of coins that had a lock naming several keys, by coin size</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
 <line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
 <text x="38" y="250.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -648,7 +648,7 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <text x="340" y="215.3" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Revealed</text>
 </svg>
 </div>
-<p class="read">A newer format can hide that a coin needed several keys to spend. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.</p>
+<p class="read">A newer format can hide that a coin showed a lock naming several keys. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size (bitcoin)</th><th>Revealed multisig</th><th>Spent through Taproot's single-signature route</th><th>Ceiling</th></tr></thead><tbody><tr><td>Under 0.01</td><td>0.5%</td><td>18.0%</td><td>18.4%</td></tr><tr><td>0.01–0.1</td><td>4.5%</td><td>14.7%</td><td>19.2%</td></tr><tr><td>0.1–1</td><td>11.1%</td><td>4.8%</td><td>15.9%</td></tr><tr><td>1–10</td><td>10.7%</td><td>1.3%</td><td>12.0%</td></tr><tr><td>10–100</td><td>9.2%</td><td>3.2%</td><td>12.4%</td></tr><tr><td>100+</td><td>8.7%</td><td>1.2%</td><td>10.0%</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/outputs/taproot.csv">The Economic Node, 2023–25 shares and ceiling</a>.</p>
 </figure>
@@ -665,6 +665,8 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <p>We fixed the comparisons after exploring a 1-in-100 sample of spends and before the final run. That run counted the transactions outside that sample, about 99 in every 100, from the same dates, January 1, 2013 to December 17, 2025, read from our own copy of Bitcoin's record. It shows that what we saw in the sample held up across the spends we had not looked at. It is a check on the same history, not a test on later years: whether the pattern lasts still needs a forward test.</p>
 <p>Our uncertainty ranges reflect how much the shares moved between four-week stretches within each period. They don't cover what the newer format hides, which the ceiling above addresses, or how well our classifier reads each lock.</p>
 <h3 id="limits">What we can't tell</h3>
+<ul><li>We cannot see the keys of a newer coin type, so some several-key locks are missed and the true share may be higher.</li><li>We read the lock's setup, not the keys that signed, and we may miss one kind of lock.</li><li>Measured in bitcoin, coins above 0.1 to 1 bitcoin showed no big further rise. Measured in dollars, they kept rising.</li><li>Coins are not people. A coin is not someone's savings, and a spend is not a purchase, so services and wallets could explain the pattern.</li></ul>
+<p>In more detail:</p>
 <p>The biggest limit is what the record hides. Taproot can make a multisig spend look like a one-key spend, so in 2023–25 we can't tell whether locks on small coins really changed or were simply hidden; under the what-if above, the climb from tiny coins reverses as a point estimate in that period. For 2017–22 that what-if leaves the climb in place.</p>
 <p>We also can't say who spent any coin, or why it was locked the way it was. We see coins only when they move, so coins that stay untouched in the period are not in the count, and locks we can't see are never guessed at. And the share of spends revealing a multisig lock is not the share of all bitcoin held that way. Our count reads each lock's written pattern; it does not check how many keys actually signed.</p>
 <h3 id="article-in-full">The article's short wording, in full</h3>
