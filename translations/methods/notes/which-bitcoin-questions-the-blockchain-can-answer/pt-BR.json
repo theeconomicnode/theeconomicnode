@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Veja se a blockchain pode responder a uma pergunta de Bitcoin"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Que perguntas sobre Bitcoin o registro público responde?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Verifique se uma pergunta sobre Bitcoin pode ser respondida pela blockchain"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Que perguntas sobre Bitcoin o registro público responde?"
   },
   {
    "kind": "text",
-   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "\"Os dados na cadeia mostram\" é uma das frases mais comuns em textos sobre Bitcoin, e uma das menos verificadas. Algumas perguntas realmente podem ser respondidas pelo registro público do Bitcoin. Outras só parecem poder. Antes de planejar um estudo, classificamos a pergunta do estudo em um de quatro tipos de limite, que chamamos de fronteira de observabilidade. Esta nota apresenta os quatro, com exemplos dos nossos estudos publicados, para que você possa classificar qualquer afirmação da mesma forma."
+   "en": "Bitcoin's public record shows how much bitcoin moved and what fee was paid. It does not show who moved it, why, or from which country, because that was never written down. So when you read \"the data shows\", ask one thing first: is the claim about coins and transactions, or about people? This note gives four checks, with examples.",
+   "tr": "O registro público do Bitcoin mostra quanto bitcoin se moveu e que taxa foi paga. Não mostra quem o moveu, por quê nem de que país, porque isso nunca foi escrito. Por isso, ao ler \"os dados mostram\", pergunte primeiro uma coisa: a afirmação é sobre moedas (cada peça separada de bitcoin) e transações, ou sobre pessoas? Esta nota traz quatro verificações, com exemplos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> \"How often is bitcoin spent?\" can be answered from the record. \"How many people use Bitcoin?\" cannot, because the record lists transactions and amounts, not people.",
+   "tr": "<b>Por exemplo:</b> \"Com que frequência o bitcoin é gasto (movido)?\" pode ser respondida pelo registro. \"Quantas pessoas usam o Bitcoin?\" não pode, porque o registro lista transações e quantias, não pessoas."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Nota metodológica: uma explicação metodológica, não um achado empírico.</b> Explica como trabalhamos. Não relata nenhum resultado, não tem tipo de resultado e não é contabilizada como estudo."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Sobre esta página:</b> ela explica como trabalhamos. Não é um dos nossos estudos e não relata nenhum achado novo."
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"Os dados na cadeia mostram\" é uma das frases mais comuns em textos sobre Bitcoin, e uma das menos verificadas. Algumas perguntas realmente podem ser respondidas pelo registro público do Bitcoin. Outras só parecem poder. Antes de planejar um estudo, classificamos a pergunta do estudo em um de quatro tipos de limite, que chamamos de fronteira de observabilidade. Esta nota apresenta os quatro, com exemplos dos nossos estudos publicados, para que você possa classificar qualquer afirmação da mesma forma."
   },
   {
    "kind": "text",
@@ -139,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "Alguns desses limites passam despercebidos com facilidade porque uma medida obtida da blockchain parece responder às perguntas sujeitas a esses limites. A idade de uma moeda quando ela é gasta é exata, mas não é o tempo que alguém manteve bitcoin: mover moedas entre as próprias carteiras faz a idade recomeçar do zero. Nosso estudo <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [No Bitcoin, as moedas pequenas são gastas com mais frequência] mede com que frequência as moedas existentes são gastas e diz claramente que não diz nada sobre pessoas. Ele acrescenta um segundo limite do mesmo tipo: moedas perdidas continuam na contagem e parecem exatamente moedas muito antigas que nunca são gastas, e a cadeia não oferece meio de identificá-las."
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is known exactly in blocks, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "Alguns desses limites são fáceis de deixar passar, porque uma medida da cadeia parece respondê-los. A idade de uma moeda quando é gasta é conhecida com exatidão em blocos, mas não é por quanto tempo alguém deteve bitcoin: mover moedas entre as próprias carteiras faz a idade recomeçar do zero. Nosso estudo <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [O bitcoin é gasto mais ou menos do que antes?] mede com que frequência as moedas existentes são gastas e diz de forma direta que nada diz sobre pessoas. Ele acrescenta um segundo limite do mesmo tipo: moedas perdidas continuam na contagem e parecem exatamente moedas muito antigas que nunca são gastas, e a cadeia não dá nenhum meio de identificá-las."
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "Esse estudo explorou os dados com uma amostra de 1% e depois reconstruiu a cadeia inteira para medir cada moeda existente de 1.000 sats ou mais no início de cada trimestre. Nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?] registra uma lacuna que não conseguiu fechar: um teste de valores redondos em bitcoin que se ajuste à magnitude de cada valor precisa de dados que o extrato do estudo não contém, então essa parte da pergunta fica sem teste até uma varredura posterior."
+   "en": "The small-coins study above explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "O estudo das moedas pequenas citado acima explorou uma amostra de 1% e depois reconstruiu toda a cadeia para medir cada moeda existente de 1.000 sats ou mais no início de cada trimestre. Nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] registra uma lacuna que não conseguiu fechar: um teste de quantias redondas em bitcoin que se ajusta ao tamanho da quantia precisa de dados que o extrato do estudo não contém, então essa parte da pergunta continua sem teste até uma varredura posterior."
   },
   {
    "kind": "text",
@@ -179,8 +189,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "A cadeia não tem preços. Qualquer pergunta sobre dólares precisa de uma série de preços externa. Esse estudo pergunta se os valores são redondos em dólares. Para isso, calcula o valor em dólares de cada saída usando o preço diário de fechamento de uma fonte externa. Para a verificação em dias de baixa volatilidade, usa os preços máximo e mínimo de cada dia, obtidos de uma corretora. Os dois conjuntos são identificados na página como dados externos, com suas limitações."
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. The round-amounts study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "A cadeia não tem preços. Qualquer pergunta sobre dólares precisa de uma série externa de preços. O estudo sobre quantias redondas pergunta se as quantias são redondas em dólares, então avalia cada saída pelo preço de fechamento diário de uma fonte externa, e sua verificação em dias calmos usa a máxima e a mínima de cada dia em uma corretora. Ambos são rotulados na página como dados externos, com seus limites."
   },
   {
    "kind": "text",
@@ -199,8 +209,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "Às vezes a resposta está nos dados, mas o instrumento de medida é grosseiro demais. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?] associa cada saída ao preço de fechamento do dia, então um pagamento digitado como um valor redondo em dólares pode passar despercebido quando o preço se move muito ao longo do dia. Nos dias mais calmos de 2025, 5,5% das saídas pequenas eram redondas em dólares (descontado o acaso); nos dias mais voláteis, 1,2%. Parte dessa diferença se deve a casos que a medição deixou de detectar, e parte se deve a diferenças na atividade, já que a proporção de saídas com valores redondos em bitcoin também aumentou nos dias voláteis. Com preços diários, as duas coisas não podem ser totalmente separadas; com preços por hora, ou por bloco, poderiam."
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "Às vezes a resposta está nos dados, mas a ferramenta de medição é grosseira demais. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] associa cada saída ao preço de fechamento do dia, então um pagamento digitado como um valor redondo em dólares pode passar despercebido quando o preço se move muito dentro do dia. Nos dias mais calmos de 2025, 5,5% das saídas pequenas eram redondas em dólares (descontado o acaso); nos dias mais voláteis, 1,2%. Parte dessa diferença é detecção perdida e parte é atividade diferente, já que a proporção de saídas redondas em bitcoin também subiu nos dias voláteis. Com preços diários, os dois efeitos não podem ser separados por completo; preços de cada hora, ou de cada bloco, poderiam."
   },
   {
    "kind": "text",
@@ -264,6 +274,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> It measures how often bitcoin is spent, and says plainly that it cannot speak about people.",
+   "tr": "<b>Leia a seguir:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [O bitcoin é gasto mais ou menos do que antes?] Ele mede com que frequência o bitcoin é gasto e diz de forma direta que não pode falar sobre pessoas."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "Sobre esta nota"
   },
@@ -286,6 +301,16 @@
    "kind": "text",
    "en": "December 13, 2026",
    "tr": "13 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Atualizada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 de dezembro de 2026"
   },
   {
    "kind": "text",
@@ -324,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Verifique se uma pergunta sobre Bitcoin pode ser respondida pela blockchain]. Nota metodológica. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+   "en": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Which Bitcoin questions can the public record answer? [Que perguntas sobre Bitcoin o registro público responde?]. Nota metodológica. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ]
 }
