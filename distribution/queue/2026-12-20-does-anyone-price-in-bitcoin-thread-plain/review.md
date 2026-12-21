@@ -2,7 +2,7 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
 
-Ready to publish. The figure and its qualification are supported by the study.
+The post is supported by the study and its qualification is appropriate.
 
 ## Findings
 
