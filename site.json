@@ -35,6 +35,10 @@
   "newsletter": {
     "buttondown_username": "theeconomicnode",
     "welcome_email": true,
+    "email_promise": "One short email on Mondays, only in weeks with a new study.",
+    "box_events": false,
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). Off until the Privacy page says that such taps are counted; that sentence is translated text and goes in a Monday site pull request. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). The sign-up box wording follows in the Monday site pull request, because it is translated text.",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
@@ -68,6 +72,19 @@
   "repec": {
     "archive_code": null,
     "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
+  },
+  "study_series": {
+    "_note": "The series line over every study headline (return, sign-up and trust audit, founder approval December 20, 2026). {n} is the study's place in the order of publication, a public number of its own, never the internal study number. English pages only; build.py adds it. Empty text turns it off.",
+    "text": "Money question No. {n} · one plain question about money every Monday"
+  },
+  "study_standfirst": {
+    "_note": "Who is talking, in two sentences under every study headline (voice audit, founder approval December 20, 2026: simulated professionals' main reason not to return was not knowing who is behind a study, and newcomers could not place the writer). No personal name, no claim about review or approval. English pages only; build.py adds it.",
+    "text": "The Economic Node is a small independent research project. We take one plain question about money at a time and check it against Bitcoin's public record."
+  },
+  "study_disclosure": {
+    "_note": "Shown on every study page beside the who-is-behind links and in the 'Study at a glance' card (founder, December 20, 2026: the sentence already live on About and Independence, with a link; no amounts, nothing new disclosed). Change it there and here together.",
+    "text": "The project is self-funded, and the founder holds bitcoin, which we say openly.",
+    "href": "/independence/"
   },
   "where_next": {
     "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch. Order (founder, December 10, 2026): \"Explore the research\" first.",
