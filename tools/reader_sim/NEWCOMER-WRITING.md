@@ -41,3 +41,21 @@ concentration · blocks (about every ten minutes, a batch of payments) once, the
 - "Older coins explain roughly 40% to 60% of the spending slowdown" (stopped: older coins explain, slowdown) -> "Coins sat longer, and that
   explains about half of why less bitcoin was spent each year."
 (More are added by `short_tabulate.py` to content/comprehension-log.json: every failed text with its stop phrases, by content type.)
+
+## Writers: draft variants, read them in ONE batch, keep the best (founder, Dec 21, 2026)
+The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write many and let the readers choose.
+1. For every text that needs a reading, draft 5 to 8 variants (8 to 12 for posts) from the patterns above. Vary the subject
+   order, the plain word for the thing, and where the limit sits; do not just swap synonyms.
+2. `python3 tools/reader_sim/variants.py build variants.json <folder>` pre-checks each variant with `newcomer_precheck.py` (a
+   variant it rejects is dropped, so no read is wasted) and writes one set of briefs. Send ALL variants in one batch: one reader
+   session per `batch_NNN.txt`, then the grader, then `short_tabulate.py tabulate <folder>`.
+3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level, then most readers correct,
+   then fewest misreads, then the shortest. It names any text whose best variant is only floor, borderline or fail: draft a
+   second round for those from what the stop phrases show.
+4. Levels (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
+   may have one misread). **floor** (posts only) = 4 of 6, no misread: it may go out, once the outside review has no criticals
+   and the founder has approved it; it is flagged in the gate output. **borderline** (captions, alts, findings and other texts
+   that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
+   or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
+5. Each exact text is read once. A failed variant is never re-read; write a new one.
+6. The single-rater rubric (`brief_rubric.txt`) is a cheap screen only. It never replaces the six-reader read.

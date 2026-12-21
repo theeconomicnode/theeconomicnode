@@ -23,6 +23,18 @@ SHORT_TITLE_KINDS = {'chart_title', 'chart_subtitle', 'chart_search_title', 'stu
 MAX_MISREAD_SHORT = 1
 
 
+def level(kind, n, ok, mis):
+    """'pass' (5 of 6, misreads within the kind's limit); 'floor' (posts only: 4 of 6, no misread; founder Dec 21 19:26Z, the
+    best variant may go out at the floor once its outside review has no criticals); 'borderline' (other texts that are not
+    titles: 4 of 6 or one misread too many; flagged to the writer, never blocks; founder Dec 21 19:07Z); else 'fail'.
+    Titles, subtitles and other short titles stay strict: 5 of 6 and at most one misread (founder 18:36Z)."""
+    if passes(kind, n, ok, mis): return 'pass'
+    if n < N_MIN or ok <= 3: return 'fail'
+    if kind == 'post': return 'floor' if mis == 0 else 'fail'
+    if kind in SHORT_TITLE_KINDS: return 'fail'
+    return 'borderline' if mis <= 1 else 'fail'
+
+
 def passes(kind, n, ok, mis):
     return bool(n >= N_MIN and ok >= PASS_MIN and mis <= (MAX_MISREAD_SHORT if kind in SHORT_TITLE_KINDS else 0))
 EMPTY = {'', 'none', 'n/a', 'na', 'no', 'nothing', '-', '—', 'null', 'false'}
@@ -82,7 +94,7 @@ def tabulate(folder, date=None):
             if n == 0: problems.append(f'{it["id"]}: no reader output for {it["q"]}; not recorded'); continue
             ungraded = [rid for rid in rs if rid not in grades[it['q']]]
             if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
-            rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'readers_ok': ok, 'n': n,
+            rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'level': level(it.get('kind'), n, ok, mis), 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
     return rec, problems
 
