@@ -1,38 +1,40 @@
-# Content bank for #154 (PLAYBOOK.md section 7d). Launch thread: the size result with the margins chart, then the
-# unsettled frequency test and the days-not-wallets caveat, then what the study cannot see. Founder Dec 15, 2026:
-# association wording ("has been associated with"); frequency "unsettled", never "merges carried on" as a result.
+# Content bank for #154 (PLAYBOOK.md section 7d); rewritten Dec 21 2026 with the page (newcomer wording, outside review of
+# the rebuilt page applied). Wording rules: association only ("on days when the usual fee was higher"), never "fees made" or
+# "because of fees"; merges are a shape, not a proven clean-up; frequency "not settled"; averages, never "each merge" as a
+# transaction-level result; pieces, not value; the small-coin test is a share of merged coins, never coins "left out".
 slug = "when-fees-rise-bitcoin-clean-ups-get-smaller"
+standard = "8a90ac264501"   # writing rules this bank was last read against (bank.py stamp)
 
 [announcement]
 [[announcement.part]]
-chart = "margins.svg"
-text = """Bitcoin wallets tidy up by merging many small coins into one bigger coin. When fees rise, what gives: how often, or how much at once?
-
-Since 2020, a day with twice the fee rate saw merges gather about 10% fewer coins each."""
-x_text = """Bitcoin wallets tidy up by merging many small coins into one bigger coin. When fees rise, what gives: how often, or how much at once?
-
-Since 2020, a day with twice the fee rate saw merges gather about 10% fewer coins each."""
+chart = "bars.svg"
+text = """A Bitcoin wallet is a bit like a jar of loose change, and each coin in it adds to the fee when spent. Some transactions merge several coins into one. Since 2020, on days with twice the usual fee, merges gathered about a tenth fewer coins. This compares days, not people."""
+x_text = """A Bitcoin wallet is a bit like a jar of loose change, and each coin in it adds to the fee when spent. Some transactions merge several coins into one. Since 2020, on days with twice the usual fee, merges gathered about a tenth fewer coins. This compares days, not people."""
 [[announcement.part]]
-text = """Whether merges became rarer stayed unsettled: the recent estimates changed little, but 2015 to 2019 was too uncertain to tell.
-
-And this compares days, not the same wallets changing what they do."""
-x_text = """Whether merges became rarer on dear days stayed unsettled: the recent estimates changed little, but 2015 to 2019 was too uncertain to tell.
-
-And this compares days, not the same wallets changing what they do."""
-[[announcement.part]]
-text = """What it can't say: who merged or why, or whether coins left out on dear days were merged later or never.
+text = """Were Bitcoin's coin merges also rarer on days when the usual fee was higher? That is not settled. Since 2020 their number changed little, but the years before that were too uncertain to call.
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """What our study can't say: who merged or why, or whether the coins left out on dear days were merged later, when fees fell, or never."""
+x_text = """Were Bitcoin's coin merges also rarer on days when the usual fee was higher? That is not settled. Since 2020 their number changed little, but the years before that were too uncertain to call."""
 [[announcement.claims]]
-claim = "Since 2020, twice the fee rate went with merges gathering about 10% fewer coins"
-support = "Finding sentence: 'Since 2020, a doubling of daily fee rates has been associated with merges of many coins on Bitcoin gathering about 10% fewer coins each'."
+claim = "Wallet like a jar of loose change, each coin adds to the fee; since 2020 merges about a tenth smaller on days with twice the usual fee; compares days"
+support = "Lede: 'A Bitcoin wallet is a little like a jar of loose change.' What this means for you: 'each one adds to the fee when you spend it' and 'it compares days, not people'. The surprising part: 'Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average.'"
 [[announcement.claims]]
-claim = "Frequency unsettled; 2015-19 too uncertain; compares days, not wallets"
-support = "In 30 seconds: 'the 2015 to 2019 range was too wide to rule out a meaningful change, so the test of frequency was inconclusive' and 'This compares days, not the same wallets changing what they do.'"
-[[announcement.claims]]
-claim = "Cannot say who merged or why, or whether left-out coins were merged later or never"
-support = "What we can't tell: 'It cannot say who merged or why, or whether coins left out on dear days were merged later or never.'"
+claim = "Whether merges were rarer is not settled; number changed little since 2020; earlier years too uncertain"
+support = "In 30 seconds: 'Whether merges were also rarer is not settled: since 2020 their number changed little, but the years before that were too uncertain to call.'"
+
+[[post]]
+id = "count-misses"
+type = "implication"
+priority = "essential"
+status = "initial"
+chart = "bars.svg"
+text = """Count the trucks at a toll booth and you can miss that each carries less. On Bitcoin since 2020, days with twice the usual fee had about as many coin merges. Yet they gathered about a tenth fewer coins.
+
+https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
+x_text = """Count the trucks at a toll booth and you can miss that each carries less. On Bitcoin since 2020, days with twice the usual fee had about as many coin merges. Yet they gathered about a tenth fewer coins."""
+[[post.claims]]
+claim = "Counting alone misses part of the change; since 2020 number close to unchanged, merges about a tenth fewer coins on average"
+support = "The surprising part: 'Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average.' What this means for you: 'Count the trucks at a toll booth, and you can miss that each one carries less.'"
 
 [[post]]
 id = "block-space"
@@ -40,86 +42,62 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "shares.svg"
-text = """Merge-shaped transactions take a fifth to half of the space transactions use in Bitcoin's blocks, depending on how merges are counted. Their share of fees is lower in every era, so on average they paid less per byte.
+text = """Tidying a jar of coins takes time. On Bitcoin it takes room. Since 2015, transactions shaped like coin merges filled about a fifth of the room used. Some may be payments: the record shows shape, not purpose.
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """Merge-shaped transactions take a fifth to half of the space transactions use in Bitcoin's blocks, depending on how merges are counted.
-
-Their share of fees is lower in every era: on average they paid less per byte."""
+x_text = """Tidying a jar of coins takes time. On Bitcoin it takes room. Since 2015, transactions shaped like coin merges filled about a fifth of the room used. Some may be payments: the record shows shape, not purpose."""
 [[post.claims]]
-claim = "A fifth to half of space; fee share lower in every era; less per byte on average"
-support = "What it means: 'Merge-shaped transactions take a fifth to half of the space transactions use in Bitcoin's blocks ... depending on how merges are counted.' Chart note: 'Merges' share of fees is lower than their share of space in every era and counting rule ..., so on average they paid less per virtual byte'."
-
-[[post]]
-id = "count-misses"
-type = "implication"
-priority = "essential"
-status = "initial"
-text = """Counting Bitcoin merges alone would miss part of the change when fees rise: merges that gather fewer coins use less room, so a count can stay flat while their use of block space falls.
-
-https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """Why it matters: counting Bitcoin merges alone would miss part of the change when fees rise.
-
-Merges that gather fewer coins use less room, so a count can stay flat while their use of block space falls."""
-[[post.claims]]
-claim = "Count alone misses the change; fewer coins use less room; count flat while space falls"
-support = "What it means: 'counting merges alone would miss part of the change: merges that gather fewer coins use less room, so a count can stay flat while their use of space falls.'"
+claim = "Merge-shaped transactions about a fifth of the room used on the narrow count (17, 23 and 20 percent by period); shape, not purpose"
+support = "In 30 seconds: 'Combining several coins into one took about a fifth of the space Bitcoin transactions used. Our widest count gives over a third to over a half, by period.' Article: 'The record shows the shape, not the reason. It can also be a payment.'"
 
 [[post]]
 id = "inventory"
-type = "method"
+type = "implication"
 priority = "high"
 status = "initial"
-text = """Paying a fixed cost to reshape what you hold is an old question in monetary economics, from Baumol's and Tobin's models of how often to go to the bank. Bitcoin's chain lets us watch it in the open, at scale.
+text = """When a trip to the bank costs more, do trips get rarer, or smaller? Economists have long asked that. Bitcoin raises a similar question. Since 2020, its coin merges were smaller on days when the usual fee was higher.
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """Paying a fixed cost to reshape what you hold is an old question in monetary economics: Baumol's and Tobin's models of how often to go to the bank.
-
-Bitcoin's chain lets us watch the same problem in the open, at scale."""
+x_text = """When a trip to the bank costs more, do trips get rarer, or smaller? Economists have long asked that. Bitcoin raises a similar question. Since 2020, its coin merges were smaller on days when the usual fee was higher."""
 [[post.claims]]
-claim = "Inventory problem from Baumol and Tobin; chain lets us watch it at scale"
-support = "Page 'Why bitcoin needs tidying': 'Paying a fixed cost to reshape what you hold is an old question in monetary economics, from William Baumol's and James Tobin's models of how often to go to the bank. The chain lets us watch it happen in the open, at scale.'"
+claim = "An old question about trips to the bank prompted the study; merges smaller on higher-fee days since 2020"
+support = "What this means for you: 'Economists have long asked a question like this about trips to the bank.' The finding in one sentence: 'Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer on average; whether they were rarer is unsettled.'"
 
 [[post]]
 id = "small-coins"
 type = "limitation"
 priority = "high"
 status = "reserve"
-chart = "smallcoins.svg"
-text = """Do dear-fee days leave out the smallest coins on Bitcoin? Our test fell short: its range included zero, and with about 14% power it could not tell a small response from none. Not evidence either way.
+text = """Did tiny coins make up less of Bitcoin's coin merges on days when the usual fee was higher? Our test fell short. It had little chance of spotting a modest shift, so it does not rule one out.
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """Do dear-fee days leave out the smallest coins on Bitcoin from merges?
-
-Our test fell short: its range included zero, and with about 14% power it could not tell a small response from none. Not evidence either way."""
+x_text = """Did tiny coins make up less of Bitcoin's coin merges on days when the usual fee was higher? Our test fell short. It had little chance of spotting a modest shift, so it does not rule one out."""
 [[post.claims]]
-claim = "Small-coin test fell short; range included zero; about 14% power; not evidence either way"
-support = "The smallest coins: 'Because the range includes zero, the test fell short ... The test had only about 14% power ... poorly equipped to tell a small composition response from no response.' In 30 seconds: 'That is not evidence that they don't.'"
+claim = "Small-coin share test fell short; low power; does not rule out a modest shift"
+support = "What we can't tell: 'We also tested whether coins worth under 0.0001 bitcoin made up a smaller share of merges on high-fee days. The test fell short. It had little chance of spotting a modest shift, so it does not rule one out.'"
 
 [[post]]
 id = "who-merges"
 type = "limitation"
 priority = "optional"
 status = "reserve"
-text = """Smaller merges on dear days need not mean anyone changed habits. If regular payout services keep a fixed schedule while bigger, occasional clean-ups wait for cheap days, the average dear-day merge shrinks anyway.
+text = """A bus can look emptier on some days because different riders are on it. Bitcoin's coin merges were smaller on days when the usual fee was higher. Different senders could explain that. We can't tell.
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """Smaller Bitcoin merges on dear-fee days need not mean anyone changed habits.
-
-If regular payout services keep a fixed schedule while bigger, occasional clean-ups wait for cheap days, the average dear-day merge shrinks anyway."""
+x_text = """A bus can look emptier on some days because different riders are on it. Bitcoin's coin merges were smaller on days when the usual fee was higher. Different senders could explain that. We can't tell."""
 [[post.claims]]
-claim = "Sender mix could explain it: fixed-schedule payout services vs occasional clean-ups waiting for cheap days"
-support = "Counterargument: 'If large, regular mergers such as payout services keep a fixed schedule while occasional, bigger clean-ups wait for cheap days, the average merge on a dear day is smaller without any one sender changing what it does.'"
+claim = "A different mix of senders could explain smaller merges on higher-fee days; not separable here"
+support = "The strongest counterargument: 'the merges recorded on high-fee days may come from different senders than those on cheap days.' and 'We could not compare the same senders.'"
 
 [[post]]
-id = "left-out"
+id = "later-spent"
 type = "open-question"
 priority = "optional"
 status = "reserve"
-text = """Open question from our study of Bitcoin merges: are the small coins a merge leaves out on a dear day merged later when fees fall, or are they stranded for good?
+text = """An open question from our study of coin merges on Bitcoin: of the small coins that existed on a day when fees were high, how many were spent soon after fees fell?
 
 https://theeconomicnode.com/research/when-fees-rise-bitcoin-clean-ups-get-smaller/"""
-x_text = """An open question from our study of coin merges on Bitcoin: are the small coins a merge leaves out on a dear-fee day merged later when fees fall, or are they stranded for good?"""
+x_text = """An open question from our study of coin merges on Bitcoin: of the small coins that existed on a day when fees were high, how many were spent soon after fees fell?"""
 [[post.claims]]
-claim = "Next question: left-out small coins merged later or stranded"
-support = "Next questions: 'Are the small coins a merge leaves out on a dear day merged later when fees fall, or are they stranded for good?'"
+claim = "Next question: small coins existing on a high-fee day, how many spent within a set time after fees fell"
+support = "Next questions: 'Of the small coins that existed on a high-fee day, how many were spent within a set time after fees fell?'"

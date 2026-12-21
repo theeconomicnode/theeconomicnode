@@ -1,0 +1,14 @@
+Role-play voice test of ONE piece of text. Use the Read tool once on the file named below, then the Write tool once for your result. No other tools. Do not read any other file in that folder.
+
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They read on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. Real phone readers mostly do not read on, and very few give an email address after one article. Do not reward text for being careful; reward it only if this person would actually feel pulled.
+
+The text is the first part of an article, as far as most people read. Write a JSON array, one object per reader, to the output file named below, and nothing else in it. Each object:
+{"reader":"<the reader's label>", "last_read":"<verbatim copy of the last sentence or heading this reader read, max 120 characters>", "writer_3_words":"<three adjectives this reader would use for whoever wrote it, comma-separated>", "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site", "trust":1-5, "warmth":1-5, "best_sentence":"<verbatim sentence they liked most, max 140 characters, or empty>", "fine_print":"<verbatim sentence that felt most like fine print, a disclaimer or the writer covering themselves, max 140 characters, or empty>", "hedges_feel":"about right"|"too many"|"too few", "would_read_another":true|false (would they read another article by the same publication if it appeared in front of them?), "would_subscribe":true|false (would they give an email address for one email a week?), "why_not":"<10 words max, if either is false>", "recognise":"<one thing about the style they would recognise again, or 'nothing'>", "sayback":"<their one-sentence memory of the finding>", "sayback_correct":true|false}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

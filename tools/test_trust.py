@@ -164,6 +164,16 @@ STUDY = {
 
 
 class Zenodo(unittest.TestCase):
+    def test_revised_study_is_cited_by_its_superseded_doi_until_the_new_one_exists(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'a-study'))
+            with open(os.path.join(d, 'a-study', 'study.json'), 'w', encoding='utf-8') as f:
+                json.dump({'supersedes': [{'version': '1.2', 'doi': '10.5281/zenodo.7'},
+                                          {'version': '1.1', 'doi': '10.5281/zenodo.3'}]}, f)
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'a-study', 'doi': ''}, d), '10.5281/zenodo.7')
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'a-study', 'doi': '10.5281/zenodo.9'}, d), '10.5281/zenodo.9')
+            self.assertEqual(zenodo_meta._citable_doi({'slug': 'no-such-study', 'doi': ''}, d), '')
+
     def test_standard_fields(self):
         m = json.loads(zenodo_meta.zenodo(STUDY))
         self.assertEqual(m['creators'], [{'name': 'The Economic Node'}])
@@ -182,6 +192,33 @@ class Zenodo(unittest.TestCase):
         self.assertEqual(len(m['references']), 4)
         self.assertIn('arXiv:2605.21316. https://doi.org/10.48550/arXiv.2605.21316', m['references'][1])
         self.assertIn('not peer review', m['notes'])
+
+    def test_plain_deposit_applies_only_to_versions_revised_from_the_cutoff(self):
+        prior = dict(STUDY, date='2026-12-11')
+        old = json.loads(zenodo_meta.zenodo(prior))
+        self.assertFalse(zenodo_meta.plain_deposit(prior))
+        self.assertIn('frozen protocol with its timestamp proof', old['description'])
+        sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.',
+                  reader_question='Are small amounts round in dollars?', does_not_show='It does not show what anyone priced.',
+                  limitations=['Spends, not people.', 'Percentile fee rates are not what users paid.'], period='2016-2024',
+                  changelog=[{'date': zenodo_meta.PLAIN_DEPOSIT_FROM, 'version': '1.1', 'type': 'revision', 'text': 'x'}])
+        self.assertTrue(zenodo_meta.plain_deposit(sj))
+        m = json.loads(zenodo_meta.zenodo(sj))
+        self.assertTrue(m['description'].startswith('<p>Small on-chain amounts were round in dollars'))
+        for bad in ('frozen protocol', 'timestamp proof'):
+            self.assertNotIn(bad, m['description'])
+        self.assertNotIn('Percentile', m['description'])      # jargon limitations stay in the full study
+        self.assertIn('Spends, not people.', m['description'])
+        self.assertIn('not peer review', m['notes'])
+        self.assertIn('Small on-chain amounts', zenodo_meta.cff(sj))
+
+    def test_description_and_abstract_lead_with_the_finding(self):
+        # Founder, Dec 19, 2026: from FINDING_LED_FROM the deposit and citation lead with the standalone finding sentence
+        sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.')
+        self.assertIn('<p>Small on-chain amounts were round in dollars', json.loads(zenodo_meta.zenodo(sj))['description'])
+        self.assertIn('abstract: "Small on-chain amounts were round in dollars', zenodo_meta.cff(sj))
+        old = dict(sj, date='2026-12-11')   # earlier studies keep their signed metadata until their next version
+        self.assertIn('<p>Mostly dollars for small amounts.</p>', json.loads(zenodo_meta.zenodo(old))['description'])
 
     def test_related_entries_name_studies(self):
         # study.json related holds {"study": id, "relation": ...} entries; an earlier study of ours with a DOI is referenced
@@ -226,6 +263,27 @@ class Zenodo(unittest.TestCase):
         self.assertIn('doi: "10.5281/zenodo.101"', text)
         self.assertIn('  - name: "The Economic Node"', text)
 
+
+
+class FreshnessMissing(unittest.TestCase):
+    """release_check 12 without a freshness block (Dec 18, 2026)."""
+    def setUp(self):
+        import release_check
+        self.f = release_check.freshness_missing
+
+    def test_new_study_without_block_fails(self):
+        self.assertEqual(self.f({'id': 'F99'})[0], 'FAIL')
+
+    def test_pending_with_reason_warns(self):
+        lvl, msg = self.f({'id': 'F99', 'freshness_pending': {'reason': 'frozen code needs the 10,000+ BTC cohort input',
+                                                               'needs': 'the Monday refresh to extend p016'}})
+        self.assertEqual(lvl, 'WARN'); self.assertIn('p016', msg)
+
+    def test_pending_without_reason_fails(self):
+        self.assertEqual(self.f({'id': 'F99', 'freshness_pending': {'reason': 'later'}})[0], 'FAIL')
+
+    def test_study_from_before_the_rule_warns(self):
+        self.assertEqual(self.f({'id': '9'})[0], 'WARN')
 
 
 class DoiCheck(unittest.TestCase):
@@ -323,6 +381,24 @@ class Relations(unittest.TestCase):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import release_check
         self.f = lambda m: release_check.relation_errors(dict(self.BASE, **m), self.SITE, self.REG)
+
+    def test_explorer_theme(self):
+        import json, shutil, tempfile
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        d = tempfile.mkdtemp()
+        try:
+            with open(os.path.join(d, 'explorer-themes.json'), 'w') as f:
+                json.dump({'themes': [{'name': 'Unit of account', 'question': 'How Bitcoin functions as money'}],
+                           'studies': {'a': 'Unit of account', 'b': 'Gone'}}, f)
+            g = lambda slug, q='How Bitcoin functions as money': release_check.explorer_theme_errors(
+                {'slug': slug, 'themes': {'question': q}}, d)
+            self.assertEqual(g('a'), [])
+            self.assertTrue(g('a', 'Something else'))   # theme under another big question
+            self.assertTrue(g('b'))                     # theme not in the list
+            self.assertTrue(g('c'))                     # no theme
+        finally:
+            shutil.rmtree(d)
 
     def test_measures_and_question_ids(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

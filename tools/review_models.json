@@ -1,0 +1,54 @@
+{
+ "_about": "Which OpenAI model each outside-review job uses (founder, Dec 17, 2026: route easy, repetitive checks to cheaper models; keep the strongest model on research and writing; a switch or a reviewer-prompt change is kept only if the fixed eval set scores at least as well). Change a model or a prompt only through tools/review_models.py and the review-evals.yml workflow, which records the eval result here. Research reviews (tools/review/review.py on the founder's PC) are not routed: they stay on the strongest model.",
+ "jobs": {
+  "posts": {
+   "what": "outside review of social posts against the published page and the editorial rules (tools/distribute/review_posts.py)",
+   "model": "gpt-6.1-terra",
+   "effort": "high",
+   "eval": {
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "prompt_sha256": "beee439b178fcd29aae717271661898ae1bdf0bb0bb600affad963f207faa597",
+    "verdict": "PASS",
+    "date": "2026-12-21",
+    "result": "evals/reviewers/results/2026-12-21-posts-3a25ffd5.json",
+    "recall": 1.0,
+    "false_rate": 0.55,
+    "baseline": {
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "recall": 1.0,
+     "false_rate": 0.9
+    }
+   }
+  },
+  "translations": {
+   "what": "outside review of each translation against the English (tools/translate/review.py)",
+   "model": "gpt-6.2-sol",
+   "effort": "high",
+   "eval": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "prompt_sha256": "8e22b8b1618438a99eed5dccf6419ca8257d924d4902a03a5f133be8f271ba85",
+    "verdict": "PASS",
+    "date": "2026-12-20",
+    "result": "evals/reviewers/results/2026-12-20-translations-4afc4b93.json",
+    "recall": 0.791,
+    "false_rate": 0.0109,
+    "baseline": {
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "recall": 0.752,
+     "false_rate": 0.0068
+    }
+   }
+  }
+ },
+ "rules": {
+  "posts": {
+   "rules_sha256": "c3cd50b038859e751b2abbb79acc6ff7a621ef7682203642906242e438024a84",
+   "brief_sha256": "ce032d213a2bfd159ac979eadf5acafb45a8d592ea632096ccc114e4fc2b609b",
+   "date": "2026-12-21"
+  }
+ }
+}

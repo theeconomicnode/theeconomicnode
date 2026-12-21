@@ -1,0 +1,15 @@
+Role-play reading test of TWO short texts in {LANG}. Use the Read tool on the two files named below (one call each), then the Write tool once for your result. No other tools. Do not read any other file in the folder.
+
+Simulate these six readers one after another, each independently. Each is a native speaker of {LANG} living in {COUNTRY}, with the age, job and habits given. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". A friend sent the link and said "read only as far as you feel like"; they read on a phone. Use only what that person would know. They read both texts (TEXT A = an article opening, TEXT B = a short explainer), TEXT A first, as two separate sittings: the second is a new link from the same friend.
+{READERS}
+
+Be honest and realistic, not kind. "Patience" is the starting budget: it shrinks when a passage is hard, dense with figures, awkward to read or gives them nothing they care about, and it stretches when the text keeps rewarding them. Real phone readers mostly do not finish. A reader stops where continuing costs more than it promises. Anything after the stop is unread. Judge the {LANG} as a native reader would: is this how someone writes in my language, or does it read like a translation? Are there English words or loanwords left in that I would not know, stiff or unnatural phrasing, wrong register (too formal, too casual, too bureaucratic), odd punctuation or number formats?
+
+Write a JSON array of 12 objects (6 readers x 2 texts, in order R1-A, R1-B, R2-A ...) to the output file named below, and nothing else in it. Each object (write all text fields in ENGLISH except the two verbatim copies):
+{"reader":"R#", "text":"A"|"B", "last_read":"<verbatim copy in {LANG} of the last sentence or heading read, max 120 characters>", "finished": true|false, "reason":"got_answer"|"too_hard"|"bored"|"no_relevance"|"out_of_time"|"finished"|"sounds_translated", "reason_detail":"<12 words max>", "sayback_en":"<their one-sentence memory of what it said, in English>", "wrong_belief":"yes"|"no"|"unsure" (would they now believe something the text did not show: who did it, why, what people intended, that it is about people when it is about coins or amounts, or that bitcoin is being held/saved more or less?), "wrong_belief_detail":"<what, or empty>", "limit_recalled_en":"<one thing the text said it cannot show, as they remember it, or empty>", "naturalness":1-5 (5 = reads as if written in my language, 1 = clearly a bad translation), "odd_phrase":"<verbatim {LANG} phrase that sounded translated, stiff, foreign or unclear, or empty>", "odd_why":"<8 words max: calque / English term left / too formal / unclear / other>", "register":"too formal"|"right"|"too casual", "trust":1-5, "would_read_on":true|false (would they open another page of this site?), "trip":"<the one exact {LANG} phrase that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+TEXT A file: {A}
+TEXT B file: {B}
+Output file: {OUT}

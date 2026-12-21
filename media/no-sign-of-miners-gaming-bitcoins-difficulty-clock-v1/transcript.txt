@@ -1,0 +1,91 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# Bitcoin's miners could slow it down together. Did they?
+
+Bitcoin's miners live with a standing temptation. If they all slowed down just before a two-weekly reset, mining would get easier for every one of them. We checked whether they did. We found no slowdown, and no push on recorded times, big enough to matter.
+
+Here is the temptation. About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took. Miners could stretch that time by switching machines off. Or by writing a later time into the last block, so that blocks look slower.
+
+The catch: a miner that switches off gives up its own chances at a reward, while every other miner shares the gain.
+
+Bitcoin's public record lets us check whether miners, taken together, slowed down anyway. We tested 235 two-week periods, half of all there have been.
+
+## The finding in one sentence
+
+In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.
+
+## In 30 seconds
+
+We found no meaningful slowdown before the reset. We tested 235 two-week periods from December 2009 to late November 2026. Picture blocks (batches of transactions) that the earlier days' pace says should take 100 minutes. On the last day before a reset they took about 101.6 minutes on average. We had set 5% longer, in advance, as the smallest slowdown that would matter.
+
+One stretch of years was just above that line. Taken on its own, 2018 to 2021 was 5.1% slower in the tested periods. We did not test single stretches, and the same years in the other half of the periods gave 0.8%.
+
+We found no meaningful clock-pushing. The time written into a period's last block averaged 74 seconds later than our estimate of where it would otherwise have been. That is about an eighth of the 600 seconds that would matter.
+
+The rules were fixed first. Of 470 periods in all, we explored every other one first. Then we fixed the rules and ran the test once, on the other 235.
+
+What it doesn't show: what any one miner or group of miners did. One group acting alone, or several canceling each other out, would not show.
+
+Below: why so small a trace is a surprise, and what an average over all miners can hide.
+
+## What this means for you
+
+If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. In the two-week periods we tested, we found no sign, on average, that miners together slowed blocks or pushed recorded times enough to matter. That does not say an attack on the rule is impossible. A proposed rule change would close one such attack, in which miners with most of the computing power misdate blocks to drive difficulty down. This study does not test that attack.
+
+The question behind this is much older than Bitcoin. Think of a shared flat where everyone's bill would fall if people turned the heating down, but each person is warmer leaving theirs on. Economists call that a collective-action problem: the gain is shared by all, and the cost falls on whoever acts. Do people hold back anyway? In the periods we tested, across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. This study looked only at figures for the whole network, not at single miners or groups of miners. This is one case, not evidence about other markets.
+
+## The surprising part
+
+The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).
+
+Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.
+
+## The strongest counterargument
+
+An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it".
+
+The small timestamp shift need not be anyone changing a clock, either. Mining software or pool conventions at the end of a period could produce it. That leaves the open question: who might act when the average hides it?
+
+## How we measured, in short
+
+Take one two-week period. Bitcoin resets how hard mining is every 2,016 blocks, which is about fourteen days of 144 blocks each. For the slowdown test, we timed the last day's 144 blocks and compared that with the pace of the five days before it. Then we subtracted the same comparison made in the middle of the period, where no reset is near.
+
+For the clock test, we compared the gap into the period's last block with the gap out of it. A time written later than the true time makes the first gap longer and the second shorter. We did this for each of the 235 tested periods and averaged.
+
+The full method, and a chart that sets both results against the smallest effects that would matter, are in Methods and full results.
+
+## What we can't tell
+
+Three limits matter most:
+
+What one miner or pool did. We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.
+
+Small or isolated effects. The test cannot rule out isolated manipulation by one miner or pool, or effects below the 5% and the 600 seconds we set in advance.
+
+Exact times. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.
+
+The full list of limits is in Methods and full results.
+
+## What comes next
+
+Next questions (these feed our list of future studies):
+
+Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?
+
+What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?
+
+## Questions
+
+## Would slowing down actually pay?
+
+Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.
+
+## Does this mean the time-warp fix isn't needed?
+
+No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.
+
+## Will these numbers change?
+
+The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+
+That was "Bitcoin's miners could slow it down together. Did they?", a study published by The Economic Node on December 17, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
