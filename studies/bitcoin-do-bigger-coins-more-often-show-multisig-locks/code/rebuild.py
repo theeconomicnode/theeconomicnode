@@ -42,15 +42,15 @@ GAP_ERAS = ['2017-19', '2020-22', '2023-25']
 GAP_SIZES = [('<0.01', 'Tiny coins (under 0.01 bitcoin)', 'grey'), ('0.1-1', 'Mid-sized coins (0.1 to 1 bitcoin)', 'e2')]
 GAP_FILL = {'file': {'grey': ('#9aa3ad', 1), 'e2': ('#c2571a', 1)},
             'page': {'grey': ('currentColor', 0.38), 'e2': ('var(--c0, #c2571a)', 1)}}
-GAP_T = ('Bitcoin: mid-sized coins showed multisig locks at least 4 times as often as tiny',
-         'Share of coins spent alone that showed a lock for several keys, by coin size, 2017 to Dec 17, 2025')
-GAP_CAP = ('On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed multisig locks at least four times as often '
-           'as tiny coins. Hidden locks could erase the 2023–25 gap.')
+GAP_T = ('Bitcoin: 4 times or more multisig locks on mid-sized coins',
+         'Share of coins spent alone that showed a lock for several keys, by coin size in bitcoin, 2017 to Dec 17, 2025')
+GAP_CAP = ('On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four '
+           'times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.')
 GAP_N = ('2023–25: a newer format can hide these locks, enough to erase that gap. This counts coins, not people or wealth. '
          + SRC)
 GAP_FLAG = 'locks can be hidden'
 
-BANDS_T = ('On Bitcoin, mid-sized coins revealed multisig locks most often',
+BANDS_T = ('On Bitcoin, coins of 0.1 to 10 bitcoin revealed multisig locks most often',
            "Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025")
 BANDS_CAP = ('Share of Bitcoin spends of a single coin that revealed a multisig lock, by the coin\'s value in '
              'bitcoin, in four periods from 2013 to December 17, 2025.')

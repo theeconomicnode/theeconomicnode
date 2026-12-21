@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed multisig locks at least four times as often as tiny coins; hidden locks could erase the 2023–25 gap.">
+<meta name="description" content="On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.">
 <title>Bitcoin: do bigger coins more often show multisig locks?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -174,13 +174,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed multisig locks at least four times as often as tiny coins; hidden locks could erase the 2023–25 gap.</b></p>
+<p><b>On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Mid-sized coins, far more often:</b> picture 100 mid-sized coins (a tenth of a bitcoin up to one bitcoin) spent alone in 2020–22. About 24 showed a multisig lock. Of every 100 tiny coins (under a hundredth of a bitcoin), about 4 did.</li>
+<li><b>Mid-sized coins, far more often:</b> picture 100 mid-sized coins (a tenth of a bitcoin up to one bitcoin) spent alone in 2020–22. About 24 showed a multisig lock. Of every 100 tiny coins (under a hundredth of a bitcoin) spent alone, about 4 did.</li>
 <li><b>Bitcoin size or dollar value:</b> sorted by size in bitcoin, the share stopped climbing above mid-sized coins. Sorted by dollar value, it kept climbing in 2020–25.</li>
 <li><b>Checked on fresh data:</b> we explored 1 in 100 transactions, then checked the other 99 from the same years. Later years are not yet tested.</li>
 <li><b>What it doesn't show:</b> that bigger coins were safer, or that people with more at stake protect it better. A coin is not anyone's holdings, and in 2023–25 a newer format can hide multisig locks, enough to erase the gap.</li>
@@ -196,8 +196,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. Grouped by size in bitcoin, multisig locks showed up least for tiny coins and most for coins of about 0.1 to 10 bitcoin. That is what spending showed. It is not a finding about how holders choose to protect their coins or how anyone should lock theirs, and it says nothing about price.</p>
 
 <figure class="fig" id="chart-gap">
-<p class="ctitle">Bitcoin: mid-sized coins showed multisig locks at least 4 times as often as tiny</p>
-<p class="csub">Share of coins spent alone that showed a lock for several keys, by coin size, 2017 to Dec 17, 2025</p>
+<p class="ctitle">Bitcoin: 4 times or more multisig locks on mid-sized coins</p>
+<p class="csub">Share of coins spent alone that showed a lock for several keys, by coin size in bitcoin, 2017 to Dec 17, 2025</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
 <rect x="44" y="17" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
 <text x="60" y="27" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Tiny coins (under 0.01 bitcoin)</text>
@@ -260,7 +260,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each pair of bars is one period. Grey is tiny coins, orange is mid-sized coins. In every period the orange bar is at least four times as tall. In 2023–25 a newer format can hide multisig locks, enough to erase that gap.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size</th><th>2017–19</th><th>2020–22</th><th>2023–25</th></tr></thead><tbody><tr><td>Tiny coins (under 0.01 bitcoin)</td><td>5.0%</td><td>4.1%</td><td>0.5%</td></tr><tr><td>Mid-sized coins (0.1 to 1 bitcoin)</td><td>21.0%</td><td>23.7%</td><td>11.1%</td></tr><tr><td>Times as often</td><td>4.23</td><td>5.78</td><td>23.66</td></tr></tbody></table></div></details>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size</th><th>2017–19</th><th>2020–22</th><th>2023–25</th></tr></thead><tbody><tr><td>Tiny coins (under 0.01 bitcoin)</td><td>5.0%</td><td>4.1%</td><td>0.5%</td></tr><tr><td>Mid-sized coins (0.1 to 1 bitcoin)</td><td>21.0%</td><td>23.7%</td><td>11.1%</td></tr><tr><td>Times as often</td><td>about 4</td><td>about 6</td><td>about 24*</td></tr></tbody></table></div><p class="read">*Both shares fell; a newer format can hide locks, so this is not a wider gap.</p></details>
 <p class="src">Source: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/outputs/bands.csv">The Economic Node, shares by coin size and period</a>. This counts coins, not people or wealth.</p>
 </figure>
 
@@ -468,7 +468,7 @@ H2 ratios = share(b) ÷ share(0.1–1 BTC) for b = 1–10, 10–100, 100+ BTC   
 <p>Spends of single coins of 1 to 10 bitcoin revealed multisig locks about as often as coins of 0.1 to 1 bitcoin (1.06, 1.03, 0.96 times as often in 2017–19, 2020–22 and 2023–25). Bigger coins mostly did so less often: in 2020–22, 14.8% of spends of 10 to 100 bitcoin did, against 24.4% at 1 to 10. In every tested period, our test ruled out a rise of 50% or more beyond the 0.1–1 group. That is not proof of a flat level: a fall also passes. The biggest group, 100 bitcoin or more, has far fewer spends than the others, so its share swings from period to period and we give its single figures little weight.</p>
 <p>The chart below shows every coin size in all four periods. The article's main chart draws two of its sizes in three of its periods.</p>
 <figure class="fig" id="chart-bands">
-<p class="ctitle">On Bitcoin, mid-sized coins revealed multisig locks most often</p>
+<p class="ctitle">On Bitcoin, coins of 0.1 to 10 bitcoin revealed multisig locks most often</p>
 <p class="csub">Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294" role="img">
 <line x1="44" x2="522" y1="246.0" y2="246.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
