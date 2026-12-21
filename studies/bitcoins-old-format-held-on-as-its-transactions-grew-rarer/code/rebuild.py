@@ -10,6 +10,9 @@
 3. Draws ratios.svg (2023-25 weekly counts as a multiple of 2019-20 for four transaction kinds), annual.svg (key chart: share of change still in the old format, by year, against the 80% and 70% lines),
    weekly.svg (2019 to 2020 weekly series around the two Bitcoin Core releases) and population.svg (mean weekly number of
    identifiable old-format transactions by year). The page versions are drawn by the page generator from the same functions.
+   It also draws the two plain bar charts of the article: share.svg (key chart: share of change sent back to an old-style
+   address in each tested year and in all six together) and count.svg (mean weekly number of identifiable old-format
+   transactions, 2019-20 against 2023-25). Both show figures already in annual.csv and tests.csv; no new number.
 Standard library only; no network, no randomness, fixed number formatting.
 """
 import csv, datetime as dt, json, math, os, sys
@@ -199,6 +202,75 @@ def ratio_rows(r):
             ('Any old-format input', c['legacy_any'], False), ('Native SegWit, two-output', c['seg2'], False)]
 
 
+def _wrap(text, n):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > n:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + ' ' + w).strip()
+    return lines + ([cur] if cur else [])
+
+
+def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note='', vmax=100.0, ticks=((0, '0%'), (50, '50%'), (100, '100%')), ids=('tb', 'db'), left=48):
+    """Plain columns from zero: rows [(label, value, text, kind)] or None for a gap; kind 'main' (orange) or 'all' (grey).
+    Title, subtitle and note wrap inside the image; bare=True (the page version) leaves them to the page."""
+    th = THEMES[theme]; z = lambda v: int(v * scale)
+    tl = [] if bare else _wrap(title, 43); sl = [] if bare else _wrap(sub, 70); nl = [] if bare else _wrap(note, 86)
+    head_h = 0 if bare else 34 + 27 * (len(tl) - 1) + 26 + 18 * (len(sl) - 1) + 10
+    T = head_h + z(30); PH = z(190); H = T + PH + z(34) + (0 if bare else 12 + 17 * len(nl))
+    L, R = z(left), z(16); n = len(rows); slot = (W - L - R) / n
+    y = lambda v: T + PH * (vmax - min(v, vmax)) / vmax
+    s = []; head(s, W, H, title, desc, th, bare, ids)
+    for i, l in enumerate(tl):
+        s.append(f'<text x="16" y="{34 + 27 * i}" {FONT} font-size="22" font-weight="650" fill="{th["ink"]}">{l}</text>')
+    for i, l in enumerate(sl):
+        s.append(f'<text x="16" y="{34 + 27 * (len(tl) - 1) + 26 + 18 * i}" {FONT} font-size="14" fill="{th["muted"]}">{l}</text>')
+    for gv, lab in ticks:
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.6 if gv == 0 else 0.22}" stroke-width="1"/>')
+        s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{lab}</text>')
+    for i, row in enumerate(rows):
+        if row is None: continue
+        lab, v, txt, kind = row
+        cx = L + slot * (i + 0.5); bw = min(slot * 0.66, z(120))
+        col = th['c0'] if kind == 'main' else th['muted']
+        s.append(f'<rect x="{cx - bw / 2:.1f}" y="{y(v):.1f}" width="{bw:.1f}" height="{y(0) - y(v):.1f}" fill="{col}"{"" if kind == "main" else ' fill-opacity="0.75"'} rx="2"/>')
+        s.append(f'<text x="{cx:.1f}" y="{y(v) - z(7):.1f}" text-anchor="middle" {FONT} font-size="{z(13)}" font-weight="650" fill="{th["ink"]}">{txt}</text>')
+        s.append(f'<text x="{cx:.1f}" y="{T + PH + z(19)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{lab}</text>')
+    for i, l in enumerate(nl):
+        s.append(f'<text x="16" y="{T + PH + z(34) + 14 + 17 * i}" {FONT} font-size="13" fill="{th["muted"]}">{l}</text>')
+    s.append('</svg>')
+    return '\n'.join(s) + '\n'
+
+
+# The two plain bar charts of the article (reading-order rebuild, December 21, 2026). Titles, subtitles and notes are
+# final here, so standalone.py does not restate them.
+SHARE_T = ('Change from old-style Bitcoin addresses went back to them 19 times in 20',
+           "Share of change sent back to old-style addresses (Bitcoin's original kind), in transactions sent from them, by year")
+SHARE_NOTE = ('Bitcoin transactions whose change could be told apart. 2021–22 not tested. *January to November. '
+              'This counts transactions, not people. Source: theeconomicnode.com')
+COUNT_T = ('Bitcoin transactions from old-style addresses became 8 times rarer',
+           "Transactions per week sent from old-style addresses (Bitcoin's original kind), average for 2019–20 and 2023–25")
+COUNT_NOTE = ('Bitcoin transactions whose change could be told apart. This counts transactions, not people. '
+              'Source: theeconomicnode.com')
+
+
+def share_rows(r):
+    """Tested years, a gap where 2021-22 were not tested, then all six years together (the H1 share)."""
+    rows = [(f"{yr}{'*' if yr == 2026 else ''}", v, f'{v:.0f}%', 'main') for yr, v, nr, wk, mean, role in annual_rows(r) if role == 'test']
+    return rows[:2] + [None] + rows[2:] + [None, ('All six years', 100 * r['H1']['pooled_legacy_share'], f"{100 * r['H1']['pooled_legacy_share']:.0f}%", 'all')]
+
+
+def count_rows(r):
+    """Mean weekly identified transactions in the two periods H3 compares: 2019-20 (W-B) and 2023-25."""
+    ar = {yr: (nr, wk) for yr, v, nr, wk, mean, role in annual_rows(r)}
+    out = []
+    for lab, years in (('2019–20', (2019, 2020)), ('2023–25', (2023, 2024, 2025))):
+        mean = sum(ar[y_][0] for y_ in years) / sum(ar[y_][1] for y_ in years)
+        out.append((lab, mean / 1000, f'about {round(mean, -2):,.0f} a week', 'main'))
+    return out
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     r = load()
@@ -232,6 +304,12 @@ def main(out):
         desc='Mean weekly identifiable old-format transactions by year: ' + '; '.join(f'{lab} {txt}' for lab, _, _, txt in pr) + '.'))
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(ratio_svg(*RATIO_T, rr, desc='; '.join(f'{lab} x{v:.3f}' for lab, v, _ in rr) + '.'))
+    sr = share_rows(r)
+    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'),
+        desc='Share of identified change sent back to an old-style address: ' + '; '.join(f'{x[0]} {x[1]:.1f}%' for x in sr if x) + '.'))
+    cr = count_rows(r)
+    open(os.path.join(out, 'count.svg'), 'w', encoding='utf-8').write(bars_svg(*COUNT_T, cr, note=COUNT_NOTE, ids=('tn', 'dn'), vmax=80.0,
+        ticks=((0, '0'), (40, '40,000'), (80, '80,000')), left=62, desc='Mean weekly identifiable old-format transactions: ' + '; '.join(f'{x[0]} {x[2]}' for x in cr) + '.'))
     sys.path.insert(0, HERE)
     import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
     standalone.apply(out)
