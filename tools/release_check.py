@@ -761,7 +761,7 @@ def relation_errors(meta, site=None, reg=None):
     for c in meta.get('changelog') or []:
         miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
         if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
-        # the "why" is a category, never a description of our operations (founder, Dec 21, 2026; STUDY-PACKAGE.md "changelog")
+        # the "why" is a category, never a description of our operations (founder, Dec 21, 2026; STUDY-PACKAGE.md "changelog"); text lines say only what changed
         w = str(c.get('why') or '')
         if len(w) > 60 or re.search(r'audit|review|simulat|founder|the editor|check|reader|test|standard|rule|\.md|\b\d{4}\b', w, re.I):
             errs.append(f'changelog {c.get("date")}: "why" is a short category (Editorial clarity., Typo corrected., Error corrected., New information added., First publication.), '
