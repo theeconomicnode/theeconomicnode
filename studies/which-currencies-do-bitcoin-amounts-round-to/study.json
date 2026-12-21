@@ -7,11 +7,11 @@
  "date": "2026-12-19",
  "reader_question": "Which currency are amounts recorded on Bitcoin's network round in?",
  "question": "Which national currencies leave round-number signatures in Bitcoin output amounts, 2020 to November 2026, measured against chance and against placebo currencies, and how does the dollar's signature vary with the size of the amount?",
- "short_answer": "Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts were round in dollars beyond chance, far more than in the euro, yuan, yen or pound, and almost all were under $3,000. The euro shows a faint pattern in 2023 to 2026; no yen, pound or yuan pattern was found.",
+ "short_answer": "Under $10,000, about 2.7 in every 100 Bitcoin amounts were round in US dollars more than luck would give, far more than in euros, yen, pounds or yuan, and almost all were under $3,000. The euro shows a faint pattern in 2023 to 2026; no yen, pound or yuan pattern was found.",
  "finding_sentence": "From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.",
  "does_not_show": "Round dollar amounts are a clue, not proof: they don't show where senders live, what they think in, or whether software chose the dollar.",
  "why_it_matters": "It is a way to see which everyday currency Bitcoin amounts appear to be set in, without knowing who anyone is.",
- "for_you": "Any new kind of money raises the same question: which unit do people count in? Here is one small clue the record offers. From 2020 to November 2026, most of the extra round amounts in these five currencies, beyond what luck would give, were round in dollars. Careful with what you do with that, though. It is a clue about the unit an amount was set in, possibly by software. It does not say Bitcoin users are American. It does not even say a person chose the dollar: an app may have done it.",
+ "for_you": "Think of a $20 bill: the unit is printed on it. A Bitcoin amount carries no unit, only a long number of bitcoin. So which unit people count in, a basic question about any money, has to be read from clues. Here is one: from 2020 to November 2026, most of the extra round amounts in these five currencies were round in dollars. Careful with what you do with that, though. It is a clue about the unit an amount was set in, possibly by software. It does not say Bitcoin users are American. It does not even say a person chose the dollar: an app may have done it.",
  "discovery": {
   "number": "2.7%",
   "sentence": "About 2.7 in every 100 Bitcoin amounts under $10,000 are round in US dollars beyond chance, mostly under $3,000; the euro, yuan, yen and pound leave little or no trace."
@@ -169,7 +169,8 @@
    "period": "2009 to January 2020",
    "finding": "Output values became less precise (fewer significant digits) over time, in bitcoin units.",
    "comparison": "Measures precision in bitcoin units only; we convert every amount into five national currencies at daily rates and net out chance.",
-   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+   "relation": "context"
   },
   {
    "citation": "Möser and Narayanan (2022), arXiv 2107.05749",
@@ -180,7 +181,8 @@
    "period": "Bitcoin history before publication (2022)",
    "finding": "Round bitcoin values (trailing zeros) identify the payment output, which helps clustering.",
    "comparison": "Uses roundness in bitcoin units as a change heuristic; we measure how common roundness is in national currencies, not which output is change.",
-   "url": "https://arxiv.org/abs/2107.05749"
+   "url": "https://arxiv.org/abs/2107.05749",
+   "relation": "context"
   },
   {
    "citation": "Kappos et al. (2024), arXiv 2403.00523",
@@ -191,7 +193,8 @@
    "period": "Bitcoin history before publication (2024)",
    "finding": "Evaluates address-clustering heuristics, including one that treats an output round on a dollar-scaled sat grid as the payment.",
    "comparison": "Assumes amounts are dollar-round as a heuristic; we measure how often they are, for the dollar and four other currencies.",
-   "url": "https://arxiv.org/abs/2403.00523"
+   "url": "https://arxiv.org/abs/2403.00523",
+   "relation": "context"
   },
   {
    "citation": "The round-dollar signature, Applied Economics Letters (2026)",
@@ -202,7 +205,8 @@
    "period": "2025",
    "finding": "Whole-dollar clustering in dollar-token transfers, tested against placebo residues.",
    "comparison": "A single dollar token where the unit is known; we infer the unit on Bitcoin across five currencies, using made-up exchange rates as placebos.",
-   "url": "https://doi.org/10.1080/13504851.2026.2770819"
+   "url": "https://doi.org/10.1080/13504851.2026.2770819",
+   "relation": "extends"
   },
   {
    "citation": "Nershi (2025), Political Science Research and Methods",
@@ -213,7 +217,8 @@
    "period": "July to September 2020",
    "finding": "Trades bunch just below 1,000 USD or EUR and 100,000 JPY screening thresholds in each venue's regulatory currency.",
    "comparison": "Closest multi-currency work, but off-chain with the currency known from the venue; we look on chain, where the currency must be inferred, over 2020 to 2026.",
-   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE"
+   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE",
+   "relation": "context"
   },
   {
    "citation": "Our study #1, Is anything priced in bitcoin, or is it all dollars? (2026)",
@@ -223,7 +228,8 @@
    "data": "Bitcoin outputs, 1-in-100 sample and full chain",
    "period": "2010 to 2026",
    "finding": "Dollar-round amounts overtook bitcoin-round amounts among small outputs; large outputs lean to bitcoin units.",
-   "comparison": "Same chain and the dollar measure, refined here; #6 adds the four other currencies and the size gradient."
+   "comparison": "Same chain and the dollar measure, refined here; #6 adds the four other currencies and the size gradient.",
+   "relation": "extends"
   }
  ],
  "mentions": [
@@ -295,25 +301,25 @@
   {
    "file": "currencies-2023-26.svg",
    "figure": "chart-currencies",
-   "caption": "Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro's; the yuan's is within the range of made-up exchange rates and the yen and pound show none.",
+   "caption": "Under $10,000, 2023 to November 2026: the extra share of round dollar amounts was about 13 times the euro's; the yen and pound showed none.",
    "alt": "Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09% (no excess)."
   },
   {
    "file": "sizes.svg",
    "figure": "chart-sizes",
-   "caption": "The round-dollar excess is highest for amounts under $3,000; from $3,000 to $30,000 it runs at about 38–42% of that rate, and above $30,000 it is close to zero. 97% of the extra round-dollar outputs are in the smallest range.",
+   "caption": "Round dollar amounts beyond luck were mostly small: 97% of the extra were under $3,000, and almost none were $30,000 or more.",
    "alt": "Bitcoin amounts round in dollars: horizontal bar chart of the extra share of outputs on round dollar amounts by size, 2020 to November 2026: under $3,000 2.81%, $3,000 to $10,000 1.06%, $10,000 to $30,000 1.18%, $30,000 or more 0.04%."
   },
   {
    "file": "by-year.svg",
    "figure": "chart-years",
-   "caption": "The round-dollar excess under $10,000 was positive in every year from 2020 to November 2026, between 1.9% (2024) and 3.2% (2022); the euro stayed below half a percent, and its 2020 to 2022 values are not interpretable.",
+   "caption": "From 2020 to November 2026 the dollar's extra round share stayed between 1.9% and 3.2% a year; the euro's stayed under half a percent.",
    "alt": "Bitcoin amounts round in each currency: line chart by year, 2020 to 2026, of the extra share of outputs on round amounts under $10,000. US dollar: 2.8, 2.9, 3.2, 2.8, 1.9, 3.0, 2.6 percent. Euro: 0.37, 0.37, 0.05, 0.32, 0.21, 0.17, 0.04 percent. Euro 2020 to 2022 drawn hollow: not interpretable."
   },
   {
    "file": "placebos-2023-26.svg",
    "figure": "chart-placebos",
-   "caption": "Under $10,000, 2023 to November 2026, the euro (0.19%) is above all 16 of its made-up exchange rates; the yuan (0.15%) is inside its made-up range, and the yen and pound sit among theirs. The dollar, at 2.57%, is far off the scale.",
+   "caption": "Under $10,000, 2023 to November 2026: the euro (0.19) is above all 16 made-up exchange rates; the yuan, yen and pound are not.",
    "alt": "Bitcoin amounts round in each currency: dot chart of four currencies' round-amount excess, each with 16 placebo dots. Euro 0.19% against placebos -0.11 to 0.06; yuan 0.15% against -0.26 to 0.39; yen -0.01% against -0.12 to 0.14; pound -0.09% against -0.08 to 0.18."
   }
  ],
@@ -477,12 +483,21 @@
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; the yuan note under the main chart corrected. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "editorial",
+   "text": "Reading-order re-pass. Changed: \"In 30 seconds\" shortened (every number and limit kept); the opening of \"What this means for you\"; the short answer leads with the finding; chart titles and captions are shorter plain sentences with a number; the chart note under the main chart is shorter; \"How we counted, in short\" is shorter and links the glossary; the year-by-year chart moved to \"Methods and full results\"; a plain opening added to \"Methods and full results\".",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording and chart text only; no number, finding, qualification or chart data changed."
   }
  ],
  "key_chart": {
   "file": "currencies-2023-26.svg",
   "figure": "chart-currencies",
-  "caption": "Under $10,000, 2023 to November 2026, round US dollar amounts show an excess in Bitcoin outputs, beyond chance, about 13 times the euro's; the yuan's is within the range of made-up exchange rates and the yen and pound show none.",
+  "caption": "Under $10,000, 2023 to November 2026: the extra share of round dollar amounts was about 13 times the euro's; the yen and pound showed none.",
   "alt": "Bitcoin amounts round in each currency: horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09% (no excess)."
  },
  "connections": [
