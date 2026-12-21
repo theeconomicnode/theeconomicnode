@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-thread",
+ "post_sha256": "afe99b85391e93ba2755f91d8a82abeae96851d300aac5f53500dc73a3901d4c",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.068,
+ "usage": {
+  "prompt_tokens": 15228,
+  "completion_tokens": 3758,
+  "total_tokens": 18986,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2357,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2806,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The figures and main conclusion match the study, but the thread should identify the tested dates, distinguish recorded block times from arrivals, and make clear that the 74-second estimate need not reflect a clock change.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Across 235 periods” gives the count but not when those periods occurred or that the test used every other two-week period.",
+   "fix": "Specify “235 two-week periods, every other period from December 2009 to late November 2026”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Blocks came about 1.6% slower … (after the same check mid-period)” leaves unstated that the test used the times written into blocks, not observed arrival times. “After” also makes it sound as if the middle-of-period check merely happened first, rather than being subtracted from the last-day result.",
+   "fix": "Use “By the times written into the blocks, the last day took about 1.6% longer than expected from the 5 days before it, after subtracting the same difference measured in the middle of the period.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The last block was dated 74 seconds later than expected on average, cause unknown” matches the article’s summary, but “cause unknown” does not tell readers that the measure can rise without any change to the clock.",
+   "fix": "After the 74-second estimate, add “A longer gap before the last block or a shorter gap after it could raise the estimate without a clock change.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, parts 2–3",
+   "problem": "“5% would have mattered”, “600 would have mattered” and “acting together enough to matter” leave the benchmark implicit. These are the study’s thresholds, set before the test, for effects averaged across the network.",
+   "fix": "Say “We set 5% and 600 seconds in advance as the smallest effects that would matter.” In part 3, tie the interpretation to those figures: “This is evidence against miners regularly acting together to produce network-wide effects that large on average.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 chart",
+   "problem": "“Dot-and-interval chart, each estimate as a share of the smallest meaningful effect” matches the approved alt text and gives the chart’s units, but the supplied chart text does not show the source or date range, or give the caption’s takeaway.",
+   "fix": "Keep the approved alt text. Where the chart is used, credit “The Economic Node”, give the overall range “December 2009 to December 2026”, and retain the caption “Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1",
+   "problem": "The supplied “image alt” indicates a chart is planned for a text-only X thread.",
+   "fix": "If the chart is queued on X, remove it and its alt text. Keep the findings in the thread text."
+  }
+ ],
+ "could_not_verify": [
+  "Only alt text was supplied, so the rendered chart’s source, units, date range and caption cannot be checked, nor can its attachment to the X thread."
+ ],
+ "responses": {}
+}

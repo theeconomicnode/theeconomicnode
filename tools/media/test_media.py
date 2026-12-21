@@ -74,6 +74,34 @@ class Script(unittest.TestCase):
         self.assertIn('Caveats.', [b['text'] for b in full])
         self.assertIn({'kind': 'heading', 'text': 'A sub-question'}, full)   # h3 still read as a heading in the podcast
 
+    HOOKED = TOP.replace('<h2>The finding in one sentence</h2>', '<p>When a plane has fewer seats, tickets cost more.</p><h2>The finding in one sentence</h2>') \
+        .replace('<li>Point two.</li>', "<li>What it doesn't show: who chose it.</li>")
+
+    def test_a_published_hook_gives_the_short_video_and_a_podcast_cold_open(self):
+        # video/audio audit Dec 20, 2026: comparison first, no spoken notice first, a 3-sentence video, a cold-open podcast
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, self.HOOKED)
+            json.dump({'hook': 'When a plane has fewer seats, tickets cost more.'}, open(os.path.join(root, 'studies', 's', 'study.json'), 'w'))
+            full, short = N.script(src), N.script(src, 'top')
+        self.assertEqual([b['text'] for b in short[:-1]], ['When a plane has fewer seats, tickets cost more.', 'The finding.',
+                                                           "What it doesn't show: who chose it."])
+        self.assertEqual([b['kind'] for b in short], ['para', 'para', 'para', 'outro'])
+        self.assertIn('AI-generated voice', short[-1]['text'])
+        self.assertEqual([b['text'] for b in full[:2]], ['When a plane has fewer seats, tickets cost more.', 'The finding.'])
+        self.assertEqual(full[2]['kind'], 'intro')
+
+    def test_a_hook_that_is_not_on_the_page_is_ignored(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, self.TOP)
+            json.dump({'hook': 'Not on the page.'}, open(os.path.join(root, 'studies', 's', 'study.json'), 'w'))
+            self.assertEqual(N.script(src)[0]['kind'], 'intro')
+            self.assertIn('AI-generated voice', N.script(src, 'top')[0]['text'])
+
+    def test_year_ranges_are_spoken_in_full_and_ear_trips_are_flagged(self):
+        self.assertEqual(N.speak('In 2014–19 and 2023–25.'), 'In 2014 to 2019 and 2023 to 2025.')
+        w = N.audio_warnings([{'kind': 'para', 'text': 'It was round beyond chance.'}])
+        self.assertTrue(any('beyond chance' in x for x in w))
+
     def test_video_falls_back_to_the_full_text_without_a_page_top(self):
         with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
             src = self.src(root, PAGE)
@@ -168,6 +196,44 @@ class ZenodoHold(unittest.TestCase):
 
     def test_committed_switch_is_valid(self):
         self.assertIn(json.load(open(M.ZENODO_SWITCH))['repository_switch'], ('on', 'off'))
+
+
+class ReleaseTiming(unittest.TestCase):
+    """Dec 21, 2026: a release pull request narrates its new page once the study is signed; held pages are never narrated."""
+    def test_hold_file_is_valid_and_skips_pending(self):
+        self.assertIsInstance(M.held(), dict)
+        src = {'id': 'a-v1', 'slug': 'a', 'file': 'studies/a/index.html'}
+        with mock.patch.object(M, 'held', return_value={'a': 'why'}), mock.patch.object(M.N, 'sources', return_value=[src]), \
+                mock.patch.object(M.N, 'state', return_value='missing') as st:
+            self.assertEqual(M.pending(), []); st.assert_not_called()
+
+    def test_changed_only_new_page_needs_signature(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            run = lambda *a: subprocess.run(a, cwd=d, check=True, capture_output=True)
+            run('git', 'init', '-q', '-b', 'main'); run('git', 'config', 'user.email', 'a@b'); run('git', 'config', 'user.name', 'a')
+            run('git', 'commit', '-q', '--allow-empty', '-m', 'base'); run('git', 'checkout', '-q', '-b', 'rel')
+            os.makedirs(os.path.join(d, 'studies', 'new'))
+            open(os.path.join(d, 'studies', 'new', 'index.html'), 'w').write('x')
+            run('git', 'add', '.'); run('git', 'commit', '-q', '-m', 'page')
+            src = {'id': 'new-v1', 'slug': 'new', 'file': 'studies/new/index.html', 'study_dir': 'studies/new'}
+            with mock.patch.object(M, 'ROOT', d):
+                self.assertEqual(M.changed_only([('missing', src)], 'main'), [])          # unsigned: text not final
+                open(os.path.join(d, 'studies', 'new', 'SHA256SUMS.sig'), 'w').write('s')
+                run('git', 'add', '.'); run('git', 'commit', '-q', '-m', 'sign')
+                self.assertEqual(M.changed_only([('missing', src)], 'main'), [('missing', src)])
+
+    def test_ready_reports_held_missing_and_current(self):
+        src = {'id': 'a-v1', 'slug': 'a'}
+        ep = {'release': 'media-a', 'assets': {'audio.mp3': {'bytes': 3}}}
+        with mock.patch.object(M.N, 'sources', return_value=[src]), mock.patch.object(M.N, 'episode', return_value=ep):
+            with mock.patch.object(M, 'held', return_value={'a': 'w'}): self.assertFalse(M.ready(['a']))
+            with mock.patch.object(M, 'held', return_value={}), mock.patch.object(M.N, 'state', return_value='stale'):
+                self.assertFalse(M.ready(['a']))
+            with mock.patch.object(M, 'held', return_value={}), mock.patch.object(M.N, 'state', return_value='current'):
+                with mock.patch.object(M, 'find_release', return_value=None): self.assertFalse(M.ready(['a']))
+                rel = {'draft': True, 'assets': [{'name': 'audio.mp3', 'size': 3}]}
+                with mock.patch.object(M, 'find_release', return_value=rel): self.assertTrue(M.ready(['a']))
 
 
 if __name__ == '__main__':

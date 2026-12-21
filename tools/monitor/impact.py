@@ -478,7 +478,7 @@ def main(argv):
     text += '\n' + '\n'.join(outside_use(ROOT, R))
     text += '\n' + '\n'.join(citation_trend(studies, a.state, month))
     import search
-    text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist)
+    text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist, state=a.state)
     import bing
     text += '\n' + bing.run(a.state, a.dist)
     out = os.path.join(a.state, 'monitor', 'impact', f'{month}.md')

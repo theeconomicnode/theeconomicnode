@@ -1,0 +1,65 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-time-warp",
+ "post_sha256": "0a06832f3403f284bc33a69d9601c9922aaff541122cee6b8d983f0714a780ec",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 18956,
+  "completion_tokens": 8470,
+  "total_tokens": 27426,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3780,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication. The posts preserve the distinction between observed behaviour and attack feasibility, but they do not explain the attack plainly, and X says the proposal targets miners rather than an attack.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“The proposed time-warp fix (BIP 54) targets a majority attack” does not say a majority of what or explain what the attack does.",
+   "fix": "Use: “A proposed rule change (BIP 54) is meant to stop miners with most of the computing power from using the dates they write into blocks to make mining easier again and again.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "X part 1",
+   "problem": "“Targets miners with most of the computing power” misstates what the proposed rule addresses. It addresses an attack those miners could carry out, not the miners themselves. “That attack” then refers to an attack the post has not explained.",
+   "fix": "Use: “A proposed rule change (BIP 54) targets an attack in which miners with most of the computing power use block dates to make mining easier again and again.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Date a block up to two hours ahead” leaves out the reference point. Putting the proposed fix right after that allowance can also suggest the fix would remove it; the study explicitly says it would remain.",
+   "fix": "Specify “up to two hours ahead of the network's clock” and add “An ordinary two-hour push of one block would still be allowed.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 closing",
+   "problem": "“Our study measures how the network actually behaved” states what the study was about but gives no finding. The distinction from the attack is useful and should stay.",
+   "fix": "Use a measured result: “Across 235 tested periods from December 2009 to November 2026, the last block was dated 74 seconds later than expected on average. The study did not test whether the attack was possible.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

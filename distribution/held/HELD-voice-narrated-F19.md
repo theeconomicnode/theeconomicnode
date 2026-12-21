@@ -1,0 +1,1 @@
+The F19 narrated summary video (held Dec 17, 2026): it reads the old page top aloud, and its outside review has scope criticals. Re-narrate after the F19 page is rewritten to the new voice (VOICE.md), then move it back to distribution/queue and add its id to distribution/voice-released.txt.

@@ -36,8 +36,22 @@ def _bib_escape(t):
     return re.sub(r'([&%$#_{}])', r'\\\1', str(t or ''))
 
 
+def bibtex_text(root, site, entry):
+    """The study's own BibTeX record (the first record of cite.bib), shown in the materials layer."""
+    return _cite_records(root, site, entry)[0].rstrip()
+
+
 def citation_files(root, site, entry, dest):
     """Writes cite.bib and cite.ris for one published study into dest. Returns their names."""
+    _, bib, ris = _cite_records(root, site, entry)
+    os.makedirs(dest, exist_ok=True)
+    open(os.path.join(dest, 'cite.bib'), 'w', encoding='utf-8').write('\n'.join(bib))
+    open(os.path.join(dest, 'cite.ris'), 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ris))
+    return ['cite.bib', 'cite.ris']
+
+
+def _cite_records(root, site, entry):
+    """(first BibTeX record, all BibTeX lines, all RIS lines) of one published study."""
     sj = _sj(root, entry['slug'])
     url = f'{site["base_url"]}/research/{entry["slug"]}/'
     date = sj.get('date') or entry.get('date') or ''
@@ -72,10 +86,7 @@ def citation_files(root, site, entry, dest):
            'TY  - DATA', 'AU  - The Economic Node', f'TI  - Data for "{entry["title"]}"', f'PY  - {year}', 'PB  - The Economic Node',
            f'ET  - {version}', f'UR  - {data_url}'] + ([f'DO  - {doi}'] if doi else []) + \
           ['N1  - Aggregate data, CC0 1.0.', 'ER  - ', '']
-    os.makedirs(dest, exist_ok=True)
-    open(os.path.join(dest, 'cite.bib'), 'w', encoding='utf-8').write('\n'.join(bib))
-    open(os.path.join(dest, 'cite.ris'), 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ris))
-    return ['cite.bib', 'cite.ris']
+    return '\n'.join(bib[:next((i for i, l in enumerate(bib) if l == ''), len(bib))]), bib, ris
 
 
 def column_meanings(readme_text, filename, columns):
@@ -373,7 +384,8 @@ def facts(root, site, entry, record):
     finding correctly, every value word for word from the published study."""
     sj = _sj(root, entry['slug'])
     disc = sj.get('discovery') or {}
-    f = {'studyNumber': str(entry['id']) if entry.get('id') else None, 'title': entry['title'], 'type': record.get('genre'),
+    # No internal study number: those never go on public pages or files (founder, Dec 14, 2026; site audit, Dec 17).
+    f = {'title': entry['title'], 'type': record.get('genre'),
          'version': record.get('version'), 'published': record.get('datePublished'), 'updated': record.get('dateModified'),
          'question': sj.get('question'), 'finding': sj.get('finding_sentence') or sj.get('short_answer'),
          'shortAnswer': sj.get('short_answer'), 'keyNumber': ({'number': disc.get('number'), 'sentence': disc.get('sentence')} if disc else None),
@@ -506,7 +518,7 @@ def data_feed(root, site, reg):
                               'date': c['date'], 'url': url, 'study': url, 'text': c['text']})
     for i, c in enumerate(reg.get('corrections', [])):
         if c.get('date') and c.get('text'):
-            items.append({'id': f'{b}/research/#correction-{i}', 'type': 'correction', 'title': f'Correction: {c["text"][:80]}',
+            items.append({'id': f'{b}/research/#correction-{i}', 'type': 'correction', 'title': 'Correction to a published study',
                           'date': c['date'], 'url': f'{b}/research/', 'study': f'{b}/research/', 'text': c['text']})
     items.sort(key=lambda x: x['date'], reverse=True)
     updated = (items[0]['date'] if items else '2026-12-10') + 'T00:00:00Z'
@@ -546,7 +558,7 @@ def llms_full(site, facts_list, notes):
          'Statuses change only when a later study replicates, qualifies or contradicts a finding.', '']
     for f in facts_list:
         L += [f'## {f["title"]}', '',
-              f'- {f.get("type") or "Study"}{" " + f["studyNumber"] if f.get("studyNumber") else ""}, version {f.get("version")}, '
+              f'- {f.get("type") or "Study"}, version {f.get("version")}, '
               f'published {f.get("published")}' + (f', updated {f["updated"]}' if f.get('updated') and f.get('updated') != f.get('published') else ''),
               f'- URL: {f.get("source")}']
         if f.get('doi'): L.append(f'- DOI: https://doi.org/{f["doi"]}')
@@ -561,10 +573,10 @@ def llms_full(site, facts_list, notes):
         if f.get('limitations'):
             L += ['', 'Limitations:'] + [f'- {x}' for x in f['limitations']]
         if f.get('measures'):
-            L += ['', 'Measures (TEN definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
+            L += ['', 'Measures (our definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
         m = f.get('method') or {}
         if m.get('protocol'):
-            L += ['', f'Method: predictions in {m["protocol"]}' + (f', timestamped {m["protocolTimestamped"]}' if m.get('protocolTimestamped') else '')
+            L += ['', f'Method: the test plan, written before the test was run, is at {m["protocol"]}' + (f' (also anchored to Bitcoin\'s chain at {m["protocolTimestamped"]})' if m.get('protocolTimestamped') else '')
                   + (f'; amendment {m["amendment"]}' if m.get('amendment') else '') + '.']
         rel = [r if isinstance(r, str) else f'{r.get("url")} ({r.get("relation")}): {r.get("note") or ""}'.strip() for r in f.get('related') or []]
         if rel: L += ['', 'Related studies:'] + [f'- {r}' for r in rel]

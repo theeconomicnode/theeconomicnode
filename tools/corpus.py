@@ -45,7 +45,6 @@ def study_record(root, site, reg, s):
         'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
         'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
-        'studyNumber': str(s['id']) if s.get('id') else None,
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
         'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
@@ -67,7 +66,7 @@ def study_record(root, site, reg, s):
         'code': url + 'code/rebuild.py' if os.path.isfile(os.path.join(root, 'studies', s['slug'], 'code', 'rebuild.py')) else None,
         'reviews': [url + 'reviews/' + f for f in _files(root, s['slug'], 'reviews', '.md')],
         'charts': [{'url': f'{url}outputs/{c["file"]}', 'caption': c.get('caption'), 'alt': c.get('alt')}
-                   for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
+                   for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in shared_charts(sj)
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
         'reusePackage': url + 'press.md',
         'facts': f'{b}/data/{s["slug"]}/facts.json',
@@ -113,7 +112,7 @@ def json_feed(root, site, reg, notes):
         kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
         items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
                       'summary': ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
-                                                      'What it does not show: ' + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
+                                                      "What it doesn't show: " + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
                       'date_published': s['date'] + 'T00:00:00Z',
                       'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],
                       'content_text': '\n\n'.join(x for x in (rec.get('question'), rec.get('shortAnswer'),
@@ -122,7 +121,7 @@ def json_feed(root, site, reg, notes):
                       '_economicnode': {'type': kind, 'record': rec['@id'], 'catalogue': b + '/research/catalogue.json'}})
         if rec.get('dataset'):
             items.append({'id': f'{url}#data-v{rec.get("version", "")}', 'url': url + '#data', 'title': f'Dataset: {s["title"]}',
-                          'summary': f'{len(rec["dataset"])} aggregate CSV file(s), CC0 1.0: ' + ', '.join(d['name'] for d in rec['dataset']),
+                          'summary': f'Free data files (CC0 1.0, no sign-up) behind the study "{s["title"]}": ' + ', '.join(d['name'] for d in rec['dataset']),
                           'date_published': s['date'] + 'T00:00:00Z', 'tags': ['Dataset'],
                           'attachments': [{'url': d['contentUrl'], 'mime_type': 'text/csv'} for d in rec['dataset']],
                           '_economicnode': {'type': 'dataset', 'study': url}})
@@ -131,8 +130,7 @@ def json_feed(root, site, reg, notes):
             d = json.load(open(st, encoding='utf-8'))
             items.append({'id': f'{url}#data-through-{d.get("data_through")}', 'url': url + '#data-through',
                           'title': f'Data through {d.get("data_through")}: {s["title"]}',
-                          'summary': 'Latest-data figures from the same frozen code; the tested result is unchanged unless a '
-                                     'reviewed new version says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
+                          'summary': f'Newer data run through the same code as the published study "{s["title"]}". The published result stays as it was unless a reviewed new version of the study says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
                           'tags': ['Reassessment'], '_economicnode': {'type': 'data-through', 'study': url}})
     for m in notes:
         items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m['description'],
@@ -140,7 +138,7 @@ def json_feed(root, site, reg, notes):
                       '_economicnode': {'type': 'methods-note'}})
     for i, c in enumerate(reg.get('corrections', [])):
         if c.get('date'):
-            items.append({'id': f'{b}/research/#correction-{i}', 'url': f'{b}/research/', 'title': f'Correction: {c["text"][:80]}',
+            items.append({'id': f'{b}/research/#correction-{i}', 'url': f'{b}/research/', 'title': 'Correction to a published study',
                           'content_text': c['text'], 'date_published': c['date'] + 'T00:00:00Z', 'tags': ['Correction'],
                           '_economicnode': {'type': 'correction'}})
     items.sort(key=lambda x: x['date_published'], reverse=True)
@@ -229,7 +227,7 @@ def press(root, site, reg, entry, card=None):
         if rec['shortAnswer'] != rec.get('findingSentence'):
             L += [rec['shortAnswer'], '']
     if rec.get('doesNotShow'):
-        L += ['## What this does not show', '', rec['doesNotShow'], '']
+        L += ["## What it doesn't show", '', rec['doesNotShow'], '']
     m = rec.get('measure') or {}
     if any(m.values()):
         L += ['## What was measured', '', '; '.join(f'{k}: {v}' for k, v in m.items() if v) + '.', '']
@@ -266,13 +264,20 @@ COPY_SCRIPT = ('<script>document.querySelectorAll("[data-copytext]").forEach(b=>
                'if(t&&t.tagName==="DETAILS"){t.open=true;}};addEventListener("hashchange",op);op();</script>')
 
 
+def shared_charts(sj):
+    """The study's charts that leave the page (embeds, chart pages and gallery, cards, posts, video, corpus): every chart
+    in study.json "charts" except those marked "page_only": true, which show how a finding was checked and stay beside
+    the paragraph that explains them (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b)."""
+    return [c for c in sj.get('charts') or [] if not c.get('page_only')]
+
+
 def embed_charts(sj):
-    """The study's reusable charts: every chart in study.json "charts" (and key_chart) whose file is an image in
-    outputs/. Each one gets its own embed files, an "Embed this chart" link under its figure (study.json chart
-    "figure": the id of its <figure> on the page) and a box in the "Embed this chart" section at the end."""
+    """The study's reusable charts: every shared chart in study.json "charts" (and key_chart) whose file is an image in
+    outputs/. Each one gets its own embed files and an "Embed this chart" link under its figure (study.json chart
+    "figure": the id of its <figure> on the page). Page-only charts get neither."""
     out, seen = [], set()
     key = sj.get('key_chart') or {}
-    charts = list(sj.get('charts') or [])
+    charts = shared_charts(sj)
     if key.get('file') and key['file'] not in {c.get('file') for c in charts}:
         charts.insert(0, key)
     for c in charts:
@@ -317,7 +322,7 @@ def embeds(root, site, entry, dest):
         # "does not show" line, wrapped under the credit, so an embed never shows the chart without it.
         caveat = sj.get('does_not_show') or (sj.get('limitations') or [''])[0]
         cfs = 14 if w >= 600 else 12
-        cav = _wrap_px('What this does not show: ' + caveat, cfs, w - 48) if caveat else []
+        cav = _wrap_px("What it doesn't show: " + caveat, cfs, w - 48) if caveat else []
         band = 128 + (len(cav) * (cfs + 6) + 10 if cav else 0)
         fs = lambda text, top: max(9, min(top, int((w - 48) / (len(text) * 0.56))))
         cy = h + 92
@@ -342,7 +347,7 @@ def embeds(root, site, entry, dest):
                    f'alt="{e(c.get("alt", ""))}" width="{w}" height="{h + band}" style="max-width:100%;height:auto" loading="lazy"></a>'
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
                    f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
-                   + (f' What this does not show: {e(caveat)}' if caveat else '') + '</figcaption></figure>')
+                   + (f" What it doesn't show: {e(caveat)}" if caveat else '') + '</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
         blocks.append(stem)
         if c.get('figure'):
@@ -352,7 +357,8 @@ def embeds(root, site, entry, dest):
                 f'<button type="button" class="cbtn" data-copytext="{e(img)}">Copy image URL</button> '
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
                 + (f'<a class="cbtn" href="{png}" download>Download PNG</a> ' if png else '')
-                + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a></p>'
+                + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a> '
+                f'<a class="cbtn" href="/charts/{entry["slug"]}-{stem}/">Chart page</a></p>'
                 f'<p class="muted">Free to reuse under <a href="/licence/">CC BY 4.0</a>. The credit and a link to this study are drawn into the image. '
                 f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
     # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.

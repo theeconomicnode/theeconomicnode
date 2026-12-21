@@ -37,6 +37,7 @@ jobs:
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
         run: python3 tools/distribute/metrics.py --state state
       - name: Save report
         if: always() && hashFiles('state/README.md') != ''

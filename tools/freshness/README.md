@@ -1,6 +1,6 @@
 # Freshness check: reassessment triggers for published studies
 
-Founder decision, December 10, 2026: a published chart or result never changes by itself. The data behind each published study is refreshed automatically every week, and the founder is alerted only when the new data materially changes a result. An updated chart or a new version is published only after review, through a pull request the founder merges.
+Founder decision, December 10, 2026: a published chart or result never changes by itself. The data behind each published study is refreshed automatically every week, and the founder is alerted only when the new data materially changes a result. An updated chart or a new version is published only after review, through a pull request that the founder approves (a new version changes published results, so it needs his "approve"; see AGENTS.md, Merge authority).
 
 ## What runs, and when
 
@@ -53,6 +53,8 @@ It writes nothing into the site. The refreshed numbers stay in the report.
 | `headline` | Every number the protocol's freshness rule names: `path` into the results (dots, list indexes as numbers), `tolerance` `{"relative": r}` or `{"absolute": a}`, copied from the protocol, and where the protocol says it |
 | `outcomes` | Outcome classes that must not change |
 | `export`, `export_args` | Optional, for `--apply` only: writes the aggregate CSVs the study's latest-data figures use. Default arguments `--dir {DIR} --results {RESULTS} --end-day {END_DAY} --out {LATEST}` |
+
+A new study must have this block before release (release check 12, Dec 18, 2026). When its frozen code cannot rerun on the weekly refresh yet, add `"freshness_pending": {"reason": "...", "needs": "..."}` instead: the release check then warns, and the daily audit shows the reason until the block arrives. Studies published or booked by Dec 18, 2026 get their block at their next version.
 
 Check it on the study before publication: `python3 tools/freshness/check.py --research ../research studies/<slug>`.
 
