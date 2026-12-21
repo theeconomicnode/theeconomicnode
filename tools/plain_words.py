@@ -28,3 +28,19 @@ BITCOIN_TOP_TERMS = ['confirmations?', 'bunching', 'power law', 'difficulty (?:a
                      'identifiable change', 'old-style address(?:es)?', 'non-legacy', 'legacy', r'P2[A-Z]+', 'SegWit', 'Taproot',
                      'consolidation', 'coinbase', 'hash ?rate']
 PAGE_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS + BITCOIN_TOP_TERMS) + r')\b', re.I)
+
+# Phrases that cost simulated newsletter subscribers most (notes and email audit, December 20, 2026: every top trip in
+# the weekly email sat in a study's own email fields). Advisory: tools/distribute/digest.py study_email_warnings and
+# release check 27 warn on them; they are not part of PLAIN_TOP_TERMS, so no page-top gate changes.
+EMAIL_TRIP_PHRASES = ['beyond chance', 'net of chance', r'(?:eighth|fraction|share) of the bar', r'bars? we set', r'below the bar',
+                      r'\bpools?\b', 'difficulty reset', 'for the amount held', 'barely pushed', 'same-age', 'empirical',
+                      'timestamps?', r'\bsats?\b']
+EMAIL_TRIP_RE = re.compile('|'.join(EMAIL_TRIP_PHRASES), re.I)
+
+
+# Social posts (social voice audit, founder approval December 20, 2026; distribution/READING-ORDER.md "Social posts"): the
+# phrases simulated newcomers left at in a post's first part. tools/distribute/check.py warns on them (posts only; a study
+# page may use them where it explains them).
+POST_FIRST_TRIPS = ['than luck would give', 'beyond chance', 'beyond what chance', 'typical fee rate', 'less room than usual',
+                    'two-week periods', 'each reset', 'coins (separate pieces of bitcoin)', 'per unit of block space',
+                    'per bitcoin held', 'of the same age']
