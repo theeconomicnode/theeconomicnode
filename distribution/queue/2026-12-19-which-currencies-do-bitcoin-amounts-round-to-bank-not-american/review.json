@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american",
- "post_sha256": "0d49f32779e0c83358d6f436c8db59a312e9b6334a92fee1798f78b41d0434c9",
+ "post_sha256": "2bbfbc52469f9b7daad48d7dfc1567aa75f848e59012d4b6dfa23c903156fdbb",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,40 +8,40 @@
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0256,
+ "cost_usd": 0.022,
  "usage": {
-  "prompt_tokens": 29782,
-  "completion_tokens": 4291,
-  "total_tokens": 34073,
+  "prompt_tokens": 29803,
+  "completion_tokens": 2852,
+  "total_tokens": 32655,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 2430,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The post presents the clue less carefully than the study does.",
+ "verdict": "Hold for the missing time scope. The opening also needs an everyday comparison or an expectation and its turn.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 3,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some amounts are close to round dollar figures, which hints they were set in dollars” treats the existence of close amounts as the clue. Some would be close by luck; the study found a pattern across amounts and says no single amount can be traced to a currency.",
-   "fix": "Replace with: “From 2020 to 2026, Bitcoin amounts showed a pattern around round dollar figures, a clue that some were set in dollars.”"
+   "problem": "“Bitcoin amounts close to round dollar figures, like $50, show up unusually often” presents the study’s period-specific finding as a general rule.",
+   "fix": "Replace with: “From 2020 to 2026, Bitcoin amounts close to round dollar figures, like $50, showed up unusually often.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“Bitcoin's record shows amounts, not people” does not open with an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “A round dollar figure might suggest an American user. But Bitcoin's record shows amounts, not people.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin amounts close to round dollar figures” opens directly with the finding, rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “A friend sends you $100 of bitcoin. The dollar figure is round; the bitcoin amount is not. From 2020 to 2026, Bitcoin amounts close to round dollar figures showed up unusually often. That hints some were set in dollars, not where anyone lives.”"
   }
  ],
  "could_not_verify": [],
