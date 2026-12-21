@@ -2067,14 +2067,14 @@ def register_body():
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
-               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
+               '<li><b>Corrections,</b> dated, on the study and on the corrections page.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     # page_only entries (founder, Dec 20, 2026: the signing-key note) appear on /corrections/ only, not here or in the feed
     listed = [c for c in REG['corrections'] if not c.get('page_only')]
     if listed:
-        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in listed) + '</ul><!--/tr-keep-->'
-                   '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
+        # the dated entries live on /corrections/ only (founder, Dec 21, 2026: this list grew too long for the page)
+        out.append('<p>Every correction and revision, with its reason and date, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
                    'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
@@ -3061,9 +3061,8 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            # A kept version never carries today's "Next question" box or the series line (they belong to the live page).
+            # A kept version never carries today's "Next question" box (it belongs to the live page).
             doc = re.sub(r'<!--en-only--><aside class="follow-box mid".*?</aside><!--/en-only-->\n?', '', doc, flags=re.S)
-            doc = re.sub(r'<!--en-only--><p class="series-line[^"]*"[^>]*>.*?</p><!--/en-only-->\n?', '', doc, flags=re.S)
             doc = add_kept_citation(add_who_answers(compact_top(doc), s), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
 
@@ -3104,7 +3103,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_series_line(add_mid_box(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), s['slug']), s)
+                new = add_mid_box(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), s['slug'])
                 new = layer_contents(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3158,7 +3157,6 @@ def localize_release_notes():
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
-              '.series-line{font-family:var(--sans);font-size:var(--t-small);letter-spacing:.02em;margin:0 0 6px}'
               '.follow-box.mid{margin:26px 0}.follow-box .nq{font-size:1.15em;font-weight:600;margin:4px 0 10px}'
               '.guess{margin:0 0 12px}.guess-ask{margin:0 0 6px}.guess button{font:500 15px/1 var(--sans);padding:10px 14px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}'
               '.guess button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.guess[data-done] button{cursor:default}'
@@ -3279,26 +3277,6 @@ def add_check_claim(doc, entry, sj=None):
     if 'id="check-claim"' in doc or entry['slug'] not in CHECK_CLAIM_PILOT: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
-
-def series_number(entry):
-    """A study's place in the order of publication, 1 for the first (founder approval Dec 20, 2026: a public number of
-    its own, never the internal study number). Counts published studies only, by date
-    then slug, so a booked or re-dated study never shifts a number already shown."""
-    d = entry.get('date') or ''
-    if not d or kind_of(entry) != 'study': return None
-    mine = (d, entry['slug'])
-    return 1 + sum(1 for x in REG['studies'] if x.get('published') and kind_of(x) == 'study' and x.get('date')
-                   and x['slug'] != entry['slug'] and (x['date'], x['slug']) < mine)
-
-def add_series_line(doc, entry):
-    """The series line over a study's headline: "Money question No. 6 · one plain question about money every Monday"
-    (return, sign-up and trust audit, founder approval Dec 20, 2026: with it, simulated newcomers who met a third article
-    recognised the site by this line and could say what comes next). site.json study_series.text with {n}. English
-    page only, skipped by the narration."""
-    text = ((S.get('study_series') or {}).get('text') or '').strip(); n = series_number(entry)
-    if not text or n is None or 'class="series-line' in doc: return doc
-    line = f'<!--en-only--><p class="series-line muted" data-audio="skip">{html.escape(text.replace("{n}", str(n)), quote=False)}</p><!--/en-only-->\n'
-    return re.sub(r'(<h1[ >])', lambda m: line + m.group(1), doc, count=1)
 
 def next_question(slug=None):
     """The next booked release with a reader question, other than the page's own study (on its release day a study is
