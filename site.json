@@ -36,9 +36,9 @@
     "buttondown_username": "theeconomicnode",
     "welcome_email": true,
     "email_promise": "One short email on Mondays, only in weeks with a new study.",
-    "box_events": false,
-    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). Off until the Privacy page says that such taps are counted; that sentence is translated text and goes in a Monday site pull request. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
-    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). The sign-up box wording follows in the Monday site pull request, because it is translated text.",
+    "box_events": true,
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
@@ -143,10 +143,10 @@
       "Understanding what the blockchain reveals": "Do the rules hold when breaking them pays?"
     },
     "blurb": {
-      "_note": "One plain line under each topic question on the homepage cards (reader simulation, December 20, 2026: the theme names 'Velocity of money · Unit of account' were the phrases newcomers stopped at).",
-      "How Bitcoin functions as money": "Is bitcoin spent or saved? Do people count in bitcoin or in dollars?",
-      "The economics of Bitcoin transactions": "What a payment costs when the network has less room.",
-      "Understanding what the blockchain reveals": "Whether miners, who keep Bitcoin running, follow a rule when breaking it would pay."
+      "_note": "One plain line under each topic question on the homepage cards. Each starts \"Studies of\" and names an area of the whole research programme, never a single study or result, so it stays true as studies publish (reader simulation, December 21, 2026, founder-approved wording L: 92% of card readings took the card for a group of studies; project files audits/home-topic-cards-sim-2026-12-21/).",
+      "How Bitcoin functions as money": "Studies of how coins move, are priced, held and lost, and how Bitcoin changes through booms, crashes and time.",
+      "The economics of Bitcoin transactions": "Studies of fees, mining costs, and who pays for Bitcoin's security and upkeep.",
+      "Understanding what the blockchain reveals": "Studies of miners, upgrades, bans and the shared rules, and what happens when bending them would pay."
     }
   },
   "research_relations_inverse": {

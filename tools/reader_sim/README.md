@@ -56,6 +56,7 @@ What it showed and the rules that follow: `distribution/READING-ORDER.md` ("Soci
 
 A title is tested inside a list, because that is how it is met: on the Research page, in search results, in a feed. `brief_title.txt` shows six titles to six readers; {TITLES} is the list as `T1: …` to `T6: …`, and {FINDINGS} gives, per title, one sentence on what the article found, for the observer part only.
 
+0. Fact review first (December 21, 2026): an independent reviewer reads each version against the study's measure and `distribution/EVIDENCE-WORDS.md`. Only versions that pass go into a list; the test measures pull, never accuracy.
 1. Write five versions of the new study's title. Put each in its own list, beside the current titles of five published studies, in a shuffled order. Give each list to both reader groups (twelve readers).
 2. Read three things per version: how many of twelve would tap it, the word readers name as the one that put them off, and what they expect the article to say.
 3. A version counts as better only when it wins in more than one list: taps are relative, since a reader taps one or two titles of six, and the same title can move a lot beside different neighbours. The observer's "expect_ok" flag is noisy; read the expectations.

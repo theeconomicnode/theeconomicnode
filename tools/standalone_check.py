@@ -400,7 +400,7 @@ def picture_form(svg, lines_max=None):
     one that travels most. Shown as a picture with no article, a few
     bars with the number in the title stopped 12 of 12 simulated readers and all 12 restated it correctly; scatters,
     dot plots and charts of several lines stopped 1 to 7 (chart audit, December 20, 2026). Judged from the drawing:
-    bars are <rect>s other than the background and legend squares, lines are unfilled <polyline>/<path>s, dots <circle>s.
+    bars are <rect>s other than the background and legend squares, or filled closed <path>s; lines are unfilled <polyline>/<path>s, dots <circle>s.
     A second test (remaining-pages audit, December 20, 2026: five live charts as pictures) gave the same answer: only
     the simplest line chart was restated correctly (11 of 12); the others 1 to 7, and one gave 9 of 12 a wrong belief."""
     m = re.search(r'viewBox="0 0 ([\d.]+)', svg)
@@ -409,6 +409,23 @@ def picture_form(svg, lines_max=None):
     bars = [a for a in re.findall(r'<rect\b([^>]*)>', svg)
             if num(a, 'width') < width * 0.98 and not (num(a, 'width') == num(a, 'height') and num(a, 'width') <= 20)
             and not re.search(r'fill="none"', a)]
+    # a column with a rounded top is drawn as a filled, closed <path> of straight sides and corner curves: a bar too.
+    # The same exclusions as for <rect>: not the background, not a small legend square; an area or band (L, C) is no bar.
+    def path_box(a):
+        d = (re.search(r'\bd="([^"]*)"', a) or [0, ''])[1]
+        if not re.fullmatch(r'[MVHQ\d\s.,-]*Z\s*', d) or 'V' not in d or 'H' not in d:
+            return None
+        xs, ys = [], []
+        for cmd, args in re.findall(r'([MVHQ])([^MVHQZ]*)', d):
+            n = [float(v) for v in re.findall(r'-?[\d.]+', args)]
+            if cmd == 'V': ys += n
+            elif cmd == 'H': xs += n
+            else: xs += n[0::2]; ys += n[1::2]
+        return (max(xs) - min(xs), max(ys) - min(ys)) if xs and ys else None
+    for a in re.findall(r'<path\b([^>]*)>', svg):
+        box = None if re.search(r'fill="none"', a) or not re.search(r'\bfill="', a) else path_box(a)
+        if box and box[0] < width * 0.98 and not (box[0] <= 20 and box[1] <= 20):
+            bars.append(a)
     lines = [a for a in re.findall(r'<(?:polyline|path)\b([^>]*)>', svg) if re.search(r'fill="none"', a) and 'stroke=' in a]
     dots = len(re.findall(r'<circle\b', svg))
     title, _, ts = chart_texts(svg)
