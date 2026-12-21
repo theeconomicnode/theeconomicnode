@@ -213,6 +213,13 @@ def main(argv):
             log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
             overdue_alert(post, now, 'held: not in voice-released.txt')
             continue
+        if not any(state.get(post.id, p) for p in post.platforms):
+            import check as _check
+            trips = _check.voice_trips(post)
+            if trips:   # founder, Dec 21, 2026: nothing goes out in the old voice, in any format
+                log(f'[{post.id}] held: old voice in its first part ({", ".join(trips)}); rewrite it before release')
+                overdue_alert(post, now, 'held: old voice in its first part')
+                continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')

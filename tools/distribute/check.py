@@ -142,6 +142,41 @@ def _substantive(parts):
             or 'http' not in p.get('text', '')]
 
 
+_SATS = re.compile(r'\b\d[\d,.]*\s*sats?\b', re.I)
+VOICE_BLOCK_FROM = dt.datetime(2026, 12, 21, 16, tzinfo=dt.timezone.utc)
+
+
+def voice_trips(post):
+    """The costly phrases in the first part of a post slotted after VOICE_BLOCK_FROM, per platform (founder, December 21,
+    2026: nothing goes out in the old voice, and the check blocks instead of warning). check.py makes them an ERROR for
+    a post listed in distribution/voice-released.txt, so an id cannot be released while its first part still uses one;
+    publish.py refuses to send such a post whatever the list says. An amount in sats counts as one."""
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < VOICE_BLOCK_FROM or post.kind not in ('study', 'video'):
+        return []
+    out = []
+    for platform in post.platforms:
+        parts = post.parts(platform)
+        text = parts[0].get('text', '') if parts else ''
+        if platform == 'youtube':            # a description: only its opening lines show under the video
+            text = '\n'.join(text.split('\n\n')[:2])
+        low = text.lower()
+        hits = [t for t in FIRST_POST_TRIPS if t in low]
+        hits += ['an amount in sats'] if _SATS.search(text) else []
+        hits += ['a range of amounts'] if _RANGE.search(text) and 'an amount in sats' not in hits else []
+        for h in hits:
+            if h not in out:
+                out.append(h)
+    return out
+
+
+def released_ids():
+    path = os.path.join(os.path.dirname(q.QUEUE), 'voice-released.txt')
+    if not os.path.exists(path):
+        return set()
+    return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
+
+
 def warn_social_voice(post):
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
     if when is None or when < VOICE_FROM or post.kind == 'video':
@@ -346,11 +381,18 @@ def main(argv):
         print('ERROR a post review batch is pending (distribution/queue/_review_batch.json); the review workflow collects it '
               'within the hour. Merge after that.')
         bad = True
+    released = released_ids()
     for post in posts:
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
         E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
         W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post)
+        trips = voice_trips(post)
+        if trips and post.id in released:
+            E.append('released for sending, but its first part uses ' + ', '.join(repr(t) for t in trips) + ': rewrite it in '
+                     'everyday words (PLAYBOOK 7f rule 2) or take its id out of distribution/voice-released.txt')
+        elif trips:
+            W.append('old voice, cannot be released: its first part uses ' + ', '.join(repr(t) for t in trips))
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
