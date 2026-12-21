@@ -331,14 +331,10 @@ def change_counts():
     return n_all, n_studies, n_aff
 
 def about_changes():
-    """About, "What if it is wrong?": the count of listed changes, computed so the line cannot go stale, kept in English
-    on translated pages like other count lines. Also opens a folded section when a link points at it (/about/#check)."""
-    n_all, _, n_aff = change_counts()
-    line = (f'{n_all} change{"" if n_all == 1 else "s"} so far. ' +
-            ('None of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.'))
-    js = ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
-          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
-    return f'<!--tr-keep:inline--><p class="muted qa-count">{line}</p><!--/tr-keep-->' + js
+    """About page: opens a folded section when a link points at it (/about/#check). (The old "N changes so far" count line was
+    removed on the founder's instruction, Dec 21, 2026: overdisclosure.)"""
+    return ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+            'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
 
 def studies_published():
     """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
@@ -2400,7 +2396,11 @@ def chartbook_redirect():
 
 # /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
 # research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
-REMOVED_PAGES = {'search': '/research/'}
+# A chart page whose chart became page-only keeps its address the same way: the yearly interval chart of the
+# six-confirmations study was a shared chart in version 1.0 (December 21, 2026) and is page-only from version 1.1, where the
+# plain bar chart replaced it as the key chart; the kept copy of version 1.0 still links the old chart page.
+REMOVED_PAGES = {'search': '/research/',
+                 'charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-years': '/charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bars/'}
 
 def removed_page_redirects():
     for old, new in REMOVED_PAGES.items():
@@ -3061,9 +3061,8 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            # A kept version never carries today's "Next question" box or the series line (they belong to the live page).
+            # A kept version never carries today's "Next question" box (it belongs to the live page).
             doc = re.sub(r'<!--en-only--><aside class="follow-box mid".*?</aside><!--/en-only-->\n?', '', doc, flags=re.S)
-            doc = re.sub(r'<!--en-only--><p class="series-line[^"]*"[^>]*>.*?</p><!--/en-only-->\n?', '', doc, flags=re.S)
             doc = add_kept_citation(add_who_answers(compact_top(doc), s), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
 
@@ -3104,7 +3103,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_series_line(add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug']), s)
+                new = add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug'])
                 new = layer_contents(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3158,7 +3157,6 @@ def localize_release_notes():
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
-              '.series-line{font-family:var(--sans);font-size:var(--t-small);letter-spacing:.02em;margin:0 0 6px}'
               '.follow-box.mid{margin:26px 0}.follow-box .nq{font-size:1.15em;font-weight:600;margin:4px 0 10px}'
               '.guess{margin:0 0 12px}.guess-ask{margin:0 0 6px}.guess button{font:500 15px/1 var(--sans);padding:10px 14px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}'
               '.guess button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.guess[data-done] button{cursor:default}'
@@ -3226,26 +3224,6 @@ def add_who_answers(doc, entry, sj=None):
     if 'id="who-answers"' in doc: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + who_answers_block(entry, sj) + doc[m.end():]
-
-def series_number(entry):
-    """A study's place in the order of publication, 1 for the first (founder approval Dec 20, 2026: a public number of
-    its own, never the internal study number). Counts published studies only, by date
-    then slug, so a booked or re-dated study never shifts a number already shown."""
-    d = entry.get('date') or ''
-    if not d or kind_of(entry) != 'study': return None
-    mine = (d, entry['slug'])
-    return 1 + sum(1 for x in REG['studies'] if x.get('published') and kind_of(x) == 'study' and x.get('date')
-                   and x['slug'] != entry['slug'] and (x['date'], x['slug']) < mine)
-
-def add_series_line(doc, entry):
-    """The series line over a study's headline: "Money question No. 6 · one plain question about money every Monday"
-    (return, sign-up and trust audit, founder approval Dec 20, 2026: with it, simulated newcomers who met a third article
-    recognised the site by this line and could say what comes next). site.json study_series.text with {n}. English
-    page only, skipped by the narration."""
-    text = ((S.get('study_series') or {}).get('text') or '').strip(); n = series_number(entry)
-    if not text or n is None or 'class="series-line' in doc: return doc
-    line = f'<!--en-only--><p class="series-line muted" data-audio="skip">{html.escape(text.replace("{n}", str(n)), quote=False)}</p><!--/en-only-->\n'
-    return re.sub(r'(<h1[ >])', lambda m: line + m.group(1), doc, count=1)
 
 def next_question(slug=None):
     """The next booked release with a reader question, other than the page's own study (on its release day a study is
@@ -4085,7 +4063,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
