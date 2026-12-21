@@ -1,39 +1,47 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "db61ce5181b3be5d921ff292fd5862f959b950ce6e44be6efb3339237a812f17",
+ "post_sha256": "d7cbba94f1faa1463e9aac74f7e3a8e147b5c8a4829b6f07be233a7a10cf9d46",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0148,
+ "reviewed_with": 1,
+ "cost_usd": 0.0456,
  "usage": {
-  "prompt_tokens": 35427,
-  "completion_tokens": 4734,
-  "total_tokens": 40161,
+  "prompt_tokens": 33401,
+  "completion_tokens": 2437,
+  "total_tokens": 35838,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3758,
+   "reasoning_tokens": 2102,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post’s figure and qualifications are supported. The card needs the comparison periods.",
+ "verdict": "The finding and its caveat reflect the source. The opening does not use the required everyday comparison or expectation and turn.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky and Nostr part 1 image alt",
-   "problem": "“Small coins on Bitcoin are spent more often than they used to be” gives no comparison periods and presents the historical finding in the present tense.",
-   "fix": "Revise the card and alt to say: “Small coins on Bitcoin were spent more often in 2023–25 than similar coins in 2013–16. The result only just holds up.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post opens directly with “Small amounts of bitcoin were moved” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "You may have read that bitcoin is moving less. But small coins moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16. We cannot see why: a move is not always a purchase, and sending it to yourself counts."
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The statement “were moved a little more often” does not mention that the study calls the result narrowly supported and not firmly established.",
+   "fix": "No change needed: the post already gives a limit."
   }
  ],
  "could_not_verify": [],
