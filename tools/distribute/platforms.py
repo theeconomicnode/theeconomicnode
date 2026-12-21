@@ -829,7 +829,12 @@ def bluesky_pin(item):
               params={'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self'})
     cur = _check(r).json() if r.status_code != 400 else {}
     rec = dict(cur.get('value') or {'$type': 'app.bsky.actor.profile'})
-    rec['pinnedPost'] = {'uri': item['id']['uri'], 'cid': item['id']['cid']}
+    uri = item['id']['uri'] if isinstance(item['id'], dict) else item['id']      # the send records the at-uri only
+    _, _, collection_rkey = uri.partition(f'{did}/')
+    collection, _, rkey = collection_rkey.partition('/')
+    post = _check(s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+                        params={'repo': did, 'collection': collection, 'rkey': rkey})).json()
+    rec['pinnedPost'] = {'uri': uri, 'cid': post['cid']}
     body = {'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self', 'record': rec}
     if cur.get('cid'):
         body['swapRecord'] = cur['cid']
