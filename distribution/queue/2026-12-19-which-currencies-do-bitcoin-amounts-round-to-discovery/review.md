@@ -2,11 +2,9 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.05.
 
-Hold for the unsupported claim about most amounts. The X version also exceeds the standard character limit.
+Hold for a correction to the euro comparison’s period.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr and X, part 1): “Most amounts were not round” is not established by the source. The 2.7 figure is the extra share of round-dollar amounts, not the total share that was round.  
-  Fix: Cut “Most amounts were not round.”
-- **F2** (minor, rule 0, X, part 1): The post is 289 characters, exceeding X’s standard 280-character limit.  
-  Fix: Cut “Most amounts were not round.”
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt text): After setting the period as “2020 to 2026,” the post says “The euro, yuan, yen and pound left little or none.” This implies the euro result covers that whole period, but the study cannot interpret its euro results for 2020–22.  
+  Fix: Delete “A small extra, but clear.” Replace the currency sentence in the post and alt text with: “Later the euro left a faint mark; none was clear for the yuan, yen or pound.”
