@@ -7,18 +7,38 @@
  "date": "2026-12-26",
  "reader_question": "Has the value moving on Bitcoin kept pace with what miners are paid, or pulled ahead?",
  "question": "From 2013 to December 17, 2025, how did the typical daily ratio of value moved on Bitcoin (change set aside) to the reward paid to miners differ across the four periods between halvings, did it step up at each halving, and how concentrated was the moved value?",
- "short_answer": "On Bitcoin, the typical day in 2024–25 recorded about 200 bitcoin moving for each bitcoin paid to miners, 5.3 times the 2013–16 level of about 38. The rise was not steady: 2020–24 was higher still, about 363, and that peak rested on transactions of 10,000 bitcoin or more. Only the 2020 halving was followed by an unusual jump.",
- "finding_sentence": "On a typical day, bitcoin recorded as moving per bitcoin paid to miners was 5.3 times as high in 2024–25 as in 2013–16; of four periods, 2020–24 was highest.",
- "does_not_show": "It is not five times the economic activity, and it doesn't measure how hard Bitcoin is to attack.",
- "why_it_matters": "The schedule for issuing new bitcoin tells you how the new-coin part of miners' pay shrank. It does not tell you how miners' pay and the value moving on Bitcoin changed relative to each other.",
- "for_you": "If you hold or use bitcoin, here is one dated fact: on a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners, about five times the 2013–16 figure. It describes the past; it does not forecast fees or what miners will be paid.",
+ "short_answer": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 level of about 38. The rise was not steady: 2020–24 was higher still, about 363, and that high rested on transactions of 10,000 bitcoin or more. The figure compares two recorded totals: it is not a measure of economic activity or of how hard Bitcoin is to attack.",
+ "finding_sentence": "For each bitcoin paid to Bitcoin's miners, 5.3 times as much bitcoin was recorded as moving on a typical day in 2024–25 as in 2013–16; 2020–24 was higher still.",
+ "does_not_show": "A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack.",
+ "why_it_matters": "Bitcoin's schedule for issuing new bitcoin shows how the new-bitcoin part of miners' pay shrank, but not how that pay compared with the bitcoin moving.",
+ "for_you": "If you hold or use bitcoin, here is one dated fact about the network you rely on. It describes the past; it does not forecast fees or what miners will be paid. On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners. In 2013–16 it was about 38.",
  "discovery": {
   "number": "5.3",
-  "sentence": "On a typical day, bitcoin recorded as moving per bitcoin paid to miners was 5.3 times as high in 2024–25 as in 2013–16; of four periods, 2020–24 was highest."
+  "sentence": "For each bitcoin paid to Bitcoin's miners, 5.3 times as much bitcoin was recorded as moving on a typical day in 2024–25 as in 2013–16; 2020–24 was higher still."
+ },
+ "quote_line": {
+  "finding": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 figure of about 38; 2020–24 was higher still.",
+  "limit": "A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack."
+ },
+ "at_a_glance": {
+  "question": "From 2013 to December 17, 2025, how did the typical daily ratio of value moved on Bitcoin (change set aside) to the reward paid to miners differ across the four periods between halvings, and did it step up at each halving?",
+  "data": "Every non-coinbase transaction (moved value) and every coinbase transaction (miner reward) in blocks 214,563 to 928,332, UTC days 2013-01-01 to 2025-12-17, read by a full-chain scan from a full node",
+  "sample": "Every UTC day in four eras between halvings: 1,285, 1,402, 1,440 and 607 days",
+  "measure": "R(d) = moved value ÷ miner reward, by UTC day; moved value per transaction = outputs with a positive value that are not data outputs, minus the largest when two or more remain; each era's figure is the median of R(d)",
+  "result": "Median R in 2024–25 ÷ median R in 2013–16 = 5.31 (95% moving-block bootstrap interval 4.27 to 6.77); era medians 38, 73, 363 and 200",
+  "set_in_advance": "The tests, the eras and a doubling as the smallest meaningful change were frozen and timestamped on December 18, 2026, before the single run on December 19, 2026; every era had been seen in a 1-in-100 sample during exploration, so the run is sampling validation (evidence class C)",
+  "verdicts": [
+   "Size, 2024–25 at least twice 2013–16: pass (5.31)",
+   "Uncertainty, interval above 1: pass",
+   "Order across the four eras: fails at 2020–24 to 2024–25 (3.2% of resamples put 2024–25 above 2020–24)",
+   "Step at halvings: only 2020 is above the 90th percentile of 110 placebo dates",
+   "Outcome: widened, not in steady steps"
+  ],
+  "main_threat": "Moved value is a counting rule (largest output set aside as change), not payments or economic value; the 2020–24 peak rests on transactions of 10,000 BTC or more (about 120 without them, below 2024–25)"
  },
  "surprise": {
   "text": "The 2020–24 period stands well above 2024–25, and that depends on very large transactions.",
-  "chart": "eras.svg"
+  "chart": "periods.svg"
  },
  "counterargument": "Bitcoin can move without changing owners: an exchange shifting its own funds between its wallets is recorded the same way as any other transaction.",
  "finding_type": "confirmed-narrower",
@@ -91,17 +111,24 @@
  ],
  "charts": [
   {
+   "file": "periods.svg",
+   "figure": "chart-periods",
+   "caption": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin's miners, up from 38 in 2013–16.",
+   "alt": "Bitcoin moved for each bitcoin paid to miners, typical day: four bars, one per period, 2013 to December 17, 2025: about 38 in 2013–16, 73 in 2016–20, 363 in 2020–24 and 200 in 2024–25."
+  },
+  {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "Bitcoin recorded as moving on a typical day for each bitcoin paid to miners that day, in each period between halvings, 2013 to December 17, 2025.",
-   "alt": "Bitcoin moved per bitcoin paid to miners, typical day, paired bars by period between halvings, 2013 to December 17, 2025: all transactions 38, 73, 363 and 200; leaving out transactions of 10,000 bitcoin or more 37, 71, 120 and 198."
+   "caption": "Leaving out Bitcoin transactions that moved 10,000 bitcoin or more, the 2020–24 figure falls from about 363 to about 120 bitcoin moved for each bitcoin paid to miners; the other three periods barely change.",
+   "alt": "Bitcoin moved per bitcoin paid to miners, typical day, paired bars by period between halvings, 2013 to December 17, 2025: all transactions 38, 73, 363 and 200; leaving out transactions of 10,000 bitcoin or more 37, 71, 120 and 198.",
+   "page_only": true
   }
  ],
  "key_chart": {
-  "file": "eras.svg",
-  "figure": "chart-eras",
-  "caption": "Bitcoin recorded as moving on a typical day for each bitcoin paid to miners that day, in each period between halvings, 2013 to December 17, 2025.",
-  "alt": "Bitcoin moved per bitcoin paid to miners, typical day, paired bars by period between halvings, 2013 to December 17, 2025: all transactions 38, 73, 363 and 200; leaving out transactions of 10,000 bitcoin or more 37, 71, 120 and 198."
+  "file": "periods.svg",
+  "figure": "chart-periods",
+  "caption": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin's miners, up from 38 in 2013–16.",
+  "alt": "Bitcoin moved for each bitcoin paid to miners, typical day: four bars, one per period, 2013 to December 17, 2025: about 38 in 2013–16, 73 in 2016–20, 363 in 2020–24 and 200 in 2024–25."
  },
  "measures": [
   "moved-value-per-miner-reward"
@@ -109,7 +136,7 @@
  "open_questions": [
   {
    "id": "moved-value-ratio-sources",
-   "text": "How much of the rise in value moved per bitcoin of miner pay comes from more value moving, and how much from lower pay; and within moved value, from more transactions, larger ones, or the same coins moving more often?",
+   "text": "How much of the rise in bitcoin moved per bitcoin of miner pay comes from more bitcoin moving, and how much from lower pay? Within the bitcoin moving, is it more transactions, larger ones, or the same bitcoin moving more often?",
    "origin": {
     "type": "measurement_limit",
     "note": "The ratio rose 5.3-fold; the study does not separate its sources."
@@ -117,7 +144,7 @@
   },
   {
    "id": "fees-keep-pace",
-   "text": "As new-coin rewards shrink, will fees grow enough to keep miners' pay in step with the value that moves, or will the gap keep widening?",
+   "text": "As the new bitcoin paid to miners shrinks, will fees grow enough to keep miners' pay in step with the value that moves?",
    "origin": {
     "type": "measurement_limit",
     "note": "The study measures the past ratio, not the fee path ahead."
@@ -398,6 +425,6 @@
    "url": "/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"
   }
  ],
- "search_title": "Bitcoin moved value vs miner pay: 5.3 times 2013–16 level",
- "search_description": "On a typical day, bitcoin recorded as moving per bitcoin paid to miners was 5.3 times as high in 2024–25 as in 2013–16, not a steady climb."
+ "search_title": "How much bitcoin moves for each bitcoin miners are paid?",
+ "search_description": "On a typical day in 2024–25, about 200 bitcoin moved on Bitcoin for each bitcoin paid to miners, up from about 38 in 2013–16. Not a steady climb."
 }
