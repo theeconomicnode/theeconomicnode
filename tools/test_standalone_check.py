@@ -176,6 +176,15 @@ class ChartAuditRules(unittest.TestCase):
         self.assertEqual(sc.key_chart_form(self.svg(one)), [])
         self.assertTrue(any('multiplying' in w for w in sc.key_chart_form(self.svg(bars + '<text x="48" y="99" font-size="13">×2</text>'))))
 
+    def test_columns_drawn_as_paths_are_bars(self):
+        # rounded-top columns are filled closed paths (the December 28, 2026 release drew its key chart this way and was
+        # told "no bars or line found"); an area under a line (L commands) is still not a bar
+        col = lambda i: (f'<path d="M{60 + 90 * i}.0,300.0 V{104 + 20 * i}.0 Q{60 + 90 * i}.0,{100 + 20 * i}.0 {64 + 90 * i}.0,{100 + 20 * i}.0 '
+                         f'H{116 + 90 * i}.0 Q{120 + 90 * i}.0,{100 + 20 * i}.0 {120 + 90 * i}.0,{104 + 20 * i}.0 V300.0 Z" fill="#2f6fb3" fill-opacity="0.85"/>')
+        self.assertEqual(sc.key_chart_form(self.svg(''.join(col(i) for i in range(4)))), [])
+        area = '<path d="M0,300 L100,200 L200,220 L300,300 Z" fill="#c2571a"/>'
+        self.assertTrue(any('no bars or line' in w for w in sc.picture_form(self.svg(area))))
+
     def test_picture_form_for_every_shared_chart(self):
         # picture_form is key_chart_form without the number-in-the-title rule; other shared charts may carry three lines
         bars = ''.join(f'<rect x="20" y="{100 + 40 * i}" width="{100 + 50 * i}" height="24" fill="#c2571a"/>' for i in range(4))
