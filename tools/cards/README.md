@@ -5,6 +5,7 @@
 ```
 python3 tools/cards/card.py site static/og/default.png          # site preview card, 1200x630
 python3 tools/cards/card.py chart SPEC.json OUT.png             # chart card, 1200x675, plus OUT.alt.txt
+python3 tools/cards/card.py discovery SPEC.json OUT.png         # big-number card: {number, sentence, caveat, title, version, url}
 ```
 
 ## Site preview card
@@ -32,7 +33,25 @@ The tool refuses a spec with no source or alt text, an unknown kind, more than f
 
 `example-chart.json` and `example-bar.json` are synthetic specs; their rendered cards are in `examples/`.
 
-Colours: series follow a fixed order (orange, blue, green, purple), checked for colour-vision deficiency. Orange is below 3:1 contrast on white, so values are always printed as text beside the marks, never left to colour alone.
+Colours come from the one shared palette, `tools/chart_palette.py` (chart design audit, December 20, 2026): a fixed series order (orange, blue, green, purple), fixed meanings (bitcoin-side quantities orange, dollar and other currencies blue, the rest grey), one colour from light to dark for ordered things (`ordered(n)`), and at most one highlight. All four series colours are at least 3:1 on white and pass the colour-vision checks; values are still printed as text beside the marks. The brighter brand orange is for the wordmark and the top line only.
+
+## Shapes, and text that never gets cut
+
+| Shape | Size | Use |
+|---|---|---|
+| `wide` (default) | 1200x675 | link previews, desktop |
+| `phone` | 1080x1350 | pictures shared into feeds read on a phone; no lettering under 32px (about 11px in a feed) |
+
+```
+python3 tools/cards/card.py --shape phone chart SPEC.json OUT.png       # or "shape": "phone" in the spec
+python3 tools/cards/card.py --shape phone discovery SPEC.json OUT.png
+```
+
+A card never cuts text off. Title, subtitle, sentence, caveat and source line shrink a little to fit, down to a floor. If the text still does not fit, a chart label runs past the picture's edge, or (phone shape) any lettering is under the minimum, the tool stops, says which text, and writes no image. Shorten the text in its source and run it again.
+
+`"boundary"` (chart cards, optional): one line straight under the title in normal text size, saying what the chart counts and does not. For charts about coins or amounts: `"This counts coins, not people or purchases."` It is the only text a share image adds to a chart. On the wide shape it must fit on one line. A phone bar card takes at most 7 bars.
+
+A study's own chart (an SVG in `outputs/`) becomes a card through `card.svg_card()` (used by `tools/distribute/package.py`): the drawing with a small margin and the link strip, under the same edge check.
 
 ## Phone versions of chart-page images
 

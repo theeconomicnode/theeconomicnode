@@ -112,7 +112,7 @@ def json_feed(root, site, reg, notes):
         kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
         items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
                       'summary': ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
-                                                      'What it does not show: ' + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
+                                                      "What it doesn't show: " + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
                       'date_published': s['date'] + 'T00:00:00Z',
                       'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],
                       'content_text': '\n\n'.join(x for x in (rec.get('question'), rec.get('shortAnswer'),
@@ -228,7 +228,7 @@ def press(root, site, reg, entry, card=None):
         if rec['shortAnswer'] != rec.get('findingSentence'):
             L += [rec['shortAnswer'], '']
     if rec.get('doesNotShow'):
-        L += ['## What this does not show', '', rec['doesNotShow'], '']
+        L += ["## What it doesn't show", '', rec['doesNotShow'], '']
     m = rec.get('measure') or {}
     if any(m.values()):
         L += ['## What was measured', '', '; '.join(f'{k}: {v}' for k, v in m.items() if v) + '.', '']
@@ -323,7 +323,7 @@ def embeds(root, site, entry, dest):
         # "does not show" line, wrapped under the credit, so an embed never shows the chart without it.
         caveat = sj.get('does_not_show') or (sj.get('limitations') or [''])[0]
         cfs = 14 if w >= 600 else 12
-        cav = _wrap_px('What this does not show: ' + caveat, cfs, w - 48) if caveat else []
+        cav = _wrap_px("What it doesn't show: " + caveat, cfs, w - 48) if caveat else []
         band = 128 + (len(cav) * (cfs + 6) + 10 if cav else 0)
         fs = lambda text, top: max(9, min(top, int((w - 48) / (len(text) * 0.56))))
         cy = h + 92
@@ -348,7 +348,7 @@ def embeds(root, site, entry, dest):
                    f'alt="{e(c.get("alt", ""))}" width="{w}" height="{h + band}" style="max-width:100%;height:auto" loading="lazy"></a>'
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
                    f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
-                   + (f' What this does not show: {e(caveat)}' if caveat else '') + '</figcaption></figure>')
+                   + (f" What it doesn't show: {e(caveat)}" if caveat else '') + '</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
         blocks.append(stem)
         if c.get('figure'):

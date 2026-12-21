@@ -1,36 +1,18 @@
 # Translation simulation
 
-A standing test of a language's translations (rule R13 of the translation audit of December 20, 2026, approved by the human editor). Two parts, both run by AI sessions:
+A standing audit for a translated page in any of the ten languages (founder approved, Dec 20, 2026; built from the ten-language audit in project files `audits/translation-audit-2026-12-20/`). It is a simulation: AI readers and an AI auditor playing roles. Read the direction, not the decimals. It does not replace the outside review of each translation, and it is not a publication gate.
 
-1. **Blind back-translation audit.** A bilingual auditor first translates the text back into English without seeing the original, then compares the result with the English and the glossary. Working blind is the point: it found hedges that had quietly become facts ("would explain" turned into "explains") and limits that had lost their "only", which a side-by-side read tends to miss.
-2. **Six-reader test.** Six simulated native readers who know nothing about Bitcoin read an article opening and a short explainer in their language. They report where they stopped, what they now believe, how natural it reads and which phrase cost them most. The same six read the English as a control.
+Two parts, both from `make_briefs.py`:
+1. **Native readers** (`brief_readers.txt`). Six fixed readers per language (`tools/reader_sim/personas.py`, same seed as the newcomer test, localised), reading the article opening (about 580 words) then a short explainer. They report where they stopped, what they remember in English, whether they now believe something the text did not show (people instead of coins), what sounded translated, the register and whether they would read on. Run one fresh mid-tier session per language, plus an English control with the English text, so a translation is compared with its source and not with a perfect score. In the Dec 20 run the English opening itself left 3 of 6 readers with the wrong belief.
+2. **Blind back-translation audit** (`brief_audit.txt`). A top-model bilingual back-translates every segment into English without seeing the English, then compares with it and with the glossary: strength shifts, boundary risks, term consistency, naturalness, repeating patterns with a rule candidate. One fresh session per language on the strongest model.
 
-It is a simulation. Read the direction, not the decimals. It does not replace the number checks in `tools/translate/`, the outside translation review or the glossary.
+When: when a language's glossary rows change, and before a language's first study release. About 75,000 tokens per language for the audit and 45,000 for the readers.
 
-## When to run it
+What counts: a critical or major strength shift is fixed before the page goes live; a pattern that repeats across segments becomes a rule in GLOSSARY.md, `translation.py` or the reviewer brief, not only a fix to that page; a language whose readers hold a wrong belief more often than the English control has its "spent" and "coin" glosses checked first. Readers say "too formal" in most languages: that is a test (plain-polite wording on 12 readers), not a change.
 
-- Once for a language when its glossary rows change (`translations/glossary/<lang>.json` or its table in `translations/GLOSSARY.md`).
-- Before a language's first study release.
-- Not per page: it is not a gate in the translation pipeline, and `translate.py` does not call it.
-
-Cost is about 75,000 tokens per language for the audit and 45,000 for the readers.
-
-## How to run it
-
-1. Pick the texts: one study opening and one methods note that exist in the language. Save, in a work folder:
-   - the translated segments, numbered (`S1`, `S2`, ... for the study, `N1`, ... for the note), one per line, and the same ids in English;
-   - the two texts as a reader sees them (plain text, headings on their own lines), in the language and in English.
-2. Fill the briefs:
-   `python3 tools/translation_sim/make.py --lang de --translation a_de.txt --english a_en.txt --text-a r_de_study.txt --text-b r_de_note.txt --out OUT`
-   and once for the control: `--lang en --text-a r_en_study.txt --text-b r_en_note.txt --out OUT`.
-   The same seed gives the same six readers in every language.
-3. Give each brief in `OUT` to one fresh AI session ("read this file and follow it exactly"). The audit needs the strongest model available, because it writes corrected wording in the language; a mid-tier model is enough for the readers. A session that has seen the English must not do the blind step.
-4. `python3 tools/translation_sim/tabulate.py OUT`
-
-## What to do with the result
-
-- **Critical or major strength shift, or a boundary risk** (people instead of coins, intent, proof, a dropped limit): fix the translation, and turn each `rule_candidate` that repeats across segments into a glossary row, a line in the translation brief or an automatic check, so the next page cannot repeat it. Fixing one page without the rule is not enough.
-- **Readers:** compare with the English control. A wrong belief that the English readers do not share, a phrase two or more readers call odd, or naturalness well below the control goes back to the glossary or the brief.
-- **Register** ("too formal") is recorded, not acted on by this tool: the register of each language is a decision of the human editor.
-
-Never let a fix change a number, widen a claim or soften a limit. English stays authoritative.
+Run:
+```
+python3 tools/translation_sim/make_briefs.py /tmp/sim --list --a research/<slug> --b methods/notes/<name>
+python3 tools/translation_sim/make_briefs.py /tmp/sim --a research/<slug> --b methods/notes/<name> --seg-a 3,4,6,7 --seg-b 3,4,6,7
+```
+then "Read the file /tmp/sim/brief_reader_<lang>.txt and follow it exactly" in a fresh session per brief. Always check that the output has all 12 reader objects: two of ten sessions wrote only part of the file in the Dec 20 run.
