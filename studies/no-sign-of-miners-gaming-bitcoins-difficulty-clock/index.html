@@ -183,9 +183,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>On average, the last day before each adjustment ran 1.6% slower than usual, after a mid-period comparison.</b> That is not enough to matter; we had set 5%.</li>
-<li><b>Recorded block times were not late enough to matter.</b> The last block of each two weeks averaged 74 seconds later than nearby times suggest. We set 600 seconds.</li>
-<li><b>One era ran 5.1% slower on the last day in the tested half, and 0.8% in the other half.</b> We did not test it alone.</li>
+<li>Only 1.6% slower, on average, on the last day of each two weeks, compared with the middle days. That is not enough to matter; we had set 5%.</li>
+<li>How late were the times written on blocks? On average, each two weeks' last block was dated 74 seconds late, while we had said 600 seconds would matter.</li>
+<li>One group of years looked slower on the last day: 5.1% in the half we tested, 0.8% in the other half. We did not test that group alone.</li>
 <li><b>What it doesn't show:</b> what any one miner or group did.</li>
 </ul>
 <p>Below: why so small a trace is a surprise, and what an average can hide.</p>
@@ -200,7 +200,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-phase">
 <p class="ctitle">Bitcoin transaction batches ran 1.4% slower than usual on the last of 14 days</p>
-<p class="csub">How much slower or faster than usual transaction batches came each day, averaged over 235 two-week periods since 2009</p>
+<p class="csub">Were new blocks slower late in the two weeks? Average of 235 stretches, day by day</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" width="600" height="274" role="img">
 <line x1="46" x2="580" y1="212.5" y2="212.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="38" y="217.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-5%</text>
@@ -269,8 +269,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The clock test found one small thing. On average, a period's last block was dated 74 seconds later than expected, about an eighth of the 600 seconds that would matter. We read it as a small side observation, not as evidence of coordinated manipulation.</p>
 
 <figure class="fig" id="chart-eras">
-<p class="ctitle">Bitcoin's last block time averaged 32 to 131 seconds later than expected, by era</p>
-<p class="csub">Average seconds the last block of each two weeks was dated later than nearby block times suggest, by era</p>
+<p class="ctitle">Bitcoin's end-of-stretch blocks ran 32 to 131 seconds behind</p>
+<p class="csub">The block that closes each two weeks, average seconds late, years grouped</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
 <line x1="20" x2="580" y1="226" y2="226" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <line x1="20" x2="580" y1="44.2" y2="44.2" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
@@ -422,7 +422,7 @@ S  = ((t_h − t_h−1) − (t_h+1 − t_h) ÷ ratio) ÷ 2,   D2 = S − the sam
 <p>Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, as an illustration, would lower the next difficulty by about 0.36% if the whole last day were 5% slower (5% of one day out of fourteen). That illustration is not the size of the measured, adjusted effect. For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.</p>
 <figure class="fig" id="chart-thresholds">
 <p class="ctitle">Bitcoin's slowdown and recorded-time delay each fell well short of mattering</p>
-<p class="csub">Each result as a share of its own bar, the size we set in advance as mattering, in 235 tested periods</p>
+<p class="csub">Percent of the size that would matter that each result reached, in 235 tested periods</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" width="600" height="318" role="img">
 <line x1="78.2" x2="78.2" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="78.2" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-50%</text>

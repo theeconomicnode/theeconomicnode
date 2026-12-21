@@ -5,9 +5,9 @@
  "title": "Bitcoin's miners could slow it down together. Did they?",
  "version": "1.1",
  "date": "2026-12-17",
- "reader_question": "Before Bitcoin adjusts how hard mining is, do its blocks come slower, or carry later recorded times?",
+ "reader_question": "Do blocks near the end of two weeks carry later times than they should?",
  "question": "In the 235 even-numbered Bitcoin difficulty periods 16 to 484 (December 30, 2009 to November 27, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
- "short_answer": "Every two weeks, Bitcoin adjusts how hard mining is. On average across 235 tested periods, blocks ran only slightly slower on the last day, and their recorded times were not late enough to matter.",
+ "short_answer": "Bitcoin resets its mining pace every two weeks. In 235 of these stretches, we found no slowdown or late timestamps big enough to matter, on average.",
  "finding_sentence": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
  "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
  "why_it_matters": "Slowing down together could ease mining for all miners, yet the tested periods showed no slowdown or late recorded times big enough to matter, on average.",
@@ -204,28 +204,28 @@
   {
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
-   "caption": "Each result reached only part of its own bar, the size we set in advance as mattering: the slowdown 32%, the recorded-time delay 12%. The bars are in different units, so the shares are not comparable.",
-   "alt": "Bars show each result against its own bar, the size set in advance as mattering, the dashed line at 100%: in the tested half of periods, the slowdown reached 32% of its bar and the later recorded time 12% of its bar.",
+   "caption": "Both results stopped short of mattering: the slowdown got 32% of the way to the size we chose, the lateness in written times 12%. The two use different units, so these shares can't be compared.",
+   "alt": "Each bar is a share of its own finish line, a dashed line at 100% that we set in advance as mattering. Slower blocks reached 32%. Late times on blocks reached 12%. The units differ, so compare neither.",
    "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
    "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-   "alt": "Bitcoin blocks by day of a two-week period, tested half: how much slower or faster than a straight line through all 14 days blocks came, averaged over 235 periods. Every day stayed within 1.4%; the last was 1.4% slower. A dashed line at 5% shows the size we set in advance, for scale only."
+   "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "A block is a batch of transactions. In the tested periods, each era's last block of two weeks was recorded 32 to 131 seconds later than expected, on average.",
-   "alt": "Bitcoin last-block times by era, tested half: columns show seconds later than expected for the last block of a two-week period. To 2012: 35 seconds (48 periods). 2013–17: 73 (69). 2018–21: 32 (49). 2022–26: 131 (69). Era averages are descriptive. A dashed line marks 600 seconds, the size that would matter."
+   "caption": "Each bar is a group of years. A block is a batch of payments, and the one closing each two weeks was dated 32 to 131 seconds late, on average. Too small to matter.",
+   "alt": "Bar chart. The block that closes each two weeks was dated late by an average of 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026. A dashed line at 600 seconds shows what would matter. Every bar is far under it."
   }
  ],
  "key_chart": {
   "file": "phase.svg",
   "figure": "chart-phase",
   "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-  "alt": "Bitcoin blocks by day of a two-week period, tested half: how much slower or faster than a straight line through all 14 days blocks came, averaged over 235 periods. Every day stayed within 1.4%; the last was 1.4% slower. A dashed line at 5% shows the size we set in advance, for scale only."
+  "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
