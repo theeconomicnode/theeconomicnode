@@ -3,15 +3,15 @@
  "slug": "small-bitcoin-coins-are-spent-more-often",
  "kind": "study",
  "title": "Is bitcoin spent more or less than it used to be?",
- "version": "2.3",
+ "version": "2.4",
  "date": "2026-12-13",
  "reader_question": "Is bitcoin spent less because coins of each age are spent less often, or because the coins got older?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
  "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is aging is open.",
  "finding_sentence": "On Bitcoin, small coins are spent more often than same-age coins used to be, while bitcoin overall is spent less; how much is just older coins is unresolved.",
- "does_not_show": "Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.",
+ "does_not_show": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it.",
  "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to account for older coins first.",
- "for_you": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. The wider point, for any money, is to be careful about what a slowdown in its movement means. Here, part of the slowdown in spending from existing coins comes simply from the coins getting older. How large that part is isn't settled. Bitcoin's ledger records when every coin was created, which lets us ask separately whether coins of a given age are spent less often and whether the coins got older. Ordinary money keeps no such record. A coin being spent is not always money changing hands: moves between one owner's own wallets count too.",
+ "for_you": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does. A coin being spent is not always money changing hands. Think of the money in your own life. The cash in your wallet moves all the time. Savings you have not touched in years do not. If more of your money became old savings, your money as a whole would slow down, even if you spent your wallet cash exactly as before. (This is about coins, not people: a coin moved between your own wallets starts again at age zero.) Bitcoin's public record shows when every coin was created, so this can be checked. Ordinary money keeps no such record.",
  "discovery": {
   "number": "1 in 5 or 6",
   "sentence": "Small coins are spent more often: in 2023–25, coins from 1,000 sats to under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, range +0.10 to +0.28)."
@@ -709,6 +709,16 @@
    "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
    "affects_conclusion": false,
    "affects": "Headline only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "2.4",
+   "type": "revision",
+   "text": "The article was rewritten in shorter sentences with a new opening; it now says \"the bitcoin that already existed\" wherever the result covers only coins existing at the start of each three-month period. The finding sentence is unchanged. Chart colours follow one orange ramp for ordered ages and periods, with comparison lines in grey, and the lines chart's subtitle says \"two comparisons\". The methods and materials layers gained a study card, a data-source section and a build-made citation.",
+   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and an independent fact review of the new text.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
+   "updated": "Article reworded in shorter sentences; charts recoloured. No number or finding changed."
   }
  ],
  "connections": [
@@ -722,7 +732,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is aging is unresolved.",
+ "search_description": "Is bitcoin spent less because coins got older? In 2023–25 small coins were spent more often than same-age coins in 2013–16; how much is aging is unresolved.",
  "literature_search": {
   "date": "2026-12-13",
   "where": [
@@ -757,9 +767,30 @@
  "search_title": "Is bitcoin being spent less, or are coins just older?",
  "supersedes": [
   {
+   "version": "2.3",
+   "doi": "10.5281/zenodo.25299991"
+  },
+  {
    "version": "2.2",
    "doi": "10.5281/zenodo.25199811"
   }
  ],
- "doi": "10.5281/zenodo.25299991"
+ "at_a_glance": {
+  "question": "Are Bitcoin's existing coins spent less often than before, and how much of the change is simply that the coins are older?",
+  "data": "Every transaction output in blocks 0 to 979,718 (December 11, 2026), read from a full node; stock at each calendar-quarter start and spending during the quarter, by age band and size",
+  "sample": "All outputs of 1,000 sats or more, not a sample; quarters 2012–2026; windows of 16 quarters (base, 2013–16), 8 (2016–17) and 12 (2023–25)",
+  "measure": "Annualised spending rate of the stock existing at a quarter start, compared with what 2013–16 rates by age predict for that quarter's mix of ages (direct standardisation); by value and by count",
+  "result": "Small outputs (under 0.01 BTC), count residual gap 2023–25: +0.22 (95% quarter-block bootstrap interval +0.14 to +0.33). Share of the fall in value velocity predicted by aging alone: 0.54 (95% interval 0.39 to 0.96)",
+  "set_in_advance": "One protocol, three hypotheses, frozen by an internal commit before the run and timestamped on Bitcoin after it. Not blind: the bars were set after exploratory estimates had been seen. The first run was superseded by a data correction; the rules did not change",
+  "verdicts": [
+   "H1, aging accounts for at least half of the fall in value velocity: unresolved",
+   "H2, no material fall at a fixed mix of ages: unresolved",
+   "H3, small outputs are spent more often than their age predicts: supported, narrowly (it depends on the bootstrap block length)"
+  ],
+  "main_threat": "The extraction is not fully reconciled: quarter boundaries, missing previous outputs and the full snapshot were not checked at node level, and an earlier dating choice moved H1 from 0.74 to 0.54. Outputs, not people: spending includes transfers between one owner's wallets"
+ },
+ "quote_line": {
+  "finding": "On Bitcoin, small coins are spent more often than same-age coins used to be, while bitcoin overall is spent less; how much is just older coins is unresolved.",
+  "limit": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it."
+ }
 }
