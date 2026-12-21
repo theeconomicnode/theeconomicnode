@@ -1,5 +1,5 @@
 {
-  "title": "Bitcoin: do bigger coins more often show multisig locks? (v1.0)",
+  "title": "Do bigger Bitcoin coins more often show several-key locks? (v1.0)",
   "creators": [
     {
       "name": "The Economic Node"
@@ -9,7 +9,7 @@
   "publication_type": "workingpaper",
   "publication_date": "2026-12-29",
   "version": "1.0",
-  "description": "<p><b>Study F96, version 1.0.</b> From 2013 to December 17, 2025, how did the share of single-coin spends on Bitcoin revealing a multisig pattern differ by the coin's size in bitcoin, did it rise from the smallest size band to 0.1–1 bitcoin, did it rise further above that, and does the pattern hold when coins are grouped by dollar value?</p><p>On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap.</p><p>What this evidence cannot tell us:</p><ul><li>Taproot can make a multisig spend look like a one-key spend; under the ceiling for 2023–25 the climb from tiny coins reverses as a point estimate. For 2017–22 the ceiling leaves it in place.</li><li>The classifier reads each lock's written pattern, not how many keys actually signed; it counts rare 1-of-n patterns and misses one Taproot script form.</li><li>The leveling above 0.1–1 bitcoin holds only in bitcoin bands; in dollar bands the share kept rising to $10,000–100,000 in 2020–25.</li><li>A coin is not a holding, and a spend is not a payment: services and wallet mechanics could produce the pattern.</li><li>Only spent coins are seen; coins that never move are under-counted.</li><li>Evidence class C: exploration saw a 1-in-100 sample of every year, so the held-out run is sampling validation, not a test on later years.</li><li>The 100 bitcoin or more band has few spends; its single figures carry little weight.</li><li>Seed deviation: the frozen code seeded each era with 20261219 + k; a rerun with the protocol seed changed no label or point estimate.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/</p>",
+  "description": "<p>On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed a several-key lock more than four times as often as tiny ones; a newer format may hide some locks.</p><p>The question: On Bitcoin, do bigger coins more often show a lock that needs several keys to spend?</p><p>What this does not show:</p><ul><li>A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.</li><li>Taproot can make a multisig spend look like a one-key spend. In a what-if where every one-key Taproot spend hid a lock, the 2023–25 climb from tiny coins reverses as a point estimate (not a statistical reversal); for 2017–22 the what-if leaves it in place.</li><li>The classifier reads each lock's written pattern, not how many keys actually signed; it also counts 1-of-n patterns and misses one Taproot script form.</li></ul><p>Period covered: 2013-01-01 to 2025-12-17.</p><p>The full study, with its data (CC0, free to reuse), code (MIT license) and reviews, is at https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/ Reviewed by AI models, which is not peer review; the reviews are published with the study. Technical terms and the exact measures are explained in the full study.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -61,7 +61,7 @@
       "resource_type": "dataset"
     }
   ],
-  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "notes": "Text and charts: CC BY 4.0. Code: MIT. Data: CC0 1.0 (no rights reserved). See LICENSE.md in the deposit. Reviewed by AI models, which is not peer review; the reviews are published with the study.",
   "references": [
     "Bitcoin Data Labs (2026), When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026, arXiv 2612.21075. https://arxiv.org/abs/2612.21075",
     "Glassnode Studio, Spent Output Types Share (chart). https://studio.glassnode.com/charts/transactions.SpentOutputTypesShare"
