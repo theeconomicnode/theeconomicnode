@@ -1,75 +1,75 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-year-by-year",
- "post_sha256": "6c47bac4a7858d5ec4b2c3bb24dd6d891ea68ec1cd843a77edae69dacfbe6a55",
+ "post_sha256": "bedeeff00f48c567444cc5bdacee4dff0b5350125ea6adfc457eeff7fc706383",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0093,
+ "reviewed_with": 2,
+ "cost_usd": 0.0131,
  "usage": {
-  "prompt_tokens": 26920,
-  "completion_tokens": 5779,
-  "total_tokens": 32699,
+  "prompt_tokens": 25669,
+  "completion_tokens": 5352,
+  "total_tokens": 31021,
   "prompt_tokens_details": {
    "cached_tokens": 8285,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3948,
+   "reasoning_tokens": 4071,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The later figures need clearer time units and a qualification about the alternative estimate.",
+ "verdict": "Blocks publication: the post presents an approximate, block-based age as exactly one hour. The figures and chart description also need clearer context.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“under 4 from 2023” does not say these are yearly figures. It can be read as applying throughout the period, although individual months exceeded 4.",
-   "fix": "Say “Year by year” and give the endpoint: January 2015 to November 2026."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Spent at one hour old” presents an exact elapsed time. The study counts coins aged six to seven blocks, roughly an hour, not coins measured at exactly one hour.",
+   "fix": "Change to “spent at about an hour old (six to seven blocks).”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“how many more were spent” presents the later excess as settled. The study says the amount left depends on how the expected number is worked out.",
-   "fix": "Add: “A second way of working it out leaves close to none. Both show the fall. How much is left is not settled.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Yearly: • 2015–18: about 26” does not say that 26 is an average across the four years. “From 2023” also leaves the end of the observed period unclear.",
+   "fix": "Say “2015–18: about 26 on average” and “2023 to November 2026: under 4”; make clear that 2026 covers January to November."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Per 100 coins … expected on Bitcoin” does not explain what the expected number counts or how it is determined.",
-   "fix": "Say: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Per 100 expected” leaves a cold reader unable to tell what the expected number means or how to interpret the figures.",
+   "fix": "Add: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "“the monthly measure” and “+40 points” do not explain what the line measures or give the unit in full; “early 2015 … 2026” omits the precise range.",
-   "fix": "Use: “How much more often coins six to seven blocks old were spent than nearby ages predict, in percentage points, each month from January 2015 to November 2026.” Retain the description of the split."
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“The monthly measure” and “+40 points” do not explain the measure or its units; “early 2015” to “2026” omits the chart’s full date range.",
+   "fix": "Describe how much more often coins six to seven blocks old were spent than nearby ages predict, in percentage points, each month from January 2015 to November 2026."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image alt",
-   "problem": "The X version includes an image description, but X posts are text only by house rule.",
-   "fix": "Remove the image from the X version."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The figures do not explain why spending at about an hour old is an interesting economic question.",
+   "fix": "Add: “Six confirmations, about an hour, was always a rule of thumb, never a rule of Bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself retains its source line, full units, date range and caption; only its alt text is supplied."
+  "The attached chart’s visible source line, title, axis labels, date range and caption cannot be checked from the alt text alone."
  ],
  "responses": {}
 }
