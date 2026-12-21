@@ -163,7 +163,7 @@ def releases(root, now=None, extra=None):
         if r.get('status', 'scheduled') != 'scheduled' or d < now or not r.get('title'): continue
         q = ((r.get('question') or '').strip() or _json(os.path.join(root, 'studies', r['slug'], 'study.json')).get('reader_question')
              or r.get('reader_question') or '')
-        out.append({'slug': r['slug'], 'title': r['title'], 'date': d, 'question': q})
+        out.append({'slug': r['slug'], 'title': r['title'], 'date': d, 'question': q, 'guess': r.get('guess') or []})
     return sorted(out, key=lambda r: r['date'])
 
 
@@ -199,7 +199,8 @@ def bookings(repo, token=None):
             if not sj: continue   # only a pull request that carries the booked study itself counts
             seen.add(r['slug'])
             out.append({'slug': r['slug'], 'title': r.get('title') or sj.get('title') or '', 'date': str(r['date']),
-                        'status': 'scheduled', 'question': r.get('question') or '', 'reader_question': sj.get('reader_question') or ''})
+                        'status': 'scheduled', 'question': r.get('question') or '', 'reader_question': sj.get('reader_question') or '',
+                        'guess': r.get('guess') or []})
     return out
 
 
