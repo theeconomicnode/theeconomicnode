@@ -32,14 +32,14 @@ PLAB = {'2011-15': '2011–15', '2016-20': '2016–20', '2021-23': '2021–23', 
 VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address'), ('month', 'Matched by month'),
             ('finemove', 'Matched by move size and direction'), ('base20', 'Fewer shuffles, earlier seed')]
 
-DOLLAR_T = ('2024–26: about 6 in 100 pairs of repeated amounts kept dollar value beyond luck',
-         'Repeated bitcoin amounts to one address, per 100 pairs with a big price swing, more than luck would give')
-BTC_T = ('Repeated bitcoin amounts stayed fixed in bitcoin less often than before',
-         'Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give')
-VAR_T = ('All five pre-set checks show the same rise in dollar-keeping bitcoin amounts',
+DOLLAR_T = ('By 2024–26, more second amounts to an address matched the first in dollars',
+         'Same dollar value both times, after a big price swing, rising to about 6 extra per hundred above luck alone')
+BTC_T = ('Bitcoin sent twice to one address matched in bitcoin less and less often',
+         'Amounts that stayed the same in bitcoin, more than luck, per 100 pairs to one address with a big price swing')
+VAR_T = ('Every way we checked, more second amounts matched in dollars by 2024–26',
          'Amounts that kept their dollar value, more than luck, per 100 pairs with a big price swing, five comparisons')
-MOVE_T = ('Bigger price swings: more bitcoin amounts changed, fewer kept their dollar value',
-         'Repeated amounts, 2024–26, plain counts: gap per 100 pairs between doubling-or-halving moves and swings of 20–30%')
+MOVE_T = ('After the price doubled or halved, more second amounts matched neither way',
+         'Each bar is the gain or drop, per hundred second amounts, when the price doubled or halved rather than moved 20–30%')
 
 
 def load():
