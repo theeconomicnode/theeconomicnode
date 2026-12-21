@@ -8,14 +8,17 @@
 2. Writes the tables: tests.csv (the four tests set in advance, with and without the 20 frozen repeated fee pairs),
    by_year.csv (quiet-day money paid above the day's typical rate, all fees, outsized-fee count), address_by_year.csv
    (yearly older-to-newer address-type ratio) and by_construction.csv (outsized-fee rates by transaction shape).
-3. Draws ratios.svg (key chart: the ratios with 95% intervals), cost-by-year.svg, patterns.svg, address-by-year.svg and
-   construction.svg. The page versions are drawn by the page generator from the same functions.
+3. Draws quiet-days.svg (key chart: two bars, the share of transactions with a fee far above the day's typical rate on
+   quiet days and on fee-spike days, the two shares whose ratio is the first test; from data/months068.json, the
+   published month table), ratios.svg (the ratios with 95% intervals), cost-by-year.svg, patterns.svg,
+   address-by-year.svg and construction.svg. The page versions are drawn from the same functions.
 Standard library only; no network, no randomness, fixed number formatting.
 """
 import csv, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data', 'results068.json')
+MONTHS = os.path.join(HERE, '..', 'data', 'months068.json')
 
 THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', grid='#d0d7de'),
           'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', grid='currentColor')}
@@ -81,6 +84,21 @@ def whisker_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=
         lx = x(hi) + 8
         s.append(f'<text x="{lx:.1f}" y="{cy + z(5)}" {FONT} font-size="{z(14)}" fill="{th["ink"]}">{p:.2f}× ({lo:.2f}–{hi:.2f})</text>')
     return foot(s, H, note or '2022 to Dec 6, 2026. Lines: 95% intervals. ' + SRC, th, z, bare)
+
+
+def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
+    """A few horizontal bars from zero, each with its value written at its end: rows [(label, percent)]."""
+    th = THEMES[theme]; z = lambda v: int(v * scale)
+    T = (0 if bare else z(84)) + z(12); RH = z(74); H = T + len(rows) * RH + (0 if bare else z(26))
+    L, R = 16, z(190); bh = z(30)
+    vmax = max(v for _, v in rows)
+    s = []; head(s, W, H, title, desc, th, bare, ('tq', 'dq')); titles(s, title, sub, th, z, bare)
+    for i, (lab, v) in enumerate(rows):
+        ty = T + i * RH + z(6); by = ty + z(12); bw = (W - L - R) * v / vmax
+        s.append(f'<text x="{L}" y="{ty}" {FONT} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        s.append(f'<rect x="{L}" y="{by}" width="{bw:.1f}" height="{bh}" rx="3" fill="{th["c0"]}"/>')
+        s.append(f'<text x="{L + bw + 10:.1f}" y="{by + z(21)}" {FONT} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{v:.2f}% of transactions</text>')
+    return foot(s, H, note or '2022 to Dec 6, 2026. ' + SRC, th, z, bare)
 
 
 def column_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -165,11 +183,22 @@ def dumbbell_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare
 
 
 # Chart titles and subtitles, shared with the page generator.
+QUIET_T = ('Unusually high fees: 2.32 times as common on quiet days', 'Share of transactions with a fee far above the typical rate')
 RATIO_T = ('Unusual fees: more on quiet days and older types', 'How many times as common a far-above-typical fee is, comparing two groups')
 COST_T = ('Paid above the typical rate on quiet days', 'Dollars above the day\'s typical fee rate, far-above-typical fees only')
 PATTERN_T = ('A third looks like a fixed setting', 'Where the quiet-day money paid above the typical rate went')
 ADDR_T = ('Older address types: more unusual fees every year', 'Older vs newer address type, quiet days, one-coin sends')
 CONS_T = ('The gap appears in most transaction shapes', 'Share with a far-above-typical fee, by first-input address type')
+
+
+def quiet_rows(path=MONTHS):
+    """The two shares whose ratio is the first test (H1): transactions meeting the spread-scaled rule, as a percent of
+    all transactions, on quiet (calm) days and on fee-spike days, summed over the 60 months of the month table."""
+    J = json.load(open(path, encoding='utf-8')); c = {}
+    for m in J['months']['primary'].values():
+        for k in ('calm_d2', 'calm_n', 'spike_d2', 'spike_n'):
+            c[k] = c.get(k, 0) + m.get(k, 0)   # a month with no fee-spike day has no spike counters
+    return [('Quiet days', 100 * c['calm_d2'] / c['calm_n']), ('Fee-spike days', 100 * c['spike_d2'] / c['spike_n'])]
 
 
 def ratio_rows(r):
@@ -224,6 +253,10 @@ def main(out):
         a, b = s[f'{c}|pk|ofa'] / s[f'{c}|pk|n'], s[f'{c}|wpk|ofa'] / s[f'{c}|wpk|n']
         t.writerow([c, lab, s[f'{c}|pk|n'], s[f'{c}|pk|ofa'], f'{100 * a:.3f}', s[f'{c}|wpk|n'], s[f'{c}|wpk|ofa'], f'{100 * b:.3f}', f'{a / b:.3f}'])
     del t
+    qr = quiet_rows()
+    assert abs((qr[0][1] / qr[1][1]) - r['estimates']['primary']['point']['H1']) < 1e-9   # the bars are the first test's two shares
+    open(os.path.join(out, 'quiet-days.svg'), 'w', encoding='utf-8').write(bars_svg(*QUIET_T, qr,
+        desc='; '.join(f'{lab}: {v:.2f}% of transactions' for lab, v in qr) + '.'))
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(whisker_svg(*RATIO_T, rr,
         desc='; '.join(f'{lab}: {p:.2f} times (95% interval {lo:.2f} to {hi:.2f})' for lab, p, lo, hi, _ in rr) + '.'))
