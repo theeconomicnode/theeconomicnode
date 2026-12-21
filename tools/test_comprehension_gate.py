@@ -88,10 +88,10 @@ class Tabulate(unittest.TestCase):
         r, _ = self.run_batch(5); self.assertTrue(next(iter(r.values()))['passed'])
         r, _ = self.run_batch(4); self.assertFalse(next(iter(r.values()))['passed'])
 
-    def test_a_stop_phrase_takes_a_reader_out(self):
+    def test_a_stop_phrase_is_a_flag_not_a_fail(self):
         r, _ = self.run_batch(6, stop='hour-old coins'); v = next(iter(r.values()))
-        self.assertEqual((v['readers_ok'], v['n'], v['passed'], v['stop_phrases']), (5, 6, True, ['hour-old coins']))
-        r, _ = self.run_batch(5, stop='hour-old coins'); self.assertFalse(next(iter(r.values()))['passed'])
+        self.assertEqual((v['readers_ok'], v['n'], v['passed'], v['stop_phrases']), (6, 6, True, ['hour-old coins']))
+        r, _ = self.run_batch(4, stop='hour-old coins'); self.assertFalse(next(iter(r.values()))['passed'])
 
     def test_grader_brief_holds_meaning_and_say_backs(self):
         t = tempfile.mkdtemp(); self.run_batch(6)

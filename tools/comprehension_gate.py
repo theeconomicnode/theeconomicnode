@@ -5,7 +5,7 @@ Word and rule checks pass titles a newcomer cannot read. This gate asks for evid
 text of a study (chart titles, subtitles, captions, alt texts, search titles; the study's title, finding, short answer,
 reader question, search title and "In 30 seconds" bullets) and, for the whole site, page ledes and glossary first lines,
 content/comprehension.json must hold a PASSING record for the text's CURRENT sha256 (six simulated newcomers, at least 5
-of 6 said it back correctly and named no phrase they could not picture; tools/reader_sim/short_tabulate.py writes it).
+of 6 said it back correctly and none misread it (a phrase they could not picture is a fix-it flag); tools/reader_sim/short_tabulate.py writes it).
 Changing a word changes the hash, so the record stops applying and the text is read again.
 
     python3 tools/comprehension_gate.py studies/<slug> [...]     one or more studies

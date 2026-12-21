@@ -7,7 +7,7 @@
 <folder> holds what short_items.py briefs wrote (batch_NNN.txt, batch_NNN_items.json) and, from the readers, out_batch_NNN.json.
 Code never judges a say-back. `grader` writes grade_batch_NNN.txt, a brief for a second fresh AI session that grades each
 say-back correct, partly or wrong against the item's intended meaning and writes grade_out_batch_NNN.json. `tabulate` then
-computes per item: a reader is OK when they named no stop_phrase and their say-back was graded "correct"; the item PASSES
+computes per item: a reader is OK when their say-back was graded "correct" (a named stop_phrase is a flag for the writer, not a fail); the item PASSES
 when at least 5 of 6 readers are OK (and at least 6 read it). It merges the result into content/comprehension.json, keyed by
 the sha256 of the item's exact text: {sha256: {id, passed, readers_ok, n, date, stop_phrases}}. A later edit of the text
 changes the hash, so the record no longer applies and tools/comprehension_gate.py asks for a new reading.
@@ -69,12 +69,12 @@ def tabulate(folder, date=None):
                 stop = not is_empty(r.get('stop_phrase'))
                 if stop: stops.append(str(r['stop_phrase']).strip())
                 mis += bool(r.get('would_misread'))
-                ok += (not stop) and grades[it['q']].get(rid) == 'correct'
+                ok += grades[it['q']].get(rid) == 'correct'   # founder Dec 21 17:43Z: say-back correct and no misread; a stop phrase is a flag, not a fail
             n = len(rs)
             if n == 0: problems.append(f'{it["id"]}: no reader output for {it["q"]}; not recorded'); continue
             ungraded = [rid for rid in rs if rid not in grades[it['q']]]
             if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
-            rec[it['sha256']] = {'id': it['id'], 'passed': bool(n >= N_MIN and ok >= PASS_MIN and not ungraded), 'readers_ok': ok, 'n': n,
+            rec[it['sha256']] = {'id': it['id'], 'passed': bool(n >= N_MIN and ok >= PASS_MIN and not mis and not ungraded), 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
     return rec, problems
 
