@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
-   "tr": "Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez"
+   "en": "Where does our data come from, and what can&#x27;t it show?",
+   "tr": "Verilerimiz nereden geliyor ve neyi gösteremez?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "What Bitcoin's own records can and can't tell us",
-   "tr": "Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez"
+   "en": "Where does our data come from, and what can't it show?",
+   "tr": "Verilerimiz nereden geliyor ve neyi gösteremez?"
   },
   {
    "kind": "text",
-   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
-   "tr": "Her çalışmamız, kendi Bitcoin tam düğümümüzden okunan verilerle başlar: blokzincirin, Bitcoin'in kurallarına göre denetlenmiş eksiksiz bir kopyası. Bu, bir ekonomiye ilişkin alışılmadık ölçüde eksiksiz bir kayıt sağlar. Aynı zamanda alışılmadık ölçüde dar bir kayıttır. Bu not, düğümün neyi tam olarak kaydettiğini, nelerin ancak düğüm verilerinden çıkarım yoluyla anlaşılabileceğini ve neyi hiçbir zaman göremeyeceğini ortaya koyar."
+   "en": "All our studies start from one source: Bitcoin's public record of every confirmed transaction, read from our own complete copy of it. That record shows exactly how much bitcoin moved and what fee was paid, and roughly when. It does not show who moved it or why. So our studies describe coins and transactions, never people.",
+   "tr": "Tüm çalışmalarımız tek bir kaynaktan başlar: Bitcoin'in onaylanmış her işleme ait herkese açık kaydı; bu kaydı kendi eksiksiz kopyamızdan okuruz. Kayıt, ne kadar bitcoin'in hareket ettiğini ve ne kadar ücret ödendiğini tam olarak, ne zaman olduğunu ise yaklaşık olarak gösterir. Bitcoin'i kimin hareket ettirdiğini ya da nedenini göstermez. Bu yüzden çalışmalarımız coin'leri (bitcoin'in ayrı birer parçalarını) ve işlemleri anlatır, hiçbir zaman kişileri."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.",
+   "tr": "<b>Örneğin:</b> kayıt, belirli bir günde bir miktar bitcoin'in hareket ettiğini ve bunun için ne kadar ücret ödendiğini gösterir. Bunun bir satın alma mı, bir hediye mi, yoksa birinin kendi bitcoin'ini bir cüzdandan diğerine aktarması mı olduğunu göstermez."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Yöntem notu: yöntemsel bir açıklama, ampirik bir bulgu değil.</b> Nasıl çalıştığımızı açıklar. Hiçbir sonuç bildirmez, sonuç türü taşımaz ve çalışma olarak sayılmaz."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Bu sayfa hakkında:</b> çalışma biçimimizi açıklar. Çalışmalarımızdan biri değildir ve yeni bir bulgu bildirmez."
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "Her çalışmamız, kendi Bitcoin tam düğümümüzden okunan verilerle başlar: blokzincirin, Bitcoin'in kurallarına göre denetlenmiş eksiksiz bir kopyası. Bu, bir ekonomiye ilişkin alışılmadık ölçüde eksiksiz bir kayıt sağlar. Aynı zamanda alışılmadık ölçüde dar bir kayıttır. Bu not, düğümün neyi tam olarak kaydettiğini, nelerin ancak düğüm verilerinden çıkarım yoluyla anlaşılabileceğini ve neyi hiçbir zaman göremeyeceğini ortaya koyar."
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>Elde tutma.</b> Bir coin harcandığında yaşı tam olarak bellidir. Birinin bitcoin'i ne kadar süre elinde tuttuğu ise aynı şey değildir: bir coin, kişinin kendi cüzdanları arasında taşınarak yaşı sıfırlanabilir ve kimse satış yapmamış olur."
+   "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>Elde tutma.</b> Bir coin'in harcandığı andaki yaşı, blok cinsinden tam olarak bilinir. Birinin bitcoin'i ne kadar süre elinde tuttuğu ise aynı şey değildir: bir coin, kimse satış yapmadan, kişinin kendi cüzdanları arasında taşınabilir ve bu, yaşını sıfırlar."
   },
   {
    "kind": "text",
@@ -124,8 +134,8 @@
   },
   {
    "kind": "text",
-   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını öğrenmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmamız, her çıktıyı dışarıdan bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat bir <b>harici veri seti</b>dir ve çalışma bunu, getirdiği sınırlarla birlikte belirtir: günlük kapanış, fiyatın çok oynadığı günlerde dolar cinsinden yuvarlak bazı tutarları kaçırır."
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını bilmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] çalışmamız her çıktıyı, dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat bir <b>harici veri seti</b> niteliğindedir ve çalışma bunu, getirdiği sınırlarla birlikte belirtir: günlük kapanış, fiyatın çok oynadığı günlerde dolar cinsinden yuvarlak bazı tutarları gözden kaçırır."
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Veri yayımlarımız yalnızca toplulaştırılmış verilerdir: günlere, boyut sınıflarına ya da işlem biçimlerine göre sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmasının günlük tablosunda UTC günü, işlem biçimi ve dolar cinsinden tutar sınıfının her birleşimi için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümüne sahip herkes aynı bloklardan aynı toplulaştırmaları yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veriyoruz."
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Veri yayınlarımız yalnızca toplulaştırılmış verilerdir: gün, büyüklük sınıfı ya da işlem yapısı başına sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutarlar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] çalışmasının günlük tablosunda her UTC günü, işlem yapısı ve dolar büyüklük sınıfı için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümü olan herkes aynı bloklardan aynı toplulaştırılmış verileri yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veririz."
   },
   {
    "kind": "text",
@@ -176,6 +186,11 @@
    "kind": "text",
    "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
    "tr": "Bir tam düğümün sağladığı kanıt türlerini anlatır. Veri çıkarma işlemimizin ayrıntılı işleyişini anlatmaz ve üzerinde çalıştığı makineyi hiçbir zaman anlatmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.",
+   "tr": "<b>Sırada bunu okuyun:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de büyük coinler daha hızlı hareket eder, ama aradaki fark daraldı] Bu çalışma, harcanmamış her bitcoin tutarını bu kayıttan yeniden kurmuştur ve kaydın ona neyi söyleyemediğini belirtir."
   },
   {
    "kind": "text",
@@ -201,6 +216,16 @@
    "kind": "text",
    "en": "December 14, 2026",
    "tr": "14 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Güncellendi"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 Aralık 2026"
   },
   {
    "kind": "text",
@@ -239,8 +264,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Bitcoin'in kendi kayıtları neyi söyleyebilir, neyi söyleyemez]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "en": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). Verilerimiz nereden geliyor ve neyi gösteremez?. Yöntem notu. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }
