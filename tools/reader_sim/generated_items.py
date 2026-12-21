@@ -30,7 +30,7 @@ def posts(root, add):
     for post in q.load_all()[0]:
         for platform in post.platforms:
             for i, part in enumerate(post.parts(platform), 1):
-                _add(items, add, f'post:{post.id}:{platform}:{i}', 'post', re.sub(r'https?://\S+', '', part.get('text') or ''))
+                _add(items, add, f'post:{post.id}:{platform}:{i}', 'post', __import__('short_items').post_text(part.get('text')))
     for p in sorted(glob.glob(os.path.join(root, 'distribution', 'bank', '*.toml'))):
         slug = os.path.basename(p)[:-5]
         for b in _toml(p).get('post') or []:

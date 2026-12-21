@@ -392,7 +392,7 @@ def _unread(post):
     if os.path.isfile(vj):
         d = json.load(open(vj, encoding='utf-8')); texts += [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]
     for t in texts:
-        c = si.clean(re.sub(r'https?://\S+', '', t or ''))
+        c = si.post_text(t)
         if len(c) < 3 or si.sha(c) in seen: continue
         seen.add(si.sha(c))
         if not (recs.get(si.sha(c)) or {}).get('passed'): out.append(c[:70])
