@@ -226,6 +226,16 @@ def main(argv):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
         targets = post.platforms + q.mirror_platforms(post)
+        if post.data.get('pin') and not dry:
+            for p in post.platforms:       # a pin that failed or was added later is retried until it holds
+                rec = state.get(post.id, p) or {}
+                if p in P.PINNERS and rec.get('status') == 'posted' and not rec.get('pinned') and rec.get('ids'):
+                    try:
+                        P.PINNERS[p]({'id': rec['ids'][0]})
+                        state.put(post.id, p, {**rec, 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
         pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
@@ -279,6 +289,13 @@ def main(argv):
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
+                if post.data.get('pin') and p in P.PINNERS:
+                    try:
+                        P.PINNERS[p](sent[0])
+                        state.put(post.id, p, {**state.get(post.id, p), 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:      # the post stands; a pin that failed is retried by hand
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,
