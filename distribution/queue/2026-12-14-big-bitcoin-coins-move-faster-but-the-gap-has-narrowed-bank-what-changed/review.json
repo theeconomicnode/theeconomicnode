@@ -1,67 +1,32 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
- "post_sha256": "d131f4f4902a41f5a044b962d149315250c1eea3490fa32720fc031822b79f83",
+ "post_sha256": "a54d8548154cec7b7d80e79d02aa4060791df3b1a4ad5c19cadf9381ba63d12f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5acd2ac049cecc94a87e6b7f114f47340dbb62fec0a29b66981ddfc81e1d9822",
+ "source_sha256": "345223f1e19e00b1fc5fdfbb14aa62d7c6ee7840e3f20fbe3fbdb5782a6f65e7",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0257,
+ "cost_usd": 0.0405,
  "usage": {
-  "prompt_tokens": 30112,
-  "completion_tokens": 4243,
-  "total_tokens": 34355,
+  "prompt_tokens": 33485,
+  "completion_tokens": 1397,
+  "total_tokens": 34882,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8301,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3585,
+   "reasoning_tokens": 1290,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revision recommended. The rate and image description need clarification; the X version is also listed with an image despite the text-only rule.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin spent in a year, as a multiple of what they held” does not say that the denominator is the amount held by the entire size group on an average day. It could also leave readers thinking the figures count repeated moves by individual coins.",
-   "fix": "Use: “We added up the bitcoin spent from coins of that size in a year. We divided it by the bitcoin held in coins of that size on an average day.” Add: “These are rates for each size as a whole, not counts of how often any one coin moved.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt",
-   "problem": "“Slope chart of turnover by coin size across three eras” does not name Bitcoin, the first two periods, the smallest coin size or the yearly rate. “The fitted top-to-bottom gap” also does not explain that the figures use all eight sizes rather than just the two endpoints.",
-   "fix": "Name Bitcoin and the periods 2014–19, 2020–22 and 2023–25; identify the smallest coins as 1,000–10,000 sats and the rates as times a year. Explain that the gap is measured using all eight sizes together."
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post moves from the figures straight to “Own-wallet moves count too” without explaining why the finding matters.",
-   "fix": "Add: “Big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image alt",
-   "problem": "An image and alt text are listed for X, but the house rule makes X posts text only.",
-   "fix": "Remove the image and its alt text from the X version."
-  }
- ],
- "could_not_verify": [
-  "The chart image itself was not supplied, so its source line, axis labels, units, date range and caption cannot be checked."
- ],
+ "verdict": "The post’s comparison and qualification are supported by the study. No changes are required.",
+ "findings": [],
+ "could_not_verify": [],
  "responses": {}
 }
