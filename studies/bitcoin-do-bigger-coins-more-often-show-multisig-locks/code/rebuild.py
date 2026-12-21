@@ -44,7 +44,7 @@ GAP_FILL = {'file': {'grey': ('#9aa3ad', 1), 'e2': ('#c2571a', 1)},
             'page': {'grey': ('currentColor', 0.38), 'e2': ('var(--c0, #c2571a)', 1)}}
 GAP_T = ('Mid-sized coins showed several-key locks over 4 times as often as tiny coins',
          'Percent of tiny and mid-sized coins needing several keys to spend, three periods, 2017 to 2025')
-GAP_CAP = 'Tiny coins rarely needed several keys to spend; mid-sized coins often did, over four times as often from 2017 to 2025. A newer format may hide some.'
+GAP_CAP = 'Bitcoin coins that needed several keys to spend, as a share of coins spent on their own: tiny coins against mid-sized coins in three periods from 2017 to 2025. A newer format may hide some.'
 GAP_N = ('2023–25 ends December 17, 2025; a newer format may hide some locks then. This counts coins, not people or wealth. '
          + SRC)
 GAP_FLAG = 'locks may be hidden'
