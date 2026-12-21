@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-the-money",
+ "post_sha256": "f40f3dd8c7556130911aadf129b6c9749f910a65e7fc5a1b4b768ab5aeee91f3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "70446aff4e240f39d2cba163e040ff7cbbdf816114b9718c0aa558ff9efbf378",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0069,
+ "usage": {
+  "prompt_tokens": 32868,
+  "completion_tokens": 7300,
+  "total_tokens": 40168,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5463,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The amount is supported, but the comparison and its limit need plainer wording.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The day's typical rate” assumes familiarity with Bitcoin fee rates.",
+   "fix": "Use “the day's typical fee for a transaction of the same size.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“On quiet days” does not explain that days were classified against recent fees.",
+   "fix": "Use “on days when fees were near or below their recent level.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A benchmark, not a saving” does not tell a newcomer what the comparison cannot establish.",
+   "fix": "Replace with “The record cannot show that paying the typical fee would have been as fast.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart image was not supplied, so its visible source, labels and caption cannot be checked against the alt text."
+ ],
+ "responses": {}
+}
