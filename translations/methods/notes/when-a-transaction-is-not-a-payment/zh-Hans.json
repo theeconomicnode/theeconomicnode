@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "When a transaction is not a payment",
-   "tr": "当一笔交易不是一次支付"
+   "en": "Why isn&#x27;t every Bitcoin transaction a payment?",
+   "tr": "为什么并非每笔比特币交易都是支付？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "When a transaction is not a payment",
-   "tr": "当一笔交易不是一次支付"
+   "en": "Why isn't every Bitcoin transaction a payment?",
+   "tr": "为什么并非每笔比特币交易都是支付？"
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "比特币链记录的是交易和输出，而不是支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于链上数据构建的指标都继承了这一差距，因此在别人可能说\"支付\"或\"人\"的地方，我们的研究说\"输出\"和\"交易\"。本说明借助我们的研究<a href=\"/research/does-anyone-price-in-bitcoin/\">有人用比特币定价吗？</a>公布的数据解释其原因。"
+   "en": "Bitcoin's public record shows bitcoin moving, but not why. Paying someone often leaves two amounts on the record: the payment and the change coming back, like change from a banknote. One transaction can pay a hundred people at once, and moving bitcoin between your own wallets pays nobody. So counting transactions is not counting payments, and our studies never treat it that way.",
+   "tr": "比特币的公开记录显示比特币在移动，但不显示原因。向某人付款，记录上往往会留下两笔金额：付出的那笔款项，和找回的零钱，就像用一张大面额钞票付款后找回的零钱。一笔交易可以同时付款给一百个人，而在你自己的钱包之间转移比特币，则不是向任何人付款。所以，数交易不等于数支付，我们的研究从不这样看待。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> you hold bitcoin worth $100 in one piece and pay a shop $30. The record shows two new amounts: $30 to the shop and about $70 back to you. Nothing on the record says which of the two was the payment.",
+   "tr": "<b>例如：</b>你持有价值 100 美元、未经拆分的一份比特币，向一家商店支付 30 美元。记录上会出现两笔新的金额：付给商店的 30 美元，和回到你手中的约 70 美元。记录上没有任何内容说明这两笔中哪一笔是付款。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它解释我们的工作方式。它不报告任何结果，不带结果类型，也不计为一项研究。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明我们如何工作。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "比特币链记录的是交易和输出，而不是支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于链上数据构建的指标都继承了这一差距，因此在别人可能说“支付”或“人”的地方，我们的研究说“输出”和“交易”。本说明借助我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]公布的数据解释其原因。"
   },
   {
    "kind": "text",
@@ -75,7 +85,7 @@
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "还有一些支付根本不在链上：通过 Lightning 或在托管账户内部完成的支付，只能通过为其注资或结算的交易看到。"
+   "tr": "还有一些支付根本不在链上：通过闪电网络（Lightning）或在托管账户内部完成的支付，只能通过为其注资或结算的交易看到。"
   },
   {
    "kind": "text",
@@ -84,8 +94,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "这些模式的组合并不是恒定的。该研究的每日表格按交易形态对每个合格输出（1,000 sats或以上，不是数据承载输出，也不在 coinbase 交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
+   "en": "The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "这些模式的组合并不是恒定的。整额研究的每日表格按交易形态对每个合格输出（1,000 sats 或以上，不是数据承载输出，也不在创币（coinbase）交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
   },
   {
    "kind": "text",
@@ -204,6 +214,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]本页表格所用的数字就来自这项研究，它统计的是金额，而不是支付。"
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "关于本说明"
   },
@@ -226,6 +241,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -264,8 +289,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
-   "tr": "The Economic Node (2026). When a transaction is not a payment [当一笔交易不是一次支付]. 方法说明. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+   "en": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment?. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). 为什么并非每笔比特币交易都是支付？. 方法说明. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ]
 }
