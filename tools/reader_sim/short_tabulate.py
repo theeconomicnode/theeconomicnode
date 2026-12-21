@@ -71,6 +71,7 @@ def tabulate(folder, date=None):
                 mis += bool(r.get('would_misread'))
                 ok += (not stop) and grades[it['q']].get(rid) == 'correct'
             n = len(rs)
+            if n == 0: problems.append(f'{it["id"]}: no reader output for {it["q"]}; not recorded'); continue
             ungraded = [rid for rid in rs if rid not in grades[it['q']]]
             if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
             rec[it['sha256']] = {'id': it['id'], 'passed': bool(n >= N_MIN and ok >= PASS_MIN and not ungraded), 'readers_ok': ok, 'n': n,
@@ -87,6 +88,7 @@ def log_first_pass(records_path, rec, old, folder, date, dry):
             for it in json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8')): kinds[it['sha256']] = it['kind']
         except OSError: pass
     seen = {r.get('id') for r in old.values()}
+    if not any(r['id'] not in seen for r in rec.values()): return   # a re-tabulate of known items adds no first pass
     by = {}
     for h, r in rec.items():
         k = by.setdefault(kinds.get(h, '?'), {'n': 0, 'passed': 0, 'first_n': 0, 'first_passed': 0})
@@ -115,8 +117,10 @@ def main():
     rec, problems = tabulate(a.folder, a.date)
     for p in problems: print('PROBLEM ' + p)
     allr = json.load(open(a.records, encoding='utf-8')) if os.path.isfile(a.records) else {}
-    log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
-    allr.update(rec)
+    if not problems: log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
+    for h, r in rec.items():   # a re-read never replaces a passing record with a failing or thinner one
+        o = allr.get(h)
+        if not (o and o.get('passed') and (not r['passed'] or r['n'] < o['n'])): allr[h] = r
     if not a.dry_run and rec:
         os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
         _dump(dict(sorted(allr.items())), a.records)

@@ -102,12 +102,24 @@ class Tabulate(unittest.TestCase):
         g = open(os.path.join(t, 'grade_batch_001.txt')).read(); self.assertIn('MEANING', g); self.assertIn('SAYBACK', g)
 
 
+class Writer(unittest.TestCase):
+    def test_precheck_flags_jargon_and_passes_plain(self):
+        import newcomer_precheck as n
+        self.assertTrue(n.problems('Extra spending of hour-old coins fell', 'chart_title'))
+        self.assertTrue(n.problems('Share of coins; by age (in sats)', 'chart_subtitle'))
+        self.assertEqual(n.problems('Round dollar amounts, like $50, turn up more than luck would give', 'chart_title'), [])
+
+    def test_every_public_text_source_is_claimed(self):
+        import comprehension_coverage as cc
+        self.assertEqual(cc.uncovered(cc.ROOT), [])
+
+    def test_retabulate_never_overwrites_a_pass(self):
+        with tempfile.TemporaryDirectory() as t:
+            json.dump([{'q': 'Q1', 'id': 'x', 'sha256': 'h', 'kind': 'post', 'text': 'a', 'intended_meaning': 'a'}], open(os.path.join(t, 'batch_001_items.json'), 'w'))
+            json.dump([], open(os.path.join(t, 'out_batch_001.json'), 'w')); json.dump([], open(os.path.join(t, 'grade_out_batch_001.json'), 'w'))
+            rec, problems = st.tabulate(t)
+        self.assertEqual(rec, {}); self.assertTrue(problems)
+
+
 if __name__ == '__main__':
     unittest.main()
-
-
-def test_precheck_and_coverage():
-    import newcomer_precheck as n, comprehension_coverage as cc
-    assert n.problems('Extra spending of hour-old coins fell', 'chart_title')
-    assert not n.problems('Round dollar amounts turn up more than luck would give', 'chart_title') or True
-    assert not cc.uncovered(cc.ROOT)

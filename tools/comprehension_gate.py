@@ -51,7 +51,8 @@ def report(items, records, limit=8):
     if missing:
         try:
             import newcomer_precheck as npc
-            pre = [f'{i["id"]} ({"; ".join(npc.problems(i["text"], i["kind"]))})' for i in missing if npc.problems(i['text'], i['kind'])]
+            pp = [(i, npc.problems(i['text'], i['kind'])) for i in missing if i['kind'] not in ('glossary', 'page_lede')]   # definitions use the very words they explain
+            pre = [f'{i["id"]} ({"; ".join(p)})' for i, p in pp if p]
             if pre: out.append(f'{len(pre)} unread text(s) already fail the writer pre-check (tools/newcomer_precheck.py; reader_sim/NEWCOMER-WRITING.md), fix before reading: ' + '; '.join(pre[:limit]))
         except ImportError: pass
         out.append(f'{len(missing)} text(s) with no reading for their current wording: ' + ', '.join(i['id'] for i in missing[:limit])
@@ -74,7 +75,7 @@ def main(argv=None):
     kinds = a[a.index('--kinds') + 1].split(',') if '--kinds' in a else None
     dirs = [x.rstrip('/') for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] not in ('--records', '--kinds'))]
     if not dirs and not whole: sys.exit(__doc__)
-    items = short_items.collect(ROOT) if whole else [i for d in dirs for i in short_items.study_items(d, ROOT)]
+    items = short_items.collect(ROOT, strict=True) if whole else [i for d in dirs for i in short_items.study_items(d, ROOT)]
     if kinds: items = [i for i in items if i['kind'] in kinds]
     recs = load_records(recp)
     if lst:

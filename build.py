@@ -4372,11 +4372,16 @@ def check():
             if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
             else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
     # Newcomer-comprehension records (founder, Dec 21, 2026): WARN only until every live text has been read (tools/comprehension_gate.py).
-    import comprehension_gate
-    cg_items = short_items.collect(ROOT, DIST)
-    cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
-    for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
-    print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
+    import comprehension_gate, comprehension_coverage
+    try:
+        cg_items = short_items.collect(ROOT, DIST)
+        cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
+        for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
+        print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
+    except Exception as e:   # noqa: BLE001 a collection fault must not stop unrelated commits; the gate itself (--all) is strict
+        print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
+    for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread
+        bad.append(f'{pth}: public text source not covered by the newcomer-comprehension gate (tools/comprehension_coverage.py)')
     for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))

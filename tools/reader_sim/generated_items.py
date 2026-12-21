@@ -25,12 +25,12 @@ def _add(items, add, id_, kind, text, meaning=None):
 
 def posts(root, add):
     items = []
-    for p in sorted(glob.glob(os.path.join(root, 'distribution', 'queue', '*', 'post.toml'))):
-        d, pid = _toml(p), os.path.basename(os.path.dirname(p))
-        for part, t in enumerate(d.get('parts') or [], 1):
-            _add(items, add, f'post:{pid}:part{part}', 'post', t.get('text') if isinstance(t, dict) else t)
-        for f in ('text', 'x_text'):
-            _add(items, add, f'post:{pid}:{f}', 'post', d.get(f))
+    sys.path.insert(0, os.path.join(root, 'tools', 'distribute'))
+    import postqueue as q   # the parsed queue, so the texts are exactly what each platform would send
+    for post in q.load_all()[0]:
+        for platform in post.platforms:
+            for i, part in enumerate(post.parts(platform), 1):
+                _add(items, add, f'post:{post.id}:{platform}:{i}', 'post', re.sub(r'https?://\S+', '', part.get('text') or ''))
     for p in sorted(glob.glob(os.path.join(root, 'distribution', 'bank', '*.toml'))):
         slug = os.path.basename(p)[:-5]
         for b in _toml(p).get('post') or []:
@@ -61,8 +61,9 @@ def media(root, add):
 def bios(root, add):
     items = []
     for sect, d in _toml(os.path.join(root, 'distribution', 'profile.toml')).items():
+        if not isinstance(d, dict): continue
         for k in ('text', 'description', 'about'):
-            _add(items, add, f'bio:{sect}:{k}', 'bio', (d or {}).get(k))
+            _add(items, add, f'bio:{sect}:{k}', 'bio', d.get(k))
     return items
 
 
@@ -116,9 +117,14 @@ COLLECTORS = {   # source id -> (collector, files it claims: globs from the repo
 }
 
 
-def collect(root, add):
+def collect(root, add, strict=False):
+    """strict (the gate's --all, release checks): a collector that raises, or returns nothing, is an error, never fewer texts."""
     out = []
     for name, (fn, _) in COLLECTORS.items():
-        try: out += fn(root, add)
-        except Exception as e: print(f'  note: {name} not collected ({type(e).__name__}: {e})', file=sys.stderr)
+        try: got = fn(root, add)
+        except Exception as e:
+            if strict: raise RuntimeError(f'comprehension collector "{name}" failed: {type(e).__name__}: {e}') from e
+            print(f'  note: {name} not collected ({type(e).__name__}: {e})', file=sys.stderr); continue
+        if strict and not got: raise RuntimeError(f'comprehension collector "{name}" found no texts (is dist/ built?)')
+        out += got
     return out

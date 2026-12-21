@@ -167,22 +167,22 @@ def page_items(root=ROOT, dist=None):
     return items
 
 
-def glossary_items(root=ROOT):
+def glossary_items(root=ROOT):   # entries without an id are keyed by their term
     items = []
     for e in (_json(os.path.join(root, 'glossary.json'), {}) or {}).get('entries', []):
         if e.get('term') and e.get('plain'):
-            _item(items, 'glossary:' + e['id'], 'glossary', f"{e['term']}: {e['plain']}",
+            _item(items, 'glossary:' + (e.get('id') or re.sub(r'\W+', '-', e['term'].lower())), 'glossary', f"{e['term']}: {e['plain']}",
                   f"The meaning of \u201c{e['term']}\u201d as our studies use it: {e.get('how') or e['plain']}")
     return items
 
 
-def collect(root=ROOT, dist=None, study=None):
+def collect(root=ROOT, dist=None, study=None, strict=False):
     """One study (a folder) or the whole site."""
     if study: return study_items(study, root)
     items = []
     for sj in sorted(glob.glob(os.path.join(root, 'studies', '*', 'study.json'))): items += study_items(os.path.dirname(sj), root)
     import generated_items
-    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item))
+    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item, strict))
 
 
 def packed(items, size=20, kinds=None):
