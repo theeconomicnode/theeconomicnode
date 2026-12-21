@@ -167,7 +167,7 @@ def spec_svg(d, r, th, W=600, bare=False, desc=''):
         s.append(f'<line x1="{x(min(vals)):.1f}" y1="{yy}" x2="{x(max(vals)):.1f}" y2="{yy}" stroke="{col}" stroke-width="3"/>')
         for v in vals: s.append(f'<circle cx="{x(v):.1f}" cy="{yy}" r="5" fill="{col}"/>')
         s.append(f'<text x="{x(max(vals)) + 10:.1f}" y="{yy + 5}" {F} font-size="13" fill="{th["ink"]}">{min(vals) * 100:.0f}–{max(vals) * 100:.0f}%</text>')
-    s.append(f'<text x="16" y="{y0 + 3 * 62 + 26}" {F} font-size="13" fill="{th["muted"]}">Dots: three starting periods. Shaded: 95% range, main grouping.</text>')
+    s.append(f'<text x="16" y="{y0 + 3 * 62 + 26}" {F} font-size="13" fill="{th["muted"]}">Dots: three starting periods. Shaded: 95% interval, main grouping.</text>')
     return close(s, W, H, th, bare, desc)
 
 
