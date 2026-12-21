@@ -1,4 +1,4 @@
-# Data for "Dollars, euros or yen: which shows up most in Bitcoin?"
+# Data for "Do Bitcoin amounts match round dollar figures, like $50?"
 
 Aggregates only: counts per UTC day, currency (or placebo) and size bin. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 
