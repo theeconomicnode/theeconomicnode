@@ -10,11 +10,12 @@
    count turnover, pooled exactly like value turnover), yearly.csv (per year and band: the frozen value turnover and age, plus count turnover) and
    unspent.csv (per band: coins created to the end of the scan, coins never spent, stock in BTC). Count turnover and
    unspent shares are exploratory checks added after the run and are labelled as such on the page.
-3. Draws the five v1 charts with code/v1charts.py from data/p009c_results.json (frozen P009c, run once Dec 12, 2026)
-   and tests.json: eras.svg, heatmap.svg, slope.svg, largest.svg, heldout.svg, plus eras.csv. The P009b result
+3. Draws the six charts with code/v1charts.py from data/p009c_results.json (frozen P009c, run once Dec 12, 2026)
+   and tests.json: gap.svg, eras.svg, heatmap.svg, slope.svg, largest.svg, heldout.svg, plus eras.csv. The P009b result
    (data/p009b_results.json, code/study009b.py) is reported as a table on the page.
 
-Standard library only; output is byte-for-byte reproducible.
+Standard library only (Python 3.12 or later); output is byte-for-byte reproducible. This redraws charts and tables from the frozen
+results; it does not rerun the P009b scan or the P009c protocol.
 """
 import collections, csv, datetime as dt, json, os, random, sys
 
@@ -123,7 +124,7 @@ def narrowing_rows(r):
     return [(LABELS[b], [r['early_2014_2022']['std'][b], r['late_2023_2025']['std'][b]], ['2014–2022', '2023–2025']) for b in BANDS]
 
 
-CONS = ('Construction explains part of the gap, not most', 'Age at spending, 1k–10k sats ÷ 100+ BTC; a gap of 2× was set as meaningful',
+CONS = ('The same mix of transaction kinds shrinks the age gap', 'Age at spending, 1k–10k sats ÷ 100+ BTC; a gap of 2× was set as meaningful',
         lambda v: f'{v:.1f}', '×')
 NARR = ('Since 2023, large coins are spent older', 'Mean age at spending, days, value-weighted, same mix of kinds',
         lambda v: f'{v:.0f}', ' days')
