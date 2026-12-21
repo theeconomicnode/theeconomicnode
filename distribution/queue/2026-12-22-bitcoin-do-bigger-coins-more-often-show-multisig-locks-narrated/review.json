@@ -1,43 +1,51 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
- "post_sha256": "c31293acc7bd4131fbf8bc957545f0ee4aa165c5b3ef9ebb92cf9e5333c98fcb",
+ "post_sha256": "2e5eff592ce9959306ed4687fe5d3cfe419adb8075ba9753760ddba5208157e2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0ab5a103e26188fa2e94e9a63a3d2b3569782f9cea391a0f54150e2a71a9c3c5",
+ "source_sha256": "d95f0fe70267376fd18dce440b6d70494bd98ed1472064583911d7724c2e14b4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0232,
+ "reviewed_with": 2,
+ "cost_usd": 0.0242,
  "usage": {
-  "prompt_tokens": 27807,
-  "completion_tokens": 8358,
-  "total_tokens": 36165,
+  "prompt_tokens": 27419,
+  "completion_tokens": 4210,
+  "total_tokens": 31629,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7401,
+   "reasoning_tokens": 3584,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported. The description needs the house-style opening comparison.",
+ "verdict": "The finding is supported. Revise the title so it gives a standalone question or finding, and add the everyday comparison to the description.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither a finding nor the question being studied.",
+   "fix": "Use: “Do bigger Bitcoin coins show several-key locks more often?”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1",
-   "problem": "“On Bitcoin, mid-sized coins spent alone” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "where": "YouTube, part 1",
+   "problem": "The description opens with the finding rather than an everyday comparison or an expectation and its turn.",
    "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
   }
  ],
  "could_not_verify": [
-  "The narration, subtitles and appearance of the chart in the finished video."
+  "The video was not supplied, so its narration, AI voice, duration, chapters, subtitles and chart presentation cannot be checked."
  ],
  "responses": {}
 }

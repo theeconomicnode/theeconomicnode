@@ -1,0 +1,58 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-convention-not-rule",
+ "post_sha256": "7c00766b1a0043b8334eebe64f3a4400406ca9eb462a31747d8d6111e2693737",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "b2ae9bd63b2df205cc4cef012072c87cc35aec58af2e6f4272d76069fc5c5698",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0262,
+ "usage": {
+  "prompt_tokens": 24696,
+  "completion_tokens": 5552,
+  "total_tokens": 30248,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5121,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The later-period wording could be read as a fall in spending rather than a smaller unusual pattern. The opening and limit also need clearer context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“By 2022–25, far less” can mean that hour-old coins were spent far less often overall. The study found that the unusual extra spending became much smaller.",
+   "fix": "Replace it with “By 2022–25, that pattern was smaller.” Cut “Each service picks its own wait.” to leave room on Bluesky."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Waiting an hour” does not tell a newcomer what the wait is for.",
+   "fix": "Replace the first sentence with “Bitcoin has no rule for when a transaction is final.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins, not people” does not plainly explain the limit: the record cannot show whether anyone waited.",
+   "fix": "Replace it with “The record cannot show anyone waited.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "reused_from": "744cfabeba42"
+}
