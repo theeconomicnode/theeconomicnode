@@ -169,7 +169,7 @@ def _step_html(x, seen=None):
 
 
 def topic_id(short_name):
-    """A topic's address from its short name ("What the chain shows" -> what-the-chain-shows), as build.py topic_id."""
+    """A topic's address from its short name ("Rules and incentives" -> rules-and-incentives), as build.py topic_id."""
     return re.sub(r'[^a-z0-9]+', '-', short_name.lower()).strip('-')
 
 
@@ -194,12 +194,14 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
     out = ['<div class="rp">', '<p class="kicker-top">Start here</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">Bitcoin gets called money, an investment and a payment network. But how does it actually work '
-           'as an economy? Do people spend it or keep it? What does it cost to use? Do miners follow the rules when bending '
-           'them would pay?</p>',
-           '<p class="lede2">We look for answers in Bitcoin\'s public record, which keeps every transaction and every block, '
-           'and we say what that record can\'t tell us. You don\'t need to know Bitcoin to follow along. Pick a question '
-           'below.</p>']
+           # One short line, then the questions (entry-page test, founder approval Dec 20, 2026: with the questions first
+           # and no topic filter, 9 of 12 simulated newcomers tapped a question, against 8 with two paragraphs and a filter
+           # ahead of them).
+           '<p class="lede">You don\'t need to know Bitcoin. Pick the question you would most like answered.</p>']
+    vis = visible(root, reg, booked_list)
+    if vis:
+        out.append('<div class="qs"><ul class="toc" aria-label="All questions">'
+                   + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     out.append(start_card(root, reg))
     if not vis:
         out.append('<p>No reading paths yet.</p></div>')
@@ -213,8 +215,6 @@ def body(S, root, reg, booked_list, explore_card='', signup=''):
                'aria-label="Find a reading path" autocomplete="off"></div>'
                f'<div class="chips" role="group" aria-labelledby="rp-topic"><span class="clab" id="rp-topic">Topic</span><button type="button" aria-pressed="true" data-g="">All <b></b></button>{chips}</div>'
                '<p class="count muted" id="rp-count" aria-live="polite"></p></div>')
-    out.append('<div class="qs"><p class="qhead" id="rp-qs">All questions</p><ul class="toc" aria-labelledby="rp-qs">'
-               + ''.join(f'<li><a href="#{e(p["id"])}">{e(p["question"])}</a></li>' for p, _ in vis) + '</ul></div>')
     out.append('<p class="rp-order muted"><b>How to read a path.</b> The numbers are a suggested reading order, not a '
                'chain of proven steps. Each study stands on its own.</p>')
     seen = {}
@@ -249,7 +249,7 @@ var q=R.querySelector('#rp-q'),F=R.querySelector('.finder'),chips=[].slice.call(
 paths=[].slice.call(R.querySelectorAll('.path')),groups=[].slice.call(R.querySelectorAll('.pgroup')),g='',open={},S=__STEPS__,P=__PATHS__;
 function clr(i){var w=document.createElement('span');w.className='sbox';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='sclear';b.setAttribute('aria-label','Clear search');b.textContent='\u00d7';b.hidden=!i.value;w.appendChild(b);
  i.addEventListener('input',function(){b.hidden=!i.value});b.addEventListener('click',function(){i.value='';b.hidden=true;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()})}
-F.hidden=false;clr(q);if(paths.length>8)R.querySelector('.qs').hidden=true;
+clr(q);if(paths.length>8){F.hidden=false;R.querySelector('.qs').hidden=true}
 paths.forEach(function(p){var li=[].slice.call(p.querySelectorAll('ol.steps2>li'));if(li.length<=S+1)return;
  li.slice(S).forEach(function(x){x.hidden=true});var b=document.createElement('button');b.type='button';b.className='more';
  b.textContent='Show '+(li.length-S)+' more '+(li.length-S==1?'study':'studies');
