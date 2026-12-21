@@ -216,6 +216,11 @@ def main(argv):
         if not any(state.get(post.id, p) for p in post.platforms):
             import check as _check
             trips = _check.voice_trips(post)
+            mm = _check.media_mismatch(post) if post.scheduled >= _check.VOICE_BLOCK_FROM else ''
+            if mm:   # founder, Dec 21, 2026: no video goes public unless it matches the live page
+                log(f'[{post.id}] held: its video no longer matches the live page ({mm[:120]})')
+                overdue_alert(post, now, 'held: video does not match the live page')
+                continue
             if trips:   # founder, Dec 21, 2026: nothing goes out in the old voice, in any format
                 log(f'[{post.id}] held: old voice in its first part ({", ".join(trips)}); rewrite it before release')
                 overdue_alert(post, now, 'held: old voice in its first part')
