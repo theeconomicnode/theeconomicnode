@@ -1,49 +1,51 @@
 {
  "post": "2026-12-22-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
- "post_sha256": "61e85cf48aae5e5e19cc7cb9a3b4ec0af46c48c541b76b97207c35f607bde1ed",
+ "post_sha256": "b69293028664e51aec14d6b733bf1260a984e3f44b546a0d4ea3fe3a2eb7a746",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f2ff84bc8d71ddcae8098dd2a383fa770b5b30689521a344aa922634b5af65f1",
+ "source_sha256": "0f87569d585a66858bace976c05c3586881fdd222166d6f46aa82f867cb0657c",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0074,
+ "reviewed_with": 2,
+ "cost_usd": 0.0154,
  "usage": {
-  "prompt_tokens": 28830,
-  "completion_tokens": 9033,
-  "total_tokens": 37863,
+  "prompt_tokens": 27318,
+  "completion_tokens": 6896,
+  "total_tokens": 34214,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7449,
+   "reasoning_tokens": 6147,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The findings and stated limits are supported. A small wording change would make the cash comparison more precise.",
+ "verdict": "Hold for revision: the first part assigns the pooled figure to a wider period than the study tested.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin transactions hand back change too” could suggest that every transaction returns change; the page says this often happens.",
-   "fix": "Write: “Bitcoin transactions often hand back change too.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“Since 2019” presents the 19-in-20 figure as covering the period since 2019. It pools 2019–20 and 2023–26; 2021 and 2022 were not tested.",
+   "fix": "Use: “Pay with a banknote and you get change. Bitcoin addresses are where bitcoin is received. In 2019–20 and 2023–26, change from old-style addresses went back to the same kind about 19 times in 20. The record shows addresses, not people.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The standalone second part begins with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “Fewer Bitcoin transactions does not mean fewer users.”"
+   "where": "bluesky, nostr and x part 2",
+   "problem": "“Bitcoin transactions from old-style addresses … became eight times rarer” begins a substantive standalone part without an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “A shop may see fewer cash purchases every year.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The images were not supplied, so their visible source lines, units, date ranges and captions cannot be checked."
+ ],
  "responses": {}
 }
