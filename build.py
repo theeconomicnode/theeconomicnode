@@ -2067,14 +2067,14 @@ def register_body():
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
-               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
+               '<li><b>Corrections,</b> dated, on the study and on the corrections page.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     # page_only entries (founder, Dec 20, 2026: the signing-key note) appear on /corrections/ only, not here or in the feed
     listed = [c for c in REG['corrections'] if not c.get('page_only')]
     if listed:
-        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in listed) + '</ul><!--/tr-keep-->'
-                   '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
+        # the dated entries live on /corrections/ only (founder, Dec 21, 2026: this list grew too long for the page)
+        out.append('<p>Every correction and revision, with its reason and date, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
                    'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
