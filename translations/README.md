@@ -81,3 +81,19 @@ A reader should never feel they have left their language. `build.py` (`add_lang_
 - **Counts**: GoatCounter events `lang/<dir>/untranslated/<path>` (and `#machine` when used) show which untranslated
   pages readers in each language reach, as a guide to what to translate next.
 - `build.py --check` (`lang_check`) requires `lang.js`, the visit counter and the right `<html lang>` on every site page.
+
+## Audit rules (founder approved, Dec 20, 2026)
+
+From the ten-language audit (six simulated native readers per language, plus a blind back-translation by a top model; project files `audits/translation-audit-2026-12-20/`). They apply to every page in every language and come before any fix to an existing translation.
+
+1. **Core terms and hedges are in GLOSSARY.md** ("Core terms", "Hedges", "Fixed sentences, names and typography"). Use the row, not a synonym. A page and its methods note use the same word for the same thing.
+2. **Never upgrade, explain or complete.** If the English says coin, write the glossary word for coin, even where "output" would be technically right. Do not add words of purpose, intent or emphasis (bestimmt, exatamente, 도, rất, hanya). If the translation is more than about one and a half times the English length, shorten it.
+3. **Conditional stays conditional.** English would, could and may end in a conditional or possibility form, never in a plain statement or a future. No proof word (kanıt, terbukti, 证明, 立証, 입증, bewiesen) unless the English says prove, confirm or establish.
+4. **Words for coins.** Owner and money verbs never take coins or amounts as the subject (hold, changes hands, expenditure, retail-size, ageing, deposit, save). Titles and headings follow the same rule. `translation.LINT` lists the known offenders per language.
+5. **Translate the title, the headings and the one-sentence finding last**, reusing the exact terms of the body, then read each sentence once without the English and rewrite any that a native editor would not write. Hedges and numbers stay fixed.
+6. **Loanwords are glossed at first use on every page** (sats, coin, coinbase, Lightning, chain), and a title or description that says coin also says bitcoin.
+7. **What the check does.** `translate.py check` now fails a segment that defines a sat as anything but a hundred-millionth, and a Hindi segment with लाख/करोड़/अरब/खरब (number words the digit check cannot see). It prints `LINT` warnings, which never block a page, for the word lists above, proof words, and missing first-use glosses.
+8. **Standing simulation** (`tools/translation_sim/README.md`): run the native-reader test and the blind back-translation when a language's glossary rows change and before a language's first study release. It is an audit, not a gate.
+
+
+`translations/lint-extra.json` (Dec 20, 2026) holds extra per-language lint patterns from the same audit (own-page names, words never used for coins, typography, particles). They are read by `lint_pairs` next to `LINT` in translation.py and only ever warn; an optional `en_trigger` regex on the English limits a rule to segments where it applies.
