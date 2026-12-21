@@ -507,7 +507,7 @@ def data_feed(root, site, reg):
                               'date': c['date'], 'url': url, 'study': url, 'text': c['text']})
     for i, c in enumerate(reg.get('corrections', [])):
         if c.get('date') and c.get('text'):
-            items.append({'id': f'{b}/research/#correction-{i}', 'type': 'correction', 'title': f'Correction: {c["text"][:80]}',
+            items.append({'id': f'{b}/research/#correction-{i}', 'type': 'correction', 'title': 'Correction to a published study',
                           'date': c['date'], 'url': f'{b}/research/', 'study': f'{b}/research/', 'text': c['text']})
     items.sort(key=lambda x: x['date'], reverse=True)
     updated = (items[0]['date'] if items else '2026-12-10') + 'T00:00:00Z'
@@ -562,10 +562,10 @@ def llms_full(site, facts_list, notes):
         if f.get('limitations'):
             L += ['', 'Limitations:'] + [f'- {x}' for x in f['limitations']]
         if f.get('measures'):
-            L += ['', 'Measures (TEN definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
+            L += ['', 'Measures (our definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
         m = f.get('method') or {}
         if m.get('protocol'):
-            L += ['', f'Method: predictions in {m["protocol"]}' + (f', timestamped {m["protocolTimestamped"]}' if m.get('protocolTimestamped') else '')
+            L += ['', f'Method: the test plan, written before the test was run, is at {m["protocol"]}' + (f' (also anchored to Bitcoin\'s chain at {m["protocolTimestamped"]})' if m.get('protocolTimestamped') else '')
                   + (f'; amendment {m["amendment"]}' if m.get('amendment') else '') + '.']
         rel = [r if isinstance(r, str) else f'{r.get("url")} ({r.get("relation")}): {r.get("note") or ""}'.strip() for r in f.get('related') or []]
         if rel: L += ['', 'Related studies:'] + [f'- {r}' for r in rel]

@@ -8,7 +8,7 @@ check.py: checks every post in distribution/queue/ against the playbook's rules 
 Runs on every pull request that touches the queue (.github/workflows/distribution-check.yml). Standard library only.
 Passing this check does not approve a post: the founder's merge does.
 """
-import datetime as dt, os, re, sys
+import datetime as dt, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
@@ -382,6 +382,34 @@ def check_manifests(queue=None):
     return E, N
 
 
+def _unread(post):
+    """Texts of the post (every platform part, and its video captions) with no passing newcomer reading for their current wording."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reader_sim')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import short_items as si, comprehension_gate as cg
+    recs, out, seen = cg.load_records(), [], set()
+    texts = [pt.get('text') for pl in post.platforms for pt in post.parts(pl)]
+    vj = os.path.join(q.QUEUE, post.id, 'video.json')
+    if os.path.isfile(vj):
+        d = json.load(open(vj, encoding='utf-8')); texts += [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]
+    for t in texts:
+        c = si.post_text(t)
+        if len(c) < 3 or si.sha(c) in seen: continue
+        seen.add(si.sha(c))
+        if not cg.record_ok(recs.get(si.sha(c)) or {'passed': False}): out.append(c[:70])
+    return out
+
+
+def comprehension_block(post):
+    """Founder, Dec 21, 2026: a post or video cannot be released for sending until six simulated newcomers have read its words."""
+    u = _unread(post)
+    return [f'released for sending, but {len(u)} text(s) have no passing newcomer reading (tools/comprehension_gate.py; reader_sim/NEWCOMER-WRITING.md): ' + '; '.join(u[:3])] if u else []
+
+
+def comprehension_warn(post):
+    u = _unread(post)
+    return [f'cannot be released: {len(u)} text(s) have no passing newcomer reading yet'] if u else []
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -405,6 +433,9 @@ def main(argv):
         if trips and post.id in released:
             E.append('released for sending, but its first part uses ' + ', '.join(repr(t) for t in trips) + ': rewrite it in '
                      'everyday words (PLAYBOOK 7f rule 2) or take its id out of distribution/voice-released.txt')
+        unsent = isinstance(post.scheduled, dt.datetime) and post.scheduled > dt.datetime.now(dt.timezone.utc)   # a sent post cannot be unsent
+        E += comprehension_block(post) if unsent and post.id in released else []
+        W += comprehension_warn(post) if unsent and post.id not in released else []
         mm = media_mismatch(post) if isinstance(post.scheduled, dt.datetime) and post.scheduled >= VOICE_BLOCK_FROM else ''
         if mm and post.id in released:
             E.append('released for sending, but its video no longer matches the live page: ' + mm)
