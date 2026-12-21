@@ -13,7 +13,8 @@ disagree:
 The standard (also in tools/STUDY-PACKAGE.md):
   creator        always "The Economic Node", never a person
   title          "<title> (v<version>)"; version and publication date from study.json
-  description    question and short answer, then limitations, then the licence split
+  description    older versions: question and short answer, limitations, licence split. From PLAIN_DEPOSIT_FROM (plain_deposit):
+                 the finding sentence, the question, what it does not show, the period, where the full study is, AI-review note
   licence        cc-by-4.0 on the record; the notes give MIT for code and CC0 1.0 for data
   keywords       Bitcoin, empirical economics, the territory, the claim type, then study.json keywords
   related identifiers, from study.json, only for identifiers that exist:
@@ -31,6 +32,8 @@ The standard (also in tools/STUDY-PACKAGE.md):
 Adds no claim of discovery or citation; it only makes the connections machine-readable.
 """
 import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
@@ -95,6 +98,51 @@ def _citable_doi(other, root=None):
     return ''
 
 
+# Founder, Dec 20-21, 2026: nothing public goes out without the voice, plain-words and evidence rules. A Zenodo record cannot
+# be edited once it has a DOI, so the plain form below applies to every version whose latest revision is dated from
+# PLAIN_DEPOSIT_FROM (the next version of each live study, and every new study). Versions revised earlier keep their
+# signed zenodo.json, so `--check` keeps passing on them.
+PLAIN_DEPOSIT_FROM = '2026-12-22'
+OLD_NOTES = ('Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. '
+             'Reviews by AI models are published with the study; they are not peer review.')
+PLAIN_NOTES = ('Text and charts: CC BY 4.0. Code: MIT. Data: CC0 1.0 (no rights reserved). See LICENSE.md in the deposit. '
+               'Reviewed by AI models, which is not peer review; the reviews are published with the study.')
+
+
+def revision_date(sj):
+    """The date of this version's latest revision: the newest changelog entry, else the publication date."""
+    dates = [str(c.get('date') or '') for c in sj.get('changelog') or [] if isinstance(c, dict)]
+    return max(dates + [str(sj.get('date') or '')])
+
+
+def plain_deposit(sj):
+    return revision_date(sj) >= PLAIN_DEPOSIT_FROM
+
+
+def _plain_ok(t):
+    import plain_words as pw
+    return not (pw.AUDIT_WORDING.search(t) or pw.PLAIN_TOP_RE.search(t))
+
+
+def plain_description(sj, url):
+    """The deposit text a newcomer can read cold: the finding first, then the question, what it does not show, what was
+    measured, and where everything is. Technical wording stays in the full study, not in the opening."""
+    finding = sj.get('finding_sentence') or sj['short_answer']
+    asked = sj.get('reader_question') or sj['question']
+    out = [f'<p>{finding}</p>', f'<p>The question: {asked}</p>']
+    lines = [sj['does_not_show']] if sj.get('does_not_show') else []
+    for l in sj.get('limitations') or []:
+        if len(lines) >= 3: break
+        if _plain_ok(l) and not any(l[:40].lower() == x[:40].lower() for x in lines): lines.append(l)
+    if lines:
+        out.append('<p>What this does not show:</p><ul>' + ''.join(f'<li>{l}</li>' for l in lines) + '</ul>')
+    if sj.get('period'): out.append(f'<p>Period covered: {sj["period"]}.</p>')
+    out.append(f'<p>The full study, with its data (CC0, free to reuse), code (MIT license) and reviews, is at {url} '
+               'Reviewed by AI models, which is not peer review; the reviews are published with the study. '
+               'Technical terms and the exact measures are explained in the full study.</p>')
+    return out
+
+
 def zenodo(sj):
     url = f'{S["base_url"]}/research/{sj["slug"]}/'
     rel = [_rid(url, 'isVariantFormOf', 'publication-workingpaper')]
@@ -130,11 +178,16 @@ def zenodo(sj):
                       f'https://huggingface.co/datasets/theeconomicnode/{mirror}',
                       f'https://www.kaggle.com/datasets/theeconomicnode/{mirror}'):
             rel.append(_rid(ident, 'isSupplementedBy', 'dataset'))
-    kind = 'Study'
-    desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{abstract(sj)}</p>']
-    if sj.get('limitations'):
-        desc.append('<p>What this evidence cannot tell us:</p><ul>' + ''.join(f'<li>{l}</li>' for l in sj['limitations']) + '</ul>')
-    desc.append(f'<p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: {url}</p>')
+    if plain_deposit(sj):
+        desc = plain_description(sj, url)
+        notes = PLAIN_NOTES
+    else:
+        kind = 'Study'
+        desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{abstract(sj)}</p>']
+        if sj.get('limitations'):
+            desc.append('<p>What this evidence cannot tell us:</p><ul>' + ''.join(f'<li>{l}</li>' for l in sj['limitations']) + '</ul>')
+        desc.append(f'<p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: {url}</p>')
+        notes = OLD_NOTES
     meta = {
         'title': f'{sj["title"]} (v{sj["version"]})',
         'creators': [{'name': S['name']}],
@@ -148,8 +201,7 @@ def zenodo(sj):
         'language': 'eng',
         'keywords': list(dict.fromkeys(['Bitcoin', 'empirical economics', sj['territory'], f'{sj["claim_type"]} claim'] + (sj.get('keywords') or []))),
         'related_identifiers': rel,
-        'notes': 'Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. '
-                 'Reviews by AI models are published with the study; they are not peer review.',
+        'notes': notes,
     }
     if sj.get('doi'): meta['doi'] = sj['doi']
     refs = [_ref_text(r) for r in sj.get('references') or []]
@@ -166,7 +218,7 @@ FINDING_LED_FROM = '2026-12-20'
 
 def abstract(sj):
     """The sentence a deposit or citation leads with (see FINDING_LED_FROM)."""
-    if str(sj.get('date') or '') >= FINDING_LED_FROM and sj.get('finding_sentence'):
+    if (str(sj.get('date') or '') >= FINDING_LED_FROM or plain_deposit(sj)) and sj.get('finding_sentence'):
         return sj['finding_sentence']
     return sj['short_answer']
 
