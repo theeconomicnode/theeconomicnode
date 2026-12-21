@@ -1,6 +1,6 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-thread",
- "post_sha256": "b3be60d9a21e5ee0ad7fbc4acb2a2afcba5dc2be3530e06c5ef990138057fed2",
+ "post_sha256": "7cf7c528bb9dd8b385ec07aa298c2f1a68fd101d2269c753b3293b8175d59aee",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -10,42 +10,34 @@
  "reviewed_with": 3,
  "cost_usd": 0.0176,
  "usage": {
-  "prompt_tokens": 28465,
-  "completion_tokens": 4841,
-  "total_tokens": 33306,
+  "prompt_tokens": 28066,
+  "completion_tokens": 4956,
+  "total_tokens": 33022,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3999,
+   "reasoning_tokens": 4260,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the thread: its second finding omits the population observed. The substantive second part also conflicts with the current social format.",
+ "verdict": "The reported figures are supported. Clarify the final limit before publication.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Bitcoin amounts ... showed a lock” and “29 of every 100” read as shares of amounts generally. The figures concern locks shown when coins were spent, not all bitcoin held.",
-   "fix": "Cut part 2. If published separately, add “when spent” after “showed a lock naming several keys.”"
-  },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The second part gives another finding rather than only a pointer and link.",
-   "fix": "Cut part 2, leaving the study pointer as the second part."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1, Nostr part 1 and X part 1",
+   "problem": "In “who owns them, or why,” it is unclear whether “why” refers to ownership or to the locks.",
+   "fix": "Replace the last two sentences with: “The record can't say who locked a coin, or why.”"
   }
  ],
  "could_not_verify": [
-  "The Bluesky and Nostr chart artwork is not provided, so its source line, labels and caption cannot be checked."
+  "The Bluesky and Nostr chart images themselves were not supplied, so their source lines, labels and captions cannot be checked from the alt text."
  ],
  "responses": {}
 }

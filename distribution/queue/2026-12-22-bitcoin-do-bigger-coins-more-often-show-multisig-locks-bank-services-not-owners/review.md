@@ -2,9 +2,9 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02 (one call shared by 3 posts on the same source).
 
-Hold for a clarification that the observed locks were shown when coins were spent.
+Hold for a plain-language explanation of the lock and keys.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “Mid-sized amounts of bitcoin showed such locks more often than tiny ones” does not say the observation concerns coins when spent. It reads more broadly than the study, which did not count untouched coins.  
-  Fix: Add “when spent” after “showed such locks.”
+- **F1** (critical, rule 8, Bluesky part 1, Nostr part 1 and X part 1): “Locks naming several keys” is unexplained Bitcoin terminology. The opening also lacks an everyday comparison to make it understandable.  
+  Fix: Some bitcoin sits behind a lock that names several keys, like a check needing two signatures. From 2017 to 2022, mid-sized amounts showed such locks more often than tiny amounts when spent. The record can't say whether owners or services were behind the pattern.
