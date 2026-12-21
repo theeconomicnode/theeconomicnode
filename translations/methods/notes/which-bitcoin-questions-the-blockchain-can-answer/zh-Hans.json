@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "检查一个比特币问题能否从区块链中得到回答"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "哪些比特币问题可以由公开记录来回答？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "检查一个比特币问题能否从区块链中得到回答"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "哪些比特币问题可以由公开记录来回答？"
   },
   {
    "kind": "text",
-   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "“链上数据显示”是比特币相关写作中最常见的说法之一，也是最少被核实的说法之一。有些问题确实可以从比特币的公开记录中得到回答，另一些只是看起来可以。在设计一项研究之前，我们会判断其研究问题属于四类局限中的哪一类，并把这四类局限统称为“可观测边界”。本说明列出这四类，并附上我们已发布研究中的例子，以便你用同样的方式归类任何说法。"
+   "en": "Bitcoin's public record shows how much bitcoin moved and what fee was paid. It does not show who moved it, why, or from which country, because that was never written down. So when you read \"the data shows\", ask one thing first: is the claim about coins and transactions, or about people? This note gives four checks, with examples.",
+   "tr": "比特币的公开记录显示转移了多少比特币、支付了多少手续费。它不显示是谁转移的、为什么转移，也不显示来自哪个国家，因为这些从未被写下来。所以，当你读到“数据显示”时，先问一件事：这个说法讲的是币（一枚单独的比特币）和交易，还是人？本说明给出四项检查，并附有例子。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> \"How often is bitcoin spent?\" can be answered from the record. \"How many people use Bitcoin?\" cannot, because the record lists transactions and amounts, not people.",
+   "tr": "<b>例如：</b>“比特币多久被花费一次？”可以从记录中得到回答。“有多少人使用比特币？”则不能，因为记录列出的是交易和金额，而不是人。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明我们如何工作。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "“链上数据显示”是比特币相关写作中最常见的说法之一，也是最少被核实的说法之一。有些问题确实可以从比特币的公开记录中得到回答，另一些只是看起来可以。在设计一项研究之前，我们会判断其研究问题属于四类局限中的哪一类，并把这四类局限统称为“可观测边界”。本说明列出这四类，并附上我们已发布研究中的例子，以便你用同样的方式归类任何说法。"
   },
   {
    "kind": "text",
@@ -139,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "有些局限很容易被忽略，因为链上指标看似能回答受这些局限约束的问题。一枚币被花费时的币龄是精确的，但它并不是任何人持有比特币的时间：在自己的钱包之间移动币会让币龄从零重新开始。我们的研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [在比特币上，小额币更常被花费] 测量的是现有币被花费的频率，并明确说明，这项研究并不能说明任何关于人的情况。它还补充了同一类的第二个局限：丢失的币仍在统计之中，看起来与从未被花费的非常老的币完全一样，而链上没有办法把它们挑出来。"
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is known exactly in blocks, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "有些局限很容易被忽略，因为链上指标看似能回答受这些局限约束的问题。一枚币被花费时的币龄，按区块计是精确已知的，但它并不是任何人持有比特币的时间：在自己的钱包之间移动币会让币龄从零重新开始。我们的研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费比以前更多还是更少？]测量的是现有币被花费的频率，并明确说明，这项研究并不能说明任何关于人的情况。它还补充了同一类的第二个局限：丢失的币仍在统计之中，看起来与从未被花费的非常老的币完全一样，而链上没有办法把它们挑出来。"
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "该研究先用 1% 的样本进行探索，然后重建整条链，测量每个季度开始时每一枚 1,000 sats 及以上的现有币。我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 记录了一个它未能弥合的缺口：有一种检验会随金额大小调整，用来判断以比特币计的金额是否圆整，而该检验所需数据不在该研究提取的数据中，因此问题的这一部分要等到后续扫描才能检验。"
+   "en": "The small-coins study above explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "上文的小额币研究先用 1% 的样本进行探索，然后重建了整条链，在每个季度开始时测量每一枚 1,000 sats 或以上的现有币。我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]记录了一处它未能弥补的缺口：一项随金额大小而缩放的比特币整额检验，需要该研究的提取数据所没有的数据，因此这部分问题要等到之后的扫描才能检验。"
   },
   {
    "kind": "text",
@@ -179,8 +189,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "链上没有价格。任何关于美元的问题都需要外部价格序列。该研究问的是金额以美元计是否圆整，因此用外部来源提供的每日收盘价为每个输出估值；针对价格波动较小日期的检验则使用一家交易所的每日最高价和最低价。两者在页面上都标注为外部数据，并说明了各自的局限。"
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. The round-amounts study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "链上没有价格。任何关于美元的问题都需要外部价格序列。整额研究问的是金额按美元计是否为整额，因此用外部来源提供的每日收盘价为每个输出估值；针对价格波动较小日期的检验则使用一家交易所的每日最高价和最低价。两者在页面上都标注为外部数据，并说明了各自的局限。"
   },
   {
    "kind": "text",
@@ -199,8 +209,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "有时答案就在数据中，但测量工具太粗糙。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 将每个输出与当天的收盘价相匹配，因此，当天价格波动较大时，一笔以圆整美元金额输入的支付可能无法被识别为这类支付。在2025年价格波动最小的日子里，小额输出中按美元计为圆整金额的比例为5.5%（扣除预期由巧合产生的比例后）；在价格波动最大的日子里，这一比例为1.2%。这一差距部分来自漏检，部分来自实际活动的差异，因为在价格波动较大的日子里，按比特币计为圆整金额的输出占比也上升了。仅凭每日价格无法完全区分两者；如果有每小时或每个区块的价格，就有可能将两者完全区分开。"
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "有时答案就在数据中，但测量工具太粗糙。<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]将每个输出与当天的收盘价相匹配，因此，当天价格波动较大时，一笔按整美元金额输入的支付可能会被漏掉。在 2025 年价格波动最小的日子里，小额输出中按美元计为整额的比例为 5.5%（扣除预期由巧合产生的比例后）；在价格波动最大的日子里，这一比例为 1.2%。这一差距部分来自漏检，部分来自实际活动的差异，因为在价格波动较大的日子里，按比特币计为整额的占比也上升了。仅凭每日价格无法完全区分两者；如果有每小时或每个区块的价格，则可以区分。"
   },
   {
    "kind": "text",
@@ -264,6 +274,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> It measures how often bitcoin is spent, and says plainly that it cannot speak about people.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费比以前更多还是更少？]它测量比特币被花费的频率，并明确说明它无法说明任何关于人的情况。"
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "关于本说明"
   },
@@ -286,6 +301,16 @@
    "kind": "text",
    "en": "December 13, 2026",
    "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -324,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [检查一个比特币问题能否从区块链中得到回答]. 方法说明. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+   "en": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). 哪些比特币问题可以由公开记录来回答？. 方法说明. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ]
 }
