@@ -146,13 +146,13 @@ _SATS = re.compile(r'\b\d[\d,.]*[\s-]*sats\b|\b\d[\d,.]*-sat\b', re.I)   # not "
 VOICE_BLOCK_FROM = dt.datetime(2026, 12, 21, 16, tzinfo=dt.timezone.utc)
 
 
-def voice_trips(post):
+def voice_trips(post, always=False):
     """The costly phrases in the first part of a post slotted after VOICE_BLOCK_FROM, per platform (founder, December 21,
     2026: nothing goes out in the old voice, and the check blocks instead of warning). check.py makes them an ERROR for
     a post listed in distribution/voice-released.txt, so an id cannot be released while its first part still uses one;
     publish.py refuses to send such a post whatever the list says. An amount in sats counts as one."""
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
-    if when is None or when < VOICE_BLOCK_FROM or post.kind not in ('study', 'video'):
+    if post.kind not in ('study', 'video') or (not always and (when is None or when < VOICE_BLOCK_FROM)):
         return []
     out = []
     for platform in post.platforms:
@@ -174,11 +174,11 @@ def media_mismatch(post):
     """Why a video post must not be sent, or '' (founder, December 21, 2026: no video, Short or reel goes public unless it
     matches the live page): its study's clip data (distribution/media/<slug>.toml) no longer matches the published page
     word for word, so the video was made from text the page has since dropped."""
-    if post.kind != 'video':
+    if post.kind != 'video' and not post.data.get('video'):
         return ''
-    m = re.match(re.escape(q.SITE) + r'/research/([^/]+)/', post.source or '')
-    if not m:
-        return ''
+    m = re.match(re.escape(q.SITE) + r'/research/([^/]+)/?', post.source or '')
+    if not m:   # a video with no source at all is not a study video (the publisher's own tests); any other source holds
+        return 'its source is not a study page, so the video cannot be matched to one' if post.source else ''
     E, N = check_media()
     hit = [x for x in E + N if x.startswith(f'distribution/media/{m.group(1)}.toml')]
     return hit[0] if hit else ''

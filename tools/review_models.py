@@ -52,7 +52,8 @@ def prompt_sha(job, root=ROOT):
 # The rule texts a reviewer's brief must follow (founder, Dec 21, 2026: the posts reviewer graded on old rules for a day
 # after the social voice rules changed; a rule change is not done until the reviewer's brief and eval follow it).
 # (file, start marker, end marker): the text from the first to the second marker is hashed.
-RULES = {'posts': [('distribution/PLAYBOOK.md', '## 7f. ', '\n## '), ('distribution/READING-ORDER.md', '**Social posts**', '\n**Coming back'),
+RULES = {'posts': [('distribution/PLAYBOOK.md', '## 7b. ', '\n## '), ('distribution/PLAYBOOK.md', '## 7f. ', '\n## '),
+                   ('distribution/PLAYBOOK.md', '## 8. ', '\n## '), ('distribution/READING-ORDER.md', '**Social posts**', '\n**Coming back'),
                    ('tools/plain_words.py', 'POST_FIRST_TRIPS = [', ']')]}
 
 
