@@ -271,6 +271,15 @@ SUB_SOURCE_JS = ("<script>(function(){var f=document.currentScript.previousEleme
                  "r=s.get('ref')||s.get('utm_source')||'';if(!r&&document.referrer){try{var h=new URL(document.referrer).hostname;"
                  "if(h!==location.hostname)r=h.replace(/^www\\./,'')}catch(e){}}if(r&&f)f.querySelector('[name=utm_source]').value=r.slice(0,60)})()</script>")
 
+EMAIL_PROMISE_DEFAULT = 'One short email on Mondays, only in weeks with a new study.'
+SIGNUP_LEAD = ('Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. '
+               'Or follow by <a href="/feed.xml">RSS</a> and <a href="/subscribe/">our other channels</a>.')
+
+def email_promise():
+    """What a subscriber is promised, in one sentence: site.json newsletter.email_promise (founder approval Dec 20, 2026).
+    Every sign-up form, the weekly email's footer (tools/distribute/digest.py) and the welcome email say the same."""
+    return (S.get('newsletter') or {}).get('email_promise') or EMAIL_PROMISE_DEFAULT
+
 def subscribe_form(page='/subscribe/', fid='sub-email'):
     """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form. Measurement
     (founder decision, December 10, 2026: judge channels by the readers and subscribers they bring): hidden UTM fields
@@ -297,17 +306,15 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
             '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
             'email from us and click the link in it.</p><!--/en-only-->' +
-            '<p class="muted">One email a week. Unsubscribe in one click. We never sell addresses.</p>')
+            f'<p class="muted">{html.escape(email_promise())} Unsubscribe in one click. We never sell addresses.</p>')
 
 def follow_box(slug):
     """'Get the next finding': the last part of a study page's article layer, after Related research and Where to go
     next (conversion path, founder decision, December 10, 2026: finding -> study -> related research -> subscribe)."""
     if not (S.get('newsletter') or {}).get('buttondown_username'):
         return ''
-    lead = S.get('promise') or 'Get new research when it is published.'
     return (f'<aside class="follow-box" aria-label="Get the next finding"><h2>Get the next finding</h2>'
-            f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
-            f'<a href="/subscribe/">our other channels</a>.</p>'
+            f'<p>{SIGNUP_LEAD}</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
 
 def change_counts():
@@ -409,10 +416,8 @@ def home_signup(page='/', fid='sub-email-home', cls=' home'):
     founder decision Dec 13, 2026: a visible route to subscribe; no pop-ups, sticky prompts or new email automation)."""
     if not (S.get('newsletter') or {}).get('buttondown_username'):
         return ''
-    lead = S.get('promise') or 'Get new research when it is published.'
     return (f'<aside class="follow-box{cls}" aria-label="Get the next finding"><h2>Get the next finding</h2>'
-            f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
-            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form(page, fid) + '</aside>')
+            f'<p>{SIGNUP_LEAD}</p>' + subscribe_form(page, fid) + '</aside>')
 
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
@@ -690,7 +695,7 @@ def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
     'About this note' block at the end. Every methods note gets the same frame."""
     kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
-              f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
+              f'<!--tr--><p class="byline muted">By <a href="/about/">{html.escape(S["name"])}</a></p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n(?:<p class="eg">.*?</p>\n)?', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
     body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
@@ -3264,7 +3269,7 @@ def mid_box(slug):
     #mid. English page only; the box at the end of the page stays for every language."""
     nl = S.get('newsletter') or {}
     if not nl.get('buttondown_username'): return ''
-    e = html.escape; q = next_question(slug); promise = nl.get('email_promise') or ''
+    e = html.escape; q = next_question(slug)
     if q:
         when = f'{q["date"].strftime("%A")}, {CHARTBOOK.long_date(q["date"])}'
         g = [str(x).strip() for x in (q.get('guess') or []) if str(x).strip()]
@@ -3276,11 +3281,9 @@ def mid_box(slug):
                 f'<p>The answer is out on {e(when)}, with one chart and what it can\'t tell us. Get it by email:</p>')
     else:
         body = '<h2>Get the next finding</h2>'
-    # The form without its nested English-only markers (a nested pair would end this block early) and, where the one
-    # promise is set, without the form's own older frequency line: one promise in the box, never two.
+    # The form without its nested English-only markers (a nested pair would end this block early). The form's own last
+    # line carries the one email promise.
     form = subscribe_form(f'/research/{slug}/#mid', 'sub-email-mid').replace('<!--en-only-->', '').replace('<!--/en-only-->', '')
-    if promise:
-        form = re.sub(r'<p class="muted">[^<]*</p>$', '', form) + f'<p class="muted">{e(promise)} Unsubscribe in one click. We never sell addresses.</p>'
     return ('<!--en-only--><aside class="follow-box mid" aria-label="Get the next finding" data-audio="skip">' + body
             + form + (MID_BOX_JS if 'data-guess' in body else '')
             + '</aside><!--/en-only-->\n')

@@ -91,6 +91,12 @@ class MidBox(unittest.TestCase):
         self.assertEqual((b.count('<!--en-only-->'), b.count('<!--/en-only-->')), (1, 1))   # a nested pair would end the block early
         self.assertTrue(b.startswith('<!--en-only-->') and b.endswith('<!--/en-only-->'))
 
+    def test_every_form_ends_with_the_one_email_promise(self):
+        with setting(email_promise='One promise only.'):
+            for box in (build.subscribe_form(), build.follow_box("x"), build.home_signup()):
+                self.assertEqual(box.count('One promise only. Unsubscribe in one click.'), 1)
+                self.assertNotIn('One email a week', box)
+
     def test_uses_the_one_email_promise(self):
         with booked(NEXT), setting(email_promise='One promise only.'):
             b = build.mid_box('this-study')
