@@ -13,9 +13,13 @@ build.py), and recommends only changes that help readers find research that alre
     the first should link to the second.
   - Near page one: a page at positions 8 to 20 for a search with real demand; a clearer summary or more internal links
     may help. Never a change to a finding, a claim or a title's meaning.
+  - Reread the title and description: a page whose click rate is under half of what its average position usually earns,
+    with the words searchers used that its search title and description lack. A prompt to reread, never a rewrite; any
+    new wording follows SEARCH-METADATA.md and goes through the usual pull request.
   - Questions no page answers: searches with impressions that match no published page. A reading list for the studies
     workstream's idea generation, under the challenge note like any idea; never a reason to write a generic article.
 Search demand never selects research or changes a finding (operating rules, section 8; PLAYBOOK.md section 13).
+search_demand.py adds the query-to-study map and the searches no study answers, with the weak-results check (see its docstring).
 
 It also gives the plain numbers (top searches with clicks, impressions, click rate and position) and an indexing
 section: the sitemap's status in Google and, for every page in our sitemap, whether Google has indexed it and why not
@@ -148,7 +152,7 @@ def sitemap_urls(dist):
         return []
 
 
-def indexing_section(maps, inspected, total):
+def indexing_section(maps, inspected, total, limit=20):
     """Markdown: sitemap status, then every page Google has not indexed, grouped by Google's reason."""
     L = ['### Indexing: pages Google has not indexed', '']
     if maps:
@@ -164,9 +168,9 @@ def indexing_section(maps, inspected, total):
         if verdict != 'PASS':
             by_state[state or verdict].append((u, crawl))
     for state, us in sorted(by_state.items(), key=lambda x: -len(x[1])):
-        L += [f'- {state}: {len(us)} page(s)'] + [f'  - {u}' + (f' (last crawled {c})' if c else '') for u, c in sorted(us)[:20]]
-        if len(us) > 20:
-            L.append(f'  - and {len(us) - 20} more')
+        L += [f'- {state}: {len(us)} page(s)'] + [f'  - {u}' + (f' (last crawled {c})' if c else '') for u, c in sorted(us)[:limit]]
+        if len(us) > limit:
+            L.append(f'  - and {len(us) - limit} more')
     if not by_state:
         L.append('None: every checked page is indexed.')
     L += ['', '"Discovered" or "Crawled - currently not indexed" on a page a few days old is normal; the same state two months '
@@ -262,8 +266,52 @@ def recommend(rows, pages):
     return link_to, wrong, near[:15], gaps[:15]
 
 
+# Rough click rate a result usually gets at an average position (public click-through studies; a guide for ordering the list,
+# never a target): the report only lists pages clicked well below half of it.
+TYPICAL_CTR = ((1.5, .28), (2.5, .15), (3.5, .10), (4.5, .07), (5.5, .05), (7.5, .035), (10.5, .02), (20.5, .008))
+SNIPPET_SHARE = .5
+
+
+BRAND = {'economic', 'node'}
+
+
+def stem(w):
+    """A light stem so 'fee' and 'fees' or 'round' and 'rounded' count as the same word."""
+    return re.sub(r'(ing|ed|es|s)$', '', w) if len(w) > 4 else w
+
+
+def typical_ctr(pos):
+    return next((c for p, c in TYPICAL_CTR if pos < p), None)
+
+
+def snippet_candidates(rows, pages):
+    """Pages found in search but clicked far less than their position usually earns, with the words searchers used that
+    the page's search title and description do not contain: (page, impressions, clicks, click rate, typical rate,
+    position, [missing words], [top searches]). A prompt to reread the title and description, never a rewrite."""
+    by_page = collections.defaultdict(lambda: {'impr': 0, 'clicks': 0, 'pos': 0.0, 'q': collections.Counter()})
+    for qy, page, clicks, impr, pos in rows:
+        d = by_page[page]
+        d['impr'] += impr; d['clicks'] += clicks; d['pos'] += pos * impr; d['q'][qy] += impr
+    out = []
+    for page, d in by_page.items():
+        if page not in pages or d['impr'] < MIN_IMPRESSIONS:
+            continue
+        pos = d['pos'] / d['impr']
+        typ = typical_ctr(pos)
+        ctr = d['clicks'] / d['impr']
+        if typ is None or ctr >= typ * SNIPPET_SHARE:
+            continue
+        have = {stem(w) for w in words(pages[page]['title'] + ' ' + pages[page]['description'])} | BRAND
+        top = [qy for qy, _ in d['q'].most_common(5)]
+        missing = sorted({w for qy in top for w in words(qy) if stem(w) not in have})
+        out.append((page, d['impr'], d['clicks'], ctr, typ, round(pos, 1), missing[:6], top[:3]))
+    out.sort(key=lambda x: -x[1])
+    return out[:15]
+
+
 def section(rows, pages, prop):
     link_to, wrong, near, gaps = recommend(rows, pages)
+    snippets = snippet_candidates(rows, pages)
     impr = sum(r[3] for r in rows)
     clicks = sum(r[2] for r in rows)
     title = lambda u: pages.get(u, {}).get('title', u)
@@ -279,12 +327,18 @@ def section(rows, pages, prop):
           for q, i, r, b in wrong] or ['None.']
     L += ['', '### Near page one (positions 8 to 20)', '']
     L += [f'- {title(p)}: {q!r}, {i:,} impressions, position {pos}' for p, q, i, pos in near] or ['None.']
+    L += ['', '### Reread the title and description: clicked less than the position usually earns', '',
+          'A prompt, not a rewrite. Any new wording follows SEARCH-METADATA.md: searcher intent and the real subject, never more '
+          'conclusive than the finding, and a study\'s search title needs its package re-signed.', '']
+    L += [f'- {title(p)} ({p}): {i:,} impressions, {c:,} clicks ({r:.1%}; about {t:.0%} is usual at position {pos}). Searchers also used: '
+          + (', '.join(repr(w) for w in m) if m else 'nothing the page lacks') + f'. Top searches: {", ".join(repr(x) for x in q)}.'
+          for p, i, c, r, t, pos, m, q in snippets] or ['None.']
     L += ['', '### Questions no page answers (reading list for idea generation, not article topics)', '']
     L += [f'- {q!r}: {i:,} impressions' for q, i in gaps] or ['None.']
     return '\n'.join(L) + '\n'
 
 
-def run(since, until, dist, env=os.environ, fetch=None, index=None):
+def run(since, until, dist, env=os.environ, fetch=None, index=None, state=None):
     """The report section, or a one-line note saying why there is none. Never raises."""
     if not configured(env):
         return ('## Search: pages that should link better\n\nNot set up: no Search Console access (tools/monitor/gsc.json is '
@@ -297,6 +351,11 @@ def run(since, until, dist, env=os.environ, fetch=None, index=None):
     if not os.path.isdir(dist):
         return '## Search: pages that should link better\n\nThe built site (dist/) is missing; run python3 build.py first.\n'
     text = section(rows, site_pages(dist), prop) + '\n' + top_searches(rows) + '\n'
+    try:
+        import search_demand
+        text += search_demand.run_section(rows, state=state, month=since[:7]) + '\n'
+    except Exception as e:
+        text += f'## Search demand\n\nCould not build the search-demand map: {type(e).__name__}: {e}\n\n'
     urls = sitemap_urls(dist)
     try:
         maps, inspected = index(prop, urls) if index else (sitemap_status(prop, tok), inspect(urls, prop, tok))
@@ -333,11 +392,28 @@ def check(env=os.environ, get=_get, post=_post):
         return False, L
 
 
+def inspect_now(env=os.environ):
+    """Every URL of the LIVE sitemap through the URL Inspection API: the indexing section of the monthly report, on demand."""
+    if not configured(env):
+        print('Not set up: no Search Console access.'); return 1
+    tok = access(env)
+    prop = find_property(tok, env)
+    with urllib.request.urlopen(urllib.request.Request(S['base_url'] + '/sitemap.xml', headers={'User-Agent': 'TheEconomicNode-search/1.0'}), timeout=60) as r:
+        urls = re.findall(r'<loc>([^<]+)</loc>', r.read().decode('utf-8', 'replace'))
+    text = indexing_section(sitemap_status(prop, tok), inspect(urls, prop, tok), len(urls), limit=len(urls))  # every page, on demand
+    print(text)
+    if env.get('GITHUB_STEP_SUMMARY'):
+        open(env['GITHUB_STEP_SUMMARY'], 'a').write(text)
+    return 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--since')
     ap.add_argument('--until')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--inspect', action='store_true', help='inspect every URL in the live sitemap now and print the pages '
+                    'Google has not indexed, by reason (read-only; for a Search Console indexing report between monthly runs)')
     ap.add_argument('--dist', default=os.path.join(ROOT, 'dist'))
     a = ap.parse_args(argv)
     if a.check:
@@ -346,6 +422,8 @@ def main(argv):
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## Search Console check\n\n' + '\n'.join(f'- {x}' for x in lines) + '\n')
         return 0 if ok else 1
+    if a.inspect:
+        return inspect_now()
     if not (a.since and a.until):
         ap.error('--since and --until are needed unless --check')
     print(run(a.since, a.until, a.dist))

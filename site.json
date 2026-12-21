@@ -4,9 +4,9 @@
   "short_name": "TEN",
   "identity": "The Economic Node (TEN), independent Bitcoin economics research",
   "_identity_note": "Name disambiguation (founder approval, December 16, 2026): \"economic node\" is an existing Bitcoin term (a full node that validates the payments its owner receives), so AI tools confuse the two. This line opens llms.txt and llms-full.txt, the home page description and the Organization JSON-LD; disambiguation is the matching JSON-LD disambiguatingDescription.",
-  "disambiguation": "The Economic Node (TEN) is an independent research project publishing empirical studies of Bitcoin's economy at theeconomicnode.com. It is not the Bitcoin term \"economic node\" (a full node that validates the payments its owner receives), and it is not a node, wallet, exchange or software product.",
-  "promise": "Understanding Bitcoin's economy, one finding at a time.",
-  "_promise_note": "Reader-facing promise line (founder decision, December 10, 2026): bios, podcast, newsletter, video descriptions, feeds and the subscribe box. It sits beside the Charter tagline and never replaces it. Voice rules: distribution/VOICE.md.",
+  "disambiguation": "The Economic Node (TEN) is an independent research project publishing studies of Bitcoin's economy at theeconomicnode.com. It is not the Bitcoin term \"economic node\" (a full node that validates the payments its owner receives), and it is not a node, wallet, exchange or software product.",
+  "promise": "Understanding money through Bitcoin, one finding at a time.",
+  "_promise_note": "Reader-facing promise line (founder decision, December 20, 2026, replacing the December 10 wording \"Understanding Bitcoin's economy, one finding at a time.\"): bios, podcast, newsletter, video descriptions, feeds and the subscribe box. It sits beside the Charter tagline and never replaces it. Voice rules: distribution/VOICE.md.",
   "domain": "theeconomicnode.com",
   "base_url": "https://theeconomicnode.com",
   "og_image": "/og/default.png",
@@ -33,7 +33,13 @@
     "zenodo_community": null
   },
   "newsletter": {
-    "buttondown_username": "theeconomicnode"
+    "buttondown_username": "theeconomicnode",
+    "welcome_email": true,
+    "email_promise": "One short email on Mondays, only in weeks with a new study.",
+    "box_events": true,
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
+    "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
   "podcast": {
@@ -67,6 +73,15 @@
     "archive_code": null,
     "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
   },
+  "study_standfirst": {
+    "_note": "Who is talking, in two sentences under every study headline (voice audit, founder approval December 20, 2026: simulated professionals' main reason not to return was not knowing who is behind a study, and newcomers could not place the writer). No personal name, no claim about review or approval. English pages only; build.py adds it.",
+    "text": "The Economic Node is a small independent research project. We take one plain question about money at a time and check it against Bitcoin's public record."
+  },
+  "study_disclosure": {
+    "_note": "Shown on every study page beside the who-is-behind links and in the 'Study at a glance' card (founder, December 20, 2026: the sentence already live on About and Independence, with a link; no amounts, nothing new disclosed). Change it there and here together.",
+    "text": "The project is self-funded, and the founder holds bitcoin, which we say openly.",
+    "href": "/independence/"
+  },
   "where_next": {
     "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch. Order (founder, December 10, 2026): \"Explore the research\" first.",
     "entries": [
@@ -76,26 +91,19 @@
         "href": "/research/"
       },
       {
+        "lead": "See how our studies connect.",
+        "text": "Open the research map to see which studies link to each other.",
+        "href": "/research/explore/"
+      },
+      {
         "lead": "New to Bitcoin economics?",
         "text": "Start with our guide to what Bitcoin's blockchain can, and cannot, tell us.",
         "href": "/guide/"
       },
       {
-        "lead": "New to how we work?",
-        "text": "Why we fix our tests before looking at the results.",
-        "href": "/methods/notes/why-we-timestamp-protocols/",
-        "until": "/guide/"
-      },
-      {
         "lead": "Explore the questions.",
         "text": "Follow a reading path through money, behavior, economic constraints and coordination.",
         "href": "/start/"
-      },
-      {
-        "lead": "See how the research is done.",
-        "text": "Our methods: how each finding is tested, rerun and reviewed.",
-        "href": "/methods/",
-        "until": "/start/"
       }
     ]
   },
@@ -117,7 +125,25 @@
       "How Bitcoin functions as money",
       "The economics of Bitcoin transactions",
       "Understanding what the blockchain reveals"
-    ]
+    ],
+    "short": {
+      "_note": "Short name for each big question, shown on the topic filter of /reading-paths/ (founder, December 17, 2026: design B). Keep each clear on its own and at most 24 characters; headings keep the full question.",
+      "How Bitcoin functions as money": "Money",
+      "The economics of Bitcoin transactions": "Costs and fees",
+      "Understanding what the blockchain reveals": "Rules and incentives"
+    },
+    "label": {
+      "_note": "The question each topic shows as its heading on the homepage cards, Start here, the register and open questions (founder, December 20, 2026: topic names read as questions a newcomer would ask). The names under \"questions\" stay the recorded keys in signed study.json files, the registries and topic addresses.",
+      "How Bitcoin functions as money": "Is Bitcoin used as money?",
+      "The economics of Bitcoin transactions": "What does it cost to use, and who pays?",
+      "Understanding what the blockchain reveals": "Do the rules hold when breaking them pays?"
+    },
+    "blurb": {
+      "_note": "One plain line under each topic question on the homepage cards. Each starts \"Studies of\" and names an area of the whole research programme, never a single study or result, so it stays true as studies publish (reader simulation, December 21, 2026, founder-approved wording L: 92% of card readings took the card for a group of studies; project files audits/home-topic-cards-sim-2026-12-21/).",
+      "How Bitcoin functions as money": "Studies of how coins move, are priced, held and lost, and how Bitcoin changes through booms, crashes and time.",
+      "The economics of Bitcoin transactions": "Studies of fees, mining costs, and who pays for Bitcoin's security and upkeep.",
+      "Understanding what the blockchain reveals": "Studies of miners, upgrades, bans and the shared rules, and what happens when bending them would pay."
+    }
   },
   "research_relations_inverse": {
     "_note": "Label shown on the other study's page when only one side declares the relation (built automatically; build.py --check lists such one-way links).",

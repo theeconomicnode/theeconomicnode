@@ -8,6 +8,9 @@ name: Translation review
 #   whose branch does not change the English (approved English is what is on main), submit one batch of the
 #   translations that pull request changes and that have no review of their current text. A branch that edits English
 #   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
+# - English-freeze gate (founder, Dec 19, 2026, to cut cost): a pull request that edits the English of a page whose review
+#   batch is out (translations/_batch.json on any open translation pull request) fails until the hourly collection
+#   finishes. Label english-correction overrides it for a correction that cannot wait.
 # - Hourly: for every open pull request with a pending batch (any branch), collect the results and commit
 #   review-<lang>.json/.md to the branch. Collecting is free; batches are already paid for.
 # - Manual run (workflow_dispatch): collect only, unless the input submit is true.
@@ -15,6 +18,7 @@ name: Translation review
 # key with a hard monthly budget (secret OPENAI_TRANSLATION_KEY).
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     paths: ['translations/**', 'content/**', 'studies/**', 'studies.json', 'tools/translate/**', 'build.py', 'site.json']
   schedule:
     - cron: '23 * * * *'    # collect
@@ -46,9 +50,17 @@ jobs:
       - name: Test the translation tools (no network)
         run: python3 -m unittest tools/translate/test_translate.py -v
       - name: Mechanical check (numbers, links, formatting, missing or stale text)
-        run: python3 tools/translate/translate.py check
+        run: python3 tools/translate/translate.py check --base "origin/${{ github.base_ref }}"
       - name: English-edit guard (which translations this branch would take offline, and the rough review cost)
         run: python3 tools/translate/translate.py impact --base "origin/${{ github.base_ref }}"
+      - name: English-freeze gate (fails while a review batch is out on a page this branch edits)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'english-correction') }}
+        run: |
+          git fetch -q origin "${{ github.base_ref }}"
+          python3 tools/translate/translate.py freeze --base "origin/${{ github.base_ref }}" --repo "${{ github.repository }}" \
+            --branch "${{ github.head_ref }}" $([ "$OVERRIDE" = true ] && echo --override)
       - name: Note
         run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a night (04:00 UTC, 11 PM New York) and collected hourly."
   batch:

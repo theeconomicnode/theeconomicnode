@@ -13,10 +13,15 @@ top (title, "The finding in one sentence", "In 30 seconds", "What it means"; abo
   ... pending|make --missing --changed-since origin/main      only pages this branch changed (pull requests)
         --no-upload   keep the audio and video local (media/<id>/), skip the draft release
         --no-video    audio, transcript and subtitles only
+  python3 tools/media/make_media.py ready <slug> [...]         release gate: narration current and in a release (needs GITHUB_TOKEN)
   python3 tools/media/make_media.py publish                    on main: publish the draft releases that merged episodes
                                                           point to, verify every asset, write media/live.json
   python3 tools/media/make_media.py check                      offline checks of every media/<id>/ folder
   python3 tools/media/make_media.py cover static/podcast/cover.jpg    the podcast cover (3000x3000)
+
+Release timing (founder, Dec 21, 2026): a release pull request narrates its new page once the study is signed (the text is
+final), so the audio and video are checked and waiting in a draft release before release day; the merge publishes them
+in the same deploy as the page, with its Listen line. distribution/media-hold.json pauses a page's narration.
 
 What it writes, per source, in media/<id>/ (committed with the publication's pull request; small text files only):
   episode.json   what was made, from which text (script sha256), with which model and voice; sizes, durations and
@@ -159,8 +164,10 @@ def frames(src, marks, blocks, total, key_chart=False):
     charts = []
     if src.get('study_dir'):
         sj = json.load(open(os.path.join(ROOT, src['study_dir'], 'study.json'), encoding='utf-8'))
-        charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption')]
-    title = next(t for _, k, t in marks if k == 'title')
+        charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption') and not c.get('page_only')]
+    title = next((t for _, k, t in marks if k == 'title'), src['title'])
+    # A narration that opens on its hook (no title read first, audit Dec 20, 2026) shows that sentence in large words.
+    lead = marks[0][2] if marks and marks[0][1] == 'para' and not any(k == 'title' for _, k, _ in marks) else ''
 
     def chart_card(img, caption='', small=''):
         # Founder, Dec 16, 2026: the chart filled a third of the frame. The study's chart (drawn for phones, near square)
@@ -189,7 +196,7 @@ def frames(src, marks, blocks, total, key_chart=False):
         out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
 <div style="position:absolute;left:100px;width:760px;top:140px;bottom:250px;display:flex;flex-direction:column;justify-content:center">
  <div style="font:600 28px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
- <div style="margin-top:26px;font:600 {64 if len(title) <= 60 else 54}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:26px;font:600 {64 if len(lead or title) <= 60 else 54 if len(lead or title) <= 110 else 44}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(lead or title)}</div>
  <div style="margin-top:36px;font:400 28px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
 </div>
 <div style="position:absolute;left:920px;right:100px;top:140px;bottom:250px;display:flex;align-items:center;justify-content:center">
@@ -198,7 +205,7 @@ def frames(src, marks, blocks, total, key_chart=False):
         out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
 <div style="position:absolute;left:120px;right:220px;top:300px">
  <div style="font:600 30px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
- <div style="margin-top:30px;font:600 84px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:30px;font:600 {84 if len(lead or title) <= 60 else 64 if len(lead or title) <= 110 else 52}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(lead or title)}</div>
  <div style="margin-top:44px;font:400 32px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
 </div>'''))]
     for i, (t, _, text) in enumerate(heads, 1):
@@ -279,7 +286,7 @@ def make(src, upload=True, video=True):
     total = len(samples) / tts.RATE
     d = os.path.join(MEDIA, src['id']); os.makedirs(d, exist_ok=True)
     mp3 = os.path.join(d, 'audio.mp3')
-    title = blocks[1]['text']
+    title = next(b['text'] for b in blocks if b['kind'] == 'title')   # a cold open (hook, finding) can come before it
     encode_mp3(samples, title, mp3)
     shown = chunk_cues(cues)
     open(os.path.join(d, 'transcript.txt'), 'w', encoding='utf-8').write(N.script_text(blocks))
@@ -387,9 +394,9 @@ def upload_draft(ep, d):
     if not r:
         r = gh('POST', f'/repos/{repo()}/releases', {
             'tag_name': t, 'name': t, 'draft': True, 'target_commitish': 'main',
-            'body': (f'Audio and video for "{ep["title"]}" ({S["base_url"]}{ep["source"]}), read by an AI-generated voice '
-                     f'({ep["voice"]["model"]}, voice {ep["voice"]["voice"]}) from the published text. Made by tools/media/make_media.py; '
-                     f'checked against media/{ep["id"]}/episode.json and published when the publication is merged.')})
+            'body': (f'Audio and video of "{ep["title"]}" ({S["base_url"]}{ep["source"]}). An AI-generated voice reads the published text aloud, '
+                     f'word for word, and adds nothing to it. The voice is {ep["voice"]["model"]}, voice {ep["voice"]["voice"]}. '
+                     f'The page, with its data and limits, is the record; this is a spoken copy of it.')})
     for a in r.get('assets', []):
         gh('DELETE', f'/repos/{repo()}/releases/assets/{a["id"]}')
     for name, meta in ep['assets'].items():
@@ -482,6 +489,7 @@ def check():
             bad.append(f'{ep["id"]}: its page is not a published study or methods note'); continue
         if N.state(src) == 'stale':
             warn.append(f'{ep["id"]}: the page text (or the video page-top cut) changed since this narration was made; run make_media.py make --missing')
+        for w in N.audio_warnings(N.script(src)): warn.append(f'{ep["id"]}: spoken form: {w}')   # audit Dec 20, 2026 (WARN)
         tr = open(os.path.join(d, 'transcript.txt'), encoding='utf-8').read()
         if 'AI-generated voice' not in tr: bad.append(f'{ep["id"]}: transcript lacks the spoken AI-voice disclosure')
     for s in srcs.values():
@@ -514,11 +522,26 @@ Research on Bitcoin as an economic system, read aloud</div>
     print(f'wrote {out} ({os.path.getsize(out) / 1e3:.0f} KB)')
 
 
+HOLD = os.path.join(ROOT, 'distribution', 'media-hold.json')
+
+
+def held():
+    """Slugs whose narration is paused, with the reason: {"slug": "why"} in distribution/media-hold.json. A held page is
+    never narrated (no compute spent on text that is about to change); remove the entry to release it."""
+    try:
+        return json.load(open(HOLD, encoding='utf-8')).get('slugs', {})
+    except FileNotFoundError:
+        return {}
+
+
 def pending():
     """Sources whose media are missing or stale, or whose committed episode.json names a release that doesn't exist
-    (checked only when a GitHub token is available)."""
+    (checked only when a GitHub token is available). Held pages (distribution/media-hold.json) are left out."""
     out, online = [], bool(os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN'))
+    hold = held()
     for s in N.sources():
+        if s['slug'] in hold:
+            continue
         st = N.state(s)
         if st == 'current' and online and not find_release(N.episode(s)['release']):
             st = 'unreleased'
@@ -535,17 +558,41 @@ def changed_only(items, ref):
     def touched(s):
         dirs = [s.get('study_dir')] if s.get('study_dir') else []
         return any(f == s['file'] or any(f.startswith(x.rstrip('/') + '/') for x in dirs) for f in files)
-    def published(s):
-        # Founder, Dec 16, 2026: no narration (audio, video) before a page is published, so nothing is paid for or
-        # made twice. A page that is not yet on the base branch is a new release: it is narrated by the main-branch
-        # catch-up after it merges. Edits to pages already published are narrated in the pull request as before.
+    def on_base(s):
         return subprocess.run(['git', 'cat-file', '-e', f'{ref}:{s["file"]}'], cwd=ROOT, capture_output=True).returncode == 0
-    return [(st, s) for st, s in items if touched(s) and published(s)]
+    def frozen_release(s):
+        # Founder, Dec 21, 2026: a study's podcast and narrated video are ready when its page goes live. A release pull
+        # request therefore narrates its new page once the study package is SIGNED, because signing is the last step
+        # and fixes the text (Dec 16 rule: nothing is narrated before the text is final, so nothing is paid for twice).
+        # The audio and video wait in a draft release; the merge publishes them in the same deploy as the page.
+        return os.path.isfile(os.path.join(ROOT, s.get('study_dir') or '.', 'SHA256SUMS.sig'))
+    return [(st, s) for st, s in items if touched(s) and (on_base(s) or frozen_release(s))]
+
+
+def ready(slugs):
+    """Release gate: True when every named study has current narration whose draft (or public) release holds the files.
+    Needs GITHUB_TOKEN for the release lookup. Used by the release-day run before it merges a release pull request."""
+    ok, hold = True, held()
+    by = {s['slug']: s for s in N.sources()}
+    for slug in slugs:
+        s = by.get(slug)
+        if not s: print(f'{slug}: not a published page on this branch'); ok = False; continue
+        if slug in hold: print(f'{slug}: narration is on hold ({hold[slug]})'); ok = False; continue
+        st = N.state(s)
+        if st != 'current': print(f'{slug}: narration {st}'); ok = False; continue
+        ep = N.episode(s)
+        r = find_release(ep['release'])
+        if not r: print(f'{slug}: release {ep["release"]} not found'); ok = False; continue
+        got = {a['name']: a['size'] for a in r.get('assets', [])}
+        bad = [n for n, m in ep['assets'].items() if got.get(n) != m['bytes']]
+        if bad: print(f'{slug}: release assets {bad} missing or not matching episode.json'); ok = False; continue
+        print(f'{slug}: narration current, release {ep["release"]} ({"draft" if r["draft"] else "public"})')
+    return ok
 
 
 def main(argv):
     ap = argparse.ArgumentParser(description='One narration, every audio and video asset.')
-    ap.add_argument('cmd', choices=['list', 'make', 'pending', 'publish', 'check', 'cover'])
+    ap.add_argument('cmd', choices=['list', 'make', 'pending', 'ready', 'publish', 'check', 'cover'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--missing', action='store_true')
     ap.add_argument('--no-upload', action='store_true')
@@ -564,6 +611,8 @@ def main(argv):
     elif a.cmd == 'pending':
         for st, s in todo():
             print(f'{st:10} {s["id"]}')
+    elif a.cmd == 'ready':
+        return 0 if ready(a.args) else 1
     elif a.cmd == 'publish':
         publish()
     elif a.cmd == 'check':

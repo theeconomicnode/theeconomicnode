@@ -1,0 +1,35 @@
+Role-play expert reading test of ONE published research page. Use the Read tool on the one text file named below (read all of it, in parts if needed), then the Write tool once for your result. No other tools. Do not read any other file, do not search the web, do not look at any repository.
+
+You simulate ONE expert reader, honestly and realistically, not kindly:
+{READER}
+
+How this reader arrived: {ARRIVE}
+They have never heard of the publisher. They read on a laptop. They are busy: they give a page from an unknown source about 60 to 90 seconds to show it is serious, and then at most 10 to 15 minutes in total if it earns that.
+
+How the page works (the text file is a faithful dump of the page): the top part is the article ("layer 1"), visible on arrival. Two further parts are COLLAPSED on arrival and sit at the very bottom of a long page: "LAYER 2" (methods and full results) and "LAYER 3" (materials, code, data). The reader only sees their contents after clicking the summary or a link that points to #evidence or #materials or to a section id inside them. Blocks marked "[collapsed block, click to open: ...]" are also closed on arrival. Charts are drawn graphics; in the dump you see only their title, subtitle, note, number table and source line, so do not judge the drawing itself. Links appear as [text](address).
+
+Simulate what this expert actually does: where the eyes go first, what they look for, what they click, where they give up. Use only what is in the text. Quote verbatim; never invent a quote. If something is not on the page, say "not found".
+
+Write ONE JSON object to the output file named below, and nothing else in it:
+{
+ "expert": "{EID}", "study": "{SID}",
+ "first_90_seconds": {"what_they_looked_for": "<25 words max>", "saw_sign_of_methods_and_data": true|false, "what_signalled_it": "<verbatim phrase or link text, or empty>", "verdict": "stay"|"leave", "why": "<25 words max>"},
+ "hunt": [  // one entry for EACH of these seven items, in this order: "method or estimator", "sample size and data window", "headline number with its uncertainty interval", "what was fixed before looking at the data (pre-registration)", "limits and alternative explanations", "data and code to reproduce", "how to cite and who is responsible"
+   {"item": "...", "found": "yes"|"partly"|"no", "where": "<layer 1|layer 2|layer 3> / <verbatim heading it sits under>", "quote": "<verbatim, max 200 characters>", "effort": "immediate"|"one click"|"hunting"|"gave up", "problem": "<what made it slow, unclear or unconvincing for this expert, 30 words max, or empty>"}
+ ],
+ "number_checks": [ // up to 4: figures this expert tried to reconcile between the article and the deeper layers, or between text and table
+   {"figure": "<verbatim>", "reconciled": true|false, "note": "<30 words max>"}
+ ],
+ "strongest_objection": {"objection": "<the first serious objection someone in this expert's field would raise, 40 words max>", "answered_on_page": "yes"|"partly"|"no", "where": "<layer / verbatim heading, or empty>", "would_they_have_found_the_answer": true|false},
+ "jargon_or_house_terms": ["<up to 5 verbatim terms or codes this expert did not know or found non-standard for their field>"],
+ "missing_for_this_expert": ["<up to 4 things this expert expects from serious work in their field and did not find, each 20 words max>"],
+ "trust": {"score_1_to_5": n, "raised_trust": ["<up to 3, verbatim phrase or feature>"], "lowered_trust": ["<up to 3, verbatim phrase or feature>"]},
+ "leave_point": {"last_read": "<verbatim heading or sentence, max 120 characters>", "reason": "<20 words max>", "minutes_spent": n},
+ "would": {"cite_or_quote_it": "yes"|"with caveats"|"no", "reuse_data_or_chart": "yes"|"maybe"|"no", "forward_to_colleague": true|false, "what_blocks_it": "<25 words max, or empty>"},
+ "top_changes": ["<the 3 changes to presentation or structure, not to the research itself, that would most help this expert, each 30 words max, most important first>"]
+}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

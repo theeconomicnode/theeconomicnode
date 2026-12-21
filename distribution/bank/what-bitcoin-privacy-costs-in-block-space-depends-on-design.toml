@@ -1,131 +1,112 @@
-# Content bank for #48 (PLAYBOOK.md section 7d). Launch thread: the cost gap (cost chart), the unit and what it is not
-# (no chart), then the unsettled 2024 change. Wording rules: transaction shapes, never people, wallets, services or
-# intent; "privacy-associated"; the unit is the payout at a transaction's most common amount; never "privacy costs X"
-# as a price of privacy; 2024 is unsettled, never migration, demand or an enforcement effect; fees only at a common rate.
+# Content bank for #48 (PLAYBOOK.md section 7d); rewritten Dec 21 2026 with the article, to the reading-order rules for posts
+# (READING-ORDER.md "Social posts": an everyday comparison or an expectation first, one number, never first, no unit up
+# front, the limit in the text, a simple picture). Launch: one post, the finding and its limit, with the key chart (three bars).
+# Wording rules: transaction shapes, never people, wallets, services or intent; "privacy-style"; the unit is the coin at a
+# transaction's single most common amount, against a simple transaction; never "privacy costs X" as a price of privacy;
+# never say combining small coins happened, only that it would look like that; 2024 is unsettled, never migration, demand
+# or an enforcement effect; the inscription rule flags, it does not verify; fees only at the same price for room.
 slug = "what-bitcoin-privacy-costs-in-block-space-depends-on-design"
+standard = "8a90ac264501"   # writing rules this bank was last read against (bank.py stamp)
 
 [announcement]
 [[announcement.part]]
-chart = "cost.svg"
-text = """How much room do Bitcoin privacy transactions take in a block?
-
-Per payout at their most common amount, three privacy-associated designs used 0.55, 1.34 and 7.07 times the room of an ordinary payment. The order held in every tested year."""
-x_text = """How much room do Bitcoin privacy transactions take in a block?
-
-Per payout at their most common amount, three privacy-associated designs used 0.55, 1.34 and 7.07 times the room of an ordinary payment."""
-[[announcement.part]]
-text = """These are shapes on the chain, picked out by frozen rules: not people, not proof of which software was used, and not a measure of how much privacy anyone got.
-
-The large rounds also combine many small coins, and that work is counted too."""
-x_text = """These are shapes on the chain, picked out by frozen rules.
-
-Not people, not proof of which software was used, and not a measure of how much privacy anyone got."""
-[[announcement.part]]
-text = """One shape rose in 2024: its share of transactions was 1.68 times its 2022 share. Our preset test needed a clear doubling, so that change stays unsettled.
+chart = "room.svg"
+text = """A parcel priced by size costs the same whatever is inside. Bitcoin fees work in a similar way. One privacy-style design used 7 times a simple transaction's room per equal coin. We sorted by shape.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """One shape rose in 2024: its share of transactions was 1.68 times its 2022 share.
-
-Our preset test needed a clear doubling, so that change stays unsettled."""
+x_text = """A parcel priced by size costs the same whatever is inside. Bitcoin fees work in a similar way. From 2019 to 2026, one privacy-style design used about 7 times a simple transaction's room for each coin at its most common amount. We sorted by shape and did not measure what was paid."""
 [[announcement.claims]]
-claim = "Per payout at most common amount 0.55, 1.34, 7.07 times ordinary payment; order held in every tested year"
-support = "Finding: 'used different amounts of block space per payout at their most common amount: 0.55, 1.34 or 7.07 times an ordinary payment, depending on design.' Article: 'The order never changed in any year.'"
+claim = "2019 to 2026: the bulkiest privacy-style design used the room of about 7 simple transactions per equal coin (a coin at a transaction's most common amount)"
+support = "Page, 'What this means for you': 'From 2019 to 2026, the bulkiest of three privacy-style Bitcoin designs used the room of about seven simple transactions per equal coin, and the leanest about half of one.' Chart table: 7.07."
 [[announcement.claims]]
-claim = "Shapes by frozen rules, not people, not software proof, not privacy measure; large rounds combine small coins, counted"
-support = "Article: 'These are shapes on the chain, not proof of which program anyone used.' In 30 seconds: 'The study does not measure privacy gained or what anyone paid.' Article: 'Dividing all of its room by the mixed coins alone charges that other work to the mixed coins.'"
+claim = "A fee pays for room, not for the amount moved; worded as a comparison with a parcel priced by size"
+support = "Page, 'What this means for you': 'Think of a parcel priced by its size. The price depends on how big it is, not on what the contents are worth. Bitcoin's network fees work in a similar way: a fee pays for the room a transaction takes, not for the amount of bitcoin it moves.'"
 [[announcement.claims]]
-claim = "2024 share 1.68 times 2022; preset test needed clear doubling; unsettled"
-support = "In 30 seconds: 'one shape's share of all transactions in 2024 was about 1.68 times its 2022 share. Our test, set in advance, needed a clear doubling.' Heading: '2024: a rise in one shape, not settled'."
+claim = "Shapes were sorted, not software or people"
+support = "Page, 'In 30 seconds': 'We sorted transactions by shape, so some may be look-alikes never built for privacy.' Page, 'What we can't tell': 'The record does not show who built them, which software they used, or why.'"
+[[announcement.claims]]
+claim = "Room was measured, not what anyone paid or how much privacy anyone got"
+support = "Page, 'What this means for you': 'We did not measure what anyone paid, or how much privacy anyone got.'"
 
 [[post]]
-id = "compact-oldest"
+id = "two-ways-to-count"
 type = "unexpected"
 priority = "essential"
 status = "initial"
-chart = "cost.svg"
-text = """The most compact Bitcoin privacy design was not the newest. Five-in, five-out Whirlpool-like rounds used about half an ordinary payment's room per mixed coin; large Wasabi-2-like rounds, about seven.
+text = """Is a bus big? Per vehicle, yes. Per passenger, no. One privacy-style Bitcoin design used the most room per equal coin, yet looked compact per coin in or out. Neither count is the price of privacy.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """The most compact Bitcoin privacy design was not the newest.
-
-Five-in, five-out Whirlpool-like rounds used about half an ordinary payment's room per mixed coin. The large Wasabi-2-like rounds, built later, about seven."""
+x_text = """Is a bus big? Per vehicle, yes. Per passenger, no. One privacy-style Bitcoin design used the most room per equal coin, yet looked compact per coin in or out. Neither count is the price of privacy."""
 [[post.claims]]
-claim = "Most compact not newest; Whirlpool-like about half per mixed coin; Wasabi-2-like built later about seven"
-support = "The surprising part: 'The most compact design was not the newest. The five-in, five-out Whirlpool-like rounds used about half the room of an ordinary payment for each mixed coin, while the large Wasabi-2-like rounds, built later, used about seven.'"
+claim = "The very large design used the most room per equal coin but looked compact per coin going in or out; neither is the price of privacy (the bus is a comparison, not a finding)"
+support = "Page, 'The surprising part': 'On that count, the same very large transactions look compact.' and 'Neither count is the price of privacy. They answer different questions.'"
 
 [[post]]
 id = "same-order-every-year"
 type = "historical-change"
-priority = "essential"
-status = "initial"
-chart = "by_year.svg"
-text = """Year after year, three Bitcoin privacy-associated designs kept the same order in block space per mixed coin. The lines never crossed in any year we tested.
-
-https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """Year after year, three Bitcoin privacy-associated designs kept the same order in block space per mixed coin.
-
-The lines never crossed in any year we tested."""
-[[post.claims]]
-claim = "Same order every tested year; lines never crossed"
-support = "Article: 'The order never changed in any year.' Chart note: 'each line is one design, shown only in the years we set in advance for testing it ... The three lines never cross.'"
-
-[[post]]
-id = "two-ways-to-count"
-type = "method"
 priority = "high"
 status = "initial"
-text = """Which number is "the cost" depends on the question. Per mixed coin, large Wasabi-2-like rounds look costly. Per coin going in or out, they are compact: about 0.84 of an ordinary payment's room.
+chart = "room_by_year.svg"
+text = """Some rankings flip from year to year. This one did not. Three privacy-style Bitcoin designs kept the same order of room per equal coin in every year compared. All three overlap only in 2022 to 2024.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """Which number is "the cost" depends on the question.
-
-Per mixed coin, large Wasabi-2-like Bitcoin rounds look costly. Per coin going in or out, the same rounds are compact: about 0.84 of an ordinary payment's room per coin."""
+x_text = """Some rankings flip from year to year. This one did not. Three privacy-style Bitcoin designs kept the same order of room per equal coin in every year we could compare. All three were tested together only in 2022 to 2024. We sorted by shape, not by who built them."""
 [[post.claims]]
-claim = "Which number is the cost depends on question; per coin in or out Wasabi-2-like compact, about 0.84"
-support = "Article: 'Measured per coin going in or out instead, the same rounds are compact: about 0.84 of an ordinary payment's room per coin. Which number counts as \"the cost\" depends on the question.'"
+claim = "Same order in every year compared; all three tested together only in 2022 to 2024; sorted by shape"
+support = "Page, 'In 30 seconds': 'these three privacy-style Bitcoin designs ranked the same in every year compared, though all three were tested together only in 2022 to 2024.'"
+[[post.claims]]
+claim = "Shapes were sorted, not software or people"
+support = "Page, 'In 30 seconds': 'We sorted transactions by shape, so some may be look-alikes never built for privacy.' Page, 'What we can't tell': 'The record does not show who built them, which software they used, or why.'"
 
 [[post]]
-id = "raw-counts-mislead"
-type = "myth-vs-data"
+id = "half-a-transaction"
+type = "secondary-finding"
 priority = "high"
 status = "initial"
-chart = "t1j_counts.svg"
-text = """JoinMarket-like Bitcoin transactions jumped to 115,939 in 2024. But 60% failed our check for inscription data. Removing those leaves 45,815, and a rise that our preset test could not settle.
+chart = "room.svg"
+text = """You might expect privacy to always take extra room on Bitcoin. In one privacy-style design, each equal coin used about half a simple transaction's room. We measured room, not privacy gained.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """JoinMarket-like Bitcoin transactions jumped to 115,939 in 2024.
-
-But 60% failed our check for inscription data. Removing those leaves 45,815, and a rise our preset test could not settle."""
+x_text = """You might expect privacy to always take extra room on Bitcoin. In one privacy-style design, each equal coin used about half a simple transaction's room. We measured room, not privacy gained."""
 [[post.claims]]
-claim = "115,939 in 2024; 60% failed inscription check; 45,815 after removal; rise not settled"
-support = "Article: 'But 60% of the transactions with this shape that year failed our check for inscription data' and 'removing inscription-like transactions, the 2024 count falls from 115,939 to 45,815' and 'the test neither establishes a doubling nor rules one out.'"
+claim = "In the five-in, five-out design each equal coin used about half a simple transaction's room; privacy was not measured"
+support = "Page, 'The surprising part': 'Take the Whirlpool-like design. Five coins go in, five equal coins come out, and each used about half a simple transaction's room.' Page, 'What we can't tell': 'We measured the room each design took, not the privacy it gave.'"
 
 [[post]]
 id = "rise-not-privacy-use"
-type = "limitation"
+type = "implication"
 priority = "optional"
 status = "reserve"
-text = """A rise in a Bitcoin transaction shape is not, by itself, a rise in privacy use. Look-alikes such as batched payouts and inscription transactions can make the same shapes.
+text = """A jump in privacy-style Bitcoin transactions can look like a jump in privacy use. By itself, it is not. Transactions that store images, for example, can take the same shapes.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """A rise in a Bitcoin transaction shape is not, by itself, a rise in privacy use.
-
-Look-alikes such as batched payouts and inscription transactions can make the same shapes."""
+x_text = """A jump in privacy-style Bitcoin transactions can look like a jump in privacy use. By itself, it is not. Transactions that store images, for example, can take the same shapes."""
 [[post.claims]]
-claim = "Rise in shape not rise in privacy use; batched payouts and inscriptions make look-alikes"
-support = "Article: 'A rise in a transaction shape is not, by itself, a rise in privacy use.' Counterargument: 'Exchanges and services sometimes pay out batches of equal amounts, and inscription data and small token payouts can make look-alike transactions.'"
+claim = "A jump in privacy-style transactions is not by itself a jump in privacy use; data-storing transactions can take the same shapes"
+support = "Page, 'What this means for you': 'A jump in privacy-style transactions is not, by itself, a jump in privacy use. Other activity can take the same shapes.' Page, 'The strongest counterargument': 'Transactions that store data, such as images, can take the same shapes.'"
 
 [[post]]
-id = "fees-small"
+id = "one-year-peak"
 type = "secondary-finding"
 priority = "optional"
 status = "reserve"
-text = """Network fees on JoinMarket-like Bitcoin transactions were small next to the amounts mixed: about 0.2 to 3.3 sats per 10,000 sats mixed, depending on the year. Fees paid to coordinators are not counted.
+text = """One busy year is not a trend. Matches for one privacy-style Bitcoin design jumped in 2024 and fell back in 2025. A simple check flagged many as likely data storage, so they may not be about privacy.
 
 https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
-x_text = """Network fees on JoinMarket-like Bitcoin transactions were small next to the amounts mixed: about 0.2 to 3.3 sats per 10,000 sats mixed, depending on the year.
-
-Fees paid to coordinators are not counted."""
+x_text = """One busy year is not a trend. Matches for one privacy-style Bitcoin design jumped in 2024 and fell back in 2025. A simple check flagged many as likely data storage, so they may not be about privacy."""
 [[post.claims]]
-claim = "Network fees about 0.2 to 3.3 sats per 10,000 mixed; coordinator fees not counted"
-support = "Article: 'For the JoinMarket-like design they came to about 0.2 to 3.3 sats (hundred-millionths of a bitcoin) per 10,000 sats mixed, depending on the year.' and 'fees paid to coordinators or to other participants are not visible this way and are not counted.'"
+claim = "JoinMarket-like matches jumped in 2024 and fell back in 2025; about 60% of the 2024 matches were flagged by the inscription rule, a proxy"
+support = "Methods and full results, '2024: a rise in one shape, not settled': 'The raw number of JoinMarket-like transactions jumped in 2024 and fell back in 2025. But about 60% of the transactions with this shape that year were flagged by our rule'"
+
+[[post]]
+id = "what-other-coins-do"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """Very large privacy-style Bitcoin transactions move many more coins than their equal ones. What are the others doing? Combining small coins would look like that, but the record alone does not show it.
+
+https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
+x_text = """Very large privacy-style Bitcoin transactions move many more coins than their equal ones. What are the others doing? Combining small coins would look like that, but the record alone does not show it."""
+[[post.claims]]
+claim = "Very large shapes have many more coins going in and out than equal coins; combining small coins would look like that; the record alone does not show it"
+support = "Page, 'What comes next': 'It has many more coins going in and out than equal coins. Combining many small coins would look like that, but the record alone does not show that this is what happened.'"

@@ -81,10 +81,12 @@ def check_study(s, today, get=fetch):
         else:
             N.append(f'{s["slug"]}: no DOI yet; OpenAlex, Semantic Scholar, DOI metadata and Zenodo not checked')
         return P, N
+    oa_ok = s2_ok = False
     st, body = get(f'https://api.openalex.org/works/doi:{doi}')
     if st == 404:
         (P if age > OPENALEX_GRACE_DAYS else N).append(f'OpenAlex: {doi} not indexed ({age} days after publication)')
     elif st == 200:
+        oa_ok = True
         w = json.loads(body)
         if norm(s['title']) not in norm(w.get('display_name')):
             P.append(f'OpenAlex: {doi} has title "{w.get("display_name")}", not "{s["title"]}"')
@@ -95,6 +97,8 @@ def check_study(s, today, get=fetch):
         (P if age > OPENALEX_GRACE_DAYS else N).append(f'Semantic Scholar: {doi} not indexed ({age} days after publication)')
     elif st != 200:
         N.append(f'Semantic Scholar: HTTP {st} for {doi}; not checked this week')
+    else:
+        s2_ok = True
     st, body = get('https://api.openaire.eu/graph/v3/research-products?pid=' + urllib.parse.quote(doi, safe=''))
     if st == 200:
         try:
@@ -159,6 +163,10 @@ def check_study(s, today, get=fetch):
                 P.append(f'Crossref: title {m.get("title")} does not match')
             if m.get('URL') and url not in json.dumps(m):
                 N.append(f'Crossref: {doi} metadata does not link the study page')
+    # Research tools such as Elicit, Consensus and Scite draw on OpenAlex and Semantic Scholar, so those two checks are
+    # the proxy for whether they can see this study. A statement of what is indexed, never a claim about any tool.
+    N.append(f'{s["slug"]}: visible to research tools built on OpenAlex: {"yes" if oa_ok else "not yet"}; '
+             f'on Semantic Scholar: {"yes" if s2_ok else "not yet"}')
     return P, N
 
 

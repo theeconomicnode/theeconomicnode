@@ -188,11 +188,19 @@ MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 # is live in the reader's language shows that translation's own reviewed title and description, linked to it; any other
 # item stays in English, labelled as such. So a new publication never takes these pages offline, and an edit to their
 # fixed text still makes them stale, like any page.
-KEEP = re.compile(r'<!--tr-keep(:list)?-->(.*?)<!--/tr-keep-->', re.S)
+# <!--tr-keep:inline--> marks a short part inside a list or a card (a booked step, a count line): it goes back exactly
+# where it was, its first element marked lang="en", with no "kept in English" note, so lists stay valid HTML.
+KEEP = re.compile(r'<!--tr-keep(:list|:inline)?-->(.*?)<!--/tr-keep-->', re.S)
 KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
-# Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
-# Privacy and the methods page stay in English.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/')
+# Site pages translated besides studies and methods notes (founder, Dec 16, 2026; widened Dec 19, 2026: "add every remaining
+# page to the nightly translation queue", so the footer language menu is the same on every page and the Google machine
+# translation link it shows for a missing language goes away page by page as each reviewed translation is built).
+# Not in the list because their text changes daily or is generated: /releases/, /charts/ and every chart page, /chartbook/,
+# /research-index/, /corrections/, /thank-you/. They keep the machine translation link until the founder decides otherwise.
+SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
+              '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
+              '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
+              '/research/open-questions/', '/research/extraction/')
 
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
@@ -219,6 +227,7 @@ def fill_keep(doc, full, lang, live):
         i = int(m.group(1))
         if i >= len(blocks): return ''
         kind, body = blocks[i]
+        if kind == ':inline': return re.sub(r'^(\s*<[a-zA-Z][a-zA-Z0-9]*)', r'\1 lang="en"', body, count=1)
         if kind: return '<div lang="en">' + re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S) + '</div>'
         return f'<div class="tr-kept"><p class="muted" lang="{L["html_lang"]}">{L["kept"]}</p><div lang="en">{body}</div></div>'
     return KEEP_SLOT.sub(slot, doc)
@@ -374,11 +383,14 @@ _UK_US = [
     (r'\bprogramme', 'program'), (r'\bcatalogue', 'catalog'), (r'\bjudgement', 'judgment'),
 ]
 _ADDR = re.compile(r'\b(href|src)="([^"]*)"')
+# Until Dec 19, 2026 a study's version line ended "· Last revised <date></span>"; that date is now a kept block of its
+# own (build.py), so the same line without it is the same segment, and its translation loses its last " · " part.
+LASTREV = re.compile(r' · Last revised [A-Z][a-z]+ \d{1,2}, \d{4}(?=</span>$)')
 
 def trivial_key(en):
     """The English text with link and image addresses, spacing and British spellings normalised: two segments with the
     same key say the same thing in the same formatting."""
-    s = _ADDR.sub(r'\1=""', html.unescape(en))
+    s = _ADDR.sub(r'\1=""', html.unescape(LASTREV.sub('', en)))
     s = re.sub(r'\s+', ' ', s).strip()
     for a, b in _UK_US:
         s = re.sub(a, b, s, flags=re.I)
@@ -389,6 +401,10 @@ def carry_tr(old_en, new_en, tr):
     any changed link or image address replaced. None when the change is not trivial or an address cannot be moved."""
     if old_en == new_en: return tr
     if trivial_key(old_en) != trivial_key(new_en): return None
+    if LASTREV.search(old_en) or LASTREV.search(new_en):
+        # only the move of the date out of the line carries over (a changed date is a real change)
+        if LASTREV.search(new_en) or LASTREV.sub('', old_en) != new_en or not tr.endswith('</span>') or ' · ' not in tr: return None
+        return tr[:tr.rfind(' · ')] + '</span>'
     for (a1, v1), (a2, v2) in zip(_ADDR.findall(old_en), _ADDR.findall(new_en)):
         if v1 == v2: continue
         was = f'{a1}="{v1}"'
@@ -429,12 +445,32 @@ def match(segs, t, carried=None):
     unused = [t['segments'][i] for i in range(len(t['segments'] if t else [])) if i not in used]
     return out, unused
 
-def prepare(path, doc, lang):
-    """Creates or refreshes translations/<page>/<lang>.json from the English page: keeps every existing translation
-    whose English text is unchanged and adds empty entries for new or changed text. Returns (file, todo count)."""
+def kept_segments(doc):
+    """The segments (kind, English) of a page's kept blocks (<!--tr-keep-->), as they were cut before being kept."""
+    out = []
+    for _, body in KEEP.findall(MARK.sub('', doc)):
+        out += [(s['kind'], s['en']) for s in extract('<main>' + body + '</main>') if s['kind'] in ('text', 'attr')]
+    return out
+
+def moved_to_kept(unused, doc):
+    """True when every translated segment that no longer has an English match is, exactly, a segment of a block that
+    build.py now keeps in English (the revision-log table; founder, Dec 19, 2026): it left the translation, not the page.
+    Each kept segment answers for one removed segment only."""
+    pool = kept_segments(doc)
+    for s in unused:
+        k = (s.get('kind', 'text'), s['en'])
+        if k not in pool: return False
+        pool.remove(k)
+    return True
+
+def prepare(path, doc, lang, full=None):
+    """Creates or refreshes translations/<page>/<lang>.json from the English page (doc, as source_doc gives it; full,
+    the built page with its kept blocks, if any): keeps every existing translation whose English text is unchanged and
+    adds empty entries for new or changed text. Returns (file, todo count)."""
     segs = extract(doc); f = tfile(path, lang); t = load(f)
     carried = []
     trs, unused = match(segs, t, carried)
+    if unused and not moved_to_kept(unused, full or doc): carried = None   # text was removed from the page: review again
     new = {'lang': lang, 'source': path, 'segments': [{'kind': s['kind'], 'en': s['en'], 'tr': tr or ''} for s, tr in zip(segs, trs)]}
     os.makedirs(os.path.dirname(f), exist_ok=True)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(new, ensure_ascii=False, indent=1) + '\n')
@@ -442,19 +478,60 @@ def prepare(path, doc, lang):
     return f, sum(1 for x in trs if x is None)
 
 def carry_review(path, lang, old, new, carried, trs, unused):
-    """When the only English changes since the reviewed text are trivial (carry_tr) and nothing was added or removed,
-    the outside review of the old text is kept for the new one: its hashes move to the new text and the move is
-    recorded under carried_over. Any other change leaves the review on the old text, so the page is reviewed again."""
+    """When the only English changes since the reviewed text are trivial (carry_tr), and any translated text that went
+    away was moved into a block kept in English (moved_to_kept; prepare passes carried=None otherwise), the outside
+    review of the old text is kept for the new one: its hashes move to the new text and the move is recorded under
+    carried_over. Any other change leaves the review on the old text, so the page is reviewed again."""
     r = load(rfile(path, lang))
-    if not (old and r and carried) or None in trs or unused or r.get('translation_sha256') != tr_hash(old): return
-    if len(old['segments']) != len(new['segments']): return
+    if carried is None or not (old and r) or not (carried or unused) or None in trs: return
+    if r.get('translation_sha256') != tr_hash(old): return
+    if len(old['segments']) != len(new['segments']) + len(unused): return
+    why = []
+    if carried: why.append('English changed only in spelling, link addresses or spacing')
+    if unused: why.append(f'{len(unused)} segment(s) now kept in English (revision log, dates)')
     r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
                                              'date': __import__('datetime').date.today().isoformat(),
-                                             'segments': len(carried),
-                                             'reason': 'English changed only in spelling, link addresses or spacing'})
+                                             'segments': len(carried) + len(unused),
+                                             'reason': '; '.join(why)})
     r['translation_sha256'] = tr_hash(new)
     r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+
+def close_fixed(path, lang, today=None):
+    """Mark the open critical/major findings as `fixed:` after Claude edited the text to answer them. A `fixed:` response
+    closes a finding only once the minimal-diff review of the edited segments has come back (status: delta_pending is
+    empty); new findings from that review stay open as usual (founder, Dec 20, 2026). Returns the ids marked."""
+    r = load(rfile(path, lang)); ids = []
+    if not r or not (delta_pending(r)[0] or r.get('delta_reviews')): return ids   # no minimal-diff review pending or done, so nothing can be marked fixed
+    pending = bool(delta_pending(r)[0])   # edits answering the findings are waiting for their review
+    resp = r.setdefault('responses', {})
+    for f in r.get('findings', []):
+        if f.get('severity') in BLOCK_SEVERITIES and (pending or not f.get('delta_review')) and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f['id'], '')):   # findings of a minimal-diff review stay open until fixed again
+            resp[f['id']] = 'fixed: text edited ' + (today or __import__('datetime').date.today().isoformat()) + '; the edited segments go to the next minimal-diff review'; ids.append(f['id'])
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    return ids
+
+def record_delta(path, lang, segments, reason, today=None):
+    """Minimal-diff review (founder, Dec 20, 2026). Claude translated only the changed sentences of an already reviewed
+    page: the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
+    1-based numbers of the changed segments. review.py sends just those segments in the next batch and then stamps
+    `delta_reviewed`; the rest of the page keeps its existing review. Returns False if there is no review to move."""
+    t = load(tfile(path, lang)); r = load(rfile(path, lang))
+    if not (t and r) or not segments: return False
+    r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
+                                             'date': today or __import__('datetime').date.today().isoformat(),
+                                             'segments': len(segments), 'delta': sorted(set(segments)), 'reason': reason})
+    r['translation_sha256'] = tr_hash(t)
+    r['source_sha256'] = sha(json.dumps([x['en'] for x in t['segments']], ensure_ascii=False))
+    with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
+    return True
+
+def delta_pending(r):
+    """1-based segment numbers waiting for a minimal-diff review, and how many delta reviews this review already had."""
+    ent = (r or {}).get('carried_over') or []
+    todo = sorted({n for e in ent if e.get('delta') and not e.get('delta_reviewed') for n in e['delta']})
+    done = sum(1 for e in ent if e.get('delta_reviewed'))
+    return todo, done
 
 # ---------- mechanical checks ----------
 
@@ -500,6 +577,80 @@ def _inline(s):
     code = sorted(re.findall(r'<code>(.*?)</code>', s, re.S))
     return tags, code
 
+# ---------- Dec 20, 2026 translation audit (founder approved the list): rules a program can check ----------
+# Hard errors (they were found in a real translation and no reviewer or digit check could see them):
+#  - a sat defined in words must be a hundred-millionth. The digit check cannot see number words, so a Hindi page said
+#    "one billionth" (सौ-करोड़वाँ) and passed it.
+#  - Hindi writes large numbers with the international words, never लाख/करोड़/अरब/खरब (GLOSSARY.md, Numbers).
+SAT_DEF = {
+    'es': r'cienmillon[eé]sima', 'pt-BR': r'cem milion[eé]simo|centésimo de milionésimo|cem milh|100\s?milh', 'zh-Hans': r'一亿分之一', 'ja': r'一億分の一',
+    'ko': r'일억분의 일', 'tr': r'yüz milyonda bir', 'vi': r'một phần trăm triệu|trăm triệu phần', 'hi': r'सौ मिलियन',
+    'id': r'seperseratus juta|seratus juta', 'de': r'hundertmillionstel',
+}
+HI_BANNED_NUMBER_WORDS = r'लाख|करोड़|करोड|अरब|खरब'
+
+def audit_errors(en, tr, lang):
+    """Errors for one segment from the Dec 20, 2026 translation audit (GLOSSARY.md "Core terms")."""
+    out = []
+    if re.search(r'\bsats?\b[^.]{0,40}hundred-millionth', plain(en), re.I) and not re.search(SAT_DEF[lang], plain(tr), re.I):
+        out.append(f'a hundred-millionth must be written as the glossary says ({SAT_DEF[lang]}): a sat is one hundred-millionth of a bitcoin')
+    if lang == 'hi' and re.search(HI_BANNED_NUMBER_WORDS, plain(tr)):
+        out.append('Hindi never uses लाख/करोड़/अरब/खरब (GLOSSARY.md, Numbers): write digits, or मिलियन/बिलियन')
+    return out
+
+# Warnings only (printed by `translate.py check` as LINT, never a failure: a live translation must not go offline over a
+# word list). Each pattern came from a real finding; see translations/README.md "Audit rules (Dec 20, 2026)".
+LINT = {
+    'es': [(r'\bagrup\w*', 'agrup-: batching is "lote", consolidation "consolidación"'), (r'\btú\b', 'address the reader as usted everywhere, headings included')],
+    'pt-BR': [],
+    'zh-Hans': [(r'归集|换手', 'exchange jargon: use 合并到一起 / 易手'), (r'(?<![=\w<])"(?![>\s])', 'use curly quotes “ ” in Chinese text')],
+    'ja': [(r'支出|消費', 'spent is 使われる / 使用, never 支出 or 消費 (expenditure)'), (r'小口|高齢化', '小口 reads as retail holders and 高齢化 as an ageing population: use 少額 / 古くなる'),
+           (r'盲検', '盲検 is clinical-trial vocabulary'), (r'取引(?!所)', 'transaction is トランザクション, not 取引')],
+    'ko': [(r'[가-힣]+(?:연구은|연구을)', 'particle disagrees with the final sound of the word before it'), (r'\?의', 'a study title was dropped into the sentence with no bracket'),
+           (r'거래(?!소)', 'transaction is 트랜잭션, not 거래'), (r'모으기|물량', 'retail-trading wording: coins are not collected or "volume"')],
+    'tr': [(r"\bcoin(?=[a-zçğıöşü])", "coin takes an apostrophe before a suffix (coin'ler)"), (r'el değiştir', 'el değiştirmek means changes hands (people): use hareket etmek for coins')],
+    'vi': [(r'coin[^.]{0,40}nắm giữ', 'nắm giữ is for people; for coins use chiếm'), (r'tiền thối', 'change is tiền thừa')],
+    'hi': [(r'(?<!बिट)कॉइन(?!बेस)', 'coin is सिक्का (title and body alike)'), (r'जमा करना', 'जमा करना reads as depositing or saving')],
+    'id': [(r'\b(?:hanyalah|benar-benar)\b', 'added intensifier or limiter'), (r'masa kepemilikan', 'holding period is lama dipegang')],
+    'de': [(r'\b(?:eine|einer|keine) Coin\b', 'Coin is masculine: ein Coin, einen Coin'), (r'\bAusgaben?\b', 'spent is ausgeben / das Ausgeben, never the noun Ausgabe(n) (expense)'),
+           (r'(?<![-\w])Chain\b', 'the chain is die Blockchain on every page')],
+}
+# A proof word the English does not use: hedges keep their strength (GLOSSARY.md, Hedges).
+PROOF = {'es': r'demuestr|prueba que|comprobad', 'pt-BR': r'prova que|comprovad|demonstr', 'zh-Hans': r'证明|证实', 'ja': r'証明|立証', 'ko': r'입증|증명',
+         'tr': r'kanıt', 'vi': r'chứng minh', 'hi': r'सिद्ध|प्रमाणित', 'id': r'terbukti|membuktikan|bukti', 'de': r'bewiesen|Beweis|belegt'}
+EN_PROOF = r'prov|proof|demonstrat|confirm|verif|evidence'
+COIN_WORD = {'es': r'moneda', 'pt-BR': r'moeda', 'zh-Hans': r'币', 'ja': r'コイン', 'ko': r'코인', 'tr': r'coin', 'vi': r'coin', 'hi': r'सिक्क', 'id': r'koin', 'de': r'Coin'}
+BITCOIN_WORD = r'bitcoin|ビットコイン|比特币|비트코인|बिटकॉइन'
+GLOSS_FIRST_USE = ('coinbase', 'Lightning')
+
+def lint_pairs(segs, trs, lang):
+    """Warnings for one translation: (segment number, message). Never blocks publication."""
+    out = []
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: continue
+        en, t = plain(s['en']), plain(tr)
+        out += [(i, m) for pat, m in LINT.get(lang, []) if re.search(pat, t)]
+        if re.search(PROOF[lang], t, re.I) and not re.search(EN_PROOF, en, re.I):
+            out.append((i, 'proof wording the English does not have (hedges keep their strength)'))
+        if s['kind'] in ('title', 'description') and re.search(r'\bcoins?\b', en, re.I) and re.search(COIN_WORD[lang], t, re.I) and not re.search(BITCOIN_WORD, t, re.I):
+            out.append((i, 'a title or description that says coin must also say bitcoin (the word can mean currency or a cryptocurrency)'))
+    extra = (load(os.path.join(TDIR, 'lint-extra.json')) or {}).get(lang, [])
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: continue
+        en, t = plain(s['en']), plain(tr)
+        for r in extra:
+            if r.get('en_trigger') and not re.search(r['en_trigger'], en, re.S): continue
+            m = re.search(r['re'], t)
+            if m: out.append((i, f'{r["why"]} (found "{m.group(0)[:30]}")'))
+    joined = [(i, plain(tr)) for i, tr in enumerate(trs, 1) if tr is not None]
+    for w in GLOSS_FIRST_USE:
+        for i, t in joined:
+            m = re.search(w, t, re.I)
+            if m:
+                if not re.search(r'[(（\[]', t[m.end():m.end() + 60]): out.append((i, f'gloss {w} at first use on the page, in brackets'))
+                break
+    return out
+
 def check_pairs(segs, trs, lang):
     """Errors that block publication. Each error names the segment number (as in review bundles)."""
     errs = []
@@ -515,6 +666,7 @@ def check_pairs(segs, trs, lang):
             if ce != ct: errs.append(f'[{i}] inline code changed (code is never translated)')
         elif re.search(r'[<>"]', tr):
             errs.append(f'[{i}] {s["kind"]} must be plain text without < > or "')
+        errs += [f'[{i}] {e}' for e in audit_errors(s['en'], tr, lang)]
         peer = sum(len(re.findall(p, plain(tr), re.I)) for p in LANGS[lang]['peer'])
         if peer > len(re.findall(EN_PEER, plain(s['en']), re.I)):
             errs.append(f'[{i}] says "peer review", which the English does not (AI review is never called peer review)')
@@ -523,6 +675,11 @@ def check_pairs(segs, trs, lang):
             if s['kind'] == kind and not lo <= len(html.unescape(tr)) <= hi:
                 errs.append(f'[{i}] {kind} must be {lo} to {hi} characters (now {len(html.unescape(tr))})')
     return errs
+
+def lint_inputs(doc, path, lang):
+    """(segments, matched translations, language) for lint_pairs."""
+    segs = extract(doc); trs, _ = match(segs, load(tfile(path, lang)) or {'segments': []})
+    return segs, trs, lang
 
 def status(path, doc, lang):
     """(state, details). state: missing | incomplete | failing | unreviewed | blocked | ready."""
@@ -535,9 +692,32 @@ def status(path, doc, lang):
     r = load(rfile(path, lang))
     if not r or r.get('translation_sha256') != tr_hash(t): return 'unreviewed', []
     resp = r.get('responses') or {}
+    judged = not delta_pending(r)[0]   # a `fixed:` response counts only once the minimal-diff review of the edited segments is back
     open_f = [f'{f["id"]} ({f["severity"]}): {f.get("problem", "")[:90]}' for f in r.get('findings', [])
-              if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation):\s*\S', resp.get(f['id'], ''))]
+              if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation' + ('|fixed' if judged else '') + r'):\s*\S', resp.get(f['id'], ''))]
     return ('blocked', open_f) if open_f else ('ready', [])
+
+# ---------- editorial stability (founder, Dec 19, 2026) ----------
+# A study or methods note is first translated once its English has settled, not on a fixed wait: it is published, the
+# post-release cold read is done, no substantive change to it is pending, and its reusable text passes the writing
+# standard. `translate.py settle <path>` records that in translations/settled.json; `todo` lists a new page only after.
+# Site pages and the landing pages are not gated, and a page that already has a translation keeps being maintained.
+def settled_file(): return os.path.join(TDIR, 'settled.json')
+
+def settled(path):
+    return ((load(settled_file()) or {}).get('pages') or {}).get(path)
+
+def needs_settling(path):
+    """True for a study or methods note with no translation yet and no settled record."""
+    if path in SITE_PAGES or path in (HOME, '/'): return False
+    if any(os.path.isfile(tfile(path, l)) for l in LANGS): return False
+    return settled(path) is None
+
+def record_settled(path, note, today=None):
+    d = load(settled_file()) or {'note': 'Pages whose English has settled (translations/README.md, "When a page is first translated").', 'pages': {}}
+    d.setdefault('pages', {})[path] = {'date': today or __import__('datetime').date.today().isoformat(), 'cold_read': note}
+    d['pages'] = dict(sorted(d['pages'].items()))
+    with open(settled_file(), 'w', encoding='utf-8') as fh: fh.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 def pages_with_translations():
     """English paths (e.g. /research/<slug>/) that have a translations folder."""
@@ -610,7 +790,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     # relative links and images point back to the English page's files (data, charts, code)
     def rel(m):
         v = m.group(2)
-        if re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)
+        if v == '…' or re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)  # '…' = the shortened example snippet in the embed note
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
@@ -631,8 +811,8 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
 def mark_english(doc, path, base, langs):
-    """Adds hreflang links to the English page. No visible language switch (founder, Dec 12, 2026): readers reach
-    their language's page through search engines and AI tools (hreflang, sitemap, llms files), not through links."""
+    """Adds hreflang links to the English page. Readers reach their language's page through search engines and AI tools
+    (hreflang, sitemap, llms files) and, since Dec 18, 2026, through the footer language menu (build.py add_language_menu)."""
     # remove a language switch left by an earlier pass; the page's own <!--tr-->/<!--en-only--> blocks (byline,
     # listen box, use-this-study bar, per-chart embed links, support box) belong to the English page and must stay
     doc = re.sub(r'<!--tr--><p class="langs">.*?<!--/tr-->\n?', '', doc, flags=re.S)
