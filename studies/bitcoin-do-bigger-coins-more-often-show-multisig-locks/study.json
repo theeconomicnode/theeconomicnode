@@ -271,6 +271,30 @@
    "alternative": "Dollar bands instead of bitcoin bands",
    "result": "fails",
    "note": "Contradicted in 2020–22 and 2023–25: the share kept rising to $10,000–100,000."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Change outputs, consolidation and fee-driven coin selection sorting coins into sizes",
+   "result": "not tested",
+   "note": "Not tested. Wallet mechanics could produce a pattern across sizes without any difference in how coins of each size are held."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Age of the script formats in use at each coin size",
+   "result": "not tested",
+   "note": "Not tested. The P2WSH-only check looks at one format; no check holds the format mix fixed across sizes."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Verifying that the spending path needed several signatures",
+   "result": "not tested",
+   "note": "Not tested. The classifier reads the m-of-n pattern; it does not check how many keys had to sign, and it does not recognise Taproot script-path thresholds."
+  },
+  {
+   "finding": "F1",
+   "alternative": "One or a few services producing most multisig spends in a band",
+   "result": "not tested",
+   "note": "Not tested. Services cannot be identified from the chain."
   }
  ],
  "findings": [
@@ -342,5 +366,20 @@
   }
  ],
  "search_title": "Bitcoin multisig locks by coin size, 2013–2025",
- "search_description": "On Bitcoin, coins of 0.1–1 bitcoin revealed multisig locks at least four times as often as coins under 0.01 in 2017–25; Taproot limits 2023–25."
+ "search_description": "On Bitcoin, coins of 0.1–1 bitcoin revealed multisig locks at least four times as often as coins under 0.01 in 2017–25; Taproot limits 2023–25.",
+ "at_a_glance": {
+  "question": "When a single bitcoin coin is spent, does the share revealing a multisig lock rise with the coin's size, and does it keep rising for the biggest coins?",
+  "data": "Every input of every non-coinbase transaction, January 1, 2013 to December 17, 2025, read from a full node by a frozen, published scan; the 1-in-100 discovery sample is set aside",
+  "sample": "About 99 in 100 transactions, never read before the run; single-input spends in six coin sizes and four periods, from 876,570 inputs (100+ BTC, 2023–25) to 303,607,620 (under 0.01 BTC, 2023–25)",
+  "measure": "Share of single-input spends whose script or witness shows an m-of-n multisig pattern, by coin size and period; H1 ratio = share at 0.1–1 BTC ÷ share under 0.01 BTC; H2 ratios = larger sizes ÷ 0.1–1 BTC",
+  "result": "H1 ratio: 4.23 in 2017–19 (95% block-bootstrap interval 3.43 to 5.01), 5.78 in 2020–22 (5.22 to 6.34), 23.66 in 2023–25 (19.96 to 28.40). H2: every simultaneous 95% upper bound is below 1.5 in those three periods",
+  "set_in_advance": "Two hypotheses with their bars, timestamped on Bitcoin the day before the run, after exploring a 1-in-100 sample of every year. A seed deviation in the first run was corrected by a rerun; no label or point estimate changed. Same history, not later data",
+  "verdicts": [
+   "H1, multisig several times as common at 0.1–1 BTC as under 0.01 BTC: holds in 2017–19, 2020–22, 2023–25",
+   "H2, no rise of 50% or more above 0.1–1 BTC: holds in the same three periods",
+   "2013–16: insufficient evidence",
+   "Outcome: consistent across eras"
+  ],
+  "main_threat": "What spending reveals, not how coins are held: Taproot single-signature spends can hide multisig, and counting all of them reverses the 2023–25 ratio (0.86). Grouped by dollar value, bigger coins keep climbing, so H2 holds in bitcoin bands only"
+ }
 }
