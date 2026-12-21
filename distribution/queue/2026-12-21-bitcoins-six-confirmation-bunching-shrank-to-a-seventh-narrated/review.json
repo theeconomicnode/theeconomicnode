@@ -1,6 +1,6 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "50be2fd85467846f43070589f1f6d1ed8b91b935bd61946195ad6a25b79b188a",
+ "post_sha256": "dd75a9d2a7273c05f2b157d6e39c00ca342c0f7dd00b28465477af70c795a40f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,47 +8,45 @@
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0451,
+ "cost_usd": 0.0461,
  "usage": {
-  "prompt_tokens": 25145,
-  "completion_tokens": 3993,
-  "total_tokens": 29138,
+  "prompt_tokens": 25169,
+  "completion_tokens": 4185,
+  "total_tokens": 29354,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3585,
+   "reasoning_tokens": 3820,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description conveys the finding and its main limit, but the title risks implying the study answers a safety question. The earlier period behind the comparison should also be named.",
+ "verdict": "The finding and its limits are accurately compressed. Unexplained jargon in the description blocks publication.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "Video title",
-   "problem": "“Do Bitcoin transactions still need 6 confirmations” implies they once needed them and can be read as a question about safe waiting. The study says six confirmations were a rule of thumb, not a Bitcoin requirement, and does not determine a safe wait.",
-   "fix": "No rule of Bitcoin ever required an hour's wait."
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, study link",
+   "problem": "“Frozen protocol” is unexplained research jargon in the post text.",
+   "fix": "Replace the link introduction with “The study, with its limits and evidence:”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
+   "severity": "minor",
+   "rule": 0,
    "where": "YouTube part 1",
-   "problem": "“Once” does not tell a cold reader which earlier period is the basis for “about a seventh as large.” The approved comparison is with 2015–18.",
-   "fix": "In 2015–18, coins about an hour old were spent unusually often."
+   "problem": "“Bitcoin's record shows coins, not people” repeats the preceding explanation that the record “shows coins, not people.”",
+   "fix": "Shorten the limit to: “What it doesn't show: this finding cannot show that anyone ever waited an hour, or waits less now. Nor does it say what wait is safe.”"
   }
  ],
  "could_not_verify": [
-  "The video's length, chapter timings, narration, subtitles, cards and chart presentation, including whether the chart retains its source, units, dates and caption.",
-  "Whether the narration uses Phonon and reproduces the published text as described.",
-  "Whether every narrated word was approved by a human editor.",
-  "Whether the study summary is available in the project's podcast."
+  "The video itself was not supplied, so its narration cannot be checked against the published text or the claims about the voice, duration, chapters and subtitles.",
+  "Whether the chart as shown in the video retains its source, units, date range and caption."
  ],
  "responses": {}
 }

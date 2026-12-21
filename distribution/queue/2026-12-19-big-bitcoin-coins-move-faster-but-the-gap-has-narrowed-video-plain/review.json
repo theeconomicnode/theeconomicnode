@@ -1,0 +1,61 @@
+{
+ "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
+ "post_sha256": "d31989f6cba9c843ab476457b304799574a83388fd4681f359c28f86f2835745",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "345223f1e19e00b1fc5fdfbb14aa62d7c6ee7840e3f20fbe3fbdb5782a6f65e7",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0573,
+ "usage": {
+  "prompt_tokens": 33754,
+  "completion_tokens": 4719,
+  "total_tokens": 38473,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4217,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The social versions track the source. The YouTube opening and video description need small clarity changes; the supplied material does not establish everything shown on screen.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1, opening line",
+   "problem": "“On Bitcoin, big coins move faster” states the historical finding as a present-tense general rule.",
+   "fix": "Change the line to “On Bitcoin, big coins moved faster, but the gap narrowed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, opening",
+   "problem": "“On Bitcoin, big coins move faster, but the gap has narrowed” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “With cash, the size of a note is a clue.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, slope-chart description",
+   "problem": "The description lists “43.7, 74.4, 16.8” and a fitted gap of “54 times, 38 times, then 6.5 times” across “three eras” without identifying the periods for the figures.",
+   "fix": "Cut the two sentences listing the figures."
+  }
+ ],
+ "could_not_verify": [
+  "Whether both on-screen charts retain their source lines, units, full period labels and captions; the chart images are not supplied.",
+  "Whether every sentence on screen comes from the page: the two additional cards are not transcribed.",
+  "Whether the narration uses Phonon and whether that model is open source; the supplied source and alt text do not establish this."
+ ],
+ "responses": {}
+}
