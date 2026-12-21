@@ -310,7 +310,7 @@ def main(out):
     rr = ratio_rows(r)
     open(os.path.join(out, 'ratios.svg'), 'w', encoding='utf-8').write(ratio_svg(*RATIO_T, rr, desc='; '.join(f'{lab} x{v:.3f}' for lab, v, _ in rr) + '.'))
     sr = share_rows(r)
-    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'), gaps={2: '2021–22|not tested'},
+    open(os.path.join(out, 'share.svg'), 'w', encoding='utf-8').write(bars_svg(*SHARE_T, sr, note=SHARE_NOTE, ids=('ts', 'ds'), gaps={2: '2021–22|held out of|testing'},
         desc='Share of identified change sent back to an old-style address: ' + '; '.join(f'{x[0]} {x[1]:.1f}%' for x in sr if x) + '.'))
     cr = count_rows(r)
     open(os.path.join(out, 'count.svg'), 'w', encoding='utf-8').write(bars_svg(*COUNT_T, cr, note=COUNT_NOTE, ids=('tn', 'dn'), vmax=80.0,
