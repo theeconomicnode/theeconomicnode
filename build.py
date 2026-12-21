@@ -87,6 +87,7 @@ def subs(text):
                 .replace('{{latest_publication}}', latest_publication())
                 .replace('{{home_signup}}', home_signup())
                 .replace('{{studies_published}}', studies_published())
+                .replace('{{about_changes}}', about_changes())
                 .replace('{{trust_summary}}', trust_summary())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
                 .replace('{{territories}}', territories_html())
@@ -308,6 +309,29 @@ def follow_box(slug):
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
             f'<a href="/subscribe/">our other channels</a>.</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
+
+def change_counts():
+    """(changes listed, studies with a change log, changes that affected a conclusion) across published studies, counted
+    as the Corrections page counts them: a study's first release is not a change."""
+    n_all = n_studies = n_aff = 0
+    for s in (x for x in REG['studies'] if x.get('published')):
+        log = study_json(s['slug']).get('changelog') or []
+        if not log: continue
+        fr = first_release(log)
+        changes = [c for k, c in enumerate(log) if k != fr]
+        n_all += len(changes); n_studies += 1
+        n_aff += sum(1 for c in changes if c.get('affects_conclusion'))
+    return n_all, n_studies, n_aff
+
+def about_changes():
+    """About, "What if it is wrong?": the count of listed changes, computed so the line cannot go stale, kept in English
+    on translated pages like other count lines. Also opens a folded section when a link points at it (/about/#check)."""
+    n_all, _, n_aff = change_counts()
+    line = (f'{n_all} change{"" if n_all == 1 else "s"} so far. ' +
+            ('None of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.'))
+    js = ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
+    return f'<!--tr-keep:inline--><p class="muted qa-count">{line}</p><!--/tr-keep-->' + js
 
 def studies_published():
     """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
@@ -651,11 +675,11 @@ def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
             f'<br><small>{html.escape(summary)}</small></li>')
 
-NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
-              'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+              'it explains how we work. It is not one of our studies and reports no new finding.</p></aside>\n')
 # Guides (the "Using our research" series) carry their own label since Dec 18, 2026; same page template and markup as a methods note.
-NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Guide: how to use our research, not an empirical finding.</b> '
-                  'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>About this page:</b> '
+                  'it shows how to use what we publish. It is not one of our studies and reports no new finding.</p></aside>\n')
 
 def note_type(meta):
     """The one-line type statement for a methods note, by series."""
@@ -667,7 +691,7 @@ def note_page(meta, body):
     'About this note' block at the end. Every methods note gets the same frame."""
     kicker = (f'<p class="kicker">{badge(note_kind(meta))} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
-    m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
+    m = re.search(r'<p class="lede">.*?</p>\n(?:<p class="eg">.*?</p>\n)?', body, re.S)
     label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
     body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
@@ -2083,8 +2107,10 @@ def chart_short_title(c):
 def chart_shown_title(st, c):
     """The one title a chart is shown under: the title drawn in its image, read from the published chart file, so the
     gallery, the chart page and the picture never carry different titles (founder approval, December 20, 2026, chart
-    audit: readers who saw a stronger title beside a chart left believing more than the study shows). The search title
-    in content/chart-titles.json stays the browser and search-result title only. Falls back to it, then to the caption."""
+    audit: readers who saw a stronger title beside a chart left believing more than the study shows). It is also the
+    browser and search-result title (founder, December 20, 2026, remaining-pages audit: a second, measure-style search
+    title drew fewer taps than the plain one, and four charts with no entry showed a caption cut mid-sentence). An entry
+    in content/chart-titles.json is used only for a chart with no title drawn in it; then the start of the caption."""
     import standalone_check
     p = os.path.join(ROOT, 'studies', st['slug'], 'outputs', c.get('file') or '')
     drawn = ''
@@ -2175,8 +2201,8 @@ def chart_pages():
         siblings[st['slug']].append((slug, chart_shown_title(st, c)))
     for st, sj, c, slug, img_name, src, generated in entries:
         url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
-        search = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
-        title = chart_shown_title(st, c)   # shown beside the picture; `search` is the browser and search-result title
+        title = chart_shown_title(st, c)   # the one title: beside the picture, in the gallery, in the browser tab and in search results
+        search = title
         alt = c.get('alt') or c.get('caption') or title
         cap = c.get('caption') or ''
         qual = sj.get('does_not_show') or ''
@@ -2221,7 +2247,9 @@ def chart_pages():
         desc = cap or alt
         if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
         desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
-        seo = search if len(search) <= 60 else search[:60].rsplit(' ', 1)[0].rstrip(',;:(')
+        # In full. A chart title is at most 80 characters (tools/standalone_check.py); a longer one, which that check
+        # already reports, is cut at a word so that no booked release is stopped by a title (chart_pages_check warns).
+        seo = search if len(search) <= 80 else search[:80].rsplit(' ', 1)[0].rstrip(',;:(') + '…'
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
@@ -2552,8 +2580,16 @@ def chart_pages_check():
         if state in ('missing', 'stale'):
             print(f'WARNING: {where}: ' + ('no phone version' if state == 'missing' else 'phone version predates the current chart')
                   + f', so phones get the desktop card (run node tools/cards/phone_charts.mjs {st["slug"]})')
-        if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
-            print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
+        # One title per chart (warnings, not failures, so a booked release is never stopped by a title).
+        shown = chart_shown_title(st, c)
+        mt = re.search(r'<title>(.*?)</title>', doc, re.S)
+        if len(shown) > 80:
+            print(f'WARNING: {where}: the chart title is {len(shown)} characters, so the browser title is cut; keep it to 80')
+        elif shown.endswith('…'):
+            print(f'WARNING: {where}: the chart has no title drawn in its image and none in content/chart-titles.json, '
+                  f'so its title is the start of its caption, cut off ("{shown}"); draw the title in the chart')
+        elif mt and not re.sub(r'\s+', ' ', html.unescape(mt.group(1))).startswith(shown):
+            print(f'WARNING: {where}: the browser title does not start with the chart\'s own title ("{shown}")')
     return bad
 
 def feed_did_json():
@@ -4034,6 +4070,8 @@ def seo_check(files):
         # translated pages use their language's limits (CJK characters are about twice as wide in search results)
         lang = (re.search(r'<html lang="([^"]+)"', doc) or [None, 'en'])[1]
         tl, dl = next(((v['title'], v['desc']) for v in TR_LANGS.values() if v['html_lang'] == lang), ((10, 62), (50, 160)))
+        if re.match(r'charts/[^/]+/index\.html$', rel):
+            tl = (tl[0], 80)   # a chart page's title is the chart's own title, in full (at most 80 characters), never cut
         if not title or not (tl[0] <= len(html.unescape(title.group(1))) <= tl[1]): bad.append(f'{rel}: title missing or not {tl[0]}-{tl[1]} characters')
         if not desc or not (dl[0] <= len(html.unescape(desc.group(1))) <= dl[1]): bad.append(f'{rel}: description missing or not {dl[0]}-{dl[1]} characters')
         if h1 != 1: bad.append(f'{rel}: {h1} h1 headings (want 1)')

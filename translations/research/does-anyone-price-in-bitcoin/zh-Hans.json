@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Does anyone price in bitcoin?",
-   "tr": "有人用比特币定价吗？"
+   "en": "Is anything priced in bitcoin, or is it all dollars?",
+   "tr": "有什么是用比特币定价的，还是全部以美元定价？"
   },
   {
    "kind": "description",
@@ -14,13 +14,13 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.2 · Published December 10, 2026</span>",
-   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.2 · 发布于2026年12月10日</span>"
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.3 · Published December 10, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.3 · 发布于2026年12月10日</span>"
   },
   {
    "kind": "text",
-   "en": "Does anyone price in bitcoin?",
-   "tr": "有人用比特币定价吗？"
+   "en": "Is anything priced in bitcoin, or is it all dollars?",
+   "tr": "有什么是用比特币定价的，还是全部以美元定价？"
   },
   {
    "kind": "text",
@@ -99,13 +99,13 @@
   },
   {
    "kind": "text",
-   "en": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.",
-   "tr": "如果你听说现在的价格是用比特币定的，这项取整测量几乎不支持这种说法。如果你听说根本没有人用比特币算账，这也说过头了：按步长更小的 1,000 sats 判据，按比特币计为整额的金额仍多于按美元计为整额的金额。我们能展示的是金额在链上如何书写。这不是任何商店的要价，也完全不涉及比特币作为投资的问题。"
+   "en": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges.",
+   "tr": "如果你听说现在的价格是用比特币定的，这项取整测量几乎不支持这种说法。如果你听说根本没有人用比特币算账，这也说过头了：按步长更小的 1,000 sats 判据，按比特币计为整额的金额仍多于按美元计为整额的金额。我们能展示的是金额在链上如何书写。这不是任何商店的要价。"
   },
   {
    "kind": "text",
-   "en": "Round bitcoin amounts have faded among small outputs",
-   "tr": "小额输出中按比特币计为整额的金额已不那么常见"
+   "en": "Round bitcoin amounts became much rarer among small amounts",
+   "tr": "小额金额中按比特币计为整额的已少见得多"
   },
   {
    "kind": "text",
@@ -149,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Large outputs are round in bitcoin more often; small ones lean to dollars",
-   "tr": "大额输出更常按比特币计为整额；小额输出的整额占比偏向美元"
+   "en": "Large bitcoin amounts are more often round in bitcoin than in dollars",
+   "tr": "大额比特币金额更常按比特币计为整额，而不是按美元计为整额"
   },
   {
    "kind": "text",
@@ -324,8 +324,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Built on by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Which currencies do Bitcoin amounts round to?</a>.",
-   "tr": "<b>在此基础上的研究：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">比特币金额以哪种货币取整？</a>。"
+   "en": "<b>Built on by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Dollars, euros or yen: which shows up most in Bitcoin?</a>.",
+   "tr": "<b>在此基础上的研究：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Dollars, euros or yen: which shows up most in Bitcoin?</a> [美元、欧元还是日元：哪种在比特币中最常出现？]。"
   },
   {
    "kind": "text",
@@ -409,6 +409,16 @@
   },
   {
    "kind": "text",
+   "en": "Our words: \"confirmed, narrower\" is an outcome class the protocol set before the run. \"Round in dollars\" is always the net share: outputs near a round dollar figure minus the share expected there by chance. \"Simple\", \"batch\" and \"consolidation\" are transaction shapes, defined below. \"Calm days\" are days with a small price range. \"Territory\" is our own grouping of research areas.",
+   "tr": "我们的用语：“已确认，范围更窄”是方案在运行前设定的一个结果类别。“按美元计为整额”始终指净占比：接近某个美元整额的输出占比，减去偶然预计会落在该处的占比。“简单”“批量”和“合并”是交易形态，定义见下文。“平静日”是价格波幅较小的日子。“领域”是我们自己对研究方向所作的分组。"
+  },
+  {
+   "kind": "text",
+   "en": "Multiple tests: six tests (T1 to T6) and two amendment checks (A1, A2), each a pass or fail on its own rule, combined by the protocol's outcome table. No correction for multiple tests was made; the amendment says its two checks are reported without further adjustment. The yearly shares are counts over all eligible outputs, so they carry no sampling interval; only the calm-day comparison has intervals.",
+   "tr": "多重检验：共六项检验（T1 至 T6）和两项修订检验（A1、A2），各按自己的规则判定通过或未通过，再由方案的结果表合并。未做多重检验校正；修订规定其两项检验按原样报告，不再作进一步调整。各年占比是对全部符合条件的输出所作的计数，因此不带抽样区间；只有平静日比较带有区间。"
+  },
+  {
+   "kind": "text",
    "en": "Territory: Human economic behavior · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node",
    "tr": "领域：人类经济行为 · 比特币区块链上高度为 0 至 979,414 的所有区块；仅纳入有价格数据的日期内的输出，2010年8月16日至2026年12月9日 · 简单交易中的输出 · 数据来自我们自己的全节点"
   },
@@ -479,7 +489,7 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"fmeta\"><a href=\"#finding-I4\">Finding 6</a> · Inference · <b>Supported</b></span><br>Dollars first lead in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I4\">Finding 6</a> · Inference · <b>Supported</b></span><br>The lasting dollar lead starts in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
    "tr": "<span class=\"fmeta\"><a href=\"#finding-I4\">发现 6</a> · 推断 · <b>得到支持</b></span><br>无论按全部日期还是平静日，美元的持续领先都始于 2025 年；在平静日，美元在 2020–22 年也领先，而 2023–24 年均按规则判为“持平”。"
   },
   {
@@ -574,6 +584,41 @@
   },
   {
    "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "数据来源与提取"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 0 to 979,414 (December 9, 2026). No data vendor is used for chain data.",
+   "tr": "<b>来源：</b>比特币的公开区块链，从运行 Bitcoin Core（版本 31.1）的全节点读取，区块 0 至 979,414 的每个区块（2026年12月9日）。链上数据不使用任何数据供应商。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one pass over every transaction. Each eligible output is valued at the day's closing price and counted by day, transaction shape and size class: how many there are, how many are an exact multiple of each bitcoin unit, and how many fall near a round dollar figure or in the chance bands.",
+   "tr": "<b>提取：</b>对每笔交易遍历一次。每个符合条件的输出按当日收盘价估值，并按日期、交易形态和规模类别计数：共有多少个，其中有多少个恰为各比特币单位的整数倍，以及有多少个接近某个美元整额或落入偶然基线区间。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prices:</b> the daily US dollar close from <a href=\"https://bitview.space\">Bitview</a>, one per UTC day from August 16, 2010. Calm days are classified from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The SHA-256 of both files as used is in study.json.",
+   "tr": "<b>价格：</b>来自 <a href=\"https://bitview.space\">Bitview</a> 的每日美元收盘价，自2010年8月16日起每个 UTC 日一个。平静日根据 <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 公开的 XBT/USD 成交历史划分。所用两个文件的 SHA-256 在 study.json 中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> outputs under 1,000 sats, data (OP_RETURN) outputs, coinbase outputs, and days before the first closing price.",
+   "tr": "<b>排除的内容：</b>低于 1,000 sats 的输出、数据（OP_RETURN）输出、coinbase 输出，以及首个收盘价之前的日期。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily table</a> every frozen test reads, and the calm-day check's frozen output. The published script reruns the frozen tests on the daily table.",
+   "tr": "<b>公开的内容：</b>每项冻结检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>，以及平静日检验生成并冻结的结果。公开的脚本在每日汇总表上重跑冻结检验。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the two price files, which are not ours to relicense; the data notes say how to rebuild them. The scan script is published unchanged (<a href=\"/research/does-anyone-price-in-bitcoin/materials/#extraction\">econ_scan.py</a>; its SHA-256 is in study.json). So the tests can be rebuilt from the package; the extraction from the blockchain and the calm-day check need the price files.",
+   "tr": "<b>未公开的内容：</b>这两个价格文件，我们无权为其重新授予许可；数据说明解释了如何重建它们。扫描脚本原样公开（<a href=\"/research/does-anyone-price-in-bitcoin/materials/#extraction\">econ_scan.py</a>；其 SHA-256 在 study.json 中）。因此，检验可以根据该包重建；从区块链提取数据以及平静日检验则需要价格文件。"
+  },
+  {
+   "kind": "text",
    "en": "Can the two measures be compared?",
    "tr": "两项指标可以比较吗？"
   },
@@ -659,8 +704,18 @@
   },
   {
    "kind": "text",
-   "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 (December 9, 2026, 15:59 UTC) and 979,463 (19:38 UTC), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10 at 11:16 UTC (calm-day check at 14:51 UTC). 2026 figures are partial: to December 9 (to December 8 for calm days).",
-   "tr": "确认方案及其修订分别在比特币区块 979,441（2026年12月9日 15:59 UTC）和 979,463（19:38 UTC）中加盖了时间戳，时间均早于打开第二次扫描生成的结果。在 T1 之前，我们核实价格文件与第一次扫描的逐字节相同：两次扫描使用同一文件，SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>，已于12月9日记录在我们的决策日志中，也记录在运行日志中。时间戳证明这些方案文件在何时已经存在。它们无法证明结果何时首次被查看；这由我们的运行日志记录。检验于12月10日 11:16 UTC 原样运行了一次（平静日检验在 14:51 UTC）。2026 年数字未覆盖全年：截至12月9日（平静日截至12月8日）。"
+   "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 and 979,463 (both December 9, 2026), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10, 2026, the day after both timestamps; the calm-day check ran a few hours later the same day. 2026 figures are partial: to December 9 (to December 8 for calm days).",
+   "tr": "确认方案及其修订分别在比特币区块 979,441 和 979,463 中加盖了时间戳（均在2026年12月9日），时间早于打开第二次扫描生成的结果。在 T1 之前，我们核实价格文件与第一次扫描的逐字节相同：两次扫描使用同一文件，SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>，已于12月9日记录在我们的决策日志中，也记录在运行日志中。时间戳证明这些方案文件在何时已经存在。它们无法证明结果何时首次被查看；这由我们的运行日志记录。检验于2026年12月10日，即两个时间戳之后的一天，原样运行了一次；平静日检验在同一天几个小时后运行。2026 年数字未覆盖全年：截至12月9日（平静日截至12月8日）。"
+  },
+  {
+   "kind": "text",
+   "en": "For a year, a transaction shape and a size class, with n eligible outputs:",
+   "tr": "对于某一年、某一交易形态和某一规模类别，符合条件的输出有 n 个："
+  },
+  {
+   "kind": "text",
+   "en": "How many outputs the headline rows rest on: small outputs in simple transactions numbered 70,736,591 in 2025 and 125,835,765 in 2026 (to December 9). A period figure, such as 2015–19, is the mean of the yearly shares, not a pooled share.",
+   "tr": "主要结果各行所依据的输出数量：简单交易中的小额输出，2025 年为 70,736,591 个，2026 年（截至12月9日）为 125,835,765 个。时段数字（例如 2015–19）是各年占比的平均值，而不是合并后的占比。"
   },
   {
    "kind": "text",
@@ -801,6 +856,11 @@
    "kind": "text",
    "en": "Under the protocol's outcome table, this combination is <b>\"confirmed, narrower\"</b>. The dollar lead holds only when bitcoin rounding is counted at 10,000 sats or above, the 1,000-sat result is stated next to the headline, and the decline stands. No result here shows that goods or services are priced in dollars. The 10,000-sat decline (16.24% in 2015–19 against 2.99% in 2022–26) was not a frozen test and is descriptive only.",
    "tr": "按方案的结果表，这一组合属于<b>“已确认，范围更窄”</b>。美元领先只在以 10,000 sats 或更大的步长判定比特币整额时成立，1,000 sats 判据的结果与主要结果并列说明，且下降成立。这里没有任何结果表明商品或服务以美元计价。10,000 sats 整数倍占比的下降（2015–19 年 16.24%，2022–26 年 2.99%）不是冻结检验，仅为描述性结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two figures that look alike or look different, and why.</b> T5 and the first A1 figure both print as 21.46%. They are two numbers: 21.458% with all of 2015, and 21.463% with July to September 2015 removed. Removing the spam months barely moves the 2015–19 mean. Separately, the article gives the 2025 dollar share on the calmest days as 5.5%, while the calm-day table below gives 4.965% for 2025. They use different cut-offs: 5.5% is for days with a price range under 2% (5.470%), and 4.965% is for days within about 3%, the cut-off the amendment fixed.",
+   "tr": "<b>两组数字，看似相同或看似不同，及其原因。</b>T5 和 A1 的第一个数字都显示为 21.46%。它们是两个不同的数字：包含全部 2015 年时为 21.458%，去掉 2015 年七月至9月后为 21.463%。去掉垃圾交易月份几乎不改变 2015–19 年的平均值。另外，文章给出最平静日子里 2025 年的美元占比为 5.5%，而下方平静日表格给出 2025 年为 4.965%。两者采用不同的界限：5.5% 针对价格波幅低于 2% 的日子（5.470%），4.965% 针对波幅约在 3% 以内的日子，即修订所确定的界限。"
   },
   {
    "kind": "text",
@@ -1209,8 +1269,8 @@
   },
   {
    "kind": "text",
-   "en": "Dollar rounding shows most on calm days",
-   "tr": "美元整额在平静日最明显"
+   "en": "Round-dollar bitcoin amounts show up most on calm price days",
+   "tr": "按美元计为整额的比特币金额在价格平静日最常出现"
   },
   {
    "kind": "text",
@@ -1304,8 +1364,8 @@
   },
   {
    "kind": "text",
-   "en": "Since 2025, dollars lead on all days and on calm days",
-   "tr": "自 2025 年起，无论按全部日期统计还是仅按平静日统计，美元整额占比都领先"
+   "en": "Since 2025, round dollars lead round bitcoin among small amounts",
+   "tr": "自 2025 年起，小额金额中按美元计为整额的占比高于按比特币计为整额的"
   },
   {
    "kind": "text",
@@ -1384,8 +1444,8 @@
   },
   {
    "kind": "text",
-   "en": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.",
-   "tr": "如果你听说现在的价格是用比特币定的，这项取整测量几乎不支持这种说法。链上小额金额很少按比特币计为整额，而且这种情况比十年前更少见。如果你听说根本没有人用比特币算账，这也说过头了：按步长更小的 1,000 sats 判据，按比特币计为整额的金额仍多于按美元计为整额的金额。如果你自己使用比特币，你在钱包里输入的金额，无论以美元还是 sats 计，正是本研究所统计的对象。我们能展示的是金额在链上如何书写。这不是任何商店的要价，也完全不涉及比特币作为投资的问题。"
+   "en": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges.",
+   "tr": "如果你听说现在的价格是用比特币定的，这项取整测量几乎不支持这种说法。链上小额金额很少按比特币计为整额，而且这种情况比十年前更少见。如果你听说根本没有人用比特币算账，这也说过头了：按步长更小的 1,000 sats 判据，按比特币计为整额的金额仍多于按美元计为整额的金额。如果你自己使用比特币，你在钱包里输入的金额，无论以美元还是 sats 计，正是本研究所统计的对象。我们能展示的是金额在链上如何书写。这不是任何商店的要价。"
   },
   {
    "kind": "text",
@@ -1504,8 +1564,43 @@
   },
   {
    "kind": "text",
-   "en": "Audit trail: how this was checked",
-   "tr": "审计记录：核查方式"
+   "en": "Data and code",
+   "tr": "数据与代码"
+  },
+  {
+   "kind": "text",
+   "en": "Everything below is in the <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">study's research materials</a>, hosted on this site.",
+   "tr": "以下所有内容都在本站托管的<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">研究材料</a>中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily aggregate table</a> the tests read (counts by day, transaction shape and size, 2010-08-16 to 2026-12-09) and the calm-day check's frozen output. The two price series are not ours to relicense: the daily USD close from <a href=\"https://bitview.space\">Bitview</a> and the daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The data notes say how to rebuild them.",
+   "tr": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和输出金额档汇总的计数，2010年8月16日至2026年12月9日），以及平静日检验生成并冻结的结果。我们无权为这两个价格序列重新授予许可：来自 <a href=\"https://bitview.space\">Bitview</a> 的每日美元收盘价，以及来自 <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 公开 XBT/USD 成交历史的每日最高价和最低价。数据说明解释了如何重建它们。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labeled exploratory calculation.",
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项修订中规定的检验，或一项已标明为探索性的计算。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code>.",
+   "tr": "<b>重跑方法：</b>下载本研究的文件，然后运行 <code>python3 code/rebuild.py out</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "事先确定了什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> confirmation protocol v1.2, SHA-256 <code>08938231…8614</code>, and its amendment, SHA-256 <code>9d11bd5b…b117</code>, each with its <a href=\"https://opentimestamps.org\">OpenTimestamps</a> proof, in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">the study's protocol folder</a>. Both were attested on Bitcoin (blocks 979,441 and 979,463) the day before the tests ran. The first scan had already explored the same blockchain, so this is a pre-specified check, not a held-out confirmation.",
+   "tr": "<b>方案：</b>确认方案 v1.2，SHA-256 <code>08938231…8614</code>，及其修订，SHA-256 <code>9d11bd5b…b117</code>，各附 <a href=\"https://opentimestamps.org\">OpenTimestamps</a> 证明，位于<a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">研究的方案文件夹</a>中。两者均在检验运行的前一天于比特币上加盖了时间戳（区块 979,441 和 979,463）。第一次扫描已经探索过同一条区块链，因此这是对已探索过的数据进行的预先设定检验，而不是使用留出数据的确认。"
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "核查方式"
   },
   {
    "kind": "text",
@@ -1579,8 +1674,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 25 findings, each answered (see \"Research materials, code and data\")",
-   "tr": "已完成（2026年12月10日）：25 项发现，均已回应（见“研究材料、代码和数据”）"
+   "en": "Done (December 10, 2026): 25 findings, each answered (see the reviews)",
+   "tr": "已完成（2026年12月10日）：25 项发现，均已回应（见各项审查）"
   },
   {
    "kind": "text",
@@ -1589,8 +1684,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 15 findings, each answered (see \"Research materials, code and data\")",
-   "tr": "已完成（2026年12月10日）：15 项发现，均已回应（见“研究材料、代码和数据”）"
+   "en": "Done (December 10, 2026): 15 findings, each answered (see the reviews)",
+   "tr": "已完成（2026年12月10日）：15 项发现，均已回应（见各项审查）"
   },
   {
    "kind": "text",
@@ -1599,8 +1694,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 12 findings, each answered (see \"Research materials, code and data\")",
-   "tr": "已完成（2026年12月10日）：12 项发现，均已回应（见“研究材料、代码和数据”）"
+   "en": "Done (December 10, 2026): 12 findings, each answered (see the reviews)",
+   "tr": "已完成（2026年12月10日）：12 项发现，均已回应（见各项审查）"
   },
   {
    "kind": "text",
@@ -1614,8 +1709,8 @@
   },
   {
    "kind": "text",
-   "en": "Founder approval to publish",
-   "tr": "创始人批准发布"
+   "en": "Editor's approval to publish",
+   "tr": "编辑批准发布"
   },
   {
    "kind": "text",
@@ -1624,33 +1719,8 @@
   },
   {
    "kind": "text",
-   "en": "Everything below is in the <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">study's research materials</a>, hosted on this site.",
-   "tr": "以下所有内容都在本站托管的<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">研究材料</a>中。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>Data (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily aggregate table</a> the tests read (counts by day, transaction shape and size, 2010-08-16 to 2026-12-09) and the calm-day check's frozen output. The two price series are not ours to relicense: the daily USD close from <a href=\"https://bitview.space\">Bitview</a> and the daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The data notes say how to rebuild them.",
-   "tr": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和输出金额档汇总的计数，2010年8月16日至2026年12月9日），以及平静日检验生成并冻结的结果。我们无权为这两个价格序列重新授予许可：来自 <a href=\"https://bitview.space\">Bitview</a> 的每日美元收盘价，以及来自 <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 公开 XBT/USD 成交历史的每日最高价和最低价。数据说明解释了如何重建它们。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labeled exploratory calculation.",
-   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项修订中规定的检验，或一项已标明为探索性的计算。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>Protocol:</b> confirmation protocol v1.2, SHA-256 <code>08938231…8614</code>, and its amendment, SHA-256 <code>9d11bd5b…b117</code>, each with its <a href=\"https://opentimestamps.org\">OpenTimestamps</a> proof, in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">the study's protocol folder</a>.",
-   "tr": "<b>方案：</b>确认方案 v1.2，SHA-256 <code>08938231…8614</code>，及其修订，SHA-256 <code>9d11bd5b…b117</code>，各附 <a href=\"https://opentimestamps.org\">OpenTimestamps</a> 证明，位于<a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">研究的方案文件夹</a>中。"
-  },
-  {
-   "kind": "text",
    "en": "<b>Reviews:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">the artefact review, the AI red team (25 findings) and both outside AI reviews</a>, unedited, with our response to every finding.",
    "tr": "<b>审查：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">技术材料审查、AI 红队审查（25 项发现）和两轮外部 AI 审查</a>，均未经编辑，并附有我们对每项发现的回应。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>How to cite</b>",
-   "tr": "<b>如何引用</b>"
   },
   {
    "kind": "text",
@@ -1714,8 +1784,8 @@
   },
   {
    "kind": "text",
-   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.2.zip\">The data download, on the Internet Archive</a>",
-   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.2.zip\">数据下载包，存于 Internet Archive</a>"
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.3.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.3.zip\">数据下载包，存于 Internet Archive</a>"
   },
   {
    "kind": "text",

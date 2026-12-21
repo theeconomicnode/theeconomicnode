@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "When a transaction is not a payment",
-   "tr": "Quando uma transação não é um pagamento"
+   "en": "Why isn&#x27;t every Bitcoin transaction a payment?",
+   "tr": "Por que nem toda transação do Bitcoin é um pagamento?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "When a transaction is not a payment",
-   "tr": "Quando uma transação não é um pagamento"
+   "en": "Why isn't every Bitcoin transaction a payment?",
+   "tr": "Por que nem toda transação do Bitcoin é um pagamento?"
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Alguém define preços em bitcoin?</a>."
+   "en": "Bitcoin's public record shows bitcoin moving, but not why. Paying someone often leaves two amounts on the record: the payment and the change coming back, like change from a banknote. One transaction can pay a hundred people at once, and moving bitcoin between your own wallets pays nobody. So counting transactions is not counting payments, and our studies never treat it that way.",
+   "tr": "O registro público do Bitcoin mostra bitcoin se movendo, mas não por quê. Pagar alguém muitas vezes deixa duas quantias no registro: o pagamento e o troco que volta, como o troco de uma nota. Uma transação pode pagar cem pessoas de uma vez, e mover bitcoin entre as suas próprias carteiras não paga ninguém. Por isso contar transações não é contar pagamentos, e nossos estudos nunca tratam as coisas assim."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> you hold bitcoin worth $100 in one piece and pay a shop $30. The record shows two new amounts: $30 to the shop and about $70 back to you. Nothing on the record says which of the two was the payment.",
+   "tr": "<b>Por exemplo:</b> você tem bitcoin no valor de US$ 100 em uma única peça e paga US$ 30 a uma loja. O registro mostra duas quantias novas: US$ 30 para a loja e cerca de US$ 70 de volta para você. Nada no registro diz qual das duas foi o pagamento."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Nota metodológica: uma explicação metodológica, não um achado empírico.</b> Explica como trabalhamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Sobre esta página:</b> ela explica como trabalhamos. Não é um dos nossos estudos e não relata nenhum achado novo."
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?]."
   },
   {
    "kind": "text",
@@ -84,8 +94,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "A mistura desses padrões não é constante. A tabela diária desse estudo classifica cada saída elegível (1.000 sats ou mais, que não seja uma saída destinada a carregar dados nem esteja em uma transação coinbase) pelo formato da sua transação: <b>simples</b> (uma ou duas saídas, sem ser consolidação), <b>lote</b> (dez ou mais saídas), <b>consolidação</b> (uma saída a partir de três ou mais entradas) e <b>outra</b>. Somando essa tabela publicada por ano:"
+   "en": "The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "A mistura desses padrões não é constante. A tabela diária do estudo sobre valores redondos classifica cada saída elegível (1.000 sats ou mais, que não seja uma saída que carrega dados nem esteja em uma transação coinbase) pelo formato da sua transação: <b>simples</b> (uma ou duas saídas, sem ser consolidação), <b>lote</b> (dez ou mais saídas), <b>consolidação</b> (uma saída a partir de três ou mais entradas) e <b>outra</b>. Somando essa tabela publicada por ano:"
   },
   {
    "kind": "text",
@@ -204,6 +214,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.",
+   "tr": "<b>Leia a seguir:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] Seus números são os usados na tabela desta página, e ele conta quantias, não pagamentos."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "Sobre esta nota"
   },
@@ -226,6 +241,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "12 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Atualizada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 de dezembro de 2026"
   },
   {
    "kind": "text",
@@ -264,8 +289,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
-   "tr": "The Economic Node (2026). When a transaction is not a payment [Quando uma transação não é um pagamento]. Nota metodológica. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+   "en": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment?. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [Por que nem toda transação do Bitcoin é um pagamento?]. Nota metodológica. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ]
 }

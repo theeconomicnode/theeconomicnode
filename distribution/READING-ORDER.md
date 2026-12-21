@@ -67,6 +67,15 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 - What the test can and cannot reach: a fixed yardstick text, a warm personal-finance post with no Bitcoin in it, scored 3.8 of 5 for warmth, 8 of 12 would read another and 3 of 12 would sign up. No study article will pass that, so the pass marks for the voice read are set against it (`tools/reader_sim/README.md`, "Voice read").
 - Posts do not take the "we checked" voice wholesale. On four unsent posts it raised correct say-backs (27 to 36 of 48), stopped no more readers and raised wrong beliefs (4 to 11 of 48). Posts keep the rules under "Social posts": an everyday comparison first, one number, no unit up front.
 
+**Methods notes and guides** (tested on the eleven notes and guides, six readers each, before and after). Newcomers arrive at a note with one question and leave within the first screen if it is not answered. With the four changes below, readers who could say what the page is about went from 77% to 91%, "written for someone like me" from 32% to 44%, and "found what I came for" from 23% to 35%. So every note and guide has:
+
+- A title that is the plain question the reader has ("How can you check our numbers yourself?"), and a first paragraph that answers it in everyday words, with no term that needs explaining. The technical framing follows as the second paragraph.
+- One worked example straight after the first paragraph, before any method ("you hold bitcoin worth $100 in one piece and pay a shop $30…"). It is exactly true to the note, and an analogy is used only where it is an accurate comparison (VOICE.md).
+- The plain label "About this page: it explains how we work" (or "it shows how to use what we publish") ". It is not one of our studies and reports no new finding." The older label, "not an empirical finding", was the phrase readers most often left at.
+- One "Read this next" link to a study at the end, with one sentence on why that study.
+
+The title rules above apply to note titles too. Technical words further down a note (outputs, spending condition, Merkle tree, null hypothesis) still stop newcomers who read on; explain them where they first appear or leave them to the later sections.
+
 **Charts** (tested on the twelve article charts, twelve readers each). Most readers take a chart from its title, a few from the shapes, and about half read only the first sentence of the note. So:
 
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
@@ -76,9 +85,9 @@ A reading test with simulated newcomers (`tools/reader_sim/README.md`) showed th
 
 A second test showed ten charts as shared pictures with no article around them, as a reader meets them in a feed, the chart gallery or a link preview (twelve readers each, published version against a redrawn one). It adds (`tools/STUDY-PACKAGE.md`, "Chart rules from the reader tests", has the full rules and the checks):
 
-- The chart that travels is the simplest honest picture: a few bars or one line, with the number in the title. Bars with the number in the title stopped 12 of 12 readers and all restated it correctly; scatters, dot plots and several-line charts stopped 1 to 7, however they were relabelled.
+- The chart that travels is the simplest honest picture: a few bars or one line, with the number in the title. Bars with the number in the title stopped 12 of 12 readers and all restated it correctly; scatters, dot plots and several-line charts stopped 1 to 7, however they were relabelled. The number must need no baseline ("36% higher"); "2.6 more than luck gives" and "18 more per 100" tested worse than a plain title. Any other chart that leaves the page (card, gallery, post) is a simple picture too, or it is marked page-only: of five live charts shown alone, only the simplest line chart was restated correctly.
 - A chart reads in the direction of its title, and its caption says it the same way round. No reversed axis.
-- One title per chart, the same on the page, in the image and in the gallery, and never stronger than the picture. A stronger verb in place of a qualifier ("net of chance") took wrong beliefs from 2 to 9 of 12.
+- One title per chart, the same on the page, in the image, in the gallery and in search results (the chart page's browser title is the chart's own title, never a second, shorter one), and never stronger than the picture. A stronger verb in place of a qualifier ("net of chance") took wrong beliefs from 2 to 9 of 12.
 - Readers turn coins and amounts into people. A chart about coins says "This counts coins, not people or purchases." where it will be read, not only in small print.
 - An effect printed on a fitted line reads as a sure cause. Keep it in the note, with its scope.
 - The note under the main chart is at most 60 words, best about 40, and starts with what to look at.
