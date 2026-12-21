@@ -177,15 +177,15 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>In half of Bitcoin's two-week periods from 2009 to 2026, miners showed no meaningful sign of slowing down together, or of writing later times on blocks, to make mining easier.</b></p>
+<p><b>In 235 of Bitcoin's two-week periods, we found no pattern in how long transaction batches took, or in their written times, big enough to show miners slowing down together.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
 <li><b>Miners did not slow down enough to matter.</b> The last day before each adjustment ran 1.6% slower than usual. We had set 5% as meaningful.</li>
-<li><b>Block times were not pushed late enough to matter.</b> The last block's time ran 74 seconds late on average. We had set 600 seconds as meaningful.</li>
-<li><b>One stretch of years went just past the line.</b> It ran 5.1% slower. We did not test single stretches; the same years in the other half gave 0.8%.</li>
+<li><b>Written times were not pushed late enough to matter.</b> Each two weeks, the last transaction batch was dated 74 seconds late on average. We counted 600 as meaningful.</li>
+<li><b>One stretch of years went past what we counted as meaningful.</b> It ran 5.1% slower. We did not test it alone; the other half gave 0.8%.</li>
 <li><b>What it doesn't show:</b> what any one miner or group did.</li>
 </ul>
 <p>Below: why so small a trace is a surprise, and what an average can hide.</p>
@@ -199,8 +199,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. Do people hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners did. This is one case, not evidence about other markets.</p>
 
 <figure class="fig" id="chart-phase">
-<p class="ctitle">Bitcoin's blocks, its batches of payments, ran 1.4% slower on the last day</p>
-<p class="csub">How much slower or faster than usual blocks came on each day of a two-week period, on average</p>
+<p class="ctitle">Bitcoin transaction batches ran 1.4% slower than usual on the last of 14 days</p>
+<p class="csub">Average slower or faster than usual on each of the 14 days before Bitcoin adjusts how hard mining is, over 235 periods</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" width="600" height="274" role="img">
 <line x1="46" x2="580" y1="212.5" y2="212.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="38" y="217.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-5%</text>
@@ -269,8 +269,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The clock test found one small thing. On average, a period's last block was dated 74 seconds later than expected, about an eighth of the 600 seconds that would matter. We read it as a small side observation, not as evidence of coordinated manipulation.</p>
 
 <figure class="fig" id="chart-eras">
-<p class="ctitle">The last block's time ran only 32 to 131 seconds later than expected</p>
-<p class="csub">Average seconds the last block's time ran later than expected, by era, against the 600 that would matter</p>
+<p class="ctitle">Each two weeks, the last transaction batch ran only 32 to 131 seconds late</p>
+<p class="csub">Average seconds past the expected time, by era, before Bitcoin adjusts how hard mining is, against the 600 we set as meaningful</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
 <line x1="20" x2="580" y1="226" y2="226" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <line x1="20" x2="580" y1="44.2" y2="44.2" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
@@ -421,8 +421,8 @@ S  = ((t_h − t_h−1) − (t_h+1 − t_h) ÷ ratio) ÷ 2,   D2 = S − the sam
 <p>Pushed to the extreme by miners with most of the computing power, this second lever becomes the "time-warp" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.</p>
 <p>Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.</p>
 <figure class="fig" id="chart-thresholds">
-<p class="ctitle">Slowdown reached 32%, and late block times 12%, of the size that would matter</p>
-<p class="csub">Each result as a share of the size we decided in advance would matter</p>
+<p class="ctitle">Bitcoin's slowdown and late clock times stayed well below what we counted as meaningful</p>
+<p class="csub">Each result as a share of the smallest effect we said in advance would count</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" width="600" height="318" role="img">
 <line x1="78.2" x2="78.2" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="78.2" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-50%</text>
