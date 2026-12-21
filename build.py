@@ -60,6 +60,7 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
+import corrections_plain as CORR_PLAIN  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -1650,13 +1651,17 @@ def corrections_body():
         items = []
         for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
             label = change_label(c, k == fr)
+            ptext, paff, matched = CORR_PLAIN.plain_entry(s['slug'], k, c)
+            if not matched or CORR_PLAIN.leaks(ptext + ' ' + paff):
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} ({c["date"]}) has no plain wording in tools/corrections_plain.py', file=sys.stderr)
+            why = CORR_PLAIN.plain_why(c.get('why'))
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
                          f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
                          + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
                             ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
-                         f'<p>{e(c["text"])}'
-                         + (f' {e(c["affects"])}' if c.get('affects') else '') + '</p>'
-                         + (f'<p class="muted">Why: {e(c["why"])}</p>' if c.get('why') else '') + '</li>')
+                         f'<p>{e(ptext)}'
+                         + (f' {e(paff)}' if paff and k != fr else '') + '</p>'
+                         + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
         latest = max((c.get('date', '') for c in log), default='')
         summ = (f'{len(changes)} change{"" if len(changes) == 1 else "s"}' if changes else 'No changes since first publication')
         summ += f' · latest {long_date(latest)}' if latest else ''
@@ -1671,13 +1676,11 @@ def corrections_body():
                      '<ul class="corrections">' + ''.join(
             f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
-    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
-            'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
-            'stay online at their own addresses.</p>' +
-            '<p><b>In short:</b> we change our published pages in the open. So far we have listed ' + f'{n_all} change{"" if n_all == 1 else "s"} across {n_studies} stud{"y" if n_studies == 1 else "ies"}, and '
-            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Open a study below to see each one.</p>' +
-            '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
-            '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
+    body = ('<h1>Corrections and revisions</h1>'
+            f'<p class="lede">Since they first appeared, we have made {n_all} change{"" if n_all == 1 else "s"} to our published studies. '
+            + ('None of those changes altered a finding.' if not n_aff else f'{n_aff} of those changes altered a finding.') + '</p>'
+            '<p>Each change is listed under its study, newest first, with its date, what changed and why. Earlier versions stay online at their own addresses, '
+            'and a correction never silently replaces a published number.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
