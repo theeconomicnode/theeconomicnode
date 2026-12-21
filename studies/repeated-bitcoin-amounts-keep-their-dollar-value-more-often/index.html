@@ -179,8 +179,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Picture 100 pairs:</b> a pair is two repeated amounts in a row, with a big price swing (20% or more) between them. In 2024–26, about 9 of every 100 pairs kept their dollar value. About 3 would do that by luck alone. So about 6 more than luck. In 2011–15, almost none.</li>
-<li><b>Bitcoin amount, less often:</b> in 2011–15, about 45 in 100 pairs kept their bitcoin amount through a big swing. By 2024–26 it was about 20.</li>
+<li><b>Picture 100 pairs:</b> a pair is two repeated amounts in a row, with a big price swing (a rise of 20% or more, or a fall of a sixth or more) between them. In 2024–26, about 9 of every 100 pairs kept their dollar value. About 3 would do that by luck alone. So about 6 more than luck. In 2011–15, almost none.</li>
+<li><b>Bitcoin amount, less often:</b> in 2011–15, about 45 in 100 pairs kept their bitcoin amount through a big swing, about 2 of them by luck alone. By 2024–26 it was about 20, again about 2 by luck.</li>
 <li><b>What it doesn't show:</b> a run of amounts can come from an exchange or an automatic system. An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars.</li>
 </ul>
 <p>Below: what the shift says about money, why the biggest swings tell a different story, and what the record can't show.</p>
@@ -192,8 +192,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put. This study can't see bills or the people behind them, only amounts that repeat on Bitcoin's record. Still, it gives one narrow, dated clue to an old question about money: a currency can carry payments while amounts are counted in another. Repeated amounts on Bitcoin kept their dollar value through price swings a little more often than before, and held steady in bitcoin less often. It does not measure payments, prices or accounts, and it does not tell you which unit to use.</p>
 
 <figure class="fig" id="chart-dollar">
-<p class="ctitle">About 6 in 100 pairs of bitcoin amounts kept their dollar value beyond luck</p>
-<p class="csub">Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give</p>
+<p class="ctitle">2024–26: about 6 in 100 pairs of repeated amounts kept dollar value beyond luck</p>
+<p class="csub">Repeated bitcoin amounts to one address, per 100 pairs with a big price swing, more than luck would give</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 282" width="600" height="282" role="img">
 <line x1="40" x2="584" y1="242.0" y2="242.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
 <text x="34" y="246.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
@@ -259,9 +259,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>The surprising part</h2>
-<p>You might expect amounts to follow the dollar mostly after a dramatic move, when someone notices and adjusts. It was the other way round. In 2024–26, dollar-keeping was more common after modest swings than after the largest ones. After moves where the price doubled or halved, more amounts landed at a new level instead. That held whether the price rose or fell, though only 62 of those huge moves were falls. These are plain counts, not a test. The record shows what the next amount was, never why.</p>
+<p>You might expect amounts to follow the dollar mostly after a dramatic move, when someone notices and adjusts. It was the other way round. In 2024–26, dollar-keeping was more common after modest swings than after the largest ones. After moves where the price doubled or halved, more amounts landed at a new level instead. That held whether the price rose or fell, though only 62 of those pairs came after falls. These are plain counts, not a test. The record shows what the next amount was, never why.</p>
 
-<p>The next chart shows the other half of the finding: fewer repeated amounts kept their bitcoin amount.</p>
+<p>The next chart shows the other half of the finding: a smaller share of repeated amounts kept their bitcoin amount.</p>
 <figure class="fig" id="chart-bitcoin">
 <p class="ctitle">Repeated bitcoin amounts stayed fixed in bitcoin less often than before</p>
 <p class="csub">Repeated amounts to one address, per 100 pairs with a big price swing, more than luck would give</p>
@@ -326,7 +326,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="357.5" y="297.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–26*</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> look at how the columns shrink. Of every 100 pairs of repeated bitcoin amounts with a big price swing, about 43 more than luck alone kept their bitcoin amount in 2011–15, and about 18 in 2024–26. That includes amounts that stayed the same because nothing changed them.</p>
+<p class="read"><b>How to read this:</b> look at how the columns shrink. Of every 100 pairs of repeated bitcoin amounts with a big price swing, about 43 more than luck alone kept their bitcoin amount in 2011–15, and about 18 in 2024–26. That includes amounts that stayed the same because nothing changed them. The last column ends in mid-December 2026.</p>
 <p class="src">Source: <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/outputs/periods.csv">The Economic Node, period table</a>.</p>
 </figure>
 
@@ -344,7 +344,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Other habits could look the same.</b> Wallet settings, exchange withdrawal habits, moves between someone's own addresses and fees taken out of amounts could make amounts look steady. We did not test them.</li>
 <li><b>The price is not fully separate.</b> We use a daily closing price, and since 2015 our price source computes it from amounts on the chain. An amount set at another hour's rate can be missed, or matched by accident.</li>
 </ul>
-<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+<p>The figures cover often-reused addresses, not all Bitcoin activity, and the held-out half is not an independent repeat. The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
 
 <h2>What comes next</h2>
 <p>Two questions are still open.</p>
