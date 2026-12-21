@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.">
-<title>When bitcoin blocks came slower, fees were higher | The Economic Node</title>
+<title>Bitcoin sometimes ran slow. Did its fees go up when it did? | The Economic Node</title>
 <link rel="canonical" href="https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/">
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -166,35 +166,740 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
-<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1 · Published December 15, 2026</span></p>
-<h1>When bitcoin blocks came slower, fees were higher</h1>
-<p class="lede">Few markets let us watch what happens when supply shifts. Bitcoin's does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the amount of block space (room for transactions) arriving each day rises and falls. The size limit of each block never changes. When less space arrives, what happens to the price of getting in?</p>
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.1 · Published December 15, 2026</span></p>
+<h1>Bitcoin sometimes ran slow. Did its fees go up when it did?</h1>
+<p class="lede">Think of a ferry that aims for a set number of sailings a day but does not always manage it. Is the going price of a place on board higher when it sails less often? Bitcoin has something like that ferry.</p>
+<p>Bitcoin handles transactions in batches, called blocks. Each block has a size limit. Bitcoin aims for 144 blocks a day, about one every ten minutes, but it does not always manage it. In some two-week periods it makes more, in others fewer. Fewer blocks mean less room arrives each day.</p>
+<p>So we asked a simple thing. When blocks came slower, what happened to the going rate for getting in?</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.</b></p>
+<p><b>From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Slower blocks, higher fees:</b> Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (<dfn>95% interval</dfn>: 21% to 46%), allowing for bitcoin price moves.</li>
-<li><b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market (<dfn>95% interval</dfn>: 46% to 104%) and about 16% higher at the dear end (<dfn>95% interval</dfn>: 8% to 24%).</li>
-<li><b>Two open questions:</b> whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.</li>
-<li><b>Behavior, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.</li>
+<li><b>From 2016 to 2024, Bitcoin's fee rates were higher when blocks came slower.</b> Picture two weeks in which Bitcoin produces 9 blocks for every 10 it produced in the two weeks before. That is what we mean by 10% slower. On average, a typical fee rate of 100 in the first two weeks went with about 136 in the second. A fee rate is the fee offered for each unit of room. It is not what anyone paid in total.</li>
+<li><b>The cheapest rates rose most.</b> From 2016 to 2024, when blocks came 10% slower, fee rates for the cheapest tenth of each block's room were about 79% higher. For the dearest tenth, about 16%.</li>
+<li><b>Two things we could not settle.</b> Is the effect stronger when blocks are already full? Is it stronger when a few large groups of miners produce most of the blocks? The data did not settle either.</li>
+<li><b>What it doesn't show:</b> why. This cannot say what any miner intended, and it does not rule out that some miners hold back room.</li>
 </ul>
-<p>These ranges show how much each estimate shifts when different stretches of the 2016–2024 history are resampled. They do not mean a 95% chance that the true value lies inside them. <a href="#evidence">How these ranges were made</a>.</p>
+<p>These are estimates. Each has a range, which shows how far the figure shifts when we redo the sum on different stretches of those years. No range for these three figures reaches zero. The ranges are in the table under the first chart. <a href="#evidence">How these ranges were made</a>.</p>
+<p>Below: one possible reason the cheap end rose most, and why the data cannot yet tell ordinary competition from miners holding back room.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
-<h2>A market where supply changes</h2>
+<h2>What this means for you</h2>
+<p>In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.</p>
+<p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.</p>
+
+<figure class="fig" id="chart-ends">
+<p class="ctitle">With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher</p>
+<p class="csub">How much higher fee rates were in two-week periods with 10% fewer blocks a day than the period before, 2016–2024</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<rect x="16" y="40" width="365.6" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
+<line x1="228.7" y1="55" x2="495.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="228.7" y1="49" x2="228.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="495.7" y1="49" x2="495.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
+<text x="505.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<rect x="16" y="118" width="164.4" height="30" rx="3" fill="var(--btc)"/>
+<line x1="113.4" y1="133" x2="230.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="113.4" y1="127" x2="113.4" y2="139" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="230.3" y1="127" x2="230.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
+<text x="240.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<rect x="16" y="196" width="75.5" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
+<line x1="52.4" y1="211" x2="125.8" y2="211" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="52.4" y1="205" x2="52.4" y2="217" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="125.8" y1="205" x2="125.8" y2="217" stroke="var(--ink3)" stroke-width="2"/>
+<text x="135.8" y="217" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+16%</text>
+<text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Bars start at zero. Thin lines: the range the data leave open (95%).</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262" role="img">
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<rect x="16" y="40" width="236.1" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
+<line x1="153.4" y1="55" x2="325.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="153.4" y1="49" x2="153.4" y2="61" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="325.7" y1="49" x2="325.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
+<text x="335.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<rect x="16" y="118" width="106.1" height="30" rx="3" fill="var(--btc)"/>
+<line x1="78.9" y1="133" x2="154.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="78.9" y1="127" x2="78.9" y2="139" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="154.3" y1="127" x2="154.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
+<text x="164.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<rect x="16" y="196" width="48.7" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
+<line x1="39.5" y1="211" x2="86.9" y2="211" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="39.5" y1="205" x2="39.5" y2="217" stroke="var(--ink3)" stroke-width="2"/>
+<line x1="86.9" y1="205" x2="86.9" y2="217" stroke="var(--ink3)" stroke-width="2"/>
+<text x="96.9" y="217" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+16%</text>
+<text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Thin lines: the range left open (95%).</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The thin lines show each figure's range.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Part of the fee market</th><th scope="col">How much higher the fee rate was when blocks came 10% slower</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Cheapest tenth</th><td>+79%</td><td>+46% to +104%</td></tr><tr><th scope="row">Middle (median)</th><td>+36%</td><td>+21% to +46%</td></tr><tr><th scope="row">Dearest tenth</th><td>+16%</td><td>+8% to +24%</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. The cheap end is the fee rate at the cheapest-tenth point of each block.</p>
+<p>Why would that be? One possible reason: when room is short, the lowest bids may be the first left out, so those senders may bid up. Higher bidders may have got in anyway. We did not test that.</p>
+<p>Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.</p>
+
+<figure class="fig" id="chart-scatter">
+<p class="ctitle">When bitcoin blocks came slower, fees were higher</p>
+<p class="csub">How blocks per day changed (across) and how the typical fee rate changed (up) between two-week periods, 2016–2024</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" width="600" height="406" role="img">
+<line x1="487.7" y1="24" x2="487.7" y2="322" stroke="var(--line)" stroke-width="1"/>
+<text x="487.7" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% fewer</text>
+<line x1="402.7" y1="24" x2="402.7" y2="322" stroke="var(--line)" stroke-width="1"/>
+<text x="402.7" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">10% fewer</text>
+<line x1="326.7" y1="24" x2="326.7" y2="322" stroke="var(--line)" stroke-width="2"/>
+<text x="326.7" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">same</text>
+<line x1="258.0" y1="24" x2="258.0" y2="322" stroke="var(--line)" stroke-width="1"/>
+<line x1="195.2" y1="24" x2="195.2" y2="322" stroke="var(--line)" stroke-width="1"/>
+<text x="195.2" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% more</text>
+<line x1="137.5" y1="24" x2="137.5" y2="322" stroke="var(--line)" stroke-width="1"/>
+<line x1="84" y1="301.3" x2="584" y2="301.3" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="305.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">a quarter</text>
+<line x1="84" y1="237.2" x2="584" y2="237.2" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="241.2" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">half</text>
+<line x1="84" y1="173.0" x2="584" y2="173.0" stroke="var(--line)" stroke-width="2"/>
+<text x="78" y="177.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">no change</text>
+<line x1="84" y1="108.8" x2="584" y2="108.8" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="112.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">double</text>
+<line x1="84" y1="44.7" x2="584" y2="44.7" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="48.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">four times</text>
+<circle cx="348.4" cy="151.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="236.1" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="367.6" cy="176.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="440.4" cy="153.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="272.5" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="352.3" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="283.2" cy="169.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="376.2" cy="179.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.3" cy="162.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="368.5" cy="163.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="357.1" cy="154.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="267.2" cy="168.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="360.9" cy="166.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="339.9" cy="191.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="367.3" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="233.1" cy="169.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="368.9" cy="164.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="321.4" cy="181.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="295.5" cy="164.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="324.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="390.5" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="310.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="387.3" cy="157.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="282.8" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="366.0" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="301.7" cy="168.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="258.0" cy="174.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="386.0" cy="155.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="347.3" cy="165.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="325.8" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="335.7" cy="154.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="314.3" cy="176.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="332.2" cy="180.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="355.0" cy="170.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.6" cy="159.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="332.5" cy="142.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.7" cy="143.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="386.4" cy="172.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="364.0" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="232.1" cy="266.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="370.0" cy="158.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="324.0" cy="195.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="405.6" cy="105.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="271.3" cy="163.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="225.3" cy="245.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="442.4" cy="164.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="294.6" cy="170.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="232.2" cy="179.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="511.9" cy="113.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="290.7" cy="187.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="197.4" cy="196.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="329.0" cy="85.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="422.5" cy="134.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="245.6" cy="194.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="317.5" cy="233.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="367.4" cy="267.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="365.7" cy="322.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="294.3" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="354.9" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="353.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="272.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="357.6" cy="149.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="338.7" cy="132.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="320.4" cy="179.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="255.5" cy="244.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="406.0" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="306.9" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="391.6" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="201.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="375.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="341.0" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="333.2" cy="158.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="343.8" cy="187.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="310.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="383.4" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="299.7" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="382.3" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="389.7" cy="83.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="280.9" cy="241.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="185.3" cy="284.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="362.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="368.6" cy="108.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="288.2" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="355.5" cy="79.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="328.3" cy="127.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="290.4" cy="203.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="361.1" cy="81.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="332.8" cy="140.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="283.6" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="365.0" cy="128.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="250.0" cy="143.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="408.6" cy="208.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="272.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="280.1" cy="211.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="426.7" cy="179.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="248.9" cy="256.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="386.4" cy="137.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="300.4" cy="214.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="296.0" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="347.1" cy="186.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="363.7" cy="188.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="303.7" cy="202.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="416.7" cy="79.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="259.4" cy="214.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="346.3" cy="155.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="317.3" cy="213.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="284.8" cy="246.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="323.2" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="343.2" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="355.9" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="333.2" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="275.9" cy="192.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="500.1" cy="86.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="160.9" cy="266.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="308.7" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="378.7" cy="88.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="377.9" cy="61.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="352.4" cy="194.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="155.9" cy="289.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="427.2" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="258.6" cy="164.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="415.8" cy="87.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="301.4" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="305.5" cy="217.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="361.0" cy="142.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="240.4" cy="257.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="404.9" cy="133.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="300.4" cy="185.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="478.6" cy="88.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="166.6" cy="290.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="299.4" cy="147.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="406.6" cy="147.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="310.9" cy="151.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="250.0" cy="167.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="393.1" cy="163.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="313.4" cy="174.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="337.9" cy="138.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="345.6" cy="176.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="303.6" cy="205.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="299.8" cy="209.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="353.8" cy="139.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="437.7" cy="103.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="88.8" cy="303.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="584.0" cy="126.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="240.5" cy="273.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="523.8" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="125.9" cy="274.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="249.0" cy="284.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="318.0" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="287.9" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="384.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="336.3" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="316.0" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="353.1" cy="97.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="279.0" cy="248.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="348.2" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="370.6" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="258.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="382.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="326.1" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.4" cy="237.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="389.7" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="294.3" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="371.2" cy="237.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="318.4" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="294.9" cy="193.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="365.1" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="278.5" cy="193.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="331.3" cy="121.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="393.1" cy="115.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="285.5" cy="217.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="353.2" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="319.8" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="353.5" cy="139.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.2" cy="207.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="334.6" cy="183.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="267.3" cy="216.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="366.1" cy="118.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="366.8" cy="163.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="219.4" cy="257.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="394.0" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="352.5" cy="108.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="321.6" cy="148.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="385.3" cy="166.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="248.6" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="376.3" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="229.9" cy="246.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="364.1" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="363.3" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="254.7" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="386.9" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="282.4" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="363.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="330.3" cy="201.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="349.6" cy="113.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="293.3" cy="46.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="325.4" cy="235.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="335.3" cy="221.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="366.1" cy="198.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="257.8" cy="242.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="393.3" cy="183.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="304.4" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="284.4" cy="196.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="389.2" cy="140.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="268.9" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="362.7" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="284.0" cy="266.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="355.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="318.3" cy="28.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="316.2" cy="105.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="369.3" cy="198.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="271.1" cy="69.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="363.6" cy="228.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="367.2" cy="235.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="247.0" cy="213.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="320.6" cy="202.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="405.1" cy="204.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.8" cy="145.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="374.4" cy="206.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="291.9" cy="192.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="340.3" cy="24.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="382.7" cy="286.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="274.3" cy="241.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="343.0" cy="140.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="321.4" cy="126.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="363.3" cy="278.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.9" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.5" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="429.6" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="274.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="322.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="386.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="328.0" cy="52.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="310.9" cy="293.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="365.9" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="319.8" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="306.9" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="349.7" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="330.7" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<line x1="487.7" y1="114.1" x2="137.5" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
+<text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks a day (faster)</text>
+<text x="584" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day (slower) →</text>
+<text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one two-week period against the one before. Up: the typical fee rate.</text>
+<text x="16" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the average pattern. 3 pairs beyond the edges are drawn at the edge.</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img">
+<line x1="342.4" y1="24" x2="342.4" y2="322" stroke="var(--line)" stroke-width="1"/>
+<text x="342.4" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% fewer</text>
+<line x1="239.3" y1="24" x2="239.3" y2="322" stroke="var(--line)" stroke-width="2"/>
+<text x="239.3" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">same</text>
+<line x1="155.2" y1="24" x2="155.2" y2="322" stroke="var(--line)" stroke-width="1"/>
+<text x="155.2" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% more</text>
+<line x1="84" y1="301.3" x2="404" y2="301.3" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="305.3" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">a quarter</text>
+<line x1="84" y1="237.2" x2="404" y2="237.2" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="241.2" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">half</text>
+<line x1="84" y1="173.0" x2="404" y2="173.0" stroke="var(--line)" stroke-width="2"/>
+<text x="78" y="177.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">no change</text>
+<line x1="84" y1="108.8" x2="404" y2="108.8" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="112.8" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">double</text>
+<line x1="84" y1="44.7" x2="404" y2="44.7" stroke="var(--line)" stroke-width="1"/>
+<text x="78" y="48.7" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">four times</text>
+<circle cx="253.2" cy="151.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="181.4" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.5" cy="176.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="312.1" cy="153.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="204.7" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="255.7" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="211.5" cy="169.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="271.0" cy="179.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="200.7" cy="162.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.1" cy="163.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="258.8" cy="154.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="201.2" cy="168.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="261.2" cy="166.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="247.7" cy="191.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.3" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="179.4" cy="169.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.3" cy="164.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="236.0" cy="181.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="219.4" cy="164.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="237.8" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="280.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="228.7" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="194.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="278.1" cy="157.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="211.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.5" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="223.3" cy="168.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="195.4" cy="174.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.3" cy="155.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="252.5" cy="165.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="238.8" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="245.1" cy="154.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="231.4" cy="176.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="242.8" cy="180.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="257.5" cy="170.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="207.9" cy="159.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="243.0" cy="142.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="208.0" cy="143.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.5" cy="172.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.2" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="178.8" cy="266.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="267.0" cy="158.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="237.6" cy="195.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="289.8" cy="105.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="203.8" cy="163.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="174.4" cy="245.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="313.4" cy="164.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="218.8" cy="170.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="178.9" cy="179.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="357.8" cy="113.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="216.3" cy="187.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="156.6" cy="196.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="240.8" cy="85.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="300.6" cy="134.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="187.4" cy="194.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="233.5" cy="233.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.4" cy="267.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.3" cy="322.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="218.6" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="257.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.4" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="204.5" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="259.1" cy="149.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="247.0" cy="132.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="235.3" cy="179.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="193.8" cy="244.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="290.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="226.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="280.9" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="159.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="270.5" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="248.5" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="243.5" cy="158.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="250.3" cy="187.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="228.9" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="275.6" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="222.1" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="274.9" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="279.6" cy="83.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="210.0" cy="241.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="148.8" cy="284.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.1" cy="108.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="214.7" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="257.7" cy="79.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="240.3" cy="127.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="216.1" cy="203.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="261.4" cy="81.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="243.2" cy="140.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="211.7" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.9" cy="128.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="190.2" cy="143.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="291.7" cy="208.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="204.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="209.5" cy="211.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="303.3" cy="179.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="189.5" cy="256.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.5" cy="137.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="222.5" cy="214.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="219.7" cy="179.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="252.4" cy="186.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.0" cy="188.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="224.6" cy="202.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="297.0" cy="79.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="196.3" cy="214.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="251.9" cy="155.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="233.3" cy="213.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="212.5" cy="246.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="237.1" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="249.9" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="258.0" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="243.5" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="206.8" cy="192.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="350.3" cy="86.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="133.2" cy="266.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="227.8" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="272.6" cy="88.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="272.1" cy="61.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="255.7" cy="194.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="130.0" cy="289.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="303.7" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="195.8" cy="164.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="296.4" cy="87.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="223.1" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="225.7" cy="217.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="261.3" cy="142.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="184.1" cy="257.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="289.4" cy="133.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="222.5" cy="185.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="336.5" cy="88.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="136.8" cy="290.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="221.8" cy="147.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="290.4" cy="147.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="229.2" cy="151.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="190.3" cy="167.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="281.8" cy="163.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="230.8" cy="174.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="246.5" cy="138.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="251.4" cy="176.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="224.5" cy="205.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="222.1" cy="209.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.7" cy="139.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="310.3" cy="103.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="87.1" cy="303.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="404.0" cy="126.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="184.2" cy="273.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="365.5" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="110.8" cy="274.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="189.6" cy="284.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="233.8" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="214.5" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="276.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="245.5" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="232.5" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.2" cy="97.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="208.8" cy="248.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="253.1" cy="135.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="267.4" cy="189.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="195.5" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="274.8" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="238.9" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="200.1" cy="237.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="279.7" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="218.6" cy="156.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="267.8" cy="237.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="234.0" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="219.0" cy="193.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.9" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="208.5" cy="193.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="242.3" cy="121.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="281.8" cy="115.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="213.0" cy="217.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.3" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="234.9" cy="182.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="256.5" cy="139.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="207.6" cy="207.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="244.4" cy="183.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="201.3" cy="216.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.6" cy="118.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.0" cy="163.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="170.7" cy="257.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="282.4" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="255.9" cy="108.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="236.1" cy="148.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="276.8" cy="166.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="189.4" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="271.1" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="177.4" cy="246.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="263.3" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.8" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="193.2" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.8" cy="146.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="211.0" cy="152.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.8" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="241.6" cy="201.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="254.0" cy="113.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="218.0" cy="46.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="238.5" cy="235.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="244.8" cy="221.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.6" cy="198.4" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="195.2" cy="242.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="281.9" cy="183.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="225.0" cy="162.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="212.3" cy="196.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="279.3" cy="140.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="202.3" cy="129.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.4" cy="143.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="212.0" cy="266.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="257.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="234.0" cy="28.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="232.6" cy="105.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="266.6" cy="198.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="203.7" cy="69.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.9" cy="228.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="265.3" cy="235.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="188.3" cy="213.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="235.4" cy="202.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="289.5" cy="204.9" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="199.7" cy="145.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="269.9" cy="206.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="217.0" cy="192.2" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="248.0" cy="24.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="275.1" cy="286.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="205.8" cy="241.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="249.8" cy="140.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="235.9" cy="126.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="262.8" cy="278.1" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="201.1" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="207.8" cy="210.5" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="305.2" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="206.0" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="236.7" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="277.3" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="198.9" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="240.2" cy="52.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="229.2" cy="293.3" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="264.4" cy="125.7" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="234.9" cy="141.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="226.6" cy="173.0" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="254.0" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<circle cx="241.9" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
+<line x1="342.4" y1="114.1" x2="118.2" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
+<text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks</text>
+<text x="404" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day →</text>
+<text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one period against the one before.</text>
+<text x="16" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the average pattern. 3 pairs drawn at the edge.</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the dots lean up to the right: with fewer blocks a day, the typical fee rate was usually higher. Each dot compares one two-week period with the one before. The orange line is the average pattern, after allowing for price moves: about 36% higher with 10% fewer blocks a day.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.</p></details>
+<p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
+</figure>
+
+<h2>The strongest counterargument</h2>
+<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
+<p>To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were already full? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.</p>
+
+<h2>How we measured, in short</h2>
+<p>Bitcoin aims for 144 blocks a day and adjusts how hard a block is to find about every two weeks to keep to that pace. Between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower.</p>
+<p>Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping any one year from 2016 to 2024 still leaves a strong relationship.</p>
+<p>The full method, the extra checks, and why 2025 and 2026 are reported separately are in <a href="#how-we-measured">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<p>Three limits matter most:</p>
+<ul>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
+<li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
+</ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?</li><li>When the fee floor binds, how much block space goes unused, and who pays above the floor?</li><li>Do fees rise while blocks are left partly empty, once the passage of time is allowed for?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.</p></div>
+<div class="qa"><h3>Why does the pace of blocks change at all?</h3><p>Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.</p></div>
+<div class="qa"><h3>Does this show that miners hold back space?</h3><p>No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.</p></div>
+<div class="qa"><h3>Why leave out 2025 and 2026?</h3><p>Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish totals for each two-week period. No address, transaction or person is identified, and we do not name mining pools.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The test was fixed shortly before it was run, after we had already explored the same years, and it will not be changed. So it was a check set in advance, not a blind test. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
+<p><b>The finding, stated exactly:</b> from 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the typical (median) fee rate was about 36% higher (95% interval 21% to 46%), about 79% higher at the cheapest tenth (46% to 104%) and about 16% higher at the dearest tenth (8% to 24%), allowing for moves in the bitcoin price.</p>
+<p>From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.</p>
+<p class="muted" style="font-size:var(--t-small)">Our words: "supported", "unresolved" and "not supported" are the outcome classes the protocol set before the run. A "bar" is the size an effect had to reach to count. "Same-history" means the test ran on years we had already explored. "Territory" is our own grouping of research areas.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node</p>
+<ul class="notes">
+<li><b>Order of the freeze, the run and the timestamp:</b> on December 13, 2026 the protocol was frozen by an internal commit (our own record), then run once about a minute later. Its Bitcoin timestamp was submitted about three and a half hours <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record. The exact times and the commit are in <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol">the protocol folder</a> and in study.json.</li>
+<li><b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.</li>
+<li><b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.</li>
+<li><b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.</li>
+<li><b>What the cheap-end contrast means:</b> H1b compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.</li>
+<li><b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).</li>
+<li><b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.</li>
+<li><b>How to read the intervals:</b> a 95% interval here does not mean a 95% chance that the true value lies inside it. The intervals show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.</li>
+<li><b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.</li>
+</ul>
+<h3>The test, fixed before it was run</h3>
+<p class="muted small">In the research files this is protocol P020. It was fixed after three exploration sessions on the same blocks and shortly before its single run, so it is a pre-specified check on explored data, not a blind test.</p>
+<p>The measure, for each fee-rate percentile q (10th, 50th, 90th), over the 241 pairs of consecutive periods in 2016–2024:</p>
+<pre>Δlog fee rate(q) = a + b·Δlog(blocks per day) + c·(log BTC price return) + error</pre>
+<p>b is the slope reported below, estimated by ordinary least squares. Every row of this table uses all 241 pairs. Intervals are 95% circular moving-block bootstrap intervals (blocks of 8 pairs, 2,000 resamples, percentile).</p>
+<div class="tbl on"><table><thead><tr><th>Hypothesis and rule (fixed in advance)</th><th>Estimate (95% interval)</th><th>Decision</th></tr></thead><tbody>
+<tr><td>H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5</td><td>-2.89 (-3.62 to -1.82)</td><td><b>supported</b></td></tr>
+<tr><td>H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0</td><td>-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)</td><td><b>supported</b></td></tr>
+<tr><td>H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol</td><td>-49% (-144% to +14%)</td><td><b>unresolved</b></td></tr>
+<tr><td>H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall "consistent" only if both are material restriction direction, "not supported" only if both are opposite or no material interaction; otherwise unresolved</td><td>Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction</td><td><b>unresolved</b></td></tr>
+</tbody></table></div>
+<h3 id="slopes">The three slopes, and how they become the article's percentages</h3>
+<div class="tbl on"><table><thead><tr><th scope="col">Fee rate</th><th scope="col">Slope b</th><th scope="col">Standard error (HC1)</th><th scope="col">95% bootstrap interval</th><th scope="col">Pairs</th><th scope="col">Fee rate with 10% fewer blocks a day</th></tr></thead><tbody><tr><th scope="row">Cheapest tenth (10th percentile)</th><td>-5.53</td><td>0.48</td><td>-6.76 to -3.60</td><td>241</td><td>+79% (+46% to +104%)</td></tr><tr><th scope="row">Middle (median)</th><td>-2.89</td><td>0.34</td><td>-3.62 to -1.82</td><td>241</td><td>+36% (+21% to +46%)</td></tr><tr><th scope="row">Dearest tenth (90th percentile)</th><td>-1.44</td><td>0.29</td><td>-2.02 to -0.72</td><td>241</td><td>+16% (+8% to +24%)</td></tr></tbody></table></div>
+<p class="muted small">The last column turns a slope into the article's wording: with 10% fewer blocks a day, the fee rate changes by 100 × (0.9<sup>b</sup> − 1) percent. From the frozen output (results020.json). The coefficient on the price return and the fit of each regression are not part of the frozen output; the published period table and script reproduce them.</p>
+<h3>Sensitivities (reported; never used to change a class)</h3>
+<ul class="notes">
+<li><b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.</li>
+<li><b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.</li>
+<li><b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class "no material difference". The sign reverses against the primary definition; this does not show that there is no difference.</li>
+<li><b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.</li>
+<li><b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.</li>
+<li><b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).</li>
+</ul>
+<h3>Definitions and rules</h3>
+<ul class="notes">
+<li><b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.</li>
+<li><b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.</li>
+<li><b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.</li>
+<li><b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).</li>
+<li><b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.</li>
+<li><b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.</li>
+</ul>
+<h3 id="data-source">Data source and extraction</h3>
+<ul class="notes">
+<li><b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 1 to 979,892 (December 2026). Nothing here depends on a data vendor for chain data.</li>
+<li><b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction. The collection code was frozen before the test.</li>
+<li><b>What is left out:</b> blocks with fewer than two transactions (no fee market to measure); periods with a non-positive time span or fewer than 100 usable blocks; pairs with a missing price return or a zero fee percentile.</li>
+<li><b>Price:</b> the daily BTC/USD close, used only for the price-return control.</li>
+<li><b>What is published:</b> one row per difficulty period (462 periods; <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data">the period table</a>), which reproduces the frozen output exactly with the published script.</li>
+<li><b>What is not published, and why:</b> the per-block file, because it carries the pool labels and we do not publish pool names. Anyone with a full node can rebuild it: the call above on each block gives the same fields.</li>
+<li><b>A check you can make without our files:</b> a period's blocks per day is 2,015 divided by the days between the timestamps of its first and last block, which any block explorer shows.</li>
+</ul>
+<h3 id="how-we-measured">A market where supply changes: how we measured</h3>
 <p>To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.</p>
 <p>The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?</p>
 <figure class="fig" id="chart-supply">
-<p class="ctitle">Block supply drifts from period to period</p>
-<p class="csub">Blocks per day in each two-week difficulty period, 2016–2024</p>
+<p class="ctitle">Bitcoin's pace of blocks drifted from one two-week period to the next</p>
+<p class="csub">Blocks per day in each two-week period, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <line x1="46" y1="240.0" x2="584" y2="240.0" stroke="var(--line)" stroke-width="1"/>
 <text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">110</text>
@@ -238,630 +943,24 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="312" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Dashed line: the 144 blocks a day the rules aim for.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each point on the line is one two-week period between difficulty adjustments. The dashed line is the 144 blocks a day the rules aim for. Above it, blocks came faster than intended; below it, slower.</p>
+<p class="read"><b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period. Above the dashed line, blocks came faster than intended; below it, slower.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json">series.json</a>, under "periods": the year and blocks per day of each period.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
-
-
-<h2>When blocks come slower, fees rise</h2>
 <p>We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.</p>
 <p>The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.</p>
-<figure class="fig" id="chart-scatter">
-<p class="ctitle">Slower blocks, higher fees</p>
-<p class="csub">Change from one two-week period to the next, 241 pairs, 2016–2024</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" width="600" height="406" role="img">
-<line x1="481.9" y1="24" x2="481.9" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="481.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−20%</text>
-<line x1="391.8" y1="24" x2="391.8" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="391.8" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−10%</text>
-<line x1="311.3" y1="24" x2="311.3" y2="340" stroke="var(--line)" stroke-width="2"/>
-<text x="311.3" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="238.4" y1="24" x2="238.4" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="238.4" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+10%</text>
-<line x1="171.9" y1="24" x2="171.9" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="171.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
-<line x1="110.7" y1="24" x2="110.7" y2="340" stroke="var(--line)" stroke-width="1"/>
-<line x1="54" y1="318.1" x2="584" y2="318.1" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="322.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷4</text>
-<line x1="54" y1="250.0" x2="584" y2="250.0" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="254.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷2</text>
-<line x1="54" y1="182.0" x2="584" y2="182.0" stroke="var(--line)" stroke-width="2"/>
-<text x="48" y="186.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">same</text>
-<line x1="54" y1="114.0" x2="584" y2="114.0" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="118.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×2</text>
-<line x1="54" y1="45.9" x2="584" y2="45.9" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="49.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×4</text>
-<circle cx="334.2" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.2" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.6" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="431.8" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.8" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="338.4" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.1" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="363.7" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="247.2" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="355.6" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="343.5" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.2" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="347.5" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="325.2" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.1" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="356.0" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.7" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="278.2" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="308.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="293.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="236.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="375.5" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="352.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.7" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.5" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="374.2" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="333.1" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="310.3" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="320.8" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="298.1" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="317.1" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="341.3" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.3" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="317.4" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.3" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="374.6" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.8" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="211.0" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="357.1" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="308.4" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="394.9" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.5" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="203.7" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="434.0" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="277.3" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="211.1" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="507.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="273.1" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="174.2" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="313.7" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="412.8" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="225.3" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="301.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.4" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="352.7" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="277.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="341.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="339.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="344.1" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="324.0" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="304.6" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.8" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="395.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="380.0" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="178.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="362.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="326.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="318.2" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="329.4" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="371.4" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="370.2" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="262.7" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="161.3" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="349.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="355.6" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="341.8" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="312.9" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="272.8" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="347.8" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="317.7" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.6" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="351.9" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.0" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="398.0" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="261.9" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="417.3" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.7" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="374.5" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.3" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="278.7" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="332.9" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.5" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.9" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="406.7" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="239.9" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="332.1" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="301.3" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.9" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="307.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="328.7" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="342.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="318.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="257.4" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="495.0" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="135.5" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="292.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="366.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="365.6" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="338.5" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="130.3" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="417.8" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="239.1" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="405.7" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="284.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="288.8" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="347.6" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.8" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="394.1" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="283.4" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="472.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="141.5" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.3" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="395.9" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.5" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.0" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="381.7" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="297.1" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="323.1" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="331.3" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.8" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="282.8" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="340.0" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="428.9" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="59.1" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="584.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.9" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="520.2" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="98.4" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.9" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="302.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.2" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="372.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="321.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="299.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="339.2" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="260.7" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="334.1" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="357.8" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="370.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="310.6" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="246.3" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="378.1" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="276.9" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="358.5" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="302.5" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="277.6" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="352.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="260.2" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="316.1" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="381.6" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.6" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="339.3" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="303.9" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="339.7" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="258.8" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="319.7" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.3" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.1" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.7" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="197.6" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="382.6" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="338.7" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.8" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="373.3" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.5" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="363.9" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.6" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.9" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.1" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="234.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="375.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.4" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="315.1" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="335.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="275.9" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="309.9" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="320.4" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.1" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.2" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="381.8" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="287.6" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.4" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="377.5" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.0" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="349.4" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="341.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="302.4" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="300.1" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="356.5" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.3" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.3" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="354.2" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="226.7" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="304.8" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="394.4" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.7" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="361.9" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="274.3" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="325.7" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="370.6" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="255.8" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="328.6" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="305.6" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="350.1" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="247.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="420.3" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="256.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="307.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="374.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="244.3" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="312.7" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.5" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="352.8" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="304.0" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="335.6" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="315.4" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<line x1="481.9" y1="119.5" x2="110.7" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
-<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">← Faster blocks</text>
-<text x="580.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Slower blocks →</text>
-<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: change in blocks per day, fewer to the right. Up: change in the median fee rate.</text>
-<text x="16" y="400" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge.</text>
-</svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img">
-<line x1="336.6" y1="24" x2="336.6" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="336.6" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">−20%</text>
-<line x1="223.9" y1="24" x2="223.9" y2="340" stroke="var(--line)" stroke-width="2"/>
-<text x="223.9" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="131.8" y1="24" x2="131.8" y2="340" stroke="var(--line)" stroke-width="1"/>
-<text x="131.8" y="360" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
-<line x1="54" y1="318.1" x2="404" y2="318.1" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="322.1" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷4</text>
-<line x1="54" y1="250.0" x2="404" y2="250.0" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="254.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">÷2</text>
-<line x1="54" y1="182.0" x2="404" y2="182.0" stroke="var(--line)" stroke-width="2"/>
-<text x="48" y="186.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">same</text>
-<line x1="54" y1="114.0" x2="404" y2="114.0" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="118.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×2</text>
-<line x1="54" y1="45.9" x2="404" y2="45.9" stroke="var(--line)" stroke-width="1"/>
-<text x="48" y="49.9" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">×4</text>
-<circle cx="239.1" cy="159.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="160.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.5" cy="185.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="303.5" cy="161.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="186.0" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="241.8" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="193.4" cy="178.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="258.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="181.6" cy="171.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.2" cy="172.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.2" cy="162.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="182.2" cy="177.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="247.8" cy="175.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="233.1" cy="201.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="158.4" cy="178.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.4" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.2" cy="191.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="202.1" cy="172.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="222.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="174.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.3" cy="165.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="193.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.4" cy="177.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="175.8" cy="183.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.4" cy="163.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.3" cy="173.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="223.3" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.2" cy="162.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="215.2" cy="185.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="227.7" cy="189.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.7" cy="179.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="189.5" cy="167.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.0" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="189.6" cy="150.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.7" cy="181.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.0" cy="188.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="157.7" cy="280.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="254.2" cy="166.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="222.0" cy="205.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="279.1" cy="110.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="185.1" cy="171.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="152.9" cy="259.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="304.9" cy="172.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="201.4" cy="179.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="157.7" cy="189.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="353.5" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="198.7" cy="197.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="133.4" cy="206.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="225.5" cy="88.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="290.9" cy="140.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="167.1" cy="204.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="217.5" cy="245.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.4" cy="281.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.2" cy="340.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="201.2" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="185.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="245.5" cy="157.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="232.3" cy="138.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.5" cy="189.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="174.1" cy="257.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="279.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="210.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="269.3" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="136.1" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="257.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="233.9" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.5" cy="166.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.8" cy="197.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.6" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="262.8" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.0" cy="87.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="191.8" cy="254.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="124.9" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.2" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="196.9" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="244.0" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="225.0" cy="133.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="198.5" cy="213.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="248.0" cy="84.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.2" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="193.7" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.7" cy="134.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="170.2" cy="151.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="281.2" cy="219.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="185.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="191.3" cy="222.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="293.9" cy="188.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="169.4" cy="270.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.7" cy="144.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.5" cy="225.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="202.4" cy="188.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.2" cy="196.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.8" cy="198.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="207.8" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.9" cy="82.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="176.8" cy="226.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.6" cy="162.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="217.3" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="194.6" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="221.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.4" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="244.3" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="228.5" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="188.3" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="345.3" cy="90.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="107.8" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="211.3" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="260.3" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="259.8" cy="63.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="241.8" cy="205.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="104.4" cy="305.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="294.2" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="176.2" cy="173.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="286.3" cy="91.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="206.2" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="209.0" cy="228.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="247.9" cy="149.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="163.5" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="278.6" cy="140.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.5" cy="195.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="330.2" cy="92.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="111.8" cy="307.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="204.8" cy="154.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="279.8" cy="154.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.8" cy="158.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="170.2" cy="175.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.4" cy="172.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="214.6" cy="183.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="231.7" cy="145.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="237.1" cy="185.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="207.7" cy="216.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="205.1" cy="220.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.8" cy="146.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="301.6" cy="108.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="57.4" cy="320.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="404.0" cy="132.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="163.6" cy="288.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="361.9" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="83.3" cy="289.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="169.5" cy="300.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="217.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="196.8" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.2" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="230.6" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="216.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.4" cy="102.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="190.5" cy="261.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="238.9" cy="142.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="254.6" cy="199.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="175.9" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="262.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="223.4" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="181.0" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="268.0" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="201.2" cy="164.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="255.1" cy="250.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="218.1" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="201.7" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.8" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="190.2" cy="203.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="227.1" cy="127.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.4" cy="121.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="195.1" cy="229.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.4" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.0" cy="192.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.7" cy="145.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="189.2" cy="218.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="229.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="182.3" cy="228.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.5" cy="124.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.9" cy="171.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="148.8" cy="272.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="271.0" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="242.0" cy="114.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.3" cy="156.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="264.9" cy="174.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="169.2" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="258.6" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="156.1" cy="259.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="250.1" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.5" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="173.5" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="266.0" cy="153.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="192.9" cy="160.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.6" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="226.4" cy="212.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="239.9" cy="118.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="200.5" cy="47.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="223.0" cy="248.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="229.9" cy="232.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.5" cy="208.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="175.6" cy="255.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="270.5" cy="193.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="208.2" cy="170.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="194.3" cy="206.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="267.6" cy="147.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="183.4" cy="135.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.1" cy="150.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="194.0" cy="281.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="243.8" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="218.0" cy="29.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="216.5" cy="110.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="253.7" cy="209.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="184.9" cy="72.5" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.7" cy="241.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="252.3" cy="248.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="168.1" cy="224.7" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.6" cy="213.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="278.8" cy="215.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="180.6" cy="152.3" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="257.3" cy="217.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="199.5" cy="202.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="233.4" cy="24.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="263.1" cy="302.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.2" cy="254.1" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="235.3" cy="147.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="220.2" cy="133.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="249.5" cy="293.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="182.1" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="189.4" cy="221.8" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="295.9" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="187.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="221.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="265.4" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="179.7" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="224.8" cy="54.4" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="212.8" cy="309.6" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="251.3" cy="131.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="219.1" cy="149.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="210.0" cy="182.0" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="240.0" cy="236.9" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<circle cx="226.7" cy="210.2" r="3.2" fill="var(--usd)" fill-opacity="0.55"/>
-<line x1="336.6" y1="119.5" x2="91.4" y2="257.3" stroke="var(--btc)" stroke-width="3"/>
-<text x="58.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">← Faster blocks</text>
-<text x="400.0" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink)">Slower blocks →</text>
-<text x="16" y="382" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Across: blocks per day, fewer to the right. Up: median fee rate.</text>
-<text x="16" y="400" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the fitted relationship. 3 pairs drawn at the edge.</text>
-</svg>
-</div>
-<p class="read"><b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
-<p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
-</figure>
-
 <p>A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.</p>
-
-<h2>The cheapest transactions moved most</h2>
+<h3 id="three-points">The cheapest transactions moved most</h3>
 <p>The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).</p>
 <p>The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.</p>
-<figure class="fig" id="chart-ends">
-<p class="ctitle">The cheap end of the fee market rose most</p>
-<p class="csub">How much higher the fee rate was when blocks came 10% slower, at three points of the fee market, 2016–2024</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
-<line x1="190.0" y1="26" x2="190.0" y2="184" stroke="var(--line)" stroke-width="2"/>
-<text x="190.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="249.0" y1="26" x2="249.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="249.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+20%</text>
-<line x1="308.0" y1="26" x2="308.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="308.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+40%</text>
-<line x1="367.0" y1="26" x2="367.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="367.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+60%</text>
-<line x1="426.0" y1="26" x2="426.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="426.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+80%</text>
-<line x1="485.0" y1="26" x2="485.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="485.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+100%</text>
-<line x1="544.0" y1="26" x2="544.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="544.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+120%</text>
-<text x="16" y="45" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest tenth</text>
-<line x1="325.9" y1="40" x2="496.4" y2="40" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="423.6" cy="40" r="6" fill="var(--btc)"/>
-<text x="506.4" y="45" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+79%</text>
-<text x="16" y="101" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle (median)</text>
-<line x1="252.2" y1="96" x2="326.9" y2="96" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="295.0" cy="96" r="6" fill="var(--usd)"/>
-<text x="336.9" y="101" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+36%</text>
-<text x="16" y="157" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest tenth</text>
-<line x1="213.3" y1="152" x2="260.1" y2="152" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="238.2" cy="152" r="6" fill="var(--ink)"/>
-<text x="270.1" y="157" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+16%</text>
-</svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250" role="img">
-<line x1="16.0" y1="26" x2="16.0" y2="184" stroke="var(--line)" stroke-width="2"/>
-<text x="16.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0</text>
-<line x1="74.0" y1="26" x2="74.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="132.0" y1="26" x2="132.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="132.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+40%</text>
-<line x1="190.0" y1="26" x2="190.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="248.0" y1="26" x2="248.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="248.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+80%</text>
-<line x1="306.0" y1="26" x2="306.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<line x1="364.0" y1="26" x2="364.0" y2="184" stroke="var(--line)" stroke-width="1"/>
-<text x="364.0" y="202" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+120%</text>
-<text x="16" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Cheapest tenth</text>
-<line x1="149.6" y1="56" x2="317.2" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="245.6" cy="56" r="6" fill="var(--btc)"/>
-<text x="327.2" y="61" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+79%</text>
-<text x="16" y="100" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Middle (median)</text>
-<line x1="77.2" y1="112" x2="150.5" y2="112" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="119.2" cy="112" r="6" fill="var(--usd)"/>
-<text x="160.5" y="117" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+36%</text>
-<text x="16" y="156" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Dearest tenth</text>
-<line x1="38.9" y1="168" x2="85.0" y2="168" stroke="var(--ink)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
-<circle cx="63.4" cy="168" r="6" fill="var(--ink)"/>
-<text x="95.0" y="173" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink)">+16%</text>
-</svg>
-</div>
-<p class="read"><b>How to read this:</b> each dot is how much higher the fee rate was when blocks came 10% slower (10% fewer a day), with its range. Further right means a stronger response. The cheapest tenth of fee rates rose most, about 79%; the dearest tenth least, about 16%.</p>
-<p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
-</figure>
-
 <p>Why would that be? When space is short, the transactions that pay least are the first to be pushed out, so they have to bid up to get in. Those already paying a lot were getting in anyway. But this pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.</p>
-
-<h2>Two questions the data did not settle</h2>
+<h3 id="open-questions">Two questions the data did not settle</h3>
 <p>Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check will use 2027.</p>
 <p><b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: <b>not established</b>.</p>
-<p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration rose over the years along with other changes, such as the low fees of 2023–24. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
+<p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
-<p class="ctitle">Fullness and concentration: neither question is settled</p>
-<p class="csub">Change in the fee response, as a share of the usual response, with the range of each estimate</p>
+<p class="ctitle">Fuller blocks, mining concentration: effect on bitcoin fees not settled</p>
+<p class="csub">Change in how strongly fees respond, as a share of the usual response, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
 <text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
@@ -920,98 +1019,28 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller blocks</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Concentration (low)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Concentration (high)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
-
 <p>None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.</p>
-
-<h2>After 2024: a fee floor</h2>
+<h3 id="fee-floor">After 2024: a fee floor</h3>
 <p>In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.</p>
-
-<h2>What the blockchain can't tell us</h2>
+<h3 id="chart-notes">Chart notes in full</h3>
+<p class="read"><b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
+<h3 id="interpretation">What it means, in full</h3>
+<p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
+<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
+<p>But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
+<p>Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
+<h3 id="limits">All four limits</h3>
 <ul>
 <li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
 <li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
 <li><b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We bound that uncertainty rather than guess.</li>
 <li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
 </ul>
-
-<h2>The strongest counterargument</h2>
-<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
-<p>But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
-<p>Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
-
-<h2>What it means</h2>
-<p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
-
-<h2>What changed in our understanding, and what comes next</h2>
+<h3 id="what-changed">What changed in our understanding</h3>
 <p>We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.</p>
-<p><b>What this study adds:</b> <a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.</p>
-<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
-<!-- next-questions -->
-<ul><li>Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?</li><li>When the fee floor binds, how much block space goes unused, and who pays above the floor?</li><li>Do fees rise while blocks are left partly empty, once the passage of time is allowed for?</li></ul>
-<!-- /next-questions --></div>
-
-<h2>What this means for you</h2>
-<p>In the years studied, fee rates were higher when blocks had been coming slowly, most of all for the cheapest transactions. That is a pattern, not a forecast of what your next transaction will cost. It says nothing about what any miner intends, and it isn't a view on bitcoin as an investment.</p>
-<p>If you don't use Bitcoin, the wider question is an old one: when the supply of something scarce tightens, how much higher is its price? From 2016 to 2024, fee rates were much higher when block space was scarcer. Bitcoin's block space is unusual: the size of each block is capped by rule, and the rules pull the pace of blocks back to a fixed target, so higher prices bring no lasting extra space. This shows one tight market, not a rule for other markets.</p>
-
-<h2>Questions</h2>
-<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.</p></div>
-<div class="qa"><h3>Why does the pace of blocks change at all?</h3><p>Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.</p></div>
-<div class="qa"><h3>Does this show that miners hold back space?</h3><p>No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.</p></div>
-<div class="qa"><h3>Why leave out 2025 and 2026?</h3><p>Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.</p></div>
-<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish totals for each two-week period. No address, transaction or person is identified, and we do not name mining pools.</p></div>
-<div class="qa"><h3>Will these numbers change?</h3><p>The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.</p></div>
-</div>
-
-<!-- where-next -->
-
-<details class="layer" id="evidence">
-<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span></summary>
-<section aria-label="Methods and full results">
-<h2 class="vh">Methods and full results</h2>
-<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
-<p>From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.</p>
-<h3 id="outcome">What the research outcome means</h3>
-<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.</p>
-<p class="muted" style="font-size:var(--t-small)">Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node</p>
-<ul class="notes">
-<li><b>Timing of the freeze, stated exactly:</b> P020 was frozen by an internal commit (an internal record, commit 3c2e386) at 13:30:39 UTC on December 13, 2026 and run once at 13:31:46 UTC. Its Bitcoin timestamp was submitted at 17:01:47 UTC the same day, <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record.</li>
-<li><b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.</li>
-<li><b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.</li>
-<li><b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.</li>
-<li><b>What the cheap-end contrast means:</b> H1b compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.</li>
-<li><b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).</li>
-<li><b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.</li>
-<li><b>How to read the intervals:</b> they show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.</li>
-<li><b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.</li>
-</ul>
-<h3>The test (P020), fixed before it was run</h3>
-<div class="tbl on"><table><thead><tr><th>Hypothesis and rule (fixed in advance)</th><th>Estimate (95% interval)</th><th>Decision</th></tr></thead><tbody>
-<tr><td>H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5</td><td>-2.89 (-3.62 to -1.82)</td><td><b>supported</b></td></tr>
-<tr><td>H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0</td><td>-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)</td><td><b>supported</b></td></tr>
-<tr><td>H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol</td><td>-49% (-144% to +14%)</td><td><b>unresolved</b></td></tr>
-<tr><td>H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall "consistent" only if both are material restriction direction, "not supported" only if both are opposite or no material interaction; otherwise unresolved</td><td>Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction</td><td><b>unresolved</b></td></tr>
-</tbody></table></div>
-<h3>Sensitivities (reported; never used to change a class)</h3>
-<ul class="notes">
-<li><b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.</li>
-<li><b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.</li>
-<li><b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class "no material difference". The sign reverses against the primary definition; this does not show that there is no difference.</li>
-<li><b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.</li>
-<li><b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.</li>
-<li><b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).</li>
-</ul>
-<h3>Definitions and rules</h3>
-<ul class="notes">
-<li><b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.</li>
-<li><b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.</li>
-<li><b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.</li>
-<li><b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).</li>
-<li><b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.</li>
-<li><b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.</li>
-</ul>
 <h3>What this adds to earlier work</h3>
 <p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from roughly week-long episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 (equivalent to an elasticity of about 0.35) is steeper than that range, measured over every difficulty period of nine years rather than two episodes, and with the cheap and dear ends measured separately. <a href="https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and "excess fees" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.</p>
 <p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.</p>
@@ -1022,24 +1051,31 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, the frozen protocol and every review with our responses, and how to cite this study.</span></summary>
 <section aria-label="Research materials, code and data">
 <h2 class="vh">Research materials, code and data</h2>
-<h3>Audit trail: how this was checked</h3>
-<table><tbody>
-<tr><td>Exploration sessions with the founder (supply shocks; controls and units; fullness and concentration)</td><td>Done (December 12–13, 2026)</td></tr>
-<tr><td>Prior research checks: stage A at opening, stage B on capacity restriction before the freeze</td><td>Done (December 12, 2026)</td></tr>
-<tr><td>Per-block statistics collected on our own node by frozen collection code (every block to 979,892)</td><td>Done (December 13, 2026)</td></tr>
-<tr><td>Protocol P020 approved by the founder with four amendments; frozen by internal commit 3c2e386 at 13:30:39 UTC; run once at 13:31:46 UTC</td><td>Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved</td></tr>
-<tr><td>Bitcoin timestamp of the P020 manifest, submitted after the run (17:01:47 UTC)</td><td>Done (December 13, 2026)</td></tr>
-<tr><td>Outside AI review of this study</td><td>Pending</td></tr>
-<tr><td>Founder approval to publish</td><td>Done</td></tr>
-</tbody></table>
+<h3 id="data-and-code">Data and code</h3>
 <ul class="notes">
 <li><b>Data (CC0):</b> <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.</li>
 <li><b>Code (MIT):</b> <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code">the frozen test script, the chart script and a rebuild script</a> that reruns the test from the period table and checks it reproduces the published output.</li>
-<li><b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol">the protocol folder</a>.</li>
+<li><b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3 with numpy; <code>code/requirements.txt</code>). It runs the frozen script on the period table and compares the result with the published output.</li>
+</ul>
+<!-- how-to-cite -->
+<h3 id="set-in-advance">What was set in advance</h3>
+<ul class="notes">
+<li><b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol">the protocol folder</a>. It was frozen by an internal commit before its single run; the Bitcoin timestamp was made after the run, so the timestamp does not prove the order.</li>
+</ul>
+<h3 id="how-checked">How this was checked</h3>
+<table><tbody>
+<tr><td>Exploration, three sessions (supply shocks; controls and units; fullness and concentration)</td><td>Done (December 12–13, 2026)</td></tr>
+<tr><td>Prior research checks: stage A at opening, stage B on capacity restriction before the freeze</td><td>Done (December 12, 2026)</td></tr>
+<tr><td>Per-block statistics collected by frozen collection code (every block to 979,892)</td><td>Done (December 13, 2026)</td></tr>
+<tr><td>Protocol P020 set with four amendments, frozen by internal commit, then run once</td><td>Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved</td></tr>
+<tr><td>Bitcoin timestamp of the P020 manifest, submitted after the run</td><td>Done (December 13, 2026)</td></tr>
+<tr><td>Rebuild of the test from the published period table</td><td>Done: reproduces the frozen output exactly</td></tr>
+<tr><td>Outside AI review, methods and editorial (AI review, not peer review)</td><td>Done (December 13, 2026): round 1, with our responses</td></tr>
+<tr><td>Editor's approval to publish</td><td>Done</td></tr>
+</tbody></table>
+<ul class="notes">
 <li><b>Reviews:</b> <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
-<div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). When bitcoin blocks came slower, fees were higher: block supply and fee rates, 2016 to 2024. Study, version 1. https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/</pre></div>
 </section>
 </details>
 </main>
