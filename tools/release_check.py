@@ -761,6 +761,11 @@ def relation_errors(meta, site=None, reg=None):
     for c in meta.get('changelog') or []:
         miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
         if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
+        # the "why" is a category, never a description of our operations (founder, Dec 21, 2026)
+        w = str(c.get('why') or '')
+        if len(w) > 60 or re.search(r'audit|review|simulat|founder|the editor|check|reader|test|standard|rule|\.md|\b\d{4}\b', w, re.I):
+            errs.append(f'changelog {c.get("date")}: "why" is a short category (Editorial clarity., Typo corrected., Error corrected., New information added., First publication.), '
+                        'never a description of our process, reviews, audits, rules or files')
         u = c.get('updated')
         if u is not None:  # optional one-line "Updated" note at the top of the page (founder, Dec 17, 2026)
             if not isinstance(u, str) or not u.strip() or len(u.strip()) > 140: errs.append(f'changelog {c.get("date")}: "updated" is one plain line of at most 140 characters')
