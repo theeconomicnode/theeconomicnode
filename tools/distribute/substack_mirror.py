@@ -94,8 +94,8 @@ def body_for(it):
     except (OSError, ValueError) as e:
         print(f'No article for {slug} ({e}); posting the short version.')
     _, body = digest.compose([it], dt.date.fromisoformat(it['date']))
-    body = body.split('\n---\n\nEverything we publish')[0]     # the email footer is about the newsletter
-    body = body.replace("This week's new publication from The Economic Node. Each item links to the full page.\n\n", '')
+    body = body.split(f'\n---\n\n{digest.FOOTER_START}')[0]     # the email footer is about the newsletter
+    body = body.replace(f'{digest.ONE_LEAD}\n\n', '')
     body = body.replace(f'---\n\n## [{it["title"]}]({it["url"]})\n\n', '')    # Substack shows the title itself
     body = re.sub(r'\*(?:New|Updated) study, ', '*Published ', body)
     _, md = prepare('Subject: x\n\n' + body)

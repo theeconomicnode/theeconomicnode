@@ -17,6 +17,10 @@ longer than about ten minutes, or on a passage that only works on screen). A fix
 every narration: the voice is AI-generated, and the text is the published text (Apple Podcasts content rule 1.11;
 founder rule: AI voice only if disclosed).
 
+Video/audio audit (founder, Dec 20, 2026): a study with a published `hook` (study.json, word for word on the page) gets a podcast that opens
+on the hook and the finding sentence before the disclosure, and a narrated video of three published sentences (hook, finding
+sentence, "What it doesn't show") of about 30 to 40 seconds. A study without a hook keeps the cuts below.
+
 Two cuts of the same text (founder, Dec 13, 2026):
   full  the podcast episode, the page's Listen line, the transcript and captions: the whole article (layer 1), about 15
         minutes for a study.
@@ -61,6 +65,7 @@ SPEAK = [
     (r'\bBIP-?(\d+)', r'BIP \1'), (r'\bAI\b', 'A I'),
     (r'\be\.g\.,?', 'for example,'), (r'\bi\.e\.,?', 'that is,'), (r'\bvs\.?(?=\s)', 'versus'), (r'\betc\.', 'et cetera'),
     (r'#(\d+)', r'number \1'),
+    (r'\b((?:19|20)\d\d)\s*–\s*(\d\d)\b(?!\s*(?:basis|percent|%|BTC|sats))', lambda m: f'{m.group(1)} to {m.group(1)[:2]}{m.group(2)}' if int(m.group(2)) > int(m.group(1)[2:]) else m.group(0)),   # 2014–19 is said "2014 to 2019" (video/audio audit Dec 20)
     (r'(\d)\s*–\s*(\d)', r'\1 to \2'),
     (r'≈', 'about '), (r'×', ' times '), (r'±', ' plus or minus '), (r'→', ', then '),
     (r'\s*[—–]\s*', ', '),
@@ -205,6 +210,68 @@ def top_blocks(blocks):
     return out if {x.lower() for x in VIDEO_SECTIONS[:2]} <= found else None
 
 
+def plain_line(slug):
+    """The study's plain one-line answer from the register (studies.json `plain`, shown on the Research page), or ''."""
+    try:
+        with open(os.path.join(ROOT, 'studies.json'), encoding='utf-8') as fh:
+            return next((x.get('plain') or '' for x in json.load(fh).get('studies', []) if x.get('slug') == slug), '').strip()
+    except OSError:
+        return ''
+
+
+def _para_after(blocks, heading):
+    """The first paragraph under the h2 `heading`, or ''."""
+    on = False
+    for k, t in blocks:
+        if k == 'heading':
+            on = t.strip().lower() == heading.lower()
+        elif on and k == 'para':
+            return t
+    return ''
+
+
+def study_hook(src, blocks):
+    """The study's published everyday comparison (study.json `hook`, word for word on the page, layer 1), or ''. Studies
+    that have one use the video/audio audit's rules (Dec 20, 2026): comparison-first Shorts, a 35 to 40 second narrated
+    video and a podcast cold open. Studies without one keep the older forms until their page gets a hook."""
+    page = ' '.join(t for _, t in blocks)
+    try:
+        with open(os.path.join(ROOT, os.path.dirname(src['file']), 'study.json'), encoding='utf-8') as fh:
+            hook = (json.load(fh).get('hook') or '').strip()
+    except (OSError, KeyError, ValueError):
+        return ''
+    return hook if hook and hook in page else ''
+
+
+def short_cut(src, blocks):
+    """The narrated video's script blocks for a study with a published hook (founder, Dec 20, 2026, video/audio audit;
+    replaces the Dec 13 page top for such studies): the comparison, the finding sentence and "What it doesn't show", each a published sentence, about 35 to 40 seconds.
+    None when the page lacks them (the video then reads the page top, or the full text)."""
+    fs = _para_after(blocks, 'The finding in one sentence')
+    dns = next((t for k, t in blocks if k == 'para' and t.lower().replace('\u2019', "'").startswith("what it doesn't show")), '')
+    first = study_hook(src, blocks)
+    if not (fs and dns and first):
+        return None
+    return [(k, t) for k, t in (('para', first), ('para', fs), ('para', dns)) if t]
+
+
+AUDIO_TRIPS = ('beyond chance', 'for the amount held', 'recorded times were barely pushed', 'Result: Confirmed')
+
+
+def audio_warnings(blocks):
+    """WARN-only checks on a narration's spoken form (spoken-form WARN): ear-trips named by simulated listeners, sentences over 30
+    words, and bracketed asides. Returns a list of short strings."""
+    text = ' '.join(b['text'] if b['text'].rstrip()[-1:] in '.!?:' else b['text'] + '.' for b in blocks if b['kind'] in ('para', 'heading'))
+    out = [f'"{w}" is hard to follow by ear: say it as a plain claim' for w in AUDIO_TRIPS if w.lower() in text.lower()]
+    long = [x for x in re.split(r'(?<=[.!?])\s+', text) if len(x.split()) > 30]
+    if long:
+        out.append(f'{len(long)} sentence(s) over 30 words ("{long[0][:50]}...")')
+    n = len(re.findall(r'\([^)]{1,120}\)', text))
+    if n > 6:
+        out.append(f'{n} bracketed asides (listeners lose the thread; keep the definition, move the rest to layer 2)')
+    return out
+
+
 def script(src, cut='full'):
     """The narration: a list of {kind, text} blocks (kind: intro, title, heading, para, outro). The intro and outro are
     the fixed disclosure; everything between is the page's own text. cut="top" gives the narrated video's script: the
@@ -218,13 +285,25 @@ def script(src, cut='full'):
     if blocks and blocks[0][0] == 'title':
         title = blocks[0][1]; blocks = blocks[1:]
     top = top_blocks(blocks) if cut == 'top' and src['kind'] == 'study' else None
-    if top is not None:
+    short = short_cut(src, blocks) if top is not None else None
+    cold = []
+    if cut == 'full' and src['kind'] == 'study':   # podcast: 15-second cold open before the disclosure (video/audio audit)
+        fs0 = _para_after(blocks, 'The finding in one sentence'); h0 = study_hook(src, blocks)
+        if fs0 and h0 and h0 != fs0:
+            cold = [('para', h0), ('para', fs0)]
+    if short is not None:
+        blocks = short
+    elif top is not None:
         blocks = top
     blocks = [(k if k not in ('title', 'subheading') else 'heading', t) for k, t in blocks]
     errs = forbidden(' '.join(t for _, t in blocks))
     if errs:
         sys.exit(f'{src["file"]}: refused: ' + '; '.join(errs))
     ver = f', version {src["version"]}' if src.get('version') else ''
+    if short is not None:
+        outro = (f'Read by an AI-generated voice from the published study, which a human editor approved. '
+                 f'The full {label} is at theeconomicnode.com. Research, not financial advice.')
+        return [{'kind': k, 'text': t} for k, t in blocks] + [{'kind': 'outro', 'text': outro}]
     if top is not None:
         intro = (f'From The Economic Node: the summary of a {label}, read by an AI-generated voice. '
                  f'Apart from this introduction and a closing note, what follows is the top of the published page{ver}, '
@@ -239,7 +318,7 @@ def script(src, cut='full'):
         outro = (f'That was "{title}", a {label} published by The Economic Node on {long_date(src["date"])}. '
                  f'You heard an AI-generated voice reading the published text, which a human editor approved. '
                  f'The full {label}, {KIND_OFFERS[src["kind"]]}, is at theeconomicnode.com. Research, not financial advice.')
-    return ([{'kind': 'intro', 'text': intro}, {'kind': 'title', 'text': title}]
+    return ([{'kind': k, 'text': t} for k, t in cold] + [{'kind': 'intro', 'text': intro}, {'kind': 'title', 'text': title}]
             + [{'kind': k, 'text': t} for k, t in blocks] + [{'kind': 'outro', 'text': outro}])
 
 
