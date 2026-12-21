@@ -250,14 +250,12 @@ def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
 
 # The two plain bar charts of the article (reading-order rebuild, December 21, 2026). Titles, subtitles and notes are
 # final here, so standalone.py does not restate them.
-SHARE_T = ('Change from old-style Bitcoin addresses went to that same kind 19 times in 20',
-           "Share of change sent back to old-style addresses (Bitcoin's original kind), in transactions sent from them, by year")
-SHARE_NOTE = ('Bitcoin transactions whose change could be told apart. 2021–22 not tested. *January to November. '
-              'This counts transactions, not people. Source: theeconomicnode.com')
-COUNT_T = ('Bitcoin transactions from old-style addresses became 8 times rarer',
-           "Transactions per week sent from old-style addresses whose change could be told apart, average for 2019–20 and 2023–25")
-COUNT_NOTE = ('Bitcoin transactions whose change could be told apart. This counts transactions, not people. '
-              'Source: theeconomicnode.com')
+SHARE_T = ('Old-style Bitcoin addresses sent 94.7% of leftover change back to that style',
+           'Share of leftover money sent back to an old-style address, 2019–20 and 2023–26, by year')
+SHARE_NOTE = 'Only transactions where a round payment showed which part was change. 2021–22 not tested. *January to November. Transactions, not people. Source: theeconomicnode.com'
+COUNT_T = ("Bitcoin's original address style fell from 69,400 to 8,800 transactions a week",
+           'Average transactions a week, in each of the two periods we studied')
+COUNT_NOTE = "Old-style: Bitcoin's original kind of address, starting with 1. This counts transactions, not people. Source: theeconomicnode.com"
 
 
 def share_rows(r):

@@ -180,8 +180,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>In 30 seconds</h2>
 <ul>
 <li><b>The change stayed old-style:</b> <dfn>old-style addresses</dfn> are Bitcoin's original kind and start with a 1. Of 20 whose change we could tell apart, about 19 sent it back to old-style addresses.</li>
-<li><b>There were far fewer of them:</b> each week in 2023–25 saw about an eighth as many as in 2019–20.</li>
-<li><b>No jump when popular software switched:</b> when Bitcoin Core, a well-known program, began sending change to the newer kind in June 2020, we detected no jump.</li>
+<li><b>There were far fewer of them:</b> they fell from about 69,400 a week to about 8,800.</li>
+<li><b>No jump when a wallet switched:</b> in June 2020, a popular wallet program began sending its own leftovers to newer addresses. Leftovers from old-style addresses did not jump.</li>
 <li><b>What it doesn't show:</b> who made these transactions, or why. Fewer transactions does not mean fewer users. We could tell the change apart in at most one in ten.</li>
 </ul>
 <p>Below: both halves as charts, the software switch, and why a few machines could explain it all.</p>
@@ -194,8 +194,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash payments every year. Yet almost every one that remains still gets its change in coins and notes. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.</p>
 
 <figure class="fig" id="chart-share">
-<p class="ctitle">Change from old-style Bitcoin addresses went to that same kind 19 times in 20</p>
-<p class="csub">Share of change sent back to old-style addresses (Bitcoin's original kind), in transactions sent from them, by year</p>
+<p class="ctitle">Old-style Bitcoin addresses sent 94.7% of leftover change back to that style</p>
+<p class="csub">Share of leftover money sent back to an old-style address, 2019–20 and 2023–26, by year</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254" role="img">
 <line x1="48" x2="584" y1="220.0" y2="220.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="42" y="224.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -266,8 +266,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The other half of the finding is how many of these transactions there were. In 2019 to 2020 we identified about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 it was about 8,800, about an eighth as many.</p>
 
 <figure class="fig" id="chart-count">
-<p class="ctitle">Bitcoin transactions from old-style addresses became 8 times rarer</p>
-<p class="csub">Transactions per week sent from old-style addresses whose change could be told apart, average for 2019–20 and 2023–25</p>
+<p class="ctitle">Bitcoin's original address style fell from 69,400 to 8,800 transactions a week</p>
+<p class="csub">Average transactions a week, in each of the two periods we studied</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254" role="img">
 <line x1="62" x2="584" y1="220.0" y2="220.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="56" y="224.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
@@ -307,8 +307,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift would not show in four weeks.</p>
 
 <figure class="fig" id="chart-weekly">
-<p class="ctitle">No detectable step when Bitcoin Core switched its default change format</p>
-<p class="csub">Weekly share of change sent to any other kind of address, 2019 to 2020</p>
+<p class="ctitle">A 2020 wallet update did not move where old-style addresses sent leftover change</p>
+<p class="csub">Weekly share of leftover money from old-style addresses that went to a newer kind, 2019–20</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280" role="img">
 <rect x="386.5" y="40" width="43.0" height="200" fill="currentColor" fill-opacity="0.10"/>
 <rect x="429.5" y="40" width="21.5" height="200" fill="currentColor" fill-opacity="0.24"/>
@@ -437,8 +437,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to September 2017 as a comparison from before and just after SegWit arrived. What would count as "held on" or "faded" was decided before we looked at the data; the details are in <a href="#evidence">Methods and full results</a>.</p>
 
 <figure class="fig" id="chart-annual">
-<p class="ctitle">Old-format Bitcoin transactions sent 9 in 10 change outputs to the old format</p>
-<p class="csub">Share of identified change outputs going to an old-format address, in transactions paying only from old-format addresses, by year</p>
+<p class="ctitle">Old-style Bitcoin addresses sent leftover money to the same kind 9 times in 10</p>
+<p class="csub">Share of leftover change sent back to the old address format, by year</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 288" width="600" height="288" role="img">
 <line x1="44" x2="584" y1="248.0" y2="248.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="38" y="252.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -559,8 +559,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>If the transactions still paying from the old format kept making old-format change, how did the old format fade? There were far fewer of them. In 2019 to 2020 we identified about 69,400 such transactions a week. In 2023 to 2025 it was about 8,800, about an eighth as many. That is well past the quarter we had set in advance as a large fall.</p>
 
 <figure class="fig" id="chart-population">
-<p class="ctitle">Old-format Bitcoin transactions fell to an eighth of 2019–20</p>
-<p class="csub">Transactions paying only from old-format addresses, with identified change, average per week, by year (thousands)</p>
+<p class="ctitle">Bitcoin transactions from old-style addresses fell from 77,000 to 6,600 a week</p>
+<p class="csub">Thousands of transactions a week, average for each year</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" width="600" height="266" role="img">
 <line x1="44" x2="588" y1="226.0" y2="226.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="38" y="230.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0k</text>
@@ -641,8 +641,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The fall is not an artefact of how we found the change. Count all two-output transactions paying from old-format addresses, whether or not we could spot the change. They fell to about the same fraction (0.13 of their earlier weekly number). Transactions using any old-format coin fell to 0.15. Over the same years, comparable transactions paying from native SegWit addresses (starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.</p>
 
 <figure class="fig" id="chart-ratios">
-<p class="ctitle">Bitcoin's old transaction formats shrank; the newest one grew</p>
-<p class="csub">Average weekly number of transactions in 2023 to 2025 as a multiple of 2019 to 2020, by kind of transaction (log scale)</p>
+<p class="ctitle">Bitcoin transactions fell from old-style addresses and rose from a newer kind</p>
+<p class="csub">Weekly transactions in recent years compared with 2019–20, by kind of address</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" width="600" height="234" role="img">
 <line x1="92.5" x2="92.5" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="92.5" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×0.1</text>
