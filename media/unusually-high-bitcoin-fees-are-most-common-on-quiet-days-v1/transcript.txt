@@ -2,7 +2,7 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # Unusually high Bitcoin fees are most common on quiet days
 
-Some Bitcoin fees are far higher than most. The usual story is a rush: everyone wants in at once, and some pay far too much. If that were the main story, very high fees would pile up on the fee-spike days. We looked. They piled up on the quiet days. The record cannot say why any one fee was paid.
+Some Bitcoin fees are far higher than most. The usual story is a rush: everyone wants in at once, and some pay far too much. If that were the main story, you might expect very high fees to cluster on fee-spike days. We looked. Measured against each day's own fees, they were more common on quiet days. The record cannot say why any one fee was paid.
 
 ## The finding in one sentence
 
@@ -26,13 +26,13 @@ You might think the time to overpay for a Bitcoin transaction is a rush. This re
 
 Think of someone who always tips five dollars. On a big restaurant bill that is ordinary. On a coffee it is far above the usual. A fee set once and left alone works the same way: ordinary when fees are high, far above typical when they are low. That is one explanation that fits. The record cannot confirm it.
 
-The wider point is about prices. Fees are the price of Bitcoin's limited space, and very high fees on quiet days suggest that some fees are set without following that price. The money paid above the typical rate did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.
+The wider point is about prices. Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price. The money paid above the typical rate did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.
 
 ## The surprising part: one fee dollar in six
 
 In 2026 (to December 6), about one dollar in every six of Bitcoin fees was money paid above the day's typical rate on quiet days.
 
-2026 was also the year with the lowest total fees in our data. So this is a larger share of a much smaller total, not a larger amount. The money came to about $11.8 million in 2026, against $39.3 million in 2024.
+2026 (a partial year, to December 6) also had the lowest total fees of the five years in our data. So this is a larger share of a much smaller total, not a larger amount. The money came to about $11.8 million in 2026, against $39.3 million in 2024.
 
 In years with the lowest total fees, a noticeable part of what miners earned from fees came from transactions paying far above the day's typical rate.
 
@@ -40,15 +40,15 @@ In years with the lowest total fees, a noticeable part of what miners earned fro
 
 Paying far above the typical rate is not necessarily a mistake. Someone who wants a transaction included promptly, every time, may pay a fixed premium whatever the market. A service may set one fee for all its customers.
 
-Other explanations fit too. Software that follows the market may still round its fees. The mix of transactions may differ on quiet days. Where we draw the line for "far above" matters as well, though a second rule pointed the same way in an early sample.
+Other explanations fit too. Software that follows the market may still round its fees. The mix of transactions may differ on quiet days. Where we draw the line for "far above" matters as well, though a second rule (the ten-times rule) pointed the same way in our exploration sample (about 3 times as common).
 
 Telling these apart would take knowing whether the same senders pay the same fee on busy days too. The record does not show that. So the open question is this. How much of the money buys something the sender wants, such as speed? And how much is a setting no one has revisited? Every alternative we looked at is in Methods and full results.
 
 ## How we measured, in short
 
-Bitcoin fees are charged for the space a transaction takes up, not for the amount it moves. So we compared fee rates: the fee for each unit of space. Each day, the rate in the middle of that day's transactions was the typical rate. Say it was 2. A fee at a rate of 40 was 20 times typical, and counted as unusually high.
+Bitcoin fees are charged for the space a transaction takes up, not for the amount it moves. So we compared fee rates: the fee for each unit of space. Each day, the rate in the middle of that day's transactions was the typical rate. Say it was 2. A fee at a rate of 40 was 20 times typical and 38 above it, so it counted as unusually high under our ten-times rule.
 
-A quiet day had a typical rate under one and a half times its average over the 30 days before. A fee-spike day had three times that average or more. The quiet-against-spike comparison used a different yardstick: a fee counted when its rate was far above even that day's high fees, measured against how spread out the day's fees were. The ten-times rule is used for the address and money figures.
+A quiet day had a typical rate under one and a half times its average over the 30 days before. A fee-spike day had three times that average or more. The quiet-against-spike comparison used a different yardstick: a fee counted when its rate was far above even that day's high fees, measured against how spread out the day's fees were. The ten-times rule (at least ten times the typical rate and at least 10 sats per unit above it) is used for the address and money figures.
 
 The full method is in Methods and full results.
 
@@ -60,19 +60,19 @@ Why. A fee far above typical may be a mistake, a choice to pay for speed, or a s
 
 People. We measured transactions, not people. One service can send millions, and one person can use several kinds of address.
 
-What "quiet" means. Days were classed against the previous month, so a quiet day in 2023 could still be expensive by 2026 standards.
+What "quiet" means. Days were classed against the previous 30 days, so a quiet day in 2023 could still be expensive by 2026 standards.
 
 The full list of limits is in Methods and full results.
 
 ## What comes next
 
-About a third of the quiet-day money above the typical rate came from fees with a telltale mark, such as a round number. A fixed setting would leave such a mark, but a mark is not proof of one. Two thirds of the money paid above the typical rate carries no fixed-looking mark, and we cannot yet say what sets those fees.
+About a third of the quiet-day money above the typical rate came from fees with one of two marks we measured: a round number of sats or a whole-number rate. A fixed setting could leave such a mark, but a mark is not proof of one. Two thirds of the money paid above the typical rate carries neither mark, and we cannot yet say what sets those fees.
 
 Next questions (these feed our list of future studies):
 
-What sets the two thirds of quiet-day money paid above the typical rate that carries no fixed-looking mark?
+What sets the two thirds of quiet-day money paid above the typical rate that carries neither of the two fee marks we measured?
 
-As older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?
+If older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?
 
 ## Questions
 
@@ -86,7 +86,7 @@ The miners who include the transactions in blocks. It is a transfer from senders
 
 ## Does this mean older wallets are badly designed?
 
-No. The kind of address is a clue to how old a set-up is, not to which software or company is behind it. Exchanges and services use old kinds of address too. What we can say is that fees far above the typical rate on quiet days came more often from the older type among simple transactions; the gap reversed for consolidations.
+No. The kind of address is the format of the coin being spent. It does not show which software or company is behind it, or how old the set-up is. Exchanges and services use old kinds of address too. What we can say is that fees far above the typical rate on quiet days came more often from the older type among simple transactions; the gap reversed for consolidations.
 
 ## What is a simple transaction here?
 
