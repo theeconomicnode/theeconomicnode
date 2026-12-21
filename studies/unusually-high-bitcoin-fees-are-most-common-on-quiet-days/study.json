@@ -6,12 +6,12 @@
  "version": "1.0",
  "date": "2026-12-24",
  "reader_question": "When were Bitcoin fees unusually high: in a rush, or on quiet days?",
- "question": "When blockspace is plentiful, how often do Bitcoin transactions pay fees far above the day's typical rate, compared with fee-spike days; does that differ by the first input's address type; and how much of the money paid above the typical rate on calm days sits in recognisable fixed fee patterns or in a few repeated fees, 2022 to December 6, 2026?",
+ "question": "How often do Bitcoin transactions pay fees far above the day's typical rate on quiet days (a typical rate under 1.5 times its previous-30-day average), compared with fee-spike days; does that differ by the first input's address type; and how much of the money paid above the typical rate on calm days sits in recognizable fixed fee patterns or in a few repeated fees, 2022 to December 6, 2026?",
  "short_answer": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days. Bitcoin's record shows each fee, not the reason for it.",
  "finding_sentence": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days.",
  "does_not_show": "Bitcoin's record shows each fee, not the reason for it: a mistake, paying extra for speed and a fixed setting all look the same.",
- "why_it_matters": "Fees are the price of Bitcoin's limited space, and very high fees on quiet days suggest that some fees are set without following that price.",
- "for_you": "You might think the time to overpay for a Bitcoin transaction is a rush. This record cannot say that anyone overpaid: it shows each fee, not the reason for it. What it shows is when fees sat far above the day's typical rate. That was mostly on quiet days. Think of someone who always tips five dollars. On a big restaurant bill that is ordinary. On a coffee it is far above the usual. A fee set once and left alone works the same way: ordinary when fees are high, far above typical when they are low. That is one explanation that fits. The record cannot confirm it. The wider point is about prices. Fees are the price of Bitcoin's limited space, and very high fees on quiet days suggest that some fees are set without following that price. The money paid above the typical rate did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.",
+ "why_it_matters": "Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price.",
+ "for_you": "You might think the time to overpay for a Bitcoin transaction is a rush. This record cannot say that anyone overpaid: it shows each fee, not the reason for it. What it shows is when fees sat far above the day's typical rate. That was mostly on quiet days. Think of someone who always tips five dollars. On a big restaurant bill that is ordinary. On a coffee it is far above the usual. A fee set once and left alone works the same way: ordinary when fees are high, far above typical when they are low. That is one explanation that fits. The record cannot confirm it. The wider point is about prices. Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price. The money paid above the typical rate did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.",
  "discovery": {
   "number": "16.8%",
   "sentence": "In 2026 (to December 6), about one dollar in every six of Bitcoin fees was money paid above the day's typical rate on quiet days."
@@ -28,7 +28,7 @@
  "finding_type": "confirmed",
  "outcome": "H1 supported; H2 supported; H3 threshold met; H4 threshold met",
  "unit": "non-inscription, non-coinbase transactions; fee rate in sat/vB relative to the UTC day's median; excess in dollars at the day's close",
- "population": "every non-coinbase transaction in blocks 711,000 to 979,861 outside the 1-in-100 discovery sample (8,059,686 sample transactions excluded); inscription transactions (144,051,913) excluded from all tests and counted only in all fees; 653,805,964 other transactions read",
+ "population": "every non-coinbase transaction in blocks 711,000 to 979,861 outside the 1-in-100 discovery sample (8,059,686 sample transactions excluded); inscription transactions (144,051,913) excluded from all tests and counted only in all fees; 653,805,964 other transactions read (640,884,362 on the 1,801 window days; the other 12,921,602 on reference days in late 2021 and on December 7 to 12, 2026)",
  "period": "2022-01-01 to 2026-12-06 (1,801 days, 60 calendar months; 2026 partial)",
  "claim_type": "descriptive",
  "territory": "Human economic behavior",
@@ -86,7 +86,7 @@
   "Outlier rules are relative to each day's market and applied per histogram bin (about 1.16% wide) at its midpoint, a documented approximation of a per-transaction rule.",
   "Regimes compare each day with the previous 30 days, not with an absolute fee level; H1 compares calm with spike days only.",
   "Inscriptions are excluded from the tests but compete for space and can raise the typical rate.",
-  "Address type is the first input's script type, a clue to the age of a set-up, not to who sends; the gap reverses for consolidations, and yearly ratios swing (1.15 to 5.14).",
+  "Address type is the first input's script type, the format of the coin spent, not the age of a set-up or who sends; the gap reverses for consolidations, and yearly ratios swing (1.15 to 5.14).",
   "Whole-number rates are common among ordinary fees too and can occur by chance; H3 is a share of excess, not evidence that fixed settings cause it.",
   "The descriptive share divides calm-day excess by all fees on all days; the median excess per outlier is not computable from the histograms.",
   "The finer day-by-fee-rate file withholds groups under 10 transactions (about 5% of transactions, 15-22% of fees), so it reproduces each outcome but not the figures; exact reproduction uses the month table."
@@ -317,7 +317,7 @@
  "open_questions": [
   {
    "id": "quiet-day-fees-unmarked-share",
-   "text": "What sets the two thirds of quiet-day money paid above the typical rate that carries no fixed-looking mark?",
+   "text": "What sets the two thirds of quiet-day money paid above the typical rate that carries neither of the two fee marks we measured?",
    "origin": {
     "type": "measurement_limit",
     "note": "H3: 32.5% of calm-day excess is in round-sat or whole-rate fees; the rest has no identified pattern."
@@ -325,10 +325,10 @@
   },
   {
    "id": "older-address-retirement-fees",
-   "text": "As older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?",
+   "text": "If older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?",
    "origin": {
     "type": "unexpected_finding",
-    "note": "H2: the address-type gap appears on calm days only."
+    "note": "H2: the address-type gap was clear on calm days and not on rising days (0.87, 0.68 to 1.16)."
    }
   }
  ],
@@ -336,7 +336,7 @@
   {
    "id": "fixed-fees-and-round-amounts",
    "study": "1",
-   "question": "Did fixed fee settings move from round sat totals to whole sat-per-byte rates at the same time as payment amounts moved from bitcoin-round to dollar-round?",
+   "question": "Did fixed fee settings move from round sat totals to whole sat-per-byte rates at the same time as output amounts moved from bitcoin-round to dollar-round?",
    "origin": {
     "type": "several_studies",
     "note": "Exploration found round-sat fee totals fading after 2021 while whole-rate fees grew."
@@ -427,7 +427,7 @@
    "finding": "F1",
    "alternative": "Ten-times-the-median outlier rule instead of the spread-scaled rule (exploration sample, 2022–26)",
    "result": "holds",
-   "note": "Calm 1.29% vs spike 0.42% of transactions, about 3.1 times (exploratory)."
+   "note": "Calm 1.29% vs spike 0.42% of transactions, about 3.1 times (exploratory; the ten-times rule also requires at least 10 sat/vB above the median)."
   },
   {
    "finding": "F1",
@@ -463,7 +463,7 @@
    "finding": "F2",
    "alternative": "Rising-fee days instead of calm days",
    "result": "fails",
-   "note": "0.87 (0.68 to 1.16): no gap; the pattern is specific to calm days, as predicted."
+   "note": "0.87 (0.68 to 1.16): compatible with no gap or a gap either way; the gap was clear on calm days, as predicted."
   },
   {
    "finding": "F3",
@@ -481,7 +481,7 @@
    "finding": "F3",
    "alternative": "Removing chance matches of the whole-rate rule",
    "result": "not tested",
-   "note": "About 5 in 141 fees on a 141-vbyte send meet it by chance; not separable in the histograms."
+   "note": "About 5 in 141 fees on a 141-vbyte send would meet it by chance if every fee remainder were equally likely; not separable in the histograms."
   },
   {
    "finding": "F4",
@@ -499,7 +499,7 @@
    "finding": "F5",
    "alternative": "Exploration sample scaled up",
    "result": "holds",
-   "note": "Yearly excess within 7% of the confirmation figures in every year."
+   "note": "Yearly excess within 8% of the sample's scaled-up figures in every year (largest gap 2023, 7.2%)."
   },
   {
    "finding": "N1",
@@ -529,7 +529,7 @@
  "search_title": "When were Bitcoin fees unusually high? Mostly on quiet days",
  "search_description": "In 2022–2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days; the record shows fees, not reasons.",
  "next_questions": [
-  "What sets the two thirds of quiet-day money paid above the typical rate that carries no fixed-looking mark?",
-  "As older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?"
+  "What sets the two thirds of quiet-day money paid above the typical rate that carries neither of the two fee marks we measured?",
+  "If older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?"
  ]
 }

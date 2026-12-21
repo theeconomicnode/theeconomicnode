@@ -214,7 +214,7 @@ def cost_rows(r):
 
 def pattern_rows(r):
     pt = r['estimates']['primary']['point']
-    return [('Round sat amounts or whole sat-per-byte rates', pt['H3'], 'fixed-looking', 'other fees'),
+    return [('Round sat amounts or whole sat-per-byte rates', pt['H3'], 'round-number', 'other fees'),
             ('The 20 most repeated fee and size pairs', pt['H4'], 'repeated pairs', 'everything else')]
 
 
