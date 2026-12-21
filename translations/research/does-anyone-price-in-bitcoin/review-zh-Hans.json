@@ -158,7 +158,26 @@
   }
  ],
  "could_not_verify": [],
- "responses": {},
+ "responses": {
+  "F1": "fixed: the opening question now asks which currency the recorded amounts are round in (按美元计为整额，还是按比特币计为整额) instead of 取整",
+  "F2": "fixed: already resolved by the v1.5 retranslation (the chart subtitle was rewritten and no longer has 各判据 or the ambiguous share wording)",
+  "F3": "fixed: 主运行 replaced by 主要分析 in the source line",
+  "F4": "fixed: the shape sentence now says the class reflects only transaction structure and neither says whether it is a payment nor who sent it",
+  "F5": "fixed: 主运行 replaced by 主要分析 in the source line",
+  "F6": "fixed: already resolved by the v1.5 retranslation (the calm-day chart title was rewritten and no longer uses the bare 平静日 label)",
+  "F7": "fixed: already resolved by the v1.5 retranslation (the chart title was rewritten and the 仅按平静日统计 wording is gone)",
+  "F8": "fixed: already resolved by the v1.5 retranslation (the source line no longer has 主运行 or 部分年份; it states the bars run to December 8 and 2026 is not a full year)",
+  "F9": "fixed: 定期支付 replaced by 重复发生的支付",
+  "F10": "fixed: already resolved by the v1.5 retranslation (the sentence was rewritten and now says rounding cannot confirm that prices are set in bitcoin)",
+  "F11": "fixed: already resolved by the v1.5 retranslation (the sentence was rewritten and no longer says small outputs rarely give signs)",
+  "F12": "fixed: already resolved by the v1.5 retranslation (the cited page already carries its English title with the translation in square brackets)",
+  "F13": "fixed: the limit now reads as limited to the comparison where bitcoin rounding is judged by exact multiples of 10,000 sats",
+  "F14": "rejected: GLOSSARY.md fixes zh 发现 for finding with no separate review term (only ja has one), and the English itself says finding here; 问题 would replace the English word and break the core-terms rule",
+  "F15": "rejected: same as F14; the English says 25 findings and the glossary term 发现 stays; the count is already clear from the line's heading (AI 红队)",
+  "F16": "rejected: same as F14; the English says 15 findings and the glossary term 发现 stays",
+  "F17": "rejected: same as F14; the English says 12 findings and the glossary term 发现 stays",
+  "F18": "rejected: same as F14; the English says 25 findings and every finding, so the glossary term 发现 stays"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "bbaee23e656de411b15cac74e0ec5c5765ea8e5340723e5c8a54a9ce3bfd4920",
@@ -468,10 +487,10 @@
     308,
     372
    ],
-   "reason": "v1.5 finding sentence and layers (PR 766) and v1.4 wording (PR 867)"
+   "reason": "v1.5 English rewrite (PR 766): finding sentence, search title, short answer, 30-second lines, chart titles, methods text"
   },
   {
-   "from_translation_sha256": "3e4dba836baae7e561d1afa965ec82f2548f4b550bec105e40d7e5d8e64b2ef1",
+   "from_translation_sha256": "2ec2dfd80d483a1f1940d33b9d067b954443d7aac02e52416f057580318d16b7",
    "date": "2026-12-21",
    "segments": 78,
    "delta": [
@@ -505,9 +524,9 @@
     55,
     57,
     61,
-    66,
     79,
     87,
+    89,
     90,
     95,
     96,
@@ -554,14 +573,13 @@
     308,
     372
    ],
-   "reason": "v1.5 finding sentence and layers (PR 766), v1.4 wording (PR 867), #6 title link (PR 767)"
+   "reason": "v1.5 English rewrite (PR 766) plus round 1 findings fixed"
   },
   {
-   "from_translation_sha256": "f9d933d86223abd36b82470d1d86a984d3909a56351849cfa96235f93e89d5e3",
+   "from_translation_sha256": "2b299ad253b7cdefe66508a4a1f24f3fbfffeac860278beb323018ec42c9f813",
    "date": "2026-12-21",
-   "segments": 78,
+   "segments": 75,
    "delta": [
-    3,
     5,
     8,
     11,
@@ -579,7 +597,6 @@
     29,
     30,
     31,
-    32,
     33,
     35,
     37,
@@ -594,6 +611,7 @@
     66,
     79,
     87,
+    89,
     90,
     95,
     96,
@@ -618,7 +636,6 @@
     193,
     243,
     244,
-    252,
     266,
     269,
     274,
@@ -637,8 +654,7 @@
     303,
     304,
     305,
-    308,
-    372
+    308
    ],
    "reason": "v1.5 finding sentence and layers (PR 766), v1.4 wording (PR 867), #6 title link (PR 767)"
   }
