@@ -1,39 +1,55 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "1b2b0a33d5d64efe6434c5660951a4b36e1972fe390003e921ff5fa8d1f6024c",
+ "post_sha256": "b8520e0c947a2f9861f4e4be94d13aebec37691344522c135578ae4bae0eb6a9",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0257,
+ "reviewed_with": 1,
+ "cost_usd": 0.0518,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 4365,
-  "total_tokens": 34000,
+  "prompt_tokens": 29099,
+  "completion_tokens": 4538,
+  "total_tokens": 33637,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3819,
+   "reasoning_tokens": 4036,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise to state the observed dollar pattern before discussing what could explain it.",
+ "verdict": "Hold for revision. The post describes recorded amounts as amounts sent and sets up a misleading contrast between a person's choice and software conversion.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“How much of the pattern” refers to a finding the post never states: Bitcoin amounts showed a clear round-dollar pattern. A cold reader is left with the limitation but not the observed result.",
-   "fix": "Add after the opening: “From 2020 to 2026, Bitcoin amounts showed a clear pattern of round dollar figures.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Some amounts sent in Bitcoin” presents the finding as about amounts sent. The study measured amounts recorded on the network, including change and transfers between a person's own wallets.",
+   "fix": "Replace “amounts sent in Bitcoin” with “amounts recorded on Bitcoin's network”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Did a person pick $50? ... But a shop's payment software can also turn a $50 bill into bitcoin” treats a person choosing an amount and software converting it as alternatives. Both can happen. Roundness can also occur by chance; it is a clue, not proof that an amount was set in dollars.",
+   "fix": "Replace the contrast with: “A round dollar amount is a clue, not proof. A person, an app or a payment service may have chosen the dollar; Bitcoin's record can't tell which.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Some amounts ... come out as round dollar sums” does not convey the study's finding that the round-dollar pattern was stronger than expected.",
+   "fix": "Replace the opening with: “From 2020 to 2026, small amounts recorded on Bitcoin's network were round in dollars more often than expected.”"
   }
  ],
  "could_not_verify": [],
