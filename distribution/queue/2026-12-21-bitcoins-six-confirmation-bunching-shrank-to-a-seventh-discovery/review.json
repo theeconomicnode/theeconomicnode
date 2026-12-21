@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
+ "post_sha256": "b43c32575c3e278fd3d082b9404294d9dc901781020e3baba2dcc6f62eb2d8a5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0093,
+ "usage": {
+  "prompt_tokens": 26920,
+  "completion_tokens": 5779,
+  "total_tokens": 32699,
+  "prompt_tokens_details": {
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3948,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise for standalone clarity. The figures are supported, but both thread parts need more context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“per 100 expected” gives a number whose comparison is not explained for a cold reader.",
+   "fix": "Add: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Extra spending at about an hour old fell by 2022–25” does not give the earlier comparison period or say explicitly what was spent. The part must stand alone.",
+   "fix": "Say: “On Bitcoin in 2015–18, about 26 more hour-old coins were spent per 100 expected; by 2022–25, about 4, or close to none on a second way of working it out.” Explain “expected” in the part as well."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
