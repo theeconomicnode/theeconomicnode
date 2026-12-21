@@ -1,193 +1,299 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "de",
- "translation_sha256": "6b09565ed00a1058b4130ad47df26ee28206d203bbc3b06598cbaaa3ca6e8e70",
- "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 2,
+ "translation_sha256": "3baa03ff86f02e0a201759c88ade6ce114f79fabe7d93e3300f5a720ad13f14c",
+ "source_sha256": "91cfa637d25820456c4589a041a01dd2931fb8b91d3295c8187e9681f1d0d757",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 122079,
- "tokens_in": 30684,
- "tokens_out": 8153,
- "cost_usd": 0.0714,
+ "date": "2026-12-21",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 153025,
+ "tokens_in": 38688,
+ "tokens_out": 11892,
+ "cost_usd": 0.0981,
  "usage": {
-  "prompt_tokens": 30684,
-  "completion_tokens": 8153,
-  "total_tokens": 38837,
+  "prompt_tokens": 38688,
+  "completion_tokens": 11892,
+  "total_tokens": 50580,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5242,
+   "reasoning_tokens": 7030,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation generally preserves the findings and limitations, but some standalone text obscures what was measured, several chart labels misdescribe the concentration scenarios, and one methods passage adds a denominator without the absolute value used in the test.",
+ "verdict": "Only after the fixes below. The translation preserves the main result and most of the study’s qualifications, but it changes the meaning of the 9-for-10 example, obscures what the chart’s 10% comparison refers to, and misstates a methodological denominator and what data are withheld.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "In the standalone title, “Kamen Bitcoin-Blöcke langsamer” can be read as individual blocks taking longer to reach their destination. The finding concerns how often new blocks appeared.",
-   "fix": "Wenn seltener neue Bitcoin-Blöcke hinzukamen, waren die Gebühren höher"
+   "segment": 2,
+   "problem": "In the standalone description, “bei langsameren Blöcken” can suggest that individual blocks took longer to process. “Am günstigen Ende” and “Füllgrad, Pool-Konzentration: offen” leave the fee comparison and the two unresolved questions unclear.",
+   "fix": "Von 2016 bis 2024 stiegen die Bitcoin-Gebührensätze, wenn seltener Blöcke hinzukamen, und sanken, wenn häufiger Blöcke hinzukamen. Die niedrigen Gebührensätze änderten sich am stärksten. Ungeklärt blieb, ob sich dieser Zusammenhang bei volleren Blöcken oder bei einer Konzentration der Blockproduktion auf wenige große Miner-Gruppen änderte."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Bei langsameren Blöcken” does not clearly identify a change in the rate of block production. “Am günstigen Ende” and “Füllgrad, Pool-Konzentration: offen” are too opaque for a standalone search description: readers cannot readily tell whose rates changed most or what remained unresolved.",
-   "fix": "Von 2016 bis 2024 stiegen die Gebührensätze bei Bitcoin, wenn seltener neue Blöcke hinzukamen, und sanken, wenn sie häufiger hinzukamen. Am stärksten änderten sich die Gebührensätze bei den günstigsten Transaktionen. Ungeklärt blieb, ob es für diese Reaktion eine Rolle spielte, wie voll die Blöcke waren oder wie stark sich die Blockproduktion auf wenige Gruppen von Minern konzentrierte."
+   "segment": 10,
+   "problem": "“Das günstige Ende des Gebührenmarkts stieg” says that a market segment rose, rather than that fee rates rose most in that segment.",
+   "fix": "<b>Von 2016 bis 2024 waren die Bitcoin-Gebührensätze in Zeiträumen höher, in denen pro Tag weniger Blöcke entstanden. Am stärksten stiegen die niedrigen Gebührensätze.</b>"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“Kamen Bitcoin-Blöcke langsamer” can suggest that individual blocks took longer to reach their destination rather than that fewer new blocks appeared per day.",
-   "fix": "Wenn seltener neue Bitcoin-Blöcke hinzukamen, waren die Gebühren höher"
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“9 Blöcke erzeugt, wo es in den zwei Wochen davor 10 waren” turns the 9-for-every-10 ratio into two absolute block counts.",
+   "fix": "Stellen Sie sich zwei Wochen vor, in denen Bitcoin je 10 Blöcke der beiden Vorwochen nur 9 Blöcke erzeugt."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 8,
-   "problem": "In the standalone finding, “Blöcke 10 % langsamer kamen” does not clearly say what the 10% measures. It means 10% fewer blocks per day, not 10% longer for an individual block to arrive.",
-   "fix": "<b>Von 2016 bis 2024 lag der typische Gebührensatz etwa 36 % höher, wenn pro Tag 10 % weniger Blöcke hinzukamen. Bei den günstigsten Transaktionen änderte sich der Gebührensatz am stärksten.</b>"
+   "segment": 18,
+   "problem": "“Gängigen Wettbewerb … von Minern unterscheiden” contrasts a market mechanism with people. The English contrasts ordinary competition with miners’ withholding of block space as two possible explanations.",
+   "fix": "Weiter unten: ein möglicher Grund dafür, dass die niedrigen Gebührensätze am stärksten stiegen, und warum sich anhand der Daten noch nicht unterscheiden lässt, ob gewöhnlicher Wettbewerb dahinterstand oder ob Miner Platz zurückhielten."
   },
   {
    "id": "F5",
    "severity": "major",
    "segment": 22,
-   "problem": "“Schwierigkeitsperiode” is unexplained jargon in the chart subtitle. A reader seeing the chart on its own cannot tell what defines each period.",
-   "fix": "Blöcke pro Tag in jedem zweiwöchigen Zeitraum zwischen Anpassungen der Mining-Schwierigkeit, 2016–2024"
+   "problem": "“Das günstige Ende bewegte sich am stärksten” does not clearly say what changed. The finding concerns fee rates, not movement of a market segment.",
+   "fix": "In den untersuchten Jahren waren die Gebührensätze höher, wenn über einen Zeitraum hinweg seltener Blöcke hinzukamen. Die niedrigen Gebührensätze änderten sich am stärksten."
   },
   {
    "id": "F6",
    "severity": "major",
    "segment": 23,
-   "problem": "The standalone alt text uses “Schwierigkeitsperiode” without saying what defines the periods being plotted.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Das Liniendiagramm zeigt für jeden zweiwöchigen Zeitraum zwischen Anpassungen der Mining-Schwierigkeit von 2016 bis 2024 die Zahl der Blöcke pro Tag im Vergleich zum Ziel von 144 Blöcken pro Tag. Je nach Zeitraum waren es etwa 104 bis 175 Blöcke pro Tag."
+   "problem": "“Einen engen Markt” can mean a thin or illiquid market in German. Here the point is that the supply of block space is tight.",
+   "fix": "Das zeigt, wie sich ein einzelner Markt mit knappem Angebot verhielt, und ist keine Regel für andere Märkte."
   },
   {
    "id": "F7",
-   "severity": "major",
+   "severity": "critical",
    "segment": 25,
-   "problem": "The standalone alt text uses “Schwierigkeitsperiode” without saying what defines the periods being plotted.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Das Liniendiagramm zeigt für jeden zweiwöchigen Zeitraum zwischen Anpassungen der Mining-Schwierigkeit von 2016 bis 2024 die Zahl der Blöcke pro Tag im Vergleich zum Ziel von 144 Blöcken pro Tag. Je nach Zeitraum waren es etwa 104 bis 175 Blöcke pro Tag."
+   "problem": "The placement of “als in der Periode davor” after “lagen” makes it modify the higher fee rates and leaves it unclear what the 10% reduction in blocks per day is measured against.",
+   "fix": "Um wie viel die Gebührensätze in zweiwöchigen Zeiträumen höher waren, wenn pro Tag 10 % weniger Blöcke hinzukamen als im jeweiligen Vorzeitraum, 2016–2024"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 34,
-   "problem": "“Paare aufeinanderfolgender Schwierigkeitsperioden” leaves the reader of the standalone alt text guessing what was paired. “Nach rechts weniger (langsamer)” should name the daily block count rather than leave the comparison implicit.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Streudiagramm für 241 Paare aufeinanderfolgender Zeiträume zwischen Anpassungen der Mining-Schwierigkeit, 2016 bis 2024. Waagerecht ist die Änderung der Zahl der Blöcke pro Tag abgetragen: weiter rechts bedeutet weniger Blöcke pro Tag. Senkrecht ist die Änderung des medianen Gebührensatzes abgetragen. Die Punkte verlaufen von links unten nach rechts oben: Bei selteneren Blöcken stieg der mediane Gebührensatz."
+   "segment": 26,
+   "problem": "The standalone alt text labels the results “günstiges Ende” and “teures Ende” without clearly identifying them as the low and high fee rates. “Jeweils mit seinem” also leaves the referent of the interval unclear.",
+   "fix": "Bitcoin-Blöcke pro Tag und Gebührensätze: Das Balkendiagramm zeigt, um wie viel die Gebührensätze in zweiwöchigen Zeiträumen mit 10 % weniger Blöcken pro Tag höher lagen, 2016 bis 2024. Jeweils mit 95-%-Intervall: niedrige Gebührensätze +79 % (46 % bis 104 %), typischer Gebührensatz in der Mitte +36 % (21 % bis 46 %), hohe Gebührensätze +16 % (8 % bis 24 %)."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 40,
-   "problem": "“Paare aufeinanderfolgender Schwierigkeitsperioden” leaves the reader of the standalone alt text guessing what was paired. “Nach rechts weniger (langsamer)” should name the daily block count rather than leave the comparison implicit.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Streudiagramm für 241 Paare aufeinanderfolgender Zeiträume zwischen Anpassungen der Mining-Schwierigkeit, 2016 bis 2024. Waagerecht ist die Änderung der Zahl der Blöcke pro Tag abgetragen: weiter rechts bedeutet weniger Blöcke pro Tag. Senkrecht ist die Änderung des medianen Gebührensatzes abgetragen. Die Punkte verlaufen von links unten nach rechts oben: Bei selteneren Blöcken stieg der mediane Gebührensatz."
+   "segment": 31,
+   "problem": "The duplicate alt text has the same unclear fee-rate labels, “günstiges Ende” and “teures Ende”, and the same unclear reference in “jeweils mit seinem 95-%-Intervall”.",
+   "fix": "Bitcoin-Blöcke pro Tag und Gebührensätze: Das Balkendiagramm zeigt, um wie viel die Gebührensätze in zweiwöchigen Zeiträumen mit 10 % weniger Blöcken pro Tag höher lagen, 2016 bis 2024. Jeweils mit 95-%-Intervall: niedrige Gebührensätze +79 % (46 % bis 104 %), typischer Gebührensatz in der Mitte +36 % (21 % bis 46 %), hohe Gebührensätze +16 % (8 % bis 24 %)."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 67,
-   "problem": "“Müsste der Effekt stärker sein” frames a stronger effect as a necessary consequence. “Should be stronger” states the prediction the study tested.",
-   "fix": "Wenn die Gebühren allein deshalb steigen, weil der Platz knapp wird, wäre bei bereits vollen Blöcken ein stärkerer Effekt zu erwarten."
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Am Punkt des günstigsten Zehntels” does not identify the cutoff. It can be read as a rate somewhere within the cheapest tenth rather than the rate at its boundary.",
+   "fix": "Mit dem günstigen Ende ist der Gebührensatz an der Grenze des günstigsten Zehntels des Platzes in jedem Block gemeint."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 68,
-   "problem": "“Der Effekt müsste also stärker sein” turns the predicted direction into a requirement. The English describes an expectation under the restriction hypothesis.",
-   "fix": "Daher wäre bei stärker konzentriertem Mining ein stärkerer Effekt zu erwarten."
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Höhere Bieter könnten … aufgenommen worden sein” makes the bidders, rather than their transactions, the things admitted to a block.",
+   "fix": "Transaktionen mit höheren Geboten wären möglicherweise ohnehin in die Blöcke aufgenommen worden."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 71,
-   "problem": "“Untere und obere Grenze der Konzentration” reads as actual limits on concentration. The plotted estimates come from two assignment scenarios, which the study explicitly says are not bounds on true concentration. The alt text needs to retain that distinction on its own.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Punktdiagramm mit 95-%-Intervallen für die Änderung der Gebührenreaktion als Anteil der üblichen Reaktion. Der Bereich von -25 % bis +25 % ist schattiert. Gezeigt werden vollere Blöcke und zwei Zuordnungsszenarien mit niedrigerem beziehungsweise höherem Wert für die Mining-Pool-Konzentration. Keines der Intervalle klärt die jeweilige Frage."
+   "segment": 53,
+   "problem": "“Nach oben” can be read as saying that the typical fee rate increased, rather than identifying the vertical axis, which shows changes in either direction.",
+   "fix": "Veränderung von einem zweiwöchigen Zeitraum zum nächsten, 2016–2024: Zahl der Blöcke pro Tag auf der waagerechten Achse, typischer Gebührensatz auf der senkrechten Achse"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 74,
-   "problem": "“Untere Grenze” makes the low assignment scenario sound like a lower bound on true concentration. The original label says “low”, not “lower limit”.",
-   "fix": "Konzentration (Szenario mit niedrigerem Wert)"
+   "segment": 54,
+   "problem": "The standalone alt text’s “Änderung der Blöcke pro Tag quer” and “Änderung … nach oben” do not clearly identify the two axes or say that the horizontal measure is a change in the number of blocks.",
+   "fix": "Bitcoin-Blöcke pro Tag und Gebührensätze: Streudiagramm mit 241 Paaren aufeinanderfolgender zweiwöchiger Zeiträume von 2016 bis 2024. Die waagerechte Achse zeigt die Veränderung der Zahl der Blöcke pro Tag; weiter rechts bedeutet weniger Blöcke pro Tag. Die senkrechte Achse zeigt die Veränderung des typischen Gebührensatzes (Median). Die Punktwolke steigt insgesamt nach rechts an: Bei weniger Blöcken pro Tag lag der typische Gebührensatz höher."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 75,
-   "problem": "“Obere Grenze” makes the high assignment scenario sound like an upper bound on true concentration. The original label says “high”, not “upper limit”.",
-   "fix": "Konzentration (Szenario mit höherem Wert)"
+   "segment": 69,
+   "problem": "The duplicate alt text likewise uses “quer” and “nach oben” where it needs to distinguish the horizontal and vertical measures.",
+   "fix": "Bitcoin-Blöcke pro Tag und Gebührensätze: Streudiagramm mit 241 Paaren aufeinanderfolgender zweiwöchiger Zeiträume von 2016 bis 2024. Die waagerechte Achse zeigt die Veränderung der Zahl der Blöcke pro Tag; weiter rechts bedeutet weniger Blöcke pro Tag. Die senkrechte Achse zeigt die Veränderung des typischen Gebührensatzes (Median). Die Punktwolke steigt insgesamt nach rechts an: Bei weniger Blöcken pro Tag lag der typische Gebührensatz höher."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 77,
-   "problem": "“Untere und obere Grenze der Konzentration” reads as actual limits on concentration. The plotted estimates come from two assignment scenarios, which the study explicitly says are not bounds on true concentration. The alt text needs to retain that distinction on its own.",
-   "fix": "Bitcoin-Blockangebot und Gebührensätze: Punktdiagramm mit 95-%-Intervallen für die Änderung der Gebührenreaktion als Anteil der üblichen Reaktion. Der Bereich von -25 % bis +25 % ist schattiert. Gezeigt werden vollere Blöcke und zwei Zuordnungsszenarien mit niedrigerem beziehungsweise höherem Wert für die Mining-Pool-Konzentration. Keines der Intervalle klärt die jeweilige Frage."
+   "segment": 96,
+   "problem": "The dangling “oder warum” does not clearly preserve the second part of the limitation: the measure does not tell us why anyone paid.",
+   "fix": "<b>Gebührensätze, nicht Menschen.</b> Der Gebührensatz gibt an, welche Gebühr eine Transaktion je Einheit Blockplatz bot. Er wird innerhalb jedes Blocks gemessen und sagt nicht, wie viel eine Person insgesamt zahlte oder warum sie zahlte."
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 80,
-   "problem": "“Untere Grenze” makes the low assignment scenario sound like a lower bound on true concentration. The original label says “low”, not “lower limit”.",
-   "fix": "Konzentration (Szenario mit niedrigerem Wert)"
+   "segment": 107,
+   "problem": "“Sats” changes the fixed spelling and leaves the unit unexplained at its first appearance. The definition later in the article does not help a reader encountering it here.",
+   "fix": "Die Gebühr, die eine Transaktion je Einheit des von ihr genutzten Blockplatzes bietet, gemessen in sats pro virtuellem Byte. Ein sat ist ein Hundertmillionstel eines Bitcoins. Eine größere Transaktion zahlt bei gleichem Gebührensatz insgesamt mehr."
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 81,
-   "problem": "“Obere Grenze” makes the high assignment scenario sound like an upper bound on true concentration. The original label says “high”, not “upper limit”.",
-   "fix": "Konzentration (Szenario mit höherem Wert)"
+   "segment": 111,
+   "problem": "“Verknappung die Gebühren empfindlicher machen würde” leaves both the mechanism and what fees would be more sensitive to unclear. The prediction is about miners withholding space, not block space becoming scarce for any reason.",
+   "fix": "Nein. Es zeigt auch nicht, dass sie es nicht tun. Wir prüften die Vorhersage, dass Gebühren bei stärker konzentriertem Mining stärker auf Änderungen im Blockangebot reagieren würden, wenn Miner Platz zurückhielten. Diese Frage blieb ungeklärt, und die Untersuchung misst keine Absichten."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 83,
-   "problem": "“Hohe Messvariante” and “niedrige Messvariante” do not say what is high or low. These are two ways of assigning blocks without a known pool, not groups of periods with high and low observed concentration.",
-   "fix": "Bei der Konzentration verlangte unsere Regel, dass beide Messvarianten übereinstimmen: Im Zuordnungsszenario mit dem höheren Konzentrationswert liegt das Intervall vollständig rechts von null (eine schwächere Reaktion, also das Gegenteil der Vorhersage bei Verknappung). Im Szenario mit dem niedrigeren Konzentrationswert schneidet das Intervall jedoch die Null. Deshalb bleibt auch diese Frage offen."
+   "segment": 117,
+   "problem": "In the reader-facing FAQ, “Runner” does not identify the separate script for the new test, and “bevor diese Perioden eingesehen werden” makes the time periods themselves sound like documents rather than referring to their data.",
+   "fix": "Ein Test mit den Daten aus den Zeiträumen des Jahres 2027 wird als neue, datierte Version veröffentlicht; diese Version bleibt erhalten. Der neue Test erhält ein eigenes Ausführungsskript, und seine Regeln werden festgelegt, bevor die Daten aus diesen Zeiträumen eingesehen werden."
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 134,
-   "problem": "“Median über die Blöcke der Periode des q-ten Perzentil-Gebührensatzes des Blocks” obscures the order of aggregation. First there is a percentile fee rate for each block; then the median is taken across blocks in the period.",
-   "fix": "Gebührensatz q = Median der Gebührensätze am q-ten Perzentil der einzelnen Blöcke einer Periode (q = 10, 50, 90)."
+   "segment": 131,
+   "problem": "“Bis zur Höhe” drops the fixed term for block height. “Ohne die Coinbase” is also unglossed at first use and can be read as excluding the company rather than the first transaction in each block.",
+   "fix": "Aus den Statistiken für jeden Block bis zur Blockhöhe 979.892 (getblockstats-Gebührensatz-Perzentile, die Bitcoin Core anhand des Blockgewichts ohne die Coinbase-Transaktion, also die erste Transaktion im Block, berechnet; Blockgewicht; Kennzeichnung in der Coinbase-Transaktion) bilden wir vollständige Schwierigkeitsperioden von 2.016 Blöcken:"
   },
   {
    "id": "F20",
    "severity": "critical",
-   "segment": 139,
-   "problem": "“Als Anteil der Median-Steigung” adds a signed denominator to “relative-fullness intervals”. The test definition uses the absolute value of the median slope. Dropping the absolute value would reverse the sign.",
-   "fix": "Neu im Lauf waren die Bootstrap-Intervalle, die festgelegte Füllgrad-Aufteilung, die Intervalle für die Steigungsdifferenz zwischen günstigem und teurem Marktsegment und für den relativen Füllgradunterschied sowie die Sensitivitätsprüfungen."
+   "segment": 137,
+   "problem": "The added explanation “als Anteil der Median-Steigung” specifies a signed denominator for the relative-fullness comparison. The method in segment 164 uses the absolute value of the median slope.",
+   "fix": "Neu im Lauf waren die Bootstrap-Intervalle, die festgelegte Aufteilung nach Füllgrad, die Intervalle für die Steigungsdifferenz zwischen niedrigen und hohen Gebührensätzen und für den relativen Füllgradeffekt sowie die Sensitivitätsprüfungen."
   },
   {
    "id": "F21",
    "severity": "major",
    "segment": 142,
-   "problem": "“Gar nicht erst … aufgenommen werden” loses the change in which transactions get included. The mechanism in the English is that lower-fee transactions stop making it into blocks, which can raise the observed percentile without anyone changing a bid.",
-   "fix": "Wenn Transaktionen mit niedrigerer Gebühr nicht mehr in bestätigte Blöcke aufgenommen werden, kann p10 im Block steigen, auch wenn niemand sein Gebot ändert; sowohl Änderungen der Gebote als auch die Auswahl der Transaktionen kommen daher als Mechanismen infrage."
+   "problem": "“Kontrolliert nicht für” is a calque that obscures the limitation: including the price return does not control for transaction demand, volatility or regime changes.",
+   "fix": "Die Berücksichtigung der Bitcoin-Preisrendite der zweiten Periode hält die Einflüsse von Transaktionsnachfrage, Volatilität und Regimewechseln nicht konstant."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 149,
-   "problem": "“Je Log-Punkt Blöcke pro Tag” does not clearly say that the coefficient is per log-point change in the daily block count between consecutive periods, not per level of blocks per day.",
-   "fix": "In den Jahren 2016–2024 änderte sich der mediane Block-Gebührensatz zwischen aufeinanderfolgenden Schwierigkeitsperioden um -2,89 Log-Punkte je Log-Punkt Änderung der Zahl der Blöcke pro Tag (-3,62 bis -1,82), unter Berücksichtigung der Preisrendite."
+   "segment": 143,
+   "problem": "“Keine Stichprobenintervalle einer Grundgesamtheit” does not clearly explain what the intervals do not measure. The distinction is between variation across stretches of the observed history and uncertainty from sampling a population.",
+   "fix": "Alle zulässigen Perioden sind enthalten. Die Intervalle beschreiben daher keine Unsicherheit, die durch die Ziehung einer Stichprobe aus einer Grundgesamtheit entsteht."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 147,
+   "problem": "“Je Log-Punkt Blöcke pro Tag” leaves the denominator of the slope garbled. It is a log-point change in the number of blocks per day between consecutive periods.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-F1\">Befund 1</a> · Beobachtung · <b>Gestützt</b></span><br>Von 2016 bis 2024 änderte sich der Median-Gebührensatz der Blöcke zwischen aufeinanderfolgenden Schwierigkeitsperioden um -2,89 Log-Punkte (-3,62 bis -1,82) je Log-Punkt Veränderung der Zahl der Blöcke pro Tag, unter Berücksichtigung der Preisrendite."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 197,
+   "problem": "“Lockerere Gruppe” does not unambiguously identify the group with a lower share of full blocks. This is the tie-breaking rule at the median.",
+   "fix": "Eine Periode, deren Anteil voller Blöcke genau dem Median entspricht, wird der Gruppe mit dem geringeren Anteil voller Blöcke zugeordnet."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Aufteilung in voller/lockerer” does not name the two groups in the definition. They are periods with higher and lower shares of full blocks.",
+   "fix": "<b>Anteil voller Blöcke:</b> Anteil der Blöcke einer Periode mit einem Gewicht von ≥ 3.998.000 WU. Die Perioden werden am Median dieses Anteils im Untersuchungszeitraum (0,095) in zwei Gruppen aufgeteilt: mit höherem und mit geringerem Anteil voller Blöcke."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 204,
+   "problem": "“Gebühren-Perzentil von null” makes the exclusion rule refer to a percentile of total fees. It is a percentile of fee rates, as specified in the definitions.",
+   "fix": "Paare mit fehlender Preisrendite oder einem Gebührensatz-Perzentil von null."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 207,
+   "problem": "“Die Datei pro Block” reads as one file per block. The disclosure concerns one unpublished file containing individual-block records.",
+   "fix": "<b>Was nicht veröffentlicht wird, und warum:</b> die Datei mit den Daten zu den einzelnen Blöcken, weil sie die Pool-Kennzeichnungen enthält und wir keine Pool-Namen veröffentlichen. Wer einen Full Node betreibt, kann die Datei rekonstruieren: Der oben genannte Aufruf liefert für jeden Block dieselben Felder."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 232,
+   "problem": "“Die Reaktion war, wenn überhaupt, schwächer” can cast doubt on whether fees responded at all. Here “if anything” qualifies the direction of the difference with greater mining concentration.",
+   "fix": "Bei beiden Messvarianten wiesen die Schätzungen in die entgegengesetzte Richtung zu der Vorhersage für zurückgehaltenen Blockplatz: Bei stärker konzentriertem Mining war die Reaktion tendenziell schwächer."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 233,
+   "problem": "The standalone title’s “Mining-Konzentration” leaves it unclear what is concentrated. The comparison is about how much block production is concentrated in a few groups, not where mining takes place.",
+   "fix": "Vollere Blöcke und Konzentration der Blockproduktion auf wenige Miner-Gruppen: Einfluss auf Bitcoin-Gebühren ungeklärt"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 235,
+   "problem": "In standalone alt text, “untere und obere Grenze der Konzentration” can sound like known bounds on actual concentration, rather than the two assignment scenarios. “Kein Intervall klärt seine Frage” also leaves the result opaque.",
+   "fix": "Bitcoin-Blockangebot und Gebührensätze: Das Punktdiagramm zeigt mit 95-%-Intervallen, um welchen Anteil sich die übliche Gebührenreaktion änderte: bei volleren Blöcken und in den beiden Zuordnungsszenarien für eine niedrigere bzw. höhere Konzentration auf Mining-Pools. Der Bereich von -25 % bis +25 % ist schattiert. Keines der Intervalle beantwortet die jeweilige Frage eindeutig."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 241,
+   "problem": "The duplicate alt text likewise makes the two scenarios sound like bounds on actual concentration and uses the unclear phrase “kein Intervall klärt seine Frage”.",
+   "fix": "Bitcoin-Blockangebot und Gebührensätze: Das Punktdiagramm zeigt mit 95-%-Intervallen, um welchen Anteil sich die übliche Gebührenreaktion änderte: bei volleren Blöcken und in den beiden Zuordnungsszenarien für eine niedrigere bzw. höhere Konzentration auf Mining-Pools. Der Bereich von -25 % bis +25 % ist schattiert. Keines der Intervalle beantwortet die jeweilige Frage eindeutig."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 247,
+   "problem": "“Hohe Messvariante” and “niedrige Messvariante” can be mistaken for high and low estimates of the fee response. The labels refer to the assumptions used to estimate pool concentration.",
+   "fix": "Bei der Konzentration verlangte unsere Regel, dass beide Zuordnungsszenarien übereinstimmen: Das Intervall im Szenario mit höherer Konzentration liegt vollständig rechts von null (eine schwächere Reaktion, also das Gegenteil der Vorhersage für zurückgehaltenen Blockplatz). Das Intervall im Szenario mit niedrigerer Konzentration schneidet dagegen die Null, sodass auch diese Frage offen bleibt."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 262,
+   "problem": "“Das flache Ergebnis” can read as a superficial finding. The limitation is that the study did not establish that the fee floor caused the near-zero estimated response.",
+   "fix": "Das zeigt weder, dass die Gebühren nicht hätten reagieren können, noch, dass die Untergrenze die nahezu ausbleibende geschätzte Reaktion verursacht hat."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 271,
+   "problem": "As in segment 96, the dangling “oder warum” obscures the limitation about why someone paid.",
+   "fix": "<b>Gebührensätze, nicht Menschen.</b> Der Gebührensatz gibt an, welche Gebühr eine Transaktion je Einheit Blockplatz bot. Er wird innerhalb jedes Blocks gemessen und sagt nicht, wie viel eine Person insgesamt zahlte oder warum sie zahlte."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 280,
+   "problem": "In a study that also reports statistical checks, “jede Prüfung mit unseren Antworten” can be read as referring to those checks rather than to reviews of the study and the authors’ responses.",
+   "fix": "<span class=\"lt\">Forschungsmaterialien, Code und Daten</span><span class=\"ld\">Die Daten, der Code, das eingefrorene Protokoll, alle Prüfberichte zur Studie mit unseren Antworten und die Zitierweise der Studie.</span>"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 304,
+   "problem": "“Freigabe des Herausgebers” can attribute publication approval to the publisher rather than to the person responsible for the editorial decision.",
+   "fix": "Freigabe zur Veröffentlichung durch die redaktionell verantwortliche Person"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 306,
+   "problem": "“Jede Prüfung, unbearbeitet” reads as a promise to publish every check. The English promises to publish every review unedited, with the authors’ responses.",
+   "fix": "<b>Prüfberichte:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">alle Prüfberichte zur Studie im unveränderten Wortlaut, mit unseren Antworten</a>."
   }
  ],
  "could_not_verify": [
-  "Segment 166: The English does not unambiguously say whether a mixed pair of classifications—one opposite to the prediction and one with no material interaction—counts as “not supported”. The German chooses that reading; the protocol is needed to verify it.",
-  "The rendered charts and their sharing settings were not supplied, so I could not verify which chart texts travel independently or how the translated labels appear in the figures."
+  "In segment 167, the English does not make clear whether a mixed pair of classifications—one opposite and one with no material interaction—counts as “not supported”. The German explicitly includes that case. The protocol text is needed to verify the rule.",
+  "The rendered charts were not provided, so I could not verify the placement of labels, their correspondence to visual elements, or whether the German text fits without clipping.",
+  "Linked pages and files were not provided, so I could not verify wording against headings on those pages or check the contents of the linked materials."
  ],
  "responses": {}
 }
