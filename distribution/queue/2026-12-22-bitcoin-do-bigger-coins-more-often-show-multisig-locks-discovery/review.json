@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-discovery",
+ "post_sha256": "5fe487756646ddf61f31ae548c76e6e49372ff64e5236d72c2c8cb41fc62c98c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e9df017c55acc8750c3a38c5cc4601ad57cf125ecf5bc3bb0ec2f884419151b",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.021,
+ "usage": {
+  "prompt_tokens": 28325,
+  "completion_tokens": 6938,
+  "total_tokens": 35263,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5165,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication: the opening is a bare figure, and the finding needs a narrower scope and a more accurate description of hidden locks.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening, “four times,” is a bare number that does not say what it counts.",
+   "fix": "Cut “four times” as a standalone opening."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
+   "problem": "“Coins of mid size showed ... 4 times as often” reads as a finding about coins generally. The figure applies to coins spent alone in the later years studied; spends combining many coins showed a much smaller difference.",
+   "fix": "Say: “In the later years studied, mid-sized Bitcoin coins spent alone showed a lock naming several keys over 4 times as often as tiny coins.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
+   "problem": "“For a newer coin type the keys are not visible” implies the keys are never visible. The source says the newer format can reveal some locks as well as hide others.",
+   "fix": "Say: “A newer format may hide some locks.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“What it doesn't show” refers outside the part, which does more than point to the study. The part also does not name Bitcoin.",
+   "fix": "Say: “A Bitcoin coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "The posts lack an everyday comparison or an expectation and turn, and their second parts contain a caveat rather than only a pointer.",
+   "fix": "Open with the study's comparison to signatures on a large check; move the caveat into part 1 and use part 2 only as a study pointer."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
