@@ -1,6 +1,6 @@
 """The expert-layer rules (founder, Dec 20, 2026): the "Study at a glance" card, the one build-made citation and the
 who-is-behind line in build.py, and release check 33."""
-import os, sys, unittest
+import os, re, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, release_check
@@ -162,6 +162,27 @@ class MethodNotes(unittest.TestCase):
     def test_every_rule_points_at_a_note_that_exists(self):
         for slug, _, _, _ in build.METHOD_NOTES:
             self.assertTrue(os.path.isfile(os.path.join(build.ROOT, 'content', 'methods-notes', slug + '.html')), slug)
+
+
+class LabelKey(unittest.TestCase):
+    OUT = '<main><details class="layer" id="evidence"><p class="outcome"><span class="label">Research outcome</span> <b>Mixed.</b></p><p>x</p></details></main>'
+
+    def test_links_sit_under_the_outcome_line_once_and_in_english_only(self):
+        out = build.add_label_key(self.OUT)
+        self.assertIn('<b>Mixed.</b></p>\n<!--en-only--><p class="spec label-key"', out)
+        self.assertIn('/glossary/#supported-unresolved', out)
+        self.assertTrue(out.rstrip().endswith('</details></main>'))
+        self.assertEqual(build.add_label_key(out), out)                         # once
+
+    def test_page_without_an_outcome_line_is_untouched(self):
+        self.assertEqual(build.add_label_key('<main><p>x</p></main>'), '<main><p>x</p></main>')
+
+    def test_every_link_is_a_glossary_entry_shown_today(self):
+        shown = {x['id'] for x in build.GLOSSARY.entries(build.ROOT, build.REG['studies'])}
+        for i in re.findall(r'/glossary/#([a-z0-9-]+)', build.label_key_block()): self.assertIn(i, shown)
+        every = {x['id'] for x in build.GLOSSARY.load(build.ROOT)['entries']}
+        late = {'research-outcome', 'confirmed-narrower', 'territory'}           # added with the labels group
+        self.assertTrue(set(build.LABEL_KEY) - late <= every)
 
 
 class EmailFieldWarnings(unittest.TestCase):
