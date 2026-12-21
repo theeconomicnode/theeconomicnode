@@ -1,0 +1,29 @@
+Role-play test of six article TITLES. Use the Write tool once for your result. No other tools.
+
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They are on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. Real phone readers tap very few titles; most titles get no tap. A title with a word the reader does not know, or that promises nothing they care about, gets skipped.
+
+How each reader arrived: a friend sent a link to a research site about money and Bitcoin. They see this list of six article titles and nothing else:
+
+{TITLES}
+
+PART 1 (as each reader, before reading Part 2). For every reader and every title give:
+- "tap": true|false (would this reader really tap it)
+- "expect": in the reader's own words, what they think the article will tell them (12 words max; "no idea" is allowed)
+- "trip": the one word or phrase in the title they do not understand or that puts them off, or empty
+Also per reader "first": the one title (T1..T6) they would tap first, or "none".
+
+PART 2 (as an outside observer, only after Part 1 is fixed; do not change Part 1). Below is what each article actually found. For every reader and title add:
+- "expect_ok": true|false (is the reader's expectation compatible with what the article found; "no idea" is false)
+- "people": true|false (does the reader expect a claim about what people think, want, intend or do, as opposed to amounts, coins, fees or miners' recorded behaviour)
+
+{FINDINGS}
+
+Write a JSON array to the output file, one object per reader, and nothing else in it:
+{"reader":"R#","first":"T#"|"none","titles":{"T1":{"tap":..,"expect":"..","trip":"..","expect_ok":..,"people":..}, ... "T6":{...}}}
+
+Then reply with one line: "written".
+
+Output file: {OUT}

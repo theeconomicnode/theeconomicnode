@@ -57,6 +57,21 @@ def shared(st):
     return [c for c in st.get('charts', []) if not c.get('page_only')]
 
 
+SIMPLE_PICTURE_FROM = '2026-12-27'   # studies dated from this day; posts built and reviewed for earlier bookings are not changed
+
+
+def simple_picture(study_dir, c):
+    """A second chart goes out as a picture only if it is a simple one: a few bars or one or two lines, no multiplying
+    scale (tools/standalone_check.py picture_form). Shown as pictures with no article, only the simplest charts were
+    restated correctly by simulated readers (chart audit and remaining-pages audit, December 20, 2026; founder: "make sure
+    we optimize current ones and all future generation like this"). A chart that is not an SVG is not judged."""
+    p = os.path.join(study_dir, 'outputs', c.get('file') or '')
+    if not p.lower().endswith('.svg') or not os.path.isfile(p):
+        return True
+    import standalone_check
+    return not standalone_check.picture_form(open(p, encoding='utf-8').read(), standalone_check.OTHER_LINES_MAX)
+
+
 def toml_str(s):
     return '"""' + str(s).replace('\\', '\\\\').replace('"""', '\\"""') + '"""'
 
@@ -97,16 +112,16 @@ def page_text(study_dir):
     return ' '.join(t for _, t in narration.extract(html)) + ' ' + methods
 
 
-EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
+EDITORIAL = ('hook', 'finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
 
 
 def editorial(st, text):
     """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
     page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
-    out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
+    out = {'hook': st.get('hook'), 'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
            'does_not_show': st.get('does_not_show'), 'why_it_matters': st.get('why_it_matters'),
            'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
-    sentences = ([out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
+    sentences = ([out['hook'], out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
                  + out['next_questions'])
     if text:
         for x in filter(None, sentences):
@@ -156,7 +171,7 @@ def discovery(st, text):
 
 def discovery_parts(st, url, ed, d, with_link=True):
     first = f'{d["number"]}\n\n{d["sentence"]}'
-    second = f'What this does not show: {caveat(st, ed)}' + (f'\n\n{url}' if with_link else '')
+    second = f"What it doesn't show: {caveat(st, ed)}" + (f'\n\n{url}' if with_link else '')
     return [first, second]
 
 
@@ -302,14 +317,14 @@ def claims(st, entry, ed=None, chart=None):
 def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
-            f'**What this does not show.** {caveat(st, ed)}\n\n'
+            f"**What it doesn't show.** {caveat(st, ed)}\n\n"
             f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
             f'responses: {url}\n\nText and charts: CC BY 4.0. Not financial advice.')
     summary = entry.get('summary') or st['short_answer']
-    return {'title': entry['title'], 'summary': f'{summary} What it does not show: {caveat(st, ed)}', 'body': body}
+    return {'title': entry['title'], 'summary': f"{summary} What it doesn't show: {caveat(st, ed)}", 'body': body}
 
 
 def discovery_card(st, entry, url, ed, d, out_dir):
@@ -357,12 +372,9 @@ def postable(study_dir, c, url):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     svg = open(src, encoding='utf-8').read()
-    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
-           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
-    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
-    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
-    h += STRIP_H
-    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    # card.svg_card keeps a small margin round the drawing and refuses a picture with a label past its edge
+    doc, size = C.svg_card(svg, link_strip(study_dir), STRIP_H)
+    C.render(doc, size, os.path.join(out_dir, name))
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 
 
@@ -426,7 +438,7 @@ def lead(st):
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
     out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
-        out.append(f'What it does not show: {st["does_not_show"]}')
+        out.append(f'What it doesn\'t show: {st["does_not_show"]}')
     return '\n\n'.join(out)
 
 
@@ -674,8 +686,10 @@ def main(argv):
     else:
         charts2 = [c for c in shared(st) if c.get('file') and c.get('caption') and c.get('alt')
                    and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
+        if str(st.get('date') or '') >= SIMPLE_PICTURE_FROM:
+            charts2 = [c for c in charts2 if simple_picture(a.study_dir, c)]
         c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
-        p3 = f'What this does not show: {caveat(st, ed)}'
+        p3 = f"What it doesn't show: {caveat(st, ed)}"
         trip = [(standalone(st, ed), kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]
         rows = []
         for t in [x for x in trip if x]:
@@ -903,7 +917,8 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            title = f'{head}: {entry["title"]}'
+            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
+            title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
             title = title if len(title) <= 100 else entry['title'][:100]
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
