@@ -8,17 +8,17 @@
    "eval": {
     "model": "gpt-6.1-terra",
     "effort": "high",
-    "prompt_sha256": "dbbd8f38a1abf2e3859b9a9cb2c32bc143e86d0c584bd4a94670196dd8d4129e",
+    "prompt_sha256": "beee439b178fcd29aae717271661898ae1bdf0bb0bb600affad963f207faa597",
     "verdict": "PASS",
-    "date": "2026-12-18",
-    "result": "evals/reviewers/results/2026-12-18-posts-ce98a945.json",
-    "recall": 0.8,
-    "false_rate": 0.75,
+    "date": "2026-12-21",
+    "result": "evals/reviewers/results/2026-12-21-posts-3a25ffd5.json",
+    "recall": 1.0,
+    "false_rate": 0.55,
     "baseline": {
-     "model": "gpt-6.2-sol",
+     "model": "gpt-6.1-terra",
      "effort": "high",
-     "recall": 0.8,
-     "false_rate": 0.85
+     "recall": 1.0,
+     "false_rate": 0.9
     }
    }
   },
@@ -29,19 +29,26 @@
    "eval": {
     "model": "gpt-6.2-sol",
     "effort": "high",
-    "prompt_sha256": "16bb43680c02e67e8fe9bac4145162526b2c99333a6659a309075b203c16369d",
+    "prompt_sha256": "8e22b8b1618438a99eed5dccf6419ca8257d924d4902a03a5f133be8f271ba85",
     "verdict": "PASS",
-    "date": "2026-12-17",
-    "result": "evals/reviewers/results/2026-12-17-both-79f6522e.json",
-    "recall": 0.833,
-    "false_rate": 0.0095,
+    "date": "2026-12-20",
+    "result": "evals/reviewers/results/2026-12-20-translations-4afc4b93.json",
+    "recall": 0.791,
+    "false_rate": 0.0109,
     "baseline": {
      "model": "gpt-6.2-sol",
      "effort": "high",
-     "recall": 0.812,
-     "false_rate": 0.0027
+     "recall": 0.752,
+     "false_rate": 0.0068
     }
    }
+  }
+ },
+ "rules": {
+  "posts": {
+   "rules_sha256": "c3cd50b038859e751b2abbb79acc6ff7a621ef7682203642906242e438024a84",
+   "brief_sha256": "ce032d213a2bfd159ac979eadf5acafb45a8d592ea632096ccc114e4fc2b609b",
+   "date": "2026-12-21"
   }
  }
 }

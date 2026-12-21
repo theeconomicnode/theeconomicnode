@@ -1,49 +1,60 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "5137b2e7b217b487298554c48783e433aa56859318b1b0c1d2dc9b602d2a69c1",
+ "post_sha256": "0798d028bb4b341d48ad9510aa3b934a28761ff27c56967741b9e848ff6760a6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-19",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "baa07e5b43143004405692240793bb6770e16f1582657510e0eead37b7ed1ec3",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0463,
+ "cost_usd": 0.0537,
  "usage": {
-  "prompt_tokens": 24462,
-  "completion_tokens": 4374,
-  "total_tokens": 28836,
+  "prompt_tokens": 33586,
+  "completion_tokens": 4023,
+  "total_tokens": 37609,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
+   "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4023,
+   "reasoning_tokens": 3547,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post is broadly faithful to the study. The short social versions could explain the narrow result and its significance more clearly.",
+ "verdict": "No critical finding. The video alt text needs clarification, and the YouTube opening differs from the house social voice.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky and X, part 1",
-   "problem": "“It only just holds up” signals uncertainty but does not explain that the test bar was set after rough estimates were seen, or that another way of calculating the range would leave the result unsettled.",
-   "fix": "Replace with: “The test was set after rough estimates; another way of working out the range would leave the result unsettled.”"
+   "rule": 8,
+   "where": "video alt, first chart",
+   "problem": "“Actual value velocity” and the figures “0.99” and “0.63” do not tell a newcomer what the numbers measure.",
+   "fix": "Replace the first-chart description with: “Line chart: On Bitcoin, coins were spent less often in 2023–25 than in 2016–17, partly because the coins had got older. Older coins alone would explain about half of the fall.”"
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt, second chart",
+   "problem": "“Spending of coins on Bitcoin, by age” mislabels a chart showing the age distribution of existing coins, not spending by age.",
+   "fix": "Replace that heading with “On Bitcoin, the coins got older”."
+  },
+  {
+   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and X, part 1",
-   "problem": "The versions give the finding but omit the study’s contrast: less bitcoin moved from existing pieces across all sizes, even as small pieces moved more often at a given age.",
-   "fix": "Add the contrast that bitcoin spent from existing coins across sizes fell from 2016–17 to 2023–25."
+   "where": "youtube part 1",
+   "problem": "“Is bitcoin spent more or less than it used to be?” opens with a question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening question with: “You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered video charts retain their source lines, units, date ranges and captions.",
+  "Whether every sentence shown on screen is from the published page, and whether the narration uses the stated open-source model."
+ ],
  "responses": {}
 }

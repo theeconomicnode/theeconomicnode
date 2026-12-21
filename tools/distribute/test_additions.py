@@ -1,6 +1,6 @@
 """Offline tests for the December 10, 2026 additions: weekly digest, weekly slots and launch precedence, editorial
 formats, Shorts scripts and the outside post review gate. Run: python3 -m unittest discover -s tools/distribute -p 'test_*.py'"""
-import datetime as dt, hashlib, json, os, sys, tempfile, unittest
+import datetime as dt, hashlib, json, os, re, sys, tempfile, unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +40,8 @@ class DigestTests(unittest.TestCase):
                                  send=lambda s, b, c: sent.append((s, b)) or {'url': 'u', 'id': 'i'}, today=dt.date(2027, 1, 18))
                 self.assertEqual(rc, 0)
                 self.assertEqual(len(sent), 1)
-                self.assertIn('2 new publications', sent[0][0])
+                self.assertEqual(sent[0][0], 'Study b, plus 1 more finding')     # newest leads; no count-only subject
+                self.assertIn('2 new studies this week', sent[0][1]); self.assertNotIn('publication', sent[0][0] + sent[0][1])
                 self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
                 self.assertIn("What it doesn't show", sent[0][1])
                 self.assertIn('**What we found.**', sent[0][1])
@@ -77,12 +78,13 @@ class SlotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']):
                 slot_post(root, f'p{i}', d, 'launch')
-            slot_post(root, 'dup', '2027-01-11', 'follow-up')
+            for k in range(3):
+                slot_post(root, f'dup{k}', '2027-01-11', 'follow-up')           # four on one day: over the three-a-day cap
             slot_post(root, 'sun', '2027-01-17', 'follow-up')                   # smaller posts use the days between
             slot_post(root, 'yt', '2027-01-18', 'follow-up', '["youtube"]')    # YouTube only: outside the slots
             E = q.check_slots(q.load_all(root)[0], releases=[])
             self.assertTrue(any('p4: launch on 2027-01-15 (Friday)' in e for e in E), E)
-            self.assertTrue(any('2 slot posts on one day' in e for e in E))
+            self.assertTrue(any('4 slot posts on one day' in e for e in E))
             self.assertFalse(any('sun' in e for e in E))
             self.assertTrue(any('p2: launch on 2027-01-13 (Wednesday)' in e for e in E))
 
@@ -91,7 +93,12 @@ class SlotTests(unittest.TestCase):
             slot_post(root, 'f', '2027-01-12', 'follow-up')
             rel = [{'slug': 'x', 'date': dt.date(2027, 1, 12), 'status': 'scheduled'}]
             self.assertTrue(any('reserved for a release' in e for e in q.check_slots(q.load_all(root)[0], releases=rel)))
-            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 13))
+            posts = q.load_all(root)[0]
+            self.assertEqual(q.free_day(posts, dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 12))   # midday and 4 PM stay free
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), releases=rel), dt.time(12, 30))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 12), [dt.date(2027, 1, 12)], releases=rel), dt.time(16, 0))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), releases=[]), dt.time(9, 45))
+            self.assertEqual(q.slot_time(posts, dt.date(2027, 1, 20), [dt.date(2027, 1, 20)] * 2, releases=[]), dt.time(16, 0))
 
     def test_next_release_day(self):
         with tempfile.TemporaryDirectory() as root:
@@ -140,7 +147,7 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra=self.ED, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'next-question', 'surprise'])
@@ -157,7 +164,7 @@ class FormatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**self.ED, 'finding_sentence': 'Outputs soared.'}, page=self.PAGE)
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
 
 
 class CaveatTests(unittest.TestCase):
@@ -169,7 +176,7 @@ class CaveatTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             sd = study_root(root, extra={**FormatTests.ED, 'does_not_show': self.DNS}, page=page)
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media', '--reason', 'test without media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 for p in posts:
@@ -178,10 +185,10 @@ class CaveatTests(unittest.TestCase):
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                 thread = next(p for p in posts if p.labels['angle'] == 'finding')
                 raw = open(os.path.join(thread.dir, 'post.toml'), encoding='utf-8').read()
-                self.assertIn('What it does not show: ' + self.DNS, raw)        # Nostr article summary
+                self.assertIn("What it doesn't show: " + self.DNS, raw)        # Nostr article summary
             sd2 = study_root(root, slug='t', extra={'does_not_show': 'Not on the page.'}, page='<p>Other text.</p>')
             with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
-                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media'])
+                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media', '--reason', 'test without media'])
 
     def test_press_package(self):
         sys.path.insert(0, os.path.join(HERE, '..'))
@@ -192,7 +199,7 @@ class CaveatTests(unittest.TestCase):
             reg = json.load(open(os.path.join(root, 'studies.json')))
             site = {'base_url': 'https://theeconomicnode.com', 'name': 'The Economic Node'}
             md = corpus.press(root, site, reg, reg['studies'][0])
-            for want in ('## The finding', 'Daily outputs did not rise.', '## What this does not show', self.DNS,
+            for want in ('## The finding', 'Daily outputs did not rise.', "## What it doesn't show", self.DNS,
                          'https://theeconomicnode.com/research/s/', 'CC BY 4.0', 'Suggested credit: The Economic Node (2027)',
                          'embed/k.svg'):
                 self.assertIn(want, md)
@@ -213,7 +220,7 @@ class DiscoveryTests(unittest.TestCase):
         d = package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         parts = package.discovery_parts(st, 'https://theeconomicnode.com/research/s/', {}, d)
         self.assertTrue(parts[0].startswith('6.7%'))
-        self.assertIn('What this does not show: L.', parts[1])
+        self.assertIn("What it doesn't show: L.", parts[1])
         self.assertTrue(parts[1].endswith('/research/s/'))
 
     def test_card_html(self):
@@ -223,7 +230,68 @@ class DiscoveryTests(unittest.TestCase):
                                               'url': 'https://theeconomicnode.com/research/s/'})
         self.assertEqual(size, (1200, 675))
         self.assertIn('21.5% → 6.7%', doc)
-        self.assertIn('What this does not show: C.', alt)
+        self.assertIn("What it doesn't show: C.", alt)
+
+    def test_card_never_cuts_text(self):
+        """Chart design audit, Dec 20, 2026 (items 16, 17): a card shrinks text to a floor and then refuses; the phone
+        share shape is 1080x1350 with no lettering under 32px; one optional boundary line sits under the title."""
+        sys.path.insert(0, os.path.join(HERE, '..', 'cards'))
+        import card, tempfile
+        base = {'number': '6.7%', 'sentence': 'S.', 'caveat': 'C.', 'title': 'T', 'url': 'https://theeconomicnode.com/research/s/'}
+        doc, size, _ = card.discovery_card({**base, 'shape': 'phone'})
+        self.assertEqual(size, (1080, 1350))
+        self.assertIn('data-min-type="32"', doc)
+        self.assertIn('data-fit="text"', doc)
+        with self.assertRaises(SystemExit):
+            card.discovery_card({**base, 'shape': 'square'})
+        spec = json.load(open(os.path.join(HERE, '..', 'cards', 'example-bar.json'), encoding='utf-8'))
+        doc, size, _ = card.chart_card({**spec, 'shape': 'phone', 'boundary': 'This counts coins, not people or purchases.'})
+        self.assertEqual(size, (1080, 1350))
+        self.assertIn('This counts coins, not people or purchases.', doc)
+        self.assertNotIn('font-size="17"', doc)                       # phone lettering is scaled above the minimum
+        self.assertEqual(card.SERIES[:2], ['#c2571a', '#2f6fb3'])        # the one shared palette (tools/chart_palette.py)
+        with self.assertRaises(SystemExit):                             # a share image shows a few bars, not a table
+            card.chart_card({**spec, 'shape': 'phone', 'x': list('abcdefgh'), 'series': [{'name': 'n', 'values': list(range(1, 9))}]})
+        four = {**spec, 'chart': 'line', 'x': [1, 2, 3], 'series': [{'name': f's{i}', 'values': [1, 2, 3 + i / 10]} for i in range(4)]}
+        ys = [float(y) for y in re.findall(r'<text x="[\d.]+" y="([\d.]+)" font-size="20" font-weight="600"', card.chart_card(four)[0])]
+        self.assertTrue(all(round(b - a) == 46 for a, b in zip(ys, ys[1:])), ys)   # end labels 46px apart, whatever the series count
+        chrome = card.find_chrome()
+        if not chrome:
+            self.skipTest('no Chrome: the fit check runs where cards are rendered')
+        with tempfile.TemporaryDirectory() as d:
+            ok = os.path.join(d, 'ok.png')
+            card.render(*card.discovery_card(base)[:2], ok)
+            self.assertTrue(os.path.isfile(ok))
+            for bad in ({**base, 'sentence': 'word ' * 150}, {**base, 'shape': 'phone', 'caveat': 'word ' * 200}):
+                out = os.path.join(d, 'bad.png')
+                with self.assertRaises(SystemExit):
+                    card.render(*card.discovery_card(bad)[:2], out)
+                self.assertFalse(os.path.exists(out))                 # refused: no picture with cut-off text is written
+            svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><text x="590" y="100" font-size="20">'
+                   'a label that runs far past the right edge</text></svg>')
+            with self.assertRaises(SystemExit):
+                card.render(*card.svg_card(svg), os.path.join(d, 'svg.png'))
+            wide_label = {**spec, 'x': ['a category label far too long for the room beside the bars'] + spec['x'][1:]}
+            with self.assertRaises(SystemExit):                         # clipped by the chart's own box, inside the card
+                card.render(*card.chart_card(wide_label)[:2], os.path.join(d, 'label.png'))
+            for shape in ('wide', 'phone'):                             # both shipped examples pass in both shapes
+                for ex in ('example-bar.json', 'example-chart.json'):
+                    e = json.load(open(os.path.join(HERE, '..', 'cards', ex), encoding='utf-8'))
+                    card.render(*card.chart_card({**e, 'shape': shape, 'boundary': 'This counts coins, not people or purchases.'})[:2],
+                                os.path.join(d, 'e.png'))
+
+    def test_palette(self):
+        sys.path.insert(0, os.path.join(HERE, '..'))
+        import chart_palette as P
+        self.assertEqual(len(P.ordered(3)), 3)
+        self.assertEqual(P.ordered(8)[0], '#f6dcc9')
+        for n in range(2, 9):                                           # light to dark, every step darker than the last
+            lum = [sum(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in P.ordered(n)]
+            self.assertEqual(lum, sorted(lum, reverse=True))
+            self.assertEqual(len(set(lum)), n)                          # and no colour used twice
+        with self.assertRaises(ValueError):
+            P.ordered(9)
+        self.assertNotIn(P.BRAND_ORANGE, P.SERIES)                      # the brand orange is never a mark colour
 
 
 class DatasetMirrorTests(unittest.TestCase):
@@ -292,6 +360,62 @@ class DigestItemTests(unittest.TestCase):
             self.assertEqual(order, sorted(order))
 
 
+class DigestFrameTests(unittest.TestCase):
+    """Founder, December 20, 2026 (simulated email journey): question subject, menu, appeal order, for_you line, promise."""
+    def _root(self, root):
+        study_root(root, slug='a', date='2027-01-11', extra={'reader_question': 'Do big coins move more?', 'finding_sentence': 'They do.',
+                                                             'why_it_matters': 'W.', 'for_you': 'When you read this, check the size. Second sentence.',
+                                                             'key_chart': {'file': 'k.png', 'alt': 'A.', 'caption': 'Faster blocks, cheaper fees'}})
+        study_root(root, slug='b', date='2027-01-13', extra={'reader_question': 'Do fees rise when blocks slow?', 'finding_sentence': 'Yes.',
+                                                             'why_it_matters': 'It matters.'})
+
+    def test_subject_menu_order_and_for_you(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._root(root)
+            with mock.patch.object(q, 'ROOT', root):
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+                self.assertEqual(subject, 'Do fees rise when blocks slow? Plus 1 more finding')
+                self.assertLess(body.index('1. Do fees rise when blocks slow?'), body.index('2. Do big coins move more?'))
+                self.assertIn('**What this means for you.** When you read this, check the size.', body)
+                self.assertNotIn('Second sentence', body); self.assertNotIn('**Why it matters.** W.', body)
+                self.assertIn('**Why it matters.** It matters.', body)          # no for_you: the old field still shows
+                self.assertNotIn('Faster blocks, cheaper fees', body)           # a caption that is only a chart title
+                self.assertIn(digest.EMAIL_PROMISE, body); self.assertIn('/reading-paths/', body); self.assertIn('/glossary/', body)
+                os.makedirs(os.path.join(root, 'distribution'))
+                open(os.path.join(root, digest.ORDER_FILE), 'w').write('# appeal\na\n')
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+                self.assertEqual(subject, 'Do big coins move more? Plus 1 more finding')
+
+    def test_long_question_gives_way_to_title_and_single_item(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'reader_question': 'Is it true that ' + 'very ' * 20 + 'big coins move more?', 'finding_sentence': 'F.'})
+            with mock.patch.object(q, 'ROOT', root):
+                subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertEqual(subject, 'Study a'); self.assertIn('One new study this week', body); self.assertNotIn('1. ', body)
+
+    def test_menu_is_not_plain_checked_and_abbreviation_cut_falls_back(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'finding_sentence': 'F.', 'why_it_matters': 'It matters.', 'for_you': 'In the U.S. Treasury market this is known.'})
+            study_root(root, slug='b', date='2027-01-13', extra={'finding_sentence': 'G.'})
+            with mock.patch.object(q, 'ROOT', root):
+                _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertIn('**Why it matters.** It matters.', body); self.assertNotIn('**What this means for you.**', body)
+            self.assertNotIn('1. ', digest.reader_text(body)); self.assertIn('2. Study b', body)
+
+    def test_support_field_warnings(self):
+        self.assertEqual(digest.study_email_warnings({'why_it_matters': 'One short sentence.', 'does_not_show': 'It is about coins.'}), [])
+        w = digest.study_email_warnings({'why_it_matters': 'One. Two. Three.', 'does_not_show': ' '.join(['word'] * 30) + '.'})
+        self.assertEqual(len(w), 2)
+
+
+class WelcomePlainTests(unittest.TestCase):
+    def test_welcome_must_be_plain(self):
+        import welcome
+        s, b = welcome.load()
+        self.assertEqual(welcome.check(s, b), [])
+        self.assertTrue(any('not plain' in e for e in welcome.check(s, b + '\nWe test each null hypothesis against a frozen protocol.\n')))
+
+
 class DigestPlainTests(unittest.TestCase):
     """Founder, December 14, 2026: the email is built from the plain top of the page, never from protocol fields."""
     def test_reader_question_not_protocol_question_and_no_result_label(self):
@@ -336,6 +460,18 @@ class ShortsScriptTests(unittest.TestCase):
         self.assertEqual(set(sc), {'finding', 'limits'})
         self.assertEqual([x for x, _ in sc['limits']['lines']], ['First limit.', 'Second limit.', 'The strongest alternative explanation: A rival.'])
         self.assertIn('Result: Null result.', [x for x, _ in sc['finding']['lines']])
+
+    def test_finding_short_opens_on_the_plain_line(self):
+        # Dec 20, 2026 (social voice audit): plain line first, finding, what it doesn't show; no formal question
+        import shorts
+        from unittest import mock
+        sj = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'finding_sentence': 'X did not rise.', 'finding_type': 'null',
+              'limitations': ['First limit.'], 'does_not_show': 'It cannot rule out small cases.'}
+        with mock.patch.object(shorts, 'plain_line', return_value='We found no sign that X rises.'):
+            sc = shorts.scripts(sj, 'X did not rise. It cannot rule out small cases.')['finding']
+        self.assertEqual([x for x, _ in sc['lines']], ['We found no sign that X rises.', 'X did not rise.',
+                                                       "What it doesn't show: It cannot rule out small cases."])
+        self.assertTrue(sc['opens_plain'])
 
     def test_custom_lines_must_be_on_page_and_short(self):
         import shorts
@@ -447,6 +583,33 @@ class ReachScorecard(unittest.TestCase):
         self.assertIn('| x | before | 1 (too few) | 1 | 10 | 10.0% |', text)
         self.assertIn('| x | after | 1 (too few) | 3 | 100 | 3.0% |', text)
         self.assertIn('Not connected', text)
+
+
+class HookShortTests(unittest.TestCase):
+    """Video/audio audit Dec 20, 2026 (rules 1 to 4): a study with a published hook gets comparison-first Shorts, 40 s at most,
+    one limit, and a limits Short of the hook, "But what don't we know?" and one limit. Studies without a hook are unchanged."""
+    SJ = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'finding_sentence': 'X did not rise.', 'finding_type': 'null',
+          'limitations': ['First limit.', 'Second limit.'], 'does_not_show': 'It cannot rule out small cases.',
+          'hook': 'If all the runners agreed to jog, the race would be easier.'}
+    PAGE = 'If all the runners agreed to jog, the race would be easier. X did not rise. It cannot rule out small cases.'
+
+    def test_hook_first_one_limit_short_outro_never_a_result_line(self):
+        import shorts
+        sc = shorts.scripts(dict(self.SJ), self.PAGE)
+        self.assertEqual([x for x, _ in sc['finding']['lines']],
+                         [self.SJ['hook'], 'X did not rise.', "What it doesn't show: It cannot rule out small cases."])
+        self.assertEqual([x for x, _ in sc['limits']['lines']],
+                         [self.SJ['hook'], "But what don't we know?", 'It cannot rule out small cases.'])
+        self.assertTrue(sc['finding']['opens_plain'] and sc['limits']['opens_plain'])
+        self.assertEqual(sc['finding']['outro'], shorts.OUTRO_HOOK)
+
+    def test_a_hook_not_on_the_page_changes_nothing(self):
+        import shorts
+        from unittest import mock
+        with mock.patch.object(shorts, 'plain_line', return_value=''):
+            sc = shorts.scripts(dict(self.SJ), 'X did not rise. It cannot rule out small cases.')
+        self.assertEqual(sc['finding']['lines'][0][0], 'Does X rise?')
+        self.assertEqual(sc['finding']['outro'], shorts.OUTRO)
 
 if __name__ == '__main__':
     unittest.main()

@@ -13,12 +13,15 @@ hi, id, de; see translations/README.md).
   python3 tools/translate/translate.py impact --base origin/main      English-edit guard (CI, free): which translations this
                                                                       branch's English edits would take offline and send back
                                                                       for review, with a rough cost; never fails
+  python3 tools/translate/translate.py freeze --base origin/main --repo OWNER/REPO [--branch B] [--override]
+                                                                      English-freeze gate (CI): fails if this branch edits the English
+                                                                      of a page whose review batch is out and not yet collected
 
 prepare and check build the site first (python3 build.py), because segments are read from the built English page.
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
 translations/GLOSSARY.md, then run check. The outside review runs in CI on the pull request (tools/translate/review.py).
 """
-import argparse, os, subprocess, sys
+import argparse, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -31,23 +34,66 @@ def english(path):
     if doc is None: sys.exit(f'{path} is not a built page. Is the study published in studies.json, and the path right?')
     return doc
 
+def delta(a):
+    path = '/' + a.path.strip('/') + '/'
+    for lang in a.lang:
+        f = T.tfile(path, lang)
+        if not os.path.isfile(f): continue
+        if a.close_fixed and not (a.segments or a.since):
+            print(f'{lang}: marked fixed: {T.close_fixed(path, lang) or "nothing (no minimal-diff review is pending)"}'); continue
+        if a.segments: segs = [int(x) for x in a.segments.split(',')]
+        elif a.since:
+            r = subprocess.run(['git', 'show', f'{a.since}:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
+            if r.returncode: print(f'{lang}: no file at {a.since}'); continue
+            import json
+            old = json.loads(r.stdout)['segments']; new = T.load(f)['segments']
+            seen = {(x['en'], x['tr']) for x in old}; segs = [i for i, y in enumerate(new, 1) if (y['en'], y['tr']) not in seen]
+        else: sys.exit('give --segments or --since')
+        n = len(T.load(f)['segments']); bad = [x for x in segs if not 0 < x <= n]
+        if bad: print(f'{lang}: segment number(s) {bad} outside 1..{n}; nothing recorded'); continue
+        ok = T.record_delta(path, lang, segs, a.reason)
+        print(f'{lang}: ' + (f'recorded {len(segs)} segment(s) {segs}' if ok else 'nothing to record (no review or no change)'))
+        if ok and a.close_fixed: print(f'{lang}: marked fixed: {T.close_fixed(path, lang)}')
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('prepare'); p.add_argument('path'); p.add_argument('--lang', nargs='+', default=list(T.LANGS))
+    p.add_argument('--force', action='store_true', help='prepare a new page that is not settled yet (translate.py settle)')
     sub.add_parser('todo')
+    st = sub.add_parser('settle', help='record that a published page has settled (cold read done, nothing pending)')
+    st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
+    c.add_argument('--base', help='ref of the base branch: translations that were complete there and went out of date only because this branch edits the English are WAIT (offline until retranslated), not FAIL (founder, Dec 21, 2026)')
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
+    dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
+    dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
+    dl.add_argument('--segments', help='1-based segment numbers, e.g. 4,5 (default: those that differ from the translation at --since)')
+    dl.add_argument('--close-fixed', action='store_true', help='mark the open critical/major findings fixed (their segments were edited); with no --segments/--since, only that')
+    dl.add_argument('--since', metavar='REF', help='git ref holding the earlier translation file; changed segments are found by comparing it')
+    fz = sub.add_parser('freeze'); fz.add_argument('--base', required=True); fz.add_argument('--repo', required=True)
+    fz.add_argument('--branch', default=''); fz.add_argument('--override', action='store_true')
     a = ap.parse_args()
+    if a.cmd == 'delta':
+        return delta(a)
     if a.cmd == 'impact':
         return impact(a.base)
+    if a.cmd == 'freeze':
+        return freeze(a.base, a.repo, a.branch, a.override)
     if a.cmd == 'prepare':
         path = '/' + a.path.strip('/') + '/'
+        if T.needs_settling(path) and not a.force:
+            sys.exit(f'{path} has not settled yet: do the post-release cold read, then translate.py settle {path} --note "..." '
+                     '(translations/README.md, "When a page is first translated")')
         build(); doc = english(path)
+        fp = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
+        full = open(fp, encoding='utf-8').read() if path != T.HOME and os.path.isfile(fp) else None
         for lang in a.lang:
-            f, todo = T.prepare(path, doc, lang)
+            f, todo = T.prepare(path, doc, lang, full)
             print(f'{os.path.relpath(f, T.ROOT)}: {todo} segment(s) to translate')
         return
+    if a.cmd == 'settle':
+        return settle('/' + a.path.strip('/') + '/', a.note)
     if a.cmd == 'todo':
         n = 0
         sys.path.insert(0, T.ROOT); import build as B
@@ -59,6 +105,9 @@ def main():
             doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
             if doc is None: continue
             states = {lang: T.status(path, doc, lang)[0] for lang in T.LANGS}
+            if T.needs_settling(path):
+                print(f'WAIT {path}: not settled yet (after the post-release cold read: translate.py settle {path} --note "...")')
+                continue
             # a language added after this page was translated (founder, Dec 16, 2026: five more languages): its missing
             # translations are backfill, paced so the review key's spend limit is never hit (translations/README.md)
             late = [l for l, st in states.items() if st == 'missing'] if any(st != 'missing' for st in states.values()) else []
@@ -78,6 +127,10 @@ def main():
                   f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
+    stale = set()
+    if getattr(a, 'base', None):
+        res = english_changes(a.base)
+        if res: stale = {(pg, lg) for pg, langs in res[0] for lg in langs}
     fail = soft = 0
     for path in T.pages_with_translations():
         doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
@@ -87,9 +140,14 @@ def main():
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
+            if st == 'incomplete' and (path, lang) in stale:
+                word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
+            lint = T.lint_pairs(*T.lint_inputs(doc, path, lang)) if st != 'incomplete' else []
+            for n, m in lint[:6]: print(f'     LINT [{n}] {m}')
+            if len(lint) > 6: print(f'     ... and {len(lint) - 6} more LINT warnings (not a failure)')
             if word == 'FAIL': fail = 1
             if word == 'WAIT': soft = 1
     if os.path.isfile(os.path.join(T.TDIR, '_batch.json')):
@@ -97,23 +155,36 @@ def main():
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
 
+def settle(path, note):
+    """Checks what a tool can check before a page's first translation (published; for a study, its reusable texts pass
+    the writing standard's standalone check) and records the page in translations/settled.json. The cold read and the
+    "no substantive change pending" check (no open pull request changes the page's study folder) are the agent's, and
+    the note says how they were done."""
+    build(); english(path)
+    m = re.match(r'/research/([^/]+)/$', path)
+    if m and os.path.isdir(os.path.join(T.ROOT, 'studies', m.group(1))):
+        sys.path.insert(0, os.path.join(T.ROOT, 'tools')); import standalone_check as S
+        errs = [msg for level, msg in S.check_study(os.path.join(T.ROOT, 'studies', m.group(1))) if level == 'FAIL']
+        if errs:
+            sys.exit(f'{path}: reusable text fails the writing standard; fix it first (not settled):\n  ' + '\n  '.join(errs))
+    T.record_settled(path, note.strip())
+    print(f'{path} settled; `todo` lists it from now on.')
+
 ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
 
-def impact(base):
-    """English-edit guard (founder, Dec 17, 2026, to cut cost). Builds the English site at base and at this branch and
-    lists every translation that is complete at base but goes out of date here: each goes offline and back to round 1 of
-    the outside review in the next nightly batch. Spelling-, link- and spacing-only edits are carried over (translation.
-    carry_tr) and listed as kept. Writes a summary (and $GITHUB_STEP_SUMMARY in CI) and always exits 0: a correction
-    may need it; the point is to group edits into one change (translations/README.md)."""
+def english_changes(base):
+    """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be
+    built: lost = [(page, [langs])] for every translation complete at base that goes out of date here; kept = how many
+    translations carried over (spelling, link or spacing edits only); cost = rough USD to review the lost ones again."""
     import shutil, tempfile
     build()
     tmp = tempfile.mkdtemp()
     try:
         wt = os.path.join(tmp, 'base')
         r = subprocess.run(['git', 'worktree', 'add', '-q', '--detach', wt, base], cwd=T.ROOT, capture_output=True, text=True)
-        if r.returncode: print(f'English-edit guard skipped: cannot check out {base} ({r.stderr.strip()[:200]})'); return
+        if r.returncode: print(f'English-edit guard skipped: cannot check out {base} ({r.stderr.strip()[:200]})'); return None
         b = subprocess.run([sys.executable, 'build.py'], cwd=wt, capture_output=True, text=True)
-        if b.returncode: print('English-edit guard skipped: build.py fails at the base'); return
+        if b.returncode: print('English-edit guard skipped: build.py fails at the base'); return None
         home = T.HOME_SRC
         lost, kept, cost = [], 0, 0.0
         for path in T.pages_with_translations():
@@ -136,26 +207,116 @@ def impact(base):
                     cost += (rec.get('cost_usd') or 0.05) * ROUNDS_FACTOR
                 elif carried: kept += 1
             if langs: lost.append((path, langs))
-        n = sum(len(l) for _, l in lost)
-        lines = ['## English-edit guard (translations)', '']
-        if n:
-            lines += [f'This branch changes the English of {len(lost)} translated page(s): **{n} translation(s) go offline and '
-                      f'restart the outside review** at round 1 in the next nightly batch (about **${cost:.2f}** over their rounds).', '']
-            lines += [f'- `{p}`: {" ".join(l)}' for p, l in lost]
-            lines += ['', 'Finish every planned English edit to these pages in this one change, and edit them again only for a '
-                      'correction or something that cannot wait (translations/README.md, "Finish the English before translating").']
-            print(f'::warning title=English-edit guard::{n} translation(s) on {len(lost)} page(s) go offline and restart review '
-                  f'(about ${cost:.2f}). Group English edits to translated pages into one change.')
-        else:
-            lines.append('No translation goes out of date.')
-        if kept:
-            lines.append(f'\n{kept} translation(s) kept as reviewed: their English changed only in spelling, link addresses or spacing.')
-        print('\n'.join(lines))
-        if os.environ.get('GITHUB_STEP_SUMMARY'):
-            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
+        return lost, kept, cost
     finally:
         subprocess.run(['git', 'worktree', 'remove', '--force', os.path.join(tmp, 'base')], cwd=T.ROOT, capture_output=True)
         shutil.rmtree(tmp, ignore_errors=True)
+
+def impact(base):
+    """English-edit guard (founder, Dec 17, 2026, to cut cost). Lists every translation that is complete at base but goes
+    out of date on this branch: each goes offline and back to round 1 of the outside review in the next nightly batch.
+    Spelling-, link- and spacing-only edits are carried over (translation.carry_tr) and listed as kept. Writes a summary
+    (and $GITHUB_STEP_SUMMARY in CI) and always exits 0: a correction may need it; the point is to group edits into one
+    change (translations/README.md). The hard stop for pages whose review batch is out is `freeze`."""
+    res = english_changes(base)
+    if res is None: return
+    lost, kept, cost = res
+    n = sum(len(l) for _, l in lost)
+    lines = ['## English-edit guard (translations)', '']
+    if n:
+        lines += [f'This branch changes the English of {len(lost)} translated page(s): **{n} translation(s) go offline and '
+                  f'restart the outside review** at round 1 in the next nightly batch (about **${cost:.2f}** over their rounds).', '']
+        lines += [f'- `{p}`: {" ".join(l)}' for p, l in lost]
+        lines += ['', 'Finish every planned English edit to these pages in this one change, and edit them again only for a '
+                  'correction or something that cannot wait (translations/README.md, "Finish the English before translating").']
+        print(f'::warning title=English-edit guard::{n} translation(s) on {len(lost)} page(s) go offline and restart review '
+              f'(about ${cost:.2f}). Group English edits to translated pages into one change.')
+    else:
+        lines.append('No translation goes out of date.')
+    if kept:
+        lines.append(f'\n{kept} translation(s) kept as reviewed: their English changed only in spelling, link addresses or spacing.')
+    print('\n'.join(lines))
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
+
+WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+
+def window_open(now=None):
+    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
+    New York time, so the edits ride in that night's batch. Returns (open, day name)."""
+    import datetime, zoneinfo
+    now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
+    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+
+def frozen_pages(lost, batches):
+    """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;
+    batches = {branch: [(page, lang)]} for every open pull request whose review batch is out and not yet collected.
+    Returns [(page, lang, branch)] for each translation whose review is in flight and whose English this branch edits:
+    an edit now would make the batch result useless (collect drops a batch whose text changed) and restart round 1."""
+    out = []
+    for page, langs in lost:
+        for br, items in sorted(batches.items()):
+            for p, l in items:
+                if p == page and l in langs: out.append((page, l, br))
+    return out
+
+def pending_batches(repo, exclude=''):
+    """{branch: [(page, lang)]} read from translations/_batch.json on every open same-repository pull request (gh api)."""
+    import base64, json
+    def gh(path):
+        r = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
+        return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+    out = {}
+    prs = gh(f'repos/{repo}/pulls?state=open&per_page=100') or []
+    for pr in prs:
+        if pr['head']['repo']['full_name'] != repo or pr['head']['ref'] == exclude: continue
+        f = gh(f'repos/{repo}/contents/translations/_batch.json?ref={pr["head"]["ref"]}')
+        if not f or 'content' not in f: continue
+        try: items = json.loads(base64.b64decode(f['content']))['items']
+        except (ValueError, KeyError): continue
+        out[pr['head']['ref']] = [(i['page'], i['lang']) for i in items]
+    return out
+
+def freeze(base, repo, branch, override):
+    """English-freeze gate (CI, pull requests to main). Fails when this branch edits the English of a page whose
+    translations are in a review batch that has not been collected. Pass the pull request label english-correction
+    (override) for a correction that cannot wait; it then only warns. Retry after the hourly collection."""
+    res = english_changes(base)
+    if res is None: return
+    lost, _, _ = res
+    hits = frozen_pages(lost, pending_batches(repo, exclude=branch)) if lost else []
+    lines, extra = ['## English-freeze gate (translations)', ''], []
+    is_open, day = window_open()
+    off_window = bool(lost) and not is_open
+    if off_window:
+        n = sum(len(l) for _, l in lost)
+        lines += [f'This branch edits the English of {len(lost)} translated page(s) ({n} translations restart review) and today is {day}: '
+                  'English edits to translated pages merge on Mondays (New York time), so a week of edits shares one restart '
+                  '(founder, December 20, 2026). Run this check again on Monday, or for a correction that cannot wait add the pull '
+                  'request label `english-correction`.', '']
+        print('\n'.join(lines))
+        if override: print('::warning title=English weekly window::overridden by the english-correction label')
+        else: print(f'::error title=English weekly window::English edits to translated pages merge on Mondays (today is {day}); rerun on Monday')
+        extra, lines = lines[2:], ['## English-freeze gate (translations)', '']
+    if not hits:
+        lines.append('No translation review batch is waiting on a page this branch edits.')
+        print('\n'.join(lines))
+    else:
+        pages = sorted({p for p, _, _ in hits})
+        lines += [f'This branch edits the English of {len(pages)} page(s) whose translation review batch is out and not yet collected:', '']
+        lines += [f'- `{p}`: {" ".join(sorted({l for q, l, _ in hits if q == p}))} (batch on `{sorted({b for q, _, b in hits if q == p})[0]}`)' for p in pages]
+        lines += ['', 'Merging now would waste the batch that is paid for and send every language back to round 1. Wait for the hourly '
+                  'collection (the batch file disappears from that branch), then merge. For a correction that cannot wait, add the pull '
+                  'request label `english-correction`.']
+        print('\n'.join(lines))
+        if override:
+            print('::warning title=English-freeze gate::overridden by the english-correction label')
+        else:
+            print(f'::error title=English-freeze gate::{len(pages)} page(s) have a translation review batch in flight; merge after it is collected')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines[:2] + extra + lines[2:]) + '\n')
+    if (hits or off_window) and not override: sys.exit(1)
 
 if __name__ == '__main__':
     main()

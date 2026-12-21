@@ -1,97 +1,32 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "c04317a1a947753b67892a51f7bdf1d64c9cf646f4270f72cf6f38ce9745f617",
+ "post_sha256": "27f1fbe3da73dbbd7e11e68057b09b4e4854cf9fe2bba2024696cf8be705d26d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8e56c6d000acf2a01aa9ff8684f7fb99e5de320b28935c0da5b63a41b40ed465",
+ "source_sha256": "5a91d725f756422c16a1f691bc594ad8de2131fc0279e5d6e298f81d4bc27479",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0481,
+ "cost_usd": 0.0368,
  "usage": {
-  "prompt_tokens": 25575,
-  "completion_tokens": 4503,
-  "total_tokens": 30078,
+  "prompt_tokens": 33220,
+  "completion_tokens": 712,
+  "total_tokens": 33932,
   "prompt_tokens_details": {
-   "cached_tokens": 4230,
+   "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 644,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the transaction definition changes the measured population, and the period averages are presented as yearly figures. The scope and two research terms also need clarification.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“None merging 3+ coins” excludes more transactions than the study did. The study excluded transactions with one output from three or more inputs, not all transactions merging three or more coins.",
-   "fix": "Say: “one or two amounts out, excluding transactions that combine three or more separate pieces of bitcoin into one amount.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "“Few small bitcoin amounts are round” and the subsequent figures never say the amounts were recorded on the blockchain. The finding does not cover Lightning or payments inside custodial accounts.",
-   "fix": "Say “small amounts recorded on Bitcoin’s blockchain in simple transactions” and specify amounts of at least 1,000 sats worth under $100."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins” has a special meaning here but is not explained.",
-   "fix": "Use “separate pieces of bitcoin” when explaining the transaction definition."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "“Estimate, beyond chance” does not explain the chance adjustment to a general reader.",
-   "fix": "Say the 3.9% is an estimate after subtracting how many amounts might be near a round dollar figure just by chance."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“21.5% a year in 2015–19 and 6.7% in 2022–26” presents the period averages as yearly figures. The shares varied within each period.",
-   "fix": "Say the share “averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–3",
-   "problem": "The post does not say that the amounts include change and moves between wallets, which affects what readers can infer from them.",
-   "fix": "Add: “The amounts include change and moves between someone’s own wallets.”"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "The comparison does not mention that amounts below 10,000 sats cannot be multiples of 10,000 sats. The study cannot tell how much this affects the comparison.",
-   "fix": "Add: “Amounts below 10,000 sats cannot pass that test; how much this affects the result is unknown.”"
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“None of this shows a price” is less clear than the study’s qualification.",
-   "fix": "Say: “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
-  }
- ],
+ "verdict": "The post is supported by the study and its qualification is appropriate.",
+ "findings": [],
  "could_not_verify": [],
  "responses": {}
 }

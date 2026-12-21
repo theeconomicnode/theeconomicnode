@@ -11,16 +11,16 @@ repository, evals/reviewers/) scores at least as well as the current setup. The 
   python3 tools/review_models.py show     the routing and each job's prompt hash
   python3 tools/review_models.py check    CI: fails if a job's model, effort or prompt differs from its last passing eval
 
-Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md (the system
-prompt review_posts.py sends); translations = tools/translate/brief-translation.md. The translation glossary is left
+Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md + distribution/WRITING-STANDARD.md (the system
+prompt review_posts.py sends); translations = tools/translate/brief-translation.md + distribution/WRITING-STANDARD.md (both since Dec 19, 2026). The translation glossary is left
 out on purpose: it is reference data that translation runs extend daily, not reviewer instructions.
 """
 import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, 'tools', 'review_models.json')
-PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md'],
-           'translations': ['tools/translate/brief-translation.md']}
+PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md'],
+           'translations': ['tools/translate/brief-translation.md', 'distribution/WRITING-STANDARD.md']}
 # Batch API USD per 1M tokens (input, output); synchronous calls cost about twice. Check openai.com/api/pricing
 # (developers.openai.com/api/docs/pricing, read Dec 17, 2026).
 PRICES = {'gpt-6.2-sol': (1.00, 5.00), 'gpt-6.1-terra': (0.50, 2.50), 'gpt-6-luna': (0.05, 0.25),
@@ -49,8 +49,34 @@ def prompt_sha(job, root=ROOT):
     return h.hexdigest()
 
 
+# The rule texts a reviewer's brief must follow (founder, Dec 21, 2026: the posts reviewer graded on old rules for a day
+# after the social voice rules changed; a rule change is not done until the reviewer's brief and eval follow it).
+# (file, start marker, end marker): the text from the first to the second marker is hashed.
+RULES = {'posts': [('distribution/PLAYBOOK.md', '## 7b. ', '\n## '), ('distribution/PLAYBOOK.md', '## 7f. ', '\n## '),
+                   ('distribution/PLAYBOOK.md', '## 8. ', '\n## '), ('distribution/READING-ORDER.md', '**Social posts**', '\n**Coming back'),
+                   ('tools/plain_words.py', 'POST_FIRST_TRIPS = [', ']')]}
+
+
+def rules_sha(job, root=ROOT):
+    h = hashlib.sha256()
+    for rel, start, end in RULES.get(job, []):
+        p = os.path.join(root, rel)
+        t = open(p, encoding='utf-8').read() if os.path.isfile(p) else ''
+        i = t.find(start)
+        j = t.find(end, i + len(start)) if i >= 0 else -1
+        h.update(rel.encode() + b'\0' + (t[i:j if j >= 0 else len(t)] if i >= 0 else '').encode() + b'\0')
+    return h.hexdigest()
+
+
 def problems():
     out = []
+    for job in RULES:
+        ack = (load().get('rules') or {}).get(job) or {}
+        if ack.get('rules_sha256') != rules_sha(job):
+            out.append(f'{job}: the writing rules this reviewer grades by changed since its brief was last matched to them '
+                       f'({ack.get("date", "never")}): {", ".join(r[0] for r in RULES[job])}. Bring the brief '
+                       f'({PROMPTS[job][0]}) and the eval set in line with the new rule, run the eval if the brief changed, '
+                       f'then record it: python3 tools/review_models.py rules-ack {job}')
     for job, r in load()['jobs'].items():
         ev = r.get('eval')
         if not ev:
@@ -75,6 +101,14 @@ def main(argv):
             ev = r.get('eval') or {}
             print(f'{job}: {r["model"]} (effort {r.get("effort")}), prompt {prompt_sha(job)[:12]}, '
                   f'last eval {ev.get("verdict", "none")} {ev.get("date", "")}')
+        return 0
+    if cmd == 'rules-ack':
+        data = load()
+        for job in argv[1:] or list(RULES):
+            data.setdefault('rules', {})[job] = {'rules_sha256': rules_sha(job), 'brief_sha256': hashlib.sha256(
+                open(os.path.join(ROOT, PROMPTS[job][0]), 'rb').read()).hexdigest(), 'date': __import__('datetime').date.today().isoformat()}
+        with open(FILE, 'w', encoding='utf-8') as fh:
+            fh.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
         return 0
     if cmd == 'check':
         p = problems()
