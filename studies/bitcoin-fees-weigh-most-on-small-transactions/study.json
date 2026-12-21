@@ -2,25 +2,25 @@
  "id": "22",
  "slug": "bitcoin-fees-weigh-most-on-small-transactions",
  "kind": "study",
- "title": "Bitcoin fees weigh most on small transactions",
+ "title": "How much do small Bitcoin transactions lose to fees?",
  "version": "1.0",
  "date": "2027-01-04",
- "reader_question": "Do Bitcoin fees price out small transactions?",
+ "reader_question": "How much of a small Bitcoin transaction goes to fees, and do small transactions drop off after fees surge?",
  "question": "How far are Bitcoin fees from value-based pricing (2017 to December 6, 2026), and a year after the 2020-07 and 2023-24 fee episodes, were payment-shaped transactions under $20 (2024 dollars) below their pre-episode trend and behind $1,000+ transactions?",
- "short_answer": "Fees are far from value-based (elasticity 0.08 to 0.32 by year; small transactions bear more every year 2012-2025). After two surges: dollar shortfall (2020-07 -29% vs trend, 2023-24 -41%); fixed-sat bands: no shortfall.",
- "finding_sentence": "Bitcoin fees take a far larger share of small transactions, and a year after two fee surges, small-dollar activity was below trend in dollars, though not in fixed bitcoin amounts.",
- "does_not_show": "It measures transactions, not people or payments, so it cannot say whether anyone was priced out. It cannot separate fees from bitcoin's rising price, cannot see activity that moved off the main chain, and tested only two surges.",
- "why_it_matters": "Bitcoin prices block space by size, not value, so its fee weighs most on small transactions. Whether that pushes small activity away is the economic question. Counted in dollars, small activity lagged a year after two surges; counted in fixed bitcoin amounts, it did not.",
- "for_you": "If you move small amounts on the base chain, the fee is likely to be a larger share of what you send, especially when fees surge. This study does not say whether sending less often or using a payment layer works out cheaper for you.",
+ "short_answer": "From 2012 to 2025, Bitcoin fees took a far larger share of small transactions than of large ones: in 2021, 76 of every 100 transactions under $100 paid at least 1% of their value in fees. A year after two fee surges, transactions under $20 were about 29% and 41% below their earlier trend, but a count in fixed amounts of bitcoin showed no such drop. Bitcoin's record shows transactions, not who made them or why, and the study cannot tell fees apart from bitcoin's rising price.",
+ "finding_sentence": "From 2012 to 2025, Bitcoin fees took a far larger share of small transactions than large ones; whether small ones dropped off after fee surges depended on how we counted.",
+ "does_not_show": "Bitcoin's record shows transactions, not people or payments, so it cannot show that fees priced anyone out or tell fees apart from bitcoin's rising price.",
+ "why_it_matters": "Bitcoin charges for the room a transaction takes, not for the amount it moves, so the open question is whether that pushes small transactions away.",
+ "for_you": "If you move a small amount of bitcoin on its main network, the amount barely sets the fee. The room your transaction takes and the price you bid for that room do. This study cannot tell you what you will pay, or whether another way of paying is cheaper. It counted transactions, not people. Think of posting a letter. The stamp costs the same whether the envelope holds a $20 note or a $20,000 check. The post office charges for the envelope, not for what is inside. A Bitcoin fee works much like that. So the same fee is a far larger share of a small amount than of a large one. That is how a market for scarce room works. It is not a judgment that the fee is unfair. Bitcoin charges for the room a transaction takes, not for the amount it moves, so the open question is whether that pushes small transactions away.",
  "discovery": {
-  "number": "1.5–4.3×",
-  "sentence": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee."
+  "number": "76 in 100",
+  "sentence": "In 2021, 76 of every 100 Bitcoin transactions under $100 paid at least 1% of their value in fees. Of every 100 worth $10,000 or more, fewer than one did."
  },
  "surprise": {
-  "text": "The two ways of counting point in opposite directions. In dollars, the count of small transactions relative to large ones fell 16% after the 2020–21 surge. In fixed bitcoin amounts, small transactions grew +144% relative to large ones over the same weeks. The two counts pick out different groups of transactions. Bitcoin's average price was about 2.7 times higher a year after the 2020–21 surge than before it ($9,070 to $24,790). For 2023–24 it was 3.2 times higher ($28,140 to $91,370).",
-  "chart": "pricecheck.svg"
+  "text": "After the 2020–21 fee surge, the count of small Bitcoin transactions relative to large ones fell 16% when sizes were set in dollars. With sizes set in fixed amounts of bitcoin, it grew 144% over the same weeks.",
+  "chart": "yardstick.svg"
  },
- "counterargument": "bitcoin's price rose sharply after both surges, moving unchanged transactions out of the under-$20 band. The dollar trend before each surge may also have been slowing anyway, and some small-value activity may have moved to Lightning or to transfers inside exchanges, which need not leave a record on the main chain. Changes in how wallets and exchanges build transactions can also move transactions into or out of the counted shapes; the full list is in Methods and full results. These are possible explanations, not observations.",
+ "counterargument": "The drop in the dollar count may have little to do with fees. Bitcoin's price rose sharply after both surges, which moves unchanged transactions out of the under-$20 group.",
  "finding_type": "confirmed",
  "outcome": "Part 1 (P008b): SUPPORTED, all four hypotheses. Part 2 (P022): 2020-07 SHORTFALL; 2023-24 MATERIAL SHORTFALL (fixed-sat control: no shortfall detected)",
  "unit": "Part 1: transactions (daily aggregates by value class); Part 2: weeks of payment-shaped transactions",
@@ -343,6 +343,18 @@
  ],
  "charts": [
   {
+   "file": "share2021.svg",
+   "figure": "chart-share",
+   "caption": "In 2021, 76% of Bitcoin transactions under $100 paid at least 1% of their value in fees, against 0.55% of those of $10,000 or more.",
+   "alt": "Bitcoin fees by transaction size: bar chart of the share of transactions that paid at least 1% of their value in fees in 2021: under $100, 76%; $100 to under $10,000, 27%; $10,000 or more, 0.55%."
+  },
+  {
+   "file": "yardstick.svg",
+   "figure": "chart-yardstick",
+   "caption": "A year after two Bitcoin fee surges, small transactions had fallen relative to large ones with sizes set in dollars, and had grown with sizes set in bitcoin.",
+   "alt": "Bitcoin small transactions after two fee surges: bar chart of the change in the count of small transactions relative to large ones about a year later. After the 2020–21 surge: sizes set in dollars −16%, sizes set in bitcoin +144%. After the 2023–24 surge: sizes set in dollars −16%, sizes set in bitcoin +107%."
+  },
+  {
    "file": "burden.svg",
    "figure": "chart-burden",
    "caption": "Every year from 2014 to 2025, a far larger share of small Bitcoin transactions (under $100) than of large ones ($10,000 or more) paid at least 1% of their value in fees.",
@@ -379,7 +391,8 @@
    "file": "annual.svg",
    "figure": "chart-annual",
    "caption": "Yearly counts of small transactions peaked in 2016 to 2017.",
-   "alt": "Bitcoin fees and small transactions: column chart, millions per year January to November: 2015 18.2, 2016 33.5, 2017 30.7, 2018 18.7, 2019 23.8, 2020 22.4, 2021 12.6, 2022 18.1, 2023 23.0, 2024 16.7, 2025 18.6, 2026 19.1."
+   "alt": "Bitcoin fees and small transactions: column chart, millions per year January to November: 2015 18.2, 2016 33.5, 2017 30.7, 2018 18.7, 2019 23.8, 2020 22.4, 2021 12.6, 2022 18.1, 2023 23.0, 2024 16.7, 2025 18.6, 2026 19.1.",
+   "page_only": true
   },
   {
    "file": "pricecheck.svg",
@@ -390,10 +403,10 @@
   }
  ],
  "key_chart": {
-  "file": "burden.svg",
-  "figure": "chart-burden",
-  "caption": "Every year from 2014 to 2025, a far larger share of small Bitcoin transactions (under $100) than of large ones ($10,000 or more) paid at least 1% of their value in fees.",
-  "alt": "Bitcoin fees and small transactions: line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees, by size: under $100 between 22% and 86%, $100 to under $10,000 under 28%, $10,000 or more under 0.6%."
+  "file": "share2021.svg",
+  "figure": "chart-share",
+  "caption": "In 2021, 76% of Bitcoin transactions under $100 paid at least 1% of their value in fees, against 0.55% of those of $10,000 or more.",
+  "alt": "Bitcoin fees by transaction size: bar chart of the share of transactions that paid at least 1% of their value in fees in 2021: under $100, 76%; $100 to under $10,000, 27%; $10,000 or more, 0.55%."
  },
  "measures": [
   "size-class-transaction-usd",
@@ -814,13 +827,13 @@
    "version": "1.0",
    "type": "revision",
    "text": "First published: two separately frozen and confirmed tests (P008b, P022) published together as one study.",
-   "why": "Founder decision (December 17, 2026): combine the two fee studies into one release.",
+   "why": "First publication.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
   }
  ],
- "search_title": "Do Bitcoin fees price out small payments?",
- "search_description": "Bitcoin fees are priced by space, not value, so they weigh most on small transactions. After two fee surges, small-dollar use stayed below trend.",
+ "search_title": "Bitcoin fees: how much do small transactions lose?",
+ "search_description": "In 2021, 76 of every 100 Bitcoin transactions under $100 paid at least 1% of their value in fees. After two fee surges, results depended on the count.",
  "protocols": [
   {
    "file": "protocol/protocol.md",
@@ -852,5 +865,9 @@
    "name": "Bitview daily bitcoin price in US dollars (close)",
    "url": "https://bitview.space"
   }
- ]
+ ],
+ "quote_line": {
+  "finding": "From 2012 to 2025, Bitcoin fees took a far larger share of small transactions than large ones; whether small ones dropped off after fee surges depended on how we counted.",
+  "limit": "Bitcoin's record shows transactions, not people or payments, so it cannot show that fees priced anyone out or tell fees apart from bitcoin's rising price."
+ }
 }
