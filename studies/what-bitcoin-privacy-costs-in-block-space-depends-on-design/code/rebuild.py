@@ -35,7 +35,7 @@ COUNT_T = ('A one-year bulge in 2024', 'JoinMarket-like transactions with equal 
 ROOM_T = ('Room per equal coin, by design', 'Room for each equal coin, in simple transactions, 2019 to 2026')
 ROOM_YEAR_T = ('Room per equal coin, by design and year', 'Room for each equal coin, in simple transactions, by year')
 # Plain descriptions drawn beside each design's name in the two article charts (text only).
-PLAIN = {'Whirlpool-like': 'five coins in, five equal coins out', 'JoinMarket-like': 'a few equal coins, plus leftovers',
+PLAIN = {'Whirlpool-like': 'five coins in, five equal coins out', 'JoinMarket-like': 'a few equal coins, sometimes others too',
          'Wasabi-2-like': 'very large, many coins in and out'}
 SHARE_T = ('The 2024 rise: above no change, not shown to double', 'Share of JoinMarket-like transactions in 2024 as a multiple of 2022, with 95% interval')
 
@@ -70,11 +70,11 @@ def count_rows(r):
 def share_rows(r):
     """[(label, point, lo, hi, primary?)] H3 and its labelled sensitivities."""
     h = r['H3']; s = h['sensitivities_no_decision']
-    return [('Tested measure', h['point'], *h['interval95'], True),
-            ('Same group, 3+ in/out base', s['H3_N33']['point'], *s['H3_N33']['interval95'], False),
-            ('All matches, all transactions', s['H3_C_all']['point'], *s['H3_C_all']['interval95'], False),
-            ('Population B', s['H3_B_D']['point'], *s['H3_B_D']['interval95'], False),
-            ('Population B, 3+ in/out base', s['H3_B_D33']['point'], *s['H3_B_D33']['interval95'], False)]
+    return [('The test set in advance', h['point'], *h['interval95'], True),
+            ('Same, vs 3+ coins in and out', s['H3_N33']['point'], *s['H3_N33']['interval95'], False),
+            ('Every match, all transactions', s['H3_C_all']['point'], *s['H3_C_all']['interval95'], False),
+            ('Flagged ones added back', s['H3_B_D']['point'], *s['H3_B_D']['interval95'], False),
+            ('Flagged back, vs 3+ in and out', s['H3_B_D33']['point'], *s['H3_B_D33']['interval95'], False)]
 
 
 def head(s, W, H, title, desc, th, bare, ids):
@@ -112,7 +112,7 @@ def cost_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
     for gv in (0.25, 0.5, 1, 2, 5, 10):
         s.append(f'<line x1="{x(gv):.1f}" x2="{x(gv):.1f}" y1="{T}" y2="{PB}" stroke="{th["grid"]}" stroke-opacity="{0.6 if gv == 1 else 0.22}" stroke-width="{1.4 if gv == 1 else 1}"/>')
         s.append(f'<text x="{x(gv):.1f}" y="{PB + z(18)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv:g}</text>')
-    s.append(f'<text x="{x(1) + 4:.1f}" y="{T + z(10)}" {FONT} font-size="{z(11)}" fill="{th["muted"]}">= one ordinary payment</text>')
+    s.append(f'<text x="{x(1) + 4:.1f}" y="{T + z(10)}" {FONT} font-size="{z(11)}" fill="{th["muted"]}">= one simple transaction</text>')
     for i, (lab, col, p, lo, hi) in enumerate(rows):
         cy = T + RH * (i + 0.6); c = th[col]
         s.append(f'<text x="{L - 10}" y="{cy + z(5):.1f}" text-anchor="end" {FONT} font-size="{z(14)}" fill="{th["ink"]}">{lab}</text>')
@@ -136,6 +136,13 @@ def room_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
     return foot(s, H, note or 'Shapes of transactions, not people or tools. ' + SRC, th, z, bare)
 
 
+def gaps(s, x, y, z, lab, pts, th):
+    """Says on the chart itself where a design was not tested (the years its line does not cover)."""
+    (a0, v0), (a1, v1) = pts[0], pts[-1]
+    if a0 > 2019: s.append(f'<text x="{x(a0) - z(9):.1f}" y="{y(v0) - z(9):.1f}" text-anchor="end" {FONT} font-size="{z(11)}" fill="{th["muted"]}">not tested before {a0}</text>')
+    if a1 < 2026: s.append(f'<text x="{x(a1) + z(9):.1f}" y="{y(v1) + z(17):.1f}" {FONT} font-size="{z(11)}" fill="{th["muted"]}">not tested after {a1}</text>')
+
+
 def room_year_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
     """Lines by year (2019 to 2026) on a plain scale from zero, one per design, each named at its end."""
     th = THEMES[theme]; z = lambda v: int(v * scale)
@@ -156,6 +163,7 @@ def room_year_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, b
             s.append(f'<circle cx="{x(a):.1f}" cy="{y(v):.1f}" r="{z(4)}" fill="{c}"/>')
         a, v = pts[-1]
         s.append(f'<text x="{x(a) + z(9):.1f}" y="{y(v) + z(4):.1f}" {FONT} font-size="{z(12)}" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        gaps(s, x, y, z, lab, pts, th)
     return foot(s, H, note or 'Shapes of transactions, not people or tools. * To mid-December. ' + SRC, th, z, bare)
 
 
@@ -179,6 +187,7 @@ def year_svg(title, sub, series, W=600, desc='', theme='file', scale=1.0, bare=F
             s.append(f'<circle cx="{x(a):.1f}" cy="{y(v):.1f}" r="{z(4)}" fill="{c}"/>')
         a, v = pts[-1]
         s.append(f'<text x="{x(a) + z(8):.1f}" y="{y(v) + z(4):.1f}" {FONT} font-size="{z(12)}" fill="{c}">{lab}</text>')
+        gaps(s, x, y, z, lab, pts, th)
     return foot(s, H, note or 'Active years only. * To mid-December. ' + SRC, th, z, bare)
 
 
