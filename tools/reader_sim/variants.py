@@ -41,7 +41,7 @@ def choose(spec, records):
         best = None
         for n, t in enumerate(s['variants'], 1):
             c = si.clean(t); r = records.get(si.sha(c))
-            if not r: continue
+            if not r or r.get('n', 6) < 6: continue
             key = (RANK.get(r.get('level') or ('pass' if r.get('passed') else 'fail'), 3), -r['readers_ok'], r['would_misread'], len(c))
             if best is None or key < best[0]: best = (key, n, c, r)
         out.append({'id': s['id'], 'kind': s['kind'], 'chosen': best[2] if best else None, 'variant': best[1] if best else None,

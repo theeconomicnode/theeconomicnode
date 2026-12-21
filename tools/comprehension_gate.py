@@ -92,7 +92,7 @@ def main(argv=None):
     if lst:
         for i in items:
             r = recs.get(i['sha256'])
-            print(f'{"PASS" if r and r["passed"] else "FAIL" if r else "none"}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
+            print(f'{(("PASS" if r["passed"] else r.get("level", "fail").upper()) if r else "none")}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
     problems, n_ok = report(items, recs)
     for i in flagged(items, recs): print(f'FLAG  {recs[i["sha256"]]["level"]} ({recs[i["sha256"]]["readers_ok"]}/{recs[i["sha256"]]["n"]}): {i["id"]}: {i["text"][:80]}')
     lvl = 'WARN' if warn else 'FAIL'
