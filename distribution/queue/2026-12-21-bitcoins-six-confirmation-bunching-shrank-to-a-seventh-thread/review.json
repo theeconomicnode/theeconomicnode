@@ -1,91 +1,97 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
- "post_sha256": "61dbb7ee92a48d00c48ddc2178323842109e6b5bd4ba7c28c7de4ffed1c7355f",
+ "post_sha256": "8b38652e485440f2aec74a85d7b4376090e329dc805acfde9a4c759c04f67229",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0068,
+ "reviewed_with": 5,
+ "cost_usd": 0.0061,
  "usage": {
-  "prompt_tokens": 27427,
-  "completion_tokens": 5453,
-  "total_tokens": 32880,
+  "prompt_tokens": 28287,
+  "completion_tokens": 6555,
+  "total_tokens": 34842,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 8285,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3158,
+   "reasoning_tokens": 4139,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The first part overstates which rules never required six, and the individual parts do not yet stand alone.",
+ "verdict": "The first part misdefines confirmations and omits a qualification about the remaining pattern. Each part also needs to stand alone.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“No rule ever required six” is broader than the source: no rule of Bitcoin required six, while services set their own waits.",
-   "fix": "Say: “No rule of Bitcoin ever required six.”"
+   "rule": 1,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“6 confirmations (new blocks added after a transaction)” excludes the block that records the transaction. That block is the first confirmation.",
+   "fix": "Write “6 confirmations (the block that records a transaction, then each new block after it; six take about an hour on average).”"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“6 confirmations (about an hour's wait)” does not explain what a confirmation is or what the wait is for.",
-   "fix": "Explain that a confirmation is the block that records a transaction, then each new block after it; six confirmations means waiting about an hour before treating a transaction as final."
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“by 2022–25, about 4” presents the remaining amount without the study’s qualification that a second way of working it out leaves close to none. How much remains is unresolved.",
+   "fix": "Write “by 2022–25, about 4, or close to none on a second way of working it out.”"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, parts 1, 2 and 3",
-   "problem": "“coins” has a special meaning in the study, unexplained in each standalone part.",
-   "fix": "Explain in each part that coins are separate pieces of bitcoin."
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "The question about confirmations is followed by the spending figures without the qualification that the record cannot show whether anyone waited. Part 3 supplies it, but part 1 must stand alone.",
+   "fix": "Add: “Bitcoin’s record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“26 more hour-old coins were spent per 100 expected” does not say what the expected number is based on.",
-   "fix": "Explain that “expected” is what the ages just before and after would suggest, adjusted by how other nearby ages turned out."
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“per 100 expected” does not explain what determines the expected number.",
+   "fix": "Add: “‘Expected’ means the number the ages just before and after would suggest, adjusted by how other nearby ages turned out.”"
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“A second way leaves close to none” does not identify what the second way works out or what is close to none.",
-   "fix": "Say that a second way of working out what to expect leaves close to none of the extra spending."
+   "where": "bluesky, nostr and x part 2",
+   "problem": "“A second way of working it out leaves close to none of the extra” does not explicitly say that it concerns what remained in 2022–25 compared with 2015–18.",
+   "fix": "Write: “By 2022–25, it was about 4 more for every 100. A second way of working it out leaves close to none.”"
   },
   {
    "id": "F6",
-   "severity": "major",
+   "severity": "critical",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“this finding” and “it” point to a finding outside the standalone part.",
-   "fix": "Name the finding first: extra spending of coins about an hour old was smaller in 2022–25 than in 2015–18. Then retain the caveats."
+   "where": "bluesky, nostr and x part 3",
+   "problem": "“coins” uses the study’s special meaning without explaining it in this standalone thread part.",
+   "fix": "Write “coins (separate pieces of bitcoin)” at first use."
   },
   {
    "id": "F7",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x part 3",
+   "problem": "“Extra spending at about an hour old” does not explain what the spending is extra relative to.",
+   "fix": "Write: “On Bitcoin in 2015–18, about 26 more hour-old coins were spent per 100 expected; by 2022–25, about 4.”"
+  },
+  {
+   "id": "F8",
    "severity": "minor",
    "rule": 9,
-   "where": "X, part 1",
-   "problem": "The supplied X version includes chart image alt text, although X posts are text only under house rule.",
-   "fix": "Remove the image and its alt text from the X version."
+   "where": "x part 1 image alt",
+   "problem": "The image alt text indicates an image on X, where house rule requires text-only posts.",
+   "fix": "Remove the X image and its alt text."
   }
  ],
- "could_not_verify": [
-  "Whether the bar chart itself retains its source line, units, date range and meaningful caption; only its alt text is supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
