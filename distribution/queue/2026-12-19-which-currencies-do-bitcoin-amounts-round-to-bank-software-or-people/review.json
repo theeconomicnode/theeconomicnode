@@ -1,39 +1,39 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "173396ebc749de37c5edd62accada1c16b324c5fa140873919cace242cac6861",
+ "post_sha256": "1b2b0a33d5d64efe6434c5660951a4b36e1972fe390003e921ff5fa8d1f6024c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aee192060e22b8d846ccf0c174d8f6ec3602f50cc2c6c057de34ac1fb83458b6",
+ "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0218,
+ "cost_usd": 0.0257,
  "usage": {
-  "prompt_tokens": 25240,
-  "completion_tokens": 3688,
-  "total_tokens": 28928,
+  "prompt_tokens": 29635,
+  "completion_tokens": 4365,
+  "total_tokens": 34000,
   "prompt_tokens_details": {
-   "cached_tokens": 8301,
+   "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2786,
+   "reasoning_tokens": 3819,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The open question is supported, but the post needs the finding behind it to stand alone.",
+ "verdict": "Revise to state the observed dollar pattern before discussing what could explain it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "bluesky part 1; nostr part 1; x part 1",
-   "problem": "“The dollar signature” is an unexplained study label. “Round amounts in Bitcoin” does not tell a cold reader that dollar-round amounts appeared more often than chance would suggest, so the question lacks its evidentiary context.",
-   "fix": "Add the finding and replace the label: “From 2020 to November 2026, about 2.7% of Bitcoin amounts under $10,000 landed on round dollar figures, like $50 or $100, beyond what chance would give. How much of the extra round-dollar amounts comes from payment services that convert dollar invoices into bitcoin?”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“How much of the pattern” refers to a finding the post never states: Bitcoin amounts showed a clear round-dollar pattern. A cold reader is left with the limitation but not the observed result.",
+   "fix": "Add after the opening: “From 2020 to 2026, Bitcoin amounts showed a clear pattern of round dollar figures.”"
   }
  ],
  "could_not_verify": [],

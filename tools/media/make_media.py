@@ -394,9 +394,9 @@ def upload_draft(ep, d):
     if not r:
         r = gh('POST', f'/repos/{repo()}/releases', {
             'tag_name': t, 'name': t, 'draft': True, 'target_commitish': 'main',
-            'body': (f'Audio and video for "{ep["title"]}" ({S["base_url"]}{ep["source"]}), read by an AI-generated voice '
-                     f'({ep["voice"]["model"]}, voice {ep["voice"]["voice"]}) from the published text. Made by tools/media/make_media.py; '
-                     f'checked against media/{ep["id"]}/episode.json and published when the publication is merged.')})
+            'body': (f'Audio and video of "{ep["title"]}" ({S["base_url"]}{ep["source"]}). An AI-generated voice reads the published text aloud, '
+                     f'word for word, and adds nothing to it. The voice is {ep["voice"]["model"]}, voice {ep["voice"]["voice"]}. '
+                     f'The page, with its data and limits, is the record; this is a spoken copy of it.')})
     for a in r.get('assets', []):
         gh('DELETE', f'/repos/{repo()}/releases/assets/{a["id"]}')
     for name, meta in ep['assets'].items():
