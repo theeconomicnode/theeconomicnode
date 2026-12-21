@@ -19,6 +19,8 @@ Neither replaces the other. A page can pass requirement 2 on every sentence and 
 
 An intelligent adult curious about money and economics who may know little about Bitcoin and may not own any (founder, December 20, 2026: the promise is "Understanding money through Bitcoin"). They should not need to know Bitcoin terms or blockchain mechanics, have read another TEN study, understand the method before the question, or guess what a pronoun, comparison or reference points to. Specialist detail lives in the explained body and the methods and data layers. Precision is never traded for simplicity.
 
+**Default: the simplest words that keep the claim true (founder, December 21, 2026).** Everything a newcomer reads first (titles, finding sentences, short answers, chart titles and captions, posts, video lines) is written in the simplest words that still say exactly what the evidence supports. Two limits. Accuracy: a simpler wording is kept only if newcomers say it back correctly with no misreading and the outside review has no critical finding; never simplify into an overclaim, and keep every qualification that changes the reading. Expert layers: layers 2 and 3 keep the exact technical terms, behind a plain lead that says the same thing in ordinary words.
+
 ## 2. General-reader test: the whole article
 
 The article must answer, in whatever order serves this study:
