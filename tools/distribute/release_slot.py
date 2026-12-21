@@ -50,6 +50,9 @@ def save(releases, path=None):
                 f'date = {_date(r["date"]).isoformat()}', f'status = "{r.get("status", "scheduled")}"']
         if r.get('question'):
             out.append(f'question = "{_esc(r["question"])}"')
+        g = [str(x).strip() for x in (r.get('guess') or []) if str(x).strip()]
+        if g:   # two short answers a reader can guess between (build.py mid_box); kept when the queue is rewritten
+            out.append('guess = [' + ', '.join(f'"{_esc(x)}"' for x in g) + ']')
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
 
@@ -64,7 +67,9 @@ def assign(slug, title, after=None, path=None, question=''):
     old = {r.get('slug'): r for r in q.load_releases(path)}.get(slug) or {}
     rel = [r for r in q.load_releases(path) if r.get('slug') != slug]
     d = next_day(after, path, exclude_slugs={slug})
-    rel.append({'slug': slug, 'title': title, 'date': d, 'status': 'scheduled', 'question': question or old.get('question', '')})
+    rel.append({'slug': slug, 'title': title, 'date': d, 'status': 'scheduled', 'question': question or old.get('question', ''),
+                # guess answers belong to one question: a new question drops them
+                'guess': (old.get('guess') or []) if not question or question == old.get('question') else []})
     save(rel, path)
     # a smaller post already on that day moves to the next free day (the release takes precedence)
     import package
