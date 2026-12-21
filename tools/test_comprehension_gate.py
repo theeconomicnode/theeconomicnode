@@ -132,5 +132,30 @@ class Writer(unittest.TestCase):
         self.assertEqual(rec, {}); self.assertTrue(problems)
 
 
+class Levels(unittest.TestCase):
+    """Founder Dec 21: posts may go out at a floor (4 of 6, no misread); titles stay strict; other short texts only block on a clear fail."""
+    def test_levels_by_kind(self):
+        self.assertEqual(st.level('post', 6, 5, 0), 'pass')
+        self.assertEqual(st.level('post', 6, 4, 0), 'floor')
+        self.assertEqual(st.level('post', 6, 4, 1), 'fail'); self.assertEqual(st.level('post', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('chart_title', 6, 4, 0), 'fail'); self.assertEqual(st.level('chart_title', 6, 5, 1), 'pass')
+        self.assertEqual(st.level('chart_title', 6, 5, 2), 'fail')
+        self.assertEqual(st.level('chart_caption', 6, 4, 0), 'borderline'); self.assertEqual(st.level('chart_caption', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('study_finding', 6, 6, 1), 'borderline'); self.assertEqual(st.level('study_finding', 6, 6, 2), 'fail')
+        self.assertEqual(st.level('study_finding', 5, 5, 0), 'fail')
+
+    def test_record_ok_blocks_only_fail(self):
+        for lv, ok in (('pass', True), ('floor', True), ('borderline', True), ('fail', False)):
+            self.assertEqual(cg.record_ok({'level': lv, 'passed': lv == 'pass'}), ok)
+        self.assertTrue(cg.record_ok({'passed': True})); self.assertFalse(cg.record_ok({'passed': False}))
+
+    def test_variants_choose_prefers_pass_over_floor(self):
+        import variants as v
+        spec = [{'id': 'x', 'kind': 'post', 'variants': ['one plain sentence here.', 'another plain sentence there.']}]
+        recs = {si.sha(si.clean(spec[0]['variants'][0])): {'level': 'floor', 'readers_ok': 4, 'would_misread': 0},
+                si.sha(si.clean(spec[0]['variants'][1])): {'level': 'pass', 'readers_ok': 5, 'would_misread': 0, 'passed': True}}
+        self.assertEqual(v.choose(spec, recs)[0]['variant'], 2)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -23,6 +23,26 @@ SHORT_TITLE_KINDS = {'chart_title', 'chart_subtitle', 'chart_search_title', 'stu
 MAX_MISREAD_SHORT = 1
 
 
+LEVEL_RANK = {'pass': 0, 'floor': 1, 'borderline': 2, 'fail': 3}
+
+
+def rank(r):
+    """Order of a record, best first; a legacy record without a level ranks by passed."""
+    return LEVEL_RANK[r.get('level') or ('pass' if r.get('passed') else 'fail')]
+
+
+def level(kind, n, ok, mis):
+    """'pass' (5 of 6, misreads within the kind's limit); 'floor' (posts only: 4 of 6, no misread; founder Dec 21 19:26Z, the
+    best variant may go out at the floor once its outside review has no criticals); 'borderline' (other texts that are not
+    titles: 4 of 6 or one misread too many; flagged to the writer, never blocks; founder Dec 21 19:07Z); else 'fail'.
+    Titles, subtitles and other short titles stay strict: 5 of 6 and at most one misread (founder 18:36Z)."""
+    if passes(kind, n, ok, mis): return 'pass'
+    if n < N_MIN or ok <= 3: return 'fail'
+    if kind == 'post': return 'floor' if mis == 0 else 'fail'
+    if kind in SHORT_TITLE_KINDS: return 'fail'
+    return 'borderline' if mis <= 1 else 'fail'
+
+
 def passes(kind, n, ok, mis):
     return bool(n >= N_MIN and ok >= PASS_MIN and mis <= (MAX_MISREAD_SHORT if kind in SHORT_TITLE_KINDS else 0))
 EMPTY = {'', 'none', 'n/a', 'na', 'no', 'nothing', '-', '—', 'null', 'false'}
@@ -82,7 +102,7 @@ def tabulate(folder, date=None):
             if n == 0: problems.append(f'{it["id"]}: no reader output for {it["q"]}; not recorded'); continue
             ungraded = [rid for rid in rs if rid not in grades[it['q']]]
             if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
-            rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'readers_ok': ok, 'n': n,
+            rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'level': ('fail' if ungraded else level(it.get('kind'), n, ok, mis)), 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
     return rec, problems
 
@@ -128,7 +148,7 @@ def main():
         for fo in a.folders:
             rec, _ = tabulate(fo)
             for h, r in rec.items():
-                if h in allr and allr[h]['passed'] != r['passed'] and not (allr[h]['passed'] and not r['passed']): allr[h] = r; n += 1
+                if h in allr and (rank(allr[h]) != rank(r) or 'level' not in allr[h]) and not rank(r) > rank(allr[h]) and not (allr[h]['passed'] and not r['passed']): allr[h] = r; n += 1
                 elif h not in allr: allr[h] = r; n += 1
         _dump(dict(sorted(allr.items())), a.records); print(f'{n} record(s) changed under the current rule')
         return 0
@@ -138,14 +158,14 @@ def main():
     if not problems: log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
     for h, r in rec.items():   # a re-read never replaces a passing record with a failing or thinner one
         o = allr.get(h)
-        if not (o and o.get('passed') and (not r['passed'] or r['n'] < o['n'])): allr[h] = r
+        if not (o and rank(o) < 3 and (rank(r) > rank(o) or r['n'] < o['n'])): allr[h] = r
     if not a.dry_run and rec:
         os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
         _dump(dict(sorted(allr.items())), a.records)
-    ps = [r for r in rec.values() if r['passed']]
-    print(f'{len(rec)} items: {len(ps)} pass, {len(rec) - len(ps)} do not' + ('' if a.dry_run else f' -> {a.records}'))
+    ps = [r for r in rec.values() if r['level'] != 'fail']
+    print(f'{len(rec)} items: {len(ps)} do not block ({sum(r["passed"] for r in rec.values())} full pass), {len(rec) - len(ps)} block' + ('' if a.dry_run else f' -> {a.records}'))
     for h, r in sorted(rec.items(), key=lambda kv: kv[1]['id']):
-        if not r['passed']: print(f'  FAIL {r["id"]}: {r["readers_ok"]}/{r["n"]} ok; stopped at: {"; ".join(r["stop_phrases"][:4]) or "-"}')
+        if not r['passed']: print(f'  {r["level"].upper()} {r["id"]}: {r["readers_ok"]}/{r["n"]} ok; stopped at: {"; ".join(r["stop_phrases"][:4]) or "-"}')
     return 0 if not problems else 2
 
 
