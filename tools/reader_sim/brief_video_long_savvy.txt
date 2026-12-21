@@ -1,0 +1,15 @@
+Role-play test of a YouTube video, written out as a script. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools.
+
+The file holds several unrelated videos, labelled LONG VIDEO A, B and so on, written out second by second: what is on the screen and what the AI voice says. Each appears in a YouTube feed (home page suggestions) between music, cooking and news videos; the viewer sees the title card and hears the first seconds before deciding.
+Simulate these viewers one after another, each independently. They already know Bitcoin and follow many bitcoin accounts. They watch on a phone or laptop, sound on. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. Viewers leave when the video stops giving them something, when the voice reads dense text, or when the opening is a notice instead of the point. Judge each video separately, as if the others did not exist.
+
+Write a JSON array, one object per viewer AND video, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "post":"A", "stopped": true|false (still watching after second 10), "watched_seconds": <number, when they left; the video's full length if they finished>, "read_all": true|false (watched to the end), "left_at":"<the last words they heard before leaving, or empty if they finished>", "reason":"<why they stayed or left, 12 words max>", "sayback":"<what they think it said, one sentence, or empty>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure" (would they now believe something it did not say: who did it, why, intent, or people when it is about coins or amounts), "ai_voice":"put off"|"fine"|"reassuring"|"did not notice", "pace":"too slow"|"right"|"too fast", "numbers_lost":"<verbatim figures or phrases they could not follow by ear, or empty>", "would_share": true|false, "sounds_like":"a curious person"|"a textbook"|"a company"|"a lawyer"|"a news site"|"an advert"|"", "new_to_them": true|false, "talks_down": true|false, "imprecise":"<words loose or wrong to an expert, or empty>", "would_follow": true|false, "trip":"<the one exact phrase that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}

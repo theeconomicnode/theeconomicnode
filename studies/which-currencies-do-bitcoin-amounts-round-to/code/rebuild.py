@@ -9,8 +9,8 @@
    are added from the run record below).
 3. Writes descriptive tables: by currency (whole window and 2023-26, under $10k), USD by size, and by year.
 4. Draws currencies-2023-26.svg (key chart), currencies.svg (pooled), sizes.svg, by-year.svg (dollar and euro by year) and
-   placebos-2023-26.svg (each currency against its 16 made-up exchange rates); page versions are drawn by the page
-   generator from the same functions.
+   placebos-2023-26.svg (each currency against its 16 made-up exchange rates); page_svg() draws the page versions from the
+   same functions.
 Standard library only.
 """
 import collections, csv, gzip, json, os, sys
@@ -58,8 +58,10 @@ def share(daily, names, bins, keep=lambda d: True):
     return num_ / den if den else float('nan')
 
 
-THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', grid='#d0d7de'),
-          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', grid='currentColor')}
+# Colours from tools/chart_palette.py (December 20, 2026): the dollar, or the one currency a chart points at, is blue;
+# the others are grey. c0 = the highlight, c1 = context.
+THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#2f6fb3', c1='#59636e', grid='#d0d7de'),
+          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--usd, #2f6fb3)', c1='var(--ink3, #59636e)', grid='currentColor')}
 
 
 def bar_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -88,17 +90,18 @@ def bar_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fals
         s.append(f'<text x="{L + w + 6:.1f}" y="{top + bh / 2 + z(3):.1f}" {F} font-size="{z(15)}" fill="{th["ink"]}">{v:.2f}%</text>')
         top += bh + gap + z(10)
     if not bare:
-        s.append(f'<text x="16" y="{H - 10}" {F} font-size="{z(13)}" fill="{th["muted"]}">{note or "2020 to November 2026. Outputs, not people. Source: The Economic Node."}</text>')
+        s.append(f'<text x="16" y="{H - 10}" {F} font-size="{z(13)}" fill="{th["muted"]}">{note or "2020 to November 2026. Amounts, not people. Source: The Economic Node."}</text>')
     s.append('</svg>')
     return '\n'.join(s) + '\n'
 
 
-CURR_T = ('The dollar leads every other currency', 'Extra share of outputs on round amounts, beyond chance, under $10,000')
-RECENT_T = ('The dollar is far ahead of the other four', 'Extra share of outputs on round amounts, beyond chance, under $10,000, 2023 to November 2026')
-SIZE_T = ('The dollar habit sits in small amounts', 'Extra share of outputs on round dollar amounts, beyond chance, by size')
+# Working titles only: standalone.SPEC holds the title, subtitle and note each image and the page show.
+CURR_T = ('The dollar leads every other currency', 'Extra share of amounts on round figures, more than luck would give, under $10,000')
+RECENT_T = ('The dollar is far ahead of the other four', 'Extra share of amounts on round figures, more than luck would give, under $10,000, 2023 to November 2026')
+SIZE_T = ('The dollar habit sits in small amounts', 'Extra share of amounts on round dollar figures, more than luck would give, by size')
 
 
-YEAR_T = ('The dollar pattern held in every year', 'Extra share of outputs on round amounts, beyond chance, under $10,000, by year')
+YEAR_T = ('The dollar pattern held in every year', 'Extra share of amounts on round figures, more than luck would give, under $10,000, by year')
 PLACEBO_T = ('Only the euro beats its made-up rates, and faintly', 'Each currency (large dot) against its 16 made-up exchange rates (small dots), under $10,000, 2023 to Nov 2026')
 MULTS = ('0.55', '0.646', '0.754', '0.886', '1.065', '1.175', '1.429', '1.679', '1.884', '2.304', '2.707', '3.181', '3.715', '4.365', '5.309', '5.991')
 
@@ -106,8 +109,9 @@ MULTS = ('0.55', '0.646', '0.754', '0.886', '1.065', '1.175', '1.429', '1.679', 
 def year_svg(title, sub, yearly, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
     """Dot-and-line chart: dollar and euro excess (percent) by year; yearly = [(year, {cur: value_pct})]."""
     th = THEMES[theme]; F = 'font-family="Inter, system-ui, sans-serif"'; z = lambda v: int(v * scale)
-    T = (0 if bare else z(84)) + z(14); PH = z(230); H = T + PH + z(40) + (0 if bare else z(26))
-    L, R = z(46), z(70)
+    compact = W < 500   # phone width: the two names sit in a row above the plot, so the seven years have room
+    T = (0 if bare else z(84)) + z(14) + (z(26) if compact else 0); PH = z(230); H = T + PH + z(40) + (0 if bare else z(26))
+    L, R = z(46), (z(14) if compact else z(70))
     vmax = 3.5
     n = len(yearly)
     xs = lambda i: L + (W - L - R) * (i + 0.5) / n
@@ -131,10 +135,18 @@ def year_svg(title, sub, yearly, W=600, desc='', theme='file', scale=1.0, bare=F
             s.append(f'<line x1="{pts[k][0]:.1f}" y1="{pts[k][1]:.1f}" x2="{pts[k + 1][0]:.1f}" y2="{pts[k + 1][1]:.1f}" stroke="{th[col]}" stroke-width="{max(2, z(2.5))}"{dash}/>')
         for (a, b), w in zip(pts, weak):
             s.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{z(4.5)}" fill="{th["bg"] or "none" if w else th[col]}" stroke="{th[col]}" stroke-width="2"/>')
-        a, b = pts[-1]
-        s.append(f'<text x="{a + z(10):.1f}" y="{b + z(5):.1f}" {F} font-size="{z(15)}" font-weight="650" fill="{th[col]}">{"US dollar" if c == "USD" else "Euro"}</text>')
+        name = 'US dollar' if c == 'USD' else 'Euro'
+        if compact:
+            kx = L + (0 if c == 'USD' else z(112)); ky = T - z(22)
+            s.append(f'<line x1="{kx}" y1="{ky}" x2="{kx + z(18)}" y2="{ky}" stroke="{th[col]}" stroke-width="{max(2, z(2.5))}"/><circle cx="{kx + z(9)}" cy="{ky}" r="{z(4.5)}" fill="{th[col]}"/>')
+            s.append(f'<text x="{kx + z(24)}" y="{ky + z(5)}" {F} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{name}</text>')
+        else:
+            a, b = pts[-1]
+            s.append(f'<text x="{a + z(10):.1f}" y="{b + z(5):.1f}" {F} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{name}</text>')
+    usd = [v['USD'] for _, v in yearly]
     for i, (y, v) in enumerate(yearly):
-        s.append(f'<text x="{xs(i):.1f}" y="{ys(v["USD"]) - z(10):.1f}" text-anchor="middle" {F} font-size="{z(13)}" fill="{th["ink"]}">{v["USD"]:.1f}</text>')
+        dip = 0 < i < n - 1 and usd[i] < usd[i - 1] and usd[i] < usd[i + 1]   # at a low point the number goes under the dot, clear of the line
+        s.append(f'<text x="{xs(i):.1f}" y="{ys(v["USD"]) + (z(20) if dip else -z(10)):.1f}" text-anchor="middle" {F} font-size="{z(13)}" fill="{th["ink"]}">{v["USD"]:.1f}%</text>')
         s.append(f'<text x="{xs(i):.1f}" y="{T + PH + z(24)}" text-anchor="middle" {F} font-size="{z(14)}" fill="{th["muted"]}">{y if y != "2026" else "2026*"}</text>')
     if not bare:
         s.append(f'<text x="16" y="{H - 10}" {F} font-size="{z(13)}" fill="{th["muted"]}">{note or "*2026 to November 30. Euro 2020 to 2022 not interpretable (method artefact). Source: The Economic Node."}</text>')
@@ -206,6 +218,44 @@ def build(daily):
     return res, tab, sizes, yearly, placebo_rows(daily)
 
 
+def charts(res, tab, sizes, yearly, prows):
+    """name -> (drawing function, working title pair, rows, description, footer) for the five charts."""
+    ratio = tab['USD'] / tab['EUR'] if tab['EUR'] > 0 else float('nan')
+    rec = {c: res['secondary'][f'{c}|p4|lt10k']['excess'] for c in CUR}
+    yv = {}
+    for y, c, v in yearly:
+        yv.setdefault(y, {})[c] = 100 * v
+    yrows = sorted(yv.items())
+    return {
+        'currencies': (bar_svg, CURR_T, currency_rows(tab),
+            f'Under $10,000: US dollar {100 * tab["USD"]:.2f}%, euro {100 * tab["EUR"]:.2f}%, yuan {100 * tab["CNY"]:.2f}%, yen {100 * tab["JPY"]:.2f}%, pound {100 * tab["GBP"]:.2f}% of amounts more than luck would give; the dollar about {ratio:.0f} times the euro.', ''),
+        'sizes': (bar_svg, SIZE_T, size_rows(sizes),
+            'Round-dollar extra share by the dollar size of the round amount: ' + '; '.join(f'{lab} {100 * sizes[b]:.2f}%' for b, lab in BINS) + '.', ''),
+        'currencies-2023-26': (bar_svg, RECENT_T, currency_rows(rec),
+            'Under $10,000, 2023 to November 2026: ' + ', '.join(f'{NAMES[c]} {100 * rec[c]:.2f}%' for c in CUR) + ' of amounts more than luck would give (negative = no extra share).',
+            '2023 to November 2026. Amounts, not people. Ordering descriptive. Source: The Economic Node.'),
+        'by-year': (year_svg, YEAR_T, yrows,
+            'Round-amount extra share under $10,000 by year. US dollar: ' + ', '.join(f'{y} {v["USD"]:.2f}%' for y, v in yrows)
+            + '. Euro: ' + ', '.join(f'{y} {v["EUR"]:.2f}%' for y, v in yrows) + ' (2020 to 2022 cannot be read).', ''),
+        'placebos-2023-26': (strip_svg, PLACEBO_T, strip_rows(prows),
+            'Under $10,000, 2023 to November 2026, each currency against the range of its 16 made-up exchange rates: '
+            + '; '.join(f'{lab} {v:.2f}%' + (f' (made-up rates {min(n):.2f} to {max(n):.2f})' if n else '') for lab, v, n in prows) + '.',
+            'The US dollar, 2.57% in the same years, is far off this scale. Source: The Economic Node.'),
+    }
+
+
+_BUILT = []
+
+
+def page_svg(name, W, cls):
+    """The chart as the article shows it: no title or footer (the page prints them), colours from the site's variables,
+    larger lettering at phone width. page_svg('by-year', 420, 'narrow')."""
+    if not _BUILT:
+        _BUILT.append(charts(*build(load())))
+    fn, head, rows, desc, note = _BUILT[0][name]
+    return fn(*head, rows, W=W, theme='page', scale=1.0 if W >= 500 else 1.15, bare=True).replace('<svg ', f'<svg class="{cls}" ', 1)
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     res, tab, sizes, yearly, prows = build(load())
@@ -222,34 +272,17 @@ def main(out):
         w = csv.writer(f, lineterminator='\n'); w.writerow(['year', 'currency', 'excess_share_under_10k_pct'])
         for y, c, v in yearly:
             w.writerow([y, c, f'{100 * v:.4f}'])
-    ratio = tab['USD'] / tab['EUR'] if tab['EUR'] > 0 else float('nan')
-    open(os.path.join(out, 'currencies.svg'), 'w').write(bar_svg(*CURR_T, currency_rows(tab),
-        desc=f'Under $10,000: US dollar {100 * tab["USD"]:.2f}%, euro {100 * tab["EUR"]:.2f}%, yuan {100 * tab["CNY"]:.2f}%, yen {100 * tab["JPY"]:.2f}%, pound {100 * tab["GBP"]:.2f}% of outputs beyond chance; the dollar about {ratio:.0f} times the euro.'))
-    open(os.path.join(out, 'sizes.svg'), 'w').write(bar_svg(*SIZE_T, size_rows(sizes),
-        desc='Round-dollar excess by the dollar size of the round amount: ' + '; '.join(f'{lab} {100 * sizes[b]:.2f}%' for b, lab in BINS) + '.'))
     rec = {c: res['secondary'][f'{c}|p4|lt10k']['excess'] for c in CUR}
     with open(os.path.join(out, 'currencies_2023_26.csv'), 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['currency', 'excess_share_under_10k_pct_2023_26'])
         for c in CUR:
             w.writerow([c, f'{100 * rec[c]:.4f}'])
-    open(os.path.join(out, 'currencies-2023-26.svg'), 'w').write(bar_svg(*RECENT_T, currency_rows(rec),
-        desc='Under $10,000, 2023 to November 2026: ' + ', '.join(f'{NAMES[c]} {100 * rec[c]:.2f}%' for c in CUR) + ' of outputs beyond chance (negative = no excess).',
-        note='2023 to November 2026. Outputs, not people. Ordering descriptive. Source: The Economic Node.'))
-    yv = {}
-    for y, c, v in yearly:
-        yv.setdefault(y, {})[c] = 100 * v
-    yrows = sorted(yv.items())
-    open(os.path.join(out, 'by-year.svg'), 'w').write(year_svg(*YEAR_T, yrows,
-        desc='Round-amount excess under $10,000 by year. US dollar: ' + ', '.join(f'{y} {v["USD"]:.2f}%' for y, v in yrows)
-        + '. Euro: ' + ', '.join(f'{y} {v["EUR"]:.2f}%' for y, v in yrows) + ' (2020 to 2022 not interpretable).'))
     with open(os.path.join(out, 'placebos_2023_26.csv'), 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['currency', 'real_pct'] + [f'x{m}_pct' for m in MULTS])
         for lab, v, nulls in prows:
             w.writerow([lab, f'{v:.4f}'] + [f'{n:.4f}' for n in nulls])
-    open(os.path.join(out, 'placebos-2023-26.svg'), 'w').write(strip_svg(*PLACEBO_T, strip_rows(prows),
-        desc='Under $10,000, 2023 to November 2026, each currency against the range of its 16 made-up exchange rates: '
-        + '; '.join(f'{lab} {v:.2f}%' + (f' (made-up rates {min(n):.2f} to {max(n):.2f})' if n else '') for lab, v, n in prows) + '.',
-        note='The US dollar, 2.57% in the same years, is far off this scale. Source: The Economic Node.'))
+    for name, (fn, head, rows, desc, note) in charts(res, tab, sizes, yearly, prows).items():
+        open(os.path.join(out, name + '.svg'), 'w').write(fn(*head, rows, desc=desc, note=note))
     import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
     standalone.apply(out)
     print('outcome:', res['outcome'])
