@@ -35,7 +35,7 @@ VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address
 DOLLAR_T = ('By 2024–26, more second amounts to an address matched the first in dollars',
          'Same dollar value both times, after a big price swing, rising to about 6 extra per hundred above luck alone')
 BTC_T = ('Bitcoin sent twice to one address matched in bitcoin less and less often',
-         'Amounts that stayed the same in bitcoin, more than luck, per 100 pairs to one address with a big price swing')
+         'How many more of every hundred second amounts were the same number of bitcoin as the first than chance would give')
 VAR_T = ('Every way we checked, more second amounts matched in dollars by 2024–26',
          'Amounts that kept their dollar value, more than luck, per 100 pairs with a big price swing, five comparisons')
 MOVE_T = ('After the price doubled or halved, more second amounts matched neither way',
