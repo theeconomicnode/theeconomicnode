@@ -251,6 +251,24 @@
   },
   {
    "finding": "F1",
+   "alternative": "Change outputs and consolidation: wallets returning change to themselves or merging many small coins",
+   "result": "not tested",
+   "note": "Both would raise the fees assigned to small coins; how much of the gap they explain is not known."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Exchange consolidation and batching: services moving coins for many customers",
+   "result": "not tested",
+   "note": "Could raise small-coin fees if services spend many small coins; named as an open question."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Transaction type and size in bytes (fees follow room, not value)",
+   "result": "not tested",
+   "note": "Room likely explains part of the gap; the study measures the gap, not its causes."
+  },
+  {
+   "finding": "F1",
    "alternative": "Top 1% of fee-paying blocks dropped (stress test, outside the pass rule)",
    "result": "holds",
    "note": "R 66.5 to 139.3."
@@ -321,7 +339,7 @@
   "data": "Every block from 0 to 980,955 (to December 20, 2026), read once by a frozen full-chain pass from our own node, plus the node's unspent-coin set at the end height",
   "sample": "The whole record, no sample; five test years (2018, 2020, 2022, 2024, 2025) with 107,365,111 to 328,800,941 coins under 0.01 bitcoin spent per year",
   "measure": "R = (share of the year's fees assigned to coins under 0.01 BTC) ÷ (time-weighted share of bitcoin held in coins under 0.01 BTC), each fee split across inputs in proportion to input value",
-  "result": "R = 62.6, 70.9, 81.4, 112.6, 139.6 in the five test years against a bar of 3; 5th percentile of a block-concentration interval above 60 in every year (a sensitivity interval, not a sampling interval)",
+  "result": "R = 62.6, 70.9, 81.4, 112.6, 139.6 in the five test years against a bar of 3; 5th percentile of a block-concentration interval above 60 in every year (a sensitivity interval, not a sampling interval). The size depends on the size line: in 2025 the ratio runs from 33.2 (line at 0.1 BTC) to 505.7 (line at 0.001 BTC); the direction holds in every case",
   "set_in_advance": "Protocol, the pass bar (R of at least 3, interval floor above 1.5, at least 4 of 5 years) and the five years fixed and timestamped on Bitcoin December 17, 2026, after exploring a 1-in-100 sample; two code amendments timestamped December 20 before the run. The run read the whole record, that sample included",
   "verdicts": [
    "Supported: 5 of 5 chosen years pass",
