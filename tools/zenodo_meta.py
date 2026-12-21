@@ -137,7 +137,7 @@ def plain_description(sj, url):
     if lines:
         out.append('<p>What this does not show:</p><ul>' + ''.join(f'<li>{l}</li>' for l in lines) + '</ul>')
     if sj.get('period'): out.append(f'<p>Period covered: {sj["period"]}.</p>')
-    out.append(f'<p>The full study, with its data (CC0, free to reuse), code (MIT licence) and reviews, is at {url} '
+    out.append(f'<p>The full study, with its data (CC0, free to reuse), code (MIT license) and reviews, is at {url} '
                'Reviewed by AI models, which is not peer review; the reviews are published with the study. '
                'Technical terms and the exact measures are explained in the full study.</p>')
     return out
