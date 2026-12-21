@@ -206,6 +206,10 @@ def chart_footer(svg):
 BAR = re.compile(r"\bthe bar\b", re.I)
 SHORTHAND = re.compile(r"\b(?:set in advance|preset|the test|tested measure|main test|main measure|main comparison|second comparison|"
                        r"other half of (?:the )?data|population [a-z]\b|baseline years?|pooled|held[- ]out|break point|own trend|added trend)", re.I)
+# Words that make a chart title or subtitle unreadable alone (founder, December 21, 2026: "this title and subtitle should have
+# been clearer"). The F17 chart said "extra spending of hour-old coins ... than nearby ages predict" and passed every other check.
+TITLE_JARGON = re.compile(r"\b(?:nearby ages?|ages? predict\w*|predict(?:s|ed|ion|ions)?|hour-old|extra spending|bunching|baseline|placebo|"
+                          r"counterfactual|excess|residuals?|elasticity|z-scores?|blocks? old|six to seven blocks)\b", re.I)
 WRITTEN_RANGE = re.compile(r"\(\s*[−+-]?[\d.,]+\s*(?:%|s|pts?|×)?\s*(?:to|–)\s*[−+-]?[\d.,]+")
 BARE_POINTS = re.compile(r"(?:\d|\bin|\bper)\s*(?:points|pts)\b", re.I)   # a unit ("+5 points", "in points"), not "data points"
 
@@ -495,6 +499,10 @@ def check_chart(svg, name='chart'):
     if clipped:
         out.append(('FAIL', f'{name}: this line may be cut off at the chart edge: "{clipped[0][:60]}..."; wrap it'))
     allt = ' '.join(ts)
+    tj = sorted({m.group(0).lower() for m in TITLE_JARGON.finditer(title + ' ' + sub)})
+    if tj:
+        out.append(('FAIL', f'{name}: the title or subtitle uses words a newcomer cannot read alone ({", ".join(tj)}); '
+                            'say what was counted and compared in everyday words (WRITING-STANDARD 3b, plain-reader test)'))
     if BAR.search(allt):
         out.append(('FAIL', f'{name}: "the bar" is study shorthand; say what the line means ("the smallest change that would matter")'))
     sh = sorted({m.group(0).lower() for m in SHORTHAND.finditer(allt)})

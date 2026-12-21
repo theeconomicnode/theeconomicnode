@@ -1,12 +1,10 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
 
-Hold for revision. The opening implies the rule produced the observed pattern and does not tell newcomers what the rule was.
+The finding and its qualification match the study. The opening needs the everyday comparison or expectation-and-turn required by the social voice rules.
 
 ## Findings
 
-- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “You'd expect an old rule of thumb to leave a mark. Bitcoin's record had one” presents the bump as a mark left by the rule. The study cannot establish that anyone waited; the bump could have had other causes.  
-  Fix: Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited.
-- **F2** (major, rule 8, Bluesky, Nostr and X, part 1): “An old rule of thumb” is never identified, so a newcomer cannot see what the rule has to do with the finding.  
-  Fix: Bitcoin's old rule of thumb: wait an hour before treating a transaction as final. In 2015–18, more coins were spent at about an hour old than at nearby ages. By 2022–25 the bump was a seventh as big, or almost nothing counted another way. It cannot show how long anyone waited.
+- **F1** (minor, rule 0, Bluesky, Nostr and X, part 1): “In 2015–18, bitcoin that had just arrived was moved again about an hour later unusually often” opens directly with the finding, without an everyday comparison or an expectation and its turn.  
+  Fix: Picture parcels leaving a warehouse. More leave three days after arriving than on nearby days. Then the bump fades. On Bitcoin, coins about an hour old were spent unusually often in 2015–18. By 2022–25 that pattern had mostly faded. The record can't show who spent them or why.
