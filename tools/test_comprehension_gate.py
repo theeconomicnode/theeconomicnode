@@ -102,6 +102,12 @@ class Tabulate(unittest.TestCase):
         g = open(os.path.join(t, 'grade_batch_001.txt')).read(); self.assertIn('MEANING', g); self.assertIn('SAYBACK', g)
 
 
+class ShortTitleRule(unittest.TestCase):
+    def test_titles_allow_one_misread_posts_none(self):
+        self.assertTrue(st.passes('chart_title', 6, 5, 1)); self.assertFalse(st.passes('chart_title', 6, 5, 2))
+        self.assertFalse(st.passes('post', 6, 6, 1)); self.assertTrue(st.passes('post', 6, 5, 0))
+
+
 class Writer(unittest.TestCase):
     def test_link_only_part_is_not_read(self):
         self.assertEqual(si.post_text('The study, with its data and limits: https://x.org/a/'), '')
