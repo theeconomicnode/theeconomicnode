@@ -5,10 +5,10 @@
  "title": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
  "version": "1.1",
  "date": "2026-12-15",
- "reader_question": "When blocks come slower than usual, do bitcoin fees rise, and is that just competition for space?",
+ "reader_question": "When Bitcoin adds transaction batches (blocks) more slowly, do fees rise, or is that just competition for space?",
  "question": "Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?",
- "short_answer": "From 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the median fee rate was about 36% higher, most at the cheap end. Whether fullness or pool concentration changes that response was not settled.",
- "finding_sentence": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.",
+ "short_answer": "In 2016–2024, a tenth fewer transaction batches (blocks) a day went with a typical fee per unit of space about a third higher. We could not settle whether full blocks or big miners change that.",
+ "finding_sentence": "From 2016 to 2024, when Bitcoin added fewer batches of transactions (blocks) a day, the fee per unit of space was higher, most for the cheapest space.",
  "does_not_show": "It cannot show that groups of miners never hold space back; one group doing so might not show up in these totals.",
  "why_it_matters": "From 2016 to 2024, space in Bitcoin's blocks behaved like a scarce good: in periods when less of it arrived, fee rates were clearly higher.",
  "for_you": "In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.",
@@ -167,26 +167,26 @@
   {
    "file": "ends.svg",
    "figure": "chart-ends",
-   "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher",
-   "alt": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%)."
+   "caption": "Bitcoin adds a batch of transactions (a block) about every ten minutes. With 10% fewer a day, the typical fee per unit of space was about 36% higher.",
+   "alt": "Bitcoin bars, 2016 to 2024: how much higher the fee per unit of space was with 10% fewer transaction batches (blocks) a day. Cheapest tenth +79%, typical +36%, dearest tenth +16%. All three ranges we are 95% sure of stay above zero."
   },
   {
    "file": "scatter.svg",
    "figure": "chart-scatter",
-   "caption": "When blocks slowed, the typical fee rate rose in 78 of 124 two-week pairs",
-   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive two-week periods, 2016 to 2024, with the change in blocks per day across (fewer, meaning slower, to the right) and the change in the typical (median) fee rate up. The dots lean up to the right: the fee rate rose in 78 of the 124 pairs where blocks came slower."
+   "caption": "When Bitcoin made fewer transaction batches (blocks) a day, the typical fee per unit of space rose in 78 of 124 two-week periods.",
+   "alt": "Scatter of 241 two-week periods, 2016 to 2024. Across: fewer transaction batches (blocks) a day than the period before, to the right. Up: a higher typical fee per unit of space. Dots lean up to the right: fees rose in 78 of the 124 periods with fewer batches."
   },
   {
    "file": "supply.svg",
    "figure": "chart-supply",
-   "caption": "Bitcoin made between about 104 and 175 blocks a day, not a steady 144",
-   "alt": "Bitcoin block supply and fee rates: line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."
+   "caption": "Bitcoin's rules aim for a steady 144 transaction batches (blocks) a day, but real two-week periods drifted well above and below.",
+   "alt": "Line chart, 2016 to 2024: transaction batches (blocks) added per day in each two-week period, against the 144 a day Bitcoin's rules aim for. Periods ranged from about 104 to 175 a day."
   },
   {
    "file": "open.svg",
    "figure": "chart-open",
-   "caption": "Two tests, no clear answer: fuller blocks and mining concentration",
-   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
+   "caption": "Two tests found no clear answer: fuller transaction batches (blocks) and a few big miner groups each left it unclear whether fees jumped more.",
+   "alt": "Dots with ranges we are 95% sure of: how much bigger or smaller the fee jump got when blocks were fuller, and when a few big miner groups made most blocks, against a shaded zone of 25% either way that is too small to matter. No range settles it.",
    "page_only": true
   }
  ],
@@ -513,7 +513,7 @@
   ],
   "not_included": []
  },
- "search_title": "Do bitcoin transaction fees rise when blocks come slower?",
+ "search_title": "Do Bitcoin fees rise when transaction batches slow down?",
  "concept_doi": "10.5281/zenodo.25260715",
  "at_a_glance": {
   "question": "When Bitcoin's blocks came more slowly from one two-week period to the next, were fee rates higher, and by how much?",

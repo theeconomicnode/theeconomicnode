@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.">
+<meta name="description" content="In 2016–2024, Bitcoin fees per unit of space rose when transaction batches (blocks) came more slowly and fell when they came faster, most for the cheapest space. Whether full blocks or big miners matter was not settled.">
 <title>Bitcoin sometimes ran slow. Did its fees go up when it did? | The Economic Node</title>
 <link rel="canonical" href="https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/">
 <style>
@@ -175,16 +175,16 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.</b></p>
+<p><b>From 2016 to 2024, when Bitcoin added fewer batches of transactions (blocks) a day, the fee per unit of space was higher, most for the cheapest space.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>From 2016 to 2024, fee rates were higher when blocks came slower.</b> In two weeks with 9 <a href="/glossary/#block">blocks</a> for every 10 in the two before, a typical fee rate of 100 went, on average, with about 136. A fee rate is the fee offered per unit of room, not what anyone paid in total.</li>
-<li><b>The cheapest rates rose most:</b> about 79% higher for the cheapest tenth of each block's room, 16% for the dearest. No <a href="#evidence">range</a> reaches zero.</li>
-<li><b>Two things we could not settle:</b> whether the effect is stronger when blocks are already full, and when a few large miner groups make most blocks.</li>
-<li><b>What it doesn't show:</b> why. It can't say what any miner intended, and does not rule out miners holding back room.</li>
+<li><b>From 2016 to 2024, fees were higher when Bitcoin added fewer transaction batches (<a href="/glossary/#block">blocks</a>) a day:</b> a tenth fewer went with fees about a third higher.</li>
+<li><b>The cheapest fees rose most:</b> about 79% higher for the cheapest tenth of each batch, 16% for the dearest. No <a href="#evidence">range</a> reaches zero.</li>
+<li><b>Two things we could not settle:</b> whether the effect is stronger when batches are already full, and when a few big miner groups make most of them.</li>
+<li><b>What it doesn't show:</b> why. It can't say what any miner intended, and does not rule out miners holding back space.</li>
 </ul>
 <p>Below: why the cheap end may have moved most, and what the data cannot tell.</p>
 </section>
@@ -196,22 +196,22 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. Each <a href="/glossary/#block">block</a> is capped in size, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.</p>
 
 <figure class="fig" id="chart-ends">
-<p class="ctitle">With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher</p>
-<p class="csub">How much higher fee rates were in two-week periods with 10% fewer blocks a day than the period before, 2016–2024</p>
+<p class="ctitle">With 10% fewer transaction batches a day, Bitcoin fees were about 36% higher</p>
+<p class="csub">Typical fee per unit of space, in two-week periods with fewer batches a day than the period before, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
-<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="365.6" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="228.7" y1="55" x2="495.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="228.7" y1="49" x2="228.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="495.7" y1="49" x2="495.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <text x="505.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
-<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee</text>
 <rect x="16" y="118" width="164.4" height="30" rx="3" fill="var(--btc)"/>
 <line x1="113.4" y1="133" x2="230.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="113.4" y1="127" x2="113.4" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="230.3" y1="127" x2="230.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <text x="240.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
-<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest 10%</text>
 <rect x="16" y="196" width="75.5" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="52.4" y1="211" x2="125.8" y2="211" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="52.4" y1="205" x2="52.4" y2="217" stroke="var(--ink3)" stroke-width="2"/>
@@ -220,19 +220,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Bars start at zero. Thin lines: the range the data leave open (95%).</text>
 </svg>
 <svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262" role="img">
-<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="236.1" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="153.4" y1="55" x2="325.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="153.4" y1="49" x2="153.4" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="325.7" y1="49" x2="325.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <text x="335.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
-<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee</text>
 <rect x="16" y="118" width="106.1" height="30" rx="3" fill="var(--btc)"/>
 <line x1="78.9" y1="133" x2="154.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="78.9" y1="127" x2="78.9" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="154.3" y1="127" x2="154.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <text x="164.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
-<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest 10%</text>
 <rect x="16" y="196" width="48.7" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="39.5" y1="211" x2="86.9" y2="211" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="39.5" y1="205" x2="39.5" y2="217" stroke="var(--ink3)" stroke-width="2"/>
@@ -252,8 +252,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.</p>
 
 <figure class="fig" id="chart-scatter">
-<p class="ctitle">When blocks slowed, the typical fee rate rose in 78 of 124 two-week pairs</p>
-<p class="csub">How blocks per day changed (across) and how the typical fee rate changed (up) between two-week periods, 2016–2024</p>
+<p class="ctitle">When Bitcoin made fewer transaction batches a day, fees were higher</p>
+<p class="csub">Each dot compares two weeks of Bitcoin with the two weeks before, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" width="600" height="406" role="img">
 <line x1="487.7" y1="24" x2="487.7" y2="322" stroke="var(--line)" stroke-width="1"/>
 <text x="487.7" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% fewer</text>
@@ -517,9 +517,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <circle cx="349.7" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <circle cx="330.7" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <line x1="487.7" y1="114.1" x2="137.5" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
-<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
-<text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks a day (faster)</text>
-<text x="584" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day (slower) →</text>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee per unit of space higher ↑</text>
+<text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More transaction batches a day (faster)</text>
+<text x="584" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer transaction batches a day (slower) →</text>
 <text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one two-week period against the one before. Up: the typical fee rate.</text>
 <text x="16" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the average pattern. 3 pairs beyond the edges are drawn at the edge.</text>
 </svg>
@@ -782,7 +782,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <circle cx="254.0" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <circle cx="241.9" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <line x1="342.4" y1="114.1" x2="118.2" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
-<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee per unit of space higher ↑</text>
 <text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks</text>
 <text x="404" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day →</text>
 <text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one period against the one before.</text>
@@ -897,8 +897,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.</p>
 <p>The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?</p>
 <figure class="fig" id="chart-supply">
-<p class="ctitle">Bitcoin made between about 104 and 175 blocks a day, not a steady 144</p>
-<p class="csub">Blocks per day in each two-week period, 2016–2024</p>
+<p class="ctitle">Bitcoin's daily count of transaction batches drifted between two-week periods</p>
+<p class="csub">Payment batches added per day, averaged over each two-week period, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <line x1="46" y1="240.0" x2="584" y2="240.0" stroke="var(--line)" stroke-width="1"/>
 <text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">110</text>
@@ -958,8 +958,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: <b>not established</b>.</p>
 <p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
-<p class="ctitle">Two tests, no clear answer: fuller blocks and mining concentration</p>
-<p class="csub">Change in how strongly fees respond, as a share of the usual response, 2016–2024</p>
+<p class="ctitle">Full transaction batches or a few big miners did not clearly change fees</p>
+<p class="csub">How much bigger or smaller the fee jump got, compared with its usual size, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
 <text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
@@ -979,13 +979,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="513.7" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+150%</text>
 <line x1="566.0" y1="30" x2="566.0" y2="200" stroke="var(--line)" stroke-width="1"/>
 <text x="566.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
-<text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Fuller blocks</text>
+<text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Fuller batches</text>
 <line x1="206.5" y1="56" x2="371.8" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="306.0" cy="56" r="6" fill="var(--btc)"/>
-<text x="16" y="121" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (low)</text>
+<text x="16" y="121" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Big miner groups (lower bound)</text>
 <line x1="343.7" y1="116" x2="511.1" y2="116" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="402.5" cy="116" r="6" fill="var(--usd)"/>
-<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (high)</text>
+<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Big miner groups (upper bound)</text>
 <line x1="369.5" y1="176" x2="564.5" y2="176" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="385.8" cy="176" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
@@ -1005,20 +1005,20 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <line x1="333.1" y1="30" x2="333.1" y2="200" stroke="var(--line)" stroke-width="1"/>
 <line x1="386.0" y1="30" x2="386.0" y2="200" stroke="var(--line)" stroke-width="1"/>
 <text x="386.0" y="218" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">+200%</text>
-<text x="16" y="60" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fuller blocks</text>
+<text x="16" y="60" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fuller batches</text>
 <line x1="22.6" y1="72" x2="189.7" y2="72" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="123.2" cy="72" r="6" fill="var(--btc)"/>
-<text x="16" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (low)</text>
+<text x="16" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Big miner groups (lower bound)</text>
 <line x1="161.3" y1="132" x2="330.5" y2="132" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="220.7" cy="132" r="6" fill="var(--usd)"/>
-<text x="16" y="180" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (high)</text>
+<text x="16" y="180" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Big miner groups (upper bound)</text>
 <line x1="187.3" y1="192" x2="384.4" y2="192" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="203.9" cy="192" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller blocks</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Concentration (low)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Concentration (high)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller batches</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Big miner groups (lower bound)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Big miner groups (upper bound)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 <p>None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.</p>
