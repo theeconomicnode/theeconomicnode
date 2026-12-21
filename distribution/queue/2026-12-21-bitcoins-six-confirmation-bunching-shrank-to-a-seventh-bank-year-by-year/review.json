@@ -1,73 +1,75 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-year-by-year",
- "post_sha256": "4be99740996ac0e418d982795694951278883f6c1a96cda0749a4392e70457d5",
+ "post_sha256": "6c47bac4a7858d5ec4b2c3bb24dd6d891ea68ec1cd843a77edae69dacfbe6a55",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0061,
+ "reviewed_with": 3,
+ "cost_usd": 0.0093,
  "usage": {
-  "prompt_tokens": 28287,
-  "completion_tokens": 6555,
-  "total_tokens": 34842,
+  "prompt_tokens": 26920,
+  "completion_tokens": 5779,
+  "total_tokens": 32699,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8285,
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4139,
+   "reasoning_tokens": 3948,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures match the study, but the post needs a definition of coins and a clearer explanation of the comparison.",
+ "verdict": "Revise before publication. The later figures need clearer time units and a qualification about the alternative estimate.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“coins” uses the study’s special meaning without explaining it.",
-   "fix": "Write “coins (separate pieces of bitcoin)” at first use."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“under 4 from 2023” does not say these are yearly figures. It can be read as applying throughout the period, although individual months exceeded 4.",
+   "fix": "Say “Year by year” and give the endpoint: January 2015 to November 2026."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“per 100 expected” does not tell a cold reader what the expected number is based on.",
-   "fix": "Add: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“how many more were spent” presents the later excess as settled. The study says the amount left depends on how the expected number is worked out.",
+   "fix": "Add: “A second way of working it out leaves close to none. Both show the fall. How much is left is not settled.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“under 4 from 2023” does not give the end of the observed period or make clear that the figures are yearly.",
-   "fix": "Write “under 4 per year from 2023 through November 2026.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Per 100 coins … expected on Bitcoin” does not explain what the expected number counts or how it is determined.",
+   "fix": "Say: “We work out ‘expected’ from the ages just before and after, then adjust it by how other nearby ages turned out.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 5,
-   "where": "bluesky, nostr and x part 1 image alt",
-   "problem": "“the monthly measure” does not say what is measured; “points” omits the full unit, and “early 2015” to “2026” omits the chart’s exact period.",
-   "fix": "Describe “how much more often coins six to seven blocks old were spent than nearby ages predict, in percentage points, each month from January 2015 to November 2026.”"
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“the monthly measure” and “+40 points” do not explain what the line measures or give the unit in full; “early 2015 … 2026” omits the precise range.",
+   "fix": "Use: “How much more often coins six to seven blocks old were spent than nearby ages predict, in percentage points, each month from January 2015 to November 2026.” Retain the description of the split."
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "x part 1 image alt",
-   "problem": "The image alt text indicates an image on X, where house rule requires text-only posts.",
-   "fix": "Remove the X image and its alt text."
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The X version includes an image description, but X posts are text only by house rule.",
+   "fix": "Remove the image from the X version."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the attached chart itself retains its source line, full units, date range and caption; only its alt text is supplied."
+ ],
  "responses": {}
 }
