@@ -10,8 +10,8 @@ by the size of the amount spent.
    every label and interval (no label and no point estimate changed).
 2. Writes bands.csv (share of single-input spends revealing a multisig arrangement, by coin size and period),
    taproot.csv (2023-25: revealed share and the maximum-possible bound) and dollars.csv (the same share by the coin's dollar value).
-3. Draws bands.svg (key chart), taproot.svg and dollars.svg. The page versions are drawn by the page generator from
-   the same functions.
+3. Draws gap.svg (key chart: tiny and mid-sized coins, three periods, from the same shares as bands.csv), bands.svg,
+   taproot.svg and dollars.svg. The page versions are drawn by the page generator from the same functions.
 Standard library only; no network, no randomness, fixed number formatting. No number is recomputed from the chain.
 """
 import csv, json, os, re, sys
@@ -36,7 +36,21 @@ USD = ['<100', '100-1k', '1k-10k', '10k-100k', '100k-1M', '1M+']
 ULAB = {'<100': 'Under $100', '100-1k': '$100–1k', '1k-10k': '$1k–10k', '10k-100k': '$10k–100k', '100k-1M': '$100k–1m', '1M+': '$1m+'}
 COL = {'2013-16': 'muted', '2017-19': 'e1', '2020-22': 'e2', '2023-25': 'e3'}
 
-BANDS_T = ('On Bitcoin, mid-sized coins revealed multisig locks most often',
+# Key chart: two coin sizes in the three periods the finding covers. Mid-sized coins are the study's subject (orange,
+# tools/chart_palette.py ORANGE); tiny coins are the comparison (GREY; on the page the text colour, lighter).
+GAP_ERAS = ['2017-19', '2020-22', '2023-25']
+GAP_SIZES = [('<0.01', 'Tiny coins (under 0.01 bitcoin)', 'grey'), ('0.1-1', 'Mid-sized coins (0.1 to 1 bitcoin)', 'e2')]
+GAP_FILL = {'file': {'grey': ('#9aa3ad', 1), 'e2': ('#c2571a', 1)},
+            'page': {'grey': ('currentColor', 0.38), 'e2': ('var(--c0, #c2571a)', 1)}}
+GAP_T = ('Bitcoin: 4 times or more multisig locks on mid-sized coins',
+         'Share of coins spent alone that showed a lock for several keys, by coin size in bitcoin, 2017 to Dec 17, 2025')
+GAP_CAP = ('On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four '
+           'times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.')
+GAP_N = ('2023–25: a newer format can hide these locks, enough to erase that gap. This counts coins, not people or wealth. '
+         + SRC)
+GAP_FLAG = 'locks can be hidden'
+
+BANDS_T = ('On Bitcoin, coins of 0.1 to 10 bitcoin revealed multisig locks most often',
            "Share of one-coin spends showing a lock for several keys, by coin size in bitcoin, 2013 to Dec 17, 2025")
 BANDS_CAP = ('Share of Bitcoin spends of a single coin that revealed a multisig lock, by the coin\'s value in '
              'bitcoin, in four periods from 2013 to December 17, 2025.')
@@ -146,6 +160,46 @@ def taproot_svg(title, sub, rows, **kw):
                      xname='Coin size, bitcoin', **kw)
 
 
+def gap_rows(r):
+    """[(era, [share % for tiny coins, share % for mid-sized coins])] unrounded, from the same cells as bands.csv."""
+    P = r['primary']['eras']
+    return [(e, [P[e]['share'][b] * 100 for b, _, _ in GAP_SIZES]) for e in GAP_ERAS]
+
+
+def gap_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
+    """Paired bars: one pair per period, tiny coins beside mid-sized coins, each bar labelled with its share."""
+    th = THEMES[theme]; fill = GAP_FILL[theme]; z = lambda v: int(v * scale)
+    stack = W < 500   # narrow version: the two legend entries sit on two rows
+    T = (0 if bare else z(80)) + z(16); LG = z(40) if stack else z(24); PH = z(200); top = 30
+    H = T + LG + PH + z(46) + (0 if bare else z(26))
+    L, R = z(44), z(16)
+    y = lambda v: T + LG + PH * (1 - v / top)
+    s = []; head(s, W, H, title, desc, th, bare, ('tG', 'dG')); titles(s, title, sub, th, z, bare)
+    lx = L
+    for k, (_, lab, ck) in enumerate(GAP_SIZES):
+        c, op = fill[ck]
+        ly = T + z(11) + (z(17) * k if stack else 0)
+        s.append(f'<rect x="{lx}" y="{ly - z(10)}" width="{z(11)}" height="{z(11)}" fill="{c}" fill-opacity="{op}"/>')
+        s.append(f'<text x="{lx + z(16)}" y="{ly}" {FONT} font-size="{z(12)}" fill="{th["ink"]}">{lab}</text>')
+        if not stack:
+            lx += z(16) + int(len(lab) * z(12) * 0.56) + z(22)
+    for gv in range(0, top + 1, 10):
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.5 if gv == 0 else 0.18}" stroke-width="1"/>')
+        s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv}%</text>')
+    n = len(rows); slot = (W - L - R) / n; bw = min(z(58), slot * 0.34); gap = z(4)
+    for i, (e, vals) in enumerate(rows):
+        cx = L + slot * (i + 0.5)
+        for k, v in enumerate(vals):
+            c, op = fill[GAP_SIZES[k][2]]
+            x0 = cx - bw - gap / 2 if k == 0 else cx + gap / 2
+            s.append(f'<rect x="{x0:.1f}" y="{y(v):.1f}" width="{bw:.1f}" height="{y(0) - y(v):.1f}" fill="{c}" fill-opacity="{op}"/>')
+            s.append(f'<text x="{x0 + bw / 2:.1f}" y="{y(v) - z(6):.1f}" text-anchor="middle" {FONT} font-size="{z(12)}" font-weight="600" fill="{th["ink"]}">{v:.1f}%</text>')
+        s.append(f'<text x="{cx:.1f}" y="{y(0) + z(18):.1f}" text-anchor="middle" {FONT} font-size="{z(12)}" font-weight="600" fill="{th["ink"]}">{ELAB[e]}</text>')
+        if e == '2023-25':
+            s.append(f'<text x="{cx:.1f}" y="{y(0) + z(34):.1f}" text-anchor="middle" {FONT} font-size="{z(11.5)}" fill="{th["muted"]}">{GAP_FLAG}</text>')
+    return foot(s, H, note or GAP_N, th, z, bare)
+
+
 def wrap(text, budget):
     lines, cur = [], ''
     for w in text.split():
@@ -196,6 +250,7 @@ def main(out):
     D = r['sensitivities']['dollar_bands']['eras']
     w('dollars.csv', ['period', 'band_usd', 'single_input_spends', 'share_pct'],
       [(ELAB[e], b, D[e]['n_inputs'][b], f"{D[e]['share'][b] * 100:.2f}") for e in ERAS for b in USD])
+    open(os.path.join(out, 'gap.svg'), 'w', encoding='utf-8').write(fit_text(gap_svg(*GAP_T, gap_rows(r), desc=GAP_CAP)))
     open(os.path.join(out, 'bands.svg'), 'w', encoding='utf-8').write(fit_text(bands_svg(*BANDS_T, share_rows(r), desc=BANDS_CAP)))
     open(os.path.join(out, 'taproot.svg'), 'w', encoding='utf-8').write(fit_text(taproot_svg(*TAP_T, taproot_rows(r), desc=TAP_CAP)))
     open(os.path.join(out, 'dollars.svg'), 'w', encoding='utf-8').write(

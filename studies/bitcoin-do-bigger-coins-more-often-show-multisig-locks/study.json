@@ -7,7 +7,7 @@
  "date": "2026-12-29",
  "reader_question": "On Bitcoin, are bigger coins more often under multisig locks, which need several keys to spend?",
  "question": "From 2013 to December 17, 2025, how did the share of single-coin spends on Bitcoin revealing a multisig pattern differ by the coin's size in bitcoin, did it rise from the smallest size band to 0.1–1 bitcoin, did it rise further above that, and does the pattern hold when coins are grouped by dollar value?",
- "short_answer": "On Bitcoin, spends of a single coin worth 0.1 to 1 bitcoin revealed a multisig lock several times as often as spends of coins under 0.01 bitcoin: 23.7% against 4.1% in 2020–22. Grouped by size in bitcoin, bigger coins showed no further climb; grouped by dollar value, the climb carried on in 2020–25. In 2023–25 the newer Taproot format can hide multisig locks, and under its ceiling the gap could disappear.",
+ "short_answer": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks, which name several keys, at least four times as often as tiny coins (under 0.01 bitcoin): 23.7% against 4.1% in 2020–22. Grouped by size in bitcoin, bigger coins showed no further climb; grouped by dollar value, the climb carried on in 2020–25. In 2023–25 the newer Taproot format can hide multisig locks, enough to erase the 2023–25 gap. A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.",
  "finding_sentence": "On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap.",
  "does_not_show": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.",
  "why_it_matters": "Stricter sign-off for bigger sums is an old habit in money, from company cheques to bank transfers.",
@@ -15,6 +15,10 @@
  "discovery": {
   "number": "four times",
   "sentence": "On Bitcoin in 2017–25, coins of 0.1–1 bitcoin spent alone revealed multisig locks at least four times as often as coins under 0.01; hidden locks could erase the 2023–25 gap."
+ },
+ "quote_line": {
+  "finding": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four times as often as tiny coins (under 0.01 bitcoin).",
+  "limit": "A newer format can hide multisig locks, which could erase the 2023–25 gap, and a coin's size is not anyone's wealth."
  },
  "surprise": {
   "text": "Grouped by dollar value on the day, the climb carried on.",
@@ -84,16 +88,24 @@
  ],
  "charts": [
   {
+   "file": "gap.svg",
+   "figure": "chart-gap",
+   "caption": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.",
+   "alt": "Bar chart, on Bitcoin, share of coins spent alone that showed a multisig lock, tiny coins (under 0.01 bitcoin) against mid-sized coins (0.1 to 1 bitcoin): 2017–19 5.0% and 21.0%; 2020–22 4.1% and 23.7%; 2023–25 0.5% and 11.1%, a period in which a newer format can hide such locks."
+  },
+  {
    "file": "bands.svg",
    "figure": "chart-bands",
    "caption": "Share of Bitcoin spends of a single coin that revealed a multisig lock, by the coin's value in bitcoin, in four periods from 2013 to December 17, 2025.",
-   "alt": "Line chart, Bitcoin single-coin spends revealing a multisig lock by coin size in bitcoin (under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+), four periods to December 17, 2025: 2013–16 7.9%, 7.0%, 12.6%, 20.4%, 17.2%, 7.8%; 2017–19 5.0%, 9.7%, 21.0%, 22.3%, 13.3%, 21.3%; 2020–22 4.1%, 9.1%, 23.7%, 24.4%, 14.8%, 7.0%; 2023–25 0.5%, 4.5%, 11.1%, 10.7%, 9.2%, 8.7%."
+   "alt": "Line chart, Bitcoin single-coin spends revealing a multisig lock by coin size in bitcoin (under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+), four periods to December 17, 2025: 2013–16 7.9%, 7.0%, 12.6%, 20.4%, 17.2%, 7.8%; 2017–19 5.0%, 9.7%, 21.0%, 22.3%, 13.3%, 21.3%; 2020–22 4.1%, 9.1%, 23.7%, 24.4%, 14.8%, 7.0%; 2023–25 0.5%, 4.5%, 11.1%, 10.7%, 9.2%, 8.7%.",
+   "page_only": true
   },
   {
    "file": "dollars.svg",
    "figure": "chart-dollars",
    "caption": "Share of Bitcoin spends of a single coin that revealed a multisig lock, by the coin's US dollar value on the day, in four periods from 2013 to December 17, 2025.",
-   "alt": "Line chart, Bitcoin single-coin spends revealing a multisig lock by the coin's US dollar value on the day (under $100, $100–1k, $1k–10k, $10k–100k, $100k–1m, $1m+), four periods: 2013–16 7.0%, 15.9%, 21.4%, 19.3%, 7.1%, 5.3%; 2017–19 6.4%, 13.8%, 22.1%, 17.0%, 12.6%, 23.8%; 2020–22 3.8%, 7.1%, 16.7%, 28.9%, 15.5%, 8.5%; 2023–25 0.3%, 1.5%, 6.1%, 12.4%, 8.0%, 8.7%."
+   "alt": "Line chart, Bitcoin single-coin spends revealing a multisig lock by the coin's US dollar value on the day (under $100, $100–1k, $1k–10k, $10k–100k, $100k–1m, $1m+), four periods: 2013–16 7.0%, 15.9%, 21.4%, 19.3%, 7.1%, 5.3%; 2017–19 6.4%, 13.8%, 22.1%, 17.0%, 12.6%, 23.8%; 2020–22 3.8%, 7.1%, 16.7%, 28.9%, 15.5%, 8.5%; 2023–25 0.3%, 1.5%, 6.1%, 12.4%, 8.0%, 8.7%.",
+   "page_only": true
   },
   {
    "file": "taproot.svg",
@@ -104,10 +116,10 @@
   }
  ],
  "key_chart": {
-  "file": "bands.svg",
-  "figure": "chart-bands",
-  "caption": "Share of Bitcoin spends of a single coin that revealed a multisig lock, by the coin's value in bitcoin, in four periods from 2013 to December 17, 2025.",
-  "alt": "Line chart, Bitcoin single-coin spends revealing a multisig lock by coin size in bitcoin (under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+), four periods to December 17, 2025: 2013–16 7.9%, 7.0%, 12.6%, 20.4%, 17.2%, 7.8%; 2017–19 5.0%, 9.7%, 21.0%, 22.3%, 13.3%, 21.3%; 2020–22 4.1%, 9.1%, 23.7%, 24.4%, 14.8%, 7.0%; 2023–25 0.5%, 4.5%, 11.1%, 10.7%, 9.2%, 8.7%."
+  "file": "gap.svg",
+  "figure": "chart-gap",
+  "caption": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed multisig locks at least four times as often as tiny coins (under 0.01 bitcoin); hidden locks could erase the 2023–25 gap.",
+  "alt": "Bar chart, on Bitcoin, share of coins spent alone that showed a multisig lock, tiny coins (under 0.01 bitcoin) against mid-sized coins (0.1 to 1 bitcoin): 2017–19 5.0% and 21.0%; 2020–22 4.1% and 23.7%; 2023–25 0.5% and 11.1%, a period in which a newer format can hide such locks."
  },
  "measures": [
   "revealed-multisig-share-by-coin-size"
@@ -366,9 +378,9 @@
   }
  ],
  "search_title": "Bitcoin multisig locks by coin size, 2013–2025",
- "search_description": "On Bitcoin, coins of 0.1–1 bitcoin revealed multisig locks at least four times as often as coins under 0.01 in 2017–25; Taproot limits 2023–25.",
+ "search_description": "On Bitcoin in 2017–25, mid-sized coins showed multisig locks (naming several keys) at least four times as often as tiny coins. Hidden locks blur 2023–25.",
  "at_a_glance": {
-  "question": "When a single bitcoin coin is spent, does the share revealing a multisig lock rise with the coin's size, and does it keep rising for the biggest coins?",
+  "question": "On Bitcoin, when a single coin is spent, does the share revealing a multisig lock rise with the coin's size, and does it keep rising for the biggest coins?",
   "data": "Every input of every non-coinbase transaction, January 1, 2013 to December 17, 2025, read from a full node by a frozen, published scan; the 1-in-100 discovery sample is set aside",
   "sample": "About 99 in 100 transactions, never read before the run; single-input spends in six coin sizes and four periods, from 876,570 inputs (100+ BTC, 2023–25) to 303,607,620 (under 0.01 BTC, 2023–25)",
   "measure": "Share of single-input spends whose script or witness shows an m-of-n multisig pattern, by coin size and period; H1 ratio = share at 0.1–1 BTC ÷ share under 0.01 BTC; H2 ratios = larger sizes ÷ 0.1–1 BTC",
