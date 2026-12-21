@@ -173,17 +173,17 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>In 2025, small bitcoin amounts (under $100) were round in dollars more often than in ten-dollar bitcoin steps, but not more than in one-dollar steps.</b></p>
+<p><b>In 2025, small coins (under $100) often had whole-dollar amounts, but they were just as often round in bitcoin.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Round bitcoin amounts became rarer.</b> Among small amounts, the yearly share round to about a dollar in bitcoin averaged 21.5% before the pandemic and 6.7% recently.</li>
-<li><b>Dollars led one bitcoin test.</b> In the last full year, 3.9% of small amounts were round dollars, after subtracting luck, against 2.0% round in ten-dollar bitcoin steps.</li>
-<li><b>A finer bitcoin test flips it.</b> At one-dollar steps, 5.6% of small amounts were round in bitcoin that year, beating dollars. Ten-dollar steps count there too.</li>
-<li><b>Large amounts differ.</b> Among amounts over ten thousand dollars that year, 10.9% were round in bitcoin (ten-dollar steps) and 0.4% in dollars. The data can't say why.</li>
-<li><b>What it doesn't show:</b> that anything is priced in either unit. The shares count recorded amounts in transactions with one or two amounts, not people, purchases or intentions.</li>
+<li>Small coins in 2025 (under $100) often had tidy dollar values. That beat coarse bitcoin steps, but fine bitcoin steps did just as well.</li>
+<li>Among small coins last year, a tidy dollar value turned up about twice as often as a coarse bitcoin step. A fine bitcoin step did not trail.</li>
+<li>Dollars beat bitcoin at ten dollars' worth in 2025. Bitcoin rounded to one dollar's worth, at 5.6% of small amounts, was not beaten by dollars.</li>
+<li>Big coins went the other way. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps, but not fine ones.</li>
+<li>A hint, not proof. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps. Fine bitcoin steps matched them.</li>
 </ul>
 <p>Below: why the answer depends on how round a bitcoin amount must be, and what a round $50 can't tell us.</p>
 </section>
@@ -196,7 +196,7 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 
 <figure class="fig" id="chart-time">
 <p class="ctitle">Round bitcoin amounts fell from 21.5% to 6.7% of small amounts</p>
-<p class="csub">Yearly share of amounts under $100 that are round, with averages of the early and recent years in the title</p>
+<p class="csub">Yearly share of small coins that fit fine bitcoin steps, plus early-years and recent-years averages</p>
 <div class="plot"><svg id="lineSvg" role="img" aria-label="Line chart, log scale. Round to 0.00001 bitcoin falls from 37% in 2014 to 2.5% in 2026. Round to 0.0001 bitcoin falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 0.0001 line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026."></svg></div>
 <p class="read"><b>How to read this:</b> both orange lines, bitcoin amounts round to about $10 (solid) and about $1 (dashed), end far below where they began. In 2025 the blue line, round in dollars (3.9%), is above solid orange (2.0%) and below dashed (5.6%). The 21.5% and 6.7% are averages of yearly shares on the dashed line. 2026 is partial.</p>
 <div class="acts"><button class="cbtn" data-t="t1">Show the numbers</button><button class="cbtn" data-copy="csv1">Copy data (CSV)</button></div>
@@ -354,7 +354,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>Two checks would tell these apart. For detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.</p>
 <p>The calm-day check found that the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.</p>
 <figure class="fig" id="chart-calm">
-<p class="ctitle">On days the price moved under 2%, 5.5% of small amounts were round dollars</p>
+<p class="ctitle">Small amounts were round in dollars 5.5% on calm days, 1.2% on wildest days</p>
 <p class="csub">Share of amounts under $100 in 2025 that are round, by how far the price moved that day</p>
 <div class="bars">
 <div class="brow"><b>Price moved under 2% (calmest days)</b>
@@ -378,8 +378,8 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <p>What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.</p>
 <h3 id="lead-by-year">The dollar lead, year by year</h3>
 <figure class="fig" id="chart-gap">
-<p class="ctitle">In 2025, more small amounts were round in dollars than in $10 bitcoin steps</p>
-<p class="csub">How many more of every 100 small amounts were round in dollars than in ten-dollar bitcoin steps, by year</p>
+<p class="ctitle">In 2025, small payments were round in dollars more often than round in bitcoin</p>
+<p class="csub">How many more of every 100 small coins had tidy dollar values than coarse bitcoin steps, each year</p>
 <p class="gkey"><span><i style="background:var(--gall)"></i>All days</span><span><i style="background:var(--gcalm)"></i>Calm days</span></p>
 <div class="gap"><p class="gax"><span>← bitcoin ahead</span><span>dollars ahead →</span></p>
 <div class="grow"><b>2018</b><div class="gbars">
