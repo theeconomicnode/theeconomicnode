@@ -62,7 +62,7 @@ def card(root, entry):
     if sj.get('short_answer'):
         L += ['## What the study found', '', sj.get('finding_sentence') or sj['short_answer'], '']
     if caveat:
-        L += ['## What this does not show', '', caveat, '']
+        L += ["## What it doesn't show", '', caveat, '']
     m = [f'{k}: {sj[k]}' for k in ('unit', 'population', 'period') if sj.get(k)]
     if m:
         L += ['## What was measured', '', '; '.join(m) + '.', '']
