@@ -99,10 +99,6 @@ The chart's job is to make the evidence visible, not to reproduce the article.
 
 EVIDENCE-WORDS stays binding. Simplifying must not change the phenomenon measured, the sample, the period, the strength of the finding, association versus causation, or on-chain activity versus economic activity.
 
-## 4b. Credit the outside sources we use (founder, December 21, 2026)
-
-When a study uses or tests an outside source (a dataset, a published paper or claim, a data provider's series, software that supplies a number), the page credits and links it at the time of writing, by name, where the reader meets the result: the data section and the study.json `sources` or `prior_work` entry. Credit what we actually use or test, never a source we only know of, and never in a way that implies a partnership, endorsement or joint work. Using a source stays subject to the external-data rule and the source's own terms (license, redistribution, naming rules); where a license asks for a credit line, the page carries it. Never name a provider's people, and never copy its private or unpublished lists (pool names, node rankings). Our own node software (Bitcoin Core) is credited on the Data page.
-
 ## 5. Review and enforcement
 
 **Article review (before approval).** Read the complete article as a newcomer. List unexplained concepts, missing context, weak transitions and specialist-first passages. Check that a reader could explain the question, finding and limits.
