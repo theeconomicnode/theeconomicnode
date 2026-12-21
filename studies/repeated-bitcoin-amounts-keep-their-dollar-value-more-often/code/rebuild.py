@@ -85,7 +85,7 @@ def variant_rows(r):
 def move_rows(r):
     """[(label, direction, point, lo, hi, n_small, n_big)] secondary 2024-26 contrasts (raw shares, points)."""
     s = r['secondary_resets']; out = []
-    for key, lab in (('neither_100plus_minus_20_30', 'New amount, neither unit kept'), ('dollar_20_30_minus_100plus', 'Dollar value kept')):
+    for key, lab in (('neither_100plus_minus_20_30', 'Outside both ranges'), ('dollar_20_30_minus_100plus', 'Dollar value kept')):
         for d, dl in (('up', 'price rose'), ('down', 'price fell')):
             x = s[d][key]
             out.append((lab, dl, x['point'], *x['iv'], s[d]['n_move_20_30'], s[d]['n_move_100plus']))
@@ -142,7 +142,7 @@ def columns_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=
 
 def dollar_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
     return columns_svg(title, sub, rows, W, desc, theme, scale, bare, note, col='c1', idx=3, top=7, ticks=(0, 2, 4, 6),
-                       line=1.0, lab='1 in 100: smallest share that would matter')
+                       line=1.0, lab='1 point: smallest excess judged to matter')
 
 
 def btc_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
@@ -198,20 +198,20 @@ def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         s.append(f'<line x1="{x(gv):.1f}" x2="{x(gv):.1f}" y1="{T}" y2="{PB}" stroke="{th["grid"]}" stroke-opacity="{0.5 if gv == 0 else 0.18}"/>')
         s.append(f'<text x="{x(gv):.1f}" y="{PB + z(18)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv}</text>')
     yy = T; group = None
-    heads = {'New amount, neither unit kept': 'More new amounts after doubling or halving',
+    heads = {'Outside both ranges': 'More in neither range after doubling or halving',
              'Dollar value kept': 'Less dollar-keeping after doubling or halving'}
     for lab, dl, p, lo, hi, n0, n1 in rows:
         if lab != group:
             group = lab; yy += GAP
             s.append(f'<text x="16" y="{yy - z(8):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{heads[lab]}</text>')
-        c = th['muted'] if lab.startswith('New') else th['c1']
+        c = th['muted'] if lab.startswith('Outside') else th['c1']
         cy = yy + RH * 0.5
         s.append(f'<text x="{L - 10}" y="{cy + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12.5)}" fill="{th["ink"]}">When the {dl}</text>')
         s.append(f'<line x1="{x(lo):.1f}" x2="{x(hi):.1f}" y1="{cy:.1f}" y2="{cy:.1f}" stroke="{c}" stroke-width="{max(3, z(5))}" stroke-linecap="round" stroke-opacity="0.45"/>')
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy:.1f}" r="{z(6)}" fill="{c}"/>')
         s.append(f'<text x="{x(hi) + z(8):.1f}" y="{cy + z(4):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{p:.1f}</text>')
         yy += RH
-    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Only 62 falls of half or more. ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Only 62 pairs after halvings or more. ' + SRC, th, z, bare)
 
 
 def tests_rows(r):
