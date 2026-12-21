@@ -2,16 +2,16 @@
  "id": "F19",
  "slug": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
  "kind": "study",
- "title": "Bitcoin's mining reset tempts miners. No sign they act on it",
- "version": "1.0",
+ "title": "Is anyone cheating Bitcoin's rules to earn more? We checked",
+ "version": "1.1",
  "date": "2026-12-17",
  "reader_question": "Do Bitcoin miners slow down or bend the clock to make mining easier after each difficulty reset?",
  "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
- "short_answer": "No economically meaningful, systematic coordination: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
- "finding_sentence": "In 235 two-week periods since 2009, we found no sign miners together made the next period's mining easier: blocks did not meaningfully slow, and recorded times were barely pushed.",
- "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
- "why_it_matters": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
- "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for. The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.",
+ "short_answer": "In the 235 tested periods, no economically meaningful slowdown or timestamp push on average: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
+ "finding_sentence": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+ "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
+ "why_it_matters": "Miners could all gain by slowing down together, yet in the periods we tested we found no meaningful sign, on average, that they did.",
+ "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. In the two-week periods we tested, we found no sign, on average, that miners together slowed blocks or pushed recorded times enough to matter. That does not say an attack on the rule is impossible. A proposed rule change would close one such attack, in which miners with most of the computing power misdate blocks to drive difficulty down. This study does not test that attack. The question behind this is much older than Bitcoin. Think of a shared flat where everyone's bill would fall if people turned the heating down, but each person is warmer leaving theirs on. Economists call that a collective-action problem: the gain is shared by all, and the cost falls on whoever acts. Do people hold back anyway? In the periods we tested, across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. This study looked only at figures for the whole network, not at single miners or groups of miners. This is one case, not evidence about other markets.",
  "discovery": {
   "number": "Within 2%",
   "sentence": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other)."
@@ -369,6 +369,30 @@
    "alternative": "Pool-level offsetting behaviour",
    "result": "not tested",
    "note": "Pools are not identified in this study; listed as a next question."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Serial dependence between neighbouring periods",
+   "result": "not tested",
+   "note": "Not tested. The bootstrap resamples periods as independent units, so the interval could be too narrow if neighbouring periods move together."
+  },
+  {
+   "finding": "F1",
+   "alternative": "An interval or test for a single era, such as 2018–2021 at 5.1%",
+   "result": "not tested",
+   "note": "Not tested. The protocol tests only the pooled estimate; era averages are descriptive."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Difficulty change checked against the targets written in block headers",
+   "result": "not tested",
+   "note": "Not tested. The ratio is computed from the consensus rule and header times."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Pool or block-template timing conventions, and errors in neighbouring timestamps",
+   "result": "not tested",
+   "note": "Not tested. Either can move the measure without any deliberate clock change."
   }
  ],
  "what_it_adds": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
@@ -440,14 +464,55 @@
    "date": "2026-12-20",
    "version": "1.0",
    "type": "editorial",
-   "text": "Added: a shorter opening paragraph; row and column labels in the number tables, for screen readers; plain explanations of \"trend\", \"timestamp\" and \"collective-action problem\" in the top section; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\".",
+   "text": "Added: a shorter opening paragraph; row and column labels in the number tables, for screen readers; plain explanations of \"trend\", \"timestamp\" and \"collective-action problem\" in the top section; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\". Changed: one chart title and subtitle in plainer words.",
    "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.0",
+   "type": "revision",
+   "text": "Headline changed from \"Bitcoin's mining reset tempts miners. No sign they act on it\" to \"Is anyone cheating Bitcoin's rules to earn more? We checked\". The page address, finding, numbers and charts are unchanged.",
+   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "affects_conclusion": false,
+   "affects": "Headline only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "revision",
+   "text": "The article was rewritten in shorter sentences, with the answer in the first paragraph and a new finding sentence that says the test covered half of the two-week periods. A new point says that in 2018–2021 the last day before the reset was 5.1% slower in the tested half and 0.8% in the other half; that era was not tested on its own. Chart titles now say only what each picture shows, and the comparison rows are grey. The methods and materials layers gained a study card, a data-source section and a build-made citation.",
+   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and an independent fact review of the new text.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
+   "updated": "Article reworded; it now says the test covered half of the two-week periods. No number or finding changed."
   }
  ],
  "search_title": "Do Bitcoin miners slow down to make mining easier?",
  "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
- "doi": "10.5281/zenodo.25328529",
- "concept_doi": "10.5281/zenodo.25328528"
+ "supersedes": [
+  {
+   "version": "1.0",
+   "doi": "10.5281/zenodo.25328529"
+  }
+ ],
+ "concept_doi": "10.5281/zenodo.25328528",
+ "at_a_glance": {
+  "question": "Do miners, on average, slow down before Bitcoin's two-weekly difficulty reset, or push the last block's timestamp forward, by an amount that would matter economically?",
+  "data": "Height and header time of every block from 1 to 979,892, read from a full node; difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026)",
+  "sample": "470 difficulty periods of 2,016 blocks, split before any look: 235 odd periods explored, 235 even periods tested once",
+  "measure": "H1: ln duration of the last day of a period minus the trend of the five days before it, minus the same measure mid-period. H2: forward shift of the last block's timestamp, in seconds, minus the same measure on the period's other blocks",
+  "result": "H1: 0.0155 in logs, 1.6% slower (95% bootstrap interval -0.0074 to 0.0386), against a bar of ln 1.05 = 0.0488. H2: 74 seconds (95% interval 18 to 132), against a bar of 600 seconds",
+  "set_in_advance": "Both tests, their bars and decision rules, frozen in a manifest attested on Bitcoin before the tested half was run. The split, the exploration and the freeze took about a quarter of an hour; the two halves share their boundary timestamps",
+  "verdicts": [
+   "H1, a slowdown of 5% or more before the reset: ruled out",
+   "H2, a timestamp push of 600 seconds or more: ruled out"
+  ],
+  "main_threat": "An average over all miners and 17 years: offsetting behaviour by single pools or in single eras can hide inside it. One era (2018–2021) averaged 5.1% on the H1 measure, above the bar, with no interval and no test"
+ },
+ "quote_line": {
+  "finding": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+  "limit": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering."
+ }
 }

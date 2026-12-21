@@ -1,0 +1,15 @@
+Role-play expert trust test of ONE published research page. Use the Read tool once on the text file named below, then the Write tool once for your result. No other tools. Do not read any other file, do not search the web.
+
+The file is an excerpt of the page: its top as it shows on arrival, a note on what follows, the audit trail that opens its materials section, and what the About page says. Links appear as [text]. Where the text shows «...» the real page shows a real, checkable name and affiliation there.
+Simulate these five expert readers one after another, each independently, honestly and realistically, not kindly. None has heard of the publisher. Each gives a page from an unknown source 60 to 90 seconds to show it is serious.
+{EXPERTS}
+
+Assume the methods and results sections are complete and competent; this test is about who stands behind the work and whether that is enough for this reader. Use only what is in the text. Quote verbatim; never invent a quote.
+
+Write a JSON array, one object per expert, to the output file named below, and nothing else in it. Each object:
+{"expert":"E#", "who_is_responsible_found":"yes"|"partly"|"no", "who_in_their_words":"<who they think answers for this, 20 words max>", "who_pays_found":"yes"|"partly"|"no", "how_to_complain_found":"yes"|"partly"|"no", "trust":1-5, "raised_trust":["<up to 3 verbatim phrases>"], "lowered_trust":["<up to 3 verbatim phrases>"], "anonymity":"dealbreaker"|"lowers trust but usable"|"not an issue", "ai_review":"dealbreaker"|"lowers trust but usable"|"not an issue", "would_cite_or_quote":"yes"|"with caveats"|"no", "caveat_they_would_add":"<15 words max, or empty>", "would_read_another_study_from_them": true|false, "would_subscribe": true|false, "would_forward": true|false, "one_thing_that_would_raise_trust_most":"<25 words max>", "reads_as":"research group"|"one person's project"|"company marketing"|"anonymous blog"|"other"}
+
+Then reply with one line: "written".
+
+Text file: {PAGE}
+Output file: {OUT}
