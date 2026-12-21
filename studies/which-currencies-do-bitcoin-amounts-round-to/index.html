@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Round amounts in about a billion Bitcoin transactions, 2020 to 2026, point mostly to the US dollar; no yen, pound or yuan pattern was detected.">
-<title>Which currencies do Bitcoin amounts round to?</title>
+<title>Dollars, euros or yen: which shows up most in Bitcoin?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
@@ -166,7 +166,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 19, 2026</span></p>
-<h1>Which currencies do Bitcoin amounts round to?</h1>
+<h1>Dollars, euros or yen: which shows up most in Bitcoin?</h1>
 <p class="lede">Which money people count in is one of the basic questions in economics. Send someone "$100 of bitcoin" and Bitcoin's public record, called the chain, keeps a ragged number of sats (hundred-millionths of a bitcoin): only the dollar side is round. Repeat that millions of times and the round numbers start to show which currency amounts were set in. We checked five currencies: the dollar, the euro, the yen, the pound and the yuan.</p>
 
 <div id="article">
@@ -430,7 +430,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="muted" style="font-size:var(--t-small)">Territory: Human economic behaviour · Study · 2020-01-01 to 2026-11-30 (2,526 days) · Blocks 610,000 to 979,414, discovery sample excluded</p>
 <ul class="notes">
 <li><b>Rule:</b> confirmed if H1, H2 and H3 all pass (Holm, 5%); confirmed, narrower if H1 and H2 pass; partial if only H1 passes; not confirmed if H1 fails.</li>
-<li><b>Overlap with an earlier study:</b> the dollar level (H1) repeats, with a refined estimator and all outputs rather than simple transactions, a measure published in <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> on the same chain, so it is a consistency check, not new evidence. New here: the comparison across currencies (H2), the size gradient (H3) and every non-dollar result.</li>
+<li><b>Overlap with an earlier study:</b> the dollar level (H1) repeats, with a refined estimator and all outputs rather than simple transactions, a measure published in <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> on the same chain, so it is a consistency check, not new evidence. New here: the comparison across currencies (H2), the size gradient (H3) and every non-dollar result.</li>
 <li><b>Freshness:</b> the tests cover data through November 30, 2026, and that result is fixed. Dated update, December 14, 2026: the protocol's freshness rerun, same frozen code and rules with only the end date moved to December 13, 2026 (2,539 days), gives H1 2.72, H2 2.47 and H3 2.76 points; each moved by less than 0.4% of its value, well inside the protocol's quarter, and all three tests still pass.</li>
 </ul>
 <h3>Definitions</h3>
@@ -462,7 +462,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="how-we-counted">Why round amounts reveal a unit, and how we counted</h3>
 <p>Money that people use as a unit of account leaves fingerprints. Shop prices, invoices, gifts and transfers cluster on round numbers in the unit the price was set in. Bitcoin has its own units, but many amounts are chosen in a national currency and then converted at the moment of sending. Say a wallet lets someone send "$100 of bitcoin". The bitcoin amount is whatever $100 buys that day, a ragged number of sats, and only the dollar side is round. So we count round amounts in each currency, beyond chance. That gives a clue to which currencies amounts are set in, without knowing who sent them. It is a clue, not a direct observation: a person, a wallet default or a payment service can each set the unit.</p>
 <p><b>How we counted.</b> Every Bitcoin transaction creates one or more amounts (technically "<dfn>outputs</dfn>"), including any change back to the sender. We converted every amount into five currencies at that day's closing price and exchange rate. Then we asked how many landed within 1% of a round number such as 20, 50, 100 or 250. Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report. For the dollar the extra is large in every year, from 1.9% to 3.2% of amounts under $10,000. For the other currencies we first set aside amounts that are round in dollars or in bitcoin, so a currency can't borrow the dollar's roundness. We then compared each with sixteen made-up exchange rates. These move exactly like the real one but put its round numbers in different places. Only the euro, in 2023 to 2026, beats all sixteen by a meaningful margin, and only a little.</p>
-<p>Our earlier study, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, compared the dollar with bitcoin's own round units. This study asks the next question: among national currencies, which ones show up, and by how much?</p>
+<p>Our earlier study, <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, compared the dollar with bitcoin's own round units. This study asks the next question: among national currencies, which ones show up, and by how much?</p>
 <h3 id="made-up-rates">The other four currencies against made-up exchange rates</h3>
 <figure class="fig" id="chart-placebos">
 <p class="ctitle">Only the euro beats its made-up rates, and faintly</p>
@@ -695,7 +695,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Reviews:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
 <div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). Which currencies do Bitcoin amounts round to?: round-number signatures of five currencies in Bitcoin outputs, 2020 to 2026. Study, version 1.0. https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/</pre></div>
+<pre>The Economic Node (2026). Dollars, euros or yen: which shows up most in Bitcoin?: round-number signatures of five currencies in Bitcoin outputs, 2020 to 2026. Study, version 1.0. https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/</pre></div>
 </section>
 </details>
 </main>
