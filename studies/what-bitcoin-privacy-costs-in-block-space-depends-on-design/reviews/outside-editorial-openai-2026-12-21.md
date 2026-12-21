@@ -37,7 +37,7 @@ The quotes below are the text visible in the export. Chart subtitles and “How 
 12. **Major — Headline, finding and release fields; cold reader.**
 
    **Headline**
-   > How much room do Bitcoin's privacy-style transactions take?
+   > How much space do privacy-style Bitcoin transactions fill?
 
    **Finding**
    > From 2019 to 2026, three privacy-style designs for Bitcoin transactions took very different amounts of room for each equal coin created: from about half a simple transaction to about seven.
