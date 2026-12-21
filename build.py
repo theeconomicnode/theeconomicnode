@@ -4364,11 +4364,19 @@ def check():
         else: print('WARNING: ' + msg)
     # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
     import standalone_check
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'reader_sim'))
+    import short_items
     for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
         for lvl, msg in standalone_check.check_study(os.path.dirname(sd)):
             m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
             if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
             else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
+    # Newcomer-comprehension records (founder, Dec 21, 2026): WARN only until every live text has been read (tools/comprehension_gate.py).
+    import comprehension_gate
+    cg_items = short_items.collect(ROOT, DIST)
+    cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
+    for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
+    print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
     for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))

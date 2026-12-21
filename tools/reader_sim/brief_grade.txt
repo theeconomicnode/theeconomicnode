@@ -1,0 +1,18 @@
+Grading of reader say-backs. Use the Write tool once for your result. No other tools; do not open any other file.
+
+Six simulated newcomers (people who know nothing about Bitcoin) each read short public texts, one at a time with nothing else beside them, and wrote in their own words what each one tells them (the say-back). For each text below you are given what it is MEANT to say (the intended meaning), then each reader's say-back.
+
+Grade every say-back against the intended meaning, strictly and independently:
+- "correct": the reader's sentence carries the intended meaning's main point (who or what, which direction, roughly how much or when where that is in the text) and adds no claim the intended meaning does not support. Different words are fine.
+- "partly": the main point is there but vague, or a key part is missing (direction, scope, what is counted), or a small wrong extra is added.
+- "wrong": the point is missed, reversed, or the reader turned amounts into people or coins into holders, or says only that they do not understand.
+Do not reward a say-back for repeating jargon it plainly does not understand. Do not grade the text, only whether the say-back matches the meaning. A reader who guessed right from nothing in the text is still graded on the say-back alone.
+
+Write a JSON array, one object per item AND reader, to the output file named below, and nothing else in it. Each object:
+{"item":"Q#", "reader":"R#", "grade":"correct"|"partly"|"wrong"}
+
+Then reply with one line: "written".
+
+{GRADEBLOCK}
+
+Output file: {OUT}

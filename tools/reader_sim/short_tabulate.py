@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Grade and tabulate the newcomer-comprehension reads of short texts (README.md "Newcomer comprehension gate").
+
+    python3 tools/reader_sim/short_tabulate.py grader <folder>
+    python3 tools/reader_sim/short_tabulate.py tabulate <folder> [--records content/comprehension.json] [--date YYYY-MM-DD] [--dry-run]
+
+<folder> holds what short_items.py briefs wrote (batch_NNN.txt, batch_NNN_items.json) and, from the readers, out_batch_NNN.json.
+Code never judges a say-back. `grader` writes grade_batch_NNN.txt, a brief for a second fresh AI session that grades each
+say-back correct, partly or wrong against the item's intended meaning and writes grade_out_batch_NNN.json. `tabulate` then
+computes per item: a reader is OK when they named no stop_phrase and their say-back was graded "correct"; the item PASSES
+when at least 5 of 6 readers are OK (and at least 6 read it). It merges the result into content/comprehension.json, keyed by
+the sha256 of the item's exact text: {sha256: {id, passed, readers_ok, n, date, stop_phrases}}. A later edit of the text
+changes the hash, so the record no longer applies and tools/comprehension_gate.py asks for a new reading.
+"""
+import argparse, collections, datetime as dt, glob, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+PASS_MIN, N_MIN = 5, 6
+EMPTY = {'', 'none', 'n/a', 'na', 'no', 'nothing', '-', '—', 'null', 'false'}
+
+
+def _dump(obj, path):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False); f.write('\n')
+
+
+def batches(folder):
+    return sorted(re.fullmatch(r'(batch_\d+)_items\.json', os.path.basename(f)).group(1) for f in glob.glob(os.path.join(folder, 'batch_*_items.json')))
+
+
+def write_graders(folder):
+    tpl = open(os.path.join(HERE, 'brief_grade.txt'), encoding='utf-8').read()
+    done = []
+    for b in batches(folder):
+        op = os.path.join(folder, f'out_{b}.json')
+        if not os.path.isfile(op): continue
+        items, reads = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8')), json.load(open(op, encoding='utf-8'))
+        by = collections.defaultdict(list)
+        for r in reads: by[r.get('item')].append(r)
+        blocks = []
+        for it in items:
+            sb = '\n'.join(f'  {r["reader"]}: {str(r.get("say_back", "")).strip()}' for r in sorted(by[it['q']], key=lambda r: str(r.get('reader'))))
+            blocks.append(f'{it["q"]}  TEXT: {it["text"]}\n    INTENDED MEANING: {it["intended_meaning"]}\n  SAY-BACKS:\n{sb or "  (none)"}')
+        out = os.path.join(folder, f'grade_out_{b}.json')
+        open(os.path.join(folder, f'grade_{b}.txt'), 'w', encoding='utf-8').write(tpl.replace('{GRADEBLOCK}', '\n\n'.join(blocks)).replace('{OUT}', out))
+        done.append(b)
+    return done
+
+
+def is_empty(s): return str(s or '').strip().strip('.\'"').lower() in EMPTY
+
+
+def tabulate(folder, date=None):
+    """-> (records {sha: {...}}, problems [str])."""
+    rec, problems = {}, []
+    for b in batches(folder):
+        op, gp = os.path.join(folder, f'out_{b}.json'), os.path.join(folder, f'grade_out_{b}.json')
+        if not os.path.isfile(op): problems.append(f'{b}: no readers\' output yet'); continue
+        if not os.path.isfile(gp): problems.append(f'{b}: not graded yet (run grader, one fresh session per grade_{b}.txt)'); continue
+        items = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8'))
+        reads = collections.defaultdict(dict)
+        for r in json.load(open(op, encoding='utf-8')): reads[r.get('item')][r.get('reader')] = r
+        grades = collections.defaultdict(dict)
+        for g in json.load(open(gp, encoding='utf-8')): grades[g.get('item')][g.get('reader')] = str(g.get('grade', '')).lower()
+        for it in items:
+            rs, ok, stops, mis = reads[it['q']], 0, [], 0
+            for rid, r in rs.items():
+                stop = not is_empty(r.get('stop_phrase'))
+                if stop: stops.append(str(r['stop_phrase']).strip())
+                mis += bool(r.get('would_misread'))
+                ok += (not stop) and grades[it['q']].get(rid) == 'correct'
+            n = len(rs)
+            ungraded = [rid for rid in rs if rid not in grades[it['q']]]
+            if ungraded: problems.append(f'{it["id"]}: not graded for {", ".join(sorted(ungraded))}')
+            rec[it['sha256']] = {'id': it['id'], 'passed': bool(n >= N_MIN and ok >= PASS_MIN and not ungraded), 'readers_ok': ok, 'n': n,
+                                 'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
+    return rec, problems
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    g = sub.add_parser('grader'); g.add_argument('folder')
+    t = sub.add_parser('tabulate'); t.add_argument('folder'); t.add_argument('--records', default=os.path.join(ROOT, 'content', 'comprehension.json'))
+    t.add_argument('--date'); t.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+    if a.cmd == 'grader':
+        d = write_graders(a.folder)
+        print(f'{len(d)} grader briefs in {a.folder}' + ('' if d else ' (no out_batch_*.json yet)'))
+        return 0
+    rec, problems = tabulate(a.folder, a.date)
+    for p in problems: print('PROBLEM ' + p)
+    allr = json.load(open(a.records, encoding='utf-8')) if os.path.isfile(a.records) else {}
+    allr.update(rec)
+    if not a.dry_run and rec:
+        os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
+        _dump(dict(sorted(allr.items())), a.records)
+    ps = [r for r in rec.values() if r['passed']]
+    print(f'{len(rec)} items: {len(ps)} pass, {len(rec) - len(ps)} do not' + ('' if a.dry_run else f' -> {a.records}'))
+    for h, r in sorted(rec.items(), key=lambda kv: kv[1]['id']):
+        if not r['passed']: print(f'  FAIL {r["id"]}: {r["readers_ok"]}/{r["n"]} ok; stopped at: {"; ".join(r["stop_phrases"][:4]) or "-"}')
+    return 0 if not problems else 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
