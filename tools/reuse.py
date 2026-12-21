@@ -565,7 +565,7 @@ def llms_full(site, facts_list, notes):
             L += ['', 'Measures (our definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
         m = f.get('method') or {}
         if m.get('protocol'):
-            L += ['', f'Method: the test plan, written before the analysis, is at {m["protocol"]}' + (f' (also anchored to Bitcoin\'s chain at {m["protocolTimestamped"]})' if m.get('protocolTimestamped') else '')
+            L += ['', f'Method: the test plan, written before the test was run, is at {m["protocol"]}' + (f' (also anchored to Bitcoin\'s chain at {m["protocolTimestamped"]})' if m.get('protocolTimestamped') else '')
                   + (f'; amendment {m["amendment"]}' if m.get('amendment') else '') + '.']
         rel = [r if isinstance(r, str) else f'{r.get("url")} ({r.get("relation")}): {r.get("note") or ""}'.strip() for r in f.get('related') or []]
         if rel: L += ['', 'Related studies:'] + [f'- {r}' for r in rel]

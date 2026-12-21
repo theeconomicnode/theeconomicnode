@@ -4,7 +4,7 @@ A read-only [Model Context Protocol](https://modelcontextprotocol.io) server tha
 published research and cite it correctly. It runs as a Cloudflare Worker (free plan) at
 `https://ten-research-mcp.theeconomicnode.workers.dev/mcp` and reads only the public website's machine-readable files
 (`/research/catalogue.json`, `/methods/measures/measures.json`, `/data/…`, `/research-index.json`, `cite.bib`, `cite.ris`),
-so it can never show anything that is not already published there. No keys, no accounts, and no record of what you ask.
+so it can never show anything that is not already published there. No keys, no accounts, and no record of what you ask on our side.
 
 Tools, and what each returns:
 
@@ -17,7 +17,7 @@ Tools, and what each returns:
 - `get_citation`: the citation, DOI, BibTeX or RIS for a study.
 - `search_research_index`: our reading list of outside research, each work with a plain note on what it found and how solid it is.
 
-Evidence labels: confirmatory means tested against a rule written down before we looked at the data; exploratory means found while looking; interpretive means our reading of what the results mean.
+Evidence labels: confirmatory means tested against a rule written down before the test was run; exploratory means found while looking; interpretive means our reading of what the results mean.
 
 Technical details. Transport: Streamable HTTP, stateless JSON, protocol 2026-07-28 (per-request metadata,
 `server/discover`) and the earlier initialize-based versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05.

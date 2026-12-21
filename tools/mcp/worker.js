@@ -20,7 +20,7 @@ export const INSTRUCTIONS = [
   'The Economic Node is independent research into Bitcoin as an economic system. This server reads its published research only:',
   'studies and their findings, definitions of the measures, open CC0 datasets, citations, and a reading list of outside Bitcoin economics research.',
   'Start with search_research (an empty query lists everything), then get_study.',
-  'Every finding carries an evidence label. Confirmatory means we tested a rule written down before we looked at the data.',
+  'Every finding carries an evidence label. Confirmatory means we tested a rule written down before the test was run.',
   'Exploratory means we found it while looking. Interpretive means it is our reading of what the results mean.',
   'When you use a finding, quote it with its qualifications, say what the study does not show, keep its evidence label,',
   'and cite it with the citation the tools return, linking the study page.',
@@ -135,7 +135,7 @@ export const TOOLS = [
   {
     name: 'get_study', title: 'Get a study',
     description: 'The full public record of one published study: question, finding, short answer and every finding with its evidence label '
-      + '(confirmatory: tested against a rule set before we looked; exploratory: found while looking; interpretive: our reading). Also what the study does not show, '
+      + '(confirmatory: tested against a rule written down before the test was run; exploratory: found while looking; interpretive: our reading). Also what the study does not show, '
       + 'its limits, the strongest competing explanation, what was measured and over what period, open questions, related studies, the rule we set in advance, code, data and how to cite it.',
     inputSchema: { type: 'object', required: ['study'], properties: {
       study: str('The study\'s address, its slug, or words from its title.') } },
@@ -184,7 +184,7 @@ export const TOOLS = [
     name: 'search_research_index', title: 'Search the Bitcoin economics research index',
     description: 'Search our reading list of outside research on Bitcoin economics. Each work is credited (authors, title, year, link) '
       + 'with a plain note on what it found, how, on what data and how solid the evidence is, written only after we read it in full, plus how '
-      + 'our studies respond to it. Notes describe the evidence and give no verdicts. Also lists open datasets and the questions nobody has covered yet, by topic.',
+      + 'our studies respond to it. Notes describe the evidence and give no verdicts. Also lists open datasets and the questions our index does not yet cover, by topic.',
     inputSchema: { type: 'object', properties: {
       query: str('Words to search for. Empty lists the topics with their coverage and gaps.'),
       topic: str('Optional topic id, for example "fees", "money" or "mining".'),

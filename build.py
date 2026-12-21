@@ -2618,8 +2618,8 @@ MEDIA_KIT_BIO = ('The Economic Node is an independent research project in Bitcoi
 MEDIA_KIT_BOILERPLATE = ('The Economic Node is an independent research project that studies Bitcoin as an economic system. '
                          'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down and dated before the test is run. '
                          'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed. '
-                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, '
-                         'sells no products and has no token. theeconomicnode.com')
+                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the founder holds bitcoin, which we say openly. '
+                         'It sells no products and has no token. theeconomicnode.com/independence/')
 
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
