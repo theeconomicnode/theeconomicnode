@@ -3122,7 +3122,7 @@ def finish_study_pages():
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                 new = add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug'])
-                new = layer_contents(new)
+                new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3181,7 +3181,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}.layer-toc ul{margin:6px 0;padding-left:20px;line-height:1.8}.layer-toc .m{color:var(--ink3)}.fold{border-top:1px solid var(--line);font-family:var(--sans)}.fold>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.fold>summary::-webkit-details-marker{display:none}.fold>summary .ft{font-weight:650;font-size:1.05rem;color:var(--ink)}.fold>summary .ft::after{content:" +";color:var(--ink3);font-weight:400}.fold[open]>summary .ft::after{content:" \\2212"}.fold>summary .fm{font-size:var(--t-label);color:var(--ink3);white-space:nowrap}.fold>summary .fd{grid-column:1/-1;font-size:var(--t-small);color:var(--ink2);max-width:62ch}.fold .fold-body{padding:0 0 18px}.fold.sub{border:1px solid var(--line);border-radius:6px;padding:0 14px;margin:10px 0 22px}.fold.sub>summary{padding:10px 0}.fold.one>.fold-body>h3:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3456,10 +3456,12 @@ def add_label_key(doc):
 
 CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
 
-def _layer_citation(text):
+def _layer_citation(text, bib=None):
     # <!--tr-keep-->: shown in English on translated pages, and a DOI arriving later never takes a translation offline
+    # BibTeX shown here, not only behind the Cite link (12 of 100 simulated readers asked for it, Dec 21, 2026)
     return ('<!--tr-keep--><h3 id="how-to-cite">How to cite</h3><div class="cite note"><pre tabindex="0">' + html.escape(text)
-            + '</pre><p class="muted">Other formats and BibTeX: <a href="#cite">Cite</a>.</p></div><!--/tr-keep-->')
+            + '</pre>' + (('<p class="muted">BibTeX:</p><pre class="bib" tabindex="0">' + html.escape(bib) + '</pre>') if bib else '')
+            + '<p class="muted">Other formats' + ('' if bib else ' and BibTeX') + ' (RIS for Zotero, Mendeley and EndNote): <a href="#cite">Cite</a>.</p></div><!--/tr-keep-->')
 
 def add_layer_citation(doc, entry):
     """One citation per study (expert-reader audit, founder approval Dec 20, 2026: every study carried a hand-written
@@ -3468,7 +3470,8 @@ def add_layer_citation(doc, entry):
     DOI appears there when it is assigned and the version can never differ. Kept in English on translated pages."""
     if not CITE_MARK.search(doc): return doc
     rec = CORPUS.study_record(ROOT, S, REG, entry)
-    return CITE_MARK.sub(lambda m: _layer_citation(rec['citation']), doc, count=1)
+    bib = REUSE.bibtex_text(ROOT, S, entry)
+    return CITE_MARK.sub(lambda m: _layer_citation(rec['citation'], bib), doc, count=1)
 
 def add_kept_citation(doc, entry, v, year):
     """The same marker on a kept earlier version (/research/<slug>/v<N>/): that version's own citation, from the kept
@@ -3517,6 +3520,137 @@ def layer_contents(doc):
         if j < 0: continue
         body = body[:k] + toc + body[k:j] + back + body[j:]
         doc = doc[:m.end()] + body + doc[end:]
+    return doc
+
+# Regrouped layers (founder approval, Dec 21, 2026, after 200 simulated readers on #1 and F19; audits/study-sections-sim-2026-12-21):
+# the two closed layers keep every word but open on the blocks readers used and fold the rest into labelled groups.
+# English page only, like the layer's section list: fold titles are kept in English on translated pages (tr-keep), so no
+# segment of any translation changes.
+LAYER_FOLDS = {
+    'evidence': (
+        ('defs', 'Definitions, data and comparability', 'Definitions, where the data comes from, and how the measures were built and compared.'),
+        ('tests', 'Tests, results and uncertainty', 'The tests set in advance, their results, how uncertain the numbers are, and what was checked after the run.'),
+        ('robust', 'Robustness and alternatives', 'Alternative explanations, sensitivity checks and the table of what survives them.'),
+        ('prior', 'Prior work: what this adds', 'The sources we compared against and what this study adds to them. For readers who need the literature.'),
+        ('ref', "Further detail and the article's longer wording", "Chart notes, the article's sections in full and other detail. Some of it repeats the article."),
+    ),
+}
+_EV_PRIOR = re.compile(r'adds-to-earlier-work')
+_EV_ROBUST = re.compile(r'sensitiv|volatil|alternativ|robust|construction check|specification|made-up|other explanations', re.I)
+_EV_DEFS = re.compile(r'^(definitions|data source|how we (measured|counted)|what we measured|can the two measures|where .six confirmations|why round amounts)', re.I)
+_EV_TESTS = re.compile(r'\bresults?\b|fixed before|tested, before|we tested|^full results|results by|by (year|era|period|band)|each currency|uncertain|checked after|value velocity|turnover by|measured two ways|correction history|why the numbers changed', re.I)
+
+# A link to a block inside a closed fold opens the folds around it (browsers that do not do it themselves).
+FOLD_JS = ('<!--en-only--><script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);'
+           'for(var d=e&&e.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true;if(e)e.scrollIntoView()}'
+           'addEventListener("hashchange",o);if(document.readyState!=="loading")o();else addEventListener("DOMContentLoaded",o)})();</script><!--/en-only-->')
+
+def _plain_words(t): return len(re.sub(r'<[^>]+>', ' ', t).split())
+
+def _fold(fid, title, blurb, inner, sub=False, one=False):
+    n = _plain_words(inner)
+    return (f'<details class="fold{" sub" if sub else ""}{" one" if one else ""}" id="{fid}"><summary>'
+            f'<!--tr-keep:inline--><span class="ft">{html.escape(title)}</span><span class="fm">{n:,} words</span>'
+            f'<span class="fd">{html.escape(blurb)}</span><!--/tr-keep--></summary><div class="fold-body">{inner}</div></details>')
+
+def regroup_layers(doc, entry=None):
+    """Opens each closed layer on the blocks readers used and puts the rest in labelled folds. Idempotent; returns the
+    page unchanged when a layer's blocks cannot be split cleanly (a comment pair that spans two headings)."""
+    if 'class="fold' in doc: return doc
+    for lid in ('evidence', 'materials'):
+        m = re.search(r'<details class="layer" id="%s">.*?</summary>' % lid, doc, re.S)
+        if not m: continue
+        depth, end = 1, -1
+        for t in re.finditer(r'<details\b|</details>', doc[m.end():]):
+            depth += 1 if t.group(0) != '</details>' else -1
+            if depth == 0: end = m.end() + t.start(); break
+        if end < 0: continue
+        body = doc[m.end():end]
+        sec = re.search(r'<section aria-label="([^"]*)">\s*<h2 class="vh">(.*?)</h2>', body, re.S)
+        if not sec: continue
+        lead = body[:sec.start()]                      # anything between the layer's summary and its section (earlier-versions line)
+        rest = body[sec.end():]
+        rest = re.sub(r'<!--en-only--><nav class="layer-toc".*?</nav><!--/en-only-->', '', rest, flags=re.S)
+        rest = re.sub(r'<!--en-only--><p class="layer-back".*?</p><!--/en-only-->', '', rest, flags=re.S)
+        rest = rest.replace('</section>', '')
+        lit = re.search(r'<!--en-only--><div class="lit-std">.*?</div><!--/en-only-->', rest, re.S)
+        if lit: rest = rest.replace(lit.group(0), '', 1)   # the prior-work table follows the last block; it goes with "Prior work"
+        # split at each <h3>, keeping a comment marker that opens just before it with its block
+        cuts = []
+        for h in re.finditer(r'<h3\b', rest):
+            i = h.start()
+            mk = re.search(r'(?:<!--(?:en-only|tr-keep(?::\w+)?)-->)\s*$', rest[:i])
+            cuts.append(mk.start() if mk else i)
+        if len(cuts) < 3: continue
+        pre, blocks = rest[:cuts[0]], [rest[a:b] for a, b in zip(cuts, cuts[1:] + [len(rest)])]
+        ok = all(b.count('<!--en-only-->') == b.count('<!--/en-only-->') and len(re.findall(r'<!--tr-keep', b)) == b.count('<!--/tr-keep-->')
+                 and b.count('<details') == b.count('</details>') for b in blocks)
+        if not ok: continue
+        info = []
+        for b in blocks:
+            h = re.search(r'<h3([^>]*)>(.*?)</h3>', b, re.S)
+            bid = (re.search(r'\bid="([^"]+)"', h.group(1)) or [None, ''])[1]
+            info.append((bid, html.unescape(re.sub(r'<[^>]+>', '', h.group(2))).strip(), b))
+        opened, folds = [], collections.OrderedDict()
+        if lid == 'evidence':
+            gl = None
+            for bid, title, b in info:
+                if bid == 'technical-summary':
+                    opened.append(('fold', _fold('technical-summary-fold', 'Full technical summary',
+                                                 'The method and results in one paragraph, for readers who want it verbatim.', b, sub=True, one=True)))
+                elif bid in ('at-a-glance', 'outcome', 'findings', 'limits'): opened.append(('open', b))
+                else:
+                    if _EV_PRIOR.search(bid or ''): k = 'prior'
+                    elif bid == 'what-survives' or _EV_ROBUST.search(title): k = 'robust'
+                    elif bid in ('e-definitions', 'e-definitions-and-rules', 'data-source') or _EV_DEFS.search(title): k = 'defs'
+                    elif _EV_TESTS.search(title): k = 'tests'
+                    else: k = 'ref'
+                    folds.setdefault(k, []).append(b)
+            if not any(x[0] == 'open' for x in opened): continue
+        else:
+            for bid, title, b in info:
+                if bid in ('who-answers', 'data-and-code', 'how-to-cite', 'set-in-advance'): opened.append(('open', b))
+                elif bid == 'how-checked' or title.startswith('Audit trail'):
+                    t = re.search(r'(?:<div class="tblwrap"[^>]*>\s*)?<table\b.*?</table>(?:\s*</div>)?', b, re.S)
+                    if t and bid == 'how-checked':
+                        b = b[:t.start()] + _fold('checklist-fold', 'The checklist: every check and its date', 'Each check, with its date and outcome, in one table.', t.group(0), sub=True) + b[t.end():]
+                    opened.append(('open', b))
+                elif bid in ('measures-used', 'signed-files', 'archives'): folds.setdefault('files', []).append(b)
+                elif bid == 'revisions': folds.setdefault('revisions', []).append(b)
+                else: opened.append(('open', b))
+            if not any('id="who-answers"' in x[1] or 'id="data-and-code"' in x[1] for x in opened): continue
+        out = [lead, f'<section aria-label="{sec.group(1)}"><h2 class="vh">{sec.group(2)}</h2>']
+        toc = []
+        for kind, b in opened:
+            bid = (re.search(r'<h3[^>]*\bid="([^"]+)"[^>]*>(.*?)</h3>', b, re.S))
+            if kind == 'open' and bid: toc.append((bid.group(1), html.unescape(re.sub(r'<[^>]+>', '', bid.group(2))).strip(), ''))
+        if lid == 'evidence':
+            fold_out = []
+            for fid, title, blurb in LAYER_FOLDS['evidence']:
+                bl = folds.get(fid)
+                if not bl: continue
+                inner = ''.join(bl)
+                if fid == 'prior' and lit: inner += lit.group(0)
+                f = _fold('f-' + fid, title, blurb, inner)
+                fold_out.append(f); toc.append(('f-' + fid, title, f'{_plain_words(inner):,} words'))
+            if lit and 'prior' not in folds: fold_out.append(lit.group(0))
+            tail = ''.join(fold_out)
+        else:
+            fo = []
+            if folds.get('files'):
+                inner = ''.join(folds['files']); fo.append(_fold('f-files', 'Measures, signed files and independent copies', 'Shared definitions, checksums and signatures, and copies held outside this site.', inner))
+                toc.append(('f-files', 'Measures, signed files and independent copies', f'{_plain_words(inner):,} words'))
+            if folds.get('revisions'):
+                inner = ''.join(folds['revisions']); fo.append(_fold('f-revisions', 'Revision log', 'Every change to this study after publication, with its reason and whether it affects the conclusion.', inner, one=True))
+                toc.append(('f-revisions', 'Revision log', f'{_plain_words(inner):,} words'))
+            tail = ''.join(fo)
+        nav = ('<!--en-only--><nav class="layer-toc" aria-label="Sections of this layer" data-audio="skip"><b>In this section</b><ul>'
+               + ''.join(f'<li><a href="#{html.escape(i)}">{html.escape(t)}</a>' + (f' <span class="m">· {html.escape(w)}</span>' if w else '') + '</li>' for i, t, w in toc)
+               + '</ul></nav><!--/en-only-->')
+        out.append(nav); out.append(pre); out += [x[1] for x in opened]; out.append(tail); out.append('</section>')
+        if lid == 'materials': out.append(FOLD_JS)
+        out.append('<!--en-only--><p class="layer-back" data-audio="skip"><a href="#article">Back to the article</a></p><!--/en-only-->')
+        doc = doc[:m.end()] + '\n' + ''.join(out) + doc[end:]
     return doc
 
 def compact_top(doc, slug=None):
