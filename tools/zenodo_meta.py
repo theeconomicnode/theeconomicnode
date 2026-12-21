@@ -78,6 +78,23 @@ def related_study_ids(sj):
     return out
 
 
+def _citable_doi(other, root=None):
+    """The DOI to cite for one of our studies: its current version's, or, in the hours between a new
+    version going live and its DOI being minted, the DOI of the version it supersedes. Without this,
+    every study that names it would lose its reference line (and fail the metadata check) each time
+    the named study is revised."""
+    if other.get('doi'): return other['doi']
+    path = os.path.join(root or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'studies'),
+                        other.get('slug', ''), 'study.json')
+    try:
+        prev = json.load(open(path, encoding='utf-8')).get('supersedes') or []
+    except (OSError, ValueError):
+        return ''
+    for p in prev:
+        if isinstance(p, dict) and p.get('doi'): return p['doi']
+    return ''
+
+
 def zenodo(sj):
     url = f'{S["base_url"]}/research/{sj["slug"]}/'
     rel = [_rid(url, 'isVariantFormOf', 'publication-workingpaper')]
@@ -88,8 +105,9 @@ def zenodo(sj):
     ours = {str(s['id']): s for s in REG['studies']}
     for rid in related_study_ids(sj):
         other = ours.get(rid)
-        if other and other.get('doi') and other.get('date') and other['date'] < sj['date']:
-            rel.append(_rid(_doi_url(other['doi']), 'references', 'publication-workingpaper'))
+        doi = _citable_doi(other) if other else ''
+        if doi and other.get('date') and other['date'] < sj['date']:
+            rel.append(_rid(_doi_url(doi), 'references', 'publication-workingpaper'))
     for ref in sj.get('references') or []:
         doi = ref_doi(ref)
         if doi: rel.append(_rid(_doi_url(doi), 'cites'))
