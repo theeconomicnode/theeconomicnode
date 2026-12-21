@@ -1,4 +1,4 @@
-# Data for "Big bitcoin coins move faster, but the gap has narrowed"
+# Data for "On Bitcoin, big coins move faster, but the gap has narrowed"
 
 Aggregates only: totals per UTC day and size band. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 

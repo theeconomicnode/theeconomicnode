@@ -127,3 +127,37 @@ class BankTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ChartWarningTests(unittest.TestCase):
+    """A bank post attaches only a simple picture, never a page_only chart (warnings only; Dec 20, 2026)."""
+    def bank(self, td, chart, svg, page_only=False):
+        import json
+        sd = os.path.join(td, 'studies', 's'); os.makedirs(os.path.join(sd, 'outputs'))
+        json.dump({'slug': 's', 'charts': [{'file': chart, 'page_only': page_only}], 'key_chart': {'file': 'key.svg'}},
+                  open(os.path.join(sd, 'study.json'), 'w'))
+        open(os.path.join(sd, 'outputs', chart), 'w').write(svg)
+        return {'slug': 's', 'post': [{'id': 'p', 'chart': chart}], 'announcement': {'part': [{'text': 't'}]}}, sd
+
+    def run_w(self, chart, svg, page_only=False):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as td:
+            b, sd = self.bank(td, chart, svg, page_only)
+            with mock.patch.object(B, 'study_dir', return_value=sd):
+                return B.chart_warnings(b)
+
+    BARS = '<svg viewBox="0 0 600 400"><text>Dollar amounts: 3 in 100</text>' + ''.join(
+        f'<rect x="{i * 50}" y="10" width="30" height="{50 + i}" fill="#c2571a"/>' for i in range(3)) + '</svg>'
+
+    def test_simple_bars_pass(self):
+        self.assertEqual(self.run_w('a.svg', self.BARS), [])
+
+    def test_scatter_warns(self):
+        svg = '<svg viewBox="0 0 600 400">' + '<circle cx="1" cy="1" r="2"/>' * 60 + '</svg>'
+        W = self.run_w('a.svg', svg)
+        self.assertEqual(len(W), 1); self.assertIn('not a simple picture', W[0])
+
+    def test_page_only_warns(self):
+        W = self.run_w('a.svg', self.BARS, page_only=True)
+        self.assertEqual(len(W), 1); self.assertIn('page_only', W[0])

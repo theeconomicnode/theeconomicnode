@@ -65,6 +65,8 @@ for (const slug of [...new Set(list.map((c) => c.slug))]) {
   // Hide everything in a figure that is not the chart itself, and the reader-language notice.
   await page.addStyleTag({ content: 'figure .acts,figure .tbl,figure .read,figure details,figure .embed-here,.lang-note,.ln{display:none!important}' +
     'figure.fig{margin:0!important;border:0!important;box-shadow:none!important}' });
+  // Charts inside a folded layer (methods, materials) have no size until the layer is open.
+  await page.evaluate(() => document.querySelectorAll('details.layer').forEach((d) => { d.open = true; }));
   await page.waitForTimeout(400);
   for (const c of list.filter((x) => x.slug === slug)) {
     const el = await page.$(`figure#${c.figure}`);

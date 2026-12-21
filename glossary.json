@@ -271,6 +271,51 @@
    "limits": "Turnover of coins, not people. One owner moving a working balance many times raises it.",
    "measure": "value-turnover-by-band",
    "registry_version": "1"
+  },
+  {
+   "id": "block",
+   "term": "Block",
+   "topic": "words",
+   "plain": "A batch of transactions added to Bitcoin's record together. A new block arrives about every ten minutes, and each one has limited room.",
+   "how": "We count blocks in the order they were added and use the time a miner wrote into each one. The network aims for 144 blocks a day.",
+   "limits": "The time written in a block is set by its miner, not by an outside clock.",
+   "first_used": "when-bitcoin-blocks-come-slower-fees-rise"
+  },
+  {
+   "id": "change",
+   "term": "Change",
+   "topic": "words",
+   "plain": "The part of a payment that comes back to the sender. A coin is used up whole, so paying less than a coin holds sends the rest back as a new coin.",
+   "how": "Bitcoin's record does not mark which output is the change, so we count change like any other output.",
+   "limits": "Change makes a coin count as spent even when most of its bitcoin stays with the same owner.",
+   "first_used": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
+  },
+  {
+   "id": "fee",
+   "term": "Fee",
+   "topic": "words",
+   "plain": "What a transaction pays to be included in a block. The sender chooses the fee, and the miner of the block collects it.",
+   "how": "We measure fees as a rate: the sats paid for each unit of block space a transaction takes up (sats per virtual byte).",
+   "limits": "A fee shows what was paid, not why. The record does not show what a sender would have been willing to pay.",
+   "first_used": "when-bitcoin-blocks-come-slower-fees-rise"
+  },
+  {
+   "id": "miner",
+   "term": "Miner",
+   "topic": "words",
+   "plain": "Someone running machines that compete to add the next block. The winner collects that block's reward and the fees of the transactions in it.",
+   "how": "We see blocks, not the people behind them. Our mining studies measure the pace of blocks and the times written into them, added up over all miners.",
+   "limits": "Our studies report totals and do not identify individual miners.",
+   "first_used": "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+  },
+  {
+   "id": "wallet",
+   "term": "Wallet",
+   "topic": "words",
+   "plain": "Software or a device that holds the keys to someone's bitcoin and builds their transactions. One person can have many wallets, and a wallet usually holds several coins.",
+   "how": "Wallets do not appear in Bitcoin's record. We see only the coins and amounts that transactions create and use up.",
+   "limits": "We cannot tell which coins belong to the same wallet or person, so a move between someone's own wallets looks like any other transaction.",
+   "first_used": "does-anyone-price-in-bitcoin"
   }
  ]
 }
