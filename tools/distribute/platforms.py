@@ -11,8 +11,8 @@ Credentials come only from environment variables, which the GitHub Action fills 
   X         X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN, X_TOKEN_KEY (and X_ENABLED=true, since X charges per post).
             OAuth 2.0 user context: X refresh tokens are single-use, so each refresh's new token is saved, encrypted
             with X_TOKEN_KEY, in the state folder (distribution-log branch). See x_access_token().
-  YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Uploads stay
-            private until Google's API audit passes (distribution/SETUP.md, "YouTube").
+  YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Privacy is set on each
+            upload (not automatic); 1 quota unit each, 100 a day (distribution/SETUP.md, "YouTube").
   Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the weekly digest (digest.py), and a correction post's [article].
   Buffer    BUFFER_API_KEY, plus TIKTOK_ENABLED / INSTAGRAM_ENABLED / THREADS_ENABLED / FACEBOOK_ENABLED = true for each
             account connected in Buffer (founder decision, December 12, 2026). These four are mirrors: they receive the
@@ -565,8 +565,8 @@ def video_size(path):
 # ---- YouTube ------------------------------------------------------------------------------------------------------
 
 def youtube(post, parts):
-    """Uploads [video] with the YouTube Data API (resumable upload). Until the project passes Google's API audit,
-    YouTube locks API uploads to private; the record notes the requested privacy, not what YouTube applied."""
+    """Uploads [video] with the YouTube Data API (resumable upload). Privacy is set explicitly below (API uploads are not
+    private by default; Google's review closed Dec 21, 2026); an upload costs 1 quota unit, the limit is 100 a day."""
     import requests
     tok = _check(requests.post('https://oauth2.googleapis.com/token', timeout=TIMEOUT, data={
         'client_id': _env('YOUTUBE_CLIENT_ID'), 'client_secret': _env('YOUTUBE_CLIENT_SECRET'),

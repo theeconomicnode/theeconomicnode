@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Bitcoin'in herkese açık kaydı hangi soruları yanıtlayabilir?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Check whether a Bitcoin question can be answered from the blockchain",
-   "tr": "Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin"
+   "en": "Which Bitcoin questions can the public record answer?",
+   "tr": "Bitcoin'in herkese açık kaydı hangi soruları yanıtlayabilir?"
   },
   {
    "kind": "text",
-   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "\"Zincir üstü veriler gösteriyor ki\", Bitcoin yazılarında en sık kullanılan ifadelerden biridir ve en az denetlenenlerden biridir. Bazı sorular gerçekten Bitcoin'in herkese açık kaydından yanıtlanabilir. Bazıları ise yalnızca yanıtlanabilirmiş gibi görünür. Bir çalışma tasarlamadan önce sorusunu dört sınır türünden birine yerleştiririz; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz. Bu not, yayımlanmış çalışmalarımızdan örneklerle bu dört türü ortaya koyar; böylece herhangi bir iddiayı siz de aynı şekilde sınıflandırabilirsiniz."
+   "en": "Bitcoin's public record shows how much bitcoin moved and what fee was paid. It does not show who moved it, why, or from which country, because that was never written down. So when you read \"the data shows\", ask one thing first: is the claim about coins and transactions, or about people? This note gives four checks, with examples.",
+   "tr": "Bitcoin'in herkese açık kaydı, ne kadar bitcoin'in hareket ettiğini ve ne kadar ücret ödendiğini gösterir. Kimin hareket ettirdiğini, nedenini ya da hangi ülkeden olduğunu göstermez, çünkü bunlar hiç yazılmadı. Bu yüzden \"veriler gösteriyor ki\" ifadesini okuduğunuzda önce tek bir şey sorun: iddia coin'ler (bitcoin'in ayrı birer parçaları) ve işlemler hakkında mı, yoksa kişiler hakkında mı? Bu not, örneklerle birlikte dört kontrol sunar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> \"How often is bitcoin spent?\" can be answered from the record. \"How many people use Bitcoin?\" cannot, because the record lists transactions and amounts, not people.",
+   "tr": "<b>Örneğin:</b> \"Bitcoin ne sıklıkla harcanıyor?\" sorusu (burada harcanmak, taşınmak demektir; bunun ödeme olması gerekmez) kayıttan yanıtlanabilir. \"Kaç kişi Bitcoin kullanıyor?\" sorusu yanıtlanamaz, çünkü kayıt kişileri değil, işlemleri ve tutarları listeler."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Yöntem notu: yöntemsel bir açıklamadır, ampirik bir bulgu değildir.</b> Nasıl çalıştığımızı anlatır. Hiçbir sonuç bildirmez, bir sonuç türü taşımaz ve çalışma olarak sayılmaz."
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Bu sayfa hakkında:</b> çalışma biçimimizi açıklar. Çalışmalarımızdan biri değildir ve yeni bir bulgu bildirmez."
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "\"Zincir üstü veriler gösteriyor ki\", Bitcoin yazılarında en sık kullanılan ifadelerden biridir ve en az denetlenenlerden biridir. Bazı sorular gerçekten Bitcoin'in herkese açık kaydından yanıtlanabilir. Bazıları ise yalnızca yanıtlanabilirmiş gibi görünür. Bir çalışma tasarlamadan önce sorusunu dört sınır türünden birine yerleştiririz; bu dört türe birlikte gözlemlenebilirlik sınırı diyoruz. Bu not, yayımlanmış çalışmalarımızdan örneklerle bu dört türü ortaya koyar; böylece herhangi bir iddiayı siz de aynı şekilde sınıflandırabilirsiniz."
   },
   {
    "kind": "text",
@@ -139,8 +149,8 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "Bu sınırların bir kısmı kolay gözden kaçar, çünkü zincirden elde edilen bir ölçüt, bu sınırların geçerli olduğu soruları yanıtlıyor gibi görünür. Bir coin'in harcandığı andaki yaşı kesindir, ama kimsenin bitcoin'i ne kadar süre elinde tuttuğu anlamına gelmez: coin'leri kişinin kendi cüzdanları arasında taşımak yaşı yeniden sıfırlar. <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [Bitcoin'de küçük coinler daha sık harcanır] adlı çalışmamız mevcut coin'lerin ne sıklıkla harcandığını ölçer ve insanlar hakkında hiçbir şey söylemediğini açıkça belirtir. Aynı türden ikinci bir sınır ekler: kayıp coin'ler sayımda kalır ve hiç harcanmayan çok eski coin'lerle aynı görünür; zincir bunları birbirinden ayırmanın bir yolunu sunmaz."
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is known exactly in blocks, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "Bu sınırların bazılarını gözden kaçırmak kolaydır, çünkü bir zincir ölçüsü onlara yanıt veriyormuş gibi görünür. Bir coin'in harcandığı andaki yaşı blok cinsinden tam olarak bilinir, ama bu, birinin bitcoin'i ne kadar süre elinde tuttuğu değildir: coin'leri kişinin kendi cüzdanları arasında taşımak yaşı yeniden sıfırdan başlatır. <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?] çalışmamız, mevcut coin'lerin ne sıklıkla harcandığını ölçer ve kişiler hakkında hiçbir şey söylemediğini açıkça belirtir. Aynı türden ikinci bir sınır ekler: kaybolmuş coin'ler sayıma dahil kalır ve hiç harcanmayan çok eski coin'lerle tamamen aynı görünür; zincir onları ayırt etmenin bir yolunu sunmaz."
   },
   {
    "kind": "text",
@@ -164,8 +174,8 @@
   },
   {
    "kind": "text",
-   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "Bu çalışma %1'lik bir örneklemle keşif yaptı, sonra tüm zinciri yeniden kurup her çeyreğin başında mevcut olan, 1.000 sats veya daha büyük her coin'i ölçtü. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] adlı çalışmamız kapatamadığı bir boşluğu kaydeder: tutarın büyüklüğüyle ölçeklenen bir yuvarlak bitcoin tutarları testi, çalışma için çıkarılan veri kümesinde yer almayan verilere ihtiyaç duyar; bu yüzden sorunun bu kısmı sonraki bir taramaya kadar sınanmamış kalır."
+   "en": "The small-coins study above explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "Yukarıdaki küçük coin'ler çalışması %1'lik bir örneklemle keşif yaptı, ardından her çeyreğin başında 1.000 sats veya daha fazla olan mevcut her coin'i ölçmek için tüm zinciri yeniden kurdu. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] çalışmamız, kapatamadığı bir boşluğu kaydeder: tutarın büyüklüğüyle ölçeklenen, yuvarlak bitcoin tutarlarına ilişkin bir test, çalışmanın çıkarılan veri kümesinin içermediği verilere ihtiyaç duyar; bu yüzden sorunun o kısmı sonraki bir taramaya kadar sınanmamış kalır."
   },
   {
    "kind": "text",
@@ -179,8 +189,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
-   "tr": "Zincirde fiyat yoktur. Dolarla ilgili her soru için dış bir fiyat serisi gerekir. Bu çalışma tutarların dolar cinsinden yuvarlak olup olmadığını sorar; bu yüzden her çıktıyı dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler ve sakin gün kontrolünde bir borsanın her güne ait en yüksek ve en düşük fiyatını kullanır. İkisi de sayfada sınırlarıyla birlikte dış veri olarak etiketlenmiştir."
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. The round-amounts study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": "Zincirde fiyat yoktur. Dolarla ilgili her soru, dışarıdan bir fiyat serisi gerektirir. Yuvarlak tutarlar çalışması, tutarların dolar cinsinden yuvarlak olup olmadığını sorar; bu yüzden her çıktıyı dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler ve sakin gün kontrolü, bir borsadan alınan her günün en yüksek ve en düşük fiyatını kullanır. İkisi de sayfada, sınırlarıyla birlikte dış veri olarak etiketlenmiştir."
   },
   {
    "kind": "text",
@@ -199,8 +209,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "Bazen yanıt verinin içindedir, ama ölçüm aracı fazla kabadır. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Kimse bitcoin cinsinden fiyatlıyor mu?] her çıktıyı günün kapanış fiyatıyla eşleştirir; bu yüzden yuvarlak bir dolar tutarı olarak girilmiş bir ödeme, fiyat gün içinde çok hareket ettiğinde gözden kaçabilir. 2025'te en sakin günlerde küçük çıktıların %5,5'i dolar cinsinden yuvarlaktı (rastlantıyla beklenen pay çıkarıldıktan sonra); en oynak günlerde %1,2. Bu farkın bir kısmı tespitin kaçırılmasından, bir kısmı farklı faaliyetten kaynaklanır; çünkü bitcoin cinsinden yuvarlak tutarlı çıktıların payı da oynak günlerde arttı. Günlük fiyatlarla ikisi tam olarak ayrılamaz; saatlik ya da blok başına fiyatlarla ayrılabilir hale gelebilir."
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "Bazen yanıt verinin içindedir, ama ölçüm aracı fazla kabadır. <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] her çıktıyı o günün kapanış fiyatıyla eşleştirir; bu yüzden fiyat gün içinde çok oynadığında, yuvarlak bir dolar tutarı olarak girilmiş bir ödeme gözden kaçabilir. 2025'in en sakin günlerinde küçük çıktıların %5,5'i dolar cinsinden yuvarlaktı (tesadüf düşüldükten sonra); en oynak günlerde %1,2'si. Bu farkın bir kısmı gözden kaçan tespitten, bir kısmı farklı etkinlikten kaynaklanır; çünkü bitcoin cinsinden yuvarlak payı da oynak günlerde arttı. Günlük fiyatlarla ikisi tam olarak ayrılamaz; her saat ya da her blok için fiyatlar ayırabilir."
   },
   {
    "kind": "text",
@@ -264,6 +274,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> It measures how often bitcoin is spent, and says plainly that it cannot speak about people.",
+   "tr": "<b>Sırada bunu okuyun:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?] Bitcoin'in ne sıklıkla harcandığını ölçer ve kişiler hakkında konuşamayacağını açıkça belirtir."
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "Bu not hakkında"
   },
@@ -286,6 +301,16 @@
    "kind": "text",
    "en": "December 13, 2026",
    "tr": "13 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Güncellendi"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 Aralık 2026"
   },
   {
    "kind": "text",
@@ -324,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
-   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Bitcoin sorusu blokzincirden yanıtlanabilir mi, kontrol edin]. Yöntem notu. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+   "en": "The Economic Node (2026). Which Bitcoin questions can the public record answer?. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Bitcoin'in herkese açık kaydı hangi soruları yanıtlayabilir?. Yöntem notu. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
   }
  ]
 }
