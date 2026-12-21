@@ -1,0 +1,17 @@
+Role-play test of charts. Use the Read tool on each image file named below, then the Write tool once for your result. No other tools.
+
+Each image is one chart exactly as it appears on a phone inside an article: title, subtitle, the chart, a "How to read this" note, source line. The reader has read the article's first lines (given with each image) and then reaches the chart.
+Simulate these readers one after another, each independently. None has ever owned, bought or studied bitcoin; each knows only that it is "internet money whose price goes up and down". They are on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. "Patience" is the starting budget: it shrinks when a passage is hard, dense with figures or jargon, or gives them nothing they care about, and it stretches when the text keeps rewarding them. Real phone readers mostly do not finish pages; many leave within seconds.
+
+Each reader looks at each chart as real people do: title first, then the shapes, and the note only if they still care. Judge each chart separately.
+
+Write a JSON array, one object per reader AND chart, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "chart":"A", "seconds": <how long they look>, "read_title": true|false, "read_note": "all"|"first_sentence"|"none", "sayback":"<what they think the chart shows, one sentence>", "sayback_correct": true|false, "wrong_belief":"yes"|"no"|"unsure", "got_it_from":"title"|"shapes"|"note"|"did_not_get_it", "keeps_reading": true|false (do they keep reading the article after it), "trip":"<the one exact word, label or element that cost them most, or empty>"}
+
+Then reply with one line: "written".
+
+{PAGE}
+Output file: {OUT}
