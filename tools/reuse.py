@@ -36,8 +36,22 @@ def _bib_escape(t):
     return re.sub(r'([&%$#_{}])', r'\\\1', str(t or ''))
 
 
+def bibtex_text(root, site, entry):
+    """The study's own BibTeX record (the first record of cite.bib), shown in the materials layer."""
+    return _cite_records(root, site, entry)[0].rstrip()
+
+
 def citation_files(root, site, entry, dest):
     """Writes cite.bib and cite.ris for one published study into dest. Returns their names."""
+    _, bib, ris = _cite_records(root, site, entry)
+    os.makedirs(dest, exist_ok=True)
+    open(os.path.join(dest, 'cite.bib'), 'w', encoding='utf-8').write('\n'.join(bib))
+    open(os.path.join(dest, 'cite.ris'), 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ris))
+    return ['cite.bib', 'cite.ris']
+
+
+def _cite_records(root, site, entry):
+    """(first BibTeX record, all BibTeX lines, all RIS lines) of one published study."""
     sj = _sj(root, entry['slug'])
     url = f'{site["base_url"]}/research/{entry["slug"]}/'
     date = sj.get('date') or entry.get('date') or ''
@@ -72,10 +86,7 @@ def citation_files(root, site, entry, dest):
            'TY  - DATA', 'AU  - The Economic Node', f'TI  - Data for "{entry["title"]}"', f'PY  - {year}', 'PB  - The Economic Node',
            f'ET  - {version}', f'UR  - {data_url}'] + ([f'DO  - {doi}'] if doi else []) + \
           ['N1  - Aggregate data, CC0 1.0.', 'ER  - ', '']
-    os.makedirs(dest, exist_ok=True)
-    open(os.path.join(dest, 'cite.bib'), 'w', encoding='utf-8').write('\n'.join(bib))
-    open(os.path.join(dest, 'cite.ris'), 'w', encoding='utf-8', newline='\r\n').write('\n'.join(ris))
-    return ['cite.bib', 'cite.ris']
+    return '\n'.join(bib[:next((i for i, l in enumerate(bib) if l == ''), len(bib))]), bib, ris
 
 
 def column_meanings(readme_text, filename, columns):

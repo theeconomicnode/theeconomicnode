@@ -136,9 +136,9 @@ def line_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
     return foot(s, H, note or 'Points above the placebo depths, deciding baseline. Descriptive. ' + SRC, th, z, bare)
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: years shown for context, not compared
-BARS_T = ('Bitcoin: the spike in coins spent at one hour old shrank about 7 times',
-          'Coins spent at about one hour old, above the number expected from neighbouring ages (+25 = a quarter more), by year')
-BARS_READ = ('How to read: +25 means about a quarter more coins spent at that age than nearby ages predict. '
+BARS_T = ('Bitcoin: one hour after arriving, coins were spent far less unusually by 2022–25',
+          'Coins spent about an hour (6 confirmations) after arriving, above the number expected from neighbouring ages, by year')
+BARS_READ = ('How to read: +25 means about a quarter more coins spent at that age than expected from neighbouring ages. '
              'Bars: percentage points. Orange: the years compared.')
 BARS_NOTE = 'Bitcoin, 2015 to 2025. This counts coins, not people or waits. Source: theeconomicnode.com'
 
@@ -206,7 +206,7 @@ def bar_rows(r):
 
 def bars_desc(rows):
     e = [v for y, v, c in rows if c and y <= 2018]; l = [v for y, v, c in rows if c and y >= 2022]
-    return ('Extra spending of coins six to seven blocks old, in percentage points above what nearby ages predict, by year: '
+    return ('Coins spent at about one hour old, in percentage points above the number expected from neighbouring ages, by year: '
             + '; '.join(f'{y} {v:+.1f}' for y, v, _ in rows) + f'. Average of the yearly values 2015 to 2018 {sum(e) / len(e):+.1f}; 2022 to 2025 {sum(l) / len(l):+.1f}.')
 
 
