@@ -212,7 +212,24 @@ def heldout_svg(r, th, W=600, bare=False, desc=''):
     return close(s, W, H, th, bare, desc)
 
 
+def gap_svg(r, th, W=600, bare=False, desc=''):
+    """Three bars: the fitted top-to-bottom gap (implied 100+ BTC over smallest-size turnover, P009c H2) in each period."""
+    vals = [(lab, r['H2']['implied_b8_b1_by_era'][e]) for e, lab in (ERAS[0], ERAS[2])]  # 2020-22 depends on how the gap is counted: layer 2
+    T = 0 if bare else 76
+    H = T + 12 + 2 * 52 + 20 + (0 if bare else 26)
+    s = frame(W, H, th, 'The size gap narrowed after 2022', 'Fitted gap in how often the biggest and smallest coins were spent', bare, T)
+    L, R = 100, W - 100
+    x = lambda v: L + (R - L) * v / 60
+    for i, (lab, v) in enumerate(vals):
+        yy = T + 16 + i * 52
+        s.append(f'<text x="16" y="{yy + 24}" {F} font-size="15" fill="{th["ink"]}">{lab}</text>')
+        s.append(f'<rect x="{L}" y="{yy}" width="{x(v) - L:.1f}" height="34" fill="{th["e%d" % (2 * i)]}" fill-opacity="{th["eop"][2 * i]}"/>')
+        s.append(f'<text x="{x(v) + 10:.1f}" y="{yy + 24}" {F} font-size="16" font-weight="650" fill="{th["ink"]}">{v:.2g} times</text>')
+    return close(s, W, H, th, bare, desc)
+
+
 CHARTS = {
+    'gap': (gap_svg, 'Bar chart of the fitted top-to-bottom gap in how often coins were spent, across all eight coin sizes: about 54 times in 2014-19 and 6.5 times in 2023-25 (2020-22 depends on how the gap is counted).'),
     'eras': (eras_svg, 'Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale. The smallest coins turned over 0.66, 0.65 and 1.95 times a year; coins of 100 BTC or more 43.7, 74.4 and 16.8 times. In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together.'),
     'heatmap': (heat_svg, 'Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.'),
     'slope': (slope_svg, 'Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.'),

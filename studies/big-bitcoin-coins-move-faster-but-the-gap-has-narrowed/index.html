@@ -165,10 +165,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
-<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.2 · Published December 14, 2026</span></p>
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.3 · Published December 14, 2026</span></p>
 <h1>On Bitcoin, big coins move faster, but the gap has narrowed</h1>
 <p class="lede">With cash, the size of a note is a clue. The <a href="https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html">European Central Bank</a> has estimated that in 2019 large euro banknotes were widely held as savings. Is bitcoin the same?</p>
-<p>Bitcoin does not sit in one lump. It sits in separate pieces, each created by one transaction and used up whole by a later one. These pieces are called coins, and they can be any size. Some are tiny. Some are huge.</p>
+<p>Bitcoin does not sit in one lump. It sits in separate pieces, each created by one transaction and used up whole by a later one. These pieces are called <a href="/glossary/#coin">coins</a>, and they can be any size. Some are tiny. Some are huge.</p>
 <p>So we looked at Bitcoin's public record and asked: do the big coins sit still, the way big banknotes are often kept as savings?</p>
 <p>Not by this measure. From 2014 to 2025, bitcoin in the biggest coins was spent far more often than bitcoin in small ones. That is about coins moving, not about whether anyone was saving. And the difference between big and small shrank a great deal.</p>
 
@@ -181,12 +181,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>From 2014 to 2025, bitcoin in big coins was moved more often than bitcoin in small ones.</b> For each coin size, we compared the bitcoin spent in a year with the bitcoin held on an average day. For the biggest coins, of 100 bitcoin or more each, that figure was about 39 times the figure for the smallest coins we counted, worth under 0.0001 bitcoin each (smaller ones were left out). No single coin moved 39 times: every coin is spent only once.</li>
-<li><b>The difference shrank.</b> We sorted coins into eight sizes. Using all eight together, bitcoin in the biggest coins was spent about 54 times as often as in the smallest in 2014–19, and about 6.5 times in 2023–25. The years between, 2020–22, depend on how you count. Using all eight sizes, the gap was already smaller. Comparing only the biggest with the smallest, it was at its widest.</li>
-<li><b>The very high rate for the biggest coins in 2020–22 has not come back so far.</b> In 2026, up to early December, bitcoin in coins of 100 bitcoin or more was spent at a yearly rate of 18 times the amount held. In 2023–25 it was 17. In 2020–22 it was 74.</li>
-<li><b>What it doesn't show:</b> who holds these coins or why they move. This is about coins, not people. A coin also counts as moved when its owner shifts it between their own wallets.</li>
+<li><b>Bitcoin in big coins moved more often than bitcoin in small ones, 2014–2025.</b> For the amount held, coins of 100 bitcoin or more were spent about 39 times as often as the smallest coins counted (under 0.0001 bitcoin). No coin moved 39 times; each is spent once.</li>
+<li><b>The gap shrank.</b> Across eight coin sizes it went from about 54 times in 2014–19 to about 6.5 times in 2023–25. The years 2020–22 depend on how you count.</li>
+<li><b>The 2020–22 spike has not returned.</b> In 2026, to early December, coins of 100 bitcoin or more were spent 18 times a year for the amount held (17 in 2023–25, 74 in 2020–22).</li>
+<li><b>What it doesn't show:</b> who holds these coins or why they move. A move between one owner's own wallets counts.</li>
 </ul>
-<p>Below: how the gap narrowed from both ends, not only at the top, and whether the change says anything about how holders behave.</p>
+<p>Below: how the gap narrowed from both ends, and what that does not tell us about holders.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
@@ -196,8 +196,148 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>When you see Bitcoin activity described by coin size, remember two things. Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does.</p>
 <p>Think of the notes in your own wallet. A banknote's size is fixed when it is printed. A coin's size is whatever amount a transaction creates: a payment, or the change coming back. So the comparison with cash only goes so far. With euro banknotes, the <a href="https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html">European Central Bank</a> has estimated that large notes were widely held as savings. On Bitcoin, from 2014 to 2025, a coin's size was linked to how often it was spent. But the link changed over time, and the record cannot say whether anyone was saving.</p>
 
+<figure class="fig" id="chart-gap">
+<p class="ctitle">Big coins on Bitcoin were spent 54 times as often as small ones, then 6.5 times</p>
+<p class="csub">Fitted across eight sizes: how many times as often the biggest coins were spent as the smallest, for the amount held</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 136" width="600" height="136" role="img">
+<text x="16" y="40" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2014–19</text>
+<rect x="100" y="16" width="359.5" height="34" fill="var(--btc)" fill-opacity="0.3"/>
+<text x="469.5" y="40" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">54 times</text>
+<text x="16" y="92" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2023–25</text>
+<rect x="100" y="68" width="43.4" height="34" fill="var(--btc)" fill-opacity="1"/>
+<text x="153.4" y="92" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">6.5 times</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 136" width="420" height="136" role="img">
+<text x="16" y="40" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2014–19</text>
+<rect x="100" y="16" width="197.7" height="34" fill="var(--btc)" fill-opacity="0.3"/>
+<text x="307.7" y="40" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">54 times</text>
+<text x="16" y="92" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2023–25</text>
+<rect x="100" y="68" width="23.9" height="34" fill="var(--btc)" fill-opacity="1"/>
+<text x="133.9" y="92" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">6.5 times</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each bar is one period, and a longer bar is a bigger gap. In 2014–19 bitcoin in the biggest coins was spent about 54 times as often as in the smallest; in 2023–25, about 6.5 times. These are fitted across all eight sizes. The years between depend on how you count.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Period</th><th scope="col">Fitted gap, biggest coins versus smallest (times as often, for the amount held)</th></tr></thead><tbody><tr><th scope="row">2014–19</th><td>53.9</td></tr><tr><th scope="row">2023–25</th><td>6.5</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node. Coins, not people; transfers between one owner's wallets count. 2020–22 is in the full results.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>After 2022 the coin sizes moved toward each other, and not only at the top. Three things happened at once.</p>
+<p>Coins from 0.01 to 1 bitcoin slowed. They were spent a fifth to a third as often in 2023–25 as in 2014–19.</p>
+<p>The smallest coins sped up, from less than once a year to about twice.</p>
+<p>The largest slowed too. Coins of 100 bitcoin or more went from 44 times a year in 2014–19, and 74 in 2020–22, to 17.</p>
+<p>So from 2014 to 2025 the gap was not fixed. In every period, the biggest coins were spent more often than the smallest, but by very different amounts. These are rates for each size as a whole, not counts of how often any one coin moved.</p>
+
+<figure class="fig" id="chart-heldout">
+<p class="ctitle">In 2026 so far, Bitcoin's biggest coins were spent 18 times a year, like 2023–25</p>
+<p class="csub">Times a year the bitcoin held in coins of 100 BTC or more was spent (coins, not people)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" width="600" height="248" role="img">
+<text x="16" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2014–19</text>
+<line x1="150" y1="30" x2="357.7" y2="30" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="357.7" cy="30" r="8" fill="var(--ink3)"/>
+<text x="371.7" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">43.7</text>
+<text x="16" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2020–22</text>
+<line x1="150" y1="82" x2="503.5" y2="82" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="503.5" cy="82" r="8" fill="var(--ink3)"/>
+<text x="517.5" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">74.4</text>
+<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2023–25</text>
+<line x1="150" y1="134" x2="229.9" y2="134" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="229.9" cy="134" r="8" fill="var(--ink3)"/>
+<text x="243.9" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">16.8</text>
+<text x="16" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">2026 so far</text>
+<line x1="150" y1="186" x2="235.7" y2="186" stroke="var(--btc)" stroke-width="3"/>
+<circle cx="235.7" cy="186" r="8" fill="var(--bg)" stroke="var(--btc)" stroke-width="3"/>
+<text x="249.7" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18.0</text>
+<line x1="150" y1="12" x2="150" y2="200" stroke="var(--line)"/>
+<text x="16" y="238" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">2026 to December 8, scaled up to a full year; not looked at before the test.</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 248" width="420" height="248" role="img">
+<text x="16" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2014–19</text>
+<line x1="150" y1="30" x2="259.3" y2="30" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="259.3" cy="30" r="8" fill="var(--ink3)"/>
+<text x="273.3" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">43.7</text>
+<text x="16" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2020–22</text>
+<line x1="150" y1="82" x2="336.1" y2="82" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="336.1" cy="82" r="8" fill="var(--ink3)"/>
+<text x="350.1" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">74.4</text>
+<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2023–25</text>
+<line x1="150" y1="134" x2="192.1" y2="134" stroke="var(--ink3)" stroke-width="3"/>
+<circle cx="192.1" cy="134" r="8" fill="var(--ink3)"/>
+<text x="206.1" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">16.8</text>
+<text x="16" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">2026 so far</text>
+<line x1="150" y1="186" x2="195.1" y2="186" stroke="var(--btc)" stroke-width="3"/>
+<circle cx="195.1" cy="186" r="8" fill="var(--bg)" stroke="var(--btc)" stroke-width="3"/>
+<text x="209.1" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18.0</text>
+<line x1="150" y1="12" x2="150" y2="200" stroke="var(--line)"/>
+<text x="16" y="238" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">2026 to December 8, scaled up to a full year.</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line ends at the yearly rate for coins of 100 BTC or more in one period. The hollow dot is 2026 to December 8, scaled up to a full year. At 18.0, it sits close to 2023–25 (16.8) and far below 2020–22 (74.4).</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Period</th><th scope="col">Times a year coins of 100 BTC or more were spent, for the amount held</th></tr></thead><tbody><tr><th scope="row">2014–19</th><td>43.7</td></tr><tr><th scope="row">2020–22</th><td>74.4</td></tr><tr><th scope="row">2023–25</th><td>16.8</td></tr><tr><th scope="row">2026 to December 8 (annualised)</th><td>18.0</td></tr></tbody></table></div></details>
+<p class="src">Source: The Economic Node. Coins, not people.</p>
+</figure>
+
+<p>For coins of 100 bitcoin or more, 2026 up to December 8 is consistent with 2023–25. One unfinished year cannot show that the pattern has lasted.</p>
+
+<h2>The strongest counterargument</h2>
+<p>The narrowing need not mean that holders changed their habits. It could come from a few large operators changing how they manage wallets. Fees could have made small coins costlier or cheaper to move in different years. Or more bitcoin could have settled into middle-sized coins that are held, without any change in how often anyone spends.</p>
+<p>A simple breakdown of each size's change between 2016 and 2025, into bitcoin spent and bitcoin held, is in <a href="#alternatives">Methods and full results</a>. It cannot say who did either. So one question stays open: does the change reflect how individual holders behave?</p>
+
+<h2>How we measured, in short</h2>
+<p>Take one size: coins of 100 BTC or more. We added up the bitcoin spent from coins of that size in a year. We divided it by the bitcoin held in coins of that size on an average day. Averaged over 2014 to 2025, the answer was about 45 a year.</p>
+<p>So in an average year the bitcoin spent was about 45 times the amount held. It does not mean each coin moved 45 times: every coin is spent only once, and many never move. We did the same for all eight sizes, which we call <a href="/glossary/#size-band">size bands</a>. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">why a transaction is not always a payment</a>).</p>
+<p>The full method, with every size and year, is in <a href="#how-we-measured">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<p>Three limits matter most:</p>
+<ul>
+<li><b>Coins, not people.</b> We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together.</li>
+<li><b>Bands in bitcoin, not dollars.</b> The bands are in bitcoin, so their dollar value changed a great deal over time.</li>
+<li><b>What is left out.</b> Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all.</li>
+</ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>Why did the amount held in coins of 0.001 to 1 BTC grow so much between 2016 and 2025?</li><li>Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. (Technically, an "unspent transaction output".) A wallet balance is usually several coins.</p></div>
+<div class="qa"><h3>Why do the periods end in 2019, 2022 and 2025?</h3><p>2014–19 is the earlier record, 2020–22 the peak for the largest coins and 2023–25 the years since. We chose them after a first look at yearly figures had shown the 2020–22 peak. We fixed them, with the rules for judging them, before running the period test. 2026 had not been looked at.</p></div>
+<div class="qa"><h3>Does this mean big holders are spending?</h3><p>Not necessarily. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We measure coins being used up, not people buying or selling.</p></div>
+<div class="qa"><h3>Were coins of 10,000 BTC or more unimportant in the 2020–22 peak?</h3><p>No. They made up more than half of the bitcoin spent from coins of 100 BTC or more in 2020–22. But taking them out would lower how often that group was spent by at most 47%, short of the half we set as the bar. So the data cannot establish that the busy period rested on them.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. Only daily totals by size band are published. No address, transaction or holder is identified.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>No. The published numbers come from runs of code fixed in advance. Any revision would be published as a new, dated version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every band, period and year, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
+<p>From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardizing each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Size gradient supported; era dependence supported; extreme-coin sensitivity not supported; 2026 consistent with 2023–25.</b> Three tests, each fixed before it was run. P09 was frozen before the scan-2 output was opened. P009c's periods were chosen after exploration had shown the 2020–22 peak, so H1 and H2 are pre-specified checks on explored data, not held-out confirmation; only H4 (2026) used data held back until the test: P09 (banknote prediction, not supported, opposite signs), P009b (construction, gradient survives) and P009c (eras: H1, H2, H4 supported; H3 not supported).</p>
+<p class="muted" style="font-size:var(--t-small)">Our words: "supported", "unresolved" and "not supported" are the outcome classes each protocol set before its run. A "bar" is the size an effect had to reach to count. A "band" is one of the eight coin sizes (b1 the smallest, b8 the largest). "Territory" is our own grouping of research areas.</p>
+<p class="muted" style="font-size:var(--t-small)">Multiple tests: nine hypotheses across three protocols (two, three and four), plus one secondary check. Each was judged against its own bar, fixed in advance. No correction for multiple tests was made, and each interval is a 95% interval on its own, not jointly with the others.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025, with 2026 to December 8 held out · Data from our own full node</p>
+<ul class="notes">
+<li><b>How to read the intervals:</b> month-block bootstrap intervals (3-month blocks within each period, 1,000 resamples) describe how sensitive a figure is to particular months, not population sampling uncertainty. The periods are historical stretches, not independent samples, and are reported as observed differences.</li>
+<li><b>Coin movement, not economic transfers:</b> turnover includes transfers between one owner's wallets, change outputs and consolidation.</li>
+<li><b>Discovery and test:</b> the 2020–22 activity of coins of 10,000 BTC or more was found while exploring, before P009c was written; P009c measures its size and robustness, it did not discover it. Yearly turnover by band (2014–2025) had been seen before P009c; turnover without coins of 10,000 BTC or more, and every 2026 figure, had not.</li>
+</ul>
+<h3>Turnover by period</h3>
+<p class="muted small">In the research files this is protocol P009c.</p>
+<p>Value turnover per year; mean age at spending in days (coin-weighted). For a size band and a period:</p>
+<pre>turnover = 365.25 × (sats spent from the band in the period) ÷ (sum over the period's days of the band's end-of-day stock in sats)</pre>
+<p class="muted small">Each cell is a total over every coin of that size, not a sample: 2014–19 covers 72 months, 2020–22 and 2023–25 cover 36 months each, and 2026 runs from January 1 to December 8. Intervals, where given below, come from resampling those months (3-month blocks, 1,000 resamples) and say how much a figure depends on particular months.</p>
+<div class="tbl on"><table><thead><tr><th>Coin size</th><th>2014–19</th><th>2020–22</th><th>2023–25</th><th>2026 (to Dec 8)</th><th>Mean age at spending 2014–19 / 2020–22 / 2023–25</th></tr></thead><tbody><tr><td>1k–10k sats</td><td>0.7</td><td>0.7</td><td>1.9</td><td>1.9</td><td>181 / 136 / 60 days</td></tr><tr><td>10k–100k sats</td><td>2.4</td><td>3.8</td><td>4.8</td><td>6.6</td><td>101 / 55 / 44 days</td></tr><tr><td>0.001–0.01 BTC</td><td>8.5</td><td>7.6</td><td>5.2</td><td>4.8</td><td>25 / 28 / 39 days</td></tr><tr><td>0.01–0.1 BTC</td><td>13.6</td><td>8.5</td><td>4.1</td><td>3.3</td><td>16 / 23 / 42 days</td></tr><tr><td>0.1–1 BTC</td><td>23.5</td><td>10.1</td><td>4.6</td><td>4.1</td><td>10 / 20 / 45 days</td></tr><tr><td>1–10 BTC</td><td>37.0</td><td>18.3</td><td>10.6</td><td>8.6</td><td>8 / 15 / 28 days</td></tr><tr><td>10–100 BTC</td><td>35.5</td><td>18.3</td><td>13.6</td><td>16.8</td><td>5 / 9 / 15 days</td></tr><tr><td>100+ BTC</td><td>43.7</td><td>74.4</td><td>16.8</td><td>18.0</td><td>6 / 9 / 20 days</td></tr></tbody></table></div>
 <figure class="fig" id="chart-eras">
-<p class="ctitle">On Bitcoin, big coins move far more often than small ones, but less since 2022</p>
+<p class="ctitle">In 2023–25, bitcoin in every coin size was spent 2 to 17 times a year</p>
 <p class="csub">Times a year the bitcoin held in coins of each size was spent, in three periods, 2014–2025</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 436" width="600" height="436" role="img">
 <circle cx="23" cy="15" r="6" fill="var(--btc)" fill-opacity="0.3"/><text x="34" y="20" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2014–19</text>
@@ -317,121 +457,6 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.</p>
 </figure>
 
-<h2>The surprising part</h2>
-<p>After 2022 the coin sizes moved toward each other, and not only at the top. Three things happened at once.</p>
-<p>Coins from 0.01 to 1 bitcoin slowed. They were spent a fifth to a third as often in 2023–25 as in 2014–19.</p>
-<p>The smallest coins sped up, from less than once a year to about twice.</p>
-<p>The largest slowed too. Coins of 100 bitcoin or more went from 44 times a year in 2014–19, and 74 in 2020–22, to 17.</p>
-<p>So from 2014 to 2025 the gap was not fixed. In every period, the biggest coins were spent more often than the smallest, but by very different amounts. These are rates for each size as a whole, not counts of how often any one coin moved.</p>
-
-<figure class="fig" id="chart-heldout">
-<p class="ctitle">In 2026, big coins on Bitcoin moved like 2023–25, not 2020–22</p>
-<p class="csub">Times a year the bitcoin held in coins of 100 BTC or more was spent (coins, not people)</p>
-<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" width="600" height="248" role="img">
-<text x="16" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2014–19</text>
-<line x1="150" y1="30" x2="357.7" y2="30" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="357.7" cy="30" r="8" fill="var(--ink3)"/>
-<text x="371.7" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">43.7</text>
-<text x="16" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2020–22</text>
-<line x1="150" y1="82" x2="503.5" y2="82" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="503.5" cy="82" r="8" fill="var(--ink3)"/>
-<text x="517.5" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">74.4</text>
-<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2023–25</text>
-<line x1="150" y1="134" x2="229.9" y2="134" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="229.9" cy="134" r="8" fill="var(--ink3)"/>
-<text x="243.9" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">16.8</text>
-<text x="16" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">2026 so far</text>
-<line x1="150" y1="186" x2="235.7" y2="186" stroke="var(--btc)" stroke-width="3"/>
-<circle cx="235.7" cy="186" r="8" fill="var(--bg)" stroke="var(--btc)" stroke-width="3"/>
-<text x="249.7" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18.0</text>
-<line x1="150" y1="12" x2="150" y2="200" stroke="var(--line)"/>
-<text x="16" y="238" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">2026 to December 8, scaled up to a full year; not looked at before the test.</text>
-</svg>
-<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 248" width="420" height="248" role="img">
-<text x="16" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2014–19</text>
-<line x1="150" y1="30" x2="259.3" y2="30" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="259.3" cy="30" r="8" fill="var(--ink3)"/>
-<text x="273.3" y="35" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">43.7</text>
-<text x="16" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2020–22</text>
-<line x1="150" y1="82" x2="336.1" y2="82" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="336.1" cy="82" r="8" fill="var(--ink3)"/>
-<text x="350.1" y="87" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">74.4</text>
-<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="var(--ink)">2023–25</text>
-<line x1="150" y1="134" x2="192.1" y2="134" stroke="var(--ink3)" stroke-width="3"/>
-<circle cx="192.1" cy="134" r="8" fill="var(--ink3)"/>
-<text x="206.1" y="139" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">16.8</text>
-<text x="16" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">2026 so far</text>
-<line x1="150" y1="186" x2="195.1" y2="186" stroke="var(--btc)" stroke-width="3"/>
-<circle cx="195.1" cy="186" r="8" fill="var(--bg)" stroke="var(--btc)" stroke-width="3"/>
-<text x="209.1" y="191" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18.0</text>
-<line x1="150" y1="12" x2="150" y2="200" stroke="var(--line)"/>
-<text x="16" y="238" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">2026 to December 8, scaled up to a full year.</text>
-</svg>
-</div>
-<p class="read"><b>How to read this:</b> each line ends at the yearly rate for coins of 100 BTC or more in one period. The hollow dot is 2026 to December 8, scaled up to a full year. At 18.0, it sits close to 2023–25 (16.8) and far below 2020–22 (74.4).</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Period</th><th scope="col">Times a year coins of 100 BTC or more were spent, for the amount held</th></tr></thead><tbody><tr><th scope="row">2014–19</th><td>43.7</td></tr><tr><th scope="row">2020–22</th><td>74.4</td></tr><tr><th scope="row">2023–25</th><td>16.8</td></tr><tr><th scope="row">2026 to December 8 (annualised)</th><td>18.0</td></tr></tbody></table></div></details>
-<p class="src">Source: The Economic Node. Coins, not people.</p>
-</figure>
-
-<p>For coins of 100 bitcoin or more, 2026 up to December 8 is consistent with 2023–25. One unfinished year cannot show that the pattern has lasted.</p>
-
-<h2>The strongest counterargument</h2>
-<p>The narrowing need not mean that holders changed their habits. It could come from a few large operators changing how they manage wallets. Fees could have made small coins costlier or cheaper to move in different years. Or more bitcoin could have settled into middle-sized coins that are held, without any change in how often anyone spends.</p>
-<p>A simple breakdown helps a little. We split each size's change between two single years, 2016 and 2025, into the bitcoin spent and the bitcoin held. Between 2016 and 2025, growth in the bitcoin held accounts for about half or more of the middle sizes' slowdown. For coins of 1 BTC and up, most of the fall came from less spending. That cannot say who did either. So one question stays open: does the change reflect how individual holders behave?</p>
-
-<h2>How we measured, in short</h2>
-<p>Take one size: coins of 100 BTC or more. We added up the bitcoin spent from coins of that size in a year. We divided it by the bitcoin held in coins of that size on an average day. Averaged over 2014 to 2025, the answer was about 45 a year.</p>
-<p>So in an average year the bitcoin spent was about 45 times the amount held. It does not mean each coin moved 45 times: every coin is spent only once, and many never move. We did the same for all eight sizes, which we call size bands. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet.</p>
-<p>The full method, with every size and year, is in <a href="#how-we-measured">Methods and full results</a>.</p>
-
-<h2>What we can't tell</h2>
-<p>Three limits matter most:</p>
-<ul>
-<li><b>Coins, not people.</b> We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together.</li>
-<li><b>Bands in bitcoin, not dollars.</b> The bands are in bitcoin, so their dollar value changed a great deal over time.</li>
-<li><b>What is left out.</b> Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all.</li>
-</ul>
-<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
-
-<h2>What comes next</h2>
-<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
-<!-- next-questions -->
-<ul><li>Why did the amount held in coins of 0.001 to 1 BTC grow so much between 2016 and 2025?</li><li>Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?</li></ul>
-<!-- /next-questions --></div>
-
-<h2>Questions</h2>
-<div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. (Technically, an "unspent transaction output".) A wallet balance is usually several coins.</p></div>
-<div class="qa"><h3>Why do the periods end in 2019, 2022 and 2025?</h3><p>2014–19 is the earlier record, 2020–22 the peak for the largest coins and 2023–25 the years since. We chose them after a first look at yearly figures had shown the 2020–22 peak. We fixed them, with the rules for judging them, before running the period test. 2026 had not been looked at.</p></div>
-<div class="qa"><h3>Does this mean big holders are spending?</h3><p>Not necessarily. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We measure coins being used up, not people buying or selling.</p></div>
-<div class="qa"><h3>Were coins of 10,000 BTC or more unimportant in the 2020–22 peak?</h3><p>No. They made up more than half of the bitcoin spent from coins of 100 BTC or more in 2020–22. But taking them out would lower how often that group was spent by at most 47%, short of the half we set as the bar. So the data cannot establish that the busy period rested on them.</p></div>
-<div class="qa"><h3>Do you identify anyone?</h3><p>No. Only daily totals by size band are published. No address, transaction or holder is identified.</p></div>
-<div class="qa"><h3>Will these numbers change?</h3><p>No. The published numbers come from runs of code fixed in advance. Any revision would be published as a new, dated version, with this one kept.</p></div>
-</div>
-
-<!-- where-next -->
-
-<details class="layer" id="evidence">
-<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every band, period and year, and what we checked. For specialists; the article above stands on its own.</span></summary>
-<section aria-label="Methods and full results">
-<h2 class="vh">Methods and full results</h2>
-<h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
-<p>From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardizing each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.</p>
-<h3 id="outcome">What the research outcome means</h3>
-<p class="outcome"><span class="label">Research outcome</span> <b>Size gradient supported; era dependence supported; extreme-coin sensitivity not supported; 2026 consistent with 2023–25.</b> Three tests, each fixed before it was run. P09 was frozen before the scan-2 output was opened. P009c's periods were chosen after exploration had shown the 2020–22 peak, so H1 and H2 are pre-specified checks on explored data, not held-out confirmation; only H4 (2026) used data held back until the test: P09 (banknote prediction, not supported, opposite signs), P009b (construction, gradient survives) and P009c (eras: H1, H2, H4 supported; H3 not supported).</p>
-<p class="muted" style="font-size:var(--t-small)">Our words: "supported", "unresolved" and "not supported" are the outcome classes each protocol set before its run. A "bar" is the size an effect had to reach to count. A "band" is one of the eight coin sizes (b1 the smallest, b8 the largest). "Territory" is our own grouping of research areas.</p>
-<p class="muted" style="font-size:var(--t-small)">Multiple tests: nine hypotheses across three protocols (two, three and four), plus one secondary check. Each was judged against its own bar, fixed in advance. No correction for multiple tests was made, and each interval is a 95% interval on its own, not jointly with the others.</p>
-<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025, with 2026 to December 8 held out · Data from our own full node</p>
-<ul class="notes">
-<li><b>How to read the intervals:</b> month-block bootstrap intervals (3-month blocks within each period, 1,000 resamples) describe how sensitive a figure is to particular months, not population sampling uncertainty. The periods are historical stretches, not independent samples, and are reported as observed differences.</li>
-<li><b>Coin movement, not economic transfers:</b> turnover includes transfers between one owner's wallets, change outputs and consolidation.</li>
-<li><b>Discovery and test:</b> the 2020–22 activity of coins of 10,000 BTC or more was found while exploring, before P009c was written; P009c measures its size and robustness, it did not discover it. Yearly turnover by band (2014–2025) had been seen before P009c; turnover without coins of 10,000 BTC or more, and every 2026 figure, had not.</li>
-</ul>
-<h3>Turnover by period</h3>
-<p class="muted small">In the research files this is protocol P009c.</p>
-<p>Value turnover per year; mean age at spending in days (coin-weighted). For a size band and a period:</p>
-<pre>turnover = 365.25 × (sats spent from the band in the period) ÷ (sum over the period's days of the band's end-of-day stock in sats)</pre>
-<p class="muted small">Each cell is a total over every coin of that size, not a sample: 2014–19 covers 72 months, 2020–22 and 2023–25 cover 36 months each, and 2026 runs from January 1 to December 8. Intervals, where given below, come from resampling those months (3-month blocks, 1,000 resamples) and say how much a figure depends on particular months.</p>
-<div class="tbl on"><table><thead><tr><th>Coin size</th><th>2014–19</th><th>2020–22</th><th>2023–25</th><th>2026 (to Dec 8)</th><th>Mean age at spending 2014–19 / 2020–22 / 2023–25</th></tr></thead><tbody><tr><td>1k–10k sats</td><td>0.7</td><td>0.7</td><td>1.9</td><td>1.9</td><td>181 / 136 / 60 days</td></tr><tr><td>10k–100k sats</td><td>2.4</td><td>3.8</td><td>4.8</td><td>6.6</td><td>101 / 55 / 44 days</td></tr><tr><td>0.001–0.01 BTC</td><td>8.5</td><td>7.6</td><td>5.2</td><td>4.8</td><td>25 / 28 / 39 days</td></tr><tr><td>0.01–0.1 BTC</td><td>13.6</td><td>8.5</td><td>4.1</td><td>3.3</td><td>16 / 23 / 42 days</td></tr><tr><td>0.1–1 BTC</td><td>23.5</td><td>10.1</td><td>4.6</td><td>4.1</td><td>10 / 20 / 45 days</td></tr><tr><td>1–10 BTC</td><td>37.0</td><td>18.3</td><td>10.6</td><td>8.6</td><td>8 / 15 / 28 days</td></tr><tr><td>10–100 BTC</td><td>35.5</td><td>18.3</td><td>13.6</td><td>16.8</td><td>5 / 9 / 15 days</td></tr><tr><td>100+ BTC</td><td>43.7</td><td>74.4</td><td>16.8</td><td>18.0</td><td>6 / 9 / 20 days</td></tr></tbody></table></div>
 <h3 id="gap-two-ways">The gap measured two ways</h3>
 <p>The tested statistic is the fitted ratio: a straight line through the eight bands' ln turnover (band number 1 to 8), read off from bottom to top.</p>
 <pre>fitted top-to-bottom ratio = exp(7 × slope of ln turnover on band number)</pre>
@@ -491,8 +516,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="year-by-year">A strong size gap, year after year</h3>
 <p>The gap is not the result of a few unusual years. In every year from 2014 to 2025 the smallest coins were the quietest. Coins of 100 BTC or more were the busiest band in 8 of the 12 years and never lower than third. Part of the gap does come from how transactions are built. When a transaction sends a large amount and returns large change, or a service gathers many coins into one, big coins are created and spent quickly. A separate check looked at how old coins were when spent, not how often they were spent. Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5. That is still above the factor of 2 we set in advance as the smallest gap that matters. In 2023–25, within the simplest one-coin sends, small coins were no longer the older ones when spent.</p>
 <figure class="fig" id="chart-heatmap">
-<p class="ctitle">On Bitcoin, big coins were the busiest until 2022</p>
-<p class="csub">Times a year the bitcoin held in coins of each size was spent; darker = more often</p>
+<p class="ctitle">On Bitcoin, coins of 100+ BTC were spent most often in 8 of 12 years to 2025</p>
+<p class="csub">Coins, not people. Times a year the bitcoin held in coins of each size was spent; darker = more often</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 452" width="600" height="452" role="img">
 <text x="112.5" y="22" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="middle" fill="var(--ink)">0.00001</text>
 <text x="112.5" y="40" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">BTC</text>
@@ -992,7 +1017,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="busy-period">What happened in 2020–22</h3>
 <p>Of the three periods, 2020–22 was the busiest for coins of 100 BTC or more (the single busiest years were 2022, 2016 and 2021). Very large coins being spent soon after they were created were a big part of it. Coins of 10,000 BTC or more made up 54% of all the bitcoin spent from coins of 100 BTC or more in those three years, against 5% in 2014–19. The ones that were spent had existed for 0.7 days on average, a simple average over coins, so it doesn't say how many were spent within a day. Very large coins moving quickly may resemble the internal shuffling that <a href="https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf">Coin Metrics</a> and others describe in exchanges' and custodians' wallets. We did not test that, and the chain cannot show who moved them.</p>
 <figure class="fig" id="chart-largest">
-<p class="ctitle">In 2020–22, coins of 10,000+ BTC did over half the spending by coins of 100+ BTC</p>
+<p class="ctitle">In 2020–22, coins of 10,000+ BTC made up 54% of spending by 100+ BTC coins</p>
 <p class="csub">Coins are pieces of bitcoin, not people. Share of 100+ BTC coin spending that came from 10,000+ BTC coins</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <rect x="53.9" y="214.7" width="113.6" height="15.3" fill="var(--ink3)"/>
@@ -1036,7 +1061,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="after-2022">What changed afterwards</h3>
 <p>After 2022 the coin sizes moved toward each other, and not only at the top.</p>
 <figure class="fig" id="chart-slope">
-<p class="ctitle">On Bitcoin, big and small coins moved at closer speeds in 2023–25</p>
+<p class="ctitle">On Bitcoin, big coins slowed from 44 to 17 times a year; the smallest sped up</p>
 <p class="csub">Times a year the bitcoin held in coins of each size was spent, in three periods</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img">
 <line x1="60.0" y1="34" x2="60.0" y2="386" stroke="var(--line)"/>
