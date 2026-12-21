@@ -34,7 +34,7 @@ PERIODS_T = ('For each bitcoin paid to miners, about 200 bitcoin moved in 2024�
              'Bitcoin recorded as moving on a typical day for each bitcoin paid to miners, in four periods, 2013 to December 17, 2025')
 PERIODS_AX = 'Bitcoin moved for each bitcoin paid to miners, typical day'
 PERIODS_N = COUNTS + SRC
-ERAS_T = ('Without transactions of 10,000+ bitcoin, the 2020–24 high falls from 363 to 120',
+ERAS_T = ('Take away the biggest transfers and 2020–24 is no longer on top',
           'Bitcoin recorded as moving on a typical day for each bitcoin paid to miners, in four periods, 2013 to December 17, 2025')
 ERAS_N = COUNTS + SRC
 
@@ -180,8 +180,8 @@ def main(out):
     w = lambda name, head_, rows: csv.writer(open(os.path.join(out, name), 'w', newline='', encoding='utf-8')).writerows([head_] + rows)
     w('eras.csv', ['era', 'dates_utc', 'days', 'typical_day_all', 'typical_day_leaving_out_10k_btc_transactions'],
       [(ELAB[e], EDATES[e], d, f'{a:.1f}', f'{b:.1f}') for e, d, a, b in era_rows(f12)])
-    open(os.path.join(out, 'periods.svg'), 'w', encoding='utf-8').write(fit_text(periods_svg(*PERIODS_T, era_rows(f12), desc='Four bars, one per period, 2013 to December 17, 2025: bitcoin recorded as moving on a typical day for each bitcoin paid to miners, about 38 in 2013–16, 73 in 2016–20, 363 in 2020–24 and 200 in 2024–25.')))
-    open(os.path.join(out, 'eras.svg'), 'w', encoding='utf-8').write(fit_text(eras_svg(*ERAS_T, era_rows(f12), desc='Paired bars, one pair per period, 2013 to December 17, 2025: bitcoin recorded as moving on a typical day for each bitcoin paid to miners, counting all transactions (about 38, 73, 363 and 200) and leaving out transactions of 10,000 bitcoin or more (about 37, 71, 120 and 198).')))
+    open(os.path.join(out, 'periods.svg'), 'w', encoding='utf-8').write(fit_text(periods_svg(*PERIODS_T, era_rows(f12), desc='Four periods from 2013 to December 17, 2025, showing how much bitcoin moved on a typical day for every 1 bitcoin miners earned. About 38 moved in 2013–16, about 73 in 2016–20, about 363 in 2020–24, the highest, and about 200 in 2024–25.')))
+    open(os.path.join(out, 'eras.svg'), 'w', encoding='utf-8').write(fit_text(eras_svg(*ERAS_T, era_rows(f12), desc='Bitcoin recorded as moving on a typical day for each bitcoin paid to miners, in four periods from 2013 to December 17, 2025, with and without transactions of 10,000 bitcoin or more. Without them, 2020–24 falls from about 363 to about 120, below 2024–25 at about 198. The other three periods barely change.')))
     print('rebuilt', out)
 
 
