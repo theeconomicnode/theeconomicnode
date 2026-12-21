@@ -1,12 +1,12 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.05.
 
-Hold for a plain-language video title. The description should also make clearer what shrank.
+The description conveys the finding and its main limit, but the title risks implying the study answers a safety question. The earlier period behind the comparison should also be named.
 
 ## Findings
 
-- **F1** (critical, rule 8, video title): “Do Bitcoin transactions still need 6 confirmations?” uses “confirmations” without plain words beside it. The title must make sense on its own.  
-  Fix: Bitcoin: coins about an hour old were spent unusually often
-- **F2** (major, rule 8, youtube part 1): “A clear bump of coins spent at about an hour old” does not clearly say that those coins were spent unusually often. A reader may take “the bump had shrunk” to mean the total number of such coins fell.  
-  Fix: Bitcoin's record once showed that coins about an hour old were spent unusually often. By 2022–25, that extra spending was about a seventh as large, or close to nothing on a second way of working it out.
+- **F1** (major, rule 10, Video title): “Do Bitcoin transactions still need 6 confirmations” implies they once needed them and can be read as a question about safe waiting. The study says six confirmations were a rule of thumb, not a Bitcoin requirement, and does not determine a safe wait.  
+  Fix: No rule of Bitcoin ever required an hour's wait.
+- **F2** (major, rule 8, YouTube part 1): “Once” does not tell a cold reader which earlier period is the basis for “about a seventh as large.” The approved comparison is with 2015–18.  
+  Fix: In 2015–18, coins about an hour old were spent unusually often.

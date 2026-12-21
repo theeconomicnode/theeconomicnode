@@ -1,6 +1,6 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "8c2831ce0b169d45985db652b1b18dae6ac7723cd5b378aa80c8fd6fc1979d0c",
+ "post_sha256": "50be2fd85467846f43070589f1f6d1ed8b91b935bd61946195ad6a25b79b188a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
@@ -8,46 +8,47 @@
  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0423,
+ "cost_usd": 0.0451,
  "usage": {
-  "prompt_tokens": 25142,
-  "completion_tokens": 3431,
-  "total_tokens": 28573,
+  "prompt_tokens": 25145,
+  "completion_tokens": 3993,
+  "total_tokens": 29138,
   "prompt_tokens_details": {
    "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3035,
+   "reasoning_tokens": 3585,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language video title. The description should also make clearer what shrank.",
+ "verdict": "The description conveys the finding and its main limit, but the title risks implying the study answers a safety question. The earlier period behind the comparison should also be named.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
-   "where": "video title",
-   "problem": "“Do Bitcoin transactions still need 6 confirmations?” uses “confirmations” without plain words beside it. The title must make sense on its own.",
-   "fix": "Bitcoin: coins about an hour old were spent unusually often"
+   "severity": "major",
+   "rule": 10,
+   "where": "Video title",
+   "problem": "“Do Bitcoin transactions still need 6 confirmations” implies they once needed them and can be read as a question about safe waiting. The study says six confirmations were a rule of thumb, not a Bitcoin requirement, and does not determine a safe wait.",
+   "fix": "No rule of Bitcoin ever required an hour's wait."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "“A clear bump of coins spent at about an hour old” does not clearly say that those coins were spent unusually often. A reader may take “the bump had shrunk” to mean the total number of such coins fell.",
-   "fix": "Bitcoin's record once showed that coins about an hour old were spent unusually often. By 2022–25, that extra spending was about a seventh as large, or close to nothing on a second way of working it out."
+   "where": "YouTube part 1",
+   "problem": "“Once” does not tell a cold reader which earlier period is the basis for “about a seventh as large.” The approved comparison is with 2015–18.",
+   "fix": "In 2015–18, coins about an hour old were spent unusually often."
   }
  ],
  "could_not_verify": [
-  "Whether the video narration matches the specified published sections word for word, uses the named voice model, and has the stated human approval.",
-  "Whether the video has the stated runtime, chapters and subtitles.",
-  "Whether the chart shown in the video retains its source, units, date range and meaningful caption."
+  "The video's length, chapter timings, narration, subtitles, cards and chart presentation, including whether the chart retains its source, units, dates and caption.",
+  "Whether the narration uses Phonon and reproduces the published text as described.",
+  "Whether every narrated word was approved by a human editor.",
+  "Whether the study summary is available in the project's podcast."
  ],
  "responses": {}
 }

@@ -1,0 +1,60 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
+ "post_sha256": "61762f89d7cd3b5cce465d281312208e59595e055b2ccdf8f8a44cf8a164b049",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0553,
+ "usage": {
+  "prompt_tokens": 33574,
+  "completion_tokens": 4341,
+  "total_tokens": 37915,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3842,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision: the Bluesky and X openings imply the study disproves a claim about payments. The video alt text also leaves one chart card unidentified.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "“Nobody spends bitcoin any more. The public record says otherwise” presents coin movement as a refutation of a claim about spending in the everyday sense. The study cannot tell whether a move was a payment, even though the later sentence explains that moves between wallets count.",
+   "fix": "Replace the opening with: “You may have heard that bitcoin just sits there. The public record says otherwise:”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text",
+   "problem": "The alt text says there are “3 cards, each a chart” but describes only two charts. A reader cannot identify what the third card shows.",
+   "fix": "Hold the post; identify and describe the third chart, or correct the card count."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 and video opening",
+   "problem": "“Is bitcoin spent more or less than it used to be?” opens with the research question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “You have probably seen the claim that bitcoin just sits there. But spending from the bitcoin that already existed did not stop.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether every sentence on screen comes from the page and whether the voice uses Phonon.",
+  "The third chart card and whether each chart as displayed retains its source, units, date range and caption."
+ ],
+ "responses": {}
+}
