@@ -2,25 +2,24 @@
  "id": "F17",
  "slug": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
  "kind": "study",
- "title": "Bitcoin's extra spending at six blocks shrank to a seventh",
- "version": "1.0",
+ "title": "Do Bitcoin transactions still need 6 confirmations?",
+ "version": "1.1",
  "date": "2026-12-21",
- "reader_question": "On Bitcoin, did coin spends ever bunch at six confirmations, and do they still?",
+ "reader_question": "Do Bitcoin transactions still need 6 confirmations to finalize?",
  "question": "From January 2015 to November 2026, how strongly do coin spends on Bitcoin bunch at six to seven blocks of age relative to neighboring ages, did that bunching exist in 2015-18, fade by 2022-25, and differ by coin value?",
- "short_answer": "Extra coin spends at six to seven blocks stood out every year 2015–18 (+21 to +30 points, after subtracting the same measure at comparison ages) and by 2022–25 were 0.14 of that size on the measure set in advance (0.01 on the second baseline).",
- "finding_sentence": "Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure.",
- "does_not_show": "It sees when coins were spent, not why.",
- "why_it_matters": "Finality is what makes a payment usable. Until it is settled, the receiver bears the risk of reversal, and waiting has a cost. Six confirmations is a convention, not a protocol rule, yet it left a recorded pattern in when coins were spent. The trace was strong in 2015 to 2018 and much smaller by 2022 to 2025. The decline holds on both baselines. The size of what remains does not, so whether any remaining pattern matters is unresolved. The record shows that trace, not the decisions behind it. It does not reveal how much assurance anyone chose, how many people followed the rule, or why the pattern shrank.",
- "for_you": "Six confirmations is a convention, not a rule of Bitcoin itself. This study shows that the extra spending at six blocks is now much smaller than it was. It does not say what depth is safe for any amount, or that anyone now waits less.",
+ "short_answer": "On Bitcoin, more coins than expected were spent at about an hour old (six to seven blocks, the age of an old wait-for-six-confirmations rule of thumb) in every year from 2015 to 2018: about 26 more for every 100 expected, on average. By 2022–25 it was about 4 more, about a seventh of its earlier size (0.14) on the comparison chosen in advance to decide, and close to nothing (0.01) on a second one, so how much is left is unresolved. \"Expected\" means the number the ages just before and after would suggest, adjusted by how other nearby ages turned out. The record shows when coins were spent, not who spent them or why, so it cannot show that anyone ever waited an hour, or waits less now.",
+ "finding_sentence": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.",
+ "does_not_show": "Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now.",
+ "why_it_matters": "When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait.",
+ "for_you": "Bitcoin's record lists coins and the blocks they moved in, not what anyone decided. This finding is about reading that record, not how long to wait. When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait. Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four. Then that bump fades. The shipping dates alone cannot say why. Sellers may ship sooner, later, or from somewhere you cannot see.",
  "discovery": {
-  "number": "0.14",
-  "sentence": "Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure."
+  "number": "26 → 4 per 100",
+  "sentence": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone."
  },
  "surprise": {
-  "text": "Year by year the pattern went from 21 to 30 points in 2015 to 2018, to about 10 in 2019 to 2021, +7.7 in 2022 and under 4 from 2023. And the largest coins showed 15.5 points less of it than mid-size coins, not more.",
-  "chart": "monthly.svg"
+  "text": "On Bitcoin in 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins, not a bigger one."
  },
- "counterargument": "Services may simply have changed their own rules. If large exchanges moved from six confirmations to fewer, or to risk-scored waits, the overall pattern would shrink without any individual changing habits. The age at which coins are spent also moves for reasons that have nothing to do with settlement: change returned to a sender and spent again quickly, transfers between one's own wallets and consolidations, wallet coin selection, fee levels and congestion that delay when a spend is mined, and changes in scripts and timelocks. Our comparison ages and value bands do not remove the effect of one large automated operator.",
+ "counterargument": "Services may simply have changed their own rules. If large exchanges moved from an hour's wait to a shorter one, the one-hour bump would shrink without any one person changing anything.",
  "finding_type": "supported (existed 2015–18; shrank by 2022–25; largest coins not stronger); contradicted (faded by 2022)",
  "outcome": "H1 supported; H2 contradicted; H2b supported; H3 supported",
  "unit": "calendar months x value band x spend age in blocks",
@@ -68,16 +67,23 @@
  ],
  "charts": [
   {
-   "file": "years.svg",
-   "figure": "chart-years",
-   "caption": "Coins six blocks old were spent unusually often on Bitcoin in every year from 2015 to 2018; by 2022 to 2025 that bump had shrunk to about a seventh.",
-   "alt": "Bitcoin six-block spending: dot-and-interval chart by year, points: 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8; 2026 (January to November, not tested) +1.6."
+   "file": "bars.svg",
+   "figure": "chart-bars",
+   "caption": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.",
+   "alt": "Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old (six to seven blocks) than nearby ages predict, in percentage points. 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8. Average of the four years 2015 to 2018: +26. Average of 2022 to 2025: +4. The chart counts coins, not people."
   },
   {
    "file": "monthly.svg",
    "figure": "chart-monthly",
    "caption": "Month by month, the extra spending of coins six to seven blocks old faded on Bitcoin from 2015 to 2026, with the best-fitting single step down in November 2018.",
    "alt": "Bitcoin six-block spending: line chart of the monthly measure, from about +40 points in early 2015 to near 0 in 2026; best two-level split 2018-11 (a description, not a tested break)."
+  },
+  {
+   "file": "years.svg",
+   "figure": "chart-years",
+   "caption": "Coins six blocks old were spent unusually often on Bitcoin in every year from 2015 to 2018; by 2022 to 2025 that bump had shrunk to about a seventh.",
+   "alt": "Bitcoin six-block spending: dot-and-interval chart by year, points: 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8; 2026 (January to November, not tested) +1.6.",
+   "page_only": true
   },
   {
    "file": "bands.svg",
@@ -88,10 +94,10 @@
   }
  ],
  "key_chart": {
-  "file": "years.svg",
-  "figure": "chart-years",
-  "caption": "Coins six blocks old were spent unusually often on Bitcoin in every year from 2015 to 2018; by 2022 to 2025 that bump had shrunk to about a seventh.",
-  "alt": "Bitcoin six-block spending: dot-and-interval chart by year, points: 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8; 2026 (January to November, not tested) +1.6."
+  "file": "bars.svg",
+  "figure": "chart-bars",
+  "caption": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.",
+  "alt": "Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old (six to seven blocks) than nearby ages predict, in percentage points. 2015 +28.6; 2016 +25.8; 2017 +30.0; 2018 +21.0; 2019 +10.5; 2020 +10.6; 2021 +10.9; 2022 +7.7; 2023 +3.3; 2024 +2.5; 2025 +1.8. Average of the four years 2015 to 2018: +26. Average of 2022 to 2025: +4. The chart counts coins, not people."
  },
  "measures": [
   "six-confirmation-bunching"
@@ -99,7 +105,7 @@
  "open_questions": [
   {
    "id": "six-confirmations-services",
-   "text": "Did published confirmation policies of exchanges and payment services change at the same time as the six-block bunching shrank?",
+   "text": "Did the published waiting rules of exchanges and payment services change at the same time as Bitcoin's extra spending of hour-old coins shrank?",
    "origin": {
     "type": "measurement_limit",
     "note": "PF17 sees spends only; the policy chronology is descriptive context."
@@ -107,7 +113,7 @@
   },
   {
    "id": "six-confirmations-large-coins",
-   "text": "Do the largest coins wait for more than six confirmations instead, at depths this study did not test?",
+   "text": "Were Bitcoin's largest coins spent unusually often at ages beyond an hour, which this study did not test?",
    "origin": {
     "type": "unexpected_finding",
     "note": "H3: 1 BTC+ minus mid -15.5 points, interval wholly below 0."
@@ -124,6 +130,15 @@
    "why": "First release.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "revision",
+   "text": "Headline changed from \"Bitcoin's extra spending at six blocks shrank to a seventh\" to \"Do Bitcoin transactions still need 6 confirmations?\". The finding sentence changed from \"Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure.\" to \"On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.\" The article was rewritten in shorter sentences and a new order. The earlier article text, the yearly chart with its intervals and the full list of limits moved word for word to \"Methods and full results\". A new main chart draws the same yearly values as plain bars, with the averages of the four early and the four late years. The page address is unchanged.",
+   "why": "Plainer wording and layout",
+   "affects_conclusion": false,
+   "affects": "Wording, order and chart presentation. No number, finding, period or limit changed."
   }
  ],
  "reviews": [
@@ -282,6 +297,10 @@
    "url": "https://arxiv.org/abs/2511.15421"
   }
  ],
- "search_title": "Do Bitcoin users still wait for six confirmations?",
- "search_description": "Bitcoin spends bunched at six confirmations in 2015-18; by 2022-25 that bunching was about a seventh of its size, and the largest coins showed less of it."
+ "search_title": "Do Bitcoin transactions still need 6 confirmations?",
+ "search_description": "No rule of Bitcoin ever required 6 confirmations. Coins about an hour old were spent unusually often in 2015–18, far less by 2022–25. Not a safety finding.",
+ "quote_line": {
+  "finding": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.",
+  "limit": "Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now."
+ }
 }

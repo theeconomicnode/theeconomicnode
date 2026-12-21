@@ -7,9 +7,10 @@
    wrote it (every coin spend outside the 1-in-100 discovery sample, January 2015 to November 2026).
 2. Writes years.csv (excess at ages 6-7 by year under the three baselines, with placebo depths), monthly.csv (the
    monthly series under the deciding baseline) and tests.csv (H1, H2, H2b, H3).
-3. Draws years.svg (key chart: the yearly excess against the +-5 point line), monthly.svg (the month-by-month series)
-   and bands.svg (largest coins against mid-size coins, 2015-18). The page versions are drawn by the page generator
-   from the same functions.
+3. Draws bars.svg (key chart since version 1.1: the yearly extra as plain bars, with the 2015-18 and 2022-25
+   averages of the same yearly values), years.svg (page-only: the yearly excess with its intervals, the second baseline
+   and the +-5 point line), monthly.svg (the month-by-month series) and bands.svg (largest coins against mid-size
+   coins, 2015-18). page_svg() draws the versions the article shows, from the same functions.
 Standard library only; no network, no randomness, fixed number formatting.
 """
 import csv, json, math, os, sys
@@ -134,6 +135,89 @@ def line_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
             s.append(f'<text x="{x(i) + 5:.1f}" y="{T + z(12)}" {FONT} font-size="{z(12)}" fill="{th["ink"]}">best single break: {mo}</text>')
     return foot(s, H, note or 'Points above the placebo depths, deciding baseline. Descriptive. ' + SRC, th, z, bare)
 
+GREY = '#9aa3ad'   # tools/chart_palette.py GREY: years shown for context, not compared
+BARS_T = ('Bitcoin: one hour after arriving, coins were spent far less unusually by 2022–25',
+          'Coins spent about an hour (6 confirmations) after arriving, above the number expected from neighbouring ages, by year')
+BARS_READ = ('How to read: +25 means about a quarter more coins spent at that age than expected from neighbouring ages. '
+             'Bars: percentage points. Orange: the years compared.')
+BARS_NOTE = 'Bitcoin, 2015 to 2025. This counts coins, not people or waits. Source: theeconomicnode.com'
+
+
+def wrap(text, n):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > n:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + ' ' + w).strip()
+    return lines + ([cur] if cur else [])
+
+
+def bars_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, read=BARS_READ, note=BARS_NOTE):
+    """Plain yearly bars (key chart, version 1.1): rows [(year, value, compared)]. Compared years are orange, the years
+    between them grey. Under the first and the last run of compared years, a rule and the average of those yearly
+    values. No intervals and no second baseline here: years.svg carries them."""
+    th = THEMES[theme]; z = lambda v: int(v * scale)
+    tl, sl = ([], []) if bare else (wrap(title, 43), wrap(sub, 71))
+    T = (0 if bare else 34 + 27 * (len(tl) - 1) + 26 + 18 * (len(sl) - 1) + 14) + z(24)
+    PH = z(200); L, R = z(40), z(16); n = len(rows); slot = (W - L - R) / n; bw = slot * 0.62; vmax = 35
+    y = lambda v: T + PH * (vmax - v) / vmax
+    rl, nl = ([], []) if bare else (wrap(read, 80), wrap(note, 92))
+    H = T + PH + z(62) + (0 if bare else 26 + 18 * len(rl) + 17 * len(nl))
+    s = []; head(s, W, H, title, desc, th, bare, ('tb', 'db'))
+    for i, l in enumerate(tl):
+        s.append(f'<text x="16" y="{34 + 27 * i}" {FONT} font-size="22" font-weight="650" fill="{th["ink"]}">{l}</text>')
+    for i, l in enumerate(sl):
+        s.append(f'<text x="16" y="{34 + 27 * (len(tl) - 1) + 26 + 18 * i}" {FONT} font-size="14" fill="{th["muted"]}">{l}</text>')
+    for gv in (0, 10, 20, 30):
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(gv):.1f}" y2="{y(gv):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.7 if gv == 0 else 0.25}" stroke-width="1"/>')
+        s.append(f'<text x="{L - 6}" y="{y(gv) + z(4):.1f}" text-anchor="end" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{gv:+d}</text>'.replace('+0<', '0<'))
+    grey = f'fill="{GREY}"' if th['bg'] else 'fill="currentColor" fill-opacity="0.35"'
+    for i, (yr, v, cmp_) in enumerate(rows):
+        x0 = L + slot * i + (slot - bw) / 2; cx = L + slot * (i + 0.5)
+        s.append(f'<rect x="{x0:.1f}" y="{y(v):.1f}" width="{bw:.1f}" height="{y(0) - y(v):.1f}" ' + (f'fill="{th["c0"]}"' if cmp_ else grey) + '/>')
+        s.append(f'<text x="{cx:.1f}" y="{y(v) - z(6):.1f}" text-anchor="middle" {FONT} font-size="{z(13)}" font-weight="600" fill="{th["ink"]}">{m(f"{v:+.0f}")}</text>')
+        if slot >= 40 or i % 2 == 0:
+            s.append(f'<text x="{cx:.1f}" y="{T + PH + z(18)}" text-anchor="middle" {FONT} font-size="{z(12)}" fill="{th["muted"]}">{yr}</text>')
+    runs, cur = [], []
+    for i, (yr, v, cmp_) in enumerate(rows):
+        if cmp_: cur.append((i, yr, v))
+        elif cur: runs.append(cur); cur = []
+    if cur: runs.append(cur)
+    for run in (runs[0], runs[-1]) if len(runs) > 1 else runs:
+        a, b = L + slot * run[0][0] + 4, L + slot * (run[-1][0] + 1) - 4
+        avg = sum(v for _, _, v in run) / len(run)
+        s.append(f'<line x1="{a:.1f}" x2="{b:.1f}" y1="{T + PH + z(30)}" y2="{T + PH + z(30)}" stroke="{th["ink"]}" stroke-opacity="0.8" stroke-width="1.5"/>')
+        s.append(f'<text x="{(a + b) / 2:.1f}" y="{T + PH + z(48)}" text-anchor="middle" {FONT} font-size="{z(13)}" font-weight="600" fill="{th["ink"]}">'
+                 f'{run[0][1]}–{str(run[-1][1])[2:]} average: {m(f"{avg:+.0f}")}</text>')
+    y0 = T + PH + z(62) + 20
+    for i, l in enumerate(rl):
+        s.append(f'<text x="16" y="{y0 + 18 * i}" {FONT} font-size="14" fill="{th["ink"]}">{l}</text>')
+    for i, l in enumerate(nl):
+        s.append(f'<text x="16" y="{y0 + 18 * len(rl) + 4 + 17 * i}" {FONT} font-size="13" fill="{th["muted"]}">{l}</text>')
+    s.append('</svg>')
+    return '\n'.join(s) + '\n'
+
+
+def bar_rows(r):
+    """(year, W on the deciding baseline, compared?) for the full years 2015 to 2025; 2026 (January to November, not tested) stays on years.svg."""
+    return [(y, v, role) for y, v, lo, hi, v2, role in year_rows(r) if y <= 2025]
+
+
+def bars_desc(rows):
+    e = [v for y, v, c in rows if c and y <= 2018]; l = [v for y, v, c in rows if c and y >= 2022]
+    return ('Coins spent at about one hour old, in percentage points above the number expected from neighbouring ages, by year: '
+            + '; '.join(f'{y} {v:+.1f}' for y, v, _ in rows) + f'. Average of the yearly values 2015 to 2018 {sum(e) / len(e):+.1f}; 2022 to 2025 {sum(l) / len(l):+.1f}.')
+
+
+def page_svg(name, W, cls):
+    """The chart as the article shows it: no title or footer (the page prints them), colours from the site's variables,
+    larger lettering at phone width. page_svg('bars', 420, 'narrow')."""
+    r = load()
+    if name != 'bars':
+        raise SystemExit('page_svg: only bars is drawn here')
+    return bars_svg(*BARS_T, bar_rows(r), W=W, theme='page', scale=1.0 if W >= 500 else 1.15, bare=True).replace('<svg ', f'<svg class="{cls}" ', 1)
+
 
 YEARS_T = ('Six-block bunching shrank to a seventh', 'Extra coin spends at six to seven blocks old, points above neighbouring ages, by year')
 MONTHLY_T = ('The monthly measure fell over several years', 'The same excess month by month, January 2015 to November 2026')
@@ -185,6 +269,8 @@ def main(out):
     yr = year_rows(r)
     open(os.path.join(out, 'years.svg'), 'w', encoding='utf-8').write(years_svg(*YEARS_T, yr,
         desc='Points above the placebo depths by year (W on the deciding baseline, second baseline): ' + '; '.join(f'{y} {v:+.1f} ({v2:+.1f})' for y, v, lo, hi, v2, _ in yr) + '.'))
+    br = bar_rows(r)
+    open(os.path.join(out, 'bars.svg'), 'w', encoding='utf-8').write(bars_svg(*BARS_T, br, desc=bars_desc(br)))
     mr = month_rows(r)
     open(os.path.join(out, 'monthly.svg'), 'w', encoding='utf-8').write(line_svg(*MONTHLY_T, mr, mark=r['timing']['break_month'], S=0,
         desc=f"Monthly excess, deciding baseline, from {mr[0][1]:+.1f} in {mr[0][0]} to {mr[-1][1]:+.1f} in {mr[-1][0]}; best single break {r['timing']['break_month']}."))

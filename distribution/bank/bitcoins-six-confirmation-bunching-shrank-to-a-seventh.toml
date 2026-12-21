@@ -1,128 +1,136 @@
-# Content bank for F17 (PLAYBOOK.md section 7d); rewritten Dec 19 2026 to the voice guide, the Dec 18 posting standard (7f) and the Dec 19 writing standard. Launch thread: the 2015-18 pattern and its decline with the years
-# chart, then what is robust and what is not (the baseline), then what the study cannot see. Wording rules: "coin
-# spends" or "spends", never payments or people; "shrank", never "disappeared" or "people stopped waiting"; no
-# service policy claims; "a seventh" always with "on the measure set in advance" or the second-baseline caveat.
+# Content bank for F17 (PLAYBOOK.md section 7d); rewritten Dec 21 2026 for version 1.1 of the page (plainer wording
+# and layout). Launch thread: the reader's question and its answer with the yearly bars chart, then the same finding per
+# 100 coins expected and what is not settled, then what the record cannot show. Wording rules: "coins on Bitcoin" or "On Bitcoin,
+# coins ...", never the two words joined; coins and spends, never payments or people; "smaller" or "fainter", never
+# "disappeared" or "people stopped waiting"; no advice on how long to wait; no service policy claims.
 slug = "bitcoins-six-confirmation-bunching-shrank-to-a-seventh"
 standard = "8a90ac264501"   # writing rules this bank was last read against (bank.py stamp)
 
 [announcement]
 [[announcement.part]]
-chart = "years.svg"
-text = """On Bitcoin, coins (amounts of bitcoin) were spent unusually often at six or seven blocks old in 2015 to 2018, in line with waiting for six confirmations (the payment's block plus later ones). By 2022 to 2025 that extra shrank to about a seventh, on the measure set in advance."""
-x_text = """On Bitcoin, coins (amounts of bitcoin) were spent unusually often at six or seven blocks old in 2015 to 2018, in line with waiting for six confirmations (the payment's block plus later ones). By 2022 to 2025 that extra shrank to about a seventh, on the measure set in advance."""
+chart = "bars.svg"
+text = """Do Bitcoin transactions still need 6 confirmations (about an hour's wait)? No rule ever required six. On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone."""
+x_text = """Do Bitcoin transactions still need 6 confirmations (about an hour's wait)? No rule ever required six. On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone."""
 [[announcement.part]]
-text = """In 2015 to 2018, coins six or seven blocks old were spent 21 to 30 percentage points (gaps between percentages) more often than nearby ages predict, allowing for the habit of spending young coins. On a second way of predicting, the 2022 to 2025 extra was about 0.01 of that size."""
-x_text = """In 2015 to 2018, coins six or seven blocks old were spent 21 to 30 percentage points (gaps between percentages) more often than nearby ages predict, allowing for the habit of spending young coins. On a second way of predicting, the 2022 to 2025 extra was about 0.01 of that size."""
+text = """For every 100 coins expected at about an hour old on Bitcoin:
+• 2015–18: about 26 more were spent
+• 2022–25: about 4 more
+"Expected" is what the ages just before and after would suggest, adjusted by how other nearby ages turned out. A second way leaves close to none."""
+x_text = """For every 100 coins expected at about an hour old on Bitcoin:
+• 2015–18: about 26 more were spent
+• 2022–25: about 4 more
+"Expected" is what the ages just before and after would suggest, adjusted by how other nearby ages turned out. A second way leaves close to none."""
 [[announcement.part]]
-text = """The record shows coins, not decisions. It can't say anyone waited deliberately, that a named service changed its rules, or that people stopped waiting; waiting inside exchanges never reaches the chain.
+text = """Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now. Nor does it say what wait is safe. Waits inside exchanges never reach the record.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """The record shows coins, not decisions. It can't say anyone waited deliberately, that a named service changed its rules, or that people stopped waiting; waiting inside exchanges never reaches the chain."""
+x_text = """Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now. Nor does it say what wait is safe. Waits inside exchanges never reach the record."""
 [[announcement.claims]]
-claim = "Six confirmations a long-standing rule of thumb; 2015-18 ages six or seven spent 21 to 30 points more often than neighbouring ages predict"
-support = "Lede: '\"Wait for six confirmations\" is one of Bitcoin's longest-standing rules of thumb'. In 30 seconds: 'Coins aged six or seven blocks were spent 21 to 30 percentage points more often than the ages around them predict'."
+claim = "No rule of Bitcoin required six confirmations, about an hour; in 2015-18 about 26 more hour-old coins were spent per 100 expected; by 2022-25 about 4, or close to none on a second way of working it out"
+support = "Lede: 'Six confirmations means waiting about an hour before treating a transaction as final. It is an old rule of thumb, and no rule of Bitcoin ever required it.' Finding: 'On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after; by 2022–25 that extra had mostly gone.'"
 [[announcement.claims]]
-claim = "2022-25 about a seventh of 2015-18 on the measure set in advance; close to nothing on second baseline; decline holds on both, remainder does not"
-support = "Finding: 'shrank to about a seventh of that size by 2022 to 2025 on the measure set in advance.' In 30 seconds: 'On the second baseline ... it was close to nothing (0.01).' and 'the decline holds on both baselines. How much remains does not'."
+claim = "Expected is what the ages just before and after would suggest, adjusted by how other nearby ages turned out; for every 100 expected, about 26 more in 2015-18 and about 4 more in 2022-25; the second way leaves close to nothing"
+support = "In 30 seconds: 'For every 100 coins expected, about 26 more were spent. We work out \"expected\" from the ages just before and after, then adjust it by how other nearby ages turned out.' and 'By 2022–25, it was about 4 more for every 100: about seven times smaller. A second way of working it out leaves close to none. Both show the fall. How much is left is not settled.'"
 [[announcement.claims]]
-claim = "Cannot say anyone waited deliberately, a service changed rules, or people stopped; exchange waiting invisible"
-support = "What we can't tell: 'it cannot say that anyone waited deliberately, that a named service changed its rules, or that people stopped waiting. Waiting that happens inside exchanges and custodial accounts never reaches the chain.'"
+claim = "Coins, not people; cannot show anyone ever waited an hour or waits less now, or what wait is safe; exchange waiting never reaches the record"
+support = "In 30 seconds: 'Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now. Nor does it say what wait is safe.' What we can't tell: 'Waiting that happens inside exchanges, and other services that hold coins for customers, never reaches the record.'"
 
 [[post]]
 id = "bigger-coins-less"
 type = "unexpected"
 priority = "essential"
 status = "initial"
-chart = "bands.svg"
-text = """On Bitcoin, you might expect the biggest coins to wait six blocks most. In 2015 to 2018, coins of 1 bitcoin or more showed 15.5 points less extra spending at six blocks old than mid-size coins.
+text = """Did Bitcoin's biggest coins show the biggest one-hour bump? No. In 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """On Bitcoin, you might expect the biggest coins to wait six blocks most. In 2015 to 2018, coins of 1 bitcoin or more showed 15.5 points less extra spending at six blocks old than mid-size coins. That says nothing about longer waits."""
+x_text = """Did Bitcoin's biggest coins show the biggest one-hour bump? No. In 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins. That says nothing about longer waits."""
 [[post.claims]]
-claim = "1 BTC+ coins showed 15.5 points less six-block bunching than mid-size, 2015-18; says nothing about longer waits"
-support = "Bigger coins: 'One might expect the largest coins to line up most with a settlement rule.' The surprising part: 'the largest coins showed 15.5 points less of it than mid-size coins, not more.' and 'this says nothing about longer waits'."
+claim = "Coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins, 2015-18; says nothing about longer waits"
+support = "The surprising part: 'You might expect the biggest coins to show the one-hour bump most. They showed less of it than mid-size coins. On Bitcoin in 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins, not a bigger one.' and 'it says nothing about longer waits'. Opening: 'more would be spent at about an hour old than just before or after. We call that a one-hour bump.'"
 
 [[post]]
-id = "not-one-step"
+id = "year-by-year"
 type = "historical-change"
 priority = "essential"
 status = "initial"
 chart = "monthly.svg"
-text = """Bitcoin's extra spending at six blocks old did not fade in one step. The extra, in percentage points:
-• 21 to 30 in 2015 to 2018
-• about 10 in 2019 to 2021
-• under 4 in 2023 to 2025
+text = """On Bitcoin, how many more coins than expected were spent at about an hour old, per 100 expected:
+• about 26 on average in 2015–18
+• about 11 in 2019–21
+• under 4 from 2023
+This counts coins, not people.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """Bitcoin's extra spending at six blocks old did not fade in one step. The extra, in percentage points:
-• 21 to 30 in 2015 to 2018
-• about 10 in 2019 to 2021
-• under 4 in 2023 to 2025"""
+x_text = """On Bitcoin, how many more coins than expected were spent at about an hour old, per 100 expected:
+• about 26 on average in 2015–18
+• about 11 in 2019–21
+• under 4 from 2023
+This counts coins, not people."""
 [[post.claims]]
-claim = "Not one step: 21 to 30 (2015-18), about 10 (2019-21), under 4 from 2023"
-support = "The surprising part: 'The pattern did not shrink in one step: year by year it went from 21 to 30 points in 2015 to 2018 to about 10 in 2019 to 2021, +7.7 in 2022 and under 4 from 2023.'"
+claim = "About 26 on average in 2015-18, about 11 in 2019-21, under 4 from 2023, per 100 coins expected; coins, not people"
+support = "The surprising part: 'Year by year, it went from about 26 on average in 2015–18 to about 11 in 2019–21, +7.7 in 2022 and under 4 from 2023.' Chart note: 'Its height is how many more coins were spent at about an hour old than expected, for every 100 expected.' and 'This counts coins, not people.'"
 
 [[post]]
 id = "convention-not-rule"
 type = "implication"
 priority = "high"
 status = "reserve"
-text = """Waiting six blocks is a convention, not a Bitcoin rule. Yet it left a trace in when coins were spent: strong in 2015 to 2018, much smaller by 2022 to 2025. The record shows the trace, not decisions.
+text = """Waiting an hour was always a rule of thumb, never a rule of Bitcoin. Each service picks its own wait. In 2015–18, coins about an hour old were spent unusually often. By 2022–25, far less. Coins, not people.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """Waiting six blocks is a convention, not a rule of Bitcoin itself. Yet it left a trace in when coins were spent: strong in 2015 to 2018, much smaller by 2022 to 2025. The record shows the trace, not the decisions behind it."""
+x_text = """Waiting an hour was always a rule of thumb, never a rule of Bitcoin. Each service picks its own wait. In 2015–18, coins about an hour old were spent unusually often. By 2022–25, far less. Coins, not people."""
 [[post.claims]]
-claim = "Convention not a rule; visible trace strong 2015-18, much smaller 2022-25; trace not decisions"
-support = "What this means for you: 'Waiting six blocks is a convention, not a rule of Bitcoin itself.' What it means: 'it left a visible trace in when coins were spent: strong in 2015 to 2018, much smaller by 2022 to 2025.' and 'The record shows that trace, not the decisions behind it'."
+claim = "An hour's wait (six confirmations) a rule of thumb, never a rule; each service picks its own wait; coins about an hour old spent unusually often in 2015-18 and far less so by 2022-25; coins, not people"
+support = "In 30 seconds: 'Six confirmations, about an hour, was always a rule of thumb, never a rule of Bitcoin.', 'In 2015–18, coins about an hour old were spent unusually often.' and 'By 2022–25, it was about 4 more for every 100: about seven times smaller.' What this means for you: 'each service picks its own wait'."
 
 [[post]]
 id = "services-alternative"
 type = "limitation"
 priority = "high"
 status = "reserve"
-text = """Bitcoin's extra spending at six blocks old could shrink without anyone changing habits, if large exchanges moved from waiting six blocks to fewer. Our study can't tell those two explanations apart.
+text = """Bitcoin's one-hour bump in coin spending could shrink without any one person changing anything, if large exchanges moved from an hour's wait to a shorter one. We can't tell that apart from less waiting.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """Bitcoin's extra spending at six blocks old could shrink without anyone changing habits, if large exchanges moved from waiting six blocks to fewer. Our study can't tell those two explanations apart."""
+x_text = """Bitcoin's one-hour bump in coin spending could shrink without any one person changing anything, if large exchanges moved from an hour's wait to a shorter one. We can't tell that apart from less waiting."""
 [[post.claims]]
-claim = "Services moving to fewer confirmations or risk-scored waits could shrink the pattern; needs dated policies, not attempted"
-support = "Counterargument: 'if large exchanges moved from six confirmations to fewer, or to risk-scored waits, the aggregate pattern would shrink without any individual changing habits.' and 'the published confirmation policies of large services, dated from their own documents ... which this study does not attempt.'"
+claim = "Services moving from an hour's wait to a shorter one could shrink the bump; the study cannot tell that apart from less waiting; needs dated published rules, not attempted"
+support = "The strongest counterargument: 'If large exchanges moved from an hour's wait to a shorter one, the one-hour bump would shrink without any one person changing anything.' and 'Telling these apart would take the published waiting rules of large services, dated from their own documents. We did not attempt that. So the record leaves open why the bump shrank: less waiting, different waiting, waiting moved off the record, or something that was never waiting.'"
 
 [[post]]
 id = "where-the-wait-went"
 type = "open-question"
 priority = "optional"
 status = "reserve"
-text = """Open question: did exchanges' published waiting rules change around when Bitcoin's extra spending at six blocks old shrank? Our six-block study did not look.
+text = """Open question: did exchanges change their published waiting rules when Bitcoin's extra spending of hour-old coins shrank? Our study did not look.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """Open question from our six-block study: did exchanges' and payment services' published waiting rules change around when Bitcoin's extra spending at six blocks old shrank? Our study did not look."""
+x_text = """Open question: did exchanges change their published waiting rules when Bitcoin's extra spending of hour-old coins shrank? Our study did not look."""
 [[post.claims]]
-claim = "Open question: service confirmation policies vs the shrinking"
-support = "Next questions: 'Did published confirmation policies of exchanges and payment services change at the same time as the six-block bunching shrank?'"
+claim = "Open question: published waiting rules of services vs the shrinking"
+support = "What comes next: 'Did the published waiting rules of exchanges and payment services change at the same time as Bitcoin's extra spending of hour-old coins shrank?'"
 
 [[post]]
 id = "second-baseline"
 type = "secondary-finding"
 priority = "essential"
 status = "initial"
-text = """Bitcoin's extra spending at six blocks old shrank on two different baselines: to about a seventh on our main one, and to close to nothing on a second. Both fell; how much remains is not settled.
+text = """How much of Bitcoin's one-hour bump in coin spending is left? We worked out what to expect in two ways. One leaves about a seventh of the 2015–18 level. The other leaves close to nothing. Both show a fall.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """Bitcoin's extra spending at six blocks old shrank on two different baselines: to about a seventh of its 2015 to 2018 size on our main one, and to close to nothing on a second. Both fell; how much remains is not settled."""
+x_text = """How much of Bitcoin's one-hour bump in coin spending is left? We worked out what to expect in two ways. One leaves about a seventh of the 2015–18 level. The other leaves close to nothing. Both show a fall."""
 [[post.claims]]
-claim = "Shrank on both baselines: about a seventh on the measure set in advance, close to nothing on the second; remainder not settled"
-support = "Finding: 'shrank to about a seventh of that size by 2022 to 2025 on the measure set in advance.' In 30 seconds: 'On the second baseline ... it was close to nothing (0.01).' and 'the decline holds on both baselines. How much remains does not'."
+claim = "Two ways of working out what to expect: about a seventh on the one chosen in advance, close to nothing on the other; both show the fall; remainder not settled"
+support = "In 30 seconds: 'By 2022–25, it was about 4 more for every 100: about seven times smaller. A second way of working it out leaves close to none. Both show the fall. How much is left is not settled.' What we can't tell: 'about a seventh on one, close to nothing on the other'."
 
 [[post]]
 id = "people-stopped-waiting"
 type = "implication"
 priority = "high"
 status = "initial"
-text = """A tempting reading: Bitcoin users stopped waiting six blocks. The record can't say that: it shows coins spent less often at six blocks old, and waiting inside exchanges never reaches the chain.
+text = """A tempting reading: people on Bitcoin stopped waiting an hour. The record can't say that. It shows coins, not people, and waiting inside exchanges never reaches it.
 
 https://theeconomicnode.com/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"""
-x_text = """A tempting reading: Bitcoin users stopped waiting six blocks. The record can't say that. It shows coins were spent less often at exactly six blocks old; waiting inside exchanges never reaches the chain."""
+x_text = """A tempting reading: people on Bitcoin stopped waiting an hour. The record can't say that. It shows coins, not people, and waiting inside exchanges never reaches it."""
 [[post.claims]]
-claim = "Cannot say that people stopped waiting; exchange waiting invisible"
-support = "What we can't tell: 'it cannot say that anyone waited deliberately, that a named service changed its rules, or that people stopped waiting. Waiting that happens inside exchanges and custodial accounts never reaches the chain.'"
+claim = "Cannot say people stopped waiting; coins, not people; exchange waiting invisible; open why the bump shrank"
+support = "What we can't tell: 'It cannot say that anyone waited on purpose, that a named service changed its rules, or that people stopped waiting.' and 'Waiting that happens inside exchanges ... never reaches the record.' Counterargument: 'So the record leaves open why the bump shrank: less waiting, different waiting, waiting moved off the record, or something that was never waiting.'"
