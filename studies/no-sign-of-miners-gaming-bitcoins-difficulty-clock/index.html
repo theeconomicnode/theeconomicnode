@@ -169,7 +169,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h1>Is anyone cheating Bitcoin's rules to earn more? We checked</h1>
 
 <div id="article">
-<p class="lede">Bitcoin's miners live with a standing temptation. If they all slowed down just before a two-weekly reset, mining would get easier for every one of them. We checked whether they did. We found no sign of it.</p>
+<p class="lede">Bitcoin's miners live with a standing temptation. If they all slowed down just before a two-weekly reset, mining would get easier for every one of them. We checked whether they did. We found no slowdown, and no push on recorded times, big enough to matter.</p>
 <p>Here is the temptation. About every two weeks, Bitcoin makes mining easier or harder, based on how long the last two weeks took. Miners could stretch that time by switching machines off. Or by writing a later time into the last block, so that blocks look slower.</p>
 <p>The catch: a miner that switches off gives up its own chances at a reward, while every other miner shares the gain.</p>
 <p>Bitcoin's public record lets us check whether miners, taken together, slowed down anyway. We tested 235 two-week periods, half of all there have been.</p>
@@ -183,7 +183,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>In 30 seconds</h2>
 <ul>
 <li><b>We found no meaningful slowdown before the reset.</b> We tested 235 two-week periods from December 2009 to late November 2026. Picture blocks (batches of transactions) that the earlier days' pace says should take 100 minutes. On the last day before a reset they took about 101.6 minutes on average. We had set 5% longer, in advance, as the smallest slowdown that would matter.</li>
-<li><b>One stretch of years sat at that line.</b> Taken on its own, 2018 to 2021 was 5.1% slower in the tested periods. We did not test single stretches, and the same years in the other half of the periods gave 0.8%.</li>
+<li><b>One stretch of years was just above that line.</b> Taken on its own, 2018 to 2021 was 5.1% slower in the tested periods. We did not test single stretches, and the same years in the other half of the periods gave 0.8%.</li>
 <li><b>We found no meaningful clock-pushing.</b> The time written into a period's last block averaged 74 seconds later than our estimate of where it would otherwise have been. That is about an eighth of the 600 seconds that would matter.</li>
 <li><b>The rules were fixed first.</b> Of 470 periods in all, we explored every other one first. Then we fixed the rules and ran the test once, on the other 235.</li>
 <li><b>What it doesn't show:</b> what any one miner or group of miners did. One group acting alone, or several canceling each other out, would not show.</li>
@@ -196,7 +196,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>What this means for you</h2>
 <p>If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. In the two-week periods we tested, we found no sign, on average, that miners together slowed blocks or pushed recorded times enough to matter. That does not say an attack on the rule is impossible. A proposed rule change would close one such attack, in which miners with most of the computing power misdate blocks to drive difficulty down. This study does not test that attack.</p>
-<p>The question behind this is much older than Bitcoin. Think of a shared flat where everyone's bill would fall if people turned the heating down, but each person is warmer leaving theirs on. Economists call that a collective-action problem: the gain is shared by all, and the cost falls on whoever acts. Do people hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.</p>
+<p>The question behind this is much older than Bitcoin. Think of a shared flat where everyone's bill would fall if people turned the heating down, but each person is warmer leaving theirs on. Economists call that a collective-action problem: the gain is shared by all, and the cost falls on whoever acts. Do people hold back anyway? In the periods we tested, across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. This study looked only at figures for the whole network, not at single miners or groups of miners. This is one case, not evidence about other markets.</p>
 
 <figure class="fig" id="chart-phase">
 <p class="ctitle">Bitcoin blocks showed no meaningful slowdown before a difficulty reset</p>
@@ -314,7 +314,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> each column is the average for one stretch of years in the tested half of the periods. The dashed line is 600 seconds, the smallest push we had set in advance as one that would matter. Every column sits far below it. The columns were not tested one by one, and the other half of the periods gave different figures (−12 seconds for 2022–26).</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Era</th><th scope="col">Periods</th><th scope="col">Timestamp shift (s)</th><th scope="col">Exploration half (s)</th></tr></thead><tbody><tr><th scope="row">To 2012</th><td>48</td><td>+35</td><td>−19</td></tr><tr><th scope="row">2013–17</th><td>69</td><td>+73</td><td>−52</td></tr><tr><th scope="row">2018–21</th><td>49</td><td>+32</td><td>−120</td></tr><tr><th scope="row">2022–26</th><td>69</td><td>+131</td><td>−12</td></tr></tbody></table></div></details>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Era</th><th scope="col">Tested periods</th><th scope="col">Timestamp shift, tested half (s)</th><th scope="col">Exploration half (s; 48, 68, 50 and 69 periods)</th></tr></thead><tbody><tr><th scope="row">To 2012</th><td>48</td><td>+35</td><td>−19</td></tr><tr><th scope="row">2013–17</th><td>69</td><td>+73</td><td>−52</td></tr><tr><th scope="row">2018–21</th><td>49</td><td>+32</td><td>−120</td></tr><tr><th scope="row">2022–26</th><td>69</td><td>+131</td><td>−12</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
 </figure>
 
@@ -494,7 +494,7 @@ S  = ((t_h − t_h−1) − (t_h+1 − t_h) ÷ ratio) ÷ 2,   D2 = S − the sam
 <p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.</p>
 <p>The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.</p>
 <p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.</p>
-<p>The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? Across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. Bitcoin's miners are anonymous competitors, and nothing in the system organizes them. This is one case, not evidence about other markets.</p>
+<p>The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? In the periods we tested, across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. This study looked only at figures for the whole network, not at single miners or groups of miners. This is one case, not evidence about other markets.</p>
 <h3 id="limits">All the limits</h3>
 <p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.</p>
 <ul>
