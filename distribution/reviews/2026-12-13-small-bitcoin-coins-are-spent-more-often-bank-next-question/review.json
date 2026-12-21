@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-next-question",
+ "post_sha256": "8871c5127133ad3551c28c4adee74042c751d8fbf7b8129fc7af22622e116f69",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0291,
+ "usage": {
+  "prompt_tokens": 33681,
+  "completion_tokens": 4907,
+  "total_tokens": 38588,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4170,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The comparison needs its period and age context, and the sales analogy risks making coin movement sound like payments.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1 text and card; X part 1 text",
+   "problem": "“Small bitcoin coins are spent more often than similar coins were in 2013–16” presents a current comparison without naming 2023–25. “Similar” also does not make clear that the comparison accounts for coin age. The cards likewise say coins are spent more often “than they used to be.”",
+   "fix": "Say: “In 2023–25, small bitcoin coins moved more often than in 2013–16, comparing old coins with old and new coins with new.” Use the same comparison on the Bluesky and Nostr cards."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1 text",
+   "problem": "“A shop can see sales rise” followed by coins being “spent” invites readers to understand the result as sales or payments. The study counts coin moves, including moves between one owner's own wallets.",
+   "fix": "Replace the opening with “Money can move without changing hands” and use “moved” rather than “spent” for the finding."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

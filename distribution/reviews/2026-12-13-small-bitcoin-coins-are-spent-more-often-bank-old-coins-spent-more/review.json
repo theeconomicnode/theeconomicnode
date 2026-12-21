@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more",
+ "post_sha256": "c228989e665140e9e125f0845bfbd04cc1436b658cdc9769ce5aa4a1e745121d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ad65ad24bacbe9c65ec110360cfafc3e8dd968381170f0cd2d640dab5d062f2e",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.025,
+ "usage": {
+  "prompt_tokens": 32917,
+  "completion_tokens": 3418,
+  "total_tokens": 36335,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2560,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Do not publish yet. All three versions leave the measured population unclear and use the study’s special meaning of “coin” without explaining it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Old coins” and “Bitcoin coins four to eight years old” use a study term without explaining that a coin is a separate piece of bitcoin.",
+   "fix": "Explain at first use: “Bitcoin sits in separate pieces called coins.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“Bitcoin coins four to eight years old” presents the finding as applying to all such coins. The study measured coins of 1,000 sats or more, with their ages and stock measured at the start of each three-month period.",
+   "fix": "Specify coins of 1,000 sats or more that were four to eight years old at the start of each three-month period. Explain that spending during those periods was turned into a yearly rate."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Are spent far more now” leaves the comparison period unstated and uses present tense for a finding about 2022–25.",
+   "fix": "Use the study’s comparison: about 2% per year in 2013–16 and about 22% in 2022–25."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Spent far more now” omits that this age-band comparison was descriptive and not part of the study’s tests. Old coins were also still spent far less often than young ones.",
+   "fix": "Add that this was a description, not part of the tests; for context, say old coins were still spent far less often than young ones."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Are being spent far more than they were a decade ago” does not identify the two periods and presents a past comparison as current.",
+   "fix": "Name 2013–16 and 2022–25, and use past tense. Update the card as well if needed to keep the alt text faithful to it."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The source is labeled “v2.3,” but the supplied linked page is version 2.4.",
+   "fix": "Change the source version to v2.4."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "An image alt is supplied for X, where house rule requires text-only posts.",
+   "fix": "Remove the image and its alt text from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "Only the card’s alt text is supplied. Its actual appearance, wording and any chart labels, units or caption cannot be checked."
+ ],
+ "responses": {}
+}
