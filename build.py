@@ -3224,7 +3224,7 @@ def who_answers_block(entry, sj=None):
                                      else ' No outside human expert has reviewed it, and AI review is not peer review.')
     rows = [('Author of record', f'{e(S["name"])}, an independent research project. Its founder chose this question, approved this page '
                                  'and is accountable for it. <a href="/about/">About us</a>'),
-            ('Checked by', e(checked)),
+            ('Checked by', e(checked) + f' Anyone can download the <a href="/research/{e(entry["slug"])}/materials/">data and code</a> and check or repeat this work.'),
             ('If it is wrong', '<a href="/challenge/">Challenge it</a>. A substantive challenge gets a published response, and a material '
                                f'error gets a dated correction. Every change to this study is listed with its date. <a href="/corrections/#{e(entry["slug"])}">Corrections record</a>')]
     if (d := disclosure()):
