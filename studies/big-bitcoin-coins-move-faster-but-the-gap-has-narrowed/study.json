@@ -3,15 +3,15 @@
  "slug": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
  "kind": "study",
  "title": "On Bitcoin, big coins move faster, but the gap has narrowed",
- "version": "1.1",
+ "version": "1.2",
  "date": "2026-12-14",
  "reader_question": "On Bitcoin, does a coin's size predict how often it moves, and has that changed?",
  "question": "Does turnover (bitcoin spent per year relative to average stock) rise with output size on Bitcoin, and did the size-turnover relationship change across 2014–19, 2020–22 and 2023–25?",
  "short_answer": "Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins (incl. own-wallet transfers). Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.",
- "finding_sentence": "Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply since 2014–19.",
+ "finding_sentence": "From 2014 to 2025, bitcoin in the biggest coins was moved far more often than bitcoin in the smallest, but in 2023–25 the difference was much smaller than in 2014–19.",
  "does_not_show": "This is about coins, not people, and coin movement includes transfers between one owner's own wallets.",
- "why_it_matters": "Economists split money holdings into balances kept for paying and balances kept for saving.",
- "for_you": "When you see on-chain activity described by coin size, remember two things: big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next. Behind this sits a question about any money: does the size of a piece tell you whether it is being saved or spent? With euro banknotes, the European Central Bank found that the larger the note, the more likely it is held as a store of value. On Bitcoin, the size of a coin says little about that, and what it says has changed over time. A coin is not a banknote: its size comes from whatever amount was sent plus change, and a coin moving can be its owner shifting it between their own wallets.",
+ "why_it_matters": "Economists split money into what is kept for paying and what is kept for saving; the record does not show which a coin is.",
+ "for_you": "When you see Bitcoin activity described by coin size, remember two things. Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does. A banknote's size is fixed when it is printed. A coin's size is whatever amount a transaction creates: a payment, or the change coming back. So the comparison with cash only goes so far. On Bitcoin, from 2014 to 2025, a coin's size was linked to how often it was spent. But the link changed over time, and the record cannot say whether anyone was saving.",
  "discovery": {
   "number": "54× → 6.5×",
   "sentence": "drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25."
@@ -69,7 +69,7 @@
     "file": "protocol/P009c-protocol.md",
     "manifest": "protocol/MANIFEST-2026-12-12-p009c.txt",
     "manifest_sha256": "17c4969763e884137100ca5d4b0cec2ca9652cf84f98e65abe47c113b1b22325",
-    "frozen": "git commit 3a7674b, 2026-12-12; Bitcoin timestamp to follow"
+    "frozen": "git commit 3a7674b, 2026-12-12; manifest timestamped on Bitcoin in block 979,977 (2026-12-13), after the run"
    }
   ]
  },
@@ -473,7 +473,7 @@
    "version": "1",
    "type": "revision",
    "text": "First published.",
-   "why": "Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.",
+   "why": "Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, with the editor's approval to publish.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
   },
@@ -584,6 +584,16 @@
    "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.2",
+   "type": "correction",
+   "text": "The article said the gap between the biggest and smallest coins \"fell to 38\" in 2020–22. That holds only for the line fitted through all eight sizes; comparing the biggest size with the smallest directly, the gap was at its widest in those years (about 115 times, against 66 in 2014–19 and 9 in 2023–25). The article now says 2020–22 depends on how you count, and \"Methods and full results\" shows both measures side by side. The materials said a Bitcoin timestamp for the period test was still to follow; it exists and is dated after the run (block 979,977, December 13, 2026), so it does not prove the order. The article was rewritten in shorter sentences with a new opening and a new finding sentence; chart titles, colours and notes were revised; the methods and materials layers gained a study card, the turnover formula, a data-source section and a table of other explanations.",
+   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and an independent fact review of the new text.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
+   "updated": "Article reworded; 2020–22 now shown both ways of counting. No number or finding changed."
   }
  ],
  "connections": [
@@ -664,9 +674,75 @@
    "alternative": "time window: a full calendar year",
    "result": "not tested",
    "note": "2026 runs to December 8 only."
+  },
+  {
+   "finding": "F7",
+   "alternative": "A few large operators changing how they manage wallets",
+   "result": "not tested",
+   "note": "Not tested. Operators cannot be identified from the chain; this could change spending by the largest coins without any change in how holders behave."
+  },
+  {
+   "finding": "F7",
+   "alternative": "Fees making small coins costlier or cheaper to move in different years",
+   "result": "not tested",
+   "note": "Not tested. It would act on spending by the smallest coins."
+  },
+  {
+   "finding": "F7",
+   "alternative": "Wallets' coin-selection and change defaults",
+   "result": "not tested",
+   "note": "Not tested. They can change both spending and the amount held in any band."
+  },
+  {
+   "finding": "F7",
+   "alternative": "Price moves shifting amounts across fixed bitcoin bands",
+   "result": "not tested",
+   "note": "Not tested. The bands are in sats; their dollar value rose about 200-fold between 2014 and 2025."
+  },
+  {
+   "finding": "F7",
+   "alternative": "Mix of transaction kinds, for turnover",
+   "result": "not tested",
+   "note": "Not tested. The construction check holds the mix fixed for age at spending only; turnover, the main measure, is not recomputed."
   }
  ],
- "doi": "10.5281/zenodo.25199825",
+ "supersedes": [
+  {
+   "version": "1.1",
+   "doi": "10.5281/zenodo.25199825"
+  }
+ ],
  "concept_doi": "10.5281/zenodo.25199824",
- "search_title": "Bitcoin: do bigger coins move faster? Spending by size"
+ "search_title": "Bitcoin: do bigger coins move faster? Spending by size",
+ "at_a_glance": {
+  "question": "Is bitcoin held in large coins spent more often, for the amount held, than bitcoin in small coins, and did that gap change between 2014–19, 2020–22 and 2023–25?",
+  "data": "Every transaction output created and spent in blocks 0 to 979,414 (December 9, 2026), read from a full node and tabulated by UTC day and eight size bands; tests on 2014–2025, with 2026 to December 8 held out",
+  "sample": "All coins of 1,000 sats or more in 8 size bands, not a sample; 144 months, 2014–2025, in three periods of 72, 36 and 36 months; the construction check covers 1,251,096,310 transactions",
+  "measure": "Value turnover = 365.25 × sats spent in a period ÷ the sum of end-of-day stock, per size band; the fitted top-to-bottom ratio is exp(7 × the slope of ln turnover across the eight bands)",
+  "result": "Largest ÷ smallest band, 2014–2025: 39.1 (95% month-bootstrap interval 27.0 to 56.5). Fitted ratio 53.9, 38.5 and 6.5 in the three periods; largest ÷ smallest of those, 8.3 (95% interval 5.9 to 11.3)",
+  "set_in_advance": "Three protocols, each run once. The original test was timestamped on Bitcoin before its data were opened. The period test was frozen by an internal commit before its run but after exploration had shown the 2020–22 peak, and timestamped after the run; only the 2026 check used data held back",
+  "verdicts": [
+   "Original test, turnover falls with size: not supported (it rises)",
+   "Construction check, the age gap survives a fixed mix of transaction kinds: supported",
+   "Period test H1, size gradient: supported",
+   "Period test H2, the gap differs between periods: supported",
+   "Period test H3, the largest coins explain half the 2020–22 peak: not supported",
+   "Period test H4, 2026 stays near 2023–25: supported (descriptive)"
+  ],
+  "main_threat": "Coins, not people: turnover counts every movement of a coin, including transfers between one owner's wallets, change and consolidation, so a change in how a few large operators manage wallets could produce the narrowing"
+ },
+ "hook": "With cash, the size of a note is a clue.",
+ "search_card": {
+  "queries": [
+   "do large bitcoin coins move more often than small ones",
+   "bitcoin spending frequency by coin size study",
+   "bitcoin velocity by UTXO size"
+  ],
+  "nearest_answers": [],
+  "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
+ },
+ "quote_line": {
+  "finding": "From 2014 to 2025, bitcoin in the biggest coins was moved far more often than bitcoin in the smallest, but in 2023–25 the difference was much smaller than in 2014–19.",
+  "limit": "This is about coins, not people, and coin movement includes transfers between one owner's own wallets."
+ }
 }
