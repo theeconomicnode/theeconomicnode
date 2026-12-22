@@ -54,7 +54,7 @@ MAX_SUPPORT_WORDS = 25
 SUPPORT_FIELDS = ('why_it_matters', 'does_not_show')
 MAX_SUBJECT_QUESTION = 70      # a longer reader question gives way to the study's title in the subject line
 ONE_LEAD = 'One new study this week from The Economic Node.'
-FOOTER_START = 'New here? Start with a question'    # reader_text() and the Substack copy cut the email footer here
+FOOTER_START = 'New here? Start with a question'    # reader_text() cuts the email footer here
 ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
 # What a subscriber is promised, in one sentence. The sign-up box and the welcome email say the same thing; once
 # site.json carries it (newsletter.email_promise) every one of them reads it from there.
@@ -121,22 +121,6 @@ SITE_JSON = os.path.join(q.ROOT, 'site.json')
 REPLY_LINE = ('If a question about money has been nagging you, hit reply. A person reads every reply, '
               'and a question that Bitcoin can help answer may become a study.')
 SIGN_OFF = ['Thanks for reading,', 'The editor, The Economic Node']
-
-
-def series_text(root=None):
-    """The series line, e.g. "Money question No. {n} ..." from site.json study_series.text (the same string the study
-    pages show; build.py add_series_line). Empty when the founder turns the series line off."""
-    p = os.path.join(root or q.ROOT, 'site.json')
-    sj = json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
-    return ((sj.get('study_series') or {}).get('text') or '').strip()
-
-
-def series_number(reg, slug):
-    """A study's place in the order of publication (same rule as build.py series_number: published studies only, by
-    date then slug). None for a methods note or an unknown slug."""
-    studies = [x for x in reg.get('studies', []) if x.get('published') and x.get('date') and (x.get('kind') or 'study') == 'study']
-    mine = next(((x['date'], x['slug']) for x in studies if x['slug'] == slug), None)
-    return None if mine is None else 1 + sum(1 for x in studies if (x['date'], x['slug']) < mine)
 
 
 def got_wrong(sj):
@@ -231,7 +215,6 @@ def publications(root=None):
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
                     'file': os.path.join('studies', s['slug']), 'slug': s['slug'], 'question': sj.get('reader_question'),
                     'for_you': for_you_line(sj),
-                    'series': series_number(reg, s['slug']) if kind == 'study' else None,
                     'got_wrong': got_wrong(sj) if kind == 'study' else None,
                     'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
@@ -260,12 +243,8 @@ def compose(items, today, next_q=None, email=False):
         L += [f'{i}. {it.get("question") if it.get("question") and not plain_errors(it["question"]) else it["title"]}'
               for i, it in enumerate(items, 1)] + ['']
     byline = 'By The Economic Node.'
-    stext = series_text()
     for it in items:
         L += ['---', '']
-        # The series line, the same words as the study page (founder approval, December 20, 2026): "Money question No. 7".
-        if stext and it.get('series'):
-            L += [f'*{stext.replace("{n}", str(it["series"]))}*', '']
         L += [f'## [{it["title"]}]({it["url"]})', '']
         # Plain dateline: "New study" or "Updated study" (a new major version), no version numbers (founder, Dec 14, 2026).
         label = LABEL.get(it['kind'], it['kind'])
@@ -301,7 +280,7 @@ def compose(items, today, next_q=None, email=False):
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     if email:
         # Warmth and return levers (founder approval, December 20, 2026): next Monday's question, a reply path that is
-        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email, never in the Substack copy.
+        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email.
         L += ['---', '']
         if next_q:
             L += [f'**Coming up:** {next_q}', '']
