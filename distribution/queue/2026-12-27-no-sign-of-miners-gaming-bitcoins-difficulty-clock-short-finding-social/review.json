@@ -1,0 +1,53 @@
+{
+ "post": "2026-12-27-no-sign-of-miners-gaming-bitcoins-difficulty-clock-short-finding-social",
+ "post_sha256": "812ecf7d1f4020c37fd4b456612144bb16577c7aa942868ae32f93343d1cb870",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0521,
+ "usage": {
+  "prompt_tokens": 27081,
+  "completion_tokens": 5005,
+  "total_tokens": 32086,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4608,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a plain-language fix. The post and video title assume the newcomer knows what Bitcoin mining is.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "bluesky part 1; x part 1",
+   "problem": "“Bitcoin resets how hard mining is” and “Miners could gain” leave mining unexplained, so a newcomer cannot follow the incentive or finding.",
+   "fix": "Bitcoin miners use computers to compete for rewards. Slowing down before Bitcoin adjusts how hard the work is could make it easier. From 2009 to 2026, we found no slowdown big enough to matter on average. A group could still have slowed without moving the average."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“Bitcoin's miners could slow it down together” uses miners without explaining what they do.",
+   "fix": "Bitcoin miners compete for rewards using computers. Did they slow down together?"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the video narration matches the claim table; the full script was not supplied.",
+  "Whether the chart as shown in the video retains its source, units, date range and meaningful caption.",
+  "Whether the end-card link goes directly to the study."
+ ],
+ "responses": {}
+}
