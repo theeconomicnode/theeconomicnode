@@ -16,6 +16,8 @@ An intelligent researcher explaining an interesting discovery to a curious perso
 
 The economics supplies the interest. We never add drama with adjectives or with bigger stakes than the study shows.
 
+**Default: the simplest words that keep the claim true.** Write for a newcomer first: the simplest wording that still says exactly what the evidence supports. Limits: it must be said back correctly with no misreading, outside review must find nothing critical, and the expert layers (2 and 3) keep exact terms behind their plain lead. See WRITING-STANDARD.md.
+
 ## 2. Seven principles
 
 | Principle | In practice |
