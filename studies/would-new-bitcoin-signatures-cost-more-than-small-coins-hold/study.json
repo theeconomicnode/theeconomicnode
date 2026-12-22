@@ -7,7 +7,7 @@
  "date": "2026-12-26",
  "reader_question": "Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
  "question": "If Bitcoin adopted each of six drafted quantum-resistant signature types, what share of the coins that existed on December 10, 2026, and of all bitcoin, would cost at least what they hold to add to a transaction, at fixed fee prices of 1, 5, 20 and 100 sats per unit of size, and what would the fee on a small recorded amount be as a share of it?",
- "short_answer": "In a model, the lightest new signature would make nearly half of Bitcoin's coins cost more to spend than they hold, up from about 1 in 10. Those coins hold almost no bitcoin.",
+ "short_answer": "In a model, nearly half of Bitcoin's coins would cost as much in fees as they hold with the lightest new signature, up from about 1 in 10. They hold almost no bitcoin.",
  "finding_sentence": "In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.",
  "does_not_show": "what anyone would do, who owns the coins, or how fees would react.",
  "why_it_matters": "Bitcoin charges fees by the room a transaction takes up, not by the amount it holds.",
@@ -100,8 +100,8 @@
   {
    "file": "coins.svg",
    "figure": "chart-coins",
-   "caption": "In a model with one fixed fee price, the share of Bitcoin coins that would cost more to spend than they hold, for six new signature types.",
-   "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost more to spend than they hold. The coins hold very little bitcoin."
+   "caption": "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types.",
+   "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. The coins hold very little bitcoin."
   },
   {
    "file": "payments.svg",
@@ -113,8 +113,8 @@
  "key_chart": {
   "file": "coins.svg",
   "figure": "chart-coins",
-  "caption": "In a model with one fixed fee price, the share of Bitcoin coins that would cost more to spend than they hold, for six new signature types.",
-  "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost more to spend than they hold. The coins hold very little bitcoin."
+  "caption": "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types.",
+  "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. The coins hold very little bitcoin."
  },
  "measures": [
   "share-of-coins-costing-more-than-they-hold"
@@ -398,7 +398,7 @@
   }
  ],
  "search_title": "Would new Bitcoin signatures cost more than tiny coins hold?",
- "search_description": "In a model with a fixed fee, nearly half of Bitcoin's coins would cost more to add than they hold with a bigger signature, yet hold almost no bitcoin.",
+ "search_description": "In a model at a fixed fee price, nearly half of Bitcoin's coins would cost at least as much in fees as they hold with a bigger signature, up from 1 in 10. They hold almost no bitcoin.",
  "at_a_glance": {
   "question": "If Bitcoin adopted each of six drafted quantum-resistant signature types, how many coins, and how much of all bitcoin, would cost at least what they hold to add to a transaction, at a fixed fee price?",
   "data": "Bitcoin Core's unspent-output set at block 979,536 (December 10, 2026) and a second at block 980,538, reduced to counts and values by output type and value band; recorded output amounts in 52,560 blocks to December 10, 2026",

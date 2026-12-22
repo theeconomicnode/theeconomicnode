@@ -21,9 +21,9 @@ SCHEMES = [('taproot', 'Current type (Taproot)'), ('shrincs_stateful_548B', 'Lig
            ('falcon512', 'Mid-size: Falcon-512'), ('mldsa44', 'Large: ML-DSA-44'), ('shrincs_stateless_5777B', 'Large: SHRINCS, fallback'),
            ('slhdsa128s', 'Very large: SLH-DSA-128s'), ('slhdsa128f', 'Largest: SLH-DSA-128f')]
 C1_T = ("Model: nearly half or more of Bitcoin's coins would cost more than they hold",
-        'Coins costing more to spend than they hold, by signature type, at a fixed fee price')
-C1_CAP = 'In a model with one fixed fee price, the share of Bitcoin coins that would cost more to spend than they hold, for six new signature types.'
-C1_ALT = ('Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost more to spend than they hold. '
+        'Coins that would cost more in fees than they hold, by signature type, at a fixed fee price')
+C1_CAP = "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types."
+C1_ALT = ('Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. '
           'The coins hold very little bitcoin.')
 C1_N = ('One fixed fee price; coins on December 10, 2026. The grey bar is today, each coin at its own current type. '
         'This counts coins, not people. ' + SRC)
