@@ -442,13 +442,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="limits">What we can't tell: every limit</h3>
 <p>We can't say who moved any bitcoin, or why. The value recorded as moving can include moves between wallets controlled by the same owner, such as an exchange moving its own funds, so it is not a measure of payments. We also did not look at how soon coins move again once they are recorded; <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">our study of how many blocks pass before newly recorded coins move again</a> looks at that separately.</p>
 <ul class="notes">
-<li>Moved value is a counting rule (largest output set aside as change), not payments or economic value.</li>
+<li>Moved value is a counting rule (the largest part of each transaction is set aside as change), not spending or economic value.</li>
 <li>Miner reward is not the cost of an attack, and moved value is not the value at risk: no security verdict.</li>
 <li>The 2020–24 peak rests on transactions of 10,000 bitcoin or more; without them the order across periods changes.</li>
-<li>Evidence class C: exploration saw a 1-in-100 sample of every year, so the held-out run is sampling validation, not an unseen test.</li>
-<li>H2 identifies an unusual change around 2020, not a cause.</li>
-<li>Zero-value outputs are left out (the protocol wording would keep them); measured afterwards on the 1-in-100 sample, the difference is negligible; the full run was not repeated.</li>
-<li>H3 yearly shares were not produced (era shares only).</li>
+<li>We looked at a 1-in-100 sample of every year before the final run, so the final run checks that sample at full size; it is not a test on data we had never seen.</li>
+<li>The test of the 2020 change found an unusual jump, not a cause.</li>
+<li>Parts of transactions that carry no bitcoin are left out (our plan set in advance would have kept them); on the 1-in-100 sample the difference is negligible; we did not repeat the full run.</li>
+<li>We did not produce a yearly breakdown of shares, only one for each period between halvings.</li>
 </ul>
 <h3 id="where-from">Where this came from</h3>
 <p>This study asked whether what Bitcoin pays its miners kept pace with the value recorded as moving across it. Its open questions are about what widened the gap and whether fees can keep miners' pay in step.</p>
