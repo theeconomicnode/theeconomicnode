@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-24-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-short-finding",
+ "post_sha256": "d512a0c843301539b8283d27fd23e0959e7269e309ade46b7b29db0a8750dd53",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "9f13f2c601fa64736636fc313cdeee1afdb4a52a6c99882b40b2888a29b507b8",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0257,
+ "usage": {
+  "prompt_tokens": 34506,
+  "completion_tokens": 3395,
+  "total_tokens": 37901,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2947,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for correction: the video title implies the size relationship ended, but the study found a smaller gap lately. The opening and video alt text also need context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Video title",
+   "problem": "“Large bitcoin coins were spent more often, until lately” implies large coins stopped being spent more often. The study found that the difference narrowed, not that it disappeared.",
+   "fix": "Bitcoin’s big coins were spent more often, but the gap shrank."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“The size of a note is a clue” does not say what it is a clue to. The page explains that large euro notes were estimated to be widely held as savings.",
+   "fix": "With euro banknotes, the European Central Bank has estimated that large notes were widely held as savings. Is bitcoin the same?"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text",
+   "problem": "“The study’s key chart” does not describe what the chart shows or when the change occurred.",
+   "fix": "Vertical narrated Short. Two bars show that on Bitcoin, big coins were spent more than small, but the gap shrank after 2022. An end card has the link."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart as shown in the video retains its source, units, date range and caption; the video itself was not supplied."
+ ],
+ "responses": {}
+}
