@@ -1,515 +1,748 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "de",
- "translation_sha256": "20cc2305bd72c7988b68f88b37fc0e26cede9ce6162e809dbdbe695d6f2c9b10",
- "source_sha256": "70aac49335bd9247d5fceccbaf8bfefada9393faad701e8ddd9d50b8131e117b",
+ "translation_sha256": "40795690db9bfe12f83087832ebf63d45165d907de86956d768bf0f9476618e6",
+ "source_sha256": "28efafadb8d689e34836696dfd81a63a3adff8996789ad6e2897f11e491a78fd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 182217,
- "tokens_in": 49512,
- "tokens_out": 15820,
- "cost_usd": 0.1286,
+ "bytes_sent": 189751,
+ "tokens_in": 51328,
+ "tokens_out": 18886,
+ "cost_usd": 0.1458,
  "usage": {
-  "prompt_tokens": 49512,
-  "completion_tokens": 15820,
-  "total_tokens": 65332,
+  "prompt_tokens": 51328,
+  "completion_tokens": 18886,
+  "total_tokens": 70214,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6793,
+   "reasoning_tokens": 7183,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German sometimes describes a change in coin size or movement speed where the English describes a change in how often bitcoin moved. It also blurs the distinction between the amount moved and the movement rate, and between holding coins and owning them. These distinctions need to be clear in the article and in the chart text that is reused on its own.",
+ "verdict": "Only after the fixes below. Several passages obscure whether the study measures a Bitcoin amount, a rate relative to the amount in stock, or a count of coins. The German also changes the time reference in the page title and makes some methodological limits and chart descriptions harder to understand.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 1,
-   "problem": "“Bewegen sich schneller” can mean that individual movements take less time. The headline is about how often bitcoin moves, and “der Abstand” needs a clear comparison when read on its own.",
-   "fix": "Große Bitcoin-Coins werden häufiger bewegt als kleine, doch der Abstand ist kleiner geworden"
+   "problem": "“Abstand schrumpft” turns the observed narrowing in “the gap has narrowed” into a claim that the gap is shrinking now.",
+   "fix": "Große Bitcoin-Coins wurden öfter ausgegeben als kleine, doch der Abstand ist geschrumpft"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "“Von etwa 54- auf 6,5-mal (2023–25)” does not clearly identify the figures as ratios between large and small coins or attach 2023–25 to the later ratio alone.",
-   "fix": "Lässt sich an der Größe eines Bitcoin-Coins ablesen, wie oft er bewegt wird? Bitcoin in großen Coins wurde 2014–2025 weit häufiger bewegt als Bitcoin in kleinen. Das Verhältnis sank vom etwa 54-Fachen auf das 6,5-Fache im Zeitraum 2023–25."
+   "problem": "“Der Abstand sank von etwa 54- auf 6,5-mal” leaves the reader without a clear comparison: the multiples describe how often large coins moved relative to small ones.",
+   "fix": "Lässt sich an der Größe eines Bitcoin-Coins ablesen, wie oft er bewegt wird? Von 2014 bis 2025 wurden große Bitcoin-Coins viel öfter bewegt als kleine. Anfangs wurden sie etwa 54-mal so oft bewegt wie kleine, 2023–25 noch 6,5-mal so oft."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Bewegen sich schneller” suggests speed per movement rather than frequency, and the smaller coins are not named as the comparison group.",
-   "fix": "Große Bitcoin-Coins werden häufiger bewegt als kleine, doch der Abstand ist kleiner geworden"
+   "segment": 5,
+   "problem": "“Die Größe eines Scheins” naturally means its physical dimensions in German. The comparison concerns the banknote’s denomination.",
+   "fix": "Beim Bargeld ist der Nennwert eines Scheins ein Anhaltspunkt. Die <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäische Zentralbank</a> hat geschätzt, dass Euro-Banknoten mit hohem Nennwert 2019 weithin als Ersparnisse aufbewahrt wurden. Ist das bei Bitcoin genauso?"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Die Größe eines Scheins” and “große Euro-Banknoten” can be read as physical dimensions. The comparison is with banknotes of different face values.",
-   "fix": "Beim Bargeld ist der Nennwert eines Geldscheins ein Anhaltspunkt. Die <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäische Zentralbank</a> hat geschätzt, dass Euro-Banknoten mit hohem Nennwert 2019 häufig als Ersparnisse aufbewahrt wurden. Ist das bei Bitcoin genauso?"
+   "segment": 6,
+   "problem": "“Ein Coin ist Bitcoin” does not say that a Coin is one separate piece of Bitcoin. The first body use of “ausgegeben” also leaves readers to understand it as a payment until segment 8.",
+   "fix": "Bitcoin liegt nicht als ein einziger Betrag vor, sondern in einzelnen <a href=\"/glossary/#coin\">Coins</a>. Ein Coin ist ein separates Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: auf der Blockchain, dem öffentlichen Transaktionsregister von Bitcoin, bewegt, nicht unbedingt an jemanden bezahlt. Eine Transaktion erzeugt den Coin, eine spätere verbraucht ihn vollständig. Ein Coin kann einen beliebigen Bitcoin-Betrag enthalten. Manche sind winzig, andere sehr groß."
   },
   {
    "id": "F5",
    "severity": "major",
    "segment": 14,
-   "problem": "“Den … Bitcoin mit dem Bitcoin” obscures that the calculation divides one bitcoin amount by another. “Diese Zahl” can then read as a count rather than a rate.",
-   "fix": "Für jede Coin-Größe haben wir die in einem Jahr ausgegebene Bitcoin-Menge ins Verhältnis zur Bitcoin-Menge gesetzt, die an einem durchschnittlichen Tag in Coins dieser Größe enthalten war. Bei den größten Coins mit je 100 Bitcoin oder mehr war dieses Verhältnis etwa 39-mal so hoch wie bei den kleinsten gezählten Coins mit je weniger als 0,0001 Bitcoin (kleinere Coins wurden nicht mitgezählt)."
+   "problem": "“Bitcoin für Bitcoin” does not explain that the 39-fold comparison uses equal amounts of Bitcoin, and “Ein Coin ist Bitcoin” again omits the separate unit. The bold lead also does not name Bitcoin when read on its own.",
+   "fix": "<b>Große Bitcoin-Coins wurden weit öfter ausgegeben.</b> Ein Coin ist ein separates Stück Bitcoin, das noch nicht ausgegeben wurde. Bezogen auf dieselbe Bitcoin-Menge wurden die größten Coins 39-mal so oft ausgegeben wie die kleinsten."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Wem diese Coins gehören” refers to legal ownership rather than who holds the coins. It changes the study's stated limitation.",
-   "fix": "<b>Was die Studie nicht zeigt:</b> wer diese Coins hält oder warum sie bewegt werden."
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Bitcoin für Bitcoin” leaves the denominator of the annual rate unclear; it does not mean that each large coin moved about 18 times.",
+   "fix": "Große Bitcoin-Coins wurden zuletzt seltener ausgegeben. Bis Anfang Dezember 2026 lag die Rate, bezogen auf die Bitcoin-Menge im Bestand, bei etwa 18-mal pro Jahr, ähnlich wie in den letzten Jahren."
   },
   {
    "id": "F7",
    "severity": "major",
    "segment": 22,
-   "problem": "“Dass große Inhaber ausgeben” does not say that the people have large bitcoin holdings or that they are spending bitcoin.",
-   "fix": "Dass große Bitcoin-Coins bewegt werden, heißt nicht, dass Personen mit großen Bitcoin-Beständen Bitcoin ausgeben."
+   "problem": "“Dass große Inhaber ausgeben” does not identify what makes the holders ‘large’ or what they are spending. The distinction between large coins and people with large holdings is the point of the sentence.",
+   "fix": "Dass große Coins bewegt werden, heißt nicht, dass Menschen mit großen Bitcoin-Beständen Bitcoin ausgeben."
   },
   {
    "id": "F8",
    "severity": "major",
    "segment": 23,
-   "problem": "“Die Größe einer Banknote” and “große Scheine” can refer to the paper's dimensions rather than its denomination, breaking the comparison with amounts in Bitcoin coins.",
-   "fix": "Denken Sie an die Geldscheine in Ihrer eigenen Geldbörse. Der Nennwert einer Banknote steht beim Druck fest. Die Größe eines Coins entspricht dem Betrag, den eine Transaktion erzeugt: einer Zahlung oder dem zurückgegebenen Wechselgeld. Der Vergleich mit Bargeld trägt daher nur begrenzt. Bei Euro-Banknoten hat die <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäische Zentralbank</a> geschätzt, dass Scheine mit hohem Nennwert häufig als Ersparnisse aufbewahrt wurden. Bei Bitcoin hing die Größe eines Coins von 2014 bis 2025 damit zusammen, wie oft er ausgegeben wurde. Doch der Zusammenhang änderte sich im Lauf der Zeit, und aus den Aufzeichnungen lässt sich nicht ablesen, ob jemand gespart hat."
+   "problem": "“Scheine in Ihrer eigenen Wallet” places physical cash in a Bitcoin wallet, and “Größe einer Banknote” suggests physical size rather than denomination.",
+   "fix": "Denken Sie an die Geldscheine in Ihrer eigenen Geldbörse. Der Nennwert einer Banknote steht fest, wenn sie gedruckt wird."
   },
   {
    "id": "F9",
-   "severity": "critical",
+   "severity": "major",
    "segment": 24,
-   "problem": "“Seit 2022 weniger stark” can mean that large coins themselves moved less, rather than that the frequency gap between large and small coins narrowed.",
-   "fix": "Große Bitcoin-Coins wurden weit häufiger bewegt als kleine, doch seit 2022 ist der Abstand geringer"
+   "problem": "The chart title says only “Coins,” without naming Bitcoin as the glossary requires for standalone titles.",
+   "fix": "Große Bitcoin-Coins wurden öfter ausgegeben als kleine, aber der Abstand schrumpfte"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 26,
-   "problem": "In standalone alt text, “Das Ausgeben von Coins” suggests purchases, and “Umschlagshäufigkeit” does not tell a new reader what the dots measure.",
-   "fix": "Punktdiagramm für Bitcoin: Es zeigt das Verhältnis der pro Jahr bewegten Bitcoin-Menge zum durchschnittlichen Bestand, nach Coin-Größe und für drei Zeiträume. 2023–25 liegen die Punkte für alle Größen viel näher beieinander."
+   "segment": 25,
+   "problem": "“Wievielfaches der Häufigkeit der kleinsten Coins bei den größten Coins ausgegeben wurde” makes the multiple itself the thing spent. The subtitle does not intelligibly identify the ratio.",
+   "fix": "Wie viel öfter die größten Bitcoin-Coins ausgegeben wurden als die kleinsten – geschätzt anhand von acht Größenklassen"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 36,
-   "problem": "The duplicate alt text also uses “Das Ausgeben von Coins” and unexplained “Umschlagshäufigkeit,” so it can be read as a plot of purchases.",
-   "fix": "Punktdiagramm für Bitcoin: Es zeigt das Verhältnis der pro Jahr bewegten Bitcoin-Menge zum durchschnittlichen Bestand, nach Coin-Größe und für drei Zeiträume. 2023–25 liegen die Punkte für alle Größen viel näher beieinander."
+   "segment": 26,
+   "problem": "“Angepasster Abstand” does not explain that the ratio was estimated across the eight sizes, and “Die Jahre 2020–22 hängen davon ab” makes the years, not their result, depend on the measurement.",
+   "fix": "Zwei Balken zeigen, wie oft die größten Bitcoin-Coins im Vergleich zu den kleinsten ausgegeben, also bewegt, wurden. Die Schätzung anhand von acht Größenklassen ergibt etwa das 54-Fache für 2014–19 und das 6,5-Fache für 2023–25. Für 2020–22 hängt das Ergebnis davon ab, wie der Abstand gemessen wird."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 46,
-   "problem": "“Über alle acht Größen angepasst” has no clear referent, and “Abstand … vom 54-Fachen” leaves the quantities being compared implicit. These are fitted ratios of movement rates, not raw differences.",
-   "fix": "Die Schätzung über alle acht Größen ergab, dass die Umschlagshäufigkeit der größten Coins 2014–19 etwa das 54-Fache und 2023–25 das 6,5-Fache der Umschlagshäufigkeit der kleinsten Coins betrug."
+   "segment": 29,
+   "problem": "“Angepasster Abstand” obscures the estimated ratio, and “Die Jahre 2020–22 hängen davon ab” misidentifies what depends on the method.",
+   "fix": "Zwei Balken zeigen, wie oft die größten Bitcoin-Coins im Vergleich zu den kleinsten ausgegeben, also bewegt, wurden. Die Schätzung anhand von acht Größenklassen ergibt etwa das 54-Fache für 2014–19 und das 6,5-Fache für 2023–25. Für 2020–22 hängt das Ergebnis davon ab, wie der Abstand gemessen wird."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 49,
-   "problem": "“sats” first appears as an unexplained unit. A reader unfamiliar with Bitcoin cannot place this size band.",
-   "fix": "1k–10k sats (ein sat ist ein Hundertmillionstel eines Bitcoins)"
+   "segment": 32,
+   "problem": "“Eine Linie durch alle acht Größen” can read as a line passing exactly through all eight values, rather than a line fitted to estimate the ratio.",
+   "fix": "Die Schätzungen beruhen auf einer Geraden, die an die Werte aller acht Größenklassen angepasst wurde, nicht nur auf den Werten der kleinsten und größten Klasse."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 60,
-   "problem": "“Die Coin-Größen [näherten sich] einander an” says the sizes themselves converged. The size bands did not change; their movement rates converged.",
-   "fix": "Nach 2022 näherten sich die Umschlagshäufigkeiten der verschiedenen Coin-Größen einander an, nicht nur bei den größten Coins. Drei Dinge geschahen gleichzeitig."
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Angepasster Abstand” and “wievielmal so oft” do not clearly label an estimated multiplicative comparison of the two rates.",
+   "fix": "Geschätztes Verhältnis: Wie oft wurden die größten Coins im Vergleich zu den kleinsten ausgegeben, bezogen auf die jeweilige Bitcoin-Menge im Bestand?"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 61,
-   "problem": "“Wurden langsamer” describes speed rather than a drop in frequency. “Nur noch” also adds emphasis absent from the comparison in English.",
-   "fix": "Bitcoin in Coins von 0,01 bis 1 Bitcoin wurde seltener ausgegeben: 2023–25 ein Fünftel bis ein Drittel so häufig wie 2014–19."
+   "segment": 38,
+   "problem": "“Die Coin-Größen rückten näher zusammen” says that the sizes converged. What converged was how often coins in those size groups were spent.",
+   "fix": "Nach 2022 näherten sich die Umschlagshäufigkeiten der verschiedenen Coin-Größen einander an, und nicht nur bei den größten Coins."
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 62,
-   "problem": "“Die kleinsten Coins wurden schneller” assigns the change to the speed of individual coins rather than to the annual rate for the group.",
-   "fix": "Bei den kleinsten Coins stieg die jährliche Umschlagshäufigkeit von weniger als einmal auf etwa zweimal."
+   "segment": 39,
+   "problem": "“Coins … wurden langsamer” can describe slower transfers rather than less frequent spending.",
+   "fix": "Coins von 0,01 bis 1 Bitcoin wurden seltener ausgegeben. In 2023–25 wurden sie ein Fünftel bis ein Drittel so oft ausgegeben wie in 2014–19."
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 63,
-   "problem": "“Coins … gingen von 44-mal … auf 17-mal zurück” attaches the figures to the coins themselves, as though a coin could be spent repeatedly.",
-   "fix": "Auch die Umschlagshäufigkeit der größten Coins sank. Bei Coins von 100 Bitcoin oder mehr ging sie von 44-mal pro Jahr in 2014–19 und 74-mal in 2020–22 auf 17-mal pro Jahr zurück."
+   "segment": 40,
+   "problem": "“Die kleinsten Coins wurden schneller” can mean that the coins moved faster, rather than that their annual spending rate increased.",
+   "fix": "Die kleinsten Coins wurden häufiger ausgegeben: statt weniger als einmal pro Jahr etwa zweimal pro Jahr."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 65,
-   "problem": "“Wie in 2023–25 bewegt” can refer to the way coins were moved. The chart compares how often they moved, and the 2026 rate is similar, not identical.",
-   "fix": "Große Bitcoin-Coins wurden 2026 ähnlich häufig bewegt wie 2023–25, nicht wie 2020–22"
+   "segment": 41,
+   "problem": "“Die größten wurden langsamer” suggests transfer speed, and “Coins … gingen … zurück” leaves the quantity that declined unnamed.",
+   "fix": "Auch die größten Coins wurden seltener ausgegeben. Bei Coins von 100 Bitcoin oder mehr ging die Rate von 44-mal pro Jahr in 2014–19 und 74-mal in 2020–22 auf 17-mal pro Jahr zurück."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 67,
-   "problem": "“Was bis zum Test zurückgehalten wurde” has no clear antecedent: it could refer to the rate, the date, or the chart. The holdout was the 2026 data. “Lollipop-Diagramm der Umschlagshäufigkeit” also leaves the standalone measure unexplained.",
-   "fix": "Bitcoin-Coins ab 100 BTC: Linien mit Endpunkten zeigen das Verhältnis der pro Jahr bewegten Bitcoin-Menge zum durchschnittlichen Bestand: 43,7 in 2014-19, 74,4 in 2020-22, 16,8 in 2023-25 und 18,0 für 2026 bis zum 8. Dezember. Die Daten für 2026 wurden bis zum Test zurückgehalten."
+   "severity": "major",
+   "segment": 43,
+   "problem": "The standalone title does not name Bitcoin, and “2026 … wie zuletzt” can make the comparison seem to point back to the same period.",
+   "fix": "Bis zum 8. Dezember 2026 wurden große Bitcoin-Coins so oft ausgegeben wie in den jüngsten Vorjahren"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 70,
-   "problem": "The duplicate alt text also leaves it unclear what “bis zum Test zurückgehalten wurde.” It was the 2026 data, not the reported value or the chart.",
-   "fix": "Bitcoin-Coins ab 100 BTC: Linien mit Endpunkten zeigen das Verhältnis der pro Jahr bewegten Bitcoin-Menge zum durchschnittlichen Bestand: 43,7 in 2014-19, 74,4 in 2020-22, 16,8 in 2023-25 und 18,0 für 2026 bis zum 8. Dezember. Die Daten für 2026 wurden bis zum Test zurückgehalten."
+   "severity": "major",
+   "segment": 45,
+   "problem": "“2026 … liegt bei 18,0” and “Wir haben 2026 … zurückgehalten” leave the reader to infer that the first refers to a rate and the second to data.",
+   "fix": "Das Diagramm zeigt, wie oft die größten Bitcoin-Coins (100 oder mehr Bitcoin) pro Jahr ausgegeben wurden, bezogen auf dieselbe Bitcoin-Menge. Für 2026 bis zum 8. Dezember beträgt die Jahresrate 18,0 und liegt damit nahe am Wert von 16,8 für 2023–25. Die Daten für 2026 haben wir bis zum Ende unserer Arbeit zurückgehalten."
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 79,
-   "problem": "“Dass das Muster angehalten hat” can be read as the pattern having stopped. The limitation is that the partial year cannot show that the pattern persisted.",
-   "fix": "Bei Coins von 100 Bitcoin oder mehr ist die Umschlagshäufigkeit für 2026 bis zum 8. Dezember mit der für 2023–25 vereinbar. Ein einzelnes unvollständiges Jahr reicht nicht aus, um zu zeigen, dass das Muster fortbestanden hat."
+   "severity": "major",
+   "segment": 48,
+   "problem": "“2026 … liegt bei 18,0” leaves the annual rate implicit, and “Wir haben 2026 … zurückgehalten” names the calendar year rather than its data.",
+   "fix": "Das Diagramm zeigt, wie oft die größten Bitcoin-Coins (100 oder mehr Bitcoin) pro Jahr ausgegeben wurden, bezogen auf dieselbe Bitcoin-Menge. Für 2026 bis zum 8. Dezember beträgt die Jahresrate 18,0 und liegt damit nahe am Wert von 16,8 für 2023–25. Die Daten für 2026 haben wir bis zum Ende unserer Arbeit zurückgehalten."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 82,
-   "problem": "“Die Veränderung … in den ausgegebenen und den gehaltenen Bitcoin zerlegt” sounds as if the authors split bitcoin into two pools. They decomposed the change in each rate into its two components.",
-   "fix": "Wir haben für jede Coin-Größe die Veränderung der Umschlagshäufigkeit zwischen den beiden Einzeljahren 2016 und 2025 aufgeschlüsselt: nach der Veränderung der ausgegebenen Bitcoin-Menge und der Veränderung des Bitcoin-Bestands."
+   "segment": 51,
+   "problem": "“Der hohle Punkt ist 2026 … auf ein volles Jahr hochgerechnet” makes the period itself sound extrapolated. The plotted value is the annualized rate for the period.",
+   "fix": "Der nicht ausgefüllte Punkt zeigt die auf ein volles Jahr hochgerechnete Rate für 2026 bis zum 8. Dezember. Sie liegt mit 18,0 nahe am Wert für 2023–25 (16,8) und weit unter dem Wert für 2020–22 (74,4)."
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 89,
-   "problem": "“Wer ein Größenband hält oder warum es sich bewegt” makes the statistical category the thing held and moved. The limitation concerns who holds its coins and why those coins are moved.",
-   "fix": "<b>Coins, nicht Menschen.</b> Wir können nicht sagen, wer die Coins eines Größenbands hält oder warum diese Coins bewegt werden, und wir versuchen nicht, jemanden zu identifizieren."
+   "severity": "major",
+   "segment": 57,
+   "problem": "“2026 … ist vereinbar mit 2023–25” compares calendar periods without naming what is consistent. It is the rate in this size group, not Bitcoin activity in general.",
+   "fix": "Bei Coins von 100 Bitcoin oder mehr ist die Rate für 2026 bis zum 8. Dezember mit der Rate für 2023–25 vereinbar. Ein einzelnes unvollständiges Jahr kann nicht zeigen, dass das Muster angehalten hat."
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 91,
-   "problem": "At first use, “zusätzliche Netzwerkschichten wie das Lightning Network” gives an unfamiliar name and an unexplained layer label without saying why these payments are absent from the record.",
-   "fix": "<b>Was fehlt.</b> Coins unter 1.000 sats wurden nach einer vorab festgelegten Regel ausgeschlossen. Zahlungen über zusätzliche Zahlungsebenen wie das Lightning Network, ein Zahlungsnetz außerhalb der Bitcoin-Blockchain, erscheinen in den ausgewerteten Daten überhaupt nicht."
+   "segment": 60,
+   "problem": "“Veränderung jeder Größe” can mean that the size bands changed, rather than their turnover rates. “Wer eines von beidem getan hat” leaves the two activities unclear.",
+   "fix": "Eine einfache Aufschlüsselung zeigt, wie sich die Umschlagshäufigkeit je Größenband zwischen 2016 und 2025 verändert hat und was davon auf die ausgegebene Bitcoin-Menge beziehungsweise den Bitcoin-Bestand entfällt. Sie steht unter <a href=\"#alternatives\">Methoden und vollständige Ergebnisse</a>. Sie vergleicht zwei Jahre und zeigt deshalb nicht, wann die Veränderung eintrat. Sie kann auch nicht zeigen, wer Bitcoin ausgegeben oder gehalten hat. Damit bleibt offen: Spiegelt die Veränderung wider, wie sich einzelne Halter verhalten?"
   },
   {
    "id": "F25",
-   "severity": "major",
-   "segment": 95,
-   "problem": "“Setzte sich … fest” suggests that bitcoin got stuck or could no longer move. The question asks why a larger amount accumulated in coins of those sizes.",
-   "fix": "Warum sammelte sich nach 2020 so viel mehr Bitcoin in Coins von 0,001 bis 1 BTC an?"
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Den Bitcoin addiert” and “durch den Bitcoin geteilt” obscure the numerator and denominator: both are amounts of Bitcoin, not individual bitcoins or counts of coins.",
+   "fix": "Nehmen wir ein Größenband: Coins von 100 BTC oder mehr. Wir haben die Bitcoin-Menge addiert, die in einem Jahr aus Coins dieses Bands ausgegeben wurde. Diese Menge haben wir durch den durchschnittlichen täglichen Bitcoin-Bestand desselben Bands geteilt. Im Durchschnitt von 2014 bis 2025 ergab das etwa 45 pro Jahr."
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 96,
-   "problem": "“Wurden die kleinsten Coins … schneller” turns a question about increased movement frequency into a question about speed.",
-   "fix": "Wurden die kleinsten Coins nach 2022 häufiger bewegt, weil die Gebührenlage das zuließ oder weil es darauf ankam, wie sie erzeugt wurden?"
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Der ausgegebene Bitcoin … das 45-Fache” fails to make clear what is 45 times what. The comparison is between the total Bitcoin amount spent in an average year and the Bitcoin amount in stock.",
+   "fix": "In einem durchschnittlichen Jahr war die ausgegebene Bitcoin-Menge also etwa 45-mal so groß wie der Bitcoin-Bestand."
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 101,
-   "problem": "“Der Höhepunkt der größten Coins” does not identify what peaked, and “2026 war nicht angesehen worden” leaves the object of the holdout disclosure unstated in German.",
-   "fix": "2014–19 ist der frühere Abschnitt der Aufzeichnungen, 2020–22 der Zeitraum mit der höchsten Umschlagshäufigkeit der größten Coins und 2023–25 der darauffolgende Zeitraum. Wir haben diese Zeiträume gewählt, nachdem eine erste Sichtung der Jahreswerte den Höhepunkt in 2020–22 gezeigt hatte. Wir haben sie samt den Regeln für ihre Beurteilung festgelegt, bevor wir den Zeitraumtest ausführten. Die Daten für 2026 hatten wir bis dahin nicht angesehen."
+   "segment": 67,
+   "problem": "“Wer ein Größenband hält oder warum es sich bewegt” makes the statistical category itself the thing that is held and moved.",
+   "fix": "<b>Coins, nicht Menschen.</b> Wir können nicht sagen, wer die Coins eines Größenbands hält oder warum sie bewegt werden, und wir versuchen nicht, jemanden zu identifizieren."
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 105,
-   "problem": "“Die Häufigkeit, mit der diese Gruppe ausgegeben wurde” makes the whole group sound like something spent repeatedly. The 47% bound is on its turnover rate, not a count of group spends.",
-   "fix": "Ohne diese Coins läge die Umschlagshäufigkeit der Gruppe um höchstens 47 % niedriger. Der Rückgang läge damit unter der Hälfte, die wir als Schwelle festgelegt haben."
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Setzte sich … fest” suggests the Bitcoin became stuck or immobile. The question is why more Bitcoin came to be in coins in this size range.",
+   "fix": "Warum entfiel nach 2020 so viel mehr Bitcoin auf Coins von 0,001 bis 1 BTC?"
   },
   {
    "id": "F29",
-   "severity": "critical",
-   "segment": 125,
-   "problem": "“54 % der b8-Ausgaben” can denote a share of expenditures or a share of spend events. The 54% refers to the bitcoin amount spent from that band.",
-   "fix": "54 % der in 2020–22 aus b8 ausgegebenen Bitcoin-Menge, mittleres Alter 0,7 Tage"
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Wurden die kleinsten Coins … schneller” invites a reading about transaction speed, not more frequent spending.",
+   "fix": "Wurden die kleinsten Bitcoin-Coins nach 2022 häufiger ausgegeben, weil die Gebührenlage es erlaubte, sie zu bewegen, oder lag es daran, wie sie erzeugt wurden?"
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 125,
-   "problem": "“Bei der Ausgabe” can mean at issuance, which reverses the time reference of the age measure. The same wording recurs in the age measures and captions, including segments 137, 140, 149, 153, 196, 204, 217, 222, 251, 264, 268, 270, 312, 315, 319, 320, 324, 325, 372, 386 and 453.",
-   "fix": "Use „beim Ausgeben“ or „zum Zeitpunkt des Ausgebens“ wherever „bei der Ausgabe“ means “at spending.” For example: „das mittlere Alter beim Ausgeben“ and „das Verhältnis der mittleren Alter beim Ausgeben für b1 und b8“."
+   "segment": 79,
+   "problem": "“Höhepunkt der größten Coins” does not say what peaked, and “2026 war nicht angesehen worden” does not clearly state that the 2026 data had not been examined.",
+   "fix": "2014–19 umfasst die früheren Daten, 2020–22 den Zeitraum mit der höchsten Umschlagshäufigkeit der größten Coins und 2023–25 die Jahre danach. Wir haben diese Zeiträume gewählt, nachdem eine erste Sichtung der Jahreswerte den Höchststand in 2020–22 gezeigt hatte. Wir haben sie samt den Regeln für ihre Beurteilung festgelegt, bevor wir den Zeitraumtest durchführten. Die Daten für 2026 hatten wir bis dahin nicht gesichtet."
   },
   {
    "id": "F31",
-   "severity": "major",
-   "segment": 135,
-   "problem": "The first use of “Blockchain” is left unexplained. Here the reader needs to know what record the observations count from.",
-   "fix": "Eine Beobachtung zählt, was die Blockchain, das öffentliche Transaktionsregister von Bitcoin, zeigt"
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“Wie viel vom Anstieg über 2014–19” can mean an increase during 2014–19, not an increase relative to that baseline. The scope of the H3 bound depends on that distinction. The unparenthesized “exp von 7 × Steigung” also leaves the scope of the exponent unclear.",
+   "fix": "For H2, use “exp(7 × Steigung des natürlichen Logarithmus der Umschlagshäufigkeit über b1–b8)”. In the H3 parenthesis, use “Das begrenzt den möglichen Rückgang des Niveaus von 2020–22, nicht den Anteil dieser Coins am Anstieg gegenüber 2014–19.”"
   },
   {
    "id": "F32",
-   "severity": "critical",
-   "segment": 150,
-   "problem": "“Jede Zelle ist eine Summe” describes each entry as an additive total. The table includes ratios and mean ages; the point is that each figure covers all coins in its band, not a sample.",
-   "fix": "Jeder Tabellenwert beruht auf allen Coins der jeweiligen Größe, nicht auf einer Stichprobe: 2014–19 umfasst 72 Monate, 2020–22 und 2023–25 je 36 Monate, und 2026 reicht vom 1. Januar bis zum 8. Dezember."
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Konstruktion, Gefälle übersteht” is incomplete and does not convey that the age gradient persisted after accounting for transaction construction.",
+   "fix": "P009b (Transaktionsaufbau: Das Gefälle bleibt nach Bereinigung um den Transaktionsaufbau bestehen)"
   },
   {
    "id": "F33",
    "severity": "major",
-   "segment": 196,
-   "problem": "“Die Ausgaben von Coins … sind pro Monat exakt bekannt” can be read as exact counts of spending events or expenses. What is known exactly by month is the bitcoin amount spent from those coins.",
-   "fix": "Für Coins, die bei ihrer Erzeugung mindestens 10.000 BTC umfassten, ist die pro Monat ausgegebene Bitcoin-Menge exakt bekannt; ihr Bestand lässt sich dagegen nur eingrenzen, weil die Aufzeichnungen der gesamten Blockchain die Erzeugung einem Intervall von 1.000 Blöcken und das Ausgeben einem Monat zuordnen."
+   "segment": 106,
+   "problem": "“Ungeklärt” is used in the definition of a formal result class. The fixed German label for “unresolved” is “nicht geklärt.”",
+   "fix": "Unsere Begriffe: „gestützt“, „nicht geklärt“ und „nicht gestützt“ sind die Ergebnisklassen, die jedes Protokoll vor seinem Lauf festgelegt hat."
   },
   {
    "id": "F34",
    "severity": "major",
-   "segment": 202,
-   "problem": "“Ausgaben” suggests expenses. The breakdown uses changes in the bitcoin amount moved and in the stock, not a measure of purchases or expenditure.",
-   "fix": "<b>Aufschlüsselung der Veränderung, 2016 bis 2025 (deskriptiv, kein Test):</b> Die Veränderung von ln(Umschlagshäufigkeit) wurde nach Veränderungen der ausgegebenen Bitcoin-Menge und des Bestands aufgeschlüsselt. 0,001–0,01 BTC: Bestand +357 %; 0,01–0,1 BTC: ausgegebene Menge −50 %, Bestand +223 %; 0,1–1 BTC: −68 %, +173 %; 1–10 BTC: −71 %, +60 % (72 % des Rückgangs entfallen auf die ausgegebene Menge); 10–100 BTC: −66 %, +5 % (95 %); 100+ BTC: −81 %, +23 % (89 %)."
+   "segment": 108,
+   "problem": "“Erzeugungen und Ausgaben von Outputs” is unclear about what was counted and uses the prohibited “Ausgaben” for spending.",
+   "fix": "Bestand rekonstruiert anhand aller Outputs, die von Block 0 bis 979.414 (9. Dezember 2026) erzeugt beziehungsweise ausgegeben wurden"
   },
   {
    "id": "F35",
    "severity": "major",
-   "segment": 204,
-   "problem": "“Coinbase-Transaktion” is unglossed at first use and can be mistaken for a transaction involving the exchange of that name.",
-   "fix": "<b>Coin:</b> ein ausgebbarer Transaktions-Output von 1.000 sats oder mehr, aus einer beliebigen Transaktion, auch aus der Coinbase-Transaktion, mit der die Blockbelohnung ausgezahlt wird."
+   "segment": 115,
+   "problem": "“Alter bei der Ausgabe” can mean age at issuance, which would make this finding about the wrong event. The study measures age when the coins were spent.",
+   "fix": "Das mittlere Alter beim Ausgeben sank mit der Coin-Größe von 96 Tagen auf 7–8 Tage bei Coins von 10 BTC oder mehr (ρ −0,98)."
   },
   {
    "id": "F36",
-   "severity": "critical",
-   "segment": 209,
-   "problem": "“Zwischen 99,9 % und 100 % allen bis Block … geschaffenen Bitcoin” fails to express the denominator grammatically. The thresholds are shares of total bitcoin created through the specified block.",
-   "fix": "<b>Eine in den Test eingebaute Prüfung:</b> Der aus der Tabelle rekonstruierte Bestand musste zwischen 99,9 % und 100 % der bis einschließlich Block 979.414 neu geschaffenen Bitcoin-Menge liegen. Außerdem durfte an keinem Tag in irgendeinem Band ein negativer Bestand auftreten. Andernfalls wäre der Test abgebrochen worden. Der Bestand lag bei 99,9996 %."
+   "severity": "major",
+   "segment": 118,
+   "problem": "“Bei der Ausgabe” can be read as at issuance rather than when the coins were spent.",
+   "fix": "Bei gleicher Verteilung der Transaktionsarten waren Coins von 1.000–9.999 sats beim Ausgeben 4,78-mal so alt wie Coins von 100 BTC oder mehr (95-%-Intervall 3,91–5,99; unbereinigt 13,9), und bei einfachen Transaktionen mit einem Input 4,40-mal so alt (2,89–7,16), 2014–2025."
   },
   {
    "id": "F37",
-   "severity": "major",
-   "segment": 264,
-   "problem": "The outcome label “Gefälle übersteht die Konstruktion” does not say that the size gradient persists after adjusting for transaction construction.",
-   "fix": "Vorab festgelegte Ergebnisklasse: <b>Das Größengefälle bleibt nach Bereinigung um den Transaktionsaufbau bestehen</b>."
+   "severity": "critical",
+   "segment": 123,
+   "problem": "“54 % des Werts der ausgegebenen 100+ BTC” can be read as a share of a single amount rather than of all Bitcoin spent from coins in the 100+ BTC band. “Anstieg über 2014–19” also obscures that 2014–19 is the baseline for comparison, not the period of the increase.",
+   "fix": "Coins, die bei ihrer Erzeugung 10.000 BTC oder mehr umfassten, machten in 2020–22 54 % der Bitcoin-Menge aus, die aus Coins von 100 BTC oder mehr ausgegeben wurde (nach Coins gewichtetes mittleres Alter: 0,7 Tage). Werden sie herausgerechnet, sinkt die Umschlagshäufigkeit der Coins von 100 BTC oder mehr in 2020–22 um höchstens 47 % (Prüfung auf dem Tagesraster: 47,2 %). Das begrenzt die mögliche Senkung des Niveaus von 2020–22, nicht den Anteil dieser Coins am Anstieg gegenüber 2014–19. Der Rückgang bleibt unter der Schwelle von 50 %, und aus den Daten lässt sich keine Untergrenze für den Rückgang ableiten (H3 nicht gestützt)."
   },
   {
    "id": "F38",
-   "severity": "major",
-   "segment": 265,
-   "problem": "“Wie oft jede ausgegeben wird” makes the size itself the thing spent and leaves “Coins” without Bitcoin in the heading.",
-   "fix": "Wie wir gemessen haben, wie oft Bitcoin-Coins je nach Größe ausgegeben werden"
+   "severity": "critical",
+   "segment": 129,
+   "problem": "“Nicht fest etabliert” weakens “is not established” to ‘is not firmly established.’ Also, “schnell wieder ausgegebene Coins” suggests the same coin can be spent twice, contrary to the study’s definition.",
+   "fix": "<b>Zwei Kräfte in entgegengesetzte Richtungen.</b> Coins, die am selben Tag erzeugt und ausgegeben werden, erhöhen die ausgegebene Bitcoin-Menge, gehen aber nicht in den Tagesendbestand ein. Das erhöht die Rate bei Coins, die kurz nach ihrer Erzeugung ausgegeben werden. Verlorene oder lange unbewegte Coins bleiben im Bestand und senken dadurch die Rate. Welche Kraft in jedem Größenband überwiegt und wie sich das insgesamt auf den Abstand auswirkt, ist nicht geklärt."
   },
   {
    "id": "F39",
    "severity": "major",
-   "segment": 266,
-   "problem": "“Wie viel Bitcoin jedes Band … hielt” makes a statistical band a holder. This is the bitcoin amount contained in the band's coins.",
-   "fix": "Indem wir seit dem ersten Block die Beträge aller erzeugten Coins addieren und die der ausgegebenen Coins abziehen, wissen wir daher, wie viel Bitcoin an jedem Tag in den Coins jedes Größenbands enthalten war."
+   "segment": 131,
+   "problem": "“Coinbase-Transaktion” is not glossed at first use and can be mistaken for a transaction involving the company Coinbase. “Alter bei der Ausgabe” can also be read as age at issuance.",
+   "fix": "Use “aus einer beliebigen Transaktion, auch aus der Coinbase-Transaktion, mit der die Blockvergütung gutgeschrieben wird” and “<b>Mittleres Alter beim Ausgeben A:</b>”."
   },
   {
    "id": "F40",
    "severity": "critical",
-   "segment": 267,
-   "problem": "“Jede Größe ausgegeben”, “das Band … hielt” and “das Band … ausgegeben hat” obscure the rate's numerator and denominator and make the band a spender.",
-   "fix": "Wir messen für jede Coin-Größe, wie oft Bitcoin im Verhältnis zum jeweiligen Bestand ausgegeben wird. Dazu teilen wir die in einem Jahr aus einem Größenband ausgegebene Bitcoin-Menge durch die Menge, die an einem durchschnittlichen Tag in den Coins dieses Bands enthalten war. Fachleute nennen das <b><dfn>Umschlagshäufigkeit</dfn></b>. Eine Umschlagshäufigkeit von 10 bedeutet, dass die im Jahr ausgegebene Bitcoin-Menge dem Zehnfachen des durchschnittlichen Bestands entsprach."
+   "segment": 136,
+   "problem": "“Der … Bestand musste bis Block 979.414 zwischen … liegen” attaches the block height to the condition on the reconstructed stock. The height defines the cumulative issuance used as the denominator.",
+   "fix": "<b>Eine in den Test eingebaute Prüfung:</b> Der aus der Tabelle rekonstruierte Bestand musste zwischen 99,9 % und 100 % der gesamten bis Block 979.414 geschaffenen Bitcoin-Menge liegen. Außerdem durfte die Coin-Anzahl in b1–b8 an keinem Tag negativ sein. Andernfalls wäre der Test abgebrochen worden. Der rekonstruierte Bestand lag bei 99,9996 %."
   },
   {
    "id": "F41",
    "severity": "major",
-   "segment": 273,
-   "problem": "“Dunklere Zellen sind schneller” does not tell a standalone reader what darker shading means, and “100+ BTC erreicht … 106,8” can be read as an amount rather than a rate.",
-   "fix": "Farbdiagramm für acht Größen von Bitcoin-Coins von 2014 bis 2025 sowie für 2026 bis zum 8. Dezember (auf ein volles Jahr hochgerechnet). Dunklere Felder zeigen eine höhere jährliche Bewegungshäufigkeit im Verhältnis zum Bestand. Die Gruppe ab 100 BTC lag in 8 der 12 vollen Jahre an erster und nie unter dritter Stelle. Ab 2020 werden die Felder für mittlere Größen (0,01 bis 1 BTC) heller und die für die kleinsten Größen etwas dunkler. Bei Coins ab 100 BTC erreichte die jährliche Rate 2022 mit 106,8 ihren Höchstwert und lag ab 2023 zwischen 12,7 und 19,1."
+   "segment": 140,
+   "problem": "“Die Aufzeichnungen der gesamten Blockchain” can be read as the raw blockchain records. The disclosure concerns the records from the full-chain extraction that were used to calculate the bounds.",
+   "fix": "<b>Was nicht veröffentlicht wird:</b> die monatlichen Zusammenfassungen für die Prüfung zum Transaktionsaufbau und die beim Durchlauf über die gesamte Blockchain erstellten Aufzeichnungen, auf denen die Schranken beruhen. Beide Ergebnisse lassen sich in den eingefrorenen Ergebnisdateien nachlesen, aber nicht aus den veröffentlichten Dateien nachberechnen."
   },
   {
    "id": "F42",
    "severity": "major",
-   "segment": 283,
-   "problem": "The duplicate alt text also says “Dunklere Zellen sind schneller” and does not clearly identify 106,8 as a rate rather than a bitcoin amount.",
-   "fix": "Farbdiagramm für acht Größen von Bitcoin-Coins von 2014 bis 2025 sowie für 2026 bis zum 8. Dezember (auf ein volles Jahr hochgerechnet). Dunklere Felder zeigen eine höhere jährliche Bewegungshäufigkeit im Verhältnis zum Bestand. Die Gruppe ab 100 BTC lag in 8 der 12 vollen Jahre an erster und nie unter dritter Stelle. Ab 2020 werden die Felder für mittlere Größen (0,01 bis 1 BTC) heller und die für die kleinsten Größen etwas dunkler. Bei Coins ab 100 BTC erreichte die jährliche Rate 2022 mit 106,8 ihren Höchstwert und lag ab 2023 zwischen 12,7 und 19,1."
+   "segment": 142,
+   "problem": "“Wie oft jede ausgegeben wird” refers grammatically to “Größe,” though it is the coins in each group that are spent.",
+   "fix": "Wie wir gemessen haben: Coins, ihre Größen und wie oft Coins jeder Größe ausgegeben werden"
   },
   {
    "id": "F43",
    "severity": "major",
-   "segment": 293,
-   "problem": "“Ungefähr denselben Faktor schneller” leaves the change between shades unclear. Each step corresponds to approximately the same multiplier in movement frequency.",
-   "fix": "Mit jeder dunkleren Stufe steigt die Bewegungshäufigkeit ungefähr um denselben Faktor."
+   "segment": 143,
+   "problem": "“Wie viel Bitcoin jedes Band … hielt” assigns holding to a statistical group and departs from the glossary’s rule for Bitcoin contained in coins.",
+   "fix": "Indem wir seit dem ersten Block die Beträge aller erzeugten Coins addieren und die der ausgegebenen abziehen, wissen wir daher, wie viel Bitcoin an jedem Tag auf jedes Größenband entfiel."
   },
   {
    "id": "F44",
    "severity": "critical",
-   "segment": 310,
-   "problem": "The main finding says “die kleinsten … wurden schneller” and “die größten … fielen”, without clearly assigning the figures to band-level rates rather than to individual coins or their sizes.",
-   "fix": "Drei Dinge geschahen gleichzeitig. Bitcoin in Coins von 0,01 bis 1 BTC wurde 2023–25 ein Fünftel bis ein Drittel so häufig ausgegeben wie 2014–19. Bei den kleinsten Coins von 1.000 bis 10.000 sats stieg die jährliche Umschlagshäufigkeit von weniger als einmal auf etwa zweimal. Bei den größten Coins ab 100 BTC sank sie von 44 pro Jahr in 2014–19 und 74 in 2020–22 auf 17."
+   "segment": 144,
+   "problem": "“Wie oft jede Größe ausgegeben wird” makes the size itself the thing spent. “Der … Bitcoin, geteilt durch den Bitcoin” does not clearly define the two Bitcoin amounts in the study’s main measure.",
+   "fix": "Wir messen für jedes Größenband, wie oft seine Coins ausgegeben werden, bezogen auf die Bitcoin-Menge im Bestand. Dazu teilen wir die Bitcoin-Menge, die in einem Jahr aus Coins dieses Bands ausgegeben wurde, durch den durchschnittlichen täglichen Bitcoin-Bestand des Bands. Forschende nennen das <b><dfn>Umschlagshäufigkeit</dfn></b>."
   },
   {
    "id": "F45",
-   "severity": "critical",
-   "segment": 312,
-   "problem": "“Trugen wesentlich dazu bei” reads as an attribution of the high rate to the largest coins. The observation here is that they made up a large share of the bitcoin moved; the separate test did not establish that the peak depended on them.",
-   "fix": "Ein großer Teil der in diesem Zeitraum bewegten Bitcoin-Menge stammte aus sehr großen Coins, die bald nach ihrer Erzeugung ausgegeben wurden."
+   "severity": "major",
+   "segment": 145,
+   "problem": "“Bei der Ausgabe” can mean when the coins were issued rather than when they were spent, reversing the event at which their age is measured.",
+   "fix": "Das Alter beim Ausgeben sank tendenziell mit der Größe: Coins ab 10 BTC waren beim Ausgeben im Schnitt etwa eine Woche alt, die kleinsten etwa drei Monate."
   },
   {
    "id": "F46",
    "severity": "major",
-   "segment": 315,
-   "problem": "The standalone alt text starts with purchase-like “Ausgeben” and ends with “Ihr mittleres Alter bei der Ausgabe,” which can mean age at issuance and does not clearly identify the coins being aged.",
-   "fix": "Säulendiagramm für Bitcoin: Von der gesamten Bitcoin-Menge, die aus Coins ab 100 BTC bewegt wurde, stammten 5 % in 2014-19, 54 % in 2020-22 und 14 % in 2023-25 aus Coins ab 10.000 BTC. Diese sehr großen Coins waren beim Ausgeben im Mittel 31 Tage, 0,7 Tage beziehungsweise 19 Tage alt."
+   "segment": 148,
+   "problem": "“Mittleres Alter bei der Ausgabe” can be read as age at issuance; this table reports age when spent.",
+   "fix": "Wert-Umschlagshäufigkeit pro Jahr; mittleres Alter beim Ausgeben in Tagen (nach Coins gewichtet). Für ein Größenband und einen Zeitraum:"
   },
   {
    "id": "F47",
    "severity": "major",
-   "segment": 320,
-   "problem": "The duplicate alt text also obscures the measured amount and uses “bei der Ausgabe” where the age is measured at spending, not issuance.",
-   "fix": "Säulendiagramm für Bitcoin: Von der gesamten Bitcoin-Menge, die aus Coins ab 100 BTC bewegt wurde, stammten 5 % in 2014-19, 54 % in 2020-22 und 14 % in 2023-25 aus Coins ab 10.000 BTC. Diese sehr großen Coins waren beim Ausgeben im Mittel 31 Tage, 0,7 Tage beziehungsweise 19 Tage alt."
+   "segment": 149,
+   "problem": "“Jede Zelle ist eine Summe” suggests the reported ratios and mean ages are sums. The intended distinction is between including all coins in the size group and using a sample.",
+   "fix": "Jede Zelle berücksichtigt alle Coins der jeweiligen Größe, nicht nur eine Stichprobe."
   },
   {
    "id": "F48",
-   "severity": "critical",
-   "segment": 328,
-   "problem": "“Anteil der Ausgaben” can be read as a share of spending events or expenses. The table reports a share of the bitcoin amount moved.",
-   "fix": "Anteil der aus Coins ab 100 BTC bewegten Bitcoin-Menge, der aus Coins ab 10.000 BTC stammte"
+   "severity": "major",
+   "segment": 152,
+   "problem": "The heading “Mittleres Alter bei der Ausgabe” can refer to issuance rather than spending.",
+   "fix": "Mittleres Alter beim Ausgeben 2014–19 / 2020–22 / 2023–25"
   },
   {
    "id": "F49",
-   "severity": "critical",
-   "segment": 334,
-   "problem": "“Ihre Ausgaben”, “den Bitcoin, den sie hielten”, and “Ausgaberate” blur the two quantities removed from the calculation and can make the resulting rate sound like an issuance rate. The upper bound applies to turnover after removing both the flow and the stock.",
-   "fix": "Rechnet man bei diesen Coins sowohl die ausgegebene Bitcoin-Menge als auch den Bestand heraus, sinkt die Umschlagshäufigkeit der Coins ab 100 BTC in 2020–22 um höchstens 47 %, von 74 auf mindestens 39. Als Schwelle für die Aussage, dass die aktive Phase auf diesen Coins beruhte, hatten wir einen Rückgang um mindestens die Hälfte festgelegt. Diese Schwelle wird nicht erreicht. Aus unseren Aufzeichnungen lässt sich auch keine Untergrenze für den Rückgang ableiten. Bei Coins, die innerhalb von Stunden erneut ausgegeben werden, lässt sich der zugehörige Bestand aus Aufzeichnungen, die nur auf Woche und Monat genau datieren, schwer bestimmen. Aus diesen Coins stammte also mehr als die Hälfte der ausgegebenen Bitcoin-Menge. Die Daten können aber nicht belegen, dass die Umschlagshäufigkeit dieses Zeitraums ohne sie um mindestens die Hälfte niedriger gewesen wäre."
+   "severity": "major",
+   "segment": 169,
+   "problem": "The standalone chart title names “Coins” but not Bitcoin.",
+   "fix": "Bis 2023–25 schrumpfte der Unterschied darin, wie oft große und kleine Bitcoin-Coins ausgegeben wurden"
   },
   {
    "id": "F50",
-   "severity": "critical",
-   "segment": 337,
-   "problem": "“Mit näher beieinanderliegenden Geschwindigkeiten” states a convergence of speeds. The chart measures how often coins were moved, not how fast any movement took place.",
-   "fix": "Bei großen und kleinen Bitcoin-Coins lag die Bewegungshäufigkeit 2023–25 näher beieinander"
+   "severity": "major",
+   "segment": 171,
+   "problem": "“Jede von acht Coin-Größen … ausgegeben” and “große und kleine Coins liegen … näher beieinander” leave unclear that the chart compares spending rates, not the sizes themselves.",
+   "fix": "Das Punktdiagramm zeigt für drei Zeiträume, wie oft Bitcoin-Coins in acht Größenklassen pro Jahr ausgegeben wurden. In 2023–25 lagen die Werte für große und kleine Coins deutlich näher beieinander."
   },
   {
    "id": "F51",
    "severity": "major",
-   "segment": 339,
-   "problem": "“Steigungsdiagramm” and “angepasster Abstand zwischen oben und unten” leave a standalone reader without a clear measure or comparison. The reported multiples compare the fitted rates for the largest and smallest size groups.",
-   "fix": "Liniendiagramm für Bitcoin auf logarithmischer Skala: Es zeigt für drei Zeiträume, wie oft pro Jahr Bitcoin aus Coins jeder Größe im Verhältnis zum Bestand bewegt wurde. Die Werte für Coins ab 100 BTC lauten 43,7, 74,4 und 16,8; für die kleinsten Coins 0,66, 0,65 und 1,95. Die Linien rücken 2023-25 zusammen. Die Schätzung über alle Größen ergibt für die größten gegenüber den kleinsten Coins erst das 54-Fache, dann das 38-Fache und schließlich das 6,5-Fache."
+   "segment": 181,
+   "problem": "“Jede von acht Coin-Größen … ausgegeben” makes size the thing spent, and “Coins liegen … näher beieinander” does not identify the values that converged.",
+   "fix": "Das Punktdiagramm zeigt für drei Zeiträume, wie oft Bitcoin-Coins in acht Größenklassen pro Jahr ausgegeben wurden. In 2023–25 lagen die Werte für große und kleine Coins deutlich näher beieinander."
   },
   {
    "id": "F52",
    "severity": "major",
-   "segment": 348,
-   "problem": "“Angepasster Abstand … über alle acht Größen” does not tell the reader what was fitted or what the multiples compare.",
-   "fix": "Über alle acht Größen geschätztes Verhältnis der Umschlagshäufigkeiten der größten und kleinsten Bitcoin-Coins: erst das 54-Fache, dann das 38-Fache, schließlich das 6,5-Fache."
+   "segment": 191,
+   "problem": "“Die acht Größen … näher beieinander” can mean physical or Bitcoin sizes changed. “Über alle acht Größen angepasst” also fails to say what was fitted to estimate the ratio.",
+   "fix": "<b>So lesen Sie das:</b> In 2023–25 (die kräftigsten Punkte) lagen die Raten der acht Größenklassen von Bitcoin-Coins viel näher beieinander als zuvor. Jede Zeile steht für eine Coin-Größe und jeder Punkt für einen Zeitraum. Je weiter rechts ein Punkt liegt, desto häufiger wurden die Coins ausgegeben, bezogen auf die Bitcoin-Menge im Bestand. Anhand aller acht Größenklassen geschätzt, sank das Verhältnis zwischen der höchsten und der niedrigsten Größenklasse von etwa 54 zu 1 in 2014–19 auf 6,5 zu 1 in 2023–25."
   },
   {
    "id": "F53",
    "severity": "major",
-   "segment": 349,
-   "problem": "The duplicate alt text also leaves “angepasster Abstand zwischen oben und unten” unexplained and does not clearly attach the numbers to movement rates.",
-   "fix": "Liniendiagramm für Bitcoin auf logarithmischer Skala: Es zeigt für drei Zeiträume, wie oft pro Jahr Bitcoin aus Coins jeder Größe im Verhältnis zum Bestand bewegt wurde. Die Werte für Coins ab 100 BTC lauten 43,7, 74,4 und 16,8; für die kleinsten Coins 0,66, 0,65 und 1,95. Die Linien rücken 2023-25 zusammen. Die Schätzung über alle Größen ergibt für die größten gegenüber den kleinsten Coins erst das 54-Fache, dann das 38-Fache und schließlich das 6,5-Fache."
+   "segment": 202,
+   "problem": "“Der … gehaltene Wert ausgegeben wurde” can suggest that the stock itself was repeatedly spent or that the measure uses a market value. It is spending relative to the Bitcoin amount in stock.",
+   "fix": "Wie oft pro Jahr Bitcoin aus Coins jeder Größe ausgegeben wurde, bezogen auf die jeweilige Bitcoin-Menge im Bestand."
   },
   {
    "id": "F54",
-   "severity": "major",
-   "segment": 359,
-   "problem": "“Dass sich die Größen ähnlicher verhalten” does not say that the rates are converging, and “jeder Schritt … multipliziert” leaves the meaning of the scale incomplete.",
-   "fix": "Wenn die Linien zusammenlaufen, liegen die Umschlagshäufigkeiten der Größen näher beieinander. Von einer Skalenstufe zur nächsten werden die Werte mit einem Faktor multipliziert, statt um einen festen Betrag erhöht."
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Das Intervall wurde … festgelegt” can imply that the interval bounds were chosen in advance. The distinction is that only the tested statistic has an interval; the frozen result has none for individual periods.",
+   "fix": "Nur für die getestete Kennzahl wurde ein Intervall bestimmt: größtes geschätztes Verhältnis geteilt durch kleinstes geschätztes Verhältnis, 8,3 (95-%-Intervall: 5,9 bis 11,3). Im eingefrorenen Ergebnis ist kein Intervall für das Verhältnis eines einzelnen Zeitraums angegeben."
   },
   {
    "id": "F55",
-   "severity": "critical",
-   "segment": 372,
-   "problem": "“Ausgaben” suggests expenses, “den Betrag, den sie hielten” makes coins holders, and “die mittleren Größen … 39 bis 45 Tage alt” assigns ages to categories. The breakdown concerns bitcoin moved and bitcoin in stock; the ages are those of the coins when spent.",
-   "fix": "Zwei unterschiedliche Veränderungen senkten die Umschlagshäufigkeit der mittleren und der größten Coins. Für jede Größe haben wir die Veränderung zwischen den beiden Einzeljahren 2016 und 2025 in zwei Beiträge aufgeteilt: die Veränderung der ausgegebenen Bitcoin-Menge und die des Bitcoin-Bestands. Das ist eine rechnerische Aufschlüsselung zwischen zwei ausgewählten Jahren, keiner unserer Tests und keine Erklärung der Ursachen. Bei Coins von 0,001 bis 1 BTC wuchs der Bestand auf etwa das 2,7- bis 4,6-Fache. Darauf entfiel etwa die Hälfte oder mehr des Rückgangs ihrer Umschlagshäufigkeit. Bei Coins von 0,01 bis 1 BTC sank auch die ausgegebene Bitcoin-Menge. Bei Coins ab 1 BTC entfielen 72 % bis 95 % des Rückgangs auf die geringere ausgegebene Menge. Bei den kleinsten Coins stieg die Umschlagshäufigkeit, weil die ausgegebene Menge stärker wuchs als ihr Bestand. Die Coins waren beim Ausgeben auch älter: In den mittleren Größen waren sie 2023–25 durchschnittlich 39 bis 45 Tage alt, gegenüber 10 bis 25 Tagen in 2014–19."
+   "severity": "major",
+   "segment": 230,
+   "problem": "“Ausgaben von Coins” can mean costs, and “Alter bei der Ausgabe” can mean age at issuance. Both refer here to Bitcoin spent from already-existing coins.",
+   "fix": "Use “Die Bitcoin-Menge, die aus Coins von ursprünglich mindestens 10.000 BTC ausgegeben wurde, ist für jeden Monat genau bekannt” and “mittleres Alter beim Ausgeben (jeder Coin gleich gewichtet)”."
   },
   {
    "id": "F56",
    "severity": "major",
-   "segment": 374,
-   "problem": "“Ausgaberate” can mean the rate of issuance. The pre-set check concerns turnover of existing coins, and “die kleinsten Coins blieben bei etwa 2 pro Jahr” needs to refer to the same rate, not a count of coins.",
-   "fix": "War die Umschlagshäufigkeit der Coins ab 100 BTC im Jahr 2026 bis zum 8. Dezember höchstens halb so hoch wie in 2020–22? […] Bei den kleinsten Coins lag die Umschlagshäufigkeit wie in 2023–25 weiterhin bei etwa 2 pro Jahr."
+   "segment": 231,
+   "problem": "“Erneut ausgegeben” suggests that the same coin is spent more than once. “Nebenprüfung ungeklärt” also departs from the fixed result label.",
+   "fix": "Use “Für Coins, die am Tag ihrer Erzeugung ausgegeben werden” and “Maßgeblich ist die schriftliche Entscheidungsregel: H3 nicht gestützt; Nebenprüfung nicht geklärt.”"
   },
   {
    "id": "F57",
    "severity": "critical",
-   "segment": 376,
-   "problem": "“Der Größenabstand” and “dass sich diese Größe stark verändert hat” say the sizes themselves changed. Far-apart dots indicate a large change in a size group's movement rate.",
-   "fix": "<b>Nach 2022 lagen die Bewegungshäufigkeiten der Bitcoin-Coins näher beieinander.</b> Jede Zeile steht für eine Coin-Größe; jeder Punkt zeigt die Häufigkeit in einem Zeitraum. Weit auseinanderliegende Punkte zeigen, dass sich die Häufigkeit für diese Größe stark verändert hat. Die Skala zeigt Vielfache: 1, 3, 10, 30, 100. In 2023–25 (dunkle Punkte) lagen die Häufigkeiten für die verschiedenen Größen viel näher beieinander als zuvor."
+   "segment": 232,
+   "problem": "“Externe Prüfung” tells readers the post-run check was external. If “outside review” marks the check as outside the scope of review, as the surrounding caveats suggest, this reverses a disclosure about what was reviewed.",
+   "fix": "If the check was outside the scope of review: <b>Prüfung der Schranken nach dem Lauf (nicht Teil der Überprüfung):</b> Confirm the intended reading before publication."
   },
   {
    "id": "F58",
    "severity": "major",
-   "segment": 380,
-   "problem": "“Preisbewegungen, die Beträge über feste Bitcoin-Bänder hinweg verschieben” suggests that exchange-rate changes move an existing coin between fixed BTC bands. The table below specifies the reference: the same dollar amount can fall in a different BTC band.",
-   "fix": "Preisbewegungen, durch die ein bestimmter Dollarbetrag in ein anderes der fest in Bitcoin definierten Größenbänder fällt"
+   "segment": 234,
+   "problem": "“Erzeugte und erneut ausgegebene Coins” suggests that an individual coin is spent more than once. The point is that a coin created and then spent within the same block bin appears to stay in stock longer than it did.",
+   "fix": "Diese Aufzeichnungen setzen die Erzeugung jedes Coins an den Anfang seines Intervalls von 1.000 Blöcken. Coins, die im selben Intervall erzeugt und ausgegeben wurden, scheinen dadurch bis zu etwa eine Woche im Bestand zu liegen."
   },
   {
    "id": "F59",
-   "severity": "critical",
-   "segment": 388,
-   "problem": "“Einige große Betreiber ändern” is a plain assertion that operators are changing their practices. This row names a possible, untested explanation.",
-   "fix": "Mögliche Änderungen der Wallet-Verwaltung bei wenigen großen Betreibern"
+   "severity": "major",
+   "segment": 235,
+   "problem": "“Ungeklärt” is used as the formal result label instead of the glossary’s “nicht geklärt.”",
+   "fix": "<b>Nebenprüfung, nicht geklärt:</b>"
   },
   {
    "id": "F60",
-   "severity": "critical",
-   "segment": 390,
-   "problem": "“Wie oft die größten Coins ausgegeben werden” substitutes frequency for spending. This column is distinguishing the bitcoin amount moved from the amount in stock.",
-   "fix": "Die aus den größten Coins ausgegebene Bitcoin-Menge"
+   "severity": "major",
+   "segment": 236,
+   "problem": "“Ausgaben” can be read as expenditure. The breakdown measures changes in the Bitcoin amount spent, distinct from changes in the stock.",
+   "fix": "<b>Aufschlüsselung der Veränderung, 2016 bis 2025 (deskriptiv, kein Test):</b> Die Veränderung des natürlichen Logarithmus der Umschlagshäufigkeit wird in zwei Beiträge zerlegt: die Veränderung der ausgegebenen Bitcoin-Menge und die Veränderung des Bestands. 0,001–0,01 BTC: Bestand +357 %; 0,01–0,1 BTC: ausgegebene Bitcoin-Menge −50 %, Bestand +223 %; 0,1–1 BTC: −68 %, +173 %; 1–10 BTC: −71 %, +60 % (72 % des Rückgangs entfallen auf die ausgegebene Bitcoin-Menge); 10–100 BTC: −66 %, +5 % (95 %); 100+ BTC: −81 %, +23 % (89 %)."
   },
   {
    "id": "F61",
-   "severity": "critical",
-   "segment": 393,
-   "problem": "“Wie oft die kleinsten Coins ausgegeben werden” likewise substitutes frequency for the bitcoin amount moved.",
-   "fix": "Die aus den kleinsten Coins ausgegebene Bitcoin-Menge"
+   "severity": "major",
+   "segment": 244,
+   "problem": "“Mittleres Alter bei der Ausgabe” can label age at issuance instead of age when spent.",
+   "fix": "Mittleres Alter beim Ausgeben"
   },
   {
    "id": "F62",
    "severity": "major",
-   "segment": 397,
-   "problem": "“Beträge über feste Bitcoin-Bänder verschieben” makes it sound as though existing coins change bands when prices move. The next cell identifies the changing classification as that of a given dollar amount.",
-   "fix": "Preisänderungen, durch die derselbe Dollarbetrag in ein anderes fest in Bitcoin definiertes Größenband fällt"
+   "segment": 276,
+   "problem": "“Einfach mit mehreren Inputs” merges “simple” and “multi-input,” which the English lists separately. That can change the categories used for standardization.",
+   "fix": "If the comma separates two categories, use “(einfach mit einem Input, also mit einem Input und einem oder zwei Outputs; einfach, mit mehreren Inputs, Batch, Konsolidierung, Inskription, sonstige)”. Confirm the category labels against the protocol."
   },
   {
    "id": "F63",
    "severity": "major",
-   "segment": 400,
-   "problem": "“Schnittpunkte” suggests intersections, not alternative dates for dividing the study into periods.",
-   "fix": "Andere zeitliche Grenzen zwischen den Untersuchungszeiträumen"
+   "segment": 289,
+   "problem": "“Gefälle übersteht die Konstruktion” does not explain what the result class says: the age gradient remains after accounting for transaction construction.",
+   "fix": "Vorab festgelegte Ergebnisklasse: <b>Das Gefälle bleibt nach Bereinigung um den Transaktionsaufbau bestehen</b>."
   },
   {
    "id": "F64",
-   "severity": "critical",
-   "segment": 405,
-   "problem": "“Die Aufzeichnung [zeigt] nicht, was ein Coin davon ist” does not state the limitation intelligibly. The record cannot distinguish whether a coin is being saved or spent. “Große Scheine” can also be read as physically large notes.",
-   "fix": "Dahinter steht eine Frage, die sich bei jeder Form von Geld stellt: Verrät der Betrag eines einzelnen Stücks, ob es als Ersparnis aufbewahrt oder ausgegeben wird? Bei Euro-Banknoten hat die <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäische Zentralbank</a> geschätzt, dass Scheine mit hohem Nennwert häufig als Ersparnisse aufbewahrt wurden. Bei Bitcoin lässt sich aus den Aufzeichnungen nicht ablesen, ob ein Coin als Ersparnis aufbewahrt oder ausgegeben wird. Der Zusammenhang zwischen Coin-Größe und Ausgeben hat sich im Lauf der Zeit geändert."
+   "severity": "major",
+   "segment": 292,
+   "problem": "“Verändert die Ausgaben” suggests changes in expenditure rather than in the amount of Bitcoin spent from the coins.",
+   "fix": "Manche dieser Faktoren verändern die ausgegebene Bitcoin-Menge, manche den Bitcoin-Bestand, manche beides. Keiner davon wird hier geprüft."
   },
   {
    "id": "F65",
    "severity": "major",
-   "segment": 410,
-   "problem": "“Erhöhen die Ausgaben” suggests higher expenses. These coins increase the bitcoin flow in the turnover numerator without entering the end-of-day stock in the denominator.",
-   "fix": "<b>Zwei Effekte in entgegengesetzter Richtung.</b> Die Beträge von Coins, die am selben Tag erzeugt und ausgegeben werden, zählen zur ausgegebenen Bitcoin-Menge, aber nie zum Tagesendbestand. Das erhöht die Umschlagshäufigkeit bei Coins, die schnell erneut ausgegeben werden. Verlorene oder lange unbewegte Coins bleiben im Bestand und senken die Umschlagshäufigkeit."
+   "segment": 298,
+   "problem": "“Alter bei der Ausgabe” can mean age at issuance. The test concerns age when coins were spent.",
+   "fix": "Für das Alter beim Ausgeben geprüft (Prüfung zum Transaktionsaufbau): Das Altersverhältnis sinkt von 13,9 zu 1 auf 4,78 zu 1; der Altersunterschied bleibt aber bestehen"
   },
   {
    "id": "F66",
-   "severity": "major",
-   "segment": 416,
-   "problem": "“Rohe On-Chain-Ausgaben” and “Ausgaben aufgeteilt nach Output-Größe” read as expenses. The point of the disclosure is that the unadjusted record includes movements that are not economic transfers.",
-   "fix": "Die auf der Blockchain erfassten Coin-Bewegungen umfassen ohne Bereinigung auch interne Bewegungen von Betreibern. […] Kommerzielle Dashboards zeigen ebenfalls die bewegte Bitcoin-Menge aufgeschlüsselt nach Output-Größe."
+   "severity": "critical",
+   "segment": 300,
+   "problem": "“Einige große Betreiber ändern” states the proposed change as something operators actually do. The English lists it as an untested explanation.",
+   "fix": "Mögliche Änderungen bei der Wallet-Verwaltung einiger großer Betreiber"
   },
   {
    "id": "F67",
-   "severity": "major",
-   "segment": 433,
-   "problem": "“Gefälle übersteht die Konstruktion” leaves the outcome unintelligible as a checklist entry. The gradient persists after adjustment for how transactions are built.",
-   "fix": "Erledigt (12. Dezember 2026): Das Größengefälle bleibt nach Bereinigung um den Transaktionsaufbau bestehen"
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Wie oft” substitutes a frequency for “spending,” the Bitcoin amount spent from the largest coins. The table distinguishes that amount from stock and turnover.",
+   "fix": "Aus den größten Coins ausgegebene Bitcoin-Menge"
   },
   {
    "id": "F68",
+   "severity": "critical",
+   "segment": 305,
+   "problem": "“Wie oft” changes the measured quantity from the Bitcoin amount spent from the smallest coins to their spending frequency.",
+   "fix": "Aus den kleinsten Coins ausgegebene Bitcoin-Menge"
+  },
+  {
+   "id": "F69",
    "severity": "major",
-   "segment": 446,
-   "problem": "“Freigabe des Herausgebers” attributes approval to the publisher rather than to the editorial role named in English.",
-   "fix": "Redaktionelle Freigabe zur Veröffentlichung"
+   "segment": 312,
+   "problem": "“Schnittpunkte” suggests intersections. The alternative here is to use different dates to divide the periods.",
+   "fix": "Andere Stichtage für die Abgrenzung der Zeiträume"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“On-Chain-Ausgaben” and “Ausgaben aufgeteilt nach Output-Größe” suggest expenditures and obscure the inclusion of operators’ internal movements.",
+   "fix": "Use “Die unbereinigte Bitcoin-Menge, die auf der Blockchain ausgegeben wurde, umfasst auch interne Übertragungen von Betreibern:” before the Coin Metrics link, and “Kommerzielle Dashboards zeigen die ausgegebene Bitcoin-Menge auch nach Output-Größe aufgeschlüsselt.”"
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 320,
+   "problem": "The standalone title calls them “Coins” without naming Bitcoin.",
+   "fix": "Große Bitcoin-Coins wurden in 8 von 12 Jahren am häufigsten ausgegeben"
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 321,
+   "problem": "“Jede Coin-Größe je Bitcoin im Bestand ausgegeben wurde” makes a size the thing spent and makes the normalization hard to parse in isolation.",
+   "fix": "Wie oft Bitcoin-Coins je Größenklasse pro Jahr ausgegeben wurden, bezogen auf den Bitcoin-Bestand, 2014 bis 2025. Dunkler bedeutet häufiger."
+  },
+  {
+   "id": "F73",
+   "severity": "major",
+   "segment": 322,
+   "problem": "“Die größten Coins … waren … am dunkelsten” describes the coins rather than the cells, and “Höchstwert von 106,8-mal” does not clearly carry over the annual unit.",
+   "fix": "Die farbcodierte Tabelle zeigt je eine Zeile pro Jahr von 2014 bis 2025 sowie für 2026 bisher und je eine Spalte pro Größenklasse von Bitcoin-Coins. Dunklere Felder zeigen, dass die Coins je Bitcoin im Bestand häufiger ausgegeben wurden. Die Felder für die größten Coins (100 oder mehr Bitcoin) waren in den meisten Jahren am dunkelsten. Ihr Höchstwert lag 2022 bei 106,8-mal pro Jahr."
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 332,
+   "problem": "“Die größten Coins … waren … am dunkelsten” does not identify what is color-coded, and the unit of “106,8-mal” is unclear in isolation.",
+   "fix": "Die farbcodierte Tabelle zeigt je eine Zeile pro Jahr von 2014 bis 2025 sowie für 2026 bisher und je eine Spalte pro Größenklasse von Bitcoin-Coins. Dunklere Felder zeigen, dass die Coins je Bitcoin im Bestand häufiger ausgegeben wurden. Die Felder für die größten Coins (100 oder mehr Bitcoin) waren in den meisten Jahren am dunkelsten. Ihr Höchstwert lag 2022 bei 106,8-mal pro Jahr."
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 342,
+   "problem": "“Denselben Faktor schneller” leaves readers to guess whether color indicates speed, an additive increment, or a multiple of the spending rate.",
+   "fix": "Mit jeder dunkleren Farbstufe steigt die Umschlagshäufigkeit ungefähr um denselben Faktor."
+  },
+  {
+   "id": "F76",
+   "severity": "major",
+   "segment": 354,
+   "problem": "“Der … gehaltene Wert ausgegeben wurde” makes the stock itself sound as if it was repeatedly spent. The stock is the denominator.",
+   "fix": "Wie oft pro Jahr Bitcoin aus Coins jeder Größe ausgegeben wurde, bezogen auf die jeweilige Bitcoin-Menge im Bestand."
+  },
+  {
+   "id": "F77",
+   "severity": "critical",
+   "segment": 358,
+   "problem": "“Trugen wesentlich dazu bei” can make the descriptive observation sound like a demonstrated explanation of why the turnover rate peaked. The next figures establish a large share of the amount spent, not how much of the increase in the rate these coins caused.",
+   "fix": "Ein großer Teil der ausgegebenen Bitcoin-Menge stammte aus sehr großen Coins, die kurz nach ihrer Erzeugung ausgegeben wurden."
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 359,
+   "problem": "“Über die Hälfte des aus großen Bitcoin-Coins Ausgegebenen” leaves the standalone headline unclear about what the half refers to.",
+   "fix": "In 2020–22 stammte mehr als die Hälfte der aus großen Bitcoin-Coins ausgegebenen Bitcoin-Menge aus besonders großen Coins"
+  },
+  {
+   "id": "F79",
+   "severity": "critical",
+   "segment": 360,
+   "problem": "“Gezählt werden Coins” can make the chart sound like a share of the number of coins. The share is measured in Bitcoin; the closing distinction is that the study observes coins, not people.",
+   "fix": "Anteil der Bitcoin-Menge aus den allergrößten Coins an der gesamten Bitcoin-Menge, die aus großen Bitcoin-Coins ausgegeben wurde. Die Messung bezieht sich auf Coins, nicht auf Personen."
+  },
+  {
+   "id": "F80",
+   "severity": "major",
+   "segment": 361,
+   "problem": "“Drei Balken” does not preserve the vertical columns, and “des gesamten … Ausgegebenen” leaves the alt text unclear about the quantity compared.",
+   "fix": "Drei Säulen vergleichen die Zeiträume. In 2020–22 stammte mehr als die Hälfte der Bitcoin-Menge, die aus großen Bitcoin-Coins ausgegeben wurde, aus den allergrößten Coins. In den beiden anderen Zeiträumen war der Anteil viel kleiner. Die Messung bezieht sich auf Coins, nicht auf Personen."
+  },
+  {
+   "id": "F81",
+   "severity": "major",
+   "segment": 365,
+   "problem": "“Alter dieser Coins bei der Ausgabe” can be read as age when issued, not when spent.",
+   "fix": "Zweite Zeile: mittleres Alter dieser Coins beim Ausgeben (einfacher Durchschnitt über die Coins)."
+  },
+  {
+   "id": "F82",
+   "severity": "major",
+   "segment": 366,
+   "problem": "“Drei Balken” loses the vertical orientation, and “des gesamten … Ausgegebenen” does not identify the Bitcoin amount clearly in standalone alt text.",
+   "fix": "Drei Säulen vergleichen die Zeiträume. In 2020–22 stammte mehr als die Hälfte der Bitcoin-Menge, die aus großen Bitcoin-Coins ausgegeben wurde, aus den allergrößten Coins. In den beiden anderen Zeiträumen war der Anteil viel kleiner. Die Messung bezieht sich auf Coins, nicht auf Personen."
+  },
+  {
+   "id": "F83",
+   "severity": "major",
+   "segment": 370,
+   "problem": "“Alter dieser Coins bei der Ausgabe” can be read as age at issuance.",
+   "fix": "Zweite Zeile: mittleres Alter dieser Coins beim Ausgeben (einfacher Durchschnitt über die Coins)."
+  },
+  {
+   "id": "F84",
+   "severity": "major",
+   "segment": 371,
+   "problem": "“Anteil an allem Bitcoin, das … der” leaves the numerator and denominator hard to distinguish. “Bei der Ausgabe” also risks referring to issuance.",
+   "fix": "<b>So lesen Sie das:</b> Jede Säule zeigt, welcher Anteil der aus Coins von mindestens 100 BTC ausgegebenen Bitcoin-Menge aus Coins von mindestens 10.000 BTC stammte. Unter jeder Säule steht, wie alt diese besonders großen Coins beim Ausgeben im Durchschnitt waren. Dabei zählt jeder Coin gleich."
+  },
+  {
+   "id": "F85",
+   "severity": "major",
+   "segment": 374,
+   "problem": "“Anteil der Ausgaben aus Coins” can be read as expenditure rather than a share of the Bitcoin amount spent from the specified coin group.",
+   "fix": "Anteil der aus Coins von 100+ BTC ausgegebenen Bitcoin-Menge, der aus Coins von 10.000+ BTC stammt"
+  },
+  {
+   "id": "F86",
+   "severity": "major",
+   "segment": 380,
+   "problem": "“Ausgaben,” “Ausgaberate,” and “den Bitcoin, den sie hielten” obscure the distinction between spent Bitcoin, Bitcoin in stock, and their ratio. The coins do not hold Bitcoin in the sense that people do.",
+   "fix": "Use “Rechnet man diese Coins sowohl aus der ausgegebenen Bitcoin-Menge als auch aus dem Bestand heraus, sinkt die Umschlagshäufigkeit der Coins von 100 BTC oder mehr in 2020–22 um höchstens 47 %, von 74 auf mindestens 39.” Later, use “der Bitcoin-Bestand in solchen Coins,” “mehr als die Hälfte der ausgegebenen Bitcoin-Menge” and “Umschlagshäufigkeit dieses Zeitraums.”"
+  },
+  {
+   "id": "F87",
+   "severity": "major",
+   "segment": 384,
+   "problem": "“Jede Coin-Größe je Bitcoin im Bestand ausgegeben wurde” makes the unit of measurement difficult to recover in a standalone subtitle.",
+   "fix": "Wie oft Bitcoin-Coins je Größenklasse pro Jahr ausgegeben wurden, bezogen auf den Bitcoin-Bestand in drei Zeiträumen"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 385,
+   "problem": "“Steigungsdiagramm” leaves an unfamiliar chart label unexplained, and “die Linien laufen … zusammen” can imply that the rates became equal, not that they moved closer.",
+   "fix": "Das Liniendiagramm zeigt für drei Zeiträume, wie oft Bitcoin-Coins je Größenklasse und je Bitcoin im Bestand pro Jahr ausgegeben wurden. Bei Coins von 100 oder mehr Bitcoin waren es 43,7, 74,4 und 16,8; bei den kleinsten Coins 0,66, 0,65 und 1,95. In 2023–25 näherten sich die Linien an."
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 395,
+   "problem": "“Steigungsdiagramm” is opaque in standalone alt text, and “die Linien laufen … zusammen” can be read as the values meeting.",
+   "fix": "Das Liniendiagramm zeigt für drei Zeiträume, wie oft Bitcoin-Coins je Größenklasse und je Bitcoin im Bestand pro Jahr ausgegeben wurden. Bei Coins von 100 oder mehr Bitcoin waren es 43,7, 74,4 und 16,8; bei den kleinsten Coins 0,66, 0,65 und 1,95. In 2023–25 näherten sich die Linien an."
+  },
+  {
+   "id": "F90",
+   "severity": "major",
+   "segment": 405,
+   "problem": "“Jeder Schritt auf der Skala multipliziert” is incomplete and does not tell readers how to interpret the scale.",
+   "fix": "Gleich große Abstände auf der Skala entsprechen demselben Multiplikationsfaktor, nicht demselben absoluten Unterschied."
+  },
+  {
+   "id": "F91",
+   "severity": "major",
+   "segment": 416,
+   "problem": "“Der … gehaltene Wert ausgegeben wurde” obscures that the yearly rate is relative to the Bitcoin stock, not a market value or a claim that each coin is repeatedly spent.",
+   "fix": "Wie oft pro Jahr Bitcoin aus Coins jeder Größe ausgegeben wurde, bezogen auf die jeweilige Bitcoin-Menge im Bestand."
+  },
+  {
+   "id": "F92",
+   "severity": "major",
+   "segment": 418,
+   "problem": "“Ausgaben,” “Betrag, den sie hielten” and “mittlere Größen … 39 bis 45 Tage alt” conflate amounts spent with expenditure, assign holding to coins, and assign ages to size categories.",
+   "fix": "Use “ausgegebene Bitcoin-Menge und Bitcoin-Bestand” for the two components. For the closing comparison use: “Bei den kleinsten Coins stieg die Umschlagshäufigkeit, weil die ausgegebene Bitcoin-Menge stärker wuchs als der Bestand. Die Coins waren beim Ausgeben auch älter: Bei den mittleren Größen waren sie in 2023–25 im Durchschnitt 39 bis 45 Tage alt, gegenüber 10 bis 25 Tagen in 2014–19.”"
+  },
+  {
+   "id": "F93",
+   "severity": "major",
+   "segment": 420,
+   "problem": "“Ausgaberate” can be read as an issuance or expenditure rate. Here it is the existing coins’ spending rate relative to stock.",
+   "fix": "Lag die Umschlagshäufigkeit der Coins von 100 BTC oder mehr im Jahr 2026 bis zum 8. Dezember bei höchstens der Hälfte ihres Niveaus von 2020–22?"
+  },
+  {
+   "id": "F94",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Diese Größe [hat sich] stark verändert” says the coin size changed. The distance between dots shows how much the spending rate for a fixed size changed. “Jeder Schritt … multipliziert” also leaves the scale explanation incomplete.",
+   "fix": "Weit auseinanderliegende Punkte zeigen, dass sich die Umschlagshäufigkeit dieser Größenklasse stark verändert hat. Auf der Skala steigen die Werte um Faktoren, nicht um gleich große Beträge: 1, 3, 10, 30, 100. In 2023–25 (dunkle Punkte) liegen die Raten der verschiedenen Größenklassen viel näher beieinander als zuvor."
+  },
+  {
+   "id": "F95",
+   "severity": "critical",
+   "segment": 425,
+   "problem": "“Über seine gesamte Geschichte” expressly claims coverage of Bitcoin’s entire history. The English’s looser “across its history” should not turn the measured 2014–2025 relationship into a claim covering all years.",
+   "fix": "Das betrifft Halter, nicht Coin-Größen. Unsere Studie betrachtet dagegen, wie sich die Bitcoin-Aktivität nach Coin-Größe im untersuchten Zeitraum unterschied."
+  },
+  {
+   "id": "F96",
+   "severity": "critical",
+   "segment": 428,
+   "problem": "“Ist seither viel kleiner” makes an explicit present-tense claim that the gap has stayed smaller since 2023. This passage reports the comparison across the studied periods; the partial 2026 check did not retest the full gap.",
+   "fix": "Vor 2023 war der Abstand sehr groß, in den darauf folgenden untersuchten Jahren deutlich kleiner."
+  },
+  {
+   "id": "F97",
+   "severity": "major",
+   "segment": 450,
+   "problem": "“Ergebnisdateien” translates “outputs” rather than preserving it as the name of the referenced collection or directory.",
+   "fix": "<b>Code (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">die eingefrorenen Analyseskripte</a> und die Skripte zum Neuaufbau aller Tabellen und Diagramme unter <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>."
+  },
+  {
+   "id": "F98",
+   "severity": "major",
+   "segment": 461,
+   "problem": "“Gefälle übersteht die Konstruktion” does not tell readers that the gradient persists after accounting for how transactions are constructed.",
+   "fix": "Erledigt (12. Dezember 2026): Das Gefälle bleibt nach Bereinigung um den Transaktionsaufbau bestehen"
+  },
+  {
+   "id": "F99",
+   "severity": "major",
+   "segment": 471,
+   "problem": "“Nebenprüfung ungeklärt” uses a different label from the fixed “nicht geklärt” for the formal outcome.",
+   "fix": "Erledigt (12. Dezember 2026, nach dem Lauf): H3 nicht gestützt; Nebenprüfung nicht geklärt"
+  },
+  {
+   "id": "F100",
+   "severity": "major",
+   "segment": 472,
+   "problem": "“Prüfung auf technische Artefakte” means a check for artifacts, such as spurious effects. “Technical-artefact review” identifies the technical artifacts as the materials reviewed.",
+   "fix": "Prüfung der technischen Arbeitsmaterialien, KI-Red-Team, externe KI-Prüfung der Methoden von Version 1.0 (KI-Prüfung, kein Peer-Review)"
+  },
+  {
+   "id": "F101",
+   "severity": "major",
+   "segment": 481,
+   "problem": "The measure name “Mittleres Alter bei der Ausgabe” can refer to issuance rather than spending.",
+   "fix": "<a href=\"/methods/measures/#age-at-spending\">Mittleres Alter beim Ausgeben</a> <span class=\"muted\">(Version 1)</span>"
   }
  ],
  "could_not_verify": [
-  "Whether the bracketed German title in segment 112 matches the title on the linked German page; that page was not supplied.",
-  "The rendered charts and the placement of chart text, as only the text segments were supplied."
+  "Segment 232: Whether “outside review” means outside the scope of review or a check performed by an external reviewer. The supplied text does not settle the reading.",
+  "Segment 276: Whether “simple, multi-input” names two distinct transaction categories or contains a punctuation error. The protocol’s category definitions were not supplied.",
+  "Segment 450: Whether “outputs” is a literal directory or collection name. The link anchor is visible, but the target is not supplied.",
+  "The rendered charts and linked destination pages were not supplied. Chart orientation, label fit, and exact wording of titles and headings at those destinations could not be checked independently."
  ],
  "responses": {}
 }
