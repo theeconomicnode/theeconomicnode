@@ -4,7 +4,7 @@
   December 15, 2026: per-era estimates and 95% intervals for H1 (log strict-merge count), H2 (log inputs per strict
   merge) and H3 (under-10,000-sat share of strict-merge inputs, percentage points), the three outcomes, the secondary
   outcomes, every robustness check, the descriptive shares (block space and fees, three counting rules, by era) and the
-  break-even band counts (inputs by the ratio of input value to the fee of spending it, by year, within-month fee tercile
+  break-even band counts (inputs by the ratio of the estimated fee of adding the input to its value, by year, within-month fee tercile
   and input type). Window January 1, 2015 to December 13, 2026 (UTC days); blocks 336,000 to 980,170.
 - `estimates154.csv`: every era estimate from `results154.json` in table form (test, era, measure, estimate, 95%
   interval, days, unit, per-doubling conversion, role); the same table as outputs/tests.csv.
