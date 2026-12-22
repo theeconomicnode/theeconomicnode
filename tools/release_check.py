@@ -554,6 +554,9 @@ SEARCH_FILLER = re.compile(r'(?:[:?.,]\s*|\s[-|–]\s*)(evidence|analysis|explai
 SEARCH_HYPE = re.compile(r'\b(proves?|proven|debunk\w*|definitive\w*|shocking|surprising|ultimate|everything you need|'
                          r'the truth|secret\w*|must[- ]read|game[- ]chang\w*|revolutionar\w*)\b', re.I)
 
+# Founder, Dec 22, 2026: a title leads with the economic question, the finding or the simplest interesting hook, never a label.
+TITLE_LABEL = re.compile(r',\s*by\s+[\w\s-]+$', re.I)
+
 def search_title_errors(meta):
     t = (meta.get('search_title') or '').strip(); h = (meta.get('title') or '').strip(); bad = []
     if not t:
@@ -566,6 +569,8 @@ def search_title_errors(meta):
         bad.append(f'search_title ends in a filler word ("{m.group(1)}"): name the subject the way searchers do instead')
     if t and (m := SEARCH_HYPE.search(t)):
         bad.append(f'search_title uses promotional or overclaiming wording ("{m.group(0)}")')
+    if h and TITLE_LABEL.search(h):
+        bad.append('headline (study.json title) is a topic label ("..., by size"), not the economic question, the finding or a simple hook (READING-ORDER.md "Titles")')
     if len(h) > TITLE_MAX:
         bad.append(f'headline (study.json title) is {len(h)} characters (want at most {TITLE_MAX}: shorter, plain, same finding)')
     return bad
@@ -761,6 +766,11 @@ def relation_errors(meta, site=None, reg=None):
     for c in meta.get('changelog') or []:
         miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
         if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
+        # the "why" is a category, never a description of our operations (founder, Dec 21, 2026; STUDY-PACKAGE.md "changelog"); text lines say only what changed
+        w = str(c.get('why') or '')
+        if len(w) > 60 or re.search(r'audit|review|simulat|founder|the editor|check|reader|test|standard|rule|\.md|\b\d{4}\b', w, re.I):
+            errs.append(f'changelog {c.get("date")}: "why" is a short category (Editorial clarity., Typo corrected., Error corrected., New information added., First publication.), '
+                        'never a description of our process, reviews, audits, rules or files')
         u = c.get('updated')
         if u is not None:  # optional one-line "Updated" note at the top of the page (founder, Dec 17, 2026)
             if not isinstance(u, str) or not u.strip() or len(u.strip()) > 140: errs.append(f'changelog {c.get("date")}: "updated" is one plain line of at most 140 characters')
@@ -955,6 +965,9 @@ def expert_layer_warnings(meta, page):
         w.append('no line on multiple tests in "Methods and full results" (say what was corrected for, or that nothing was)')
     return w
 
+COMPREHENSION_FROM = '2026-12-22'   # studies dated from here fail without comprehension records; older ones warn
+
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -1055,6 +1068,14 @@ def main(d):
     sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
+    # 37. Newcomer comprehension (founder, Dec 21, 2026; tools/comprehension_gate.py): every short public text of the study
+    # (chart titles, subtitles, captions, alt texts, search titles, title, finding, short answer, reader question, "In 30 seconds"
+    # bullets) needs a passing six-reader record for its current wording in content/comprehension.json. Studies dated before
+    # COMPREHENSION_FROM warn until their next version; TEN_COMPREHENSION=warn downgrades while records are being written.
+    import comprehension_gate
+    cg, cg_n, cg_ok = comprehension_gate.check_study(d)
+    cg_old = str(meta.get('date') or '') < COMPREHENSION_FROM or os.environ.get('TEN_COMPREHENSION') == 'warn'
+    out(('WARN' if cg_old else 'FAIL') if cg else 'PASS', 'newcomer comprehension' + (': ' + '; '.join(cg) + (' (published before the check: required at the next version)' if str(meta.get('date') or '') < COMPREHENSION_FROM else '') if cg else f': {cg_ok} short texts each read by six simulated newcomers and understood'))
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
     # 31. Release preflight (founder, Dec 19, 2026, release-process audit item 3): until the study's launch is packaged,
     # everything package.py would refuse on release morning that needs no new compute (editorial fields word for word,
