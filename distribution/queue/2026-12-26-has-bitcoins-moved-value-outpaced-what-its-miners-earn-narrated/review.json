@@ -1,45 +1,53 @@
 {
  "post": "2026-12-26-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated",
- "post_sha256": "7f304a283cc56980c91949fb82069c7cecf6a3fee6990bfede364e89dbb12095",
+ "post_sha256": "42776fdc94a41a62bda0d768851f36f6e9378d6c38263e7e9a4f40a91113be6a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
+ "source_sha256": "8de34232e472d69311156d07aa5acb36166e5c59a94222090c94d61c7376c2e3",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0098,
+ "reviewed_with": 2,
+ "cost_usd": 0.0149,
  "usage": {
-  "prompt_tokens": 25693,
-  "completion_tokens": 6660,
-  "total_tokens": 32353,
+  "prompt_tokens": 25293,
+  "completion_tokens": 6899,
+  "total_tokens": 32192,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5723,
+   "reasoning_tokens": 5840,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication until the unexplained research jargon is removed. The finding and its qualification match the source.",
+ "verdict": "Hold for a qualification to the claim about the highest period. The opening also needs a voice adjustment.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description",
-   "problem": "“The study, its frozen protocol, data, code and reviews” uses the unexplained research term “frozen protocol.”",
-   "fix": "Change it to: “The study, its data, code and reviews:”"
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“2020–24 was higher still” omits the check that reverses that ordering: without very large transactions, 2020–24 falls below 2024–25.",
+   "fix": "Cut “; 2020–24 was higher still.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 opening",
+   "problem": "“Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?” opens with the study question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening with: “Think of a delivery company. You could compare its wage bill with the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "Whether the video uses Phonon, reads the published text as described, and was approved by a human editor.",
-  "Whether the podcast contains the full study.",
-  "Whether the video displays the stated chapters, subtitles and key chart with its source, units, dates and caption."
+  "Whether the narration uses Phonon, whether Phonon is open-source, and whether every narrated word outside the opening and closing is published text approved by a human editor.",
+  "The video's duration, chapters, subtitles, cards and use of the key chart, including whether the chart's source, units and date range are visible.",
+  "Whether the study is available in the podcast."
  ],
  "responses": {}
 }
