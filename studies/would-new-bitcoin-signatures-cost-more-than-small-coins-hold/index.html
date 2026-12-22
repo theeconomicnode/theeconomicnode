@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="In a model with a fixed fee, nearly half of Bitcoin&#x27;s coins would cost more to add than they hold with a bigger signature, yet hold almost no bitcoin.">
+<title>Would new Bitcoin signatures cost more than tiny coins hold?</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main"><p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 24, 2026</span></p>
+<h1>Would new Bitcoin signatures cost more than tiny coins hold?</h1>
+<p class="muted">A model of what bigger signatures would add to the cost of including each Bitcoin coin in a transaction, set against what the coin holds, for the coins that existed on December 10, 2026.</p>
+
+<div id="article">
+<p class="lede">Picture a Bitcoin coin that holds about 45 cents. In our model, adding it to a transaction costs about 13 cents in fees with a <dfn>Taproot</dfn> signature (the newest type Bitcoin has adopted). With the lightest of the new, bigger signatures it costs about 45 cents. Cents use the December 10, 2026 bitcoin price. A coin here is a separately spendable piece of bitcoin, and a signature is the proof that you may spend it. Bitcoin charges fees by the room a transaction takes up, not by the amount it holds. Developers are drafting new signatures meant to resist future quantum computers. We asked: how many coins would then cost more to add than they hold? We held the fee price fixed at 5 sats (a sat is one hundred-millionth of a bitcoin) per unit of size.</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Many coins:</b> today about 1 in 10 would cost more to add to a transaction than they hold. With the lightest new signature, nearly half would.</li>
+<li><b>Almost none of the money:</b> the many coins affected together hold only about 0.002% of all bitcoin.</li>
+<li><b>Small amounts:</b> in a model, the fee on a small recorded amount is about 3% with the current signature type and about 23% with the larger ML-DSA signature.</li>
+<li><b>What it doesn't show:</b> what anyone would do, who owns the coins, or how fees would react.</li>
+</ul>
+<p>Below: what this means for fees, which coins are involved, the strongest counterargument, and what the study cannot tell.</p>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study of what new Bitcoin signatures would cost has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>What this means for you</h2>
+<p>If you hold bitcoin, this study cannot tell you what your next transaction would cost: it holds the fee price fixed and prices one coin at a time, against what that coin holds.</p>
+<p>Think of postage. A parcel is priced by its weight, so a $10 parcel and a $10,000 parcel of the same weight cost the same to send. A signature adds weight to a transaction in the same way, whatever the coin holds. A bigger signature adds more weight, so it matters most for coins that hold little.</p>
+<p>In the model, the lightest new signature adds about 965 sats to the cost of one coin, around 45 cents at the December 10, 2026 price. Taproot adds about 290 sats. A coin that holds less than the added cost would cost more to include than it holds. Combining many coins in one transaction shares some fixed costs, but each coin still carries its own signature.</p>
+<p>The second calculation looks at small amounts recorded on Bitcoin's network. Take a standard transaction with one coin in and two amounts out. Its fee would be about 3% of the middle amount under $100 with a Taproot input, and about 23% with ML-DSA, one of the larger drafts. These are model fees on recorded amounts, not bills: <a href="https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/">a recorded amount is not necessarily a payment</a>.</p>
+
+<figure class="fig" id="chart-coins">
+<p class="ctitle">Model: nearly half or more of Bitcoin's coins would cost more than they hold</p>
+<p class="csub">Coins costing more to spend than they hold, by signature type, at a fixed fee price</p>
+<div class="bars" role="img" aria-label="Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost more to spend than they hold. The coins hold very little bitcoin."><div class="brow"><b>Today: each coin at its own current type</b><div class="bline"><i style="width:9.0%;background:var(--ink3)"></i><span>9.0% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0003% of all bitcoin</span></div></div><div class="brow"><b>Lightest new: SHRINCS, first signature</b><div class="bline"><i style="width:45.9%;background:var(--btc)"></i><span>45.9% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0018% of all bitcoin</span></div></div><div class="brow"><b>Mid-size: Falcon-512</b><div class="bline"><i style="width:51.8%;background:var(--btc)"></i><span>51.8% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0024% of all bitcoin</span></div></div><div class="brow"><b>Large: ML-DSA-44</b><div class="bline"><i style="width:55.5%;background:var(--btc)"></i><span>55.5% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0034% of all bitcoin</span></div></div><div class="brow"><b>Large: SHRINCS, fallback</b><div class="bline"><i style="width:58.6%;background:var(--btc)"></i><span>58.6% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0049% of all bitcoin</span></div></div><div class="brow"><b>Very large: SLH-DSA-128s</b><div class="bline"><i style="width:60.7%;background:var(--btc)"></i><span>60.7% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0064% of all bitcoin</span></div></div><div class="brow"><b>Largest: SLH-DSA-128f</b><div class="bline"><i style="width:66.8%;background:var(--btc)"></i><span>66.8% of all coins</span></div><div class="bline"><i style="width:2px;background:var(--acc)"></i><span>0.0134% of all bitcoin</span></div></div></div>
+<p class="read"><b>How to read this:</b> In a model with one fixed fee price, the share of Bitcoin coins that would cost more to spend than they hold, for six new signature types. The grey bar is today, each coin at its own current type. Blue marks, the bitcoin they hold, are too small to see (at most 0.013%). This counts coins, not people.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Signature type (fee of 5 sats per unit of size)</th><th>Coins costing at least what they hold, share of all coins</th><th>Of those, newly so compared with today</th><th>Share of all bitcoin they hold</th></tr></thead><tbody><tr><td>Today: each coin at its own current type</td><td>8.97%</td><td></td><td>0.0003%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>45.93%</td><td>36.96%</td><td>0.0018%</td></tr><tr><td>Mid-size: Falcon-512</td><td>51.83%</td><td>42.87%</td><td>0.0024%</td></tr><tr><td>Large: ML-DSA-44</td><td>55.46%</td><td>46.49%</td><td>0.0034%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>58.59%</td><td>49.62%</td><td>0.0049%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>60.73%</td><td>51.76%</td><td>0.0064%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>66.80%</td><td>57.83%</td><td>0.0134%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="#evidence">The Economic Node, study of new Bitcoin signature costs</a>, coin set at block 979,536 (December 10, 2026), one fee of 5 sats per unit of size.</p>
+</figure>
+
+<h2>The surprising part: the coins that cross the line hold almost no money</h2>
+<p>About 1 in 10 coins already cost more to add to a transaction than they hold, counting each at its own current type. With the lightest new signature it would be nearly half. The added coins are small. About 74 million of the 161 million coins on December 10, 2026 hold under 1,000 sats, and together they hold about 0.002% of all bitcoin.</p>
+<p>That is why counting coins and counting money disagree. The cost follows the room a signature takes, not what a coin holds. So a cost that is small against a large coin can exceed a tiny coin's whole value.</p>
+<p>Among coins of 1,000 sats or more, the lightest new signature newly crosses none in the model. ML-DSA would newly cross about 17 in 100 of them.</p>
+<p>The fee price matters too. At 20 sats per unit, many more coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37.</p>
+<p>We chose 5 sats as the main case. In a sample of transactions, most paid at least that each year from 2017 to 2024. Only about 7 in 100 did in 2026 so far (<a href="#fee-history">table in the methods</a>).</p>
+
+<figure class="fig" id="chart-payments">
+<p class="ctitle">In a model, a bigger signature takes far more of a small Bitcoin amount</p>
+<p class="csub">Modeled fee as a share of a small Bitcoin amount, by signature type</p>
+<div class="bars" role="img" aria-label="Bar chart of seven signature types. In a model, the fee on a typical small recorded amount is 3% with the current type, 23% with ML-DSA and 96% with the heaviest."><div class="brow"><b>Current type (Taproot baseline)</b><div class="bline"><i style="width:2.0%;background:var(--btc);min-width:2px"></i><span>3.3% of the amount</span></div><div class="bline"><span>modeled fee about $0.36</span></div></div><div class="brow"><b>Lightest new: SHRINCS, first signature</b><div class="bline"><i style="width:3.8%;background:var(--btc);min-width:2px"></i><span>6.3% of the amount</span></div><div class="bline"><span>modeled fee about $0.68</span></div></div><div class="brow"><b>Mid-size: Falcon-512</b><div class="bline"><i style="width:6.9%;background:var(--btc);min-width:2px"></i><span>11.5% of the amount</span></div><div class="bline"><span>modeled fee about $1.25</span></div></div><div class="brow"><b>Large: ML-DSA-44</b><div class="bline"><i style="width:14.0%;background:var(--btc);min-width:2px"></i><span>23.3% of the amount</span></div><div class="bline"><span>modeled fee about $2.52</span></div></div><div class="brow"><b>Large: SHRINCS, fallback</b><div class="bline"><i style="width:20.7%;background:var(--btc);min-width:2px"></i><span>34.6% of the amount</span></div><div class="bline"><span>modeled fee about $3.74</span></div></div><div class="brow"><b>Very large: SLH-DSA-128s</b><div class="bline"><i style="width:27.5%;background:var(--btc);min-width:2px"></i><span>45.8% of the amount</span></div><div class="bline"><span>modeled fee about $4.95</span></div></div><div class="brow"><b>Largest: SLH-DSA-128f</b><div class="bline"><i style="width:57.4%;background:var(--btc);min-width:2px"></i><span>95.7% of the amount</span></div><div class="bline"><span>modeled fee about $10.36</span></div></div></div>
+<p class="read"><b>How to read this:</b> In a model with one fixed fee price, a standard Bitcoin transaction's fee as a share of a typical small amount, about $11, for seven signature types. The middle recorded amount under $100 was about $10.82 (23,082 sats at $46,867). Every input is priced as Taproot, the current type, not at each coin's own type. The bars show a modeled fee, not an observed one. The amounts include change and are not verified purchases.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Scheme (5 sat/vB)</th><th>Modeled fee of a standard transaction, sats</th><th>Fee as a share of the middle recorded amount under $100 (about $10.82)</th><th>Recorded amounts where the fee would be 1% or more</th></tr></thead><tbody><tr><td>Current type (Taproot baseline)</td><td>770</td><td>3.3%</td><td>54.2%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>1,448</td><td>6.3%</td><td>64.5%</td></tr><tr><td>Mid-size: Falcon-512</td><td>2,659</td><td>11.5%</td><td>72.0%</td></tr><tr><td>Large: ML-DSA-44</td><td>5,370</td><td>23.3%</td><td>79.0%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>7,981</td><td>34.6%</td><td>82.8%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>10,560</td><td>45.8%</td><td>85.1%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>22,100</td><td>95.7%</td><td>89.5%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="#evidence">The Economic Node, study of new Bitcoin signature costs</a>, amounts recorded in the 52,560 blocks to December 10, 2026. This counts recorded amounts, not people or purchases.</p>
+</figure>
+
+<h2>The strongest counterargument: tiny coins do not count</h2>
+<p>A reader might object: "Coins under 1,000 sats are not worth counting. Counting them makes the effect look large, and leaving them out makes it look like nothing." Both are fair, which is why the study shows both: the count, and the value those coins hold. A second objection is that an owner could combine many small coins in one transaction. That shares the fixed part of a transaction, but each coin still adds its own signature, so the per-coin cost stays. Whether combining would pay, and whether anyone would do it, is not something the study can say. The open question is whether the tiny coins belong to owners who would ever try to move them; the record does not show that.</p>
+
+<h2>How we measured, in short</h2>
+<p>Take a coin holding 700 sats. With a Taproot signature, adding it costs about 290 sats, less than it holds. With the lightest new signature it costs about 965 sats, more than it holds, so the model counts it as newly past the line. We did this for every coin on December 10, 2026. We used seven signature types and four fee prices, with the tests set in advance (<a href="https://theeconomicnode.com/methods/">our methods</a>). <a href="#how-we-measured">How we measured, in full</a>.</p>
+
+<h2>What we can't tell</h2>
+<ul>
+<li>The model holds the fee price fixed and does not estimate how fees, or transaction sizes, would respond to bigger signatures.</li>
+<li>Coins are not owners. The study says nothing about who holds small coins, what they would do, or whether they would combine them.</li>
+<li>The sizes come from draft proposals (the SHRINCS draft of December 2026 gives the same sizes) and may change. The lightest case assumes a wallet keeps its signing state; without it, a much larger fallback signature applies.</li>
+</ul>
+<p><a href="#limits">All limits</a>.</p>
+
+<h2>What comes next</h2>
+<p>The next questions are how fees would respond if transactions carried bigger signatures, and what moving old coins into new signatures would cost. That is a separate one-time cost this study does not measure. If the draft signature sizes change, we will publish a dated revision.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>If transactions carried bigger signatures, how would fees and the way transactions are built respond?</li><li>What would moving old coins into new signatures cost, coin by coin, as a one-time cost?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Would new Bitcoin signatures make small coins cost more to add to a transaction than they hold?</h3><p>In the model, many small coins would. At a fixed fee of 5 sats per unit of size, about 9 in 100 Bitcoin coins on December 10, 2026 already cost more to add to a transaction than they hold, counting each at its own current type. With the lightest new signature about 46 in 100 would, 37 of them newly. Among coins of 1,000 sats or more, the lightest signature newly crossed none, while ML-DSA, one of the larger drafts, newly crossed about 17 in 100. This prices one coin at a fixed fee price; it does not say what anyone would do.</p></div>
+<div class="qa"><h3>How can nearly half of Bitcoin's coins hold almost none of its bitcoin?</h3><p>On December 10, 2026, about 74 million of 161 million Bitcoin coins held under 1,000 sats (about 47 cents), and together they held about 0.002% of all bitcoin. The study counts them. It does not say how they came to exist or who holds them.</p></div>
+<div class="qa"><h3>Would these Bitcoin signature cost figures change?</h3><p>They would if the draft signature sizes change, because the model uses the August 2026 drafts, and they depend on the fee price, which the model holds fixed. We would publish a dated revision.</p></div>
+</div>
+
+<!-- where-next -->
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, what each check covered, and what is still open. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h3 id="technical-summary">Technical summary</h3>
+<p>Scenario arithmetic on observed distributions, a labelled research note with no causal claim. For each of seven signature schemes (one Taproot baseline, six post-quantum) and fee rates of 1, 5, 20 and 100 sat/vB, the marginal cost of one input, fee rate × input virtual size, is compared with the value of each coin in the unspent-output (UTXO) set at block 979,536 (December 10, 2026; 161,435,372 coins holding 20.12 million BTC). The article's headline framing uses total shares and a "today" figure that prices each coin at its own lock type; both are derived from the same histograms after the outside reviews and are not part of the frozen protocol, whose "newly" shares use uniform Taproot. A coin is <i>dust</i> here when that cost is at least its value, and <i>costly</i> when the cost is at least 10% of its value; <i>newly</i> dust or costly means so under the scheme but not under uniform Taproot at the same fee rate. The unit is the marginal input cost of a coin, not the cost of spending it alone in a transaction. A second histogram at block 980,538 (161,139,499 coins) checks stability, and a 12-month histogram of recorded output amounts (52,560 blocks) supports the payment comparison.</p>
+
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Supported, with two of four expectations not met.</b> At a fixed fee of 5 sat/vB, with the lightest new signature about 46 in 100 coins would cost at least what they hold, 45 in 100 newly against uniform Taproot, and those coins hold about 0.002% of all bitcoin. The headline rule set in advance (E1) selected "count, not value". E3 holds; E2 and E4 do not. The outcome is about the arithmetic of a fixed-fee model on the December 10, 2026 coin set, not about what anyone would do.</p>
+<ul class="notes"><li><b>Territory:</b> Economic constraints. <b>Kind of claim:</b> descriptive scenario arithmetic on observed distributions, a labelled research note with no causal claim.</li>
+<li><b>Population:</b> every unspent output (coin) at block 979,536, December 10, 2026 (161,435,372 coins, 20.12 million bitcoin), and a second set at block 980,538; recorded output amounts in the 52,560 blocks to block 979,536. A full count, not a sample, so there is no sampling interval.</li>
+<li><b>Order of events:</b> protocol and code fixed and timestamped on Bitcoin on December 10, 2026, before any coin-set or payment-size data for this study were opened; frozen run on December 17; independent rebuild and outside reviews December 21 and 22; Amendment 1 and its rerun on December 22; exact counts at the cutoffs the same day.</li></ul>
+<h3 id="set-in-advance-tests">The tests, fixed before they were run</h3>
+<p>Four expectations were written before the data were opened (protocol P159). Two of them hold, two do not, and E1 is a rule for choosing the headline, not a pass-or-fail test.</p>
+<style>.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl table{min-width:100%}.tbl.txt td,.tbl.txt th{text-align:left!important}.tbl.txt table{min-width:560px}</style>
+<div class="tbl on txt"><table><thead><tr><th>Expectation (set before the run)</th><th>Result</th></tr></thead><tbody>
+<tr><td><b>E1.</b> Headline selection: lightest scheme (SHRINCS first signature, 548 bytes) at 5 sat/vB. Newly dust share of coins over 1% and of supply under 0.1% selects "count, not value".</td><td><b>Branch selected: count, not value.</b> 44.77% of coins, 0.001827% of supply (snapshot A).</td></tr>
+<tr><td><b>E2.</b> ML-DSA's newly costly share of coins is at least 5 times SHRINCS first-signature's at every fee rate.</td><td><b>Does not hold.</b> Ratios 1.90, 2.59, 2.43 and 1.96 at 1, 5, 20 and 100 sat/vB. These compare newly costly coin shares; they are not a general multiplier for harm or fees.</td></tr>
+<tr><td><b>E3.</b> SHRINCS stateless fallback has at least as large a total dust share of coins as Falcon-512 at every fee rate.</td><td><b>Holds.</b> Total dust shares, fallback against Falcon-512: 50.38% and 12.71% at 1, 58.59% and 51.83% at 5, 68.88% and 59.69% at 20, 79.58% and 71.02% at 100 sat/vB. For a fixed histogram and fixed input sizes the ordering follows from the sizes; it is not evidence about how often wallets keep state.</td></tr>
+<tr><td><b>E4.</b> At 5 sat/vB the median recorded simple output under $100 pays at least 1% in modeled fees under ML-DSA and under 1% under SHRINCS first-signature.</td><td><b>Does not hold.</b> ML-DSA 23.27%, SHRINCS first-signature 6.27%, Taproot baseline 3.34%: all above 1%, so the threshold did not separate the schemes. The ratios to the baseline are about 7 and 1.9.</td></tr>
+</tbody></table></div>
+<p>What each confirmation covered. The comparison of snapshot A with snapshot B covered 224 full-set share cells per snapshot (7 schemes × 4 fee rates × dust or costly × share of coins, share of supply and their newly versions); it did not cover the payment table. Headline values: newly dust coins 44.77% in A and 44.67% in B, newly dust supply 0.001827% and 0.001819%. Zero cells fell outside ±10% relative or ±0.05 percentage points. Two snapshots 1,002 blocks (about a week) apart show stability over that interval, not insensitivity to the snapshot in general. The independent rebuild compared 672 cells (the same 224 cells for snapshot A, for snapshot A without coins under 1,000 sats, and for snapshot B) with a largest relative difference of 0.0025%, and the median recorded output of 23,082 sats; it did not compare the other payment cells or how the input sizes were derived. Agreement within tolerance is not exact agreement and does not validate the assumptions both implementations share.</p>
+<p>Deviation, kept explicit: protocol P159 names a price file that ends the day before snapshot A. The December 10 close ($46,866.6, same Bitcoin price series, weekly refresh file) was used. The price converts the $100 line, the median amount to dollars and the fee examples to dollars; it does not enter the coin-set tables. The frozen freshness rule is to be rechecked at release.</p>
+
+<h3>Definitions, sizes and baseline</h3>
+<p>Fee = fee rate × virtual size. The cost of one coin is the marginal input: 41 non-witness bytes plus the witness at quarter weight, for a single key in a single-leaf script, with no aggregation. "Dust" here is an economic cutoff (cost at least equal to the coin's value, equality included); it is not <a href="https://bitcoincore.org/">Bitcoin Core</a>'s relay dust policy. Within a value band (20 bands per decade) coins are treated as spread evenly on a log scale, and counts and value are interpolated separately.</p>
+<div class="tbl on txt"><table><thead><tr><th>Scheme (role in the comparison)</th><th>Signature, bytes</th><th>Public key, bytes</th><th>Virtual bytes per input</th><th>Status of the size</th></tr></thead><tbody>
+<tr><td>Taproot key path (baseline)</td><td>64</td><td>in the spent output</td><td>57.5</td><td>BIP 340 signature, default sighash (<a href="https://bips.dev/340/">BIP 340</a>)</td></tr>
+<tr><td>SHRINCS, first signature (lightest)</td><td>548</td><td>48</td><td>193.0</td><td>Frozen assumption from the August 2026 draft announcement (<a href="https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8">bitcoindev list</a>). Checked on December 22, 2026 against the SHRINCS draft BIP 363, version 0.2.0 (file sha256 1c1b33f1…, in the materials): same sizes. The draft defines no on-chain spend layout</td></tr>
+<tr><td>SHRINCS, stateless fallback</td><td>5,777</td><td>48</td><td>1,499.75</td><td>Same status as above</td></tr>
+<tr><td>Falcon-512</td><td>666</td><td>897</td><td>435.25</td><td>Padded encoding (<a href="https://falcon-sign.info/">Falcon</a>); 666 bytes is not the size of every encoding</td></tr>
+<tr><td>ML-DSA-44</td><td>2,420</td><td>1,312</td><td>977.5</td><td><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> parameter sizes</td></tr>
+<tr><td>SLH-DSA-128s</td><td>7,856</td><td>32</td><td>2,015.5</td><td><a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a> parameter sizes</td></tr>
+<tr><td>SLH-DSA-128f</td><td>17,088</td><td>32</td><td>4,323.5</td><td><a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a> parameter sizes</td></tr>
+</tbody></table></div>
+<p>The frozen virtual sizes imply 12, 10, 14, 14, 10 and 10 witness bytes of framing beyond signature and key for the six new schemes in the order above (SHRINCS first signature, SHRINCS fallback, Falcon-512, ML-DSA-44, SLH-DSA-128s, SLH-DSA-128f). An outside reviewer's literal count under the dossier's stated layout gives 9 bytes for the short-key scripts and 13 for the long-key scripts, which would lower the sizes by at most 0.75 virtual bytes (at most 3.75 sats at 5 sat/vB). The effect is measured in the sensitivity below (Amendment 1); the frozen run is kept as it is. The proposed rules must also specify how large signatures and keys are carried and verified, which ordinary tapscript limits do not establish. A standard transaction is 10.5 virtual bytes of overhead, one input and two 43-virtual-byte outputs; the fractional sizes are marginal values, and whole-transaction rounding would make the SHRINCS first-signature template 290 rather than 289.5 virtual bytes.</p>
+<p>The frozen "newly" baseline is uniform Taproot: every coin is priced as if spent with a Taproot signature. It is not what the observed mix of coin types costs now. The frozen run also prices each coin at its own type (P2PK 114, P2PKH 148, P2SH 91, P2WPKH 68, P2WSH 104.5, P2TR 57.5 virtual bytes, assumed layouts; other 148). On that basis 8.97% of coins are dust at 5 sat/vB, against 1.16% under uniform Taproot; at 1, 20 and 100 sat/vB the shares are 0.92%, 51.3% and 61.2%. Using each coin's own type as the baseline instead (derived calculation, not frozen; an outside reviewer's estimate of about 37% was reproduced) puts 36.96% of coins and 0.001528% of all bitcoin newly past the line under the lightest scheme, and 46.49% and 0.003108% under ML-DSA-44; the totals are 45.93% and 55.46%. The equivalent Taproot fee rate (ML-DSA at 5 sat/vB costs one input what Taproot costs at 85; SHRINCS first signature, 16.8) compares marginal input cost only, not a whole transaction or a fee-market forecast.</p>
+
+<h3>Own-type baseline, 5 sat/vB</h3>
+<p>Coins already costing at least what they hold at their own type: 8.97% (0.000306% of all bitcoin), against 1.16% under uniform Taproot. Newly past the line compared with that baseline, per scheme:</p>
+<div class="tbl on"><table><thead><tr><th>Scheme (5 sat/vB)</th><th>Total, share of coins</th><th>Newly vs own-type, share of coins</th><th>Newly vs own-type, share of all bitcoin</th><th>Newly vs all-Taproot (frozen), share of coins</th></tr></thead><tbody><tr><td>Lightest new: SHRINCS, first signature</td><td>45.93%</td><td>36.96%</td><td>0.0015%</td><td>44.77%</td></tr><tr><td>Mid-size: Falcon-512</td><td>51.83%</td><td>42.87%</td><td>0.0021%</td><td>50.67%</td></tr><tr><td>Large: ML-DSA-44</td><td>55.46%</td><td>46.49%</td><td>0.0031%</td><td>54.30%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>58.59%</td><td>49.62%</td><td>0.0046%</td><td>57.43%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>60.73%</td><td>51.76%</td><td>0.0061%</td><td>59.57%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>66.80%</td><td>57.83%</td><td>0.0131%</td><td>65.64%</td></tr></tbody></table></div>
+<h3 id="data-source">Data source and extraction</h3>
+<ul class="notes">
+<li><b>Source:</b> Bitcoin's public blockchain, read from a full node. The coin set is the unspent-output set at a block, written by <a href="https://bitcoincore.org/">Bitcoin Core</a>'s dump command and reduced on our machine; the dump never left it and was deleted after reduction.</li>
+<li><b>Unit:</b> one coin, an unspent output, with its value in sats and its output type (pay-to-public-key, -key-hash, -script-hash, -witness-key-hash, -witness-script-hash, Taproot, pay-to-anchor or other). Output scripts that cannot be spent are not in the set. Zero-value coins are kept in the denominator.</li>
+<li><b>Extraction:</b> three frozen programs, <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/utxo_hist.py">utxo_hist.py</a> (the coin-set histogram, 20 value bands per decade by output type), <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/pay_hist.py">pay_hist.py</a> (recorded output amounts by transaction shape and band) and <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/study159.py">study159.py</a> (the cost arithmetic). Their fingerprints are in the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#protocol">timestamped manifest</a>.</li>
+<li><b>A figure to check against:</b> at block 979,536 <a href="https://bitcoincore.org/">Bitcoin Core</a>'s own count of coins is 161,435,372 and its total of value 2,012,332,295,505,401 sats; our histogram reproduces both exactly (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/snapshot_A.json">snapshot record</a>).</li>
+<li><b>What is not published and why:</b> the dump itself, which holds transaction ids, and the table of coins by exact value, which has cells with very few coins. This is a privacy choice. The published histograms and exact-count totals are aggregates only.</li>
+<li><b>Price:</b> the December 10, 2026 close, $46,866.6, from the weekly price refresh (<a href="https://www.kraken.com/">Kraken</a>'s XBT/USD daily close appended to the <a href="https://bitview.space/">Bitview</a> series, which supplies the days before). It sets only the $100 line and the dollar examples; it enters no coin-set table.</li>
+</ul>
+<h3 id="how-we-measured">What we counted</h3>
+<p>Snapshot A is the dump of the unspent-output set made by <a href="https://bitcoincore.org/">Bitcoin Core</a> at block 979,536, reduced on our machine to counts and values by output type and 20 value bands per decade. The dump never left that machine and was deleted after reduction. Self-checks before use: coins parsed equal the header count, and total value is within 1 sat of the node's own total. The 161,435,372 coins include 9,066 coins of zero value, which stay in the denominator and count as dust at every scheme; they cancel out of the newly shares. Snapshot B was taken 1,002 blocks later.</p>
+<p>Recorded amounts: every non-OP_RETURN output of value above zero in transactions with one or two outputs ("simple"), in the 52,560 blocks to December 10, 2026 (the 12-month window; its first block was not checked against the recorded range). Change is included because scan data cannot separate it. The median under $100 is interpolated log-evenly within its band, at one exchange rate (the December 10, 2026 close). For a literal $10 amount the same arithmetic gives about 3.61%, 6.78% and 25.17% for Taproot, SHRINCS first-signature and ML-DSA-44; these are separate from the frozen cells.</p>
+<h3>Full results</h3>
+<p>Every scheme and fee rate. "Share" is of all 161,435,372 coins or of all bitcoin on December 10, 2026.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Scheme</th><th>Fee rate, sat/vB</th><th>Virtual bytes per input</th><th>Taproot-equivalent fee rate, sat/vB</th><th>Dust, share of coins</th><th>Newly dust, share of coins</th><th>Newly dust, share of supply</th><th>Newly costly, share of coins</th><th>Newly costly, share of supply</th></tr></thead><tbody><tr><td>Current type (Taproot baseline)</td><td>1</td><td>57.50</td><td>1.0</td><td>0.84%</td><td>0.00%</td><td>0.0000%</td><td>0.00%</td><td>0.0000%</td></tr><tr><td>Current type (Taproot baseline)</td><td>5</td><td>57.50</td><td>5.0</td><td>1.16%</td><td>0.00%</td><td>0.0000%</td><td>0.00%</td><td>0.0000%</td></tr><tr><td>Current type (Taproot baseline)</td><td>20</td><td>57.50</td><td>20.0</td><td>49.06%</td><td>0.00%</td><td>0.0000%</td><td>0.00%</td><td>0.0000%</td></tr><tr><td>Current type (Taproot baseline)</td><td>100</td><td>57.50</td><td>100.0</td><td>56.76%</td><td>0.00%</td><td>0.0000%</td><td>0.00%</td><td>0.0000%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>1</td><td>193.00</td><td>3.4</td><td>0.93%</td><td>0.08%</td><td>0.0000%</td><td>10.24%</td><td>0.0008%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>5</td><td>193.00</td><td>16.8</td><td>45.93%</td><td>44.77%</td><td>0.0018%</td><td>7.22%</td><td>0.0035%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>20</td><td>193.00</td><td>67.1</td><td>54.41%</td><td>5.35%</td><td>0.0010%</td><td>7.63%</td><td>0.0135%</td></tr><tr><td>Lightest new: SHRINCS, first signature</td><td>100</td><td>193.00</td><td>335.7</td><td>65.97%</td><td>9.21%</td><td>0.0080%</td><td>8.41%</td><td>0.0758%</td></tr><tr><td>Mid-size: Falcon-512</td><td>1</td><td>435.25</td><td>7.6</td><td>12.71%</td><td>11.87%</td><td>0.0003%</td><td>13.83%</td><td>0.0016%</td></tr><tr><td>Mid-size: Falcon-512</td><td>5</td><td>435.25</td><td>37.8</td><td>51.83%</td><td>50.67%</td><td>0.0024%</td><td>13.70%</td><td>0.0108%</td></tr><tr><td>Mid-size: Falcon-512</td><td>20</td><td>435.25</td><td>151.4</td><td>59.69%</td><td>10.63%</td><td>0.0036%</td><td>12.39%</td><td>0.0362%</td></tr><tr><td>Mid-size: Falcon-512</td><td>100</td><td>435.25</td><td>757.0</td><td>71.02%</td><td>14.26%</td><td>0.0199%</td><td>12.59%</td><td>0.17%</td></tr><tr><td>Large: ML-DSA-44</td><td>1</td><td>977.50</td><td>17.0</td><td>45.97%</td><td>45.13%</td><td>0.0018%</td><td>19.43%</td><td>0.0047%</td></tr><tr><td>Large: ML-DSA-44</td><td>5</td><td>977.50</td><td>85.0</td><td>55.46%</td><td>54.30%</td><td>0.0034%</td><td>18.66%</td><td>0.0241%</td></tr><tr><td>Large: ML-DSA-44</td><td>20</td><td>977.50</td><td>340.0</td><td>66.04%</td><td>16.99%</td><td>0.0101%</td><td>18.56%</td><td>0.0999%</td></tr><tr><td>Large: ML-DSA-44</td><td>100</td><td>977.50</td><td>1700.0</td><td>75.90%</td><td>19.14%</td><td>0.0462%</td><td>16.48%</td><td>0.38%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>1</td><td>1499.75</td><td>26.1</td><td>50.38%</td><td>49.53%</td><td>0.0022%</td><td>23.36%</td><td>0.0083%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>5</td><td>1499.75</td><td>130.4</td><td>58.59%</td><td>57.43%</td><td>0.0049%</td><td>21.08%</td><td>0.0359%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>20</td><td>1499.75</td><td>521.7</td><td>68.88%</td><td>19.83%</td><td>0.0155%</td><td>20.92%</td><td>0.15%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>100</td><td>1499.75</td><td>2608.3</td><td>79.58%</td><td>22.82%</td><td>0.0808%</td><td>18.86%</td><td>0.60%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>1</td><td>2015.50</td><td>35.1</td><td>51.42%</td><td>50.58%</td><td>0.0024%</td><td>25.22%</td><td>0.0109%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>5</td><td>2015.50</td><td>175.3</td><td>60.73%</td><td>59.57%</td><td>0.0064%</td><td>23.02%</td><td>0.0496%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>20</td><td>2015.50</td><td>701.0</td><td>70.58%</td><td>21.52%</td><td>0.0203%</td><td>22.30%</td><td>0.18%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>100</td><td>2015.50</td><td>3505.2</td><td>81.46%</td><td>24.70%</td><td>0.11%</td><td>19.86%</td><td>0.74%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>1</td><td>4323.50</td><td>75.2</td><td>54.82%</td><td>53.98%</td><td>0.0032%</td><td>29.97%</td><td>0.0222%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>5</td><td>4323.50</td><td>376.0</td><td>66.80%</td><td>65.64%</td><td>0.0134%</td><td>28.74%</td><td>0.12%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>20</td><td>4323.50</td><td>1503.8</td><td>75.06%</td><td>26.01%</td><td>0.0419%</td><td>25.93%</td><td>0.36%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>100</td><td>4323.50</td><td>7519.1</td><td>85.33%</td><td>28.57%</td><td>0.20%</td><td>22.08%</td><td>1.26%</td></tr></tbody></table></div></details>
+<h3>Coins in value bands from 1,000 sats up</h3>
+<p>Coins in bands that start at 1,000 sats or more number 87.1 million of 161.4 million; the other 74,322,833 coins (46.04%) hold about 0.001842% of all bitcoin, by subtraction. "1,000 sats or more" in the article means these bands, which keep the band starting at 1,000 sats; the exact count of coins below 1,000 sats, 74,322,833, was confirmed on the node (3,703,447 coins, 2.29% of all coins, hold exactly 1,000 sats and are counted in the 1,000-sats-or-more bands), and the exact zero for the lightest scheme is specific to the first-signature case. At 5 sat/vB:</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Scheme (5 sat/vB), coins in bands from 1,000 sats up</th><th>Newly dust, share of those coins</th><th>Newly dust, share of the bitcoin those coins hold</th><th>Newly costly, share of those coins</th></tr></thead><tbody><tr><td>Lightest new: SHRINCS, first signature</td><td>0.0%</td><td>0.0000%</td><td>13.4%</td></tr><tr><td>Mid-size: Falcon-512</td><td>10.7%</td><td>0.0006%</td><td>25.4%</td></tr><tr><td>Large: ML-DSA-44</td><td>17.5%</td><td>0.0016%</td><td>34.6%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>23.3%</td><td>0.0031%</td><td>39.1%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>27.2%</td><td>0.0046%</td><td>42.7%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>38.5%</td><td>0.0115%</td><td>53.3%</td></tr></tbody></table></div></details>
+<h3 id="fee-history">Why these fee prices</h3>
+<p>The four fee prices are a spread, not a forecast. The table shows how often each has been paid in a 1-in-100 sample of transactions (non-coinbase, fee known), as the share paying at least that rate, counted by transaction and not by block space. Fee rates are grouped into bands, so shares are approximate; "under 1%" marks a share that rounds to zero and is not necessarily zero. The 2026 row covers the year so far (the sample's last day was not recorded in the result). It is exploratory context, not part of the frozen analysis, and it does not show the rate most transactions paid or what fee anyone would need to choose.</p>
+<div class="tbl on"><table><thead><tr><th>Year</th><th>Paying at least 1 sat/vB</th><th>At least 5 sat/vB</th><th>At least 20 sat/vB</th><th>At least 100 sat/vB</th></tr></thead><tbody><tr><td>2017</td><td>100%</td><td>100%</td><td>96%</td><td>78%</td></tr><tr><td>2018</td><td>100%</td><td>80%</td><td>39%</td><td>18%</td></tr><tr><td>2019</td><td>100%</td><td>77%</td><td>55%</td><td>12%</td></tr><tr><td>2020</td><td>100%</td><td>85%</td><td>65%</td><td>22%</td></tr><tr><td>2021</td><td>100%</td><td>81%</td><td>52%</td><td>21%</td></tr><tr><td>2022</td><td>100%</td><td>75%</td><td>23%</td><td>2%</td></tr><tr><td>2023</td><td>100%</td><td>94%</td><td>57%</td><td>15%</td></tr><tr><td>2024</td><td>100%</td><td>73%</td><td>35%</td><td>5%</td></tr><tr><td>2025</td><td>83%</td><td>19%</td><td>2%</td><td>under 1%</td></tr><tr><td>2026 (so far)</td><td>48%</td><td>7%</td><td>1%</td><td>under 1%</td></tr></tbody></table></div><p class="src">Source: The Economic Node, fee rate of each transaction in a 1-in-100 sample of all transactions with a known fee (exploratory query qf120_01, December 18, 2026), as the share of sampled transactions paying at least each rate, counted by transaction and not by block space. This counts transactions, not people.</p>
+<h3>Two snapshots</h3>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Scheme (5 sat/vB)</th><th>Dust, share of coins, snapshot A (block 979,536)</th><th>Dust, share of coins, snapshot B (block 980,538)</th><th>Newly dust, share of coins, A</th><th>Newly dust, share of coins, B</th></tr></thead><tbody><tr><td>Lightest new: SHRINCS, first signature</td><td>45.93%</td><td>45.83%</td><td>44.77%</td><td>44.67%</td></tr><tr><td>Mid-size: Falcon-512</td><td>51.83%</td><td>51.74%</td><td>50.67%</td><td>50.57%</td></tr><tr><td>Large: ML-DSA-44</td><td>55.46%</td><td>55.37%</td><td>54.30%</td><td>54.21%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>58.59%</td><td>58.51%</td><td>57.43%</td><td>57.34%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>60.73%</td><td>60.66%</td><td>59.57%</td><td>59.50%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>66.80%</td><td>66.71%</td><td>65.64%</td><td>65.54%</td></tr></tbody></table></div></details>
+<h3>Within-band assumption</h3>
+<p>Linear-even and log-even placement of coins inside a band both give 44.77% newly dust. That is an interpolation, so the exact counts at block 979,536 were taken from the node afterward, from the same coin set (hash-checked against snapshot A). Counted exactly, 45.93% of coins hold less than the lightest scheme costs at 5 sat/vB (965 sats in the frozen run), and 0.97% hold less than a Taproot spend costs (287.5 sats), so exactly 44.96% of coins are newly dust, not 44.77%. The value held by the newly dust coins is 0.001831% of all bitcoin, not 0.001827%. Both exact figures sit inside the outside reviewer's envelope of about 43.6% to 45.1% for the count and 0.00178% to 0.00185% for the value, and the count-against-value contrast is unchanged. The frozen figures stay in the headline of this page; the exact counts are a measured check on them, made after the frozen run and not part of it.</p>
+<h3>First signature, reuse and fallback</h3>
+<p>The leading scheme is a first-signature case. Under the stated growth rule (16 bytes, or 4 virtual bytes, for each earlier signature from the same key) and unchanged framing, each earlier signature adds 20 sats at 5 sat/vB, and two earlier signatures would move the threshold from 965 to 1,005 sats. The draft (BIP 363, version 0.2.0) states growth of 16 or 17 bytes per signature, so two earlier signatures would move the threshold from 965 to about 1,005 to 1,008 sats; the study used 16. The draft does not define the spend layout or a witness discount, so the layout in Amendment 1 is our assumption. The all-fallback case puts 57.43% of coins and 0.004942% of supply newly past the line; it does not estimate how often the fallback occurs. No frequency of reuse, fallback or aggregation is assumed.</p>
+<h3>Sensitivity: amended input sizes (Amendment 1)</h3>
+<p>Amendment 1 to P159, dated December 22, 2026 and fingerprinted before the run, counts the framing bytes literally (9 or 13) and changes only the six post-quantum sizes: 192.25, 1,499.50, 435.00, 977.25, 2,015.25 and 4,323.25 virtual bytes. The same histograms and price were rerun; the frozen run remains the pre-registered result. At 5 sat/vB:</p>
+<div class="tbl on"><table><thead><tr><th>Scheme (5 sat/vB)</th><th>Virtual bytes, frozen</th><th>Virtual bytes, amended</th><th>Newly dust, share of coins, frozen</th><th>Newly dust, share of coins, amended</th><th>Newly dust, share of supply, frozen</th><th>Newly dust, share of supply, amended</th><th>Modeled fee share of $10.82, frozen</th><th>Modeled fee share of $10.82, amended</th></tr></thead><tbody><tr><td>Lightest new: SHRINCS, first signature</td><td>193.00</td><td>192.25</td><td>44.77%</td><td>44.76%</td><td>0.0018%</td><td>0.0018%</td><td>6.27%</td><td>6.25%</td></tr><tr><td>Mid-size: Falcon-512</td><td>435.25</td><td>435.00</td><td>50.67%</td><td>50.67%</td><td>0.0024%</td><td>0.0024%</td><td>11.52%</td><td>11.51%</td></tr><tr><td>Large: ML-DSA-44</td><td>977.50</td><td>977.25</td><td>54.30%</td><td>54.29%</td><td>0.0034%</td><td>0.0034%</td><td>23.27%</td><td>23.26%</td></tr><tr><td>Large: SHRINCS, fallback</td><td>1499.75</td><td>1499.50</td><td>57.43%</td><td>57.43%</td><td>0.0049%</td><td>0.0049%</td><td>34.58%</td><td>34.57%</td></tr><tr><td>Very large: SLH-DSA-128s</td><td>2015.50</td><td>2015.25</td><td>59.57%</td><td>59.56%</td><td>0.0064%</td><td>0.0064%</td><td>45.75%</td><td>45.74%</td></tr><tr><td>Largest: SLH-DSA-128f</td><td>4323.50</td><td>4323.25</td><td>65.64%</td><td>65.63%</td><td>0.0134%</td><td>0.0134%</td><td>95.75%</td><td>95.74%</td></tr></tbody></table></div>
+<p>No share moves by more than 0.03 percentage points in any of the 224 snapshot A cells. The expectation verdicts do not change (E2 ratio at 20 sat/vB 2.43 becomes 2.44; E4 SHRINCS 6.27% becomes 6.25% and ML-DSA 23.27% becomes 23.26%). Against the own-type baseline the lightest scheme's newly share is 36.95% (was 36.96%) and its value 0.001527%. The article's rounded figures do not change. The amended sizes are not a validated spend path.</p>
+<h3>How sure are we?</h3>
+<p>No correction for multiple tests applies: the study runs no significance tests and reports every cell of every table and all four expectations, whichever way each falls. The arithmetic is exact given the histograms and the stated sizes, and a second implementation reproduced it within rounding. Counts and sat totals are interpolated separately inside bands, so the shares are estimates, not counts, and agreement between two implementations does not validate either within-band assumption. The rebuild first differed from the frozen code in three choices (recomputed band edges, sizing of pay-to-anchor and unknown types for the own-type baseline, zero-value recorded outputs in the 1%-or-more denominator). With each switched to the frozen choice, the rebuild matches the frozen results to floating-point precision on every compared cell; the band edges explain the rounding-level differences and the type sizing explains the own-type baseline difference. This shows the two programs compute the same thing, not that the shared assumptions are right; the whole-band exclusion in the rebuild is exploratory. What is less sure is everything the scenarios leave out.</p>
+<h3 id="limits">What we can't tell</h3>
+<ul>
+<li>The fee price is fixed. The study does not estimate how fees or transaction construction would respond, and its figures are not a minimum or maximum for real-world cost.</li>
+<li>Coins are not owners. Many small coins can belong to one owner; combining them, and when it would be worthwhile or feasible, was not modeled. Combining shares transaction overhead but does not remove each input's modeled cost.</li>
+<li>Moving old coins into new signatures is a separate one-time cost; we map only the later cost of spending.</li>
+<li>The SHRINCS sizes are those of the draft (BIP 363, version 0.2.0, a draft marked not for production) and the headline holds only for the stated size, the first signature of a wallet that keeps its signing state; the draft defines no spend layout, so ours is an assumption.</li>
+<li>Signature aggregation, which would cut the cost per input, is not modeled.</li>
+<li>The payment comparison uses a modeled transaction on recorded amounts including change, at one exchange rate.</li>
+</ul>
+<h3 id="what-this-adds">What this adds to earlier work</h3>
+<p>Published analyses of the move to quantum-resistant signatures, including the Galaxy Research migration analysis (December 2026, <a href="https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research">press summary</a>) and <a href="https://arxiv.org/abs/2410.16965">Pont and co-authors (2024)</a>, report migration time and the block space a full migration would take. The method follows <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6366196/">Pérez-Solà and co-authors (2019)</a>, who measured dust on Bitcoin's coin set before these signatures existed. What we add is the distribution: for each scheme and fee rate, how the count of affected coins and the value they hold differ. In the sources we checked we found no such map; that is a statement about those sources, not a claim that none exists. We checked our sizes against the multiples in the <a href="https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research">Galaxy Research analysis</a> (SHRINCS about 3.5 times Taproot, Falcon 7.7, ML-DSA 17).</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3 id="data-and-code">Data and code</h3>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/results159.json">results159.json</a>, the output of the frozen analysis exactly as written, with its <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/RUN.md">run record</a>; <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/results159-amended.json">results159-amended.json</a> (Amendment 1); the histograms the analysis reads (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv">coin set A</a>, <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv">coin set B</a>, <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv">recorded amounts</a>); the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/own-type-baseline-all-schemes.json">own-type baseline</a>; the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/exact-bounds.json">exact counts at the cutoffs</a> (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_exact.json">totals</a> and <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/exact-run.json">run record</a>); the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/price-used.json">price used</a>; and the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv">fee-rate sample counts</a> behind the fee-history table. The coin-set histograms are aggregates by output type and value band; a few bands for the largest values hold very few coins.</li>
+<li><b>Code (MIT):</b> <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#code">the frozen analysis and histogram programs</a>, byte for byte as fingerprinted in the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#protocol">timestamped manifest</a> (one string-level exception, listed in <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/protocol/published-code-differences.md">published-code-differences</a>); the <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/study159_amended.py">amended script</a>; the independent rebuild (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/reimpl.py">reimpl.py</a>, <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/reimpl_reconciled.py">reconciled copy</a>) with <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/reimpl-COMPARISON-RECONCILED.md">its comparison</a>; and <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/code/rebuild.py">the rebuild script</a>, which needs only the results files. Regenerating the histograms needs a <a href="https://bitcoincore.org/">Bitcoin Core</a> node.</li>
+<li><b>To rerun what needs no node:</b> download the study's files, then <code>python3 -I code/rebuild.py out</code> (Python 3, standard library only). To rerun the analysis from the histograms: <code>python3 -I code/study159.py --utxo data/utxo_hist_A.csv --utxo2 data/utxo_hist_B.csv --pay data/pay_hist.csv --usd 46866.6 --out results159.json</code>.</li>
+<li><b>Source pin:</b> the SHRINCS draft the sizes rest on, BIP 363 version 0.2.0, as read on December 22, 2026, with its file hash and a note of what it states and does not state (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/sources/SHRINCS-SOURCE-NOTE.md">source note</a>, which also lists the lines we rely on). No git commit id could be read, so the pin is the version and the file hash; the draft file itself is not republished because it carries its authors' contact details.</li>
+</ul>
+<!-- how-to-cite -->
+<h3 id="set-in-advance">What was set in advance</h3>
+<ul class="notes">
+<li><b>Protocol:</b> protocol P159 and the fingerprints of its three frozen programs, in a <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#protocol">manifest timestamped on Bitcoin</a> (confirmed in block 979,539 on December 10, 2026). The protocol was written before any coin-set or payment-size data for this study were opened. Four expectations are stated in it and reported whichever way they fall.</li>
+<li><b>Amendment 1:</b> a new, dated file (December 22, 2026) that changes only six input sizes, with its own <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#protocol">manifest</a>, submitted for timestamping before the rerun; the Bitcoin attestation for it is added to the proof file when it confirms. The frozen run stays the pre-registered result.</li>
+<li><b>Deviation, logged:</b> the protocol names a price file that ends the day before the coin set; the December 10 close was used for the $100 line (see Methods).</li>
+</ul>
+<h3 id="how-checked">How this was checked</h3>
+<table><tbody>
+<tr><td>Protocol and code frozen in a <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#protocol">manifest timestamped on Bitcoin</a></td><td>Done (December 10, 2026)</td></tr>
+<tr><td>Frozen analysis run once, with a second coin set a week later as a confirmation</td><td>Done (December 17, 2026): no cell outside the stated tolerance (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#data">results and run record</a>)</td></tr>
+<tr><td>Independent rebuild from the protocol and the histograms alone</td><td>Done (December 21 to 22, 2026): matches to floating-point precision after three named choices are aligned (<a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/reimpl-COMPARISON-RECONCILED.md">comparison</a>)</td></tr>
+<tr><td>Outside AI review, methods and editorial (AI review, not peer review)</td><td>Done (December 21, 2026): both reviews, unedited, with our responses, are in the reviews below</td></tr>
+<tr><td>Input-size sensitivity (Amendment 1)</td><td>Done (December 22, 2026): no share moves by more than 0.03 percentage points</td></tr>
+<tr><td>Exact counts at the cutoffs, from the same coin set on the node</td><td>Done (December 22, 2026): 44.96% newly dust against the interpolated 44.77%</td></tr>
+<tr><td>SHRINCS draft read in full and pinned</td><td>Done (December 22, 2026): sizes unchanged</td></tr>
+<tr><td>Prior work read and compared</td><td>Read and compared (December 22, 2026)</td></tr>
+<tr><td>Editor's approval to publish</td><td>Done</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Reviews:</b> <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
