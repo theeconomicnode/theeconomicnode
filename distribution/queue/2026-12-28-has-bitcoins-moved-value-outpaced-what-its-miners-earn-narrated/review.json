@@ -1,52 +1,52 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated",
- "post_sha256": "0410fa6ad1dedd96ab0aec76cb3f1e00ee336782e703d1fd4c2c98be304c8154",
+ "post_sha256": "89113fe809bb196774a9e23fa70c92d08e69d51d15ae9ac7e4510798392e9c8c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
+ "source_sha256": "5c5c003b19dcb3240bea880787eae690a92574c290ba8635355842b4a40f0cb9",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0095,
+ "reviewed_with": 1,
+ "cost_usd": 0.0212,
  "usage": {
-  "prompt_tokens": 26389,
-  "completion_tokens": 6099,
-  "total_tokens": 32488,
+  "prompt_tokens": 24086,
+  "completion_tokens": 3648,
+  "total_tokens": 27734,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4832,
+   "reasoning_tokens": 3255,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The stated finding is supported. The description and title need a clearer explanation for newcomers, and the supplied source does not verify the video production claims.",
+ "verdict": "Hold for revision. The description states an earlier-period high without the result that reverses that comparison when very large transactions are left out.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube description and video title",
-   "problem": "“Miners” and “miners’ pay” appear without explaining what miners do, leaving a newcomer without the subject of the comparison.",
-   "fix": "In the description, say that miners add transactions to Bitcoin’s public record. Change the title to “Has bitcoin moving outgrown what Bitcoin pays to keep its records?”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "youtube part 1",
+   "problem": "“2020–24 was higher still” omits a result that reverses this comparison: without very large transactions, 2020–24 was below 2024–25.",
+   "fix": "Cut “; 2020–24 was higher still”."
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description, opening",
-   "problem": "“Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?” asks the research question without an everyday comparison or an expectation and its turn.",
-   "fix": "Open with the page’s delivery-company comparison: “You could compare its wage bill with the value of the parcels it carries.”"
+   "where": "youtube part 1 opening",
+   "problem": "“Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?” opens with a research question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open instead with: “Think of a delivery company. You could compare its wage bill with the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "The actual narration, subtitles, chart, runtime and chapter timings, or whether every spoken word matches the published page.",
-  "The voice model used and the stated human approval of the narration."
+  "Whether the narration uses the stated voice model, reproduces the published text as described, and was approved by a human editor.",
+  "Whether the video’s chart retains its source, units, date range and caption, and whether the subtitles, cards, duration and chapter times match the description."
  ],
  "responses": {}
 }
