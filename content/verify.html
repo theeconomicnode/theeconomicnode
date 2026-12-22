@@ -1,6 +1,6 @@
 <!--{"title":"Check a file came from us","description":"How to verify that a study's data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.","path":"/verify/","nav":"about","seo_title":"Verify our research files | The Economic Node"}-->
 <h1>Check a file came from us</h1>
-<p class="lede">Every study's data, code, protocol and reviews are signed with our public key. If a copy you were sent, or found on another site, matches our signature, it is exactly what we published.</p>
+<p class="lede">Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.</p>
 <p><b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href="/corrections/">corrections page</a>.</p>
 
 <h2>How it works</h2>
@@ -9,6 +9,8 @@
 <h2>Our public key</h2>
 <p>Download <a href="/allowed_signers" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href="/signing-key.pub" download>signing-key.pub</a>. Its fingerprint is:</p>
 <p><code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code></p>
+
+<h2 id="key-change">Older copies and the key change</h2>
 <p>We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href="/retired_signers" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.</p>
 
 <h2>Check a study</h2>
