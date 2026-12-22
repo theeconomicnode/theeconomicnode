@@ -137,7 +137,8 @@ def scripts(sj, page_text):
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
         out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
                       'estimate_s': round(est, 1), 'outro': outro,
-                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)}
+                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)
+                                     or (v2 and angle in custom and lines[0][0] == hook)}   # chosen lines that open on the page's comparison get the same large first words
     return out
 
 
