@@ -250,6 +250,10 @@ def footer():
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
+        if head == 'About':
+            # Independent Research Review (founder, Dec 22, 2026): footer link only, English-only so the footers of
+            # translated pages, and their reviews, stay as they are.
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Independent Research Review</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -331,14 +335,10 @@ def change_counts():
     return n_all, n_studies, n_aff
 
 def about_changes():
-    """About, "What if it is wrong?": the count of listed changes, computed so the line cannot go stale, kept in English
-    on translated pages like other count lines. Also opens a folded section when a link points at it (/about/#check)."""
-    n_all, _, n_aff = change_counts()
-    line = (f'{n_all} change{"" if n_all == 1 else "s"} so far. ' +
-            ('None of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.'))
-    js = ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
-          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
-    return f'<!--tr-keep:inline--><p class="muted qa-count">{line}</p><!--/tr-keep-->' + js
+    """About page: opens a folded section when a link points at it (/about/#check). (The old "N changes so far" count line was
+    removed on the founder's instruction, Dec 21, 2026: overdisclosure.)"""
+    return ('<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+            'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>')
 
 def studies_published():
     """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
@@ -714,11 +714,12 @@ def note_page(meta, body):
 
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
-PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
-                'study or methods note, narrated by an AI-generated voice (Phonon, an open-source '
-                'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
-                'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
-                'Research, not financial advice.')
+# Dec 21, 2026 (founder: everything public in the new voice). Reader test, 12 simulated newcomers: 5 would try an episode with
+# this wording, 0 with the earlier one, which led with the voice model and "the audio adds nothing to it".
+PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Is Bitcoin used as money? What does it cost to use, and who pays? Each episode takes one question like these '
+                "and answers it from Bitcoin's public record. We say what we found and what the record can't tell us. "
+                'No price predictions. No advice to buy or sell. Each episode is one of our published studies or methods notes, '
+                'read aloud in full by an AI-generated voice. The page is the authoritative version.')
 
 def episode_for(path):
     return next((e for e in EPISODES if e['source'] == path), None)
@@ -878,6 +879,18 @@ def nostr_json():
     from platforms import bech32_decode
     return json.dumps({'names': {'_': bech32_decode(npub, 'npub').hex()}}) + '\n'
 
+def mark_404_page():
+    """GoatCounter names a page by its canonical address, so every missing address was counted as one page, /404.html,
+    and the analytics could not say which address people asked for. The 404 page now counts as /not-found/<address asked
+    for> (December 22, 2026)."""
+    f = os.path.join(DIST, '404.html')
+    if not os.path.isfile(f) or not S.get('goatcounter'): return
+    d = open(f, encoding='utf-8').read()
+    tag = '<script data-goatcounter='
+    if tag in d and 'not-found' not in d:
+        d = d.replace(tag, "<script>window.goatcounter={path:function(){return '/not-found'+location.pathname}}</script>\n" + tag, 1)
+        open(f, 'w', encoding='utf-8').write(d)
+
 def analytics():
     gc = S.get('goatcounter')
     return f'\n<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if gc else ''
@@ -890,7 +903,7 @@ def feed():
     items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], note_kind(m)) for m in NOTES]
     items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
-               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
+               'Correction to a published study', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date') and not c.get('page_only')]
     items.sort(reverse=True)
     updated = (items[0][0] if items else S['launch_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
@@ -1092,9 +1105,7 @@ def timestamps_body():
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
             '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
             'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
-            '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
-            'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
-            'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
+            '<p class="lede">Each test plan we locked in, with three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
             f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
@@ -1360,8 +1371,7 @@ def measures_body():
     e = html.escape
     out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
            'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
-           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
-           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
+           '<p class="lede">Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
@@ -2067,14 +2077,14 @@ def register_body():
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
-               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
+               '<li><b>Corrections,</b> dated, on the study and on the corrections page.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     # page_only entries (founder, Dec 20, 2026: the signing-key note) appear on /corrections/ only, not here or in the feed
     listed = [c for c in REG['corrections'] if not c.get('page_only')]
     if listed:
-        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in listed) + '</ul><!--/tr-keep-->'
-                   '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
+        # the dated entries live on /corrections/ only (founder, Dec 21, 2026: this list grew too long for the page)
+        out.append('<p>Every correction and revision, with its reason and date, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
                    'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
@@ -2285,8 +2295,7 @@ def chart_pages():
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
             sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
-        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
-                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
+        body = ('<h1>Charts</h1><p class="lede">Our Bitcoin charts, by topic. Each page explains one chart and gives its numbers. You can use any of them for free with credit.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
                 'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
                 + chartbook_box() +
@@ -2400,7 +2409,11 @@ def chartbook_redirect():
 
 # /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
 # research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
-REMOVED_PAGES = {'search': '/research/'}
+# A chart page whose chart became page-only keeps its address the same way: the yearly interval chart of the
+# six-confirmations study was a shared chart in version 1.0 (December 21, 2026) and is page-only from version 1.1, where the
+# plain bar chart replaced it as the key chart; the kept copy of version 1.0 still links the old chart page.
+REMOVED_PAGES = {'search': '/research/',
+                 'charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-years': '/charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bars/'}
 
 def removed_page_redirects():
     for old, new in REMOVED_PAGES.items():
@@ -2536,8 +2549,7 @@ def data_page():
             + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
             + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
         items.append((f'{b}/research/{slug}/#dataset', st['title']))
-    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
-            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+    body = ('<h1>Data for teaching and research</h1><p class="lede">Every study\'s numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.</p>'
             '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
@@ -2610,6 +2622,17 @@ def feed_did_json():
     return json.dumps({'@context': ['https://www.w3.org/ns/did/v1'], 'id': f['did'],
                        'service': [{'id': '#bsky_fg', 'type': 'BskyFeedGenerator', 'serviceEndpoint': f['endpoint']}]}, indent=1) + '\n'
 
+MEDIA_KIT_ONE_LINER = ('The Economic Node is an independent research project that uses Bitcoin\'s public record to study how money, '
+                       'prices and incentives work. Understanding money through Bitcoin, one finding at a time.')
+MEDIA_KIT_BIO = ('The Economic Node is an independent research project in Bitcoin economics. Each study asks one plain question about money, '
+                 'prices or incentives, answers it from Bitcoin\'s public record, and publishes the data and code so anyone can check the result. '
+                 'It has no product to sell and no token. A human editor approves every study before it is published. theeconomicnode.com')
+MEDIA_KIT_BOILERPLATE = ('The Economic Node is an independent research project that studies Bitcoin as an economic system. '
+                         'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down and dated before the test is run. '
+                         'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed. '
+                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the founder holds bitcoin, which we say openly. '
+                         'It sells no products and has no token. theeconomicnode.com/independence/')
+
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
     our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
@@ -2621,10 +2644,17 @@ def media_kit_body():
     charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
     mail = S.get('contact_email')
     out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
-           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
-           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p class="lede">Reporters and writers: find our findings with their limits, charts you may use, and how to credit and contact us.</p>',
            '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
+           '<h2 id="boilerplate">Copy and paste</h2>',
+           '<p>Plain descriptions of The Economic Node, ready to use in a story, a program or a speaker note.</p>',
+           '<h3>One line</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_ONE_LINER)}</pre>',
+           '<h3>Short bio</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_BIO)}</pre>',
+           '<h3>Boilerplate paragraph</h3>',
+           f'<pre tabindex="0">{e(MEDIA_KIT_BOILERPLATE)}</pre>',
            '<h2 id="findings">Key findings</h2>']
     if not pub:
         out.append('<p>No studies have been published yet.</p>')
@@ -2675,22 +2705,20 @@ def media_kit_body():
             'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
             '<h2 id="about">Who we are</h2>',
             # Order of claims (founder decision, Dec 15, 2026, competitor map): no product to sell first, then the dated
-            # cross-era record with its nulls, then writing for general readers; fixed-in-advance methods are the proof
-            # underneath, not the lead (others now freeze protocols too). PLAYBOOK section 13, "Describing TEN".
-            '<p>The Economic Node practices empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
-            'observable history, structure and behavior.</p>',
-            '<p><b>Nothing to sell.</b> The Economic Node does not sell the financial, exchange, custody or analytics products it investigates, '
-            'and it has no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
+            # record with its nulls, then writing for general readers; fixed-in-advance methods are the proof underneath,
+            # not the lead (others now freeze protocols too). House voice, Dec 20-21, 2026: plain words, no method jargon.
+            '<p>The Economic Node is an independent research project. We use Bitcoin\'s public record to ask plain questions about money, '
+            'prices and incentives, and we publish what we find, including when we find nothing.</p>',
+            '<p><b>Nothing to sell.</b> We do not sell the financial, exchange, custody or analytics products we study, '
+            'and we have no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
             'and <a href="/about/">About</a> page.</p>',
-            '<p><b>A dated record across Bitcoin\'s history.</b> We read the public Bitcoin ledger from our own full node and publish what it shows '
-            'about money, behavior and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
-            'with what they can and cannot rule out, and every correction is listed.</p>',
-            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
-            'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
-            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
-            'shows when), and the aggregate '
-            'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
-            'analytics and not investment advice.</p>',
+            '<p><b>A dated record.</b> We work from the public Bitcoin record, in aggregate, and compare it across periods of Bitcoin\'s history. '
+            'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed.</p>',
+            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the limits '
+            'that change its reading kept in view. A human editor approves every publication before release.</p>',
+            '<p><b>Easy to check.</b> Each study\'s test plan is written down and dated before the test is run (see the <a href="/methods/timestamps/">dated record of our plans</a>), '
+            'and we publish the aggregate data and the code that recalculate every result. We are not a source of market signals, '
+            'not a conventional on-chain analytics firm and not a source of investment advice.</p>',
             '<h2 id="contact">Media inquiries</h2>',
             '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
             'We answer in writing, as The Economic Node, and reply within 48 hours.</p>',
@@ -3019,6 +3047,12 @@ def serve_versions():
             for card in glob.glob(os.path.join(folder, 'embed', 'finding-v*')):  # a published finding card never moves or changes
                 keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(card))
                 if not os.path.exists(keep): shutil.copy2(card, keep)
+            # Embed code and charts that this version published at the study's own embed address stay served there when the
+            # current version no longer writes them (a 404 on a chart someone embedded; link audit, Dec 22, 2026).
+            for emb in glob.glob(os.path.join(folder, 'embed', '*')):
+                keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(emb))
+                if os.path.isfile(emb) and not os.path.exists(keep):
+                    os.makedirs(os.path.dirname(keep), exist_ok=True); shutil.copy2(emb, keep)
             for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
                 url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
                 d = open(g, encoding='utf-8').read()
@@ -3061,9 +3095,8 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            # A kept version never carries today's "Next question" box or the series line (they belong to the live page).
+            # A kept version never carries today's "Next question" box (it belongs to the live page).
             doc = re.sub(r'<!--en-only--><aside class="follow-box mid".*?</aside><!--/en-only-->\n?', '', doc, flags=re.S)
-            doc = re.sub(r'<!--en-only--><p class="series-line[^"]*"[^>]*>.*?</p><!--/en-only-->\n?', '', doc, flags=re.S)
             doc = add_kept_citation(add_who_answers(compact_top(doc), s), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
 
@@ -3104,8 +3137,8 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_series_line(add_mid_box(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s['slug']), s)
-                new = layer_contents(new)
+                new = add_mid_box(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), s['slug'])
+                new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
@@ -3158,14 +3191,13 @@ def localize_release_notes():
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
-              '.series-line{font-family:var(--sans);font-size:var(--t-small);letter-spacing:.02em;margin:0 0 6px}'
               '.follow-box.mid{margin:26px 0}.follow-box .nq{font-size:1.15em;font-weight:600;margin:4px 0 10px}'
               '.guess{margin:0 0 12px}.guess-ask{margin:0 0 6px}.guess button{font:500 15px/1 var(--sans);padding:10px 14px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}'
               '.guess button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.guess[data-done] button{cursor:default}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}.layer-toc ul{margin:6px 0;padding-left:20px;line-height:1.8}.layer-toc .m{color:var(--ink3)}.fold{border-top:1px solid var(--line);font-family:var(--sans)}.fold>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.fold>summary::-webkit-details-marker{display:none}.fold>summary .ft{font-weight:650;font-size:1.05rem;color:var(--ink)}.fold>summary .ft::after{content:" +";color:var(--ink3);font-weight:400}.fold[open]>summary .ft::after{content:" \\2212"}.fold>summary .fm{font-size:var(--t-label);color:var(--ink3);white-space:nowrap}.fold>summary .fd{grid-column:1/-1;font-size:var(--t-small);color:var(--ink2);max-width:62ch}.fold .fold-body{padding:0 0 18px}.fold.sub{border:1px solid var(--line);border-radius:6px;padding:0 14px;margin:10px 0 22px}.fold.sub>summary{padding:10px 0}.layer-lead{font-family:var(--sans);font-size:var(--t-body);color:var(--ink2);max-width:62ch;margin:6px 0 14px}.fold.one>.fold-body>h3:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3208,7 +3240,7 @@ def who_answers_block(entry, sj=None):
                                      else ' No outside human expert has reviewed it, and AI review is not peer review.')
     rows = [('Author of record', f'{e(S["name"])}, an independent research project. Its founder chose this question, approved this page '
                                  'and is accountable for it. <a href="/about/">About us</a>'),
-            ('Checked by', e(checked)),
+            ('Checked by', e(checked) + f' Anyone can download the <a href="/research/{e(entry["slug"])}/materials/">data and code</a> and check or repeat this work.'),
             ('If it is wrong', '<a href="/challenge/">Challenge it</a>. A substantive challenge gets a published response, and a material '
                                f'error gets a dated correction. Every change to this study is listed with its date. <a href="/corrections/#{e(entry["slug"])}">Corrections record</a>')]
     if (d := disclosure()):
@@ -3227,25 +3259,57 @@ def add_who_answers(doc, entry, sj=None):
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + who_answers_block(entry, sj) + doc[m.end():]
 
-def series_number(entry):
-    """A study's place in the order of publication, 1 for the first (founder approval Dec 20, 2026: a public number of
-    its own, never the internal study number). Counts published studies only, by date
-    then slug, so a booked or re-dated study never shifts a number already shown."""
-    d = entry.get('date') or ''
-    if not d or kind_of(entry) != 'study': return None
-    mine = (d, entry['slug'])
-    return 1 + sum(1 for x in REG['studies'] if x.get('published') and kind_of(x) == 'study' and x.get('date')
-                   and x['slug'] != entry['slug'] and (x['date'], x['slug']) < mine)
+def _ledger_row(sha):
+    """The protocol-ledger row for a protocol fingerprint, or None."""
+    import csv
+    f = os.path.join(LEDGER, 'freezes.csv')
+    if not sha or not os.path.isfile(f): return None
+    with open(f, encoding='utf-8') as fh: return next((r for r in csv.DictReader(fh) if r.get('sha256') == sha), None)
 
-def add_series_line(doc, entry):
-    """The series line over a study's headline: "Money question No. 6 · one plain question about money every Monday"
-    (return, sign-up and trust audit, founder approval Dec 20, 2026: with it, simulated newcomers who met a third article
-    recognised the site by this line and could say what comes next). site.json study_series.text with {n}. English
-    page only, skipped by the narration."""
-    text = ((S.get('study_series') or {}).get('text') or '').strip(); n = series_number(entry)
-    if not text or n is None or 'class="series-line' in doc: return doc
-    line = f'<!--en-only--><p class="series-line muted" data-audio="skip">{html.escape(text.replace("{n}", str(n)), quote=False)}</p><!--/en-only-->\n'
-    return re.sub(r'(<h1[ >])', lambda m: line + m.group(1), doc, count=1)
+def check_claim_block(entry, sj=None):
+    """"Check this claim", the first thing in "Research materials, code and data" (founder approval Dec 21, 2026, for every
+    study and every language): where to check this study's numbers, from fields that already exist (study.json protocol,
+    provenance and changelog, the protocol ledger). It states no finding and rewords none. Fixed labels are translated
+    (about fifteen short segments, the same on every study); every value (dates, block numbers, fingerprints, version, a
+    study's own timestamp note) is kept as it is (<!--tr-keep:inline-->), so a new revision never takes a translation
+    offline. "Before" or "after" the first run is said only where the protocol ledger records it."""
+    e = html.escape; sj = sj if sj is not None else study_json(entry['slug'])
+    pr = sj.get('protocol') or {}; pv = sj.get('provenance') or {}; base = f'/research/{entry["slug"]}/materials/'
+    def kv(label, value): return f'<dt>{label}</dt><dd><!--tr-keep:inline-->{value}<!--/tr-keep--></dd>'
+    def when(v):
+        v = str(v).replace('Z', ''); d, _, t = v.partition('T')
+        return e(long_date(d)) + (f', {e(t[:5])}' if t else '') + ' UTC'
+    rows = []
+    if pr.get('file'):
+        led = _ledger_row(pr.get('sha256')); stamp = pr.get('timestamped_utc') or (led or {}).get('block_time_utc')
+        if stamp:
+            rows.append(kv('Bitcoin timestamp of the plan', when(stamp)))
+            rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get((led or {}).get('stamp_vs_run'))
+            if rel: rows.append(f'<dt>Timestamp compared with the first test run</dt><dd>{rel}</dd>')
+        elif pr.get('timestamp_note'):
+            rows.append(kv('Bitcoin timestamp of the plan', e(pr['timestamp_note'].strip())))
+        if pr.get('frozen_utc'): rows.append(kv('Plan frozen (our own record)', when(pr['frozen_utc'])))
+        if pr.get('sha256'): rows.append(kv('Plan fingerprint (SHA-256)', f'<code>{e(pr["sha256"][:16])}…</code>'))
+        rows.append(f'<dt>The plan, in full</dt><dd><a href="{base}#protocol">Protocol and proofs</a> · <a href="/methods/timestamps/">Timestamp record</a></dd>')
+    if pv.get('extraction_date'): rows.append(kv('Data read from the blockchain on', e(long_date(pv['extraction_date']))))
+    br = pv.get('block_range')
+    if isinstance(br, list) and len(br) == 2: rows.append(kv('Blocks read', f'{br[0]:,} to {br[1]:,}'))
+    ds = pv.get('data_sha256')
+    if isinstance(ds, str): rows.append(kv('Data fingerprint (SHA-256)', f'<code>{e(ds[:16])}…</code>'))
+    rows.append(f'<dt>The data and code</dt><dd><a href="{base}#data">Data files</a> · <a href="{base}#code">Code</a></dd>')
+    rows.append(kv('Version', e(str(sj.get('version') or entry.get('version') or ''))))
+    if entry.get('date'): rows.append(kv('Published', e(long_date(entry['date']))))
+    lr = last_revised(sj, entry.get('date'))
+    if lr: rows.append(kv('Last revised', e(long_date(lr))))
+    rows.append('<dt>Changes since publication</dt><dd><a href="#revisions">What changed</a></dd>')
+    return ('<h3 id="check-claim">Check this claim</h3><div class="glance who-answers" data-audio="skip"><dl>'
+            + ''.join(rows) + '</dl></div>')
+
+def add_check_claim(doc, entry, sj=None):
+    """Puts the box first in the materials layer, before "Who answers for this study". Once."""
+    if 'id="check-claim"' in doc: return doc
+    m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
+    return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
 
 def next_question(slug=None):
     """The next booked release with a reader question, other than the page's own study (on its release day a study is
@@ -3460,10 +3524,12 @@ def add_label_key(doc):
 
 CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
 
-def _layer_citation(text):
+def _layer_citation(text, bib=None):
     # <!--tr-keep-->: shown in English on translated pages, and a DOI arriving later never takes a translation offline
+    # BibTeX shown here, not only behind the Cite link (12 of 100 simulated readers asked for it, Dec 21, 2026)
     return ('<!--tr-keep--><h3 id="how-to-cite">How to cite</h3><div class="cite note"><pre tabindex="0">' + html.escape(text)
-            + '</pre><p class="muted">Other formats and BibTeX: <a href="#cite">Cite</a>.</p></div><!--/tr-keep-->')
+            + '</pre>' + (('<p class="muted">BibTeX:</p><pre class="bib" tabindex="0">' + html.escape(bib) + '</pre>') if bib else '')
+            + '<p class="muted">Other formats' + ('' if bib else ' and BibTeX') + ' (RIS for Zotero, Mendeley and EndNote): <a href="#cite">Cite</a>.</p></div><!--/tr-keep-->')
 
 def add_layer_citation(doc, entry):
     """One citation per study (expert-reader audit, founder approval Dec 20, 2026: every study carried a hand-written
@@ -3472,7 +3538,8 @@ def add_layer_citation(doc, entry):
     DOI appears there when it is assigned and the version can never differ. Kept in English on translated pages."""
     if not CITE_MARK.search(doc): return doc
     rec = CORPUS.study_record(ROOT, S, REG, entry)
-    return CITE_MARK.sub(lambda m: _layer_citation(rec['citation']), doc, count=1)
+    bib = REUSE.bibtex_text(ROOT, S, entry)
+    return CITE_MARK.sub(lambda m: _layer_citation(rec['citation'], bib), doc, count=1)
 
 def add_kept_citation(doc, entry, v, year):
     """The same marker on a kept earlier version (/research/<slug>/v<N>/): that version's own citation, from the kept
@@ -3521,6 +3588,141 @@ def layer_contents(doc):
         if j < 0: continue
         body = body[:k] + toc + body[k:j] + back + body[j:]
         doc = doc[:m.end()] + body + doc[end:]
+    return doc
+
+# Regrouped layers (founder approval, Dec 21, 2026, after 200 simulated readers on #1 and F19; audits/study-sections-sim-2026-12-21):
+# the two closed layers keep every word but open on the blocks readers used and fold the rest into labelled groups.
+# English page only, like the layer's section list: fold titles are kept in English on translated pages (tr-keep), so no
+# segment of any translation changes.
+LAYER_FOLDS = {
+    'evidence': (
+        ('defs', 'Definitions, data and comparability', 'Definitions, where the data comes from, and how the measures were built and compared.'),
+        ('tests', 'Tests, results and uncertainty', 'The tests set in advance, their results, how uncertain the numbers are, and what was checked after the run.'),
+        ('robust', 'Robustness and alternatives', 'Alternative explanations, sensitivity checks and the table of what survives them.'),
+        ('prior', 'Prior work: what this adds', 'The sources we compared against and what this study adds to them. For readers who need the literature.'),
+        ('ref', "Further detail and the article's longer wording", "Chart notes, the article's sections in full and other detail. Some of it repeats the article."),
+    ),
+}
+_EV_PRIOR = re.compile(r'adds-to-earlier-work')
+_EV_ROBUST = re.compile(r'sensitiv|volatil|alternativ|robust|construction check|specification|made-up|other explanations', re.I)
+_EV_DEFS = re.compile(r'^(definitions|data source|how we (measured|counted)|what we measured|can the two measures|where .six confirmations|why round amounts)', re.I)
+_EV_TESTS = re.compile(r'\bresults?\b|fixed before|tested, before|we tested|^full results|results by|by (year|era|period|band)|each currency|uncertain|checked after|value velocity|turnover by|measured two ways|correction history|why the numbers changed', re.I)
+
+# The plain lead at the top of each opened layer (founder, Dec 21, 2026: what the section is for, who it is for, and that a reader
+# can skip it; chosen from 10 variants per section by the newcomer gate, English only so no translation changes).
+LAYER_LEAD = S.get('layer_leads') or {}   # site.json layer_leads: evidence, materials
+
+# A link to a block inside a closed fold opens the folds around it (browsers that do not do it themselves).
+FOLD_JS = ('<!--en-only--><script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);'
+           'for(var d=e&&e.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true;if(e)e.scrollIntoView()}'
+           'addEventListener("hashchange",o);if(document.readyState!=="loading")o();else addEventListener("DOMContentLoaded",o)})();</script><!--/en-only-->')
+
+def _plain_words(t): return len(re.sub(r'<[^>]+>', ' ', t).split())
+
+def _fold(fid, title, blurb, inner, sub=False, one=False):
+    n = _plain_words(inner)
+    return (f'<details class="fold{" sub" if sub else ""}{" one" if one else ""}" id="{fid}"><summary>'
+            f'<!--tr-keep:inline--><span class="ft">{html.escape(title)}</span><span class="fm">{n:,} words</span>'
+            f'<span class="fd">{html.escape(blurb)}</span><!--/tr-keep--></summary><div class="fold-body">{inner}</div></details>')
+
+def regroup_layers(doc, entry=None):
+    """Opens each closed layer on the blocks readers used and puts the rest in labelled folds. Idempotent; returns the
+    page unchanged when a layer's blocks cannot be split cleanly (a comment pair that spans two headings)."""
+    if 'class="fold' in doc: return doc
+    for lid in ('evidence', 'materials'):
+        m = re.search(r'<details class="layer" id="%s">.*?</summary>' % lid, doc, re.S)
+        if not m: continue
+        depth, end = 1, -1
+        for t in re.finditer(r'<details\b|</details>', doc[m.end():]):
+            depth += 1 if t.group(0) != '</details>' else -1
+            if depth == 0: end = m.end() + t.start(); break
+        if end < 0: continue
+        body = doc[m.end():end]
+        sec = re.search(r'<section aria-label="([^"]*)">\s*<h2 class="vh">(.*?)</h2>', body, re.S)
+        if not sec: continue
+        lead = body[:sec.start()]                      # anything between the layer's summary and its section (earlier-versions line)
+        rest = body[sec.end():]
+        rest = re.sub(r'<!--en-only--><nav class="layer-toc".*?</nav><!--/en-only-->', '', rest, flags=re.S)
+        rest = re.sub(r'<!--en-only--><p class="layer-back".*?</p><!--/en-only-->', '', rest, flags=re.S)
+        rest = rest.replace('</section>', '')
+        lit = re.search(r'<!--en-only--><div class="lit-std">.*?</div><!--/en-only-->', rest, re.S)
+        if lit: rest = rest.replace(lit.group(0), '', 1)   # the prior-work table follows the last block; it goes with "Prior work"
+        # split at each <h3>, keeping a comment marker that opens just before it with its block
+        cuts = []
+        for h in re.finditer(r'<h3\b', rest):
+            i = h.start()
+            mk = re.search(r'(?:<!--(?:en-only|tr-keep(?::\w+)?)-->)\s*$', rest[:i])
+            cuts.append(mk.start() if mk else i)
+        if len(cuts) < 3: continue
+        pre, blocks = rest[:cuts[0]], [rest[a:b] for a, b in zip(cuts, cuts[1:] + [len(rest)])]
+        ok = all(b.count('<!--en-only-->') == b.count('<!--/en-only-->') and len(re.findall(r'<!--tr-keep', b)) == b.count('<!--/tr-keep-->')
+                 and b.count('<details') == b.count('</details>') for b in blocks)
+        if not ok: continue
+        info = []
+        for b in blocks:
+            h = re.search(r'<h3([^>]*)>(.*?)</h3>', b, re.S)
+            bid = (re.search(r'\bid="([^"]+)"', h.group(1)) or [None, ''])[1]
+            info.append((bid, html.unescape(re.sub(r'<[^>]+>', '', h.group(2))).strip(), b))
+        opened, folds = [], collections.OrderedDict()
+        if lid == 'evidence':
+            gl = None
+            for bid, title, b in info:
+                if bid == 'technical-summary':
+                    opened.append(('fold', _fold('technical-summary-fold', 'Full technical summary',
+                                                 'The method and results in one paragraph, for readers who want it verbatim.', b, sub=True, one=True)))
+                elif bid in ('at-a-glance', 'outcome', 'findings', 'limits'): opened.append(('open', b))
+                else:
+                    if _EV_PRIOR.search(bid or ''): k = 'prior'
+                    elif bid == 'what-survives' or _EV_ROBUST.search(title): k = 'robust'
+                    elif bid in ('e-definitions', 'e-definitions-and-rules', 'data-source') or _EV_DEFS.search(title): k = 'defs'
+                    elif _EV_TESTS.search(title): k = 'tests'
+                    else: k = 'ref'
+                    folds.setdefault(k, []).append(b)
+            if not any(x[0] == 'open' for x in opened): continue
+        else:
+            for bid, title, b in info:
+                if bid in ('who-answers', 'data-and-code', 'how-to-cite', 'set-in-advance'): opened.append(('open', b))
+                elif bid == 'how-checked' or title.startswith('Audit trail'):
+                    t = re.search(r'(?:<div class="tblwrap"[^>]*>\s*)?<table\b.*?</table>(?:\s*</div>)?', b, re.S)
+                    if t and bid == 'how-checked':
+                        b = b[:t.start()] + _fold('checklist-fold', 'The checklist: every check and its date', 'Each check, with its date and outcome, in one table.', t.group(0), sub=True) + b[t.end():]
+                    opened.append(('open', b))
+                elif bid in ('measures-used', 'signed-files', 'archives'): folds.setdefault('files', []).append(b)
+                elif bid == 'revisions': folds.setdefault('revisions', []).append(b)
+                else: opened.append(('open', b))
+            if not any('id="who-answers"' in x[1] or 'id="data-and-code"' in x[1] for x in opened): continue
+        out = [lead, f'<section aria-label="{sec.group(1)}"><h2 class="vh">{sec.group(2)}</h2>']
+        toc = []
+        for kind, b in opened:
+            bid = (re.search(r'<h3[^>]*\bid="([^"]+)"[^>]*>(.*?)</h3>', b, re.S))
+            if kind == 'open' and bid: toc.append((bid.group(1), html.unescape(re.sub(r'<[^>]+>', '', bid.group(2))).strip(), ''))
+        if lid == 'evidence':
+            fold_out = []
+            for fid, title, blurb in LAYER_FOLDS['evidence']:
+                bl = folds.get(fid)
+                if not bl: continue
+                inner = ''.join(bl)
+                if fid == 'prior' and lit: inner += lit.group(0)
+                f = _fold('f-' + fid, title, blurb, inner)
+                fold_out.append(f); toc.append(('f-' + fid, title, f'{_plain_words(inner):,} words'))
+            if lit and 'prior' not in folds: fold_out.append(lit.group(0))
+            tail = ''.join(fold_out)
+        else:
+            fo = []
+            if folds.get('files'):
+                inner = ''.join(folds['files']); fo.append(_fold('f-files', 'Measures, signed files and independent copies', 'Shared definitions, checksums and signatures, and copies held outside this site.', inner))
+                toc.append(('f-files', 'Measures, signed files and independent copies', f'{_plain_words(inner):,} words'))
+            if folds.get('revisions'):
+                inner = ''.join(folds['revisions']); fo.append(_fold('f-revisions', 'Revision log', 'Every change to this study after publication, with its reason and whether it affects the conclusion.', inner, one=True))
+                toc.append(('f-revisions', 'Revision log', f'{_plain_words(inner):,} words'))
+            tail = ''.join(fo)
+        nav = ('<!--en-only--><nav class="layer-toc" aria-label="Sections of this layer" data-audio="skip"><b>In this section</b><ul>'
+               + ''.join(f'<li><a href="#{html.escape(i)}">{html.escape(t)}</a>' + (f' <span class="m">· {html.escape(w)}</span>' if w else '') + '</li>' for i, t, w in toc)
+               + '</ul></nav><!--/en-only-->')
+        out.append((f'<!--en-only--><p class="layer-lead">{html.escape(LAYER_LEAD[lid])}</p><!--/en-only-->' if LAYER_LEAD.get(lid) else '')); out.append(nav); out.append(pre); out += [x[1] for x in opened]; out.append(tail); out.append('</section>')
+        if lid == 'materials': out.append(FOLD_JS)
+        out.append('<!--en-only--><p class="layer-back" data-audio="skip"><a href="#article">Back to the article</a></p><!--/en-only-->')
+        doc = doc[:m.end()] + '\n' + ''.join(out) + doc[end:]
     return doc
 
 def compact_top(doc, slug=None):
@@ -3738,6 +3940,7 @@ def build():
     chartbook_redirect()
     removed_page_redirects()
     short_links()
+    mark_404_page()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
@@ -3764,6 +3967,11 @@ def build():
         if s.get('published'):
             v = str(study_json(s['slug']).get('version') or s.get('version') or '1.0')
             open(os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/')), 'w').write(REUSE.version_badge_svg(v))
+    for s in REG['studies']:  # a kept version's press kit links its own badge: write one for every kept version too
+        if s.get('published'):
+            for v, _ in superseded_versions(s['slug']):
+                bp = os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/'))
+                if not os.path.exists(bp): open(bp, 'w').write(REUSE.version_badge_svg(v))
     atom, js = REUSE.data_feed(ROOT, S, REG)  # dataset change feed: releases, revisions, methodology changes, corrections
     open(os.path.join(DIST, 'data', 'feed.xml'), 'w', encoding='utf-8').write(atom)
     json.dump(js, open(os.path.join(DIST, 'data', 'feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -3822,11 +4030,10 @@ def build():
                   for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
-            f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
-            'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            'Three publication labels: studies (original empirical findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
+            f'> {S["tagline"]}. Studies of Bitcoin as an economic system, built on aggregate counts from the public Bitcoin record and published with the data and code to reproduce them. Not market signals, not investment advice.', '',
+            'Three publication labels: studies (our own research findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
-            f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
+            f'- [How our methods work]({S["base_url"]}/methods/): test plans written down and dated before each test is run (some also anchored to the Bitcoin chain); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
@@ -3842,7 +4049,7 @@ def build():
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
-            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file (kept under 100,000 characters so one fetch reads every study)',
+            f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory or interpretive), status, limitations and our definitions of each measure, in one plain-text file (kept under 100,000 characters so one fetch reads every study)',
             f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
@@ -4085,7 +4292,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
-        if rel in ('chartbook/index.html', 'search/index.html'): continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
+        if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
@@ -4186,6 +4393,24 @@ def anchor_check():
             got = page_ids(path or here)
             if got is not None and html.unescape(frag) not in got: bad.append(f'{rel.lstrip("/")} -> {path or here}#{frag}: no such section')
     return sorted(set(bad))
+
+def dead_link_check():
+    """Every internal link and image on every built page, kept earlier versions included, and every address inside the
+    embed-code text files, lands on a file in the build. A missing one is a 404 for a reader (link audit, Dec 22, 2026:
+    kept versions linked chart and badge files that the current build no longer wrote)."""
+    base = re.escape(S['base_url']); bad = set()
+    def found(path):
+        path = urllib.parse.unquote(html.unescape(path)).split('#')[0].split('?')[0]
+        f = os.path.join(DIST, path.strip('/'))
+        return not path or os.path.isfile(f) or os.path.isfile(os.path.join(f, 'index.html'))
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) + glob.glob(os.path.join(DIST, 'research', '*', '**', '*-embed.txt'), recursive=True):
+        rel = os.path.relpath(f, DIST).replace(os.sep, '/')
+        if rel == '404.html': continue
+        doc = open(f, encoding='utf-8').read()
+        for u in re.findall(r'(?:href|src)=(?:"|&quot;)(?:' + base + r')?(/[^"#&\s][^"&\s]*?)(?:"|&quot;|#)', doc):
+            if u.startswith('//'): continue
+            if not found(u): bad.add(f'{rel} -> {u}: no such file')
+    return sorted(bad)
 
 def media_kit_check():
     """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
@@ -4338,6 +4563,7 @@ def check():
     bad += embed_check()
     bad += internal_number_check()
     bad += anchor_check()
+    bad += dead_link_check()
     bad += SHORT.problems(REG)
     bad += media_kit_check()
     bad += latest_check()
@@ -4369,11 +4595,24 @@ def check():
         else: print('WARNING: ' + msg)
     # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
     import standalone_check
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'reader_sim'))
+    import short_items
     for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
         for lvl, msg in standalone_check.check_study(os.path.dirname(sd)):
             m = f'{os.path.basename(os.path.dirname(sd))}: {msg}'
             if lvl == 'FAIL' and os.environ.get('TEN_STRICT_STANDALONE') != '0': bad.append(m)
             else: print(('WARNING: ' if lvl == 'WARN' else 'WARNING (downgraded): ') + m)
+    # Newcomer-comprehension records (founder, Dec 21, 2026): WARN only until every live text has been read (tools/comprehension_gate.py).
+    import comprehension_gate, comprehension_coverage
+    try:
+        cg_items = short_items.collect(ROOT, DIST)
+        cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
+        for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
+        print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
+    except Exception as e:   # noqa: BLE001 a collection fault must not stop unrelated commits; the gate itself (--all) is strict
+        print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
+    for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread
+        bad.append(f'{pth}: public text source not covered by the newcomer-comprehension gate (tools/comprehension_coverage.py)')
     for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))

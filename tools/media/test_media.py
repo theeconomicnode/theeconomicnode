@@ -198,5 +198,43 @@ class ZenodoHold(unittest.TestCase):
         self.assertIn(json.load(open(M.ZENODO_SWITCH))['repository_switch'], ('on', 'off'))
 
 
+class ReleaseTiming(unittest.TestCase):
+    """Dec 21, 2026: a release pull request narrates its new page once the study is signed; held pages are never narrated."""
+    def test_hold_file_is_valid_and_skips_pending(self):
+        self.assertIsInstance(M.held(), dict)
+        src = {'id': 'a-v1', 'slug': 'a', 'file': 'studies/a/index.html'}
+        with mock.patch.object(M, 'held', return_value={'a': 'why'}), mock.patch.object(M.N, 'sources', return_value=[src]), \
+                mock.patch.object(M.N, 'state', return_value='missing') as st:
+            self.assertEqual(M.pending(), []); st.assert_not_called()
+
+    def test_changed_only_new_page_needs_signature(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            run = lambda *a: subprocess.run(a, cwd=d, check=True, capture_output=True)
+            run('git', 'init', '-q', '-b', 'main'); run('git', 'config', 'user.email', 'a@b'); run('git', 'config', 'user.name', 'a')
+            run('git', 'commit', '-q', '--allow-empty', '-m', 'base'); run('git', 'checkout', '-q', '-b', 'rel')
+            os.makedirs(os.path.join(d, 'studies', 'new'))
+            open(os.path.join(d, 'studies', 'new', 'index.html'), 'w').write('x')
+            run('git', 'add', '.'); run('git', 'commit', '-q', '-m', 'page')
+            src = {'id': 'new-v1', 'slug': 'new', 'file': 'studies/new/index.html', 'study_dir': 'studies/new'}
+            with mock.patch.object(M, 'ROOT', d):
+                self.assertEqual(M.changed_only([('missing', src)], 'main'), [])          # unsigned: text not final
+                open(os.path.join(d, 'studies', 'new', 'SHA256SUMS.sig'), 'w').write('s')
+                run('git', 'add', '.'); run('git', 'commit', '-q', '-m', 'sign')
+                self.assertEqual(M.changed_only([('missing', src)], 'main'), [('missing', src)])
+
+    def test_ready_reports_held_missing_and_current(self):
+        src = {'id': 'a-v1', 'slug': 'a'}
+        ep = {'release': 'media-a', 'assets': {'audio.mp3': {'bytes': 3}}}
+        with mock.patch.object(M.N, 'sources', return_value=[src]), mock.patch.object(M.N, 'episode', return_value=ep):
+            with mock.patch.object(M, 'held', return_value={'a': 'w'}): self.assertFalse(M.ready(['a']))
+            with mock.patch.object(M, 'held', return_value={}), mock.patch.object(M.N, 'state', return_value='stale'):
+                self.assertFalse(M.ready(['a']))
+            with mock.patch.object(M, 'held', return_value={}), mock.patch.object(M.N, 'state', return_value='current'):
+                with mock.patch.object(M, 'find_release', return_value=None): self.assertFalse(M.ready(['a']))
+                rel = {'draft': True, 'assets': [{'name': 'audio.mp3', 'size': 3}]}
+                with mock.patch.object(M, 'find_release', return_value=rel): self.assertTrue(M.ready(['a']))
+
+
 if __name__ == '__main__':
     unittest.main()
