@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
+ "post_sha256": "c3a42ee93c573a814d5086642c8cac82d091c7852a66f16c4540df9bec0f9617",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "9f912c0cb112c5cd8c325d1cb8e29dfa3281e95f9c936792b30c867046c81816",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0236,
+ "usage": {
+  "prompt_tokens": 30374,
+  "completion_tokens": 3381,
+  "total_tokens": 33755,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2956,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The currency comparison reads as a claim about all round amounts, and the post uses unexplained Bitcoin jargon.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "youtube part 1",
+   "problem": "“Round euro, yen, pound and yuan amounts were far less common” reads as a comparison of all round amounts. The study compares the extra round amounts against nearby amounts, not the total counts of round amounts.",
+   "fix": "Replace the sentence with: “The euro left a small mark. The yen, the pound and the yuan left no pattern we could pick out.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“On-chain” is unexplained Bitcoin jargon for the intended newcomer.",
+   "fix": "Replace “in small on-chain amounts” with “in small amounts in Bitcoin’s public record”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt",
+   "problem": "“The study’s key chart” does not tell someone using the alt text what the chart compares or the period it covers.",
+   "fix": "Describe the chart’s currency comparison and its period in the video alt text."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not show whether the chart’s source, units, period and caption remain visible in the video, or whether the narration and subtitles match the stated text."
+ ],
+ "responses": {}
+}
