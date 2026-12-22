@@ -1,4 +1,4 @@
-# Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery
+# Outside review of 2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.02.
 
