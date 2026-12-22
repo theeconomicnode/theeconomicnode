@@ -187,7 +187,7 @@ def check(research=None, only=None):
     return P
 
 
-SKIP_KEYS = {'slug', 'id', 'source', 'scheduled', 'platforms', 'labels', 'chart', 'file', 'image', 'video', 'url'}
+SKIP_KEYS = {'standard', 'slug', 'id', 'source', 'scheduled', 'platforms', 'labels', 'chart', 'file', 'image', 'video', 'url'}
 
 
 def toml_text(path):
