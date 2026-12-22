@@ -1,51 +1,51 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated",
- "post_sha256": "ddc681c478edb40303f912e81bfdd01caeda9e5aa33b0bf657265a6e13d48e4b",
+ "post_sha256": "0c43f5afce46a9573aafa3447e47aac40158bd56f953506f5e32e5f7051d3338",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5c5c003b19dcb3240bea880787eae690a92574c290ba8635355842b4a40f0cb9",
+ "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0074,
+ "reviewed_with": 2,
+ "cost_usd": 0.0135,
  "usage": {
-  "prompt_tokens": 26965,
-  "completion_tokens": 6401,
-  "total_tokens": 33366,
+  "prompt_tokens": 24833,
+  "completion_tokens": 5856,
+  "total_tokens": 30689,
   "prompt_tokens_details": {
-   "cached_tokens": 9396,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4733,
+   "reasoning_tokens": 4861,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold. The description presents a figure from a period ending in 2025 as a current finding.",
+ "verdict": "Hold publication until the description dates the finding rather than presenting it as current.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "YouTube, part 1",
-   "problem": "“More bitcoin now moves” applies the historical comparison to the present, which the study did not measure.",
-   "fix": "Replace the finding with: “In the study’s latest period, ending in 2025, bitcoin recorded as moving for each bitcoin paid to miners was about 5 times the first period’s figure.”"
+   "where": "YouTube description",
+   "problem": "“More bitcoin now moves” presents a finding based on data through December 2025 as current at publication in December 2026.",
+   "fix": "Use: “In the study through 2025, about 5 times as much bitcoin was recorded as moving for each bitcoin paid to miners in the latest period as in the first.”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "The description opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Think of a delivery company and the value of the parcels it carries.”"
+   "where": "YouTube description",
+   "problem": "The description does not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Think of a delivery company. You could compare its wage bill with the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "The actual narration and the chart’s displayed source, labels and caption are not supplied."
+  "Whether the narration, subtitles, chapter timings and chart in the video match the description and source; the video itself was not supplied."
  ],
  "responses": {}
 }
