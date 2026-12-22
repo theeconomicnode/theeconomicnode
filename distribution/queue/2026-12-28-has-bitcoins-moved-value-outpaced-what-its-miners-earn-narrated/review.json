@@ -1,53 +1,52 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated",
- "post_sha256": "42776fdc94a41a62bda0d768851f36f6e9378d6c38263e7e9a4f40a91113be6a",
+ "post_sha256": "0410fa6ad1dedd96ab0aec76cb3f1e00ee336782e703d1fd4c2c98be304c8154",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8de34232e472d69311156d07aa5acb36166e5c59a94222090c94d61c7376c2e3",
+ "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0149,
+ "reviewed_with": 3,
+ "cost_usd": 0.0095,
  "usage": {
-  "prompt_tokens": 25293,
-  "completion_tokens": 6899,
-  "total_tokens": 32192,
+  "prompt_tokens": 26389,
+  "completion_tokens": 6099,
+  "total_tokens": 32488,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5840,
+   "reasoning_tokens": 4832,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a qualification to the claim about the highest period. The opening also needs a voice adjustment.",
+ "verdict": "The stated finding is supported. The description and title need a clearer explanation for newcomers, and the supplied source does not verify the video production claims.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“2020–24 was higher still” omits the check that reverses that ordering: without very large transactions, 2020–24 falls below 2024–25.",
-   "fix": "Cut “; 2020–24 was higher still.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube description and video title",
+   "problem": "“Miners” and “miners’ pay” appear without explaining what miners do, leaving a newcomer without the subject of the comparison.",
+   "fix": "In the description, say that miners add transactions to Bitcoin’s public record. Change the title to “Has bitcoin moving outgrown what Bitcoin pays to keep its records?”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1 opening",
-   "problem": "“Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?” opens with the study question rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Replace the opening with: “Think of a delivery company. You could compare its wage bill with the value of the parcels it carries.”"
+   "where": "YouTube description, opening",
+   "problem": "“Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?” asks the research question without an everyday comparison or an expectation and its turn.",
+   "fix": "Open with the page’s delivery-company comparison: “You could compare its wage bill with the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses Phonon, whether Phonon is open-source, and whether every narrated word outside the opening and closing is published text approved by a human editor.",
-  "The video's duration, chapters, subtitles, cards and use of the key chart, including whether the chart's source, units and date range are visible.",
-  "Whether the study is available in the podcast."
+  "The actual narration, subtitles, chart, runtime and chapter timings, or whether every spoken word matches the published page.",
+  "The voice model used and the stated human approval of the narration."
  ],
  "responses": {}
 }
