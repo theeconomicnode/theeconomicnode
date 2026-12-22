@@ -1,6 +1,6 @@
 {
  "post": "2026-12-25-small-bitcoin-coins-are-spent-more-often-short-finding",
- "post_sha256": "84d3ebeacf0fe67f7b6ed0f63927eae775887857be4523e1e78ab0b1388c2399",
+ "post_sha256": "bd9cb6852877361dcba092c63594bf5222ac4a6f4ade8d2a749251713fbe48f0",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
@@ -8,36 +8,44 @@
  "source_sha256": "29261f67bbebc7538841ea4afa2c533cfae599e54357ecb7d2e1da669273e12f",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0249,
+ "cost_usd": 0.0239,
  "usage": {
-  "prompt_tokens": 33125,
-  "completion_tokens": 3342,
-  "total_tokens": 36467,
+  "prompt_tokens": 33171,
+  "completion_tokens": 2909,
+  "total_tokens": 36080,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 2560,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a chart check. The description of the study’s main chart does not match the published key chart.",
+ "verdict": "Hold for two potentially misleading claims. The chart’s full presentation could not be checked from the supplied alt text.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“Every move of every coin is on a public record” can lead a newcomer to believe all bitcoin movement is publicly recorded. The study says second-layer payments do not appear in its data.",
+   "fix": "With Bitcoin, some moves are on a public record, though a move is not always a payment."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
    "rule": 5,
-   "where": "YouTube video alt and chart",
-   "problem": "The alt describes the “study’s main chart of how often existing bitcoin was spent each year.” The published key chart instead compares spending of coins by size with earlier coins of similar ages. It does not plot the overall slowdown described in the narration.",
-   "fix": "Use the study’s chart “Bitcoin that already existed is spent less each year, partly as its coins age” and match the alt text to that chart."
+   "where": "Video chart title",
+   "problem": "“Bitcoin that already existed is spent less each year” suggests a decline in every successive year. The chart’s figures rose in some years, including from 2023 to 2024.",
+   "fix": "Less bitcoin that already existed was spent in a year in 2023–25 than in 2016–17."
   }
  ],
  "could_not_verify": [
-  "Which chart appears in the video, or whether its source, units, date range and caption are visible."
+  "Whether the chart shown in the video retains its source line, full axis and series labels, and meaningful caption; only the video alt text is supplied."
  ],
  "responses": {}
 }

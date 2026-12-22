@@ -2,13 +2,17 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.03.
 
-Hold for a correction to the video alt text. The post also needs to explain why miners might want to slow down.
+The finding and its limit are supported, but the title asks a question the study cannot settle. The post and chart description also need historical context.
 
 ## Findings
 
-- **F1** (critical, rule 5, YouTube video alt): The chart description says it compares “how much slower blocks came on the last day of each two-week period” with the meaningful size. That suggests individual periods are compared with the test threshold. The chart shows averages across periods, and its dashed line is for scale, not the test’s decision rule.  
-  Fix: Replace that description with: “The chart shows how much slower or faster Bitcoin’s blocks came each day compared with the usual pace, on average across the periods tested. The dashed line is for scale.”
-- **F2** (major, rule 8, YouTube part 1): “Miners could stretch that time” does not explain why they might want to. A newcomer cannot tell what the proposed slowdown would gain them.  
-  Fix: Replace the opening sentence with: “Bitcoin’s miners could all gain by slowing down just before the network adjusts how hard mining is. Mining would get easier for every one of them.”
-- **F3** (minor, rule 0, YouTube part 1): “Timestamp push” is less accessible than the preceding explanation of writing a later time into a block.  
-  Fix: Replace “timestamp push” with “late times written on blocks”.
+- **F1** (major, rule 10, YouTube video title): “Did they?” asks whether miners slowed Bitcoin down together. The study measured network-wide timing; it cannot say whether miners acted together.  
+  Fix: Use: “Bitcoin's miners could slow it down together. No slowdown big enough to matter, on average.”
+- **F2** (major, rule 8, YouTube part 1): “Across the network, on average, we found” gives no indication of when the observations were made.  
+  Fix: Add “in the periods we tested since December 2009” to the finding.
+- **F3** (major, rule 8, YouTube video alt): “On average across the periods tested” does not identify when the chart's observations were made.  
+  Fix: Use “on average across the periods tested since December 2009.”
+- **F4** (minor, rule 0, YouTube part 1): The post opens with block mechanics rather than an everyday comparison or an expectation and its turn.  
+  Fix: Lead with the shared incentive and its turn: “If they all slowed down, mining would get easier for every one of them. Yet across the network, on average, we found no slowdown or late recorded times big enough to matter.”
+- **F5** (minor, rule 0, YouTube part 1): “Timestamp push” is less accessible than the preceding explanation about writing a later time into a block.  
+  Fix: Replace “timestamp push” with “late recorded times.”
