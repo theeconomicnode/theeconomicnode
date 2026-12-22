@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-second-baseline",
+ "post_sha256": "b0557675b67cd972b4a6591ed23ecd7d9f02cdff82b6e74db0ae8a9ebef3dc65",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e170f1161cbcbfe5cc9aa26c636407b942696c238cd74f407b2cbabb126cbd9",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0228,
+ "usage": {
+  "prompt_tokens": 22423,
+  "completion_tokens": 4642,
+  "total_tokens": 27065,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3033,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Blocks publication: all three versions leave the comparison method unexplained and describe a combined six- and seven-block measure as though it covered six alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“Extra spending at six blocks old” omits that the reported ratio combines coins spent at six and seven blocks old.",
+   "fix": "Say “extra spending of coins at six to seven blocks old,” and explain that a coin is a separately spendable piece of bitcoin."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“Two different baselines,” “our main one,” and “a second” use an unexplained statistical term for the comparison on which the finding depends.",
+   "fix": "Explain that each baseline is a way of predicting the expected level from nearby ages."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1; Nostr part 1",
+   "problem": "“To about a seventh” gives neither the earlier period whose size is being compared nor the later period measured.",
+   "fix": "Say “to about a seventh of its 2015 to 2018 size by 2022 to 2025.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "X part 1",
+   "problem": "“A seventh of its 2015 to 2018 size” does not say when the smaller pattern was measured.",
+   "fix": "Add “by 2022 to 2025.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“Six blocks old” does not tell a cold reader why six matters to the study.",
+   "fix": "Add that six confirmations is a convention, not a rule of Bitcoin itself."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
