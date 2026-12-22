@@ -19,6 +19,8 @@ Neither replaces the other. A page can pass requirement 2 on every sentence and 
 
 An intelligent adult curious about money and economics who may know little about Bitcoin and may not own any (founder, December 20, 2026: the promise is "Understanding money through Bitcoin"). They should not need to know Bitcoin terms or blockchain mechanics, have read another TEN study, understand the method before the question, or guess what a pronoun, comparison or reference points to. Specialist detail lives in the explained body and the methods and data layers. Precision is never traded for simplicity.
 
+**Default: the simplest words that keep the claim true (founder, December 21, 2026).** Everything a newcomer reads first (titles, finding sentences, short answers, chart titles and captions, posts, video lines) is written in the simplest words that still say exactly what the evidence supports. Two limits. Accuracy: a simpler wording is kept only if newcomers say it back correctly with no misreading and the outside review has no critical finding; never simplify into an overclaim, and keep every qualification that changes the reading. Expert layers: layers 2 and 3 keep the exact technical terms, behind a plain lead that says the same thing in ordinary words.
+
 ## 2. General-reader test: the whole article
 
 The article must answer, in whatever order serves this study:
@@ -88,6 +90,8 @@ Every chart needs:
 Keep text minimal. Avoid repeating the article's explanation, methodology or limitations: the article carries them. Uncertainty is normally drawn (a line or band, explained once in the note), not written into the labels. Prioritise visual clarity, accuracy and aesthetics. One typeface; nothing is cut off or overlaps. A title is never stronger than the finding.
 
 **Shared or page-only (founder, December 19, 2026).** A chart that shows a finding is shared: it can be embedded and appears on chart pages, cards, posts and videos. A chart that shows how a finding was checked (other ways of counting, other samples, an estimate split into parts, a result measured against a threshold set before the analysis) is page-only (study.json chart `"page_only": true`): it stays on the study page beside the paragraph that explains it and needs no standalone text. The key chart is the clearest shared chart.
+
+**Plain-reader test for the title and subtitle (founder, December 21, 2026).** Read only the title and subtitle to someone who has never seen the study: they must be able to say what is counted, what it is compared with, and in which period, using everyday words. Never write "nearby ages predict", "hour-old coins", "extra spending", "bunching", "baseline", "placebo" or similar: say what was counted ("coins spent at about one hour old") and what it is compared with ("the number expected from neighbouring ages"), and give one worked reading of the unit when it is not obvious ("+25 = a quarter more"). `tools/standalone_check.py` fails these words in a chart title or subtitle; the list is a floor, not a definition, so the editorial review reads every chart title and subtitle cold as well.
 
 **Test:** can someone understand what the chart displays without reading the article?
 

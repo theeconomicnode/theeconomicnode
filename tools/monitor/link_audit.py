@@ -80,6 +80,11 @@ def cert(host):
         return f'{type(e).__name__}: {e}', None
 
 
+def archive_pending(url, st, errname=''):
+    """True for a web.archive.org link that is 404/410 or does not answer: the copy is not made yet or the archive is busy."""
+    return urllib.parse.urlparse(url).hostname == 'web.archive.org' and (st in (404, 410) or st == 0)
+
+
 def run(base):
     base = base.rstrip('/')
     host = urllib.parse.urlparse(base).hostname
@@ -166,6 +171,10 @@ def run(base):
             # "Network is unreachable": the checking machine has no route to that host (for example an IPv6-only
             # site). That says nothing about the link, so it is listed as unverified instead of failing the run.
             warns.append(f'external {u} (on {where}): not reachable from the checking machine (unverified)')
+        elif archive_pending(u, st, errname):
+            # A new study's Internet Archive copy takes hours to a few days to appear (the archive workflow requests it
+            # and the daily audit tracks each missing copy), and archive.org sometimes refuses the runner. Not a broken link.
+            warns.append(f'external {u} (on {where}): Internet Archive copy not there yet or archive.org not answering (the daily audit tracks it)')
         elif st in (404, 410) or st == 0:
             fails.append(f'external {u} (on {where}): {"HTTP " + str(st) if st else errname or "no answer"}')
         elif st in BOT_WALL:
