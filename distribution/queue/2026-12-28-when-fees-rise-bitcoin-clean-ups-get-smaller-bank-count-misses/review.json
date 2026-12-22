@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-count-misses",
+ "post_sha256": "79d50ddfe15a33c632decf343bb15d5ff09657d44d6dbcffcfd557b215bd9d5c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0aadb8ec86c6f88850eef4d7d80af9afb1775709858a6317a2fe4d8a88c6d222",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 28275,
+  "completion_tokens": 6577,
+  "total_tokens": 34852,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5628,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold: the finding does not make clear that the decrease was per merge, on average. The post also needs a limit sentence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Yet they gathered about a tenth fewer coins” can be read as a decrease in the total number of coins, rather than the average number gathered per merge.",
+   "fix": "Change the sentence to: “Yet each merge gathered about a tenth fewer coins on average.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post ends with the finding and has no sentence saying what it does not show.",
+   "fix": "Shorten the post to make room for: “We can't see whether fees caused it.” Keep the study link on Bluesky and Nostr."
+  }
+ ],
+ "could_not_verify": [
+  "The visible chart source, labels and caption on Bluesky and Nostr cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
