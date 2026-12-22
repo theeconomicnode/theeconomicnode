@@ -1,51 +1,59 @@
 {
  "post": "2026-12-26-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "36074e20023230c64c2b7c5f1055c69dd705f306532bd241eea04614cc2caa19",
+ "post_sha256": "841c9a274979550933641a36a25b15b3cc9bb20866fb25c562921550ca1a0af8",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0098,
+ "reviewed_with": 4,
+ "cost_usd": 0.0073,
  "usage": {
-  "prompt_tokens": 25693,
-  "completion_tokens": 6660,
-  "total_tokens": 32353,
+  "prompt_tokens": 27163,
+  "completion_tokens": 6257,
+  "total_tokens": 33420,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5723,
+   "reasoning_tokens": 4966,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The second part presents the highest period without identifying the comparison it belongs to.",
+ "verdict": "Hold for the unexplained technical shorthand in part 3. Part 2 also needs a comparison period to stand alone.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "Read alone, “It was highest in 2020–24” does not limit the claim to the periods studied and can be read as an all-time high.",
-   "fix": "Replace the second sentence with: “The 2020–24 period was above 2024–25, and that depends on very large transactions.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Bitcoin's ratio of moved value to miner pay” uses technical shorthand without plain words beside it.",
+   "fix": "Replace it with “The bitcoin recorded as moving for each bitcoin paid to miners”."
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Of the periods compared, it was highest in 2020–24” does not tell a cold reader which periods were compared.",
+   "fix": "Use: “From 2013 to 2025, the bitcoin recorded as moving for each bitcoin paid to miners was highest in 2020–24. The high depended on very large transactions.”"
+  },
+  {
+   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "Part 1 gives the finding without a sentence on what it does not show.",
-   "fix": "Add: “Bitcoin can move without changing owners.”"
+   "where": "Bluesky, Nostr and X, parts 1–3",
+   "problem": "The finding and its limits are split across three substantive parts; the first part has no limit sentence.",
+   "fix": "Keep the finding in part 1 and add “Bitcoin can move without changing owners.” Cut the other substantive parts; on Bluesky and Nostr, retain a pointer and the study link."
   }
  ],
  "could_not_verify": [
-  "Whether the attached Bluesky and Nostr chart itself retains its source line, units, date range and caption; only its alt text is supplied."
+  "Whether the rendered chart retains its source line, labels and caption; only its alt text was supplied."
  ],
  "responses": {}
 }

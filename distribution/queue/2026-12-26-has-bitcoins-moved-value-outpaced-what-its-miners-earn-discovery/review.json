@@ -1,57 +1,59 @@
 {
  "post": "2026-12-26-has-bitcoins-moved-value-outpaced-what-its-miners-earn-discovery",
- "post_sha256": "2cbacb01fe11eb98f08978c662a824910ce8f221e6d32c4a843c689a303878e5",
+ "post_sha256": "149292901896ac872a00c1f017ec624fac45c0f28c591f4db90d742fdb9fc419",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0098,
+ "reviewed_with": 4,
+ "cost_usd": 0.0073,
  "usage": {
-  "prompt_tokens": 25693,
-  "completion_tokens": 6660,
-  "total_tokens": 32353,
+  "prompt_tokens": 27163,
+  "completion_tokens": 6257,
+  "total_tokens": 33420,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5723,
+   "reasoning_tokens": 4966,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The opening is a bare number, and the second part does not stand alone.",
+ "verdict": "Hold for the bare-number opening. The second part also needs context if it remains a substantive post.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens with the bare number “5.3” before saying what it compares.",
-   "fix": "Delete the opening “5.3” and begin: “Has the amount of bitcoin moving outgrown miners' pay?”"
+   "problem": "The post opens with the bare number “5.3”, before saying what it compares.",
+   "fix": "Cut the standalone “5.3” and begin with “For each bitcoin paid to Bitcoin's miners…”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "Part 1 has no sentence saying what the finding does not show.",
-   "fix": "Add: “Bitcoin can move without changing owners.”"
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“A figure 5.3 times as high” and “it doesn't measure” do not identify the figure when this part is read alone.",
-   "fix": "After adding the limit to part 1, make part 2 a pointer: “The study, with its data and limits:” followed by the existing link where applicable."
+   "problem": "“What it doesn't show” and “A figure 5.3 times as high” depend on the first part; this part does not say what the figure compares.",
+   "fix": "Move the limit into part 1 as “Bitcoin can move without changing owners.” On Bluesky and Nostr, make part 2 only a pointer and the study link; cut part 2 on X."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The first part has no limit sentence and does not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “Has the amount of bitcoin moving kept up with what miners are paid? It pulled ahead. On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners, up from 38 in 2013–16. Bitcoin can move without changing owners.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the supplied alt text matches the rendered discovery card."
+ ],
  "responses": {}
 }
