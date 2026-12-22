@@ -54,7 +54,7 @@ MAX_SUPPORT_WORDS = 25
 SUPPORT_FIELDS = ('why_it_matters', 'does_not_show')
 MAX_SUBJECT_QUESTION = 70      # a longer reader question gives way to the study's title in the subject line
 ONE_LEAD = 'One new study this week from The Economic Node.'
-FOOTER_START = 'New here? Start with a question'    # reader_text() and the Substack copy cut the email footer here
+FOOTER_START = 'New here? Start with a question'    # reader_text() cuts the email footer here
 ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
 # What a subscriber is promised, in one sentence. The sign-up box and the welcome email say the same thing; once
 # site.json carries it (newsletter.email_promise) every one of them reads it from there.
@@ -280,7 +280,7 @@ def compose(items, today, next_q=None, email=False):
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     if email:
         # Warmth and return levers (founder approval, December 20, 2026): next Monday's question, a reply path that is
-        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email, never in the Substack copy.
+        # true (a person reads every reply), and an unnamed editor's sign-off. Only in the email.
         L += ['---', '']
         if next_q:
             L += [f'**Coming up:** {next_q}', '']
