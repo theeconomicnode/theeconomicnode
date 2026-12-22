@@ -1,51 +1,51 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread",
- "post_sha256": "aa5963a52d95f3212b9ec364d2778f23f779b8a3c151891ccf01bb10b393bde4",
+ "post_sha256": "de23bf8055fca8ccc3c998d04282269a514bde2b543003feb766c16eaddd7561",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5a9523a52ef5b55d4609e26d821e9ef8393721e72bc1a69a0506e63c2304b871",
+ "source_sha256": "aac5187948622ace11547c15eb81ea3687713ffd1c9957a01ca0e536dab00f09",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0249,
+ "cost_usd": 0.0265,
  "usage": {
-  "prompt_tokens": 26929,
-  "completion_tokens": 4558,
-  "total_tokens": 31487,
+  "prompt_tokens": 27382,
+  "completion_tokens": 5124,
+  "total_tokens": 32506,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4174,
+   "reasoning_tokens": 4759,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The finding needs to say what connects the repeated amounts, and the limit introduces an unexplained Bitcoin term.",
+ "verdict": "Hold the X version until it explains the Bitcoin term. The Bluesky and Nostr openings need a minor voice adjustment.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Repeated amounts” and “More of them” do not say that the study compared amounts recorded to the same Bitcoin address. The wording can be read as covering repeated amounts across Bitcoin more generally.",
-   "fix": "Replace “More of them” with “More repeated amounts to the same Bitcoin code”; shorten the surrounding text as needed."
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“An address gets $100 of bitcoin” uses the Bitcoin term “address” without explaining it for a newcomer.",
+   "fix": "Replace “an address” with “a receiving code.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“An address is not a person” introduces an unexplained Bitcoin term without connecting it to the amounts in the finding.",
-   "fix": "Replace the limit with “The record shows amounts, not people.” On X, cut the rest of that limit sentence."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Do repeated amounts to one Bitcoin address ...” opens with a question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with a short bill comparison, such as “A bill can stay fixed as what you send changes.” Keep the dated finding, limit and study link, shortening the text to fit."
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr charts visibly retain their source, units, date range and meaningful caption; only their alt text was supplied."
+  "The Bluesky and Nostr chart images were not supplied, so their displayed source, units, dates and caption cannot be checked."
  ],
  "responses": {}
 }
