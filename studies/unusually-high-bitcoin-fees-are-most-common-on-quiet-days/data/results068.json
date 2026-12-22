@@ -1,0 +1,183 @@
+{
+ "window": [
+  "2022-01-01",
+  "2026-12-06"
+ ],
+ "days": 1801,
+ "months": 60,
+ "seen": {
+  "tx": 653805964,
+  "sample_tx": 8059686,
+  "inscription": 144051913
+ },
+ "regime_days": {
+  "calm": 1565,
+  "rising": 190,
+  "spike": 46
+ },
+ "H1": {
+  "rule": "point >= 2 AND lower 95% bound > 1",
+  "outcome": "supported"
+ },
+ "H2": {
+  "rule": "pooled calm P2PKH/P2WPKH >= 1.5, lower bound > 1, yearly > 1 in >= 4 of 5 years, (calm - rising) interval excludes 0",
+  "outcome": "supported",
+  "yearly_calm_ratio": {
+   "2022": 1.4192644263757392,
+   "2023": 1.327646892446968,
+   "2024": 5.135860890382491,
+   "2025": 1.1490702913749924,
+   "2026": 2.7172704044340366
+  }
+ },
+ "H3": {
+  "rule": "round_sat + int_rate share of calm-day excess >= 0.25",
+  "outcome": "threshold met"
+ },
+ "H4": {
+  "rule": "frozen top-20 pairs share of calm-day excess < 0.10",
+  "outcome": "threshold met"
+ },
+ "estimates": {
+  "primary": {
+   "point": {
+    "H1": 2.3157362934055623,
+    "H2_calm": 1.990898153167572,
+    "H2_rising": 0.8688475390589372,
+    "H2_diff": 1.1220506141086348,
+    "H3": 0.32544847938361776,
+    "H4": 0.04058044305994483
+   },
+   "ci95": {
+    "H1": [
+     1.6789073339399698,
+     3.2614119258481007
+    ],
+    "H2_calm": [
+     1.5502696041307382,
+     2.5897956814800716
+    ],
+    "H2_rising": [
+     0.68122797562103,
+     1.1617376306465503
+    ],
+    "H2_diff": [
+     0.6192726849113472,
+     1.7190156116995214
+    ],
+    "H3": [
+     0.2915143032880177,
+     0.35923837800962516
+    ],
+    "H4": [
+     0.029963360438820006,
+     0.05261231649201899
+    ]
+   }
+  },
+  "without_top20": {
+   "point": {
+    "H1": 2.1139371814130548,
+    "H2_calm": 2.470609858058718,
+    "H2_rising": 0.9387589130236123,
+    "H2_diff": 1.5318509450351057,
+    "H3": 0.30755998746974117,
+    "H4": 0.0
+   },
+   "ci95": {
+    "H1": [
+     1.5730627467004228,
+     2.8859690516716636
+    ],
+    "H2_calm": [
+     1.928132376761246,
+     3.255898906658904
+    ],
+    "H2_rising": [
+     0.7086184572117952,
+     1.3068513566434932
+    ],
+    "H2_diff": [
+     0.930788500863899,
+     2.2765018155109256
+    ],
+    "H3": [
+     0.2751715389679908,
+     0.3417096195198304
+    ],
+    "H4": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "descriptive_by_year": {
+  "2022": {
+   "excess_usd": 18545533,
+   "fees_usd": 140270535,
+   "excess_share_of_fees": 0.1322,
+   "n_ofa": 1515162,
+   "mean_excess_usd": 12.24
+  },
+  "2023": {
+   "excess_usd": 14036955,
+   "fees_usd": 788765681,
+   "excess_share_of_fees": 0.0178,
+   "n_ofa": 552609,
+   "mean_excess_usd": 25.4
+  },
+  "2024": {
+   "excess_usd": 39317927,
+   "fees_usd": 914188956,
+   "excess_share_of_fees": 0.043,
+   "n_ofa": 1367501,
+   "mean_excess_usd": 28.75
+  },
+  "2025": {
+   "excess_usd": 22929713,
+   "fees_usd": 171565628,
+   "excess_share_of_fees": 0.1336,
+   "n_ofa": 1608984,
+   "mean_excess_usd": 14.25
+  },
+  "2026": {
+   "excess_usd": 11814823,
+   "fees_usd": 70513596,
+   "excess_share_of_fees": 0.1676,
+   "n_ofa": 2251377,
+   "mean_excess_usd": 5.25
+  }
+ },
+ "secondary_H2_by_construction": {
+  "batch|pk|n": 375110,
+  "batch|pk|ofa": 17713,
+  "batch|wpk|n": 7052605,
+  "batch|wpk|ofa": 42173,
+  "consolidation|pk|n": 3780642,
+  "consolidation|pk|ofa": 23818,
+  "consolidation|wpk|n": 10788998,
+  "consolidation|wpk|ofa": 102757,
+  "multi_in|pk|n": 2472096,
+  "multi_in|pk|ofa": 36209,
+  "multi_in|wpk|n": 13150147,
+  "multi_in|wpk|ofa": 96016,
+  "other|pk|n": 2647669,
+  "other|pk|ofa": 108857,
+  "other|wpk|n": 20232725,
+  "other|wpk|ofa": 544097,
+  "simple1|pk|n": 28112131,
+  "simple1|pk|ofa": 652762,
+  "simple1|wpk|n": 307064850,
+  "simple1|wpk|ofa": 3581312,
+  "simple|pk|n": 4910982,
+  "simple|pk|ofa": 107380,
+  "simple|wpk|n": 33541539,
+  "simple|wpk|ofa": 442863
+ },
+ "bootstrap": {
+  "unit": "calendar month",
+  "resamples": 1000,
+  "seed": 68
+ }
+}
