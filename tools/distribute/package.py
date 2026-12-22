@@ -39,7 +39,7 @@ reworded beyond joining published sentences, so every claim's support is the fie
 check.py --preview, which applies the playbook's rules, as for any post.
 """
 import html as html_mod
-import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
+import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys, tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -201,7 +201,7 @@ def thread_parts(st, entry, url, ed, chart, with_link=True):
     if ed['counterargument']:
         parts.append(f'The strongest alternative explanation: {ed["counterargument"]}')
     if with_link:
-        parts.append(f'The study, its frozen protocol, data, code and reviews:\n{url}')
+        parts.append(f'The study, its plan set in advance, data, code and reviews:\n{url}')
     return parts
 
 
@@ -431,15 +431,44 @@ def claim_lines(cl):
     return out
 
 
-def lead(st):
+def lead(st, question=True):
     """How a YouTube description opens (founder, Dec 16, 2026: the bare short answer, "Yes, strongly: ...", gave no
     context): the reader's question, the short answer (scoped, as approved), and what the study does not show (outside
-    review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning)."""
+    review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning). question=False leaves the
+    question line out: in the newcomer read of narrated descriptions (Dec 21, 2026) the question was read as the
+    answer ("bigger coins have more keys, like better security") in 5 of 12 reads; the finding and its limit alone
+    drew no misreading."""
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
-    out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
+    out = ([st['reader_question']] if question and st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
         out.append(f'What it doesn\'t show: {st["does_not_show"]}')
     return '\n\n'.join(out)
+
+
+# The lines every narrated description shares (Dec 21, 2026, newcomer comprehension gate). A description is read whole
+# by the gate, so each extra sentence is one more thing a reader must say back: the long paragraph on how the narration
+# was made (model name, "authoritative version", the podcast) took the narrated post and both Shorts below the pass
+# mark. The disclosure stays, in one line; YouTube's altered-or-synthetic label carries it too.
+AI_VOICE = "AI voice. The words are the study's own."
+def full_study(url): return f'Read the full study, free: {url}'
+LIMITS_HEAD = "What this study can't tell us:"
+LIMITS_LINES = 2   # a limits Short reads up to five limits aloud; its description names the first two (5 lines: 2 of 6 said it back; 2 lines: 5 of 6)
+
+
+def narrated_lead(st):
+    """How the narrated video's description opens. A study may set it by hand in distribution/media/<slug>.toml:
+
+        [narrated]
+        description = "..."
+
+    Use that for a wording that has passed the newcomer read, the feed test and the outside review as a post of its own,
+    when the page's finding sentence does not pass as a description (F96, Dec 22, 2026: eight reads of the finding
+    sentence scored 1 to 5 of 6; the launch post's wording scored 5 of 6). Otherwise: the finding and its limit."""
+    f = q.media_file(st.get('slug', ''))
+    if os.path.isfile(f):
+        with open(f, 'rb') as fh: d = (tomllib.load(fh).get('narrated') or {}).get('description')
+        if d: return d.strip()
+    return lead(st, question=False)
 
 
 def narrated_video_text(M, ep, st, entry, url):
@@ -449,17 +478,9 @@ def narrated_video_text(M, ep, st, entry, url):
     top = v.get('cut') == 'top'
     chs = v.get('chapters', ep.get('chapters', [])) if v else ep.get('chapters', [])
     chap = '\n'.join(f'{M.clock(t)} {c}' for t, c in chs)
-    if top:
-        what = ('The study\'s summary, read by an AI-generated voice (Phonon, an open-source text-to-speech model) from the top of '
-                'its published page: the finding in one sentence, the 30-second summary and what it means. Apart from the opening '
-                'and closing that say so, every word is the published text, approved by a human editor. The full study, with its '
-                'limits and evidence, is on the page and in our podcast; the page is the authoritative version.')
-    else:
-        what = ('The full study, read by an AI-generated voice from its published text (Phonon, an open-source text-to-speech '
-                'model). Apart from the opening and closing that say so, every word is the published text, approved by a human '
-                'editor. Tables and code are left out; the page is the authoritative version.')
-    desc = (f'{lead(st)}\n\n{what}\n\nThe study, its frozen protocol, data, code and reviews: {url}\n\n'
-            + (f'Chapters\n{chap}\n\n' if len(chs) >= 3 else '') + q.SIGNOFF)
+    # The chapters go last (Dec 22, 2026): they are navigation, and with them above the sign-off readers lost the limit.
+    desc = (f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
+            + (f'\n\nChapters\n{chap}' if len(chs) >= 3 else ''))
     # The title is the study's own (founder, Dec 16, 2026: no "(narrated summary)"); the AI voice is disclosed in the
     # description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
     title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
@@ -840,7 +861,9 @@ def main(argv):
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
-        desc = (f'{lead(st)}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
+        # Same shape as the narrated descriptions (Dec 22, 2026): under the question title, a repeated question line was
+        # read as the answer ("bigger coins have more keys to protect them", 1 of 12 in the feed test).
+        desc = f'{lead(st, question=False)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
         # Founder, Dec 14, 2026: the video post carries the finding; a second post under it links the full study (a reply on
         # Bluesky and Threads; TikTok and Instagram join the parts, so the link lands in the caption). X keeps its house
         # rule: no link (a link post costs about 13 times as much and reaches fewer people).
@@ -923,9 +946,9 @@ def main(argv):
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
                    + ', then an end card with the link.')[:1000]
-            desc = ('\n\n'.join(meta['lines']) + f'\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n'
-                    'Read by an AI-generated voice (Phonon, an open-source text-to-speech model) from the published text, approved by '
-                    'a human editor.\n\n' + q.SIGNOFF)
+            body = (lead(st, question=False) if angle == 'finding'
+                    else '\n\n'.join([LIMITS_HEAD] + list(meta['lines'])[:LIMITS_LINES]))
+            desc = f'{body}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
             L = [f'# Generated by tools/distribute/package.py and tools/media/shorts.py from studies/{slug}/ (published).',
                  '# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube only: outside the social posting caps.',
                  f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(d_off, q.VIDEO_TIME)}', 'platforms = ["youtube"]',

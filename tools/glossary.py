@@ -111,8 +111,8 @@ def body(S, root, reg_studies):
     topics = [t for t in data.get('topics', []) if any(x['topic'] == t['id'] for x in shown)]
     label = {t['id']: t['label'] for t in data.get('topics', [])}
     out = ['<div class="gl">', '<h1>Glossary</h1>',
-           '<p class="lede">What the words in our studies mean, in plain language, and exactly how we count each measure. '
-           'These are TEN\'s operational definitions: cite any entry by its link.</p>',
+           '<p class="lede">Plain meanings for the words in our Bitcoin studies, with the exact way we count each measure. '
+           'You can link to any entry.</p>',
            # Kept in English only: its text is the list of basic words, so each new word would restart every translation.
            (lambda w: '<!--en-only--><p>New to Bitcoin? Start with the basic words: ' + ', '.join(w) + '.</p><!--/en-only-->' if w else '')(
                [f'<a href="#{e(x["id"])}">{e(x["term"].split(" (")[0].lower())}</a>' for x in shown if x.get('topic') == 'words']),
