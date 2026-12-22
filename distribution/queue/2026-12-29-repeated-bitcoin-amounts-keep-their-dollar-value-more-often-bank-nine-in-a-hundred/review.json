@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-nine-in-a-hundred",
+ "post_sha256": "365c163b56bb625c90a8eefdd21f0b85f3b1f0b01b8b486b7e7dd8d073c4375c",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5a9523a52ef5b55d4609e26d821e9ef8393721e72bc1a69a0506e63c2304b871",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0232,
+ "usage": {
+  "prompt_tokens": 28484,
+  "completion_tokens": 8222,
+  "total_tokens": 36706,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6783,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures are supported. The Bluesky and Nostr versions need a limit sentence; the chart images themselves were not supplied for inspection.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Most repeated amounts on Bitcoin did not follow the dollar” has no sentence explaining what the finding cannot show. Readers could mistake the pattern for evidence about how people think.",
+   "fix": "Replace the last sentence with: “That does not show that anyone thinks in dollars.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Most repeated amounts on Bitcoin did not follow the dollar” opens directly with the result rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Repeated Bitcoin amounts might follow the dollar. Most did not.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart images were not supplied, so their visible source lines, labels and captions cannot be checked."
+ ],
+ "responses": {}
+}

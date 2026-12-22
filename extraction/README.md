@@ -45,6 +45,16 @@ python3 -I p006_scan.py --price price_close.json --cookie <RPC login file> --sta
 
 The study's `code/study006.py` bins those daily histograms by currency, and `code/p006-export.py` writes the two published tables from them (`data/daily006_x.csv.gz` and `data/daily006_n.csv.gz`); `code/rebuild.py` turns those tables into every published result. The export step also needs the daily exchange-rate file, which the study names with its fingerprint in `study.json` (`fx_file`). The study's data note was written before this program was published and still says it is not; that sentence is corrected with the study's next version.
 
+## collect013_odd.py (study: Do repeated bitcoin amounts now keep their dollar value?)
+
+The held-out collector. It reads every block's outputs and keeps, for receiving scripts in the held-out half only (plain SHA-256 of the script with an odd first byte), one short binary record per counted output under a run-only keyed hash of the script, so no script or address is stored. The study's protocol manifest lists its fingerprint.
+
+```
+python3 -I collect013_odd.py --cookie <RPC login file> --start 1 --end 980300 --workers 3 --work p013
+```
+
+Its records are deleted after the series are built and are never published. The series code and the analysis script that turned them into the study's `data/results.json` are frozen and not published, because their usage notes name internal machine settings; their fingerprints are in the study's protocol manifest. The study's `code/rebuild.py` turns `results.json` into every published table and chart.
+
 ## About the comments in the code
 
 The description at the top of each file is as it was written while we worked. It names tables by the internal numbers of the studies they were planned for, file locations in our private research record and example paths for the RPC login file. Those are working labels and examples; they reveal nothing about the node and do not change what the code does. Only published studies are in the research register.

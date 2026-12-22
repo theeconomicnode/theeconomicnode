@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery",
+ "post_sha256": "17658f1344383a0cbfcf22eb88c9fa2f16975f0d6ab619501d2c0e8e6c904469",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aac5187948622ace11547c15eb81ea3687713ffd1c9957a01ca0e536dab00f09",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0212,
+ "usage": {
+  "prompt_tokens": 27288,
+  "completion_tokens": 3031,
+  "total_tokens": 30319,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2560,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The finding does not say what links the amounts in each pair, and the separate caveat does not stand alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1 and discovery cards; X part 1",
+   "problem": "“100 pairs of repeated amounts” leaves out that the amounts were received at the same Bitcoin address. The 9-in-100 figure can read as applying to arbitrary pairs of repeated Bitcoin amounts.",
+   "fix": "Use: “In 2024–26, about 9 in 100 pairs of amounts received again and again at the same Bitcoin address kept their dollar value through big price swings.” Update the discovery cards too."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“What it doesn't show” points back to part 1, while “Keeping a dollar value” does not identify Bitcoin. The caveat cannot be understood on its own.",
+   "fix": "Move “Keeping a dollar value does not show that anyone thinks in dollars” into part 1. Make part 2 a study-link pointer on Bluesky and Nostr; cut part 2 on X."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Repeated bitcoin amounts” and “Picture 100 pairs” do not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “A bill can stay put while the exchange rate moves.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

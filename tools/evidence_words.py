@@ -32,7 +32,9 @@ RULES = [
 RX = [(re.compile(p, re.I), why) for p, why in RULES]
 # Pages that quote old wording on purpose or discuss other people's research, and exact technical uses.
 ALLOW_PAGES = ('corrections/', 'research-index/', 'methods/notes/when-a-transaction-is-not-a-payment/')
-ALLOW_TEXT = ('amounts sent to scripts', 'read "small amounts sent', 'and "large amounts sent', 'from the amount sent', 'and only then price things in')
+# 'recurring bitcoin payments same address': a literature-search query recorded verbatim in #13's materials (a record, not a claim).
+ALLOW_TEXT = ('amounts sent to scripts', 'read "small amounts sent', 'and "large amounts sent', 'from the amount sent', 'and only then price things in',
+              'recurring bitcoin payments same address')
 SKIP = re.compile(r'(^|/)(reviews|protocol|v\d[^/]*|es|pt-br|zh|ja|ko|tr|vi|hi|id|de|s|og)(/|$)')
 
 
