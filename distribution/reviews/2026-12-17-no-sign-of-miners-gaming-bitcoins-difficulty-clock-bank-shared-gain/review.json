@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain",
+ "post_sha256": "d157f2eb28e426cc9a4141b25a1b3758c251b1d5922bb02f33a2abb3a01d73a3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0246,
+ "usage": {
+  "prompt_tokens": 26084,
+  "completion_tokens": 4633,
+  "total_tokens": 30717,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4096,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication: the post does not identify Bitcoin as the subject and leaves out the study’s observed result.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A miner who slowed down before mining got easier” does not name Bitcoin. As written, the shared-gain claim can be read as applying to mining generally, rather than Bitcoin’s mining rule.",
+   "fix": "Replace “a miner” with “a Bitcoin miner”."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“An incentive, not something the data can show” ends the post without giving the study’s finding about whether a slowdown appeared.",
+   "fix": "Replace the final sentence with: “From 2009 to 2026, there was no meaningful slowdown on average. An average can hide what one miner did.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

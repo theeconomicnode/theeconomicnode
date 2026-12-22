@@ -1,0 +1,15 @@
+Rubric rating of short public texts. Use the Write tool once for your result. No other tools; do not open any other file.
+
+Each text below is shown to a newcomer on its own (a headline, chart title, caption, bullet or search result), with nothing else on screen. The reader knows only that bitcoin is "internet money whose price goes up and down" and reads on a phone.
+For each text, predict what six different such newcomers would do, using this rubric. Be a hard marker.
+- ok_of_6: how many of six would say back the main point and the limit, in their own words, correctly (0 to 6). Subtract readers who would stop at a word they cannot picture, or who would need another sentence to know what is compared with what.
+- misread_of_6: how many of six would walk away believing something the text does not say (coins or amounts turned into people or owners, a hint taken as proof, a cause where only a pattern is shown).
+- worst_phrase: the exact words most likely to stop a reader (empty if none).
+Write a JSON array, one object per text, to the output file named below and nothing else in it:
+{"item":"Q#","ok_of_6":0-6,"misread_of_6":0-6,"worst_phrase":"<exact words or empty>"}
+Then reply with one line: "written".
+
+TEXTS
+{ITEMS}
+
+Output file: {OUT}
