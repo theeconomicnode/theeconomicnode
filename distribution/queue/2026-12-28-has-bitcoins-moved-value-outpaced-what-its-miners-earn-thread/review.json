@@ -1,67 +1,43 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "319090734cedb9eb9b80b580237e04a91619b0b2a990ab893cf8fef7eb64ba4c",
+ "post_sha256": "2a7616355d8abf5cd4c98056e9ce90e19a4cd6962b7dcfa41894adfb00617558",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8de34232e472d69311156d07aa5acb36166e5c59a94222090c94d61c7376c2e3",
+ "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0149,
+ "reviewed_with": 3,
+ "cost_usd": 0.0063,
  "usage": {
-  "prompt_tokens": 25293,
-  "completion_tokens": 6899,
-  "total_tokens": 32192,
+  "prompt_tokens": 27707,
+  "completion_tokens": 7094,
+  "total_tokens": 34801,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5840,
+   "reasoning_tokens": 5452,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The findings and figures are supported. Part 3 needs a clearer reference, and the thread parts need voice adjustments.",
+ "verdict": "The figures and qualifications are supported. The thread’s structure does not follow the current default for social posts.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“The figure rises” refers to a figure that the standalone part has not identified as an amount of bitcoin moved for each bitcoin paid to miners.",
-   "fix": "Replace the sentence with: “The bitcoin moving for each bitcoin paid to miners rises when more bitcoin moves, and also when miners are paid less.”"
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Compare two daily totals” does not open with an everyday comparison or an expectation and its turn.",
-   "fix": "Use: “Think of a delivery company. You could compare its wage bill with the value of the parcels it carries. On a typical day, about 38 bitcoin moved for each bitcoin paid to miners in 2013–16; about 200 moved in 2024–25. A move doesn't always mean bitcoin changed owners.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“From 2013 to 2025, the bitcoin moving for each bitcoin paid to miners did not climb steadily” gives the finding without an everyday comparison or an expectation and its turn.",
-   "fix": "Use: “You might expect bitcoin moving for each bitcoin paid to miners to keep climbing. It did not. The 2020–24 period was above 2024–25, and that depends on very large transactions.”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Comparing bitcoin moved with what Bitcoin's miners are paid doesn't measure economic activity or safety” gives a limit and an explanation, but no study finding or everyday opening comparison.",
-   "fix": "Use: “Think of a delivery company comparing wages with parcel values. On a typical day, about 200 bitcoin moved for each bitcoin paid to miners in 2024–25, up from 38 in 2013–16. The comparison doesn't measure economic activity or safety.”"
+   "where": "Bluesky, Nostr and X, parts 1–3",
+   "problem": "The post opens with “Compare two daily totals” rather than an everyday comparison, then continues with two substantive parts instead of a single post and an optional study pointer.",
+   "fix": "Open with the study’s delivery-company comparison. Keep the finding and one limit in part 1; cut parts 2 and 3 and retain the study link on Bluesky and Nostr."
   }
  ],
  "could_not_verify": [
-  "Whether the images shown on Bluesky and Nostr retain the chart's source, units, date range and caption; only their alt text is supplied."
+  "The rendered image’s source line, labels, units and caption cannot be checked from the alt text."
  ],
  "responses": {}
 }

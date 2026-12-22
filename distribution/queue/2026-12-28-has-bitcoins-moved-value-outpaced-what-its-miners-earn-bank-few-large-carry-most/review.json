@@ -1,55 +1,55 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-few-large-carry-most",
- "post_sha256": "ca9c6365217e4da60f5c4547aea23e23825f8eff00396fe98fbe94b07fe18376",
+ "post_sha256": "2cd4988792170127fe21a322c79971b86f34df32ee3e15db5691af0f762084e2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8de34232e472d69311156d07aa5acb36166e5c59a94222090c94d61c7376c2e3",
+ "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0193,
+ "reviewed_with": 3,
+ "cost_usd": 0.0063,
  "usage": {
-  "prompt_tokens": 23767,
-  "completion_tokens": 2980,
-  "total_tokens": 26747,
+  "prompt_tokens": 27707,
+  "completion_tokens": 7094,
+  "total_tokens": 34801,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2560,
+   "reasoning_tokens": 5452,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures match the source, but the post needs a limit to help readers interpret recorded movements. The opening and explanation of miner pay could also be clearer for newcomers.",
+ "verdict": "The figures are supported. Add a limit so the recorded value is not mistaken for payments.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 10,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post gives the share of “value recorded as moving” without a limit. Readers may take the transactions as payments, though bitcoin can move without changing owners.",
-   "fix": "Add: “Bitcoin can move without changing owners.”"
+   "problem": "The post says transactions “carried 92% of the value recorded as moving” but gives no limit. Readers could take the value to represent payments.",
+   "fix": "Add: “This does not show that these were large payments.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “Like a few very valuable parcels, fewer than 2 in 1,000 Bitcoin transactions carried 92% of the value recorded as moving in 2020–24.”"
+   "problem": "“Miner pay” does not explain who Bitcoin miners are or what they do.",
+   "fix": "Replace “miner pay” with “pay for Bitcoin’s record-keeping.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Miner pay” does not explain to a newcomer what miners are paid to do.",
-   "fix": "Replace the second sentence with: “Each one moved more than about an hour of pay for keeping Bitcoin’s public record.”"
+   "problem": "The post leads directly with the statistic rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with the study’s delivery-company comparison, then give the finding and its limit."
   }
  ],
  "could_not_verify": [],
