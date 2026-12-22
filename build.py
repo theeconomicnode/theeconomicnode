@@ -250,6 +250,10 @@ def footer():
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
+        if head == 'About':
+            # Independent Research Review (founder, Dec 22, 2026): footer link only, English-only so the footers of
+            # translated pages, and their reviews, stay as they are.
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Independent Research Review</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -874,6 +878,18 @@ def nostr_json():
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'distribute'))
     from platforms import bech32_decode
     return json.dumps({'names': {'_': bech32_decode(npub, 'npub').hex()}}) + '\n'
+
+def mark_404_page():
+    """GoatCounter names a page by its canonical address, so every missing address was counted as one page, /404.html,
+    and the analytics could not say which address people asked for. The 404 page now counts as /not-found/<address asked
+    for> (December 22, 2026)."""
+    f = os.path.join(DIST, '404.html')
+    if not os.path.isfile(f) or not S.get('goatcounter'): return
+    d = open(f, encoding='utf-8').read()
+    tag = '<script data-goatcounter='
+    if tag in d and 'not-found' not in d:
+        d = d.replace(tag, "<script>window.goatcounter={path:function(){return '/not-found'+location.pathname}}</script>\n" + tag, 1)
+        open(f, 'w', encoding='utf-8').write(d)
 
 def analytics():
     gc = S.get('goatcounter')
@@ -3031,6 +3047,12 @@ def serve_versions():
             for card in glob.glob(os.path.join(folder, 'embed', 'finding-v*')):  # a published finding card never moves or changes
                 keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(card))
                 if not os.path.exists(keep): shutil.copy2(card, keep)
+            # Embed code and charts that this version published at the study's own embed address stay served there when the
+            # current version no longer writes them (a 404 on a chart someone embedded; link audit, Dec 22, 2026).
+            for emb in glob.glob(os.path.join(folder, 'embed', '*')):
+                keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(emb))
+                if os.path.isfile(emb) and not os.path.exists(keep):
+                    os.makedirs(os.path.dirname(keep), exist_ok=True); shutil.copy2(emb, keep)
             for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
                 url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
                 d = open(g, encoding='utf-8').read()
@@ -3918,6 +3940,7 @@ def build():
     chartbook_redirect()
     removed_page_redirects()
     short_links()
+    mark_404_page()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
@@ -3944,6 +3967,11 @@ def build():
         if s.get('published'):
             v = str(study_json(s['slug']).get('version') or s.get('version') or '1.0')
             open(os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/')), 'w').write(REUSE.version_badge_svg(v))
+    for s in REG['studies']:  # a kept version's press kit links its own badge: write one for every kept version too
+        if s.get('published'):
+            for v, _ in superseded_versions(s['slug']):
+                bp = os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/'))
+                if not os.path.exists(bp): open(bp, 'w').write(REUSE.version_badge_svg(v))
     atom, js = REUSE.data_feed(ROOT, S, REG)  # dataset change feed: releases, revisions, methodology changes, corrections
     open(os.path.join(DIST, 'data', 'feed.xml'), 'w', encoding='utf-8').write(atom)
     json.dump(js, open(os.path.join(DIST, 'data', 'feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -4366,6 +4394,24 @@ def anchor_check():
             if got is not None and html.unescape(frag) not in got: bad.append(f'{rel.lstrip("/")} -> {path or here}#{frag}: no such section')
     return sorted(set(bad))
 
+def dead_link_check():
+    """Every internal link and image on every built page, kept earlier versions included, and every address inside the
+    embed-code text files, lands on a file in the build. A missing one is a 404 for a reader (link audit, Dec 22, 2026:
+    kept versions linked chart and badge files that the current build no longer wrote)."""
+    base = re.escape(S['base_url']); bad = set()
+    def found(path):
+        path = urllib.parse.unquote(html.unescape(path)).split('#')[0].split('?')[0]
+        f = os.path.join(DIST, path.strip('/'))
+        return not path or os.path.isfile(f) or os.path.isfile(os.path.join(f, 'index.html'))
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) + glob.glob(os.path.join(DIST, 'research', '*', '**', '*-embed.txt'), recursive=True):
+        rel = os.path.relpath(f, DIST).replace(os.sep, '/')
+        if rel == '404.html': continue
+        doc = open(f, encoding='utf-8').read()
+        for u in re.findall(r'(?:href|src)=(?:"|&quot;)(?:' + base + r')?(/[^"#&\s][^"&\s]*?)(?:"|&quot;|#)', doc):
+            if u.startswith('//'): continue
+            if not found(u): bad.add(f'{rel} -> {u}: no such file')
+    return sorted(bad)
+
 def media_kit_check():
     """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
     figures against each study here, and that it links nowhere into GitHub."""
@@ -4517,6 +4563,7 @@ def check():
     bad += embed_check()
     bad += internal_number_check()
     bad += anchor_check()
+    bad += dead_link_check()
     bad += SHORT.problems(REG)
     bad += media_kit_check()
     bad += latest_check()
