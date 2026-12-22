@@ -1,59 +1,69 @@
 {
- "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
- "post_sha256": "e8aa793632507ef6f4a05e15c95e989dd05de49afe96937044ba1a87211a538d",
- "reviewer": "openai",
- "model": "gpt-6.1-terra",
- "date": "2026-12-22",
- "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
- "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0076,
- "usage": {
-  "prompt_tokens": 27220,
-  "completion_tokens": 6746,
-  "total_tokens": 33966,
-  "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
-   "audio_tokens": 0
+  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
+  "post_sha256": "e1ee34cd59dfe5567b949ff4879f6ab4a29db405b858631f985ea6b555c61ff5",
+  "reviewer": "openai",
+  "model": "gpt-6.1-terra",
+  "date": "2026-12-21",
+  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+  "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+  "source_sent": true,
+  "reviewed_with": 2,
+  "cost_usd": 0.0131,
+  "usage": {
+    "prompt_tokens": 25669,
+    "completion_tokens": 5352,
+    "total_tokens": 31021,
+    "prompt_tokens_details": {
+      "cached_tokens": 8285,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4071,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
   },
-  "completion_tokens_details": {
-   "reasoning_tokens": 5382,
-   "audio_tokens": 0,
-   "accepted_prediction_tokens": 0,
-   "rejected_prediction_tokens": 0
+  "verdict": "Blocks publication: the first part uses the study\u2019s special meaning of \u201ccoins\u201d without explaining it. Each part also needs more context to stand alone.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "rule": 8,
+      "where": "Bluesky, Nostr and X, part 1",
+      "problem": "\u201cA clear bump of coins\u201d uses \u201ccoins\u201d in the study\u2019s special sense without explaining it in this part. The definition in part 2 does not travel with part 1.",
+      "fix": "Change the first use to \u201ccoins (separate pieces of bitcoin).\u201d"
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "rule": 8,
+      "where": "Bluesky, Nostr and X, part 1",
+      "problem": "\u201cThe bump had shrunk to about a seventh\u201d does not name the 2015\u201318 comparison period or explain what the bump counts.",
+      "fix": "Say that in 2015\u201318 about 26 more hour-old coins were spent per 100 expected, compared with about 4 in 2022\u201325, or close to none on a second way of working it out."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "rule": 10,
+      "where": "Bluesky, Nostr and X, part 1",
+      "problem": "The old waiting rule is placed next to the shrinking \u201cbump\u201d without the study\u2019s qualification that the record cannot show whether anyone waited. A reader seeing this part alone could take the pattern as evidence of people\u2019s waiting decisions.",
+      "fix": "Add: \u201cBitcoin\u2019s record shows coins, not people, so it cannot show that anyone ever waited an hour, or waits less now.\u201d"
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "rule": 8,
+      "where": "Bluesky, Nostr and X, part 2",
+      "problem": "\u201cAnyone ever waited an hour, or waits less now\u201d gives the limitation without the finding or the reason for focusing on an hour. This part cannot fully stand alone.",
+      "fix": "Add that coins about an hour old were spent unusually often in 2015\u201318 and that the extra spending was much smaller in 2022\u201325."
+    }
+  ],
+  "could_not_verify": [
+    "The attached chart\u2019s visible source line, title, axis labels, date range and caption cannot be checked from the alt text alone."
+  ],
+  "responses": {
+    "F1": "rejected: founder-approved plain launch post (Dec 21, tested against the longer version with 12 readers); 'coins' is defined in part 2 and the brief for social posts no longer requires a definition in every part (public PR 757)"
   }
- },
- "verdict": "Hold: the first part connects the finding to waiting without saying the record cannot establish that anyone waited. The substantive second part also lacks the finding it qualifies.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Wait an hour before trusting a Bitcoin transaction” is followed by the coin-spending finding without a limit saying that the record cannot show whether anyone waited. The separate second part does not supply that limit to a reader seeing part 1 alone.",
-   "fix": "Replace part 1 with: “An old rule of thumb: wait an hour before trusting a Bitcoin transaction. In 2015–18, coins were spent unusually often about an hour after arriving. By 2022–25 that pattern had mostly faded. The record cannot show whether anyone ever waited.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Once showed a clear bump” and “shrunk to about a seventh” do not identify the earlier period against which the later result is compared.",
-   "fix": "Name 2015–18 as the earlier period."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“It cannot show that anyone ever waited an hour” and “what wait is safe” give limits without the finding or enough context to explain what the wait concerns. This is a substantive thread part, not just a link pointer.",
-   "fix": "On Bluesky and Nostr, replace part 2 with “The study, with its data and limits:” and the study link. On X, cut part 2."
-  }
- ],
- "could_not_verify": [
-  "The shared chart image was not supplied, so whether the Bluesky and Nostr images retain their source, units and caption cannot be checked from the alt text alone."
- ],
- "responses": {}
 }

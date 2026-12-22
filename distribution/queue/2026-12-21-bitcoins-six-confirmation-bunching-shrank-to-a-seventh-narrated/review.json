@@ -1,59 +1,53 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "75c1cca8b1cf8315276a422b1afde76b670e64ccab275f8621c3182080b03a63",
+ "post_sha256": "7609bb4566fe1066e804019fd0a8253c4197d77faa940c01710666815cc6ce12",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
+ "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0076,
+ "reviewed_with": 1,
+ "cost_usd": 0.0437,
  "usage": {
-  "prompt_tokens": 27220,
-  "completion_tokens": 6746,
-  "total_tokens": 33966,
+  "prompt_tokens": 25165,
+  "completion_tokens": 3702,
+  "total_tokens": 28867,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5382,
+   "reasoning_tokens": 3310,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the unexplained research jargon. The video title also needs to say what the hour is measured from.",
+ "verdict": "The research summary preserves the finding and its main limits. The video alt text should describe the chart, and the description repeats a caveat.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description",
-   "problem": "“The study, its frozen protocol, data, code and reviews” leaves the research term “frozen protocol” unexplained.",
-   "fix": "Replace the link introduction with “The study, with its data and limits:”"
+   "severity": "major",
+   "rule": 5,
+   "where": "YouTube video alt text",
+   "problem": "The alt text mentions “the study's key chart” but does not say what the chart shows or give its period.",
+   "fix": "Add: “Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old than nearby ages predict.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“After an hour, was bitcoin spent more often than usual?” does not say an hour after what.",
-   "fix": "“Was bitcoin spent unusually often about an hour after arriving?”"
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description",
-   "problem": "The description opens with a question rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four. Then that bump fades.” Follow with the finding."
+   "where": "YouTube part 1",
+   "problem": "“Bitcoin's record cannot show whether anyone did: it shows coins, not people” repeats the following limit paragraph.",
+   "fix": "Change the sentence to: “No rule of Bitcoin ever required it.”"
   }
  ],
  "could_not_verify": [
-  "The recording was not supplied, so its voice model, exact narration, duration, chapters, subtitles and chart presentation cannot be checked."
+  "Whether the video contains the stated narration, subtitles, chapters and chart, or retains the chart’s source, units, date range and caption; the video was not supplied.",
+  "Whether Phonon is an open-source text-to-speech model or a human editor approved every word of the narration.",
+  "Whether the full study is available in the podcast."
  ],
  "responses": {}
 }

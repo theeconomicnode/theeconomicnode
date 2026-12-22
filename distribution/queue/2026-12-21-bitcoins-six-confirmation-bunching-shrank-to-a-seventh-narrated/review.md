@@ -1,14 +1,12 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 4 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
 
-Hold for the unexplained research jargon. The video title also needs to say what the hour is measured from.
+The research summary preserves the finding and its main limits. The video alt text should describe the chart, and the description repeats a caveat.
 
 ## Findings
 
-- **F1** (critical, rule 8, YouTube description): “The study, its frozen protocol, data, code and reviews” leaves the research term “frozen protocol” unexplained.  
-  Fix: Replace the link introduction with “The study, with its data and limits:”
-- **F2** (major, rule 8, Video title): “After an hour, was bitcoin spent more often than usual?” does not say an hour after what.  
-  Fix: “Was bitcoin spent unusually often about an hour after arriving?”
-- **F3** (minor, rule 0, YouTube description): The description opens with a question rather than an everyday comparison or an expectation and its turn.  
-  Fix: Open with: “Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four. Then that bump fades.” Follow with the finding.
+- **F1** (major, rule 5, YouTube video alt text): The alt text mentions “the study's key chart” but does not say what the chart shows or give its period.  
+  Fix: Add: “Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old than nearby ages predict.”
+- **F2** (minor, rule 0, YouTube part 1): “Bitcoin's record cannot show whether anyone did: it shows coins, not people” repeats the following limit paragraph.  
+  Fix: Change the sentence to: “No rule of Bitcoin ever required it.”
