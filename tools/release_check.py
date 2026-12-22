@@ -554,6 +554,9 @@ SEARCH_FILLER = re.compile(r'(?:[:?.,]\s*|\s[-|–]\s*)(evidence|analysis|explai
 SEARCH_HYPE = re.compile(r'\b(proves?|proven|debunk\w*|definitive\w*|shocking|surprising|ultimate|everything you need|'
                          r'the truth|secret\w*|must[- ]read|game[- ]chang\w*|revolutionar\w*)\b', re.I)
 
+# Founder, Dec 22, 2026: a title leads with the economic question, the finding or the simplest interesting hook, never a label.
+TITLE_LABEL = re.compile(r',\s*by\s+[\w\s-]+$', re.I)
+
 def search_title_errors(meta):
     t = (meta.get('search_title') or '').strip(); h = (meta.get('title') or '').strip(); bad = []
     if not t:
@@ -566,6 +569,8 @@ def search_title_errors(meta):
         bad.append(f'search_title ends in a filler word ("{m.group(1)}"): name the subject the way searchers do instead')
     if t and (m := SEARCH_HYPE.search(t)):
         bad.append(f'search_title uses promotional or overclaiming wording ("{m.group(0)}")')
+    if h and TITLE_LABEL.search(h):
+        bad.append('headline (study.json title) is a topic label ("..., by size"), not the economic question, the finding or a simple hook (READING-ORDER.md "Titles")')
     if len(h) > TITLE_MAX:
         bad.append(f'headline (study.json title) is {len(h)} characters (want at most {TITLE_MAX}: shorter, plain, same finding)')
     return bad

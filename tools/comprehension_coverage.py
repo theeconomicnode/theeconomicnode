@@ -18,7 +18,7 @@ STUDY_PAGE = ['studies/*/study.json', 'studies/*/index.html', 'studies/*/code/st
               'content/*.html', 'content/**/*.html', 'glossary.json', 'dist/**/index.html']
 EXCLUDED = {   # pattern: reason
     'distribution/*.md': 'writing rules for authors, not reader text',
-    'distribution/queue/*/review.*': 'review records', 'distribution/held/*/review.*': 'review records',
+    'distribution/reviews/*/review.*': 'review records of posts already sent', 'distribution/queue/*/review.*': 'review records', 'distribution/held/*/review.*': 'review records',
     'distribution/held/*/video.json': 'video build data; the captions are read from distribution/media',
     'distribution/queue/*/*.png': 'pictures (their words come from postcards.toml and the post text)',
     'distribution/pipeline.json': 'machine state', 'distribution/media-hold.json': 'machine state',
