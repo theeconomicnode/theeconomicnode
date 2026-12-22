@@ -320,7 +320,7 @@ The X authorisation from step 4 didn't include permission to upload media. Run s
    curl -fsSL https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/main/tools/distribute/youtube_auth.py | python3 -I -
    ```
 6. In the `distribution` environment: secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (from the file, then `shred -u ~/youtube-theeconomicnode.txt`); variables `YOUTUBE_ENABLED` = `true` and `VIDEO_ENABLED` = `true`.
-7. **The audit.** Until Google audits the project, YouTube locks every API upload to private, with no appeal. Submit the audit form once: https://support.google.com/youtube/contact/yt_api_form. Describe exactly what it does: "Uploads one short captioned chart video per published research study to our own channel; no other users; no data collected." Google gives no timeline. Until it passes, the uploads exist but stay private; the Bluesky and X videos are unaffected. When it passes and the uploads are public, an agent sets `podcast.youtube_public` to `true` in `site.json`, which turns on the "Watch the narrated study on YouTube" link on study pages.
+7. **The API compliance review (closed Dec 21, 2026).** Google's YouTube API Services team closed the review with this reply: videos uploaded through the API are not automatically private, so privacy is set explicitly on every upload (`status.privacyStatus` in `platforms.youtube`, currently `public`); an upload costs 1 quota unit (no longer 1,600), and the project's standard limit is 100 upload requests a day, far above our one or two a day. A further quota increase would need Google's quota request form; none is needed. Older notes that say uploads stay private until an audit passes are out of date. When the first upload is confirmed public on the channel, an agent sets `podcast.youtube_public` to `true` in `site.json`, which turns on the "Watch the narrated study on YouTube" link on study pages.
 
 ## 13. Podcast: list the show on Apple Podcasts and Spotify (10 minutes, once; approved December 10, 2026)
 
@@ -477,23 +477,9 @@ The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub
 
 That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
 
-## 22. Substack: each study posted and emailed on its own (10 minutes, once; approved December 16, 2026)
+## 22. Substack: retired (December 22, 2026)
 
-**Current rule (founder, Dec 19, 2026: "per release on substack"):** every new study is posted to Substack on its own and emailed to Substack subscribers, up to 4 a week at release pace. Older studies (published before Dec 16) are backfilled silently, one a day, with no email. The Monday digest is Buttondown's one weekly email only and is not copied to Substack. The "One email a week" signup promise applies to the site and Buttondown signup, not Substack. Check opens and unsubscribes after about a month (about Jan 19, 2027). The paragraphs below describe the setup; where they say the digest is copied, this rule wins.
-
-Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
-
-Earlier studies are posted too, one a day, oldest first, until Substack holds every published study (workflow substack.yml, founder December 16, 2026); a digest whose studies are all already there is not copied again. The same workflow's `check` task confirms the cookie works.
-
-**Where it runs (Dec 16, 2026):** Substack's Cloudflare bot check turns GitHub's servers away, so the posting runs once a day on the founder's PC from his own home connection (research repo `pc/substack-run.sh`, timer `econ-substack`), with the cookie in a private file on the PC. When Substack signs the cookie out, paste a fresh one into that file (the install note in the research repo says how); the GitHub secret is then only used by the manual `check` task.
-
-1. Go to https://substack.com and sign up with the research mailbox (research@mail.theeconomicnode.com). Name: "The Economic Node", never a personal name.
-2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding money through Bitcoin, one finding at a time." Skip importing subscribers and skip paid plans.
-3. On a computer, while signed in to Substack in Chrome, Edge or Firefox: press F12 → **Application** tab (Firefox: **Storage**) → **Cookies** → `https://substack.com` → click `substack.sid` and copy its **Value**.
-4. GitHub: **Settings → Environments → distribution → Add environment secret**: name `SUBSTACK_COOKIE`, value the copied text. Save.
-5. GitHub: **Settings → Secrets and variables → Actions → Variables**, twice: `SUBSTACK_PUBLICATION_URL` = your publication's address (for example `https://theeconomicnode.substack.com`), and `SUBSTACK_ENABLED` = `true`.
-
-That's all. The next Monday digest is copied to Substack after the email goes out; earlier digests are not back-posted.
+The founder deleted the Substack account on December 22, 2026. The posting code, its workflow and the daily job on the PC are removed. Nothing to set up. If the GitHub environment still holds the secret `SUBSTACK_COOKIE` or the variables `SUBSTACK_PUBLICATION_URL` and `SUBSTACK_ENABLED`, they can be deleted; nothing reads them.
 
 ## 23. Release signing key: keep it in GitHub only (2 minutes, once; approved December 19, 2026)
 
