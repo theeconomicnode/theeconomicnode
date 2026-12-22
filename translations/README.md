@@ -97,3 +97,5 @@ From the ten-language audit (six simulated native readers per language, plus a b
 
 
 `translations/lint-extra.json` (Dec 20, 2026) holds extra per-language lint patterns from the same audit (own-page names, words never used for coins, typography, particles). They are read by `lint_pairs` next to `LINT` in translation.py and only ever warn; an optional `en_trigger` regex on the English limits a rule to segments where it applies.
+
+**Held languages (founder, audit item T3, Dec 20, 2026; kept Dec 22, 2026).** Study pages in the languages listed in `translations/held.json` (hi, tr, id) are not translated yet. `translate.py check` reports their incomplete study pages as WAIT ("held on purpose"), not FAIL, so the held languages never turn the check red on a pull request for the other seven languages; build.py still keeps them offline. Notes and site pages in these languages are not held. Lifting the hold means emptying the list in `held.json`.
