@@ -1,0 +1,399 @@
+{
+ "id": "F96",
+ "slug": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+ "kind": "study",
+ "title": "Do bigger Bitcoin coins have locks with more keys?",
+ "version": "1.0",
+ "date": "2026-12-22",
+ "reader_question": "Do bigger Bitcoin coins more often have a lock that names several keys?",
+ "question": "From 2013 to December 17, 2025, how did the share of single-coin spends on Bitcoin showing a multisig pattern differ by the coin's size in bitcoin, did it rise from the smallest size band to 0.1–1 bitcoin, did it rise further above that, and does the pattern hold when coins are grouped by dollar value?",
+ "short_answer": "From 2017 to 2025, mid-sized Bitcoin coins spent alone showed a lock naming several keys over four times as often as tiny ones. Some locks on a newer coin type may be hidden.",
+ "finding_sentence": "On Bitcoin, mid-sized coins spent alone showed a lock naming several keys over four times as often as tiny ones in 2017–25; some may be hidden.",
+ "does_not_show": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.",
+ "why_it_matters": "Stricter sign-off for bigger sums is an old habit in money, from company checks to bank transfers.",
+ "for_you": "If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. From 2017 on, tiny coins least often showed a several-key lock, and coins of about 0.1 to 10 bitcoin most often. How often a lock shows depends on how coins are grouped, so this is not a finding about how holders protect their coins or how anyone should lock theirs. It does not explain or predict price.",
+ "discovery": {
+  "number": "Four times: mid vs tiny",
+  "sentence": "On Bitcoin, mid-sized coins spent alone showed a lock naming several keys over four times as often as tiny ones in 2017–25; some may be hidden."
+ },
+ "quote_line": {
+  "finding": "On Bitcoin from 2017 to 2025, mid-sized coins (0.1 to 1 bitcoin) spent alone showed a several-key lock more than four times as often as tiny coins (under 0.01 bitcoin).",
+  "limit": "A newer format may hide some locks in 2023–25, and a coin's size is not anyone's wealth."
+ },
+ "surprise": {
+  "text": "Grouped by dollar value on the day, the climb carried on in 2020–25.",
+  "chart": "dollars.svg"
+ },
+ "counterargument": "Exchanges and other services can move coins for many customers at once, so one service's habits could look like a pattern across sizes.",
+ "finding_type": "confirmed-narrower",
+ "outcome": "Consistent across eras",
+ "unit": "Inputs of single-input transactions (spends of one coin), by coin size band and period",
+ "population": "Every input of every non-coinbase transaction outside the 1-in-100 discovery sample (about 99 in 100 transactions), 2013-01-01 to 2025-12-17; primary population: single-input spends",
+ "period": "2013-01-01 to 2025-12-17",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   214563,
+   928332
+  ],
+  "block_range_note": "first block of 2013-01-01 and last block of 2025-12-17 by block timestamp (UTC)",
+  "scan_code_sha256": "1b3152eed2c3ccc42712488a3787065ebfbafe9269efb93f5d8d4075a915c904",
+  "test_code_sha256": "637422fb3688475ea841929923a4bddeaea16e13b11eda8b632b3cc8fa804502",
+  "results_sha256": "b19a81e5b702a7806e9285db4c186401c7d974b9fbbee9c08aa5537d7916e320",
+  "original_results_sha256": "dc4c5d6244495c4034451f71adc0a15b7a5f33ea0d4a8552eb9cfda4dece1f7f",
+  "run_utc": "2026-12-20T02:30Z",
+  "rerun_utc": "2026-12-20T12:49Z",
+  "rerun_note": "Protocol-seed rerun (code/rerun_seed_f96.py): the frozen code seeded era k with 20261219 + k; the rerun used 20261219 for every era. No label and no point estimate changed.",
+  "price_input_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "price_input": "daily USD closing price from Bitview (bitview.space), not redistributed"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "f68d774346bc4adda394b8a5d5c3f3b24b1fc4c139567507c2df0f3d2626c8fb",
+  "manifest": "protocol/MANIFEST-PF96.txt",
+  "manifest_sha256": "d01cbe92fc68f76d79f7273037233558c06fff0d7e8305f4b82764e6dd5cc53f",
+  "timestamped_utc": "2026-12-19T01:07Z"
+ },
+ "freshness_pending": {
+  "reason": "The protocol fixed the period at 2013-01-01 to 2025-12-17 before the run; transactions from December 18, 2025 on were seen during exploration and are not used (evidence class C).",
+  "needs": "A forward test on later years, published as a separate update."
+ },
+ "limitations": [
+  "A newer coin type can hide a several-key lock, so the true share may be higher.",
+  "We read the lock's setup, not the keys that signed, and we may miss one kind of lock.",
+  "Grouped by size in bitcoin, bigger coins showed no big further rise. Grouped by dollar value, the picture differs, so we report both.",
+  "Coins are not people. A coin is not someone's savings, and a spend is not a purchase, so services and wallets could explain the pattern.",
+  "Taproot can make a multisig spend look like a one-key spend. In a what-if where every one-key Taproot spend hid a lock, the 2023–25 climb from tiny coins reverses as a point estimate (not a statistical reversal); for 2017–22 the what-if leaves it in place.",
+  "The classifier reads each lock's written pattern, not how many keys actually signed; it also counts 1-of-n patterns and misses one Taproot script form.",
+  "Only coins spent in the period are in the data; coins that never move are not counted.",
+  "Evidence class C: exploration saw a 1-in-100 sample of every year, so the held-out run is sampling validation, not a test on later years.",
+  "The 100 bitcoin or more band has few spends; its single figures carry little weight.",
+  "Seed deviation: the frozen code seeded each era with 20261219 + k; a rerun with the protocol seed changed no label or point estimate."
+ ],
+ "references": [
+  {
+   "citation": "Bitcoin Data Labs (2026), When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026, arXiv 2612.21075",
+   "url": "https://arxiv.org/abs/2612.21075"
+  },
+  {
+   "citation": "Glassnode Studio, Spent Output Types Share (chart)",
+   "url": "https://studio.glassnode.com/charts/transactions.SpentOutputTypesShare"
+  }
+ ],
+ "keywords": [
+  "multisig",
+  "custody",
+  "coin size",
+  "Taproot",
+  "key management"
+ ],
+ "charts": [
+  {
+   "file": "gap.svg",
+   "figure": "chart-gap",
+   "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
+   "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
+  },
+  {
+   "file": "bands.svg",
+   "figure": "chart-bands",
+   "caption": "One line for each of four periods between 2013 and 2025: the share of Bitcoin coins showing a lock naming several keys, by coin size. Coins spent together with others are left out.",
+   "alt": "A chart with a line per period. Bitcoin coins showing a lock naming several keys are most common at 0.1 to 10 bitcoin, about 21% to 24% in 2017 to 2022 and 11% in 2023 to 2025.",
+   "page_only": true
+  },
+  {
+   "file": "dollars.svg",
+   "figure": "chart-dollars",
+   "caption": "In 2020 to 2025, Bitcoin coins worth more dollars more often showed a lock naming several keys, up to tens of thousands of dollars. Dollars use the day's closing price.",
+   "alt": "Line chart of Bitcoin coins spent alone that showed a several-key lock, by dollar value on the day (under $100 up to $1m+), in four periods. In 2020–22 the share rises from 3.8% to 28.9% at $10k–100k; in 2023–25, from 0.3% to 12.4%.",
+   "page_only": true
+  },
+  {
+   "file": "taproot.svg",
+   "figure": "chart-taproot",
+   "caption": "A newer format can hide that a coin showed a lock naming several keys. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.",
+   "alt": "Two lines. For small coins the share seen showing a lock naming several keys is under 5%, but it could be near 19%. For mid-sized coins it is 11%, and could be 16%.",
+   "page_only": true
+  }
+ ],
+ "key_chart": {
+  "file": "gap.svg",
+  "figure": "chart-gap",
+  "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
+  "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
+ },
+ "measures": [
+  "revealed-multisig-share-by-coin-size"
+ ],
+ "open_questions": [
+  {
+   "id": "multisig-after-thefts",
+   "text": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "origin": {
+    "type": "literature",
+    "ref": "Bitcoin Data Labs (2026)",
+    "note": "Prior work timed moves after thefts; this study measures levels by size, not responses to events."
+   }
+  },
+  {
+   "id": "multisig-services-share",
+   "text": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The study cannot separate services from individual holders."
+   }
+  }
+ ],
+ "what_it_adds": "In the work we read, we found no comparison of multisig patterns across amount bands that allows for the newer hidden format.",
+ "changelog": [
+  {
+   "date": "2026-12-22",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-20",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-20.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-20",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-20.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Bitcoin Data Labs (2026), When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026, arXiv 2612.21075",
+   "status": "read",
+   "how": "abstract page and full text, read December 20, 2026",
+   "url": "https://arxiv.org/abs/2612.21075",
+   "relation": "context",
+   "data": "dormant spends after wallet-flaw disclosures, matched controls",
+   "period": "2013 to 2026",
+   "finding": "Multisig vaults moved later than single-key coins after a 2026 theft, larger vaults later still; no multisig coin was drained.",
+   "comparison": "Timing of moves by setup after salient losses; does not measure how common multisig is by amount."
+  },
+  {
+   "citation": "Glassnode Studio, Spent Output Types Share (chart)",
+   "status": "read",
+   "how": "chart and its description, read December 17 and 20, 2026",
+   "url": "https://studio.glassnode.com/charts/transactions.SpentOutputTypesShare",
+   "relation": "context",
+   "data": "spent outputs by script type",
+   "period": "2009 to present",
+   "finding": "Share of spent coins in each script format over time.",
+   "comparison": "Script formats mix multisig with other uses and are not split by amount; we classify revealed multisig patterns and band by amount."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-20",
+  "where": [
+   "prior research check when the study opened (December 18, 2026)",
+   "stage B reading before the freeze (December 17 to 18, 2026)",
+   "final comparison after the run (December 20, 2026)"
+  ],
+  "terms": [
+   "bitcoin multisig share by amount",
+   "script type by output value",
+   "Taproot key path multisig hiding",
+   "security demand by stake bitcoin"
+  ],
+  "not_included": [
+   {
+    "citation": "Swambo (2022), Evolving Bitcoin Custody, PhD thesis, King's College London",
+    "reason": "custody design, no on-chain measurement to compare"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "2-of-2 locks not counted as multisig",
+   "result": "holds",
+   "note": "Low-end ratios 5.44 (2017–19), 7.38 (2020–22)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Only 2-of-2 and 2-of-3 counted (other m-of-n left out)",
+   "result": "holds",
+   "note": "Ratios 4.11, 5.72, 24.4 against 4.23, 5.78, 23.66."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Weighted by coin value instead of counts",
+   "result": "holds",
+   "note": "Ratios 4.0, 6.0, 11.9."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Taproot ceiling (every single-signature Taproot spend hid a multisig lock)",
+   "result": "fails",
+   "note": "2023–25 ratio 0.86, insufficient evidence; 2017–19 and 2020–22 hold."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Dollar bands instead of bitcoin bands",
+   "result": "holds",
+   "note": "The climb from small coins appears in every period, including 2013–16."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Spends of 2 to 9 coins (each coin banded by its own size)",
+   "result": "weakens",
+   "note": "Ratios 2.22, 2.50, 4.28."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Spends of 10 or more coins",
+   "result": "fails",
+   "note": "Below the doubling in every period."
+  },
+  {
+   "finding": "F1",
+   "alternative": "P2WSH format only",
+   "result": "weakens",
+   "note": "Ratios 1.27, 2.35, 3.50."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Bootstrap rerun with the protocol seed",
+   "result": "holds",
+   "note": "No label or point estimate changed."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Taproot ceiling for 2023–25 (hidden locks counted)",
+   "result": "fails",
+   "note": "Coins under 0.01 bitcoin would reach 18.4%, above 2017–19: the fall may be hiding, not less use."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Dollar bands instead of bitcoin bands",
+   "result": "fails",
+   "note": "Contradicted in 2020–22 and 2023–25: the share kept rising to $10,000–100,000."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Change outputs, consolidation and fee-driven coin selection sorting coins into sizes",
+   "result": "not tested",
+   "note": "Not tested. Wallet mechanics could produce a pattern across sizes without any difference in how coins of each size are held."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Age of the script formats in use at each coin size",
+   "result": "not tested",
+   "note": "Not tested. The P2WSH-only check looks at one format; no check holds the format mix fixed across sizes."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Verifying that the spending path needed several signatures",
+   "result": "not tested",
+   "note": "Not tested. The classifier reads the m-of-n pattern; it does not check how many keys had to sign, and it does not recognise Taproot script-path thresholds."
+  },
+  {
+   "finding": "F1",
+   "alternative": "One or a few services producing most multisig spends in a band",
+   "result": "not tested",
+   "note": "Not tested. Services cannot be identified from the chain."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Single-coin spends of 0.1–1 bitcoin showed multisig locks 4.23 times as often as coins under 0.01 bitcoin in 2017–19 (95% interval 3.43 to 5.01), 5.78 in 2020–22 (5.22 to 6.34) and 23.66 in 2023–25 (19.96 to 28.40); the 2023–25 result does not survive the Taproot ceiling.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF96 H1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "Grouped by bitcoin size, bands above 0.1–1 bitcoin showed no rise of 50% or more in 2017–19, 2020–22 or 2023–25 (2013–16 was not settled); grouped by dollar value, the share kept rising in 2020–25.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF96 H2"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The visible share fell at every size from 2017–19 to 2023–25, steepest in relative terms for coins under 0.01 bitcoin (5.0% to 0.5%); this is not a measured fall in multisig use.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF96 descriptive (secondary)"
+   }
+  }
+ ],
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "custody",
+   "authorization"
+  ],
+  "measurement": [
+   "revealed multisig share by coin size"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Bitcoin Data Labs (2026)",
+   "text": [
+    "Bitcoin Data Labs (2026, arXiv 2612.21075)"
+   ],
+   "url": "https://arxiv.org/abs/2612.21075"
+  },
+  {
+   "name": "Glassnode",
+   "text": [
+    "Glassnode's chart of spent output types"
+   ],
+   "url": "https://studio.glassnode.com/charts/transactions.SpentOutputTypesShare"
+  },
+  {
+   "name": "Bitview",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  }
+ ],
+ "search_title": "Do bigger Bitcoin coins have locks with more keys?",
+ "search_description": "On Bitcoin in 2017–25, mid-sized coins showed multisig locks (naming several keys) over four times as often as tiny coins. A newer format may hide some.",
+ "at_a_glance": {
+  "question": "On Bitcoin, when a single coin is spent, does the share revealing a multisig lock rise with the coin's size, and does it keep rising for the biggest coins?",
+  "data": "Every input of every non-coinbase transaction, January 1, 2013 to December 17, 2025, read from a full node by a frozen, published scan; the 1-in-100 discovery sample is set aside",
+  "sample": "About 99 in 100 transactions, left out of exploration; single-input spends in six coin sizes and four periods, from 876,570 inputs (100+ BTC, 2023–25) to 303,607,620 (under 0.01 BTC, 2023–25)",
+  "measure": "Share of single-input spends whose script or witness shows an m-of-n multisig pattern, by coin size and period; H1 ratio = share at 0.1–1 BTC ÷ share under 0.01 BTC; H2 ratios = larger sizes ÷ 0.1–1 BTC",
+  "result": "H1 ratio: 4.23 in 2017–19 (95% block-bootstrap interval 3.43 to 5.01), 5.78 in 2020–22 (5.22 to 6.34), 23.66 in 2023–25 (19.96 to 28.40). H2: every simultaneous 95% upper bound is below 1.5 in those three periods",
+  "set_in_advance": "Two hypotheses with their bars, timestamped on Bitcoin the day before the run, after exploring a 1-in-100 sample of every year. A seed deviation in the first run was corrected by a rerun; no label or point estimate changed. Same history, not later data",
+  "verdicts": [
+   "H1, multisig several times as common at 0.1–1 BTC as under 0.01 BTC: holds in 2017–19, 2020–22, 2023–25",
+   "H2, no rise of 50% or more above 0.1–1 BTC: holds in the same three periods",
+   "2013–16: insufficient evidence",
+   "Outcome: consistent across eras"
+  ],
+  "main_threat": "What spending reveals, not how coins are held: Taproot single-signature spends can hide multisig, and counting all of them reverses the 2023–25 ratio (0.86). Grouped by dollar value, bigger coins keep climbing, so H2 holds in bitcoin bands only"
+ }
+}
