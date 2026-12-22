@@ -1,47 +1,55 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "ff99ffae71ebf5df87a53f2bb01fdb9d33d98619547f34dadab9acebcf9eacbe",
+ "post_sha256": "6203d55101340e3d9c25c7ada165b9803e59c7647e179538c5408871f5fa44c2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "b2ae9bd63b2df205cc4cef012072c87cc35aec58af2e6f4272d76069fc5c5698",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0213,
+ "cost_usd": 0.024,
  "usage": {
-  "prompt_tokens": 25087,
-  "completion_tokens": 3499,
-  "total_tokens": 28586,
+  "prompt_tokens": 25099,
+  "completion_tokens": 4586,
+  "total_tokens": 29685,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3139,
+   "reasoning_tokens": 4095,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its limits are supported. The opening needs the house comparison or expectation, and one claim-table citation is misquoted.",
+ "verdict": "The finding and its limit are supported, but the fraction needs a clearer explanation for a newcomer. The claim table also misquotes its source field.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Use the page’s comparison: “Picture parcels leaving a warehouse: more leave three days after arriving than just before or after. In 2015–18, Bitcoin coins showed a similar pattern at about an hour old. By 2022–25, the pattern had mostly faded. The record cannot show who moved the coins or why.”"
+   "problem": "“That pattern had mostly faded: by one measure to about a seventh” does not clearly say that the fraction describes the excess at about an hour, not the frequency of all bitcoin moving at that age.",
+   "fix": "Say: “In 2015–18, more bitcoin coins moved about an hour after arriving than just before or after. By 2022–25, the difference was about a seventh as big, or almost nothing by another measure.”"
   },
   {
    "id": "F2",
-   "severity": "note",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In 2015–18” opens directly with the finding, rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Picture parcels leaving a warehouse,” then use the shorter finding and limit."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
    "rule": 4,
-   "where": "Claim table",
-   "problem": "The table quotes “about 26 more hour-old coins” as study.json discovery.sentence, but that field contains different wording. The figures are supported elsewhere in the source.",
-   "fix": "Cite study.json short_answer and present the claim as a paraphrase rather than a quotation."
+   "where": "Claim table, second claim",
+   "problem": "The sentence quoted as “study.json discovery.sentence” is not the text of that field. The figures themselves are supported on the page.",
+   "fix": "Quote the field as: “More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.” Cite “In 30 seconds” for the figures."
   }
  ],
  "could_not_verify": [],
