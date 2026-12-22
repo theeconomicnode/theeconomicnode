@@ -1,0 +1,1 @@
+Held Dec 21 21:15Z by the pipeline manager. The card's big number (limit 24 characters) cannot say what it counts, and the outside review rates the bare-number opener critical (rule 8). The finding is already carried by the launch thread. Retry with a card text that names the comparison in plain words, then a new review.
