@@ -1,52 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-narrated",
- "post_sha256": "4d2a9ec89e626c85e5f339ecfa01ba344dbac8b5159cd3ed3f75a11023c53c1e",
+ "post_sha256": "a1f241d6b6b2f01d118478ffda59189dd8115f9617bde55e0efc89d11aba2359",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0123,
+ "reviewed_with": 4,
+ "cost_usd": 0.0134,
  "usage": {
-  "prompt_tokens": 30842,
-  "completion_tokens": 8540,
-  "total_tokens": 39382,
+  "prompt_tokens": 29329,
+  "completion_tokens": 4857,
+  "total_tokens": 34186,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6521,
+   "reasoning_tokens": 3964,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the ownership claim. The description also needs a sentence saying what the model does not show.",
+ "verdict": "No blocking finding. One voice edit is advisable.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube, part 1",
-   "problem": "\"The proof it is yours\" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.",
-   "fix": "Replace \"the proof it is yours\" with \"the proof that you may spend it\"."
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "\"All tiny: 0.002% of all bitcoin\" qualifies the amount affected, but the description does not say what the model cannot show.",
-   "fix": "Add: \"The study does not say how fees would change.\""
+   "where": "YouTube part 1",
+   "problem": "The finding uses three figures: “1 in 10,” “nearly half” and “0.002%.” The social voice rules allow one or two.",
+   "fix": "Replace “Those coins are tiny: together they hold about 0.002% of all bitcoin” with “Those coins hold almost no bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses only the study's words; no audio or full script was supplied.",
-  "Whether the chart shown in the video retains its source, units, date and caption."
+  "The narration’s exact wording or whether the displayed chart retains its source, units, date and caption; the video itself was not supplied."
  ],
  "responses": {}
 }

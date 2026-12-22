@@ -1,10 +1,10 @@
 # Outside review of 2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-finding
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 4 posts on the same source).
 
-Hold for the ownership claim. The modeled finding and stated limits are otherwise supported.
+No blocking finding. One voice edit is advisable.
 
 ## Findings
 
-- **F1** (critical, rule 2, YouTube, part 1): "The proof it is yours" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.  
-  Fix: Replace "the proof it is yours" with "the proof that you may spend it".
+- **F1** (minor, rule 0, YouTube part 1): The finding uses three figures: “1 in 10,” “nearly half” and “0.002%.” The social voice rules allow one or two.  
+  Fix: Replace “Those coins are tiny: together they hold about 0.002% of all bitcoin” with “Those coins hold almost no bitcoin.”

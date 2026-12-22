@@ -1,51 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-thread",
- "post_sha256": "a28ad27ed36e6a53a93a53fccec81a07d9d6eec8b412255baa0dd3d7fd39eec8",
+ "post_sha256": "fc65447027b827aaa06b5cfc77603f0f68badec4565a7e76d35d20398e436f20",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0123,
+ "reviewed_with": 4,
+ "cost_usd": 0.0134,
  "usage": {
-  "prompt_tokens": 30842,
-  "completion_tokens": 8540,
-  "total_tokens": 39382,
+  "prompt_tokens": 29329,
+  "completion_tokens": 4857,
+  "total_tokens": 34186,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6521,
+   "reasoning_tokens": 3964,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the ownership claim. The first part also needs a short sentence on what the model does not show.",
+ "verdict": "No blocking finding. The first part needs a sentence saying what the model does not show.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "\"The proof it is yours\" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.",
-   "fix": "Replace \"the proof it is yours\" with \"the proof that you may spend it\"."
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "\"All tiny: 0.002% of all bitcoin\" qualifies the amount affected, but the post does not say what the model cannot show.",
-   "fix": "Use: \"Think of postage. A signature is the proof that you may spend a coin. In a model, nearly half of Bitcoin's coins would cost more to spend than they hold with the lightest new signature. Those coins hold almost no bitcoin. The study does not say how fees would change.\""
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“All tiny” describes the coins but does not say what the model cannot show.",
+   "fix": "Use: “Postage goes by weight, not contents. Bitcoin fees go by room, not amount. Bigger proofs that you may spend a coin are in draft. In a model, the lightest would make nearly half of Bitcoin’s coins cost more to use than they hold. The model does not say how fees would change.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached charts themselves retain the source, units, date and caption; only their alt text was supplied."
+  "Whether the Bluesky and Nostr images are charts and, if so, whether their displayed source, units, date and caption are retained; only alt text was supplied."
  ],
  "responses": {}
 }

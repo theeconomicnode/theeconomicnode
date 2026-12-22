@@ -1,68 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-video",
- "post_sha256": "4021de853762e14060655630dfd844669d3d79d8d145cf558ba86ce374c31621",
+ "post_sha256": "566bd794e43c7c7929a41b9d9cc34123aeafc910dd3051f73dbebd594cde2095",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0123,
+ "reviewed_with": 4,
+ "cost_usd": 0.0134,
  "usage": {
-  "prompt_tokens": 30842,
-  "completion_tokens": 8540,
-  "total_tokens": 39382,
+  "prompt_tokens": 29329,
+  "completion_tokens": 4857,
+  "total_tokens": 34186,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6521,
+   "reasoning_tokens": 3964,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the ownership claim and the statement that Bitcoin fees are the same. The chart descriptions in the video alt also need their dates and source.",
+ "verdict": "No blocking finding. One voice edit is advisable.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky and X, part 1",
-   "problem": "\"Postage is the same whether a parcel holds $10 or $10,000. So are Bitcoin fees\" can read as saying Bitcoin fees are the same regardless of transaction size or fee price. The study says fees depend on transaction size, not the amount held.",
-   "fix": "Replace those sentences with: \"Think of postage. Bitcoin charges fees by the room a transaction takes up, not by the amount it holds.\""
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "\"The proof it is yours\" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.",
-   "fix": "Replace \"the proof it is yours\" with \"the proof that you may spend it\"."
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and X, part 1",
-   "problem": "\"All tiny\" qualifies the amounts affected, but the post does not say what the model cannot show.",
-   "fix": "Use: \"Think of postage. A signature is the proof that you may spend a coin. In a model, nearly half of Bitcoin's coins would cost more to spend than they hold with the lightest new signature. Those coins hold almost no bitcoin. The study does not say how fees would change.\""
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt",
-   "problem": "The descriptions of the two charts omit their dates and source: \"Bars for six new signature types\" and \"Bar chart of seven signature types\" do not give a cold reader those details.",
-   "fix": "Add: \"Source: The Economic Node. Coin set on December 10, 2026; amounts recorded in the year to December 10, 2026.\""
+   "where": "YouTube part 1",
+   "problem": "The finding uses three figures: “1 in 10,” “nearly half” and “0.002%.” The social voice rules allow one or two.",
+   "fix": "Replace “Those coins are tiny: together they hold about 0.002% of all bitcoin” with “Those coins hold almost no bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses only the study's words; no audio or full script was supplied.",
-  "Whether the charts shown in the video retain their source, units, dates and captions."
+  "The narration’s exact wording or whether both displayed charts retain their sources, units, dates and captions; the video itself was not supplied."
  ],
  "responses": {}
 }
