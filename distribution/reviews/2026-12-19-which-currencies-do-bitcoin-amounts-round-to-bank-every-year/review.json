@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-every-year",
+ "post_sha256": "22535e13a739e96728b94f0df9b7ccc5198ff601be2ca272ebb5e76288589648",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0138,
+ "usage": {
+  "prompt_tokens": 30942,
+  "completion_tokens": 4840,
+  "total_tokens": 35782,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3926,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for correction. The post overstates what the yearly figures show about fading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“The round-dollar pattern … hasn't” faded, and the card's “not fading,” claim more than persistence. The yearly figure fell from 3.04% in 2025 to 2.56% in 2026.",
+   "fix": "Replace the fading claim in the post and card with “The dollar pattern in Bitcoin amounts held every year.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The post gives no sentence on what the finding does not show.",
+   "fix": "Add: “The record shows amounts, not people.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the round-dollar pattern was not fading, particularly after November 2026."
+ ],
+ "responses": {}
+}
