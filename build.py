@@ -2279,8 +2279,7 @@ def chart_pages():
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
             sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
-        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
-                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
+        body = ('<h1>Charts</h1><p class="lede">Our Bitcoin charts, by topic. Each page explains one chart and gives its numbers. You can use any of them for free with credit.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
                 'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
                 + chartbook_box() +
